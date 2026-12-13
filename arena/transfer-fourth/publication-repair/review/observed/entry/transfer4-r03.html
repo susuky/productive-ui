@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,follow">
+<script>
+(() => {
+  const prefix = "arena:transfer4-r03:";
+  window.addEventListener('storage', event => {
+    if (!event.isTrusted || event.key === null) return;
+    if (!event.key.startsWith(prefix)) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    Object.defineProperty(event, 'key', {value: event.key.slice(prefix.length), configurable: true});
+  }, true);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calibra｜校正曲線工作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="toolbar">
+    <div class="brand">
+      <svg viewBox="0 0 34 34" role="img" aria-label="Calibra 標誌">
+        <path d="M3 27L30 6" stroke="#87afff" stroke-width="3.6" fill="none"/>
+        <g fill="#c9dcff" stroke="#17233d" stroke-width="1.8"><circle cx="6" cy="24.6" r="4.8"/><circle cx="16.5" cy="16.6" r="4.8"/><circle cx="27" cy="8.4" r="4.8"/></g>
+        <path d="M6 14V6H15M27 19V27H18" stroke="#6498ff" stroke-width="2.7" fill="none"/>
+      </svg>Calibra
+    </div>
+    <div class="project">
+      <button id="menuButton" aria-expanded="false" aria-controls="fileMenu" title="分析檔案"><span id="name"></span><i data-icon="down"></i></button>
+      <nav hidden id="fileMenu" aria-label="分析檔案">
+        <button id="new"><i data-icon="new"></i>新增空白分析</button>
+        <button id="open"><i data-icon="folder"></i>開啟工作檔</button>
+        <button id="rename"><i data-icon="edit"></i>重新命名</button>
+        <hr>
+        <button id="demo"><i data-icon="sample"></i>載入範例資料</button>
+        <button id="info"><i data-icon="info"></i>使用說明</button>
+        <div id="mobileStatus"></div>
+      </nav>
+    </div>
+    <div class="fileShortcuts">
+      <button id="quickNew"><i data-icon="new"></i>新增分析</button>
+      <button id="quickOpen"><i data-icon="folder"></i>開啟工作檔</button>
+    </div>
+    <div class="tools">
+      <button id="undo" title="復原 (Ctrl+Z)" aria-label="復原"><i data-icon="undo"></i></button>
+      <button id="redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做"><i data-icon="redo"></i></button>
+    </div>
+    <span id="saved" role="status"></span>
+    <button class="secondary" id="save" aria-label="儲存工作檔" title="下載完整工作檔 (Ctrl+S)"><i data-icon="save"></i><span>儲存工作檔</span></button>
+    <button class="primary" id="export" aria-label="匯出未知樣本結果 CSV" title="匯出未知樣本結果 CSV"><i data-icon="download"></i><span>匯出結果</span></button>
+  </div>
+</header>
+<main>
+  <section class="paper analysis" aria-label="校正與殘差圖">
+    <div class="heading">
+      <h1>校正曲線</h1><button class="subtle square" id="how" aria-label="計算方式與使用說明" title="計算方式與使用說明"><i data-icon="info"></i></button>
+      <div class="push"></div>
+      <button class="included" id="jump" title="跳至標準品"><span id="count"></span><i data-icon="arrow"></i></button>
+      <button class="square" id="expand" title="放大圖表" aria-label="放大圖表"><i data-icon="expand"></i></button>
+    </div>
+    <div id="model" aria-live="polite"></div>
+    <div id="graphs">
+      <div class="graph-title"><span>反應值 <b>AU</b></span>
+        <div class="legend">
+          <span><i class="dot"></i>標準品</span><span><i class="line"></i>擬合線</span>
+          <span hidden id="cut"><i class="cross"></i>已排除</span>
+        </div>
+      </div>
+      <div class="plot" id="curve"></div>
+      <div class="resid-head">
+        <h2>殘差</h2><span>AU</span>
+        <button id="largest" class="push" hidden></button>
+      </div>
+      <div class="plot" id="residual"></div>
+      <div class="xaxis">濃度 <b>mg/L</b></div>
+    </div>
+    <div id="emptyChart" hidden></div>
+  </section>
+  <section class="paper data" aria-label="量測資料">
+    <section id="standardSection">
+      <div class="heading">
+        <h2>標準品</h2><span id="ns" class="number"></span>
+        <div class="push"></div>
+        <button data-import="standards" aria-label="匯入標準品 CSV"><i data-icon="upload"></i>匯入 CSV</button>
+        <button id="exportS" class="square" title="匯出標準品 CSV" aria-label="匯出標準品 CSV"><i data-icon="download"></i></button>
+        <button class="square add" data-add="standards" aria-label="新增標準品" title="新增標準品"><i data-icon="plus"></i></button>
+      </div>
+      <div id="standards" class="tablewrap"></div>
+    </section>
+    <section id="unknownSection">
+      <div class="heading">
+        <h2>未知樣本</h2><span id="nu" class="number"></span>
+        <div class="push"></div>
+        <button data-import="unknowns" aria-label="匯入未知樣本 CSV"><i data-icon="upload"></i>匯入 CSV</button>
+        <button class="square add" data-add="unknowns" aria-label="新增未知樣本" title="新增未知樣本"><i data-icon="plus"></i></button>
+      </div>
+      <div class="tablewrap" id="unknowns"></div>
+    </section>
+  </section>
+</main>
+<div id="tip" hidden></div>
+<div id="message" role="status" hidden></div>
+<input type="file" id="inWork" hidden accept=".json,application/json">
+<input type="file" id="inStandards" hidden accept=".csv,text/csv">
+<input type="file" id="inUnknowns" hidden accept=".csv,text/csv">
+<dialog aria-labelledby="dialogTitle" id="dialog">
+  <form id="form">
+    <div class="heading"><h2 id="dialogTitle"></h2><button class="square push" type="button" id="close" aria-label="關閉"><i data-icon="close"></i></button></div>
+    <div id="contents"></div>
+    <p id="error" role="alert" hidden></p>
+    <div class="actions"><div id="extra"></div><button type="button" id="cancel">取消</button><button class="primary" type="submit" id="ok"></button></div>
+  </form>
+</dialog>
+</body>
+</html>

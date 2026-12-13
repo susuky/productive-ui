@@ -134,10 +134,10 @@ for row in identity:
     if rid == "r12":
         record["followUp"] = dict(
             requiresRepair=True,
-            summary="Further testing of this first submission found missed rapid marker selections. A separately corrected copy passed independent review.",
+            summary="Further testing found missed rapid marker selections and controls exposed before startup completed. A separate preview includes both repairs; original findings and first-submission scores remain available.",
             evidence=WEB + "arena/transfer-fourth/follow-up/r12/README.md",
             correctedSource="candidates/transfer4-r12-corrected/index.html",
-            repairEvidence=WEB + "arena/transfer-fourth/follow-up/r12-correction/README.md")
+            repairEvidence=WEB + "arena/transfer-fourth/follow-up/r12-ready/README.md")
     save(DOCS / "runs" / ("transfer4-" + rid + ".json"), record)
     records.append(record)
 
@@ -168,7 +168,7 @@ for other in ["oil-ui", "release", "no-skill"]:
         cells.append(f'<td>{p["wins"]} / {p["ties"]} / {p["losses"]}</td>')
     page.append('<tr><th scope="row">' + e(LABELS[other]) + '</th>' + "".join(cells) + '</tr>')
 page.extend([
-    '<p>Further rapid-selection testing found that the original r12 map could select the wrong final point. The <a href="candidates/transfer4-r12-corrected/index.html">corrected map preview</a> passed independent editing, handoff and native map tests at five screen sizes. <a href="https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/follow-up/r12-correction/README.md">Read the original failure and repair evidence</a>. First-submission scores and judgments retain their original values.</p>',
+    '<p>Further testing found missed rapid marker selections and controls exposed before startup completed. The <a href="candidates/transfer4-r12-corrected/index.html">corrected map preview</a> includes both repairs. <a href="https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/follow-up/r12-ready/README.md">Read the original failures, earlier independent map review and startup repair evidence</a>. First-submission scores and judgments retain their original values.</p>',
     '<p>Each live preview keeps its own browser storage. Import a workspace file to continue existing work in a preview. The <a href="https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py">Pages build</a> scopes storage to each run and adds indexing metadata; original source files and offline replay inputs remain preserved.</p>',
     '</tbody></table></div><p>Wins / ties / losses. Each column includes all nine planned comparisons. Each anonymous group was judged by a fresh gpt-6.3-astra/max agent. Visual judgments were saved before operational review; ease and the choice of which product to keep followed actual use.</p>',
     '<p><a href="' + RAW + 'arena/transfer-fourth/results.json">Results by task and condition</a> · <a href="' + RAW + 'arena/transfer-fourth/identity-reveal.json">Identity reveal</a> · <a href="' + WEB + 'arena/transfer-fourth/recompute.py">Recompute</a></p></section>'

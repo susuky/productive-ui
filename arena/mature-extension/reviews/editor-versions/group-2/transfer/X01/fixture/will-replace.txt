@@ -1,0 +1,49 @@
+- navigation "Document":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+  - button "Open from Disk"
+  - button "Download"
+  - button "Browser Save"
+  - button "Versions"
+  - button "Reading Mode"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Generate Shareable Link"
+  - button "Night Mode"
+  - button "Spell Check" [pressed]
+- main:
+  - textbox "Markdown"
+  - text: "# Other browser Do not replace on Cancel."
+  - region "Preview":
+    - heading "Other browser" [level=1]
+    - paragraph: Do not replace on Cancel.
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions"
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version": Save
+    - alert
+    - heading "Compare with draft" [level=3]
+    - group "Compare with draft":
+      - 'button "Compare v1 當地原稿 # Preserve local snapshot" [pressed]'
+    - heading "Draft & all versions" [level=3]
+    - button "Export JSON"
+    - button "Import JSON"
+  - region "Compare with current draft":
+    - heading "v1 · 當地原稿 → Current draft" [level=3]
+    - status: −1 removed +3 added
+    - button "Restore v1 · 當地原稿 into the editor": Restore
+    - region "v1 · 當地原稿 → Current draft":
+      - text: "Removed: # Preserve local snapshot Added: # Other browser Added:"
+      - img "Empty line": ↵
+      - text: "Added: Do not replace on Cancel."
+- dialog "Replace draft and versions?":
+  - heading "Replace draft and versions?" [level=2]
+  - paragraph: Your current draft and 1 version in this browser will be replaced by the draft and 2 versions from “review-fixture.json”. Browser Save will stay unchanged.
+  - alert
+  - button "Cancel"
+  - button "Replace draft & versions"

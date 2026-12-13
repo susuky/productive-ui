@@ -1,0 +1,198 @@
+--- original/app/index.js
++++ X09/index.js
+@@ -34,7 +34,7 @@
+     setOutput(e.getValue());
+ 
+     //If a title is added to the document it will be the new document.title, otherwise use default
+-    var headerElements = document.querySelectorAll('h1');
++    var headerElements = document.getElementById('out').querySelectorAll('h1');
+     if (headerElements.length > 0 && headerElements[0].textContent.length > 0) {
+         title = headerElements[0].textContent;
+     } else {
+@@ -84,7 +84,6 @@
+     var old = out.cloneNode(true);
+     out.innerHTML = md.render(val);
+     emojify.run(out);
+-    console.log(out.innerHTML);
+     // Checks if there are any task-list present in out.innerHTML
+     out.innerHTML = render_tasklist(out.innerHTML);
+ 
+@@ -104,6 +103,7 @@
+ 
+ CodeMirrorSpellChecker({
+     codeMirrorInstance: CodeMirror,
++    onReady: function() { editor.setOption("mode", "spell-checker"); }
+ });
+ 
+ var editor = CodeMirror.fromTextArea(document.getElementById('code'), {
+@@ -118,6 +118,7 @@
+     }
+ });
+ 
++editor.getInputField().setAttribute("aria-label", "Markdown");
+ editor.on('change', update);
+ 
+ function selectionChanger(selection,operator,endoperator){
+@@ -151,17 +152,24 @@
+     }
+ });
+ 
++// Handle JSON before CodeMirror can insert the file as plain text.
+ document.addEventListener('drop', function(e) {
++    var file = e.dataTransfer.files[0];
++    if (!file) return;
+     e.preventDefault();
+     e.stopPropagation();
++    if (!document.querySelector("dialog[open]")) readDocument(file);
++}, true);
+ 
++function readDocument(file) {
++    if (/\.json$/i.test(file.name) || file.type === "application/json") {
++        importVersions(file);
++        return;
++    }
+     var reader = new FileReader();
+-    reader.onload = function(e) {
+-        editor.setValue(e.target.result);
+-    };
+-
+-    reader.readAsText(e.dataTransfer.files[0]);
+-}, false);
++    reader.onload = function(e) { editor.setValue(e.target.result); };
++    reader.readAsText(file);
++}
+ 
+ //Print the document named as the document title encoded to avoid strange chars and spaces
+ function saveAsMarkdown() {
+@@ -183,22 +191,23 @@
+     hideMenu();
+ });
+ 
+-function save(code, name) {
++function save(code, name, mime) {
+     var blob = new Blob([code], {
+-        type: 'text/plain'
++        type: mime || 'text/plain'
+     });
+     if (window.saveAs) {
+         window.saveAs(blob, name);
+     } else if (navigator.saveBlob) {
+         navigator.saveBlob(blob, name);
+     } else {
+-        url = URL.createObjectURL(blob);
++        var url = URL.createObjectURL(blob);
+         var link = document.createElement("a");
+         link.setAttribute("href", url);
+         link.setAttribute("download", name);
+         var event = document.createEvent('MouseEvents');
+         event.initMouseEvent('click', true, true, window, 1, 0, 0, 0, 0, false, false, false, false, 0, null);
+         link.dispatchEvent(event);
++        setTimeout(function() { URL.revokeObjectURL(url); }, 30000);
+     }
+ }
+ 
+@@ -208,6 +217,7 @@
+ function showMenu() {
+     menuVisible = true;
+     menu.style.display = 'block';
++    document.getElementById('saveas-markdown').focus();
+ }
+ 
+ function hideMenu() {
+@@ -216,20 +226,9 @@
+ }
+ 
+ function openFile(evt) {
+-    if (window.File && window.FileReader && window.FileList && window.Blob) {
+-        var files = evt.target.files;
+-        console.log(files);
+-        var reader = new FileReader();
+-        reader.onload = function(file) {
+-            console.log(file.target.result);
+-            editor.setValue(file.target.result);
+-            return true;
+-        };
+-        reader.readAsText(files[0]);
+-
+-    } else {
+-        alert('The File APIs are not fully supported in this browser.');
+-    }
++    var file = evt.target.files[0];
++    evt.target.value = "";
++    if (file) readDocument(file);
+ }
+ 
+ document.getElementById('close-menu').addEventListener('click', function() {
+@@ -237,8 +236,12 @@
+ });
+ 
+ document.addEventListener('keydown', function(e) {
++    if (document.querySelector('dialog[open]')) {
++        if ((e.ctrlKey || e.metaKey) && e.keyCode == 83) e.preventDefault();
++        return;
++    }
+     if (e.keyCode == 83 && (e.ctrlKey || e.metaKey)) {
+-        if ( localStorage.getItem('content') == editor.getValue() ) {
++        if (!e.shiftKey && localStorage.getItem('content') == editor.getValue()) {
+             e.preventDefault();
+             return false;
+         }
+@@ -262,7 +265,7 @@
+ 
+ function saveInBrowser() {
+     var text = editor.getValue();
+-    if (localStorage.getItem('content')) {
++    if (localStorage.getItem('content') !== null) {
+         swal({
+                 title: "Existing Data Detected",
+                 text: "You will overwrite the data previously saved!",
+@@ -284,18 +287,18 @@
+ }
+ 
+ function toggleNightMode(button) {
+-    button.classList.toggle('selected');
++    button.setAttribute('aria-pressed', button.classList.toggle('selected'));
+     document.getElementById('toplevel').classList.toggle('nightmode');
+ }
+ 
+ function toggleReadMode(button) {
+-    button.classList.toggle('selected');
++    button.setAttribute('aria-pressed', button.classList.toggle('selected'));
+     document.getElementById('out').classList.toggle('focused');
+-    document.getElementById('in').classList.toggle('hidden');
++    if (!document.getElementById('in').classList.toggle('hidden')) editor.refresh();
+ }
+ 
+ function toggleSpellCheck(button) {
+-    button.classList.toggle('selected');
++    button.setAttribute('aria-pressed', button.classList.toggle('selected'));
+     document.body.classList.toggle('no-spellcheck');
+ }
+ 
+@@ -346,7 +349,7 @@
+                 ))
+             );
+         }
+-    } else if (localStorage.getItem('content')) {
++    } else if (localStorage.getItem('content') !== null) {
+         editor.setValue(localStorage.getItem('content'));
+     }
+     update(editor);
+@@ -364,4 +367,17 @@
+     return confirmationMessage; //Gecko + Webkit, Safari, Chrome etc.
+ });
+ 
++var more = document.getElementById('more-button');
++more.addEventListener('click', function() {
++    more.setAttribute('aria-expanded', more.getAttribute('aria-expanded') !== 'true');
++});
++document.addEventListener('click', function(event) {
++    if (!event.target.closest('#more-button, #more-actions')) more.setAttribute('aria-expanded', 'false');
++});
++document.addEventListener('keydown', function(event) {
++    if (event.key === 'Escape' && more.getAttribute('aria-expanded') === 'true') {
++        more.setAttribute('aria-expanded', 'false');
++        more.focus();
++    }
++});
+ start();

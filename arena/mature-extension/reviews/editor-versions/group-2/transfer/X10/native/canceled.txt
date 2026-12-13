@@ -1,0 +1,43 @@
+- banner:
+  - navigation "Editor":
+    - link "Markdown Editor":
+      - /url: https://github.com/jbt/markdown-editor
+    - button "Open from Disk": Open
+    - button "Download"
+    - button "Browser Save"
+    - button "Reading Mode"
+    - button "Generate Shareable Link"
+    - button "Night Mode"
+    - button "Spell Check" [pressed]
+    - button "Versions"
+- textbox "Markdown editor"
+- text: "1 # Other browser 2 3 Do not replace on Cancel. 4"
+- region "Live preview":
+  - heading "Other browser" [level=1]
+  - paragraph: Do not replace on Cancel.
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Import JSON"
+    - button "Export JSON"
+    - button "Close versions"
+  - region "Saved versions":
+    - textbox "Version name"
+    - button "Save version"
+    - button "Compare version 1, 當地原稿" [pressed]: v1 當地原稿
+    - paragraph: Browser Save sets the draft that opens on reload.
+  - region "Compare with current draft":
+    - heading "v1 Current draft" [level=3]
+    - status: −1 removed +3 added
+    - button "Restore version"
+    - region "Line changes":
+      - text: 1 −
+      - code: "# Preserve local snapshot"
+      - text: 1 +
+      - code: "# Other browser"
+      - text: 2 +
+      - code: Blank line
+      - text: 3 +
+      - code: Do not replace on Cancel.
+  - status
+- status: Imported draft and 1 version

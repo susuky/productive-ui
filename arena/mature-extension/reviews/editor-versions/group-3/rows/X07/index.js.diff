@@ -1,0 +1,220 @@
+--- original/app/index.js
++++ X07/index.js
+@@ -34,7 +34,8 @@
+     setOutput(e.getValue());
+ 
+     //If a title is added to the document it will be the new document.title, otherwise use default
+-    var headerElements = document.querySelectorAll('h1');
++    var headerElements = document.getElementById('out').querySelectorAll('h1');
++    var title;
+     if (headerElements.length > 0 && headerElements[0].textContent.length > 0) {
+         title = headerElements[0].textContent;
+     } else {
+@@ -42,7 +43,7 @@
+     }
+ 
+     //To avoid to much title changing we check if is not the same as before
+-    oldTitle = document.title;
++    var oldTitle = document.title;
+     if (oldTitle != title) {
+         oldTitle = title;
+         document.title = title;
+@@ -84,7 +85,6 @@
+     var old = out.cloneNode(true);
+     out.innerHTML = md.render(val);
+     emojify.run(out);
+-    console.log(out.innerHTML);
+     // Checks if there are any task-list present in out.innerHTML
+     out.innerHTML = render_tasklist(out.innerHTML);
+ 
+@@ -114,11 +114,13 @@
+     lineWrapping: true,
+     theme: 'base16-light',
+     extraKeys: {
+-        "Enter": "newlineAndIndentContinueMarkdownList"
++        "Enter": "newlineAndIndentContinueMarkdownList",
++        "Esc": function() { document.getElementById('versionsbutton').focus(); }
+     }
+ });
+ 
+ editor.on('change', update);
++editor.getInputField().setAttribute('aria-label', 'Markdown editor');
+ 
+ function selectionChanger(selection,operator,endoperator){
+     if(selection == ""){
+@@ -151,18 +153,6 @@
+     }
+ });
+ 
+-document.addEventListener('drop', function(e) {
+-    e.preventDefault();
+-    e.stopPropagation();
+-
+-    var reader = new FileReader();
+-    reader.onload = function(e) {
+-        editor.setValue(e.target.result);
+-    };
+-
+-    reader.readAsText(e.dataTransfer.files[0]);
+-}, false);
+-
+ //Print the document named as the document title encoded to avoid strange chars and spaces
+ function saveAsMarkdown() {
+     save(editor.getValue(), document.title.replace(/[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/\s]/gi, '') + ".md");
+@@ -183,78 +173,54 @@
+     hideMenu();
+ });
+ 
+-function save(code, name) {
++function save(code, name, type) {
+     var blob = new Blob([code], {
+-        type: 'text/plain'
++        type: type || 'text/plain'
+     });
+     if (window.saveAs) {
+         window.saveAs(blob, name);
+     } else if (navigator.saveBlob) {
+         navigator.saveBlob(blob, name);
+     } else {
+-        url = URL.createObjectURL(blob);
++        var url = URL.createObjectURL(blob);
+         var link = document.createElement("a");
+         link.setAttribute("href", url);
+         link.setAttribute("download", name);
+         var event = document.createEvent('MouseEvents');
+         event.initMouseEvent('click', true, true, window, 1, 0, 0, 0, 0, false, false, false, false, 0, null);
+         link.dispatchEvent(event);
++        setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+     }
+ }
+ 
+-var menuVisible = false;
+ var menu = document.getElementById('menu');
+-
+-function showMenu() {
+-    menuVisible = true;
+-    menu.style.display = 'block';
+-}
+-
+-function hideMenu() {
+-    menuVisible = false;
+-    menu.style.display = 'none';
+-}
+-
+-function openFile(evt) {
+-    if (window.File && window.FileReader && window.FileList && window.Blob) {
+-        var files = evt.target.files;
+-        console.log(files);
+-        var reader = new FileReader();
+-        reader.onload = function(file) {
+-            console.log(file.target.result);
+-            editor.setValue(file.target.result);
+-            return true;
+-        };
+-        reader.readAsText(files[0]);
+-
+-    } else {
+-        alert('The File APIs are not fully supported in this browser.');
+-    }
+-}
+-
+-document.getElementById('close-menu').addEventListener('click', function() {
+-    hideMenu();
+-});
++function showMenu() { menu.showModal(); }
++function hideMenu() { menu.close(); }
++document.getElementById('close-menu').addEventListener('click', hideMenu);
+ 
+ document.addEventListener('keydown', function(e) {
+     if (e.keyCode == 83 && (e.ctrlKey || e.metaKey)) {
+-        if ( localStorage.getItem('content') == editor.getValue() ) {
+-            e.preventDefault();
+-            return false;
+-        }
+-        e.shiftKey ? showMenu() : saveInBrowser();
+-
+         e.preventDefault();
+-        return false;
++        if (document.querySelector('dialog[open], .sweet-alert.visible')) return;
++        if (e.shiftKey) showMenu();
++        else if (localStorage.getItem('content') !== editor.getValue()) saveInBrowser();
+     }
++});
+ 
+-    if (e.keyCode === 27 && menuVisible) {
+-        hideMenu();
++function openFile(evt) {
++    var file = evt.target.files[0];
++    evt.target.value = '';
++    if (file) loadWorkspaceFile(file);
++}
+ 
+-        e.preventDefault();
+-        return false;
+-    }
+-});
++// Handle the file before CodeMirror can insert the raw transfer at the caret.
++document.addEventListener('drop', function(e) {
++    var file = e.dataTransfer.files[0];
++    if (!file) return;
++    e.preventDefault();
++    e.stopPropagation();
++    if (!document.querySelector('dialog[open]')) loadWorkspaceFile(file);
++}, true);
+ 
+ function clearEditor() {
+     editor.setValue("");
+@@ -262,7 +228,7 @@
+ 
+ function saveInBrowser() {
+     var text = editor.getValue();
+-    if (localStorage.getItem('content')) {
++    if (localStorage.getItem('content') !== null) {
+         swal({
+                 title: "Existing Data Detected",
+                 text: "You will overwrite the data previously saved!",
+@@ -280,22 +246,21 @@
+         localStorage.setItem('content', text);
+         swal("Saved", "Your Document has been saved.", "success");
+     }
+-    console.log("Saved");
+ }
+ 
+ function toggleNightMode(button) {
+-    button.classList.toggle('selected');
++    button.setAttribute('aria-pressed', button.classList.toggle('selected'));
+     document.getElementById('toplevel').classList.toggle('nightmode');
+ }
+ 
+ function toggleReadMode(button) {
+-    button.classList.toggle('selected');
++    button.setAttribute('aria-pressed', button.classList.toggle('selected'));
+     document.getElementById('out').classList.toggle('focused');
+-    document.getElementById('in').classList.toggle('hidden');
++    if (!document.getElementById('in').classList.toggle('hidden')) editor.refresh();
+ }
+ 
+ function toggleSpellCheck(button) {
+-    button.classList.toggle('selected');
++    button.setAttribute('aria-pressed', button.classList.toggle('selected'));
+     document.body.classList.toggle('no-spellcheck');
+ }
+ 
+@@ -346,7 +311,7 @@
+                 ))
+             );
+         }
+-    } else if (localStorage.getItem('content')) {
++    } else if (localStorage.getItem('content') !== null) {
+         editor.setValue(localStorage.getItem('content'));
+     }
+     update(editor);
+@@ -355,7 +320,7 @@
+ }
+ 
+ window.addEventListener("beforeunload", function (e) {
+-    if (!editor.getValue() || editor.getValue() == localStorage.getItem('content')) {
++    if (editor.getValue() === (localStorage.getItem('content') ?? '# New Document')) {
+         return;
+     }
+     var confirmationMessage = 'It looks like you have been editing something. '

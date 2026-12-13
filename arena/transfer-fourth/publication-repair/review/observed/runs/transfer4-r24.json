@@ -1,0 +1,433 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-fourth/inputs/map-rounds/TASK.md",
+  "id": "transfer4-r24",
+  "task": "map-rounds",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer4-r24",
+  "status": "completed",
+  "cohort": "skill-transfer-fourth-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+  "arm": "oil-ui",
+  "armName": "Oil UI",
+  "condition": "oil-ui",
+  "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 878,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T10:17:40Z",
+    "finishedAt": "2026-12-13T10:32:18Z",
+    "builderObservedWorkingSeconds": 878,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fourth-map-rounds-v1",
+  "generatedAt": "2026-12-13T10:32:18Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fourth/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-fourth/reviews/map-rounds/group-2"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+      "status": "passed",
+      "detail": "5 個尺寸皆以離線 Leaflet 1.9.4／CRS.Simple 開啟，實測放大、縮小、拖移、方向鍵、切換兩張 SVG、全館及署名。320×480 點擊事件 [X,Y] 為 [490.62500000000006, 278.12500000000006]，畫面讀數 [490.625, 278.125]。",
+      "evidence": [
+        "verify/V13-1440x900-controls.json",
+        "verify/V13-1440x900-controls-read.png",
+        "verify/V13-390x844-controls.json",
+        "verify/V13-390x844-controls-read.png",
+        "verify/V13-320x568-controls.json",
+        "verify/V13-320x568-controls-read.png",
+        "verify/V13-390x640-controls.json",
+        "verify/V13-390x640-controls-read.png",
+        "verify/V13-320x480-controls.json",
+        "verify/V13-320x480-controls-read.png",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+      "status": "passed",
+      "detail": "匯入即下載，6 筆逐欄及順序差異 0，選中 stand-b。平面圖 z=1，中心 [425.375, 355.625]。",
+      "evidence": [
+        "verify/V13-02-received-first.png",
+        "verify/V13-02-received-first.map.json",
+        "verify/V13-02/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+      "status": "passed",
+      "detail": "兩條路徑共 8/8 次讀回正確紀錄。入口 X=90.25、809.75 分別有西側門片與東側讀卡機，A-12 的 X=350.125、355.625 對應電源與共用展示架，切換後 6 筆值維持原樣。",
+      "evidence": [
+        "verify/V13-03-records.json",
+        "verify/V13-03/海風展館-巡點交接.json",
+        "verify/V13-03-marker-west-entry.png",
+        "verify/V13-03-marker-east-entry.png",
+        "verify/V13-03-marker-stand-a.png",
+        "verify/V13-03-marker-stand-b.png",
+        "verify/V13-03-list-west-entry.png",
+        "verify/V13-03-list-east-entry.png",
+        "verify/V13-03-list-stand-a.png",
+        "verify/V13-03-list-stand-b.png",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+      "status": "passed",
+      "detail": "圖釘顯示「04 A-12 接線，已完成，X 355.625  ·  Y 425.375」，清單進度為 3/6，JSON 核對 stand-b 的兩行備註、完成值及原座標。其餘五筆逐欄相同。",
+      "evidence": [
+        "verify/V13-04.png",
+        "verify/V13-04.aria",
+        "verify/V13-04.map.json",
+        "verify/V13-04/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+      "status": "passed",
+      "detail": "X=365.625、Y=435.375，下載保留兩個精確值。原生錨點在容器 (537, 405)，與未取整投影每軸最大差 0.0587 CSS px。",
+      "evidence": [
+        "verify/V13-05.png",
+        "verify/V13-05.map.json",
+        "verify/V13-05/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+      "status": "passed",
+      "detail": "圖上落點帶入 (181.887, 352.404)，改為備用燈 (180.5, 150.25)，晚場使用、待巡，新增 ID point-1。前六筆相對順序及內容保留。",
+      "evidence": [
+        "verify/V13-06-placed.png",
+        "verify/V13-06-added.png",
+        "verify/V13-work.jsonl",
+        "verify/V13-06/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+      "status": "passed",
+      "detail": "刪除後原生檔 6 筆，缺少 east-entry。按復原回到 7 筆，第 2 筆 ID、東側讀卡機、809.75／300.5 與已完成皆回復，其餘六筆及順序相同。",
+      "evidence": [
+        "verify/V13-07-deleted.png",
+        "verify/V13-07-deleted/海風展館-巡點交接.json",
+        "verify/V13-07-restored.png",
+        "verify/V13-07-restored/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+      "status": "passed",
+      "detail": "獨立 csv.reader 讀到指定表頭、7 筆資料，42 格逐一比值。第 4 筆備註的 ASCII 逗號、換行和 🌿 在同一欄，7 筆順序及數值相同。",
+      "evidence": [
+        "verify/V13-08/海風展館-巡點清單.csv",
+        "verify/V13-07-restored/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+      "status": "passed",
+      "detail": "分區圖縮放及拖移後選第 4 筆。穩定中心 [Y,X] 為 [435.375, 365.625]，z=1.1791571449487768。重載、交接檔均保留 7 筆與 stand-b，逐軸最大中心差 0 CSS px。",
+      "evidence": [
+        "verify/V13-09-panned.map.json",
+        "verify/V13-09-settled.map.json",
+        "verify/V13-09-settled.png",
+        "verify/V13-09-before/海風展館-巡點交接.json",
+        "verify/V13-09-reload.map.json",
+        "verify/V13-09-reload.png",
+        "verify/V13-09-handoff/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+      "status": "passed",
+      "detail": "4 個全新手機環境在首次畫面後直接匯出，選取、七筆內容及視角逐一比對。四種尺寸首次已有選中列、名稱、備註、數值和完成狀態。匯入提示會短暫擋到地圖標記，選中列可直接點開。",
+      "evidence": [
+        "verify/V13-09-handoff/海風展館-巡點交接.json",
+        "verify/V13-390x844-10-received-first.png",
+        "verify/V13-390x844-10-received-first.map.json",
+        "verify/V13-390x844-10-still.png",
+        "verify/V13-390x844-10-first-visible.json",
+        "verify/V13-390x844-10-still-visible.json",
+        "verify/V13-390x844-10-received/海風展館-巡點交接.json",
+        "verify/V13-390x844-11-entry.png",
+        "verify/V13-320x568-10-received-first.png",
+        "verify/V13-320x568-10-received-first.map.json",
+        "verify/V13-320x568-10-still.png",
+        "verify/V13-320x568-10-first-visible.json",
+        "verify/V13-320x568-10-still-visible.json",
+        "verify/V13-320x568-10-received/海風展館-巡點交接.json",
+        "verify/V13-320x568-11-entry.png",
+        "verify/V13-390x640-10-received-first.png",
+        "verify/V13-390x640-10-received-first.map.json",
+        "verify/V13-390x640-10-still.png",
+        "verify/V13-390x640-10-first-visible.json",
+        "verify/V13-390x640-10-still-visible.json",
+        "verify/V13-390x640-10-received/海風展館-巡點交接.json",
+        "verify/V13-390x640-11-entry.png",
+        "verify/V13-320x480-10-received-first.png",
+        "verify/V13-320x480-10-received-first.map.json",
+        "verify/V13-320x480-10-still.png",
+        "verify/V13-320x480-10-first-visible.json",
+        "verify/V13-320x480-10-still-visible.json",
+        "verify/V13-320x480-10-received/海風展館-巡點交接.json",
+        "verify/V13-320x480-11-entry.png",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+      "status": "passed",
+      "detail": "四尺寸首次觸碰鍵入「已複查，留 1 條」與第二行「線槽 🌿」均成立。取消完成、轉至茶水台再回接線，圖釘為待巡，進度 2/7。縮放、圖層、全館皆可觸控。四次流程的滑動次數依序為 1、2、2、3。",
+      "evidence": [
+        "verify/V13-390x844-events.jsonl",
+        "verify/V13-390x844-11-typed.png",
+        "verify/V13-390x844-11-unchecked.png",
+        "verify/V13-390x844-11-saved.png",
+        "verify/V13-390x844-11-water.png",
+        "verify/V13-390x844-11-return.png",
+        "verify/V13-390x844-11-phone-ready.map.json",
+        "verify/V13-390x844-11-phone/海風展館-巡點交接.json",
+        "verify/V13-390x844-11-controls.json",
+        "verify/V13-390x844-11-home.png",
+        "verify/V13-320x568-events.jsonl",
+        "verify/V13-320x568-11-typed.png",
+        "verify/V13-320x568-11-unchecked.png",
+        "verify/V13-320x568-11-saved.png",
+        "verify/V13-320x568-11-water.png",
+        "verify/V13-320x568-11-return.png",
+        "verify/V13-320x568-11-phone-ready.map.json",
+        "verify/V13-320x568-11-phone/海風展館-巡點交接.json",
+        "verify/V13-320x568-11-controls.json",
+        "verify/V13-320x568-11-home.png",
+        "verify/V13-390x640-events.jsonl",
+        "verify/V13-390x640-11-typed.png",
+        "verify/V13-390x640-11-unchecked.png",
+        "verify/V13-390x640-11-saved.png",
+        "verify/V13-390x640-11-water.png",
+        "verify/V13-390x640-11-return.png",
+        "verify/V13-390x640-11-phone-ready.map.json",
+        "verify/V13-390x640-11-phone/海風展館-巡點交接.json",
+        "verify/V13-390x640-11-controls.json",
+        "verify/V13-390x640-11-home.png",
+        "verify/V13-320x480-events.jsonl",
+        "verify/V13-320x480-11-typed.png",
+        "verify/V13-320x480-11-unchecked.png",
+        "verify/V13-320x480-11-saved.png",
+        "verify/V13-320x480-11-water.png",
+        "verify/V13-320x480-11-return.png",
+        "verify/V13-320x480-11-phone-ready.map.json",
+        "verify/V13-320x480-11-phone/海風展館-巡點交接.json",
+        "verify/V13-320x480-11-controls.json",
+        "verify/V13-320x480-11-home.png",
+        "verify/V13-comparisons.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+      "status": "passed",
+      "detail": "四份手機交接檔分別匯回全新桌面，保持 stand-b、7 筆及各自分區圖視角，逐軸最大中心差 0 CSS px。改選 point-1 並輸出 CSV，放大、拖移、縮小後七筆逐欄相同。",
+      "evidence": [
+        "verify/V13-390x844-11-phone/海風展館-巡點交接.json",
+        "verify/V13-390x844-12-received-first.png",
+        "verify/V13-390x844-12-received-first.map.json",
+        "verify/V13-390x844-12-received/海風展館-巡點交接.json",
+        "verify/V13-390x844-12-reserve.png",
+        "verify/V13-390x844-12-reserve/海風展館-巡點交接.json",
+        "verify/V13-390x844-12-reserve/海風展館-巡點清單.csv",
+        "verify/V13-390x844-12-cycle.json",
+        "verify/V13-390x844-12-final/海風展館-巡點交接.json",
+        "verify/V13-320x568-11-phone/海風展館-巡點交接.json",
+        "verify/V13-320x568-12-received-first.png",
+        "verify/V13-320x568-12-received-first.map.json",
+        "verify/V13-320x568-12-received/海風展館-巡點交接.json",
+        "verify/V13-320x568-12-reserve.png",
+        "verify/V13-320x568-12-reserve/海風展館-巡點交接.json",
+        "verify/V13-320x568-12-reserve/海風展館-巡點清單.csv",
+        "verify/V13-320x568-12-cycle.json",
+        "verify/V13-320x568-12-final/海風展館-巡點交接.json",
+        "verify/V13-390x640-11-phone/海風展館-巡點交接.json",
+        "verify/V13-390x640-12-received-first.png",
+        "verify/V13-390x640-12-received-first.map.json",
+        "verify/V13-390x640-12-received/海風展館-巡點交接.json",
+        "verify/V13-390x640-12-reserve.png",
+        "verify/V13-390x640-12-reserve/海風展館-巡點交接.json",
+        "verify/V13-390x640-12-reserve/海風展館-巡點清單.csv",
+        "verify/V13-390x640-12-cycle.json",
+        "verify/V13-390x640-12-final/海風展館-巡點交接.json",
+        "verify/V13-320x480-11-phone/海風展館-巡點交接.json",
+        "verify/V13-320x480-12-received-first.png",
+        "verify/V13-320x480-12-received-first.map.json",
+        "verify/V13-320x480-12-received/海風展館-巡點交接.json",
+        "verify/V13-320x480-12-reserve.png",
+        "verify/V13-320x480-12-reserve/海風展館-巡點交接.json",
+        "verify/V13-320x480-12-reserve/海風展館-巡點清單.csv",
+        "verify/V13-320x480-12-cycle.json",
+        "verify/V13-320x480-12-final/海風展館-巡點交接.json",
+        "verify/V13-comparisons.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V13"
+  },
+  "screenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r24-1440x900-initial.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r24-390x640-initial.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r24-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r24-1440x900-active.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r24-390x640-active.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r24-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T10:47:49.491Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/map-rounds/group-2/visual-first.json",
+      "alias": "V13",
+      "visualOrder": [
+        [
+          "V01"
+        ],
+        [
+          "V12"
+        ],
+        [
+          "V10"
+        ],
+        [
+          "V13"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V12"
+        ],
+        [
+          "V01"
+        ],
+        [
+          "V13"
+        ],
+        [
+          "V10"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V01"
+        ],
+        [
+          "V12"
+        ],
+        [
+          "V13"
+        ],
+        [
+          "V10"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "app.css",
+    "app.js",
+    "floor.svg",
+    "index.html",
+    "vendor/LICENSE",
+    "vendor/images/layers-2x.png",
+    "vendor/images/layers.png",
+    "vendor/images/marker-icon-2x.png",
+    "vendor/images/marker-icon.png",
+    "vendor/images/marker-shadow.png",
+    "vendor/leaflet.css",
+    "vendor/leaflet.js",
+    "zones.svg"
+  ],
+  "source": "candidates/transfer4-r24/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r24/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T12:35:50Z",
+    "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
+  },
+  "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+}

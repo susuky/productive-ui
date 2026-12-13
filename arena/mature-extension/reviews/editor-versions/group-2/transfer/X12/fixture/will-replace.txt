@@ -1,0 +1,56 @@
+- textbox "Markdown"
+- text: "# Other browser Do not replace on Cancel."
+- heading "Other browser" [level=1]
+- paragraph: Do not replace on Cancel.
+- navigation "Markdown editor":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+  - button "Open from Disk"
+  - button "Download"
+  - button "Browser Save"
+  - button "Versions 1"
+  - button "Reading Mode"
+  - button "Share link"
+  - button "Night Mode"
+  - button "Spell Check" [pressed]
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Export JSON"
+    - button "Import JSON"
+    - button "Close versions"
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version"
+    - text: Saved in this browser
+    - status: "1"
+    - 'button "#1 當地原稿 # Preserve local snapshot" [pressed]':
+      - text: "#1"
+      - strong: 當地原稿
+      - text: "# Preserve local snapshot"
+  - region "Compare with current draft":
+    - text: "#1 當地原稿 Compared with current draft"
+    - 'button "Restore #1"'
+    - status: − 1 removed + 3 added
+    - region "Line comparison":
+      - text: 1 −
+      - code:
+        - text: "#"
+        - mark: Preserve local snapshot
+      - text: 1 +
+      - code:
+        - text: "#"
+        - mark: Other browser
+      - text: 2 +
+      - code: ↵
+      - text: 3 +
+      - code: Do not replace on Cancel.
+- dialog "Replace draft and versions?":
+  - heading "Replace draft and versions?" [level=2]
+  - paragraph:
+    - strong: review-fixture.json
+    - text: will replace your draft and 1 version in this browser with the draft and 2 versions from the file. Browser Save stays unchanged.
+  - button "Cancel"
+  - button "Replace"

@@ -1,0 +1,47 @@
+- navigation "Document":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+  - button "Open from Disk"
+  - button "Download"
+  - button "Browser Save"
+  - button "Versions"
+  - button "Reading Mode"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Generate Shareable Link"
+  - button "Night Mode"
+  - button "Spell Check" [pressed]
+- main:
+  - textbox "Markdown"
+  - text: "# Boardwalk 週報 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢"
+  - region "Preview":
+    - heading "Boardwalk 週報" [level=1]
+    - list:
+      - listitem: Tide
+      - listitem: Light
+      - listitem: Buoy
+      - listitem: Tide
+    - paragraph:
+      - strong: 給船長
+      - text: 17:45 🚢
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions"
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version": Save
+    - alert
+    - heading "Compare with draft" [level=3]
+    - group "Compare with draft":
+      - 'button "Compare v1 編輯確認稿・西港社區電子報 # Harbor 港口 - Tide - Rope - Buoy - Tide **給船長** 17:00 🚢"'
+      - 'button "Compare v2 編輯確認稿・西港社區電子報 # Boardwalk 週報 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢" [pressed]'
+    - heading "Draft & all versions" [level=3]
+    - button "Export JSON"
+    - button "Import JSON"
+  - region "Compare with current draft":
+    - heading "v2 · 編輯確認稿・西港社區電子報 → Current draft" [level=3]
+    - status: ✓ Matches current draft
+    - region "v2 · 編輯確認稿・西港社區電子報 → Current draft": "# Boardwalk 週報 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢"

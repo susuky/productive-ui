@@ -1,0 +1,35 @@
+- navigation "Markdown editor":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+    - strong: "#"
+    - text: Markdown Editor
+  - button "Open from Disk": open_in_browser Open
+  - button "Download": file_download Download
+  - button "Browser Save": save Browser Save
+  - button "Versions"
+  - button "Reading Mode": chrome_reader_mode
+  - button "Generate Shareable Link": share
+  - button "Night Mode": invert_colors
+  - button "Spell Check" [pressed]: spellcheck
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions": close
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version"
+    - paragraph: No versions yet. Save a copy of your draft or open a JSON file.
+    - button "Download JSON"
+    - button "Open JSON"
+  - status
+- dialog "Replace draft and versions?":
+  - heading "Replace draft and versions?" [level=2]
+  - paragraph: Replace your current draft and 0 versions with the draft and 2 versions from “review-fixture.json”?
+  - paragraph: Browser Save will stay unchanged.
+  - button "Cancel"
+  - button "Replace draft and versions"
+- textbox "Markdown draft"
+- text: "# New Document"
+- code: "# New Document"

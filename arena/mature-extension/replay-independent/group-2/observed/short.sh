@@ -1,0 +1,1 @@
+for state in restore-first undo-first edited-first name-phone saved-phone reopened closed other-browser/received-first; do montage resume/{X12,X04,X10,X01}/320x480/$state.png -background '#999' -tile 4x1 -geometry +2+2 "phone-${state##*/}.png";done; montage resume/{X12,X04}/320x480/time-first.png -background '#999' -tile 2x1 -geometry +2+2 phone-time.png

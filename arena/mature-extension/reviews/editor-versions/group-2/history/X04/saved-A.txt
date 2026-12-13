@@ -1,0 +1,67 @@
+- navigation "Markdown editor":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+    - strong: "#"
+    - text: Markdown Editor
+  - button "Open from Disk": open_in_browser Open
+  - button "Download": file_download Download
+  - button "Browser Save": save Browser Save
+  - button "Versions"
+  - button "Reading Mode": chrome_reader_mode
+  - button "Generate Shareable Link": share
+  - button "Night Mode": invert_colors
+  - button "Spell Check" [pressed]: spellcheck
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions": close
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version"
+    - text: Compare with draft 1
+    - 'button "Compare #1 編輯確認稿・西港社區電子報 with current draft" [pressed]':
+      - text: "#1"
+      - strong: 編輯確認稿・西港社區電子報
+      - text: "- Tide chevron_right"
+    - button "Download JSON"
+    - button "Open JSON"
+  - region "Compare version with draft":
+    - text: "#1"
+    - strong: 編輯確認稿・西港社區電子報
+    - text: check Matches current draft
+    - region "Line differences":
+      - text: 1 1
+      - code: "# Harbor 港口"
+      - text: 2 2
+      - code
+      - text: 3 3
+      - code: "- Tide"
+      - text: 4 4
+      - code: "- Rope"
+      - text: 5 5
+      - code: "- Buoy"
+      - text: 6 6
+      - code: "- Tide"
+      - text: 7 7
+      - code
+      - text: 8 8
+      - code: "**給船長**"
+      - text: 9 9
+      - code: 17:00 🚢
+      - text: 10 10
+      - code
+    - button "Restore version" [disabled]
+  - status: "Saved version #1 編輯確認稿・西港社區電子報"
+- textbox "Markdown draft"
+- text: "# Harbor 港口 - Tide - Rope - Buoy - Tide **給船長** 17:00 🚢"
+- heading "Harbor 港口" [level=1]
+- list:
+  - listitem: Tide
+  - listitem: Rope
+  - listitem: Buoy
+  - listitem: Tide
+- paragraph:
+  - strong: 給船長
+  - text: 17:00 🚢

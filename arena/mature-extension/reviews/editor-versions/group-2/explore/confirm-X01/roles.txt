@@ -1,0 +1,44 @@
+- navigation "Document":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+  - button "Open from Disk"
+  - button "Download"
+  - button "Browser Save"
+  - button "Versions"
+  - button "Reading Mode"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Generate Shareable Link"
+  - button "Night Mode"
+  - button "Spell Check" [pressed]
+- main:
+  - textbox "Markdown"
+  - text: "# New Document"
+  - region "Preview":
+    - code: "# New Document"
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions"
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version": Save
+    - alert
+    - heading "No versions yet" [level=3]
+    - group "No versions yet"
+    - paragraph: Save a copy of your draft here to compare and restore it later. Browser Save keeps the draft that opens on reload.
+    - heading "Draft & all versions" [level=3]
+    - button "Export JSON"
+    - button "Import JSON"
+  - region "Compare with current draft":
+    - heading "Current draft" [level=3]
+    - status: 1 line
+    - region "Current draft": "# New Document"
+- dialog "Replace draft and versions?":
+  - heading "Replace draft and versions?" [level=2]
+  - paragraph: Your current draft and 0 versions in this browser will be replaced by the draft and 2 versions from “review-fixture.json”. Browser Save will stay unchanged.
+  - alert
+  - button "Cancel"
+  - button "Replace draft & versions"

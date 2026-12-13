@@ -1,0 +1,44 @@
+- banner:
+  - navigation "Editor":
+    - link "Markdown Editor":
+      - /url: https://github.com/jbt/markdown-editor
+    - button "Open from Disk": Open
+    - button "Download"
+    - button "Browser Save"
+    - button "Reading Mode"
+    - button "Generate Shareable Link"
+    - button "Night Mode"
+    - button "Spell Check" [pressed]
+    - button "Versions"
+- textbox "Markdown editor": Unsaved
+- text: "1 # North Quay release 2 3 Friday, 18:00 4 5 ## What changes 6 - The board opens at 17:30. 7 - Volunteers meet by the west door. 8 9 ## Notes 10 Bring a printed list. 11 Keep the previous handoff. 12 13 ```text 14 ## Notes 15 This line is an example, not another section. 16 ``` 17 18 ## Notes 19 Please keep both groups separate.[^1] 20 21 [^1]: Contact Mei for the final headcount. 22 Unsaved"
+- region "Live preview":
+  - heading "North Quay release" [level=1]
+  - paragraph: Friday, 18:00
+  - heading "What changes" [level=2]
+  - list:
+    - listitem: The board opens at 17:30.
+    - listitem: Volunteers meet by the west door.
+  - heading "Notes" [level=2]
+  - paragraph: Bring a printed list. Keep the previous handoff.
+  - code: "## Notes This line is an example, not another section."
+  - heading "Notes" [level=2]
+  - paragraph:
+    - text: Please keep both groups separate.
+    - superscript:
+      - link "[1]":
+        - /url: "#fn1"
+  - separator
+  - list:
+    - listitem:
+      - paragraph:
+        - text: Contact Mei for the final headcount. Unsaved
+        - link "↩":
+          - /url: "#fnref1"
+- status
+- heading "Replace the saved draft?" [level=2]
+- paragraph: Browser Save replaces the draft that opens on reload. Your versions stay unchanged.
+- text: "!"
+- paragraph: Not valid!
+- button "Cancel"
+- button "Yes, overwrite!"

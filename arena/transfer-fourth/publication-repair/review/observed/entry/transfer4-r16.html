@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,follow">
+<script>
+(() => {
+  const prefix = "arena:transfer4-r16:";
+  window.addEventListener('storage', event => {
+    if (!event.isTrusted || event.key === null) return;
+    if (!event.key.startsWith(prefix)) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    Object.defineProperty(event, 'key', {value: event.key.slice(prefix.length), configurable: true});
+  }, true);
+})();
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校正曲線工作台</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="bar">
+      <h1><img src="./mark.svg" alt="" width="35" height="35"><span>校正曲線工作台</span></h1>
+      <button class="quiet" id="rename" title="重新命名分析"><span id="name"></span><i data-icon="pencil"></i></button>
+      <div class="push"></div>
+      <span id="saved" role="status"></span>
+      <div class="history">
+        <button id="undo" class="quiet square" title="復原 (Ctrl + Z)" aria-label="復原上一步"><i data-icon="undo"></i></button>
+        <button id="redo" class="quiet square" title="重做 (Ctrl + Shift + Z)" aria-label="重做"><i data-icon="redo"></i></button>
+      </div>
+      <nav aria-label="工作檔">
+        <button class="quiet" id="new"><i data-icon="plus"></i>新建</button>
+        <button class="quiet" id="open" title="開啟完整分析（JSON）"><i data-icon="folder"></i>開啟<span class="wide">工作檔</span></button>
+        <button class="primary" id="save" title="下載完整分析與原始量測值（JSON）"><i data-icon="save"></i>儲存工作檔</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="standards" aria-labelledby="standards-title">
+      <div class="section-bar">
+        <h2 id="standards-title">標準品</h2><span id="included-count" class="count"></span><div id="excluded-info" hidden><button class="quiet" id="restore"><i data-icon="restore"></i>全部採用</button></div>
+        <div class="push"></div>
+        <button class="quiet" data-import="standards" aria-label="匯入標準品 CSV" title="匯入標準品 CSV"><i data-icon="upload"></i>匯入<span class="wide"> CSV</span></button>
+        <button class="bordered" id="export-standards" aria-label="匯出標準品 CSV" title="匯出標準品 CSV"><i data-icon="download"></i>匯出<span class="wide"> CSV</span></button>
+      </div>
+      <div class="listing">
+        <table>
+          <colgroup><col class="check-col"><col class="id-col"><col><col class="concentration-col"><col class="au-col"><col class="res-col"></colgroup>
+          <thead><tr>
+            <th scope="col" class="check">採用</th>
+            <th scope="col" class="id">ID</th>
+            <th scope="col">名稱</th>
+            <th scope="col" class="number">濃度 <small>mg/L</small></th>
+            <th scope="col" class="number source"><i data-icon="pencil"></i>響應 <small>AU</small></th>
+            <th scope="col" class="number">殘差 <small>AU</small></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty" hidden>
+          <strong>匯入已知濃度與響應值</strong>
+          <code>id,label,concentration,response,included</code>
+          <a href="./samples/standards.csv" download="standards.csv"><i data-icon="download"></i>下載標準品範例</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="fit" aria-labelledby="fit-title">
+      <div class="section-bar">
+        <h2 id="fit-title">線性擬合</h2>
+        <div class="push"></div>
+        <div class="key"><span><b class="dot"></b>採用點</span><span id="excluded-key" hidden><b class="cross">×</b>已排除</span><span><b class="line"></b>擬合線</span></div>
+      </div>
+      <div id="summary">
+        <div class="formula"><span class="eyebrow">校正方程式</span><strong id="equation"></strong></div>
+        <div class="stat"><span class="eyebrow">決定係數 R²</span><strong id="r2"></strong></div>
+      </div>
+      <div id="fit-message" role="status" hidden></div>
+      <div id="plots">
+        <div class="plot-label"><h3>響應 <small>AU</small></h3><span class="tip"><i data-icon="pointer"></i>點選量測點可排除或恢復</span></div>
+        <div id="curve" class="plot"></div>
+        <div class="plot-label residual-heading"><h3>殘差 <small>AU</small></h3><span class="definition">量測值 − 擬合值</span><div class="push"></div><span id="peak"></span></div>
+        <div id="residual" class="plot"></div>
+      </div>
+      <div class="empty no-data" hidden>
+        <svg width="122" height="84" viewBox="0 0 122 84" fill="none" aria-hidden="true">
+          <path stroke="#dbe5f8" stroke-width="1.5" d="M8 8V76H115M9 26H115M9 51H115M39 9V76M72 9V76M104 9V76"/>
+          <path stroke="#4777dc" stroke-width="2.5" stroke-linecap="round" d="M16 70L112 11"/>
+          <g fill="white" stroke-width="2.5" stroke="#4777dc"><circle cx="27" cy="60" r="5"/><circle cx="50" cy="52" r="5"/><circle cx="78" cy="28" r="5"/><circle cx="104" cy="18" r="5"/></g>
+        </svg>
+        <strong>從兩筆以上不同濃度的標準品開始</strong>
+        <button class="primary" data-import="standards"><i data-icon="upload"></i>匯入標準品 CSV</button>
+        <button class="quiet" id="demo">載入示範分析</button>
+      </div>
+    </section>
+
+    <section class="panel" id="unknowns" aria-labelledby="unknown-title">
+      <div class="section-bar">
+        <h2 id="unknown-title">未知樣本</h2><span class="count" id="unknown-count"></span>
+        <div class="push"></div>
+        <button class="quiet" data-import="unknowns" title="匯入未知樣本 CSV" aria-label="匯入未知樣本 CSV"><i data-icon="upload"></i>匯入<span class="wide"> CSV</span></button>
+        <button class="secondary" id="export-results" aria-label="匯出未知樣本結果 CSV"><i data-icon="download"></i>匯出結果<span class="wide"> CSV</span></button>
+      </div>
+      <div class="listing">
+        <table>
+          <colgroup><col class="id-col"><col><col class="au-col"><col class="estimate-col"></colgroup>
+          <thead><tr>
+            <th scope="col" class="id">ID</th>
+            <th scope="col">名稱</th>
+            <th scope="col" class="number source"><i data-icon="pencil"></i>響應 <small>AU</small></th>
+            <th scope="col" class="number">推算濃度 <small>mg/L</small></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty" hidden>
+          <strong>匯入待測樣本的響應值</strong>
+          <code>id,label,response</code>
+          <a href="./samples/unknowns.csv" download="unknowns.csv"><i data-icon="download"></i>下載未知樣本範例</a>
+        </div>
+      </div>
+      <div id="range" hidden></div>
+    </section>
+  </main>
+
+  <input type="file" hidden id="csv-standards" accept=".csv,text/csv">
+  <input type="file" hidden id="csv-unknowns" accept=".csv,text/csv">
+  <input type="file" hidden id="work" accept=".json,application/json">
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="form">
+      <h2 id="dialog-title"></h2>
+      <p id="description"></p>
+      <input type="text" id="analysis-name" aria-label="分析名稱" maxlength="96" autocomplete="off">
+      <div class="actions">
+        <button class="quiet" type="button" id="cancel">取消</button>
+        <button class="primary" id="ok" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <div id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

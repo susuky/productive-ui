@@ -1,0 +1,133 @@
+{
+  "started": "2026-12-13T14:24:37.266Z",
+  "scope": "edit-before",
+  "results": [
+    {
+      "name": "prior",
+      "errors": [],
+      "checks": [
+        {
+          "what": "Browser Save 後另存版本並留下尚未儲存的改稿",
+          "ok": true,
+          "actual": {
+            "draft": "# 晨班設備清單\n\n請交給周小姐  \n九樓倉庫 📦\n臨時修改，尚未存到瀏覽器。\n",
+            "versions": [
+              {
+                "id": "v1",
+                "name": "晨班原稿",
+                "text": "# 晨班設備清單\n\n請交給周小姐  \n九樓倉庫 📦\n"
+              }
+            ]
+          }
+        },
+        {
+          "what": "open-cancel 對話框",
+          "ok": true,
+          "actual": {
+            "title": "Replace draft and versions?",
+            "description": "import-versions.json will replace your draft and 1 version in this browser with the draft and 2 versions from the file.\nBrowser Save stays unchanged."
+          }
+        },
+        {
+          "what": "Open 取消後整包未變",
+          "ok": true
+        },
+        {
+          "what": "import-versions.json 瀏覽器原生拖放到 CodeMirror",
+          "ok": true,
+          "actual": {
+            "trusted": true,
+            "insideEditor": true,
+            "types": [
+              "Files"
+            ],
+            "files": [
+              "import-versions.json"
+            ],
+            "target": "cm-header cm-header-1 cm-spell-error"
+          }
+        },
+        {
+          "what": "drag-cancel 對話框",
+          "ok": true,
+          "actual": {
+            "title": "Replace draft and versions?",
+            "description": "import-versions.json will replace your draft and 1 version in this browser with the draft and 2 versions from the file.\nBrowser Save stays unchanged."
+          }
+        },
+        {
+          "what": "重現取消後檔案文字混入草稿",
+          "ok": true,
+          "actual": {
+            "length": 471,
+            "originalLength": 41,
+            "versionsEqual": true
+          }
+        },
+        {
+          "what": "用 Open 回到未儲存草稿，拒收測試前再次下載",
+          "ok": true
+        },
+        {
+          "what": "duplicate-ids.json 瀏覽器原生拖放到 CodeMirror",
+          "ok": true,
+          "actual": {
+            "trusted": true,
+            "insideEditor": true,
+            "types": [
+              "Files"
+            ],
+            "files": [
+              "duplicate-ids.json"
+            ],
+            "target": "cm-header cm-header-1 cm-spell-error"
+          }
+        },
+        {
+          "what": "invalid 對話框",
+          "ok": true,
+          "actual": {
+            "title": "Invalid versions file",
+            "description": "Two versions have the same ID. Your draft and versions are unchanged."
+          }
+        },
+        {
+          "what": "重現無效檔案文字混入草稿",
+          "ok": true,
+          "actual": {
+            "length": 400,
+            "originalLength": 41,
+            "versionsEqual": true
+          }
+        }
+      ],
+      "start": "2026-12-13T14:24:37.363Z",
+      "url": "http://127.0.0.1:33693/prior/",
+      "downloads": [
+        {
+          "file": "prior-start.json",
+          "suggested": "markdown-versions.json"
+        },
+        {
+          "file": "prior-open-cancel.json",
+          "suggested": "markdown-versions.json"
+        },
+        {
+          "file": "prior-drag-cancel.json",
+          "suggested": "markdown-versions.json"
+        },
+        {
+          "file": "prior-invalid-start.json",
+          "suggested": "markdown-versions.json"
+        },
+        {
+          "file": "prior-invalid.json",
+          "suggested": "markdown-versions.json"
+        }
+      ],
+      "end": "2026-12-13T14:24:40.837Z",
+      "ok": true
+    }
+  ],
+  "browser": "159.0.8154.6"
+}

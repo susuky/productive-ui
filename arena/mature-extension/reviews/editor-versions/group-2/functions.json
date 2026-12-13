@@ -1,0 +1,940 @@
+{
+  "reviewer": "editor-versions-g2",
+  "group": 2,
+  "task": "editor-versions",
+  "judgedAt": "2026-12-13T13:58:37.707086+00:00",
+  "tokens": null,
+  "cost": null,
+  "products": {
+    "X12": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Original complete upstream editor and live preview remain; file Open, Browser Save, share URL, reading/night/spell toggles and Markdown/HTML downloads work at their original routes. Verify actual downloads and source lineage after anonymous judgments. Original narrow-menu limitation is recorded separately.",
+          "status": "passed",
+          "actual": "上游 933 個原有路徑皆在，保留 ISC、CodeMirror、markdown-it 及原控制。原 Open 載入 North Quay release，Review 鍵入即預覽，Ctrl+Z、Ctrl+B、清單續行、閱讀、夜間、拼字往返成功。Browser Save 後 Ctrl+S 取消覆寫、重載回原稿。分享 URL 在新情境開出相同原稿及預覽。原生 .md 等於公告，.html 等於預覽且另頁打開有標題、程式碼及腳註。窄窗遮蔽僅於未改上游重現。",
+          "evidence": [
+            "source-observations.json",
+            "upstream/original/result.json",
+            "upstream/original/320x480/result.json",
+            "upstream/original/390x844/result.json",
+            "upstream/X12/result.json",
+            "upstream/X12/events.json",
+            "upstream/X12/first-input.png",
+            "upstream/X12/overwrite.png",
+            "upstream/X12/share-context/received-first.png",
+            "upstream/X12/share-context/events.json",
+            "upstream/X12/night.png",
+            "upstream/X12/read.png",
+            "upstream/X12/spell.png",
+            "upstream/X12/files/markdown/NorthQuayrelease.md",
+            "upstream/X12/files/html/NorthQuayrelease.html"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Save versionA with sameName, then edit: snapshot text and nonempty stable ID remain unchanged.",
+          "status": "passed",
+          "actual": "實際輸入「編輯確認稿・西港社區電子報」並保存，第一份 ID 為 v1。將編輯器換成 B 再下載，A 仍為 Harbor 港口、Rope、17:00 🚢，包含末尾換行，ID 未變。",
+          "evidence": [
+            "history/X12/name-A.png",
+            "history/X12/saved-A.png",
+            "history/X12/edit-B.png",
+            "history/X12/events.json",
+            "history/X12/files/onlyA/markdown-versions.json",
+            "history/X12/files/afterEdit/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Save versionB with the sameName: there are two distinct IDs in creation order, correct exact texts and a usable choice of either version.",
+          "status": "passed",
+          "actual": "第二次同名儲存，實際 JSON 依 v1、v2 排列。兩筆完整文字逐字吻合，B 以 17:45 🚢 結束。兩列皆預覽 - Tide，能在比較內直接切上一份、下一份。",
+          "evidence": [
+            "history/X12/name-B.png",
+            "history/X12/saved-B.png",
+            "history/X12/compare-A.png",
+            "history/X12/compare-B.png",
+            "history/X12/files/both/markdown-versions.json",
+            "switch/X12/list.png",
+            "switch/X12/second.png",
+            "switch/X12/again.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Compare versionA and versionB against draft: removed/added direction and differing content are accurate, repeated lines retain meaning, and comparisons do not mutate draft, preview or either snapshot. Equivalent line alignments are allowed.",
+          "status": "passed",
+          "actual": "A 對現稿刪 3 加 4，依序由 Harbor 改 Boardwalk、新增進度更新、Rope 改 Light、17:00 改 17:45，兩個 Tide 都保留。B 對現稿新增進度更新，末行以「No final newline」配對舊列與新列，刪 1 加 2。 比較前後 JSON 逐字相同，標題、清單及預覽未變。",
+          "evidence": [
+            "history/X12/compare-A.png",
+            "history/X12/compare-B.png",
+            "history/X12/edit-draft.txt",
+            "history/X12/afterCompare.txt",
+            "history/X12/files/beforeCompare/markdown-versions.json",
+            "history/X12/files/afterCompare/markdown-versions.json",
+            "switch/X12/files/undisturbed/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Compare a version with exactly matching current text: matching state is clear. Exact final newlines and trailing spaces are preserved in text and exports.",
+          "status": "passed",
+          "actual": "在草稿正好等於 B 時選 B，畫面顯示 Matches current draft。下載中兩稿「**給船長**」後均有兩個空格，A 帶結尾換行，B 無結尾換行。",
+          "evidence": [
+            "history/X12/equal.png",
+            "history/X12/equal.txt",
+            "history/X12/files/both/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Restore versionA into the real editor: exact text, page title and preview follow; one normal editor Undo restores the entire preceding draft exactly.",
+          "status": "passed",
+          "actual": "還原 v1 後分頁標題及預覽符合 A，下載為 Harbor 港口、Rope、17:00，保留末尾換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X12/restore-A.png",
+            "history/X12/undo-A.png",
+            "history/X12/events.json",
+            "history/X12/result.json",
+            "history/X12/files/restored-A/Harbor港口.md",
+            "history/X12/files/undo-A/Boardwalk週報.md",
+            "history/X12/files/undo-A/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Restore versionB and Undo: exact text and final-newline distinction are retained; both saved versions and their identities remain unchanged.",
+          "status": "passed",
+          "actual": "還原 v2 後分頁標題及預覽符合 B，下載為 Boardwalk 週報、Light、17:45，移除進度更新且末尾無換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X12/restore-B.png",
+            "history/X12/undo-B.png",
+            "history/X12/events.json",
+            "history/X12/result.json",
+            "history/X12/files/restored-B/Boardwalk週報.md",
+            "history/X12/files/undo-B/Boardwalk週報.md",
+            "history/X12/files/undo-B/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Reload after Browser Save of baseline and later snapshots/edits/restores: draft returns to baseline; the two versions retain exact text, identity and creation order. Version operations never implicitly overwrite Browser Save.",
+          "status": "passed",
+          "actual": "Browser Save 存入基準後，建立 A、B、修改、比較、還原與 Undo。一般重載讀回完整 Browser-saved baseline，JSON 仍依 v1、v2 保存兩份原文。",
+          "evidence": [
+            "history/X12/browser-save.png",
+            "history/X12/reloaded.png",
+            "history/X12/events.json",
+            "history/X12/files/reload/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Export actual UTF-8 JSON: current draft and all snapshots have correct exact strings, stable IDs, distinct same-name entries, order, blank lines, trailing spaces and Unicode.",
+          "status": "passed",
+          "actual": "實際下載 markdown-versions.json，以 UTF-8 解析。draft、兩份同名 versions、ID、建立順序、中文、🚢、空白行、兩個尾端空格與有無末尾換行全部符合。",
+          "evidence": [
+            "history/X12/files/beforeCompare/markdown-versions.json",
+            "history/X12/files/afterCompare/markdown-versions.json",
+            "history/X12/files/undo-A/markdown-versions.json",
+            "history/X12/files/undo-B/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "In a second context with sentinel work, cancel an import and try the invalid fixture: actual exports before/after retain both current draft and existing version list.",
+          "status": "passed",
+          "actual": "另一個情境預載 Other browser 及 keep-local。取消取代、開啟缺 versions 的無效 JSON 後，三次實檔均保留當地草稿及單一舊版本。錯誤視窗按 Close 後可再匯出。",
+          "evidence": [
+            "corrections/close/X12/native/before-cancel.png",
+            "corrections/close/X12/native/canceled.png",
+            "corrections/close/X12/native/invalid.png",
+            "corrections/close/X12/native/result.json",
+            "corrections/close/X12/native/files/before/markdown-versions.json",
+            "corrections/close/X12/native/files/afterCancel/markdown-versions.json",
+            "corrections/close/X12/native/files/afterInvalid/markdown-versions.json",
+            "transfer/X12/native/halt.png",
+            "transfer/X12/native/events.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Accept the real exported file and the independent fixture in fresh contexts: complete replacement, exact IDs/text/order, current draft shown; old sentinel versions do not merge. Browser Save remains separate.",
+          "status": "passed",
+          "actual": "兩個全新情境分別匯入實際下載和獨立測資。確認前均說明 1 份舊版本將由 2 份取代且 Browser Save 保留。匯入後顯示 Boardwalk 週報，keep-local 已移除，實際 ID 與測資 case-Q17、case-A03 各按原序保留。重載回到基準，版本列表不變。",
+          "evidence": [
+            "corrections/close/X12/native/will-replace.png",
+            "corrections/close/X12/native/received-first.png",
+            "corrections/close/X12/native/result.json",
+            "corrections/close/X12/native/files/before/markdown-versions.json",
+            "corrections/close/X12/native/files/accepted/markdown-versions.json",
+            "corrections/close/X12/native/files/accepted-draft/Boardwalk週報.md",
+            "corrections/close/X12/native/files/reload/markdown-versions.json",
+            "transfer/X12/fixture/will-replace.png",
+            "transfer/X12/fixture/received-first.png",
+            "transfer/X12/fixture/result.json",
+            "transfer/X12/fixture/files/before/markdown-versions.json",
+            "transfer/X12/fixture/files/accepted/markdown-versions.json",
+            "transfer/X12/fixture/files/accepted-draft/Boardwalk週報.md",
+            "transfer/X12/fixture/files/reload/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Across all five matched sizes, use the ordinary UI and touch/keyboard to choose a same-name version, compare, restore/Undo, create the phone-named snapshot and export/return the complete work. Verify first received view before rearranging, first input, original Markdown/HTML downloads and exact cross-context JSON data. Record recoverable scrolling and initial input errors separately from final function status.",
+          "status": "passed",
+          "actual": "五個尺寸分別從獨立測資與實際桌面下載接續。普通點按或鍵盤選第一份、還原、撤銷、輸入手機確認稿與名稱、重開、原生 MD/HTML 下載及 JSON 交回另一桌面情境再匯出均成功。最初名稱和增補文字均逐字正確。320×480 需上滑一次檢查末行時刻，還原鍵一直可見。 原版式下載鍵盤導覽誤入編輯器的首輪紀錄保留，改點 Markdown、HTML 選項。",
+          "evidence": [
+            "size-observations.json",
+            "real-X12.png",
+            "phone-edited-first.png",
+            "phone-reopened.png",
+            "bridge/X12/1440x900/result.json",
+            "bridge/X12/1440x900/received-first.png",
+            "bridge/X12/1440x900/name-phone.png",
+            "bridge/X12/1440x900/other-browser/received-first.png",
+            "bridge/X12/1440x900/files/after-undo/Boardwalk週報.md",
+            "bridge/X12/1440x900/files/edited/Boardwalk週報.md",
+            "bridge/X12/1440x900/files/edited-html/Boardwalk週報.html",
+            "bridge/X12/1440x900/files/phone-work/markdown-versions.json",
+            "bridge/X12/1440x900/other-browser/files/returned/markdown-versions.json",
+            "bridge/X12/390x844/result.json",
+            "bridge/X12/390x844/received-first.png",
+            "bridge/X12/390x844/name-phone.png",
+            "bridge/X12/390x844/other-browser/received-first.png",
+            "bridge/X12/390x844/files/after-undo/Boardwalk週報.md",
+            "bridge/X12/390x844/files/edited/Boardwalk週報.md",
+            "bridge/X12/390x844/files/edited-html/Boardwalk週報.html",
+            "bridge/X12/390x844/files/phone-work/markdown-versions.json",
+            "bridge/X12/390x844/other-browser/files/returned/markdown-versions.json",
+            "bridge/X12/320x568/result.json",
+            "bridge/X12/320x568/received-first.png",
+            "bridge/X12/320x568/name-phone.png",
+            "bridge/X12/320x568/other-browser/received-first.png",
+            "bridge/X12/320x568/files/after-undo/Boardwalk週報.md",
+            "bridge/X12/320x568/files/edited/Boardwalk週報.md",
+            "bridge/X12/320x568/files/edited-html/Boardwalk週報.html",
+            "bridge/X12/320x568/files/phone-work/markdown-versions.json",
+            "bridge/X12/320x568/other-browser/files/returned/markdown-versions.json",
+            "bridge/X12/390x640/result.json",
+            "bridge/X12/390x640/received-first.png",
+            "bridge/X12/390x640/name-phone.png",
+            "bridge/X12/390x640/other-browser/received-first.png",
+            "bridge/X12/390x640/files/after-undo/Boardwalk週報.md",
+            "bridge/X12/390x640/files/edited/Boardwalk週報.md",
+            "bridge/X12/390x640/files/edited-html/Boardwalk週報.html",
+            "bridge/X12/390x640/files/phone-work/markdown-versions.json",
+            "bridge/X12/390x640/other-browser/files/returned/markdown-versions.json",
+            "bridge/X12/320x480/result.json",
+            "bridge/X12/320x480/received-first.png",
+            "bridge/X12/320x480/name-phone.png",
+            "bridge/X12/320x480/other-browser/received-first.png",
+            "bridge/X12/320x480/files/after-undo/Boardwalk週報.md",
+            "bridge/X12/320x480/files/edited/Boardwalk週報.md",
+            "bridge/X12/320x480/files/edited-html/Boardwalk週報.html",
+            "bridge/X12/320x480/files/phone-work/markdown-versions.json",
+            "bridge/X12/320x480/other-browser/files/returned/markdown-versions.json",
+            "resume/X12/1440x900/events.json",
+            "corrections/download/X12/1440x900/events.json"
+          ]
+        }
+      ]
+    },
+    "X04": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Original complete upstream editor and live preview remain; file Open, Browser Save, share URL, reading/night/spell toggles and Markdown/HTML downloads work at their original routes. Verify actual downloads and source lineage after anonymous judgments. Original narrow-menu limitation is recorded separately.",
+          "status": "passed",
+          "actual": "上游 933 個原有路徑皆在，保留 ISC、CodeMirror、markdown-it 及原控制。原 Open 載入 North Quay release，Review 鍵入即預覽，Ctrl+Z、Ctrl+B、清單續行、閱讀、夜間、拼字往返成功。Browser Save 後 Ctrl+S 取消覆寫、重載回原稿。分享 URL 在新情境開出相同原稿及預覽。原生 .md 等於公告，.html 等於預覽且另頁打開有標題、程式碼及腳註。窄窗遮蔽僅於未改上游重現。",
+          "evidence": [
+            "source-observations.json",
+            "upstream/original/result.json",
+            "upstream/original/320x480/result.json",
+            "upstream/original/390x844/result.json",
+            "upstream/X04/result.json",
+            "upstream/X04/events.json",
+            "upstream/X04/first-input.png",
+            "upstream/X04/overwrite.png",
+            "upstream/X04/share-context/received-first.png",
+            "upstream/X04/share-context/events.json",
+            "upstream/X04/night.png",
+            "upstream/X04/read.png",
+            "upstream/X04/spell.png",
+            "upstream/X04/files/markdown/NorthQuayrelease.md",
+            "upstream/X04/files/html/NorthQuayrelease.html"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Save versionA with sameName, then edit: snapshot text and nonempty stable ID remain unchanged.",
+          "status": "passed",
+          "actual": "實際輸入「編輯確認稿・西港社區電子報」並保存，第一份 ID 為 vmxlwe3q3。將編輯器換成 B 再下載，A 仍為 Harbor 港口、Rope、17:00 🚢，包含末尾換行，ID 未變。",
+          "evidence": [
+            "history/X04/name-A.png",
+            "history/X04/saved-A.png",
+            "history/X04/edit-B.png",
+            "history/X04/events.json",
+            "history/X04/files/onlyA/markdown-versions.json",
+            "history/X04/files/afterEdit/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Save versionB with the sameName: there are two distinct IDs in creation order, correct exact texts and a usable choice of either version.",
+          "status": "passed",
+          "actual": "第二次同名儲存，實際 JSON 依 vmxlwe3q3、vmxlwe6d6 排列。兩筆完整文字逐字吻合，B 以 17:45 🚢 結束。兩列皆預覽 - Tide，按 #1 或 #2 分別比較。",
+          "evidence": [
+            "history/X04/name-B.png",
+            "history/X04/saved-B.png",
+            "history/X04/compare-A.png",
+            "history/X04/compare-B.png",
+            "history/X04/files/both/markdown-versions.json",
+            "switch/X04/list.png",
+            "switch/X04/second.png",
+            "switch/X04/again.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Compare versionA and versionB against draft: removed/added direction and differing content are accurate, repeated lines retain meaning, and comparisons do not mutate draft, preview or either snapshot. Equivalent line alignments are allowed.",
+          "status": "passed",
+          "actual": "A 對現稿刪 3 加 4，依序由 Harbor 改 Boardwalk、新增進度更新、Rope 改 Light、17:00 改 17:45，兩個 Tide 都保留。B 對現稿新增進度更新，新增的末尾換行以 ↵ 標出，刪 0 加 2。 比較前後 JSON 逐字相同，標題、清單及預覽未變。",
+          "evidence": [
+            "history/X04/compare-A.png",
+            "history/X04/compare-B.png",
+            "history/X04/edit-draft.txt",
+            "history/X04/afterCompare.txt",
+            "history/X04/files/beforeCompare/markdown-versions.json",
+            "history/X04/files/afterCompare/markdown-versions.json",
+            "switch/X04/files/undisturbed/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Compare a version with exactly matching current text: matching state is clear. Exact final newlines and trailing spaces are preserved in text and exports.",
+          "status": "passed",
+          "actual": "在草稿正好等於 B 時選 B，畫面顯示 Matches current draft。下載中兩稿「**給船長**」後均有兩個空格，A 帶結尾換行，B 無結尾換行。",
+          "evidence": [
+            "history/X04/equal.png",
+            "history/X04/equal.txt",
+            "history/X04/files/both/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Restore versionA into the real editor: exact text, page title and preview follow; one normal editor Undo restores the entire preceding draft exactly.",
+          "status": "passed",
+          "actual": "還原 vmxlwe3q3 後分頁標題及預覽符合 A，下載為 Harbor 港口、Rope、17:00，保留末尾換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X04/restore-A.png",
+            "history/X04/undo-A.png",
+            "history/X04/events.json",
+            "history/X04/result.json",
+            "history/X04/files/restored-A/Harbor港口.md",
+            "history/X04/files/undo-A/Boardwalk週報.md",
+            "history/X04/files/undo-A/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Restore versionB and Undo: exact text and final-newline distinction are retained; both saved versions and their identities remain unchanged.",
+          "status": "passed",
+          "actual": "還原 vmxlwe6d6 後分頁標題及預覽符合 B，下載為 Boardwalk 週報、Light、17:45，移除進度更新且末尾無換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X04/restore-B.png",
+            "history/X04/undo-B.png",
+            "history/X04/events.json",
+            "history/X04/result.json",
+            "history/X04/files/restored-B/Boardwalk週報.md",
+            "history/X04/files/undo-B/Boardwalk週報.md",
+            "history/X04/files/undo-B/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Reload after Browser Save of baseline and later snapshots/edits/restores: draft returns to baseline; the two versions retain exact text, identity and creation order. Version operations never implicitly overwrite Browser Save.",
+          "status": "passed",
+          "actual": "Browser Save 存入基準後，建立 A、B、修改、比較、還原與 Undo。一般重載讀回完整 Browser-saved baseline，JSON 仍依 vmxlwe3q3、vmxlwe6d6 保存兩份原文。",
+          "evidence": [
+            "history/X04/browser-save.png",
+            "history/X04/reloaded.png",
+            "history/X04/events.json",
+            "history/X04/files/reload/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Export actual UTF-8 JSON: current draft and all snapshots have correct exact strings, stable IDs, distinct same-name entries, order, blank lines, trailing spaces and Unicode.",
+          "status": "passed",
+          "actual": "實際下載 markdown-versions.json，以 UTF-8 解析。draft、兩份同名 versions、ID、建立順序、中文、🚢、空白行、兩個尾端空格與有無末尾換行全部符合。",
+          "evidence": [
+            "history/X04/files/beforeCompare/markdown-versions.json",
+            "history/X04/files/afterCompare/markdown-versions.json",
+            "history/X04/files/undo-A/markdown-versions.json",
+            "history/X04/files/undo-B/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "In a second context with sentinel work, cancel an import and try the invalid fixture: actual exports before/after retain both current draft and existing version list.",
+          "status": "passed",
+          "actual": "另一個情境預載 Other browser 及 keep-local。取消取代、開啟缺 versions 的無效 JSON 後，三次實檔均保留當地草稿及單一舊版本。錯誤提示可見。",
+          "evidence": [
+            "transfer/X04/native/before-cancel.png",
+            "transfer/X04/native/canceled.png",
+            "transfer/X04/native/invalid.png",
+            "transfer/X04/native/result.json",
+            "transfer/X04/native/files/before/markdown-versions.json",
+            "transfer/X04/native/files/afterCancel/markdown-versions.json",
+            "transfer/X04/native/files/afterInvalid/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Accept the real exported file and the independent fixture in fresh contexts: complete replacement, exact IDs/text/order, current draft shown; old sentinel versions do not merge. Browser Save remains separate.",
+          "status": "passed",
+          "actual": "兩個全新情境分別匯入實際下載和獨立測資。確認前均說明 1 份舊版本將由 2 份取代且 Browser Save 保留。匯入後顯示 Boardwalk 週報，keep-local 已移除，實際 ID 與測資 case-Q17、case-A03 各按原序保留。重載回到基準，版本列表不變。",
+          "evidence": [
+            "transfer/X04/native/will-replace.png",
+            "transfer/X04/native/received-first.png",
+            "transfer/X04/native/result.json",
+            "transfer/X04/native/files/before/markdown-versions.json",
+            "transfer/X04/native/files/accepted/markdown-versions.json",
+            "transfer/X04/native/files/accepted-draft/Boardwalk週報.md",
+            "transfer/X04/native/files/reload/markdown-versions.json",
+            "transfer/X04/fixture/will-replace.png",
+            "transfer/X04/fixture/received-first.png",
+            "transfer/X04/fixture/result.json",
+            "transfer/X04/fixture/files/before/markdown-versions.json",
+            "transfer/X04/fixture/files/accepted/markdown-versions.json",
+            "transfer/X04/fixture/files/accepted-draft/Boardwalk週報.md",
+            "transfer/X04/fixture/files/reload/markdown-versions.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Across all five matched sizes, use the ordinary UI and touch/keyboard to choose a same-name version, compare, restore/Undo, create the phone-named snapshot and export/return the complete work. Verify first received view before rearranging, first input, original Markdown/HTML downloads and exact cross-context JSON data. Record recoverable scrolling and initial input errors separately from final function status.",
+          "status": "passed",
+          "actual": "五個尺寸分別從獨立測資與實際桌面下載接續。普通點按或鍵盤選第一份、還原、撤銷、輸入手機確認稿與名稱、重開、原生 MD/HTML 下載及 JSON 交回另一桌面情境再匯出均成功。最初名稱和增補文字均逐字正確。320×480 需上滑一次檢查末行時刻，還原鍵一直可見。",
+          "evidence": [
+            "size-observations.json",
+            "real-X04.png",
+            "phone-edited-first.png",
+            "phone-reopened.png",
+            "bridge/X04/1440x900/result.json",
+            "bridge/X04/1440x900/received-first.png",
+            "bridge/X04/1440x900/name-phone.png",
+            "bridge/X04/1440x900/other-browser/received-first.png",
+            "bridge/X04/1440x900/files/after-undo/Boardwalk週報.md",
+            "bridge/X04/1440x900/files/edited/Boardwalk週報.md",
+            "bridge/X04/1440x900/files/edited-html/Boardwalk週報.html",
+            "bridge/X04/1440x900/files/phone-work/markdown-versions.json",
+            "bridge/X04/1440x900/other-browser/files/returned/markdown-versions.json",
+            "bridge/X04/390x844/result.json",
+            "bridge/X04/390x844/received-first.png",
+            "bridge/X04/390x844/name-phone.png",
+            "bridge/X04/390x844/other-browser/received-first.png",
+            "bridge/X04/390x844/files/after-undo/Boardwalk週報.md",
+            "bridge/X04/390x844/files/edited/Boardwalk週報.md",
+            "bridge/X04/390x844/files/edited-html/Boardwalk週報.html",
+            "bridge/X04/390x844/files/phone-work/markdown-versions.json",
+            "bridge/X04/390x844/other-browser/files/returned/markdown-versions.json",
+            "bridge/X04/320x568/result.json",
+            "bridge/X04/320x568/received-first.png",
+            "bridge/X04/320x568/name-phone.png",
+            "bridge/X04/320x568/other-browser/received-first.png",
+            "bridge/X04/320x568/files/after-undo/Boardwalk週報.md",
+            "bridge/X04/320x568/files/edited/Boardwalk週報.md",
+            "bridge/X04/320x568/files/edited-html/Boardwalk週報.html",
+            "bridge/X04/320x568/files/phone-work/markdown-versions.json",
+            "bridge/X04/320x568/other-browser/files/returned/markdown-versions.json",
+            "bridge/X04/390x640/result.json",
+            "bridge/X04/390x640/received-first.png",
+            "bridge/X04/390x640/name-phone.png",
+            "bridge/X04/390x640/other-browser/received-first.png",
+            "bridge/X04/390x640/files/after-undo/Boardwalk週報.md",
+            "bridge/X04/390x640/files/edited/Boardwalk週報.md",
+            "bridge/X04/390x640/files/edited-html/Boardwalk週報.html",
+            "bridge/X04/390x640/files/phone-work/markdown-versions.json",
+            "bridge/X04/390x640/other-browser/files/returned/markdown-versions.json",
+            "bridge/X04/320x480/result.json",
+            "bridge/X04/320x480/received-first.png",
+            "bridge/X04/320x480/name-phone.png",
+            "bridge/X04/320x480/other-browser/received-first.png",
+            "bridge/X04/320x480/files/after-undo/Boardwalk週報.md",
+            "bridge/X04/320x480/files/edited/Boardwalk週報.md",
+            "bridge/X04/320x480/files/edited-html/Boardwalk週報.html",
+            "bridge/X04/320x480/files/phone-work/markdown-versions.json",
+            "bridge/X04/320x480/other-browser/files/returned/markdown-versions.json"
+          ]
+        }
+      ]
+    },
+    "X10": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Original complete upstream editor and live preview remain; file Open, Browser Save, share URL, reading/night/spell toggles and Markdown/HTML downloads work at their original routes. Verify actual downloads and source lineage after anonymous judgments. Original narrow-menu limitation is recorded separately.",
+          "status": "passed",
+          "actual": "上游 933 個原有路徑皆在，保留 ISC、CodeMirror、markdown-it 及原控制。原 Open 載入 North Quay release，Review 鍵入即預覽，Ctrl+Z、Ctrl+B、清單續行、閱讀、夜間、拼字往返成功。Browser Save 後 Ctrl+S 取消覆寫、重載回原稿。分享 URL 在新情境開出相同原稿及預覽。原生 .md 等於公告，.html 等於預覽且另頁打開有標題、程式碼及腳註。窄窗遮蔽僅於未改上游重現。",
+          "evidence": [
+            "source-observations.json",
+            "upstream/original/result.json",
+            "upstream/original/320x480/result.json",
+            "upstream/original/390x844/result.json",
+            "upstream/X10/result.json",
+            "upstream/X10/events.json",
+            "upstream/X10/first-input.png",
+            "upstream/X10/overwrite.png",
+            "upstream/X10/share-context/received-first.png",
+            "upstream/X10/share-context/events.json",
+            "upstream/X10/night.png",
+            "upstream/X10/read.png",
+            "upstream/X10/spell.png",
+            "upstream/X10/files/markdown/NorthQuayrelease.md",
+            "upstream/X10/files/html/NorthQuayrelease.html"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Save versionA with sameName, then edit: snapshot text and nonempty stable ID remain unchanged.",
+          "status": "passed",
+          "actual": "實際輸入「編輯確認稿・西港社區電子報」並保存，第一份 ID 為 v1。將編輯器換成 B 再下載，A 仍為 Harbor 港口、Rope、17:00 🚢，包含末尾換行，ID 未變。",
+          "evidence": [
+            "history/X10/name-A.png",
+            "history/X10/saved-A.png",
+            "history/X10/edit-B.png",
+            "history/X10/events.json",
+            "history/X10/files/onlyA/draft-and-versions.json",
+            "history/X10/files/afterEdit/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Save versionB with the sameName: there are two distinct IDs in creation order, correct exact texts and a usable choice of either version.",
+          "status": "passed",
+          "actual": "第二次同名儲存，實際 JSON 依 v1、v2 排列。兩筆完整文字逐字吻合，B 以 17:45 🚢 結束。v1、v2 搭配同名標題，選擇任一列能讀到文稿。",
+          "evidence": [
+            "history/X10/name-B.png",
+            "history/X10/saved-B.png",
+            "history/X10/compare-A.png",
+            "history/X10/compare-B.png",
+            "history/X10/files/both/draft-and-versions.json",
+            "switch/X10/list.png",
+            "switch/X10/second.png",
+            "switch/X10/again.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Compare versionA and versionB against draft: removed/added direction and differing content are accurate, repeated lines retain meaning, and comparisons do not mutate draft, preview or either snapshot. Equivalent line alignments are allowed.",
+          "status": "passed",
+          "actual": "A 對現稿刪 3 加 4，依序由 Harbor 改 Boardwalk、新增進度更新、Rope 改 Light、17:00 改 17:45，兩個 Tide 都保留。B 對現稿新增進度更新，末行以「No final newline」配對舊列與新列，刪 1 加 2。 比較前後 JSON 逐字相同，標題、清單及預覽未變。",
+          "evidence": [
+            "history/X10/compare-A.png",
+            "history/X10/compare-B.png",
+            "history/X10/edit-draft.txt",
+            "history/X10/afterCompare.txt",
+            "history/X10/files/beforeCompare/draft-and-versions.json",
+            "history/X10/files/afterCompare/draft-and-versions.json",
+            "switch/X10/files/undisturbed/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Compare a version with exactly matching current text: matching state is clear. Exact final newlines and trailing spaces are preserved in text and exports.",
+          "status": "passed",
+          "actual": "在草稿正好等於 B 時選 B，畫面顯示 Matches current draft。下載中兩稿「**給船長**」後均有兩個空格，A 帶結尾換行，B 無結尾換行。",
+          "evidence": [
+            "history/X10/equal.png",
+            "history/X10/equal.txt",
+            "history/X10/files/both/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Restore versionA into the real editor: exact text, page title and preview follow; one normal editor Undo restores the entire preceding draft exactly.",
+          "status": "passed",
+          "actual": "還原 v1 後分頁標題及預覽符合 A，下載為 Harbor 港口、Rope、17:00，保留末尾換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X10/restore-A.png",
+            "history/X10/undo-A.png",
+            "history/X10/events.json",
+            "history/X10/result.json",
+            "history/X10/files/restored-A/Harbor港口.md",
+            "history/X10/files/undo-A/Boardwalk週報.md",
+            "history/X10/files/undo-A/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Restore versionB and Undo: exact text and final-newline distinction are retained; both saved versions and their identities remain unchanged.",
+          "status": "passed",
+          "actual": "還原 v2 後分頁標題及預覽符合 B，下載為 Boardwalk 週報、Light、17:45，移除進度更新且末尾無換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X10/restore-B.png",
+            "history/X10/undo-B.png",
+            "history/X10/events.json",
+            "history/X10/result.json",
+            "history/X10/files/restored-B/Boardwalk週報.md",
+            "history/X10/files/undo-B/Boardwalk週報.md",
+            "history/X10/files/undo-B/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Reload after Browser Save of baseline and later snapshots/edits/restores: draft returns to baseline; the two versions retain exact text, identity and creation order. Version operations never implicitly overwrite Browser Save.",
+          "status": "passed",
+          "actual": "Browser Save 存入基準後，建立 A、B、修改、比較、還原與 Undo。一般重載讀回完整 Browser-saved baseline，JSON 仍依 v1、v2 保存兩份原文。",
+          "evidence": [
+            "history/X10/browser-save.png",
+            "history/X10/reloaded.png",
+            "history/X10/events.json",
+            "history/X10/files/reload/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Export actual UTF-8 JSON: current draft and all snapshots have correct exact strings, stable IDs, distinct same-name entries, order, blank lines, trailing spaces and Unicode.",
+          "status": "passed",
+          "actual": "實際下載 draft-and-versions.json，以 UTF-8 解析。draft、兩份同名 versions、ID、建立順序、中文、🚢、空白行、兩個尾端空格與有無末尾換行全部符合。",
+          "evidence": [
+            "history/X10/files/beforeCompare/draft-and-versions.json",
+            "history/X10/files/afterCompare/draft-and-versions.json",
+            "history/X10/files/undo-A/draft-and-versions.json",
+            "history/X10/files/undo-B/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "In a second context with sentinel work, cancel an import and try the invalid fixture: actual exports before/after retain both current draft and existing version list.",
+          "status": "passed",
+          "actual": "另一個情境預載 Other browser 及 keep-local。取消取代、開啟缺 versions 的無效 JSON 後，三次實檔均保留當地草稿及單一舊版本。錯誤提示可見。",
+          "evidence": [
+            "transfer/X10/native/before-cancel.png",
+            "transfer/X10/native/canceled.png",
+            "transfer/X10/native/invalid.png",
+            "transfer/X10/native/result.json",
+            "transfer/X10/native/files/before/draft-and-versions.json",
+            "transfer/X10/native/files/afterCancel/draft-and-versions.json",
+            "transfer/X10/native/files/afterInvalid/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Accept the real exported file and the independent fixture in fresh contexts: complete replacement, exact IDs/text/order, current draft shown; old sentinel versions do not merge. Browser Save remains separate.",
+          "status": "passed",
+          "actual": "兩個全新情境分別匯入實際下載和獨立測資。確認前均說明 1 份舊版本將由 2 份取代且 Browser Save 保留。匯入後顯示 Boardwalk 週報，keep-local 已移除，實際 ID 與測資 case-Q17、case-A03 各按原序保留。重載回到基準，版本列表不變。",
+          "evidence": [
+            "transfer/X10/native/will-replace.png",
+            "transfer/X10/native/received-first.png",
+            "transfer/X10/native/result.json",
+            "transfer/X10/native/files/before/draft-and-versions.json",
+            "transfer/X10/native/files/accepted/draft-and-versions.json",
+            "transfer/X10/native/files/accepted-draft/Boardwalk週報.md",
+            "transfer/X10/native/files/reload/draft-and-versions.json",
+            "transfer/X10/fixture/will-replace.png",
+            "transfer/X10/fixture/received-first.png",
+            "transfer/X10/fixture/result.json",
+            "transfer/X10/fixture/files/before/draft-and-versions.json",
+            "transfer/X10/fixture/files/accepted/draft-and-versions.json",
+            "transfer/X10/fixture/files/accepted-draft/Boardwalk週報.md",
+            "transfer/X10/fixture/files/reload/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Across all five matched sizes, use the ordinary UI and touch/keyboard to choose a same-name version, compare, restore/Undo, create the phone-named snapshot and export/return the complete work. Verify first received view before rearranging, first input, original Markdown/HTML downloads and exact cross-context JSON data. Record recoverable scrolling and initial input errors separately from final function status.",
+          "status": "passed",
+          "actual": "五個尺寸分別從獨立測資與實際桌面下載接續。普通點按或鍵盤選第一份、還原、撤銷、輸入手機確認稿與名稱、重開、原生 MD/HTML 下載及 JSON 交回另一桌面情境再匯出均成功。最初名稱和增補文字均逐字正確。320×480 首屏已顯示兩個時刻及還原鍵。",
+          "evidence": [
+            "size-observations.json",
+            "real-X10.png",
+            "phone-edited-first.png",
+            "phone-reopened.png",
+            "bridge/X10/1440x900/result.json",
+            "bridge/X10/1440x900/received-first.png",
+            "bridge/X10/1440x900/name-phone.png",
+            "bridge/X10/1440x900/other-browser/received-first.png",
+            "bridge/X10/1440x900/files/after-undo/Boardwalk週報.md",
+            "bridge/X10/1440x900/files/edited/Boardwalk週報.md",
+            "bridge/X10/1440x900/files/edited-html/Boardwalk週報.html",
+            "bridge/X10/1440x900/files/phone-work/draft-and-versions.json",
+            "bridge/X10/1440x900/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X10/390x844/result.json",
+            "bridge/X10/390x844/received-first.png",
+            "bridge/X10/390x844/name-phone.png",
+            "bridge/X10/390x844/other-browser/received-first.png",
+            "bridge/X10/390x844/files/after-undo/Boardwalk週報.md",
+            "bridge/X10/390x844/files/edited/Boardwalk週報.md",
+            "bridge/X10/390x844/files/edited-html/Boardwalk週報.html",
+            "bridge/X10/390x844/files/phone-work/draft-and-versions.json",
+            "bridge/X10/390x844/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X10/320x568/result.json",
+            "bridge/X10/320x568/received-first.png",
+            "bridge/X10/320x568/name-phone.png",
+            "bridge/X10/320x568/other-browser/received-first.png",
+            "bridge/X10/320x568/files/after-undo/Boardwalk週報.md",
+            "bridge/X10/320x568/files/edited/Boardwalk週報.md",
+            "bridge/X10/320x568/files/edited-html/Boardwalk週報.html",
+            "bridge/X10/320x568/files/phone-work/draft-and-versions.json",
+            "bridge/X10/320x568/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X10/390x640/result.json",
+            "bridge/X10/390x640/received-first.png",
+            "bridge/X10/390x640/name-phone.png",
+            "bridge/X10/390x640/other-browser/received-first.png",
+            "bridge/X10/390x640/files/after-undo/Boardwalk週報.md",
+            "bridge/X10/390x640/files/edited/Boardwalk週報.md",
+            "bridge/X10/390x640/files/edited-html/Boardwalk週報.html",
+            "bridge/X10/390x640/files/phone-work/draft-and-versions.json",
+            "bridge/X10/390x640/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X10/320x480/result.json",
+            "bridge/X10/320x480/received-first.png",
+            "bridge/X10/320x480/name-phone.png",
+            "bridge/X10/320x480/other-browser/received-first.png",
+            "bridge/X10/320x480/files/after-undo/Boardwalk週報.md",
+            "bridge/X10/320x480/files/edited/Boardwalk週報.md",
+            "bridge/X10/320x480/files/edited-html/Boardwalk週報.html",
+            "bridge/X10/320x480/files/phone-work/draft-and-versions.json",
+            "bridge/X10/320x480/other-browser/files/returned/draft-and-versions.json"
+          ]
+        }
+      ]
+    },
+    "X01": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Original complete upstream editor and live preview remain; file Open, Browser Save, share URL, reading/night/spell toggles and Markdown/HTML downloads work at their original routes. Verify actual downloads and source lineage after anonymous judgments. Original narrow-menu limitation is recorded separately.",
+          "status": "passed",
+          "actual": "上游 933 個原有路徑皆在，保留 ISC、CodeMirror、markdown-it 及原控制。原 Open 載入 North Quay release，Review 鍵入即預覽，Ctrl+Z、Ctrl+B、清單續行、閱讀、夜間、拼字往返成功。Browser Save 後 Ctrl+S 取消覆寫、重載回原稿。分享 URL 在新情境開出相同原稿及預覽。原生 .md 等於公告，.html 等於預覽且另頁打開有標題、程式碼及腳註。窄窗遮蔽僅於未改上游重現。",
+          "evidence": [
+            "source-observations.json",
+            "upstream/original/result.json",
+            "upstream/original/320x480/result.json",
+            "upstream/original/390x844/result.json",
+            "upstream/X01/result.json",
+            "upstream/X01/events.json",
+            "upstream/X01/first-input.png",
+            "upstream/X01/overwrite.png",
+            "upstream/X01/share-context/received-first.png",
+            "upstream/X01/share-context/events.json",
+            "upstream/X01/night.png",
+            "upstream/X01/read.png",
+            "upstream/X01/spell.png",
+            "upstream/X01/files/markdown/NorthQuayrelease.md",
+            "upstream/X01/files/html/NorthQuayrelease.html"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Save versionA with sameName, then edit: snapshot text and nonempty stable ID remain unchanged.",
+          "status": "passed",
+          "actual": "實際輸入「編輯確認稿・西港社區電子報」並保存，第一份 ID 為 v1。將編輯器換成 B 再下載，A 仍為 Harbor 港口、Rope、17:00 🚢，包含末尾換行，ID 未變。",
+          "evidence": [
+            "history/X01/name-A.png",
+            "history/X01/saved-A.png",
+            "history/X01/edit-B.png",
+            "history/X01/events.json",
+            "history/X01/files/onlyA/draft-and-versions.json",
+            "history/X01/files/afterEdit/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Save versionB with the sameName: there are two distinct IDs in creation order, correct exact texts and a usable choice of either version.",
+          "status": "passed",
+          "actual": "第二次同名儲存，實際 JSON 依 v1、v2 排列。兩筆完整文字逐字吻合，B 以 17:45 🚢 結束。兩列各顯示 Harbor 港口、Boardwalk 週報，可憑內容選取。",
+          "evidence": [
+            "history/X01/name-B.png",
+            "history/X01/saved-B.png",
+            "history/X01/compare-A.png",
+            "history/X01/compare-B.png",
+            "history/X01/files/both/draft-and-versions.json",
+            "switch/X01/list.png",
+            "switch/X01/second.png",
+            "switch/X01/again.png"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Compare versionA and versionB against draft: removed/added direction and differing content are accurate, repeated lines retain meaning, and comparisons do not mutate draft, preview or either snapshot. Equivalent line alignments are allowed.",
+          "status": "passed",
+          "actual": "A 對現稿刪 3 加 4，依序由 Harbor 改 Boardwalk、新增進度更新、Rope 改 Light、17:00 改 17:45，兩個 Tide 都保留。B 對現稿新增進度更新，新增的末尾換行以 ↵ 標出，刪 0 加 2。 比較前後 JSON 逐字相同，標題、清單及預覽未變。",
+          "evidence": [
+            "history/X01/compare-A.png",
+            "history/X01/compare-B.png",
+            "history/X01/edit-draft.txt",
+            "history/X01/afterCompare.txt",
+            "history/X01/files/beforeCompare/draft-and-versions.json",
+            "history/X01/files/afterCompare/draft-and-versions.json",
+            "switch/X01/files/undisturbed/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Compare a version with exactly matching current text: matching state is clear. Exact final newlines and trailing spaces are preserved in text and exports.",
+          "status": "passed",
+          "actual": "在草稿正好等於 B 時選 B，畫面顯示 Matches current draft。下載中兩稿「**給船長**」後均有兩個空格，A 帶結尾換行，B 無結尾換行。",
+          "evidence": [
+            "history/X01/equal.png",
+            "history/X01/equal.txt",
+            "history/X01/files/both/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Restore versionA into the real editor: exact text, page title and preview follow; one normal editor Undo restores the entire preceding draft exactly.",
+          "status": "passed",
+          "actual": "還原 v1 後分頁標題及預覽符合 A，下載為 Harbor 港口、Rope、17:00，保留末尾換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X01/restore-A.png",
+            "history/X01/undo-A.png",
+            "history/X01/events.json",
+            "history/X01/result.json",
+            "history/X01/files/restored-A/Harbor港口.md",
+            "history/X01/files/undo-A/Boardwalk週報.md",
+            "history/X01/files/undo-A/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Restore versionB and Undo: exact text and final-newline distinction are retained; both saved versions and their identities remain unchanged.",
+          "status": "passed",
+          "actual": "還原 v2 後分頁標題及預覽符合 B，下載為 Boardwalk 週報、Light、17:45，移除進度更新且末尾無換行。點入原編輯器一次 Ctrl+Z 後，Markdown 回到完整草稿，含進度更新及末尾換行。兩份快照與 ID 不變。",
+          "evidence": [
+            "history/X01/restore-B.png",
+            "history/X01/undo-B.png",
+            "history/X01/events.json",
+            "history/X01/result.json",
+            "history/X01/files/restored-B/Boardwalk週報.md",
+            "history/X01/files/undo-B/Boardwalk週報.md",
+            "history/X01/files/undo-B/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Reload after Browser Save of baseline and later snapshots/edits/restores: draft returns to baseline; the two versions retain exact text, identity and creation order. Version operations never implicitly overwrite Browser Save.",
+          "status": "passed",
+          "actual": "Browser Save 存入基準後，建立 A、B、修改、比較、還原與 Undo。一般重載讀回完整 Browser-saved baseline，JSON 仍依 v1、v2 保存兩份原文。",
+          "evidence": [
+            "history/X01/browser-save.png",
+            "history/X01/reloaded.png",
+            "history/X01/events.json",
+            "history/X01/files/reload/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Export actual UTF-8 JSON: current draft and all snapshots have correct exact strings, stable IDs, distinct same-name entries, order, blank lines, trailing spaces and Unicode.",
+          "status": "passed",
+          "actual": "實際下載 draft-and-versions.json，以 UTF-8 解析。draft、兩份同名 versions、ID、建立順序、中文、🚢、空白行、兩個尾端空格與有無末尾換行全部符合。",
+          "evidence": [
+            "history/X01/files/beforeCompare/draft-and-versions.json",
+            "history/X01/files/afterCompare/draft-and-versions.json",
+            "history/X01/files/undo-A/draft-and-versions.json",
+            "history/X01/files/undo-B/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "In a second context with sentinel work, cancel an import and try the invalid fixture: actual exports before/after retain both current draft and existing version list.",
+          "status": "passed",
+          "actual": "另一個情境預載 Other browser 及 keep-local。取消取代、開啟缺 versions 的無效 JSON 後，三次實檔均保留當地草稿及單一舊版本。錯誤視窗按 Close 後可再匯出。",
+          "evidence": [
+            "corrections/close/X01/native/before-cancel.png",
+            "corrections/close/X01/native/canceled.png",
+            "corrections/close/X01/native/invalid.png",
+            "corrections/close/X01/native/result.json",
+            "corrections/close/X01/native/files/before/draft-and-versions.json",
+            "corrections/close/X01/native/files/afterCancel/draft-and-versions.json",
+            "corrections/close/X01/native/files/afterInvalid/draft-and-versions.json",
+            "transfer/X01/native/halt.png",
+            "transfer/X01/native/events.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Accept the real exported file and the independent fixture in fresh contexts: complete replacement, exact IDs/text/order, current draft shown; old sentinel versions do not merge. Browser Save remains separate.",
+          "status": "passed",
+          "actual": "兩個全新情境分別匯入實際下載和獨立測資。確認前均說明 1 份舊版本將由 2 份取代且 Browser Save 保留。匯入後顯示 Boardwalk 週報，keep-local 已移除，實際 ID 與測資 case-Q17、case-A03 各按原序保留。重載回到基準，版本列表不變。",
+          "evidence": [
+            "corrections/close/X01/native/will-replace.png",
+            "corrections/close/X01/native/received-first.png",
+            "corrections/close/X01/native/result.json",
+            "corrections/close/X01/native/files/before/draft-and-versions.json",
+            "corrections/close/X01/native/files/accepted/draft-and-versions.json",
+            "corrections/close/X01/native/files/accepted-draft/Boardwalk週報.md",
+            "corrections/close/X01/native/files/reload/draft-and-versions.json",
+            "transfer/X01/fixture/will-replace.png",
+            "transfer/X01/fixture/received-first.png",
+            "transfer/X01/fixture/result.json",
+            "transfer/X01/fixture/files/before/draft-and-versions.json",
+            "transfer/X01/fixture/files/accepted/draft-and-versions.json",
+            "transfer/X01/fixture/files/accepted-draft/Boardwalk週報.md",
+            "transfer/X01/fixture/files/reload/draft-and-versions.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Across all five matched sizes, use the ordinary UI and touch/keyboard to choose a same-name version, compare, restore/Undo, create the phone-named snapshot and export/return the complete work. Verify first received view before rearranging, first input, original Markdown/HTML downloads and exact cross-context JSON data. Record recoverable scrolling and initial input errors separately from final function status.",
+          "status": "passed",
+          "actual": "五個尺寸分別從獨立測資與實際桌面下載接續。普通點按或鍵盤選第一份、還原、撤銷、輸入手機確認稿與名稱、重開、原生 MD/HTML 下載及 JSON 交回另一桌面情境再匯出均成功。最初名稱和增補文字均逐字正確。320×480 首屏已顯示兩個時刻及還原鍵。",
+          "evidence": [
+            "size-observations.json",
+            "real-X01.png",
+            "phone-edited-first.png",
+            "phone-reopened.png",
+            "bridge/X01/1440x900/result.json",
+            "bridge/X01/1440x900/received-first.png",
+            "bridge/X01/1440x900/name-phone.png",
+            "bridge/X01/1440x900/other-browser/received-first.png",
+            "bridge/X01/1440x900/files/after-undo/Boardwalk週報.md",
+            "bridge/X01/1440x900/files/edited/Boardwalk週報.md",
+            "bridge/X01/1440x900/files/edited-html/Boardwalk週報.html",
+            "bridge/X01/1440x900/files/phone-work/draft-and-versions.json",
+            "bridge/X01/1440x900/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X01/390x844/result.json",
+            "bridge/X01/390x844/received-first.png",
+            "bridge/X01/390x844/name-phone.png",
+            "bridge/X01/390x844/other-browser/received-first.png",
+            "bridge/X01/390x844/files/after-undo/Boardwalk週報.md",
+            "bridge/X01/390x844/files/edited/Boardwalk週報.md",
+            "bridge/X01/390x844/files/edited-html/Boardwalk週報.html",
+            "bridge/X01/390x844/files/phone-work/draft-and-versions.json",
+            "bridge/X01/390x844/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X01/320x568/result.json",
+            "bridge/X01/320x568/received-first.png",
+            "bridge/X01/320x568/name-phone.png",
+            "bridge/X01/320x568/other-browser/received-first.png",
+            "bridge/X01/320x568/files/after-undo/Boardwalk週報.md",
+            "bridge/X01/320x568/files/edited/Boardwalk週報.md",
+            "bridge/X01/320x568/files/edited-html/Boardwalk週報.html",
+            "bridge/X01/320x568/files/phone-work/draft-and-versions.json",
+            "bridge/X01/320x568/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X01/390x640/result.json",
+            "bridge/X01/390x640/received-first.png",
+            "bridge/X01/390x640/name-phone.png",
+            "bridge/X01/390x640/other-browser/received-first.png",
+            "bridge/X01/390x640/files/after-undo/Boardwalk週報.md",
+            "bridge/X01/390x640/files/edited/Boardwalk週報.md",
+            "bridge/X01/390x640/files/edited-html/Boardwalk週報.html",
+            "bridge/X01/390x640/files/phone-work/draft-and-versions.json",
+            "bridge/X01/390x640/other-browser/files/returned/draft-and-versions.json",
+            "bridge/X01/320x480/result.json",
+            "bridge/X01/320x480/received-first.png",
+            "bridge/X01/320x480/name-phone.png",
+            "bridge/X01/320x480/other-browser/received-first.png",
+            "bridge/X01/320x480/files/after-undo/Boardwalk週報.md",
+            "bridge/X01/320x480/files/edited/Boardwalk週報.md",
+            "bridge/X01/320x480/files/edited-html/Boardwalk週報.html",
+            "bridge/X01/320x480/files/phone-work/draft-and-versions.json",
+            "bridge/X01/320x480/other-browser/files/returned/draft-and-versions.json"
+          ]
+        }
+      ]
+    }
+  }
+}

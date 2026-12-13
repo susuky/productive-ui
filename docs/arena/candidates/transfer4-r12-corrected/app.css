@@ -50,11 +50,12 @@ h1 {display:flex;align-items:center;gap:11px;font-size:22px;letter-spacing:.055e
 #local svg {width:17px;height:17px;color:#99e9ce}
 header button {color:white;padding-inline:14px;border:1px solid #ffffff55;gap:0}
 header button svg {margin-right:7px}
-header button:hover {background:#ffffff1c}
+header button:enabled:hover {background:#ffffff1c}
+header button:disabled,#home:disabled {cursor:progress;filter:grayscale(1)}
 header button:focus-visible {outline-color:#9adffc}
 header .primary {background:var(--amber);color:#13353a;border-color:transparent;margin-left:6px;font-weight:750}
 header .primary svg {stroke-width:2.5}
-header .primary:hover,header .primary[aria-pressed=true]{background:#ffda90}
+header .primary:enabled:hover,header .primary[aria-pressed=true]{background:#ffda90}
 header .primary:focus-visible {outline-color:#00538b}
 main {flex:1;display:grid;grid-template-columns:clamp(332px,27vw,400px) 1fr;min-height:0;overflow:hidden}
 #stage {position:relative;grid-column:2;grid-row:1;min-width:0;isolation:isolate}
@@ -84,7 +85,7 @@ main {flex:1;display:grid;grid-template-columns:clamp(332px,27vw,400px) 1fr;min-
 #map .leaflet-bar a+a {border-left:1px solid var(--rule)}
 #map .leaflet-bar .leaflet-disabled {color:#6b787b}
 #home {position:absolute;left:116px;top:16px;min-height:46px}
-#home:hover {background:#f3f8f6}
+#home:enabled:hover {background:#f3f8f6}
 #map .leaflet-control-layers {padding:0}
 #map .leaflet-control-layers-base {display:flex}
 #map .leaflet-control-layers label {
@@ -102,10 +103,10 @@ main {flex:1;display:grid;grid-template-columns:clamp(332px,27vw,400px) 1fr;min-
 .mapbar {
   position:absolute;z-index:3;bottom:38px;left:50%;transform:translateX(-50%);
   padding:4px;display:flex;align-items:center;gap:4px;
-  width:max-content;max-width:calc(100% - 16px);
+  width:max-content;max-width:calc(100% - 16px);pointer-events:none;
 }
 .mapbar output {padding-inline:10px;font-size:14px;overflow-wrap:anywhere}
-.mapbar button {flex-shrink:0}
+.mapbar button {flex-shrink:0;pointer-events:auto}
 #clearPosition {padding:0}
 #aim,.target {border-radius:50%;border:3px solid white;box-shadow:0 0 0 3px var(--sea);background:#ffc357;pointer-events:none}
 #aim {position:absolute;z-index:1;top:50%;left:50%;width:16px;height:16px;transform:translate(-50%,-50%)}

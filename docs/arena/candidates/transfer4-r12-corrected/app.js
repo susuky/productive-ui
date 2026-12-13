@@ -498,4 +498,5 @@ $('file').onchange=async()=>{
 };
 render();
 reveal(work.selectedId);
+for(const id of ['import','export','add','home']) $(id).disabled=false;
 

@@ -1,0 +1,270 @@
+--- original/app/index.css
++++ X09/index.css
+@@ -4,18 +4,18 @@
+  }
+ 
+  .CodeMirror pre {
+-     line-height: 16px;
++     line-height: 1.55;
+  }
+ 
+  #in {
+      position: fixed;
+-     top: 40px;
++     top: 48px;
+      left: 0;
+      bottom: 0;
+      width: 50%;
+      height: auto;
+      overflow: auto;
+-     font-size: 12px;
++     font-size: 14px;
+      box-shadow: 0px 0px 0px 1px rgba(0, 0, 0, 0.4);
+  }
+ 
+@@ -30,13 +30,13 @@
+  }
+ 
+  .CodeMirror-scroll {
+-     padding: 30px;
++     padding: 18px 40px 30px 18px;
+      box-sizing: border-box;
+  }
+ 
+  #out {
+      position: fixed;
+-     top: 40px;
++     top: 48px;
+      right: 0;
+      left: 50%;
+      bottom: 0;
+@@ -70,7 +70,7 @@
+      margin-top: 0.25em;
+  }
+ 
+- #menu > div {
++ #menu > button:not(#close-menu) {
+      display: inline-block;
+      width: 100px;
+      text-align: center;
+@@ -79,7 +79,7 @@
+      opacity: 0.7;
+  }
+ 
+- #menu > div:hover {
++ #menu > button:not(#close-menu):hover {
+      opacity: 1;
+  }
+ 
+@@ -108,26 +108,6 @@
+      vertical-align: baseline;
+  }
+ 
+-@media screen and (max-width: 1024px) {
+-     #in, #out {
+-        margin: 0;
+-        left: 0;
+-        width: 95%;
+-     }
+-
+-     #in {
+-        z-index: 1000;
+-     }
+-
+-     a#logo {
+-        display: none;
+-     }
+-
+-     .navbutton {
+-        margin-left: 5px !important;
+-     }
+- }
+-
+  .cm-header-1 {
+      font-size: 2em;
+  }
+@@ -166,105 +146,88 @@
+      padding-left: 10px;
+  }
+ 
+- #navbar {
+-     top: 0;
+-     left: 0;
+-     width: 100%;
+-     height: 40px;
+-     margin: 0;
+-     padding: 0;
+-     box-shadow: 0px 2px 10px 3px rgba(0, 0, 0, 0.5);
+-     background-color: #000;
+-     z-index: 10;
+-     position: absolute
+- }
+-
+- #title {
+-     cursor: pointer;
+-     color: #ccc !important;
+-     text-align: left;
+-     font-size: 30px;
+-     margin-top: 3px;
+-     margin-bottom: 3px;
+-     padding-left: 20px;
+-     padding-right: 20px;
+-     margin-right: 10px;
+-     font-weight: 600;
+-     font-family: monospace;
+- }
+-
+- .navbutton {
+-     color: #888;
+-     cursor: pointer;
+-     text-align: left;
+-     font-size: 18px;
+-     margin-top: 5px;
+-     margin-bottom: 3px;
+-     margin-left: 10px;
+-     margin-right: 5px;
+-     padding-top: 2px;
+-     padding-bottom: 0px;
+-     padding-left: 5px;
+-     padding-right: 5px;
+-     border-radius: 7px;
+- }
+-
+- #navcontent {
+-     display: block;
+- }
+-
+- #viewbutton {
+-     display: none;
+- }
+-
+- .right {
+-     display: inline-block;
+-     vertical-align: text-bottom;
+-     position: relative;
+-     float: right;
+- }
+ 
+- .selected {
+-     background-color: #ddd;
+-     color: #444;
+- }
+-
+- .left {
+-     display: inline-block;
+-     vertical-align: text-bottom;
+-     position: relative;
+-     float: left;
+- }
+-
+- .navbutton:hover {
+-     background-color: #777;
+-     color: #222;
+- }
+-
+- .hidden {
+-     display: none !important;
+- }
+-
+- .focused {
+-    display: block;
+-    width:50%;
+-    margin-left: -25%;
+-    padding-left: 0%;
+-    left:0;
+-    border-left: 0 !important;
++ #navbar {
++    position: fixed;
++    inset: 0 0 auto;
++    height: 48px;
++    color: #eee;
++    background: #111;
++    box-shadow: 0 1px 5px #0004;
++    z-index: 10;
++ }
++ #navbar, #menu { font: 14px/1.35 system-ui, sans-serif; }
++ #navcontent, #more-actions, #navbar button, #logo {
++    display: flex;
++    align-items: center;
++ }
++ #navcontent { height: 100%; padding: 0 12px; gap: 3px; }
++ #logo {
++    color: #eee;
++    font: 600 24px/1 monospace;
++    text-decoration: none;
++    margin: 0 22px 0 8px;
++ }
++ #menu button, #navbar button {
++    background: none;
++    font: inherit;
++    color: inherit;
++    border: none;
++    cursor: pointer;
++    padding: 0;
++ }
++ #navbar button {
++    min-width: 40px;
++    min-height: 40px;
++    border-radius: 5px;
++    justify-content: center;
++    color: #ccc;
++ }
++ #navbar button:hover, #menu button:hover { background-color: #393939; color: #fff; }
++ #navbar button.selected { background: #e1e1e1; color: #202020; }
++ #navbar #versions-button { font-weight: 600; padding: 0 12px; gap: 7px; color: #fff; background:#323232; margin-left: 6px; }
++ #navbar #versions-button:hover { background-color:#494949; }
++ #more-actions { gap: 3px; }
++ #more-actions span, #navbar #more-button { display:none; }
++ #close-menu {width:32px; height:32px; font-size:22px !important;}
++ #navbar :focus-visible, #menu button:focus-visible { outline: 2px solid #f8c76c; outline-offset:-2px; }
++ .hidden { display: none !important; }
++ #out.focused { left: 0; padding-inline: max(1rem, calc((100vw - 850px) / 2)); border: 0; }
++ #out { overflow-wrap:anywhere; }
++
++ .cm-s-base16-light span.cm-variable-2 { color: #306682; }
++ .cm-s-base16-light span.cm-comment { color:#874524; }
++ .cm-s-base16-light span.cm-link { color: #804572; }
++ @media(max-width: 855px) {
++    #logo { display: none; }
++    #in, #out { width: auto; left:0; right:0; border:0; }
++    #in:not(.hidden) + #out { visibility:hidden; }
++    #in { font-size: 15px; }
++    .CodeMirror-scroll { padding: 12px 38px 30px 8px; }
++    #navcontent { justify-content: space-between; padding-inline:4px; }
++ }
++ @media(max-width: 500px) {
++    .cm-header-1 { font-size: 1.42em; }
++    .cm-header-2 { font-size: 1.26em; }
++    .cm-header-3, .cm-header-4 { font-size: 1.16em; }
++    .cm-header-5, .cm-header-6 { font-size: 1.08em; }
++    .CodeMirror pre { line-height: 1.4; }
++    #navbar #more-button { display:flex; }
++    #more-actions { display:none; position:absolute; right:5px; top:46px; background:#181818; padding:6px; border-radius:5px; box-shadow:0 6px 22px #0004; }
++    #more-button[aria-expanded=true]+#more-actions { display:block; }
++    #more-actions span { display:block; }
++    #navbar #more-actions button { justify-content:flex-start; gap:12px; padding: 0 12px; width:100%; min-height:44px; }
++    #navcontent { gap:0; }
++    #navbar #versions-button { padding-inline:6px; gap:4px; margin:0; }
++    #navbar .navbutton { flex: 1; min-width: 32px; }
++    #navbar .navbutton i { font-size: 21px; pointer-events:none; }
++    #navbar #versions-button { flex:none; }
++    #navcontent { overflow-x:auto; }
+  }
+-
+-@media screen and (max-width: 1024px) {
+-     .focused {
+-         display: block;
+-         width:100%;
+-         margin-left: 0%;
+-         padding-left: 0%;
+-         left:0;
+-      }
++ @media(max-width:360px) {
++    #versions-button i { display:none; }
+  }
+-
+-body{
++ body{
+      background-color: rgb(40, 40, 40);
+  }
+ 

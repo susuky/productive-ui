@@ -1,0 +1,30 @@
+- textbox
+- text: "# New Document"
+- heading "New Document" [level=1]
+- navigation "Editor":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+  - button "Open from Disk": open_in_browser
+  - button "Download": file_download
+  - button "Browser Save": save
+  - button "Reading Mode": chrome_reader_mode
+  - button "Generate Shareable Link": share
+  - button "Night Mode": invert_colors
+  - button "Spell Check" [pressed]: spellcheck
+  - button "Versions"
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions": close
+  - textbox "Version name"
+  - button "Save version" [disabled]
+  - paragraph: No saved versions yet.
+  - contentinfo:
+    - button "Open JSON"
+    - button "Download JSON"
+- dialog "Replace draft and versions?":
+  - heading "Replace draft and versions?" [level=2]
+  - paragraph: “review-fixture.json” will replace your current draft and all saved versions with the draft and 2 versions in this file. Browser Save will stay unchanged.
+  - contentinfo:
+    - button "Cancel"
+    - button "Replace both"

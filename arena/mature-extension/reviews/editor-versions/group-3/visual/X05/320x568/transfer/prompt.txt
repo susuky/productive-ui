@@ -1,0 +1,29 @@
+- banner:
+  - navigation "Editor":
+    - button "Open from Disk"
+    - button "Browser Save"
+    - button "Download"
+    - button "Reading Mode"
+    - button "More tools"
+    - button "Versions"
+- main:
+  - textbox "Markdown editor"
+  - text: "# New Document"
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Import JSON": Import
+    - button "Export JSON": Export
+    - button "Close versions"
+  - textbox "Version name"
+  - button "Save version"
+  - heading "No saved versions" [level=3]
+  - paragraph: Name a copy to compare it with later edits. Browser Save controls what opens on reload.
+  - status
+- dialog "Replace draft and versions?":
+  - heading "Replace draft and versions?" [level=2]
+  - paragraph: Your current draft and 0 versions will be replaced by the draft and 2 versions from “review-fixture.json”.
+  - paragraph: Browser Save will stay unchanged.
+  - contentinfo:
+    - button "Cancel"
+    - button "Replace"

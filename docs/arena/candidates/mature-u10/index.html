@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="versions.css">
+  </head>
+  <body id="toplevel">
+    <nav id="navbar" aria-label="Editor tools">
+      <div id="navcontent">
+        <a id="logo" href="https://github.com/jbt/markdown-editor" title="View source on GitHub"><span id="title"># Markdown Editor</span></a>
+        <button id="openbutton" title="Open from Disk" aria-label="Open from Disk" onclick="document.getElementById('fileInput').click()"><i class="material-icons" aria-hidden="true">open_in_browser</i></button>
+        <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json">
+        <button id="savebutton" title="Download" aria-label="Download" aria-haspopup="dialog" onclick="showMenu()"><i class="material-icons" aria-hidden="true">file_download</i></button>
+        <button id="browsersavebutton" title="Browser Save (Experimental)" aria-label="Browser Save" onclick="saveInBrowser()"><i class="material-icons" aria-hidden="true">save</i></button>
+        <button id="versionsbutton" title="Versions" aria-haspopup="dialog" aria-controls="versions"><i class="material-icons" aria-hidden="true">history</i>Versions</button>
+        <button id="readbutton" title="Reading Mode" aria-label="Reading Mode" aria-pressed="false" onclick="toggleReadMode(this)"><i class="material-icons" aria-hidden="true">chrome_reader_mode</i></button>
+        <button id="morebutton" title="More tools" aria-label="More tools" aria-expanded="false" aria-controls="options"><i class="material-icons" aria-hidden="true">more_vert</i></button>
+        <div id="options">
+          <button id="sharebutton" title="Generate Shareable Link" aria-label="Generate Shareable Link" onclick="updateHash()"><i class="material-icons" aria-hidden="true">share</i><span>Share link</span></button>
+          <button id="nightbutton" title="Night Mode" aria-label="Night Mode" aria-pressed="false" onclick="toggleNightMode(this)"><i class="material-icons" aria-hidden="true">invert_colors</i><span>Night Mode</span></button>
+          <button id="spellbutton" title="Spell Check" aria-label="Spell Check" aria-pressed="true" class="selected" onclick="toggleSpellCheck(this)"><i class="material-icons" aria-hidden="true">spellcheck</i><span>Spell Check</span></button>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div id="in"><form><textarea id="code" aria-label="Markdown"># New Document</textarea></form></div>
+      <div id="out" class="markdown-body" role="region" aria-label="Live preview"></div>
+    </main>
+    <dialog id="menu" aria-labelledby="download-title">
+      <header><h2 id="download-title">Save As</h2><button id="close-menu" aria-label="Close downloads" class="icon">&times;</button></header>
+      <div class="formats">
+        <button id="saveas-markdown"><svg height="64" width="64" xmlns="http://www.w3.org/2000/svg">
+          <g transform="scale(0.0625)">
+            <path d="M950.154 192H73.846C33.127 192 0 225.12699999999995 0 265.846v492.308C0 798.875 33.127 832 73.846 832h876.308c40.721 0 73.846-33.125 73.846-73.846V265.846C1024 225.12699999999995 990.875 192 950.154 192zM576 703.875L448 704V512l-96 123.077L256 512v192H128V320h128l96 128 96-128 128-0.125V703.875zM767.091 735.875L608 512h96V320h128v192h96L767.091 735.875z" />
+          </g>
+        </svg>Markdown</button>
+        <button id="saveas-html"><svg height="64" width="64" xmlns="http://www.w3.org/2000/svg">
+          <g transform="scale(0.0625) translate(64,0)">
+            <path d="M608 192l-96 96 224 224L512 736l96 96 288-320L608 192zM288 192L0 512l288 320 96-96L160 512l224-224L288 192z" />
+          </g>
+        </svg>HTML</button>
+      </div>
+      <button id="saveas-json"><i class="material-icons" aria-hidden="true">file_download</i>Draft &amp; versions (JSON)</button>
+    </dialog>
+    <dialog id="versions" aria-labelledby="versions-title">
+      <header>
+        <button class="icon" id="back-to-list" aria-label="Back to versions"><i class="material-icons" aria-hidden="true">arrow_back</i></button>
+        <h2 id="versions-title">Versions</h2>
+        <button class="icon" id="close-versions" aria-label="Close versions">&times;</button>
+      </header>
+      <div id="workbench">
+        <section id="library" aria-label="Saved versions">
+          <form id="new-version" novalidate>
+            <label for="version-name">Version name</label>
+            <div class="pair">
+              <input id="version-name" name="version" type="text" placeholder="e.g. Approved" autocomplete="off" required aria-describedby="version-error">
+              <button class="primary">Save version</button>
+            </div>
+            <p id="version-error" class="error" role="alert"></p>
+          </form>
+          <div id="version-list" aria-label="Choose a version to compare" role="group"></div>
+          <p id="empty-list">Save a copy of your draft here before making changes.</p>
+          <footer aria-label="Draft and versions">
+            <input id="json-file" type="file" hidden accept="application/json,.json">
+            <button id="open-json" title="Open draft and versions from JSON"><i class="material-icons" aria-hidden="true">file_upload</i>Open JSON</button>
+            <button id="download-json" title="Download draft and all versions"><i class="material-icons" aria-hidden="true">file_download</i>Download JSON</button>
+          </footer>
+        </section>
+        <section id="comparison" aria-label="Compare with current draft">
+          <div class="compare-head">
+            <div class="selection"><h3 id="selected-name"></h3><p>Compared with current draft</p></div>
+            <button id="restore" class="primary">Restore</button>
+          </div>
+          <div id="counts" role="status"></div>
+          <div id="diff" tabindex="0" role="region" aria-label="Line changes from saved version to current draft"></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="transfer" aria-labelledby="transfer-title" aria-describedby="transfer-message">
+      <h2 id="transfer-title"></h2>
+      <p id="transfer-message"></p>
+      <p id="transfer-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button id="cancel-transfer" autofocus>Cancel</button>
+        <button id="replace" class="primary">Replace draft &amp; versions</button>
+      </div>
+    </dialog>
+    <div id="result" hidden><span role="status"></span><button id="revert">Undo</button><button id="dismiss-result" aria-label="Dismiss" class="icon">&times;</button></div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+    <script src = "lib/sweetalert.min.js"></script>
+    <script src="index.js"></script>
+    <script src="versions.js"></script>
+  </body>
+</html>
