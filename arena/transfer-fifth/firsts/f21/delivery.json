@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-13T16:52:31Z",
+  "endedAt": "2026-12-13T17:07:10Z",
+  "observedWorkingSeconds": 879,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "PASS npm run build --offline in app after the last changes. SVG canvas, React workspace, editor and 12 extensions rebuilt. Existing Vite configuration warnings in output/build-final.log.",
+    "PASS Playwright Chromium from a local HTTP server with browser file input and download. 1280x800 desktop, 390x640 and 320x480 touch. Original Open loaded harbor.svg, two sails selected via Shift or Multi-select, palette created, named, edited, saved and exported. Computed fills changed on both sails only, hull retained, native history grew by one and one Undo and Redo restored each full state. One Save download, reload retained the palette, SVG reopened and JSON imported in fresh contexts. See output/check-final.log and output/*-filled.png.",
+    "PASS Desktop Tab, Enter, arrow keys, Ctrl+Z and Ctrl+Y. Mixed explicit 0.42 and implicit fill opacity round-tripped. Shift stroke, no paint, Save As and drawing rectangles on desktop and touch. Phone validation, multiple palettes, remove color, cancel and switch. See output/extra-final.log.",
+    "PASS Desktop JSON imported at 320px and reapplied to the sun, unchanged sail, same-color repeat added no undo, single undo and redo, invalid colors rejected, duplicate import, deletion and re-export. Touch rectangle and square submenu selection. See output/portable-final.log.",
+    "Earlier failures retained. The original phone canvas was off-center. Recentered on Open. Touch Save As first downloaded twice (output/extra1.log). Bound file actions to click. First rectangle tap hit its corner handle (output/extra3.log). Switched coarse pointers to a second-tap flyout. An early square submenu selection fell through to the canvas (output/portable.log). Delayed menu action until click. All retests passed."
+  ],
+  "interventions": []
+}
