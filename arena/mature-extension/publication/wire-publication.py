@@ -16,6 +16,8 @@ def change(path, pairs):
     target.write_text(content)
 
 change("scripts/arena-run.mjs", [
+    ('mkdir, cp, readdir', 'mkdir, cp, rename, readdir'),
+    (" if(task==='handoff')await cp(join(root,handoffSource),join(candidate,'index.html'));", " if(fixture.matureExtension){\n  await mkdir(join(candidate,'input'));\n  await rename(join(candidate,'app'),join(candidate,'input/app'));\n  await cp(join(candidate,'input/app'),join(candidate,'site'),{recursive:true});\n }\n if(task==='handoff')await cp(join(root,handoffSource),join(candidate,'index.html'));"),
     ("|curve-desk|checkin-desk|map-rounds]", "|curve-desk|checkin-desk|map-rounds|editor-versions]"),
     ("const fourthTransfer=JSON.parse(await readFile(join(root,'arena/transfer-fourth/protocol.json'),'utf8'));",
      "const fourthTransfer=JSON.parse(await readFile(join(root,'arena/transfer-fourth/protocol.json'),'utf8'));\nconst matureExtension=JSON.parse(await readFile(join(root,'arena/mature-extension/protocol.json'),'utf8'));"),
@@ -25,7 +27,7 @@ change("scripts/arena-run.mjs", [
      "if(fixture.transfer||fixture.transferSecond||fixture.transferThird||fixture.transferFourth||fixture.matureExtension){"),
     ("run.budget={seconds:(fixture.transferThird||fixture.transferFourth)?900:600",
      "run.budget={seconds:(fixture.transferThird||fixture.transferFourth||fixture.matureExtension)?900:600"),
-    ("run.entry=fixture.transferFourth&&", "run.entry=fixture.matureExtension?'app/index.html':fixture.transferFourth&&"),
+    ("run.entry=fixture.transferFourth&&", "run.entry=fixture.matureExtension?'site/index.html':fixture.transferFourth&&"),
     ("+(fixture.transferFourth?'\\nFollow arena/transfer-fourth/judging/'",
      "+(fixture.matureExtension?'\\nFollow arena/mature-extension/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transferFourth?'\\nFollow arena/transfer-fourth/judging/'"),
     ("if(command==='evaluate'){\n  if(taskFor(run.task).transferFourth){",

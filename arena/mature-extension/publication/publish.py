@@ -189,7 +189,7 @@ for task in protocol["tasks"]:
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
         f'<title>{e(NAMES[task])} · Productive UI Arena</title><meta name="description" content="{e(DESCRIPTIONS[task])}"><link rel="canonical" href="https://susuky.github.io/productive-ui/arena/task-{task}.html"><meta property="og:title" content="{e(NAMES[task])} · Productive UI Arena"><meta property="og:description" content="{e(DESCRIPTIONS[task])}"><meta property="og:url" content="https://susuky.github.io/productive-ui/arena/task-{task}.html"><link rel="stylesheet" href="arena.css"></head>\n'
         '<body><main class="task-brief"><a href="./?view=results">← Arena results</a>\n'
-        f'<h1>{e(NAMES[task])}</h1><pre lang="zh-Hant">{e(brief)}</pre>\n'
+        f'<h1>{e(NAMES[task])}</h1><pre lang="en">{e(brief)}</pre>\n'
         f'<div class="links"><a href="{WEB}arena/mature-extension/inputs/{task}/TASK.md">Original prompt</a>'
         f'<a href="https://github.com/susuky/productive-ui/tree/main/arena/mature-extension/inputs/{task}">Starting files</a>'
         f'<a href="./?view=conditions&amp;task={task}">Run this task</a></div></main></body></html>\n'
