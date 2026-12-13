@@ -1,0 +1,30 @@
+{
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Ran the supplied GraphvizOnline first under a nested local path in Chromium, blocked external traffic, exercised the original 10-node example, compressed Share fallback and JSON output. On the unchanged phone baseline the CSS width was 980. Screenshots and prototypes are in output/.",
+    "Exercised the new app over loopback HTTP from /product/ with all other origins blocked, en-US DPR 1. Browser-reported CSS viewports matched 1440x900 desktop, 390x640 and 320x480 mobile touch.",
+    "Clicked and tapped duplicate Check labels and Records. Confirmed incoming and outgoing identities, independently edited and cleared multiline notes including Unicode and whitespace, switched between DOT and diagram, preserved manual zoom, changed to circo and reloaded.",
+    "Read the downloaded JSON, compared graph source, selected ID, both notes and engine. Opened review links and native graph-only compressed links in fresh contexts with different viewport sizes. Reopened the downloaded file after the original example and a rejected broken JSON import.",
+    "Read actual SVG, PNG, JSON, xdot, plain, PostScript and raw SVG downloads. SVG output contained original IDs without review attributes or note marks. Exercised ten engine selections, a custom cluster with duplicate labels, quoted names, chained edges, ports and parallel edges, invalid DOT correction, native undo, search, settings, mouse pan and wheel zoom.",
+    "Final three-size workflow replay passed. At 320x480 tapped 4 CSS px inside the west node edge, edited Records, switched to DOT, opened and closed the native settings overlay by touch and returned to an unchanged note.",
+    "Final bundled rendered audit reported no findings on initial and Share surfaces, the 320px menu and Open dialog, and the active view at 200% with root enlarged and fixed. Axe reported zero violations on the tested initial and Share surfaces, and the 320px menu and Open dialog. The inspector scrolls vertically at large text sizes or with multiple neighbors.",
+    "Keyboard replay with focus explicitly returned to Ace after Search and a brief wait after Settings dismissal passed Ctrl+Z, Ctrl+F, Ctrl+comma, Enter, Tab and Space. See output/keys.log. Local Chromium contexts and loopback HTTP listeners close in the test harness."
+  ],
+  "failures": [
+    "First visual pass exposed a dark selected-node label. Adjusted CSS specificity, placeholder and Ace theme contrast, raw checkbox size and double-size node-label width. Retained first screenshots and audit records.",
+    "Initial desktop zoom comparison used literal SVG transform strings and stopped on a roughly 2e-14 px roundoff difference. Replayed with an absolute 0.0001 tolerance for each numeric matrix component.",
+    "Initial keyboard regression immediately focused an SVG node after dismissing native Ace settings. Enter went to Ace. Isolated focus and tab tests passed. Retained first failure in output/native1.log and output/native1-ace.png.",
+    "In the second rapid Ctrl+F, Escape, Ctrl+comma sequence the settings overlay timed out. The later focused replay passed. Immediate shortcuts while Ace transfers focus may be timing-sensitive. Both unsuccessful sequences remain documented in output/.",
+    "At the 320px viewport the bottom of the note area for a node with multiple incoming neighbors may extend into the scrollable inspector. The final touch test filled and recovered the full multiline note."
+  ],
+  "interventions": [],
+  "queueObservation": "No distinct queue-only interval deducted. Tool wait, execution, inspection and elapsed time are included.",
+  "design": "Use DOT names and Graphviz's own JSON endpoints. Distinguish same-label nodes with ID annotations. Color the two directions on the original SVG and link their inspector rows. Preserve the serialized native exports. Keep a review snapshot in the working URL and offer portable JSON plus compressed links.",
+  "startedAt": "2026-12-13T20:47:52Z",
+  "endedAt": "2026-12-13T21:02:40Z",
+  "observedWorkingSeconds": 888
+}

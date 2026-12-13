@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-13T20:24:06.834152656Z",
+  "endedAt": "2026-12-13T20:38:51.075147Z",
+  "observedWorkingSeconds": 884.241,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Rendered two row and grid compositions before and after a scratch in output/ideas.jpg. Chose lanes in rows so that team, swimmer ID and time stay aligned.",
+    "Passed real headless Chromium at nested HTTP path /meet/local/ with requests outside that origin blocked. Observed CSS viewport 1440x900, phone 390x640 and phone 320x480 with en-US, DPR 1 and mobile touch enabled on phones.",
+    "Passed both event orders, partial heat, blank seeds, lane priority, invalid seconds rejection, changed hundredths, independent same-name entries and untouched other event. All entries compared to expected values after correction.",
+    "Passed keyboard editing and focus return, explicit reseeding, cross-heat swap, undo, reload, unchanged save, redo, scratch with former lane, moving into vacancy, restore into different lane, undo. See output/flow3.log.",
+    "Passed fresh 390px client rejection of malformed JSON, retry with actual native JSON download, equality of state including drafts and history, reload and saving the next time. Passed 320px touch move, bottom-row edit, simulated storage failure, retry and reload.",
+    "CSV native download parsed independently. All 20 rows including comma-containing teams, blanks, original times, corrected values and scratch positions matched the source and meet JSON. See output/verify.log.",
+    "Chromium A4 PDF output/print.pdf extracted as two pages. Each event includes two heats. Corrected scratch, former lane, full hundredths and teams are present.",
+    "Final bundled interface audit and axe found zero issues on initial and edit screens at each size. At 200 percent text with root enlarged and fixed the viewport and page widths matched on all three devices. See output/audit3.log."
+  ],
+  "interventions": [],
+  "failures": [
+    "Absolute runner cwd was rejected before the first read. Used a project-relative directory. One oversized CSS command was rejected and split into two writes.",
+    "First accessibility pass found label mismatches and 200 percent phone width overflow. Second pass resolved widths but retained 12 mismatched row labels. Switched to native button text and visually hidden context. Final checks passed. Original failure evidence in output/baseline.log, output/baseline1440.json and output/baseline320zoom.png."
+  ],
+  "interruptions": [
+    "Tool runtime was replaced during testing. Checked existing runner logs and completed a new audit and walkthrough after the final fix."
+  ],
+  "queueNotes": "A queued response was observed, with no separately measurable queue duration. No time was deducted.",
+  "unfinished": []
+}

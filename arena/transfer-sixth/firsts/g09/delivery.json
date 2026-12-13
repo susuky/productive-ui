@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-13T20:16:56Z",
+  "endedAt": "2026-12-13T20:31:39Z",
+  "observedWorkingSeconds": 883,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS Node syntax check for site/review.js.",
+    "PASS Headless Chromium via installed Playwright under /inside/folder/product/ and index.html. CSS viewports 1440x900 desktop, 390x640 and 320x480 isMobile/hasTouch, en-US, DPR 1. Browser and temporary HTTP server closed by each run. Final runs observed zero outside requests or page errors.",
+    "PASS output/submitted-review.log at all three sizes: direct incoming/outgoing navigation, duplicate label taps, independent multiline Unicode notes, zoom and view switching, engine change, original example, Save review JSON, reload, new-context file import and compressed Share link restore of DOT, notes, engine and selected node.",
+    "PASS output/submitted-native.log at all three sizes: cursor retained, native Undo and Redo, search, Ace settings including theme change, raw SVG, actual PNG, SVG, JSON, xdot, plain and PS downloads, missing position errors and recovery.",
+    "PASS output/submitted-edges.log: keyboard activation, raw query, subgraph connections, quoted identifiers, duplicate labels, self-loop, branches, renaming and invalid DOT recovery. All 10 engines exercised, including nop and nop2 with positioned nodes. Mouse pan, fit, touch pan and pinch on both phones.",
+    "PASS output/smoke.log: same-origin URL, legacy hash, explicit index, hidden diagram during DOT edit, updated edges and persistent note. Screenshots in output/home-*.png, output/edited-*.png and output/submitted-*.png."
+  ],
+  "failures": [
+    "Initial absolute harness cwd rejected. First successful workspace read and runner UTC used a project-relative cwd. Two Node module probes did not expose browser Viz. Inspected its UMD exports and used browser scripts in the product.",
+    "output/review1.log asserted Copied before async clipboard resolution. Waited for completion in review2 and final checks.",
+    "output/native1.log exposed missing nop2 position handling. Graphviz reports success alongside a positioning error. Added a visible error and checked valid positioned inputs. output/edges3.log caught overbroad rejection of a successful sfdp render, narrowed the condition and retested.",
+    "output/native2.log assumed one Ace undo group for individually typed words and punctuation. Used a single insert for deterministic native undo and redo checks.",
+    "output/edges1.log showed clicks passing through unfilled nodes. Fixed SVG hit testing. Subsequent custom-graph checks passed."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "notes": [
+    "Original entry retained as site/original.html alongside original source, full Ace, assets and licenses. Review entry uses local compressed Share with separate review state, local autosave, explicit review file import/export and same-origin URL loading. No external short links."
+  ]
+}

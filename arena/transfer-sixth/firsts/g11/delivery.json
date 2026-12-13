@@ -1,0 +1,96 @@
+{
+  "startedAt": "2026-12-13T20:32:15.192604762Z",
+  "endedAt": "2026-12-13T20:47:05.256Z",
+  "observedWorkingSeconds": 890.064,
+  "observedQueueSeconds": 0,
+  "queueNote": "Some ll1 responses initially showed queued. No measured interval between queue entry and execution start was available. No latency was deducted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "locale": "en-US",
+      "dpr": 1,
+      "touch": false,
+      "isMobile": false,
+      "result": "passed",
+      "evidence": "output/final-checks-1440.json",
+      "precision": "output/precision-1440.json",
+      "precisionCases": 10,
+      "browserErrors": [],
+      "pdfMediaBox": [
+        0,
+        0,
+        594.95996,
+        841.91998
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "locale": "en-US",
+      "dpr": 1,
+      "touch": true,
+      "isMobile": true,
+      "result": "passed",
+      "evidence": "output/final-checks-390.json",
+      "precision": "output/precision-390.json",
+      "precisionCases": 9,
+      "browserErrors": [],
+      "pdfMediaBox": [
+        0,
+        0,
+        594.95996,
+        841.91998
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        480
+      ],
+      "locale": "en-US",
+      "dpr": 1,
+      "touch": true,
+      "isMobile": true,
+      "result": "passed",
+      "evidence": "output/final-checks-320.json",
+      "precision": "output/precision-320.json",
+      "precisionCases": 9,
+      "browserErrors": [],
+      "pdfMediaBox": [
+        0,
+        0,
+        594.95996,
+        841.91998
+      ]
+    }
+  ],
+  "coverage": [
+    "Installed headless Chromium, nested HTTP path, same-origin runtime. Keyboard navigation, mouse and genuine touch drags. Width and height checks including dirty state, zoom and fit, sticker picker, overlap navigation, undo, 2 mm spacing, movement, resize, angle, text, date.",
+    "Legacy paperform:path storage, duplicate IDs across pages, old version 1 projects, invalid import, undo import, reload, fresh browser JSON selection round trip.",
+    "Standalone SVG A4 size and viewBox, transforms, artwork DOM equality. Print action intercepted to check beforeprint output, actual Chromium single-page A4 PDF generated.",
+    "0.01 mm rotated separation and overlap, exact edge contact, margin, impossible fit, coincident labels, desktop undo limit."
+  ],
+  "firstFailures": [
+    "The shell PATH lookup for chromium returned 1. Chromium launched through the installed Playwright package.",
+    "On first 320 x 480 edit the unsaved dot expanded the CSS viewport to 325 x 488. The page now uses a shrinkable grid track.",
+    "On the first 390 x 640 drag, x ended at 28 rather than 32. A pointerup handler alone did not fix it. Event traces revealed pointercancel. Applied touch-action to the SVG surface and handled zoom panning on blank paper. Both touch sizes then reached 32 at two speeds."
+  ],
+  "interruptions": [
+    "One orchestration runtime reset cleared temporary in-memory bindings. Reconnected to the same task and checked existing files before continuing."
+  ],
+  "interventions": [],
+  "unfinished": [],
+  "designNotes": [
+    "Gaps below 2 mm are advisory. Touching edges remain valid. Move clear seeks a 2 mm gap then accepts a tighter legal placement without resizing. Its half-millimetre row search can miss a very narrow opening.",
+    "The portable version 1 object has an optional selection with page and sticker IDs. Save commits artwork. Navigation updates the saved selection separately."
+  ]
+}

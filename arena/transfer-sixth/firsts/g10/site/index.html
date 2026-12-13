@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082f52">
+<title>Heat Sheet · Riverside Club Meet</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./mark.svg">
+<script defer src="./source.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div id="workspace">
+<header>
+ <div class="bar wrap">
+  <div class="brand"><img src="./mark.svg" alt="" width="38" height="38">Heat Sheet</div>
+  <div class="files">
+   <button type="button" data-act="open" aria-label="Open meet" title="Open meet" data-icon="folder"><span>Open meet</span></button>
+   <button type="button" data-act="export" aria-label="Export meet" title="Export meet" data-icon="download"><span>Export</span></button>
+   <button type="button" data-act="print" aria-label="Print heat sheets" title="Print heat sheets" data-icon="print"><span>Print heat sheets</span></button>
+  </div>
+ </div>
+ <div class="banner wrap">
+  <div class="eventTitle">
+   <h1 id="meet"></h1>
+   <div class="date" data-icon="calendar"><time id="date"></time><span class="lanes">6 lanes</span></div>
+  </div>
+  <img src="./pool.svg" class="pool" alt="">
+  <nav id="events" aria-label="Events"></nav>
+ </div>
+</header>
+<main class="wrap">
+ <div id="toolwrap">
+  <div id="tools">
+   <div class="group" role="group" aria-label="View">
+    <button type="button" data-act="heats" data-icon="heats" aria-pressed="true">Heats</button>
+    <button type="button" data-act="entries" data-icon="entries" aria-pressed="false">Entries</button>
+   </div>
+   <div class="actions">
+    <span id="save" data-icon="saved"><span>Saved locally</span></span>
+    <button data-act="undo" class="icon" type="button" data-icon="undo" aria-label="Undo" disabled></button>
+    <button data-act="redo" class="icon" type="button" data-icon="redo" aria-label="Redo" disabled></button>
+    <button data-act="reseed" type="button" data-icon="reseed">Reseed</button>
+   </div>
+  </div>
+  <div id="movePanel" hidden></div>
+  <div id="failure" role="alert" hidden></div>
+ </div>
+ <div id="notice" role="status" aria-live="polite"></div>
+ <div id="board"></div>
+</main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="print" hidden></div>
+</body>
+</html>

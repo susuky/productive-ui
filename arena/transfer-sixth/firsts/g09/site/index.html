@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Graphviz Online · Graph review</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="review.css">
+</head>
+<body data-view="split">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<path id="i-folder" d="M3 9V5q0-1 1-1h5l2 3h8q1 0 1 1v2M3 20 1.8 10h20.4L20 20z"/>
+<path id="i-save" d="M4 3h12l5 5v12q0 1-1 1H4q-1 0-1-1V4q0-1 1-1zM8 3v6h7V3M7 21v-7h10v7"/>
+<path id="i-share" d="M8 12 16 8M8 13l8 4M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>
+<path id="i-down" d="m6 9 6 6 6-6"/>
+<path id="i-code" d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/>
+<path id="i-split" d="M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1zM12 4v16"/>
+<path id="i-graph" d="M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4m-7 4v-4h14v4"/>
+<path id="i-find" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/>
+<path id="i-undo" d="m8 4-6 6 6 6m-5-6h10q8 0 8 9"/>
+<path id="i-settings" d="M3 6h5m4 0h9M3 18h9m4 0h5M3 12h12m4 0h2M12 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m7 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0m-3 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/>
+<path id="i-download" d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/>
+<path id="i-plus" d="M5 12h14M12 5v14"/>
+<path id="i-minus" d="M5 12h14"/>
+<path id="i-fit" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+<path id="i-note" d="M4 3h16v12l-6 6H4zM14 21v-6h6M8 8h8m-8 4h3"/>
+<path id="i-in" d="M4 4l15 15m0-11v11H8"/>
+<path id="i-out" d="M4 20 19 5m-11 0h11v11"/>
+<path id="i-close" d="M5 5l14 14M5 19 19 5"/>
+<path id="i-check" d="m3 12 6 6L21 5"/>
+<path id="i-copy" d="M9 9h12v12H9zM6 15H3V3h12v3"/>
+</defs></svg>
+<header>
+  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#5141d5"/><path d="M9 10h7l9 14M9 24h7l9-14" fill="none" stroke="white" stroke-width="2.4"/><g fill="white"><circle cx="9" cy="10" r="3.3"/><circle cx="9" cy="24" r="3.3"/><circle cx="25" cy="10" r="3.3"/><circle cx="25" cy="24" r="3.3"/></g></svg><span>Graphviz <b>Online</b></span></div>
+  <button id="open" title="Open review or example" aria-label="Open review or example" data-icon="folder">Open<svg class="arrow"><use href="#i-down"/></svg></button>
+  <nav id="views" aria-label="Workspace">
+    <button data-mode="diagram" data-icon="graph">Diagram</button>
+    <button data-mode="split" data-icon="split" id="toggle-btn">Split</button>
+    <button data-mode="dot" data-icon="code">DOT</button>
+  </nav>
+  <button id="save" class="border" data-icon="save" title="Save review file">Save<span> review</span></button>
+  <button id="share" class="primary" data-icon="share">Share</button>
+</header>
+<main>
+<section id="editor-pane" aria-label="DOT editor">
+ <div class="editorbar">
+  <span data-icon="code" id="filename">dependencies.dot</span>
+  <button id="undo" title="Undo" aria-label="Undo" data-icon="undo"></button>
+  <button id="redo" title="Redo" aria-label="Redo" data-icon="undo"></button>
+  <button id="search" title="Find in DOT" aria-label="Find in DOT" data-icon="find"></button>
+  <button id="settings" title="Editor settings" aria-label="Editor settings" data-icon="settings"></button>
+ </div>
+ <div id="editor"></div>
+ <div class="editorfoot"><span id="line"></span><span id="edit-status" role="status"></span></div>
+</section>
+<div id="splitter" role="separator" aria-label="Adjust editor width" aria-orientation="vertical" tabindex="0"></div>
+<section id="review-pane" aria-label="Graph review">
+  <div id="options">
+    <label id="engine">Engine<select aria-label="Engine">
+      <option>circo</option><option selected>dot</option><option>fdp</option><option>nop</option><option>nop2</option><option>neato</option><option>sfdp</option><option>twopi</option><option>osage</option><option>patchwork</option>
+    </select></label>
+    <button id="export" data-icon="download" aria-label="Export graph" title="Export graph" aria-expanded="false">Export</button>
+    <div id="exports">
+      <label id="format">Format<select aria-label="Format">
+        <option selected>svg</option><option>png</option><option>json</option><option>xdot</option><option>plain</option><option>ps</option>
+      </select></label>
+      <label id="raw"><input type="checkbox">Show raw output</label>
+      <a id="download" data-icon="download">Download</a>
+    </div>
+  </div>
+  <div id="canvas">
+    <div id="review"></div>
+    <pre id="text" hidden></pre>
+    <div id="error" role="alert" hidden></div>
+    <div class="canvasfoot">
+     <span id="counts"></span>
+     <div id="zoom">
+       <button id="minus" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+       <button id="scale" title="Reset zoom">100%</button>
+       <button id="plus" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+       <button id="fit" data-icon="fit" aria-label="Fit graph" title="Fit graph"></button>
+     </div>
+     <button id="back" data-icon="graph" hidden>Diagram</button>
+    </div>
+  </div>
+  <aside aria-label="Node review">
+    <div class="inspect">
+      <div class="nodehead">
+        <label class="picker" title="Select a node">
+          <strong id="label"></strong><code id="identity"></code>
+          <svg class="arrow"><use href="#i-down"/></svg><select id="nodes" aria-label="Selected node"></select>
+        </label>
+        <button id="previous" aria-label="Previous node" title="Previous node" data-icon="down"></button>
+        <button id="next" aria-label="Next node" title="Next node" data-icon="down"></button>
+      </div>
+      <div class="links">
+        <section><h3 data-icon="in">Incoming <span id="in-count"></span></h3><div id="incoming"></div></section>
+        <section><h3 data-icon="out">Outgoing <span id="out-count"></span></h3><div id="outgoing"></div></section>
+      </div>
+    </div>
+    <div class="writing">
+      <div class="notehead"><label for="note" data-icon="note">Node note</label><span id="saved" role="status"></span></div>
+      <textarea id="note" placeholder="Write a note for this node…" spellcheck="true"></textarea>
+    </div>
+  </aside>
+</section>
+</main>
+<dialog id="open-dialog">
+  <div class="dialoghead"><h2>Open graph</h2><button data-close aria-label="Close" data-icon="close"></button></div>
+  <button class="primary wide" id="choose" data-icon="folder">Open review or DOT file</button>
+  <input id="file" type="file" hidden accept=".json,.dot,.gv,.txt">
+  <h3>Examples</h3>
+  <button class="wide border" id="dependencies" data-icon="graph">Dependencies</button>
+  <button class="wide border" id="original" data-icon="graph">Original Graphviz example</button>
+  <p id="file-error" role="alert"></p>
+  <a id="github-link" href="https://github.com/dreampuf/GraphvizOnline" target="_blank" rel="noopener">GraphvizOnline on GitHub ↗</a>
+</dialog>
+<dialog id="share-dialog">
+  <div class="dialoghead"><h2>Share review</h2><button data-close aria-label="Close" data-icon="close"></button></div>
+  <p>Anyone with this link can open a copy of the graph, notes, layout engine and selected node.</p>
+  <input id="shareurl" aria-label="Review link" readonly>
+  <button class="primary wide" data-icon="copy" id="copy">Copy link</button>
+</dialog>
+<div id="status" role="status"></div>
+<script src="ace/ace.js"></script>
+<script src="ace/ext-settings_menu.js"></script>
+<script src="ace/ext-searchbox.js"></script>
+<script src="lz-string.min.js"></script>
+<script src="viz-global.js"></script>
+<script src="svg-pan-zoom.min.js"></script>
+<script src="hammer.min.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

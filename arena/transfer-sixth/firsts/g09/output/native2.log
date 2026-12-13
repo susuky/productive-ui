@@ -1,0 +1,89 @@
+Start 2026-12-13T20:26:25.713Z http://127.0.0.1:40425/inside/folder/product/
+CSS viewport {
+  width: 1440,
+  height: 900,
+  w: 1440,
+  h: 900,
+  dpr: 1,
+  lang: 'en-US',
+  touch: 0
+}
+Downloaded png 18290
+Downloaded json 11375
+Downloaded xdot 3519
+Downloaded plain 874
+Downloaded ps 9738
+Downloaded svg 4353
+Expected DOT syntax error syntax error in line 1 near ';'
+PASS 1440 native Ace cursor, keyboard, undo, redo, search and settings, native formats, error recovery
+CSS viewport {
+  width: 390,
+  height: 640,
+  w: 390,
+  h: 640,
+  dpr: 1,
+  lang: 'en-US',
+  touch: 1
+}
+Downloaded png 18290
+Downloaded json 11375
+Downloaded xdot 3519
+Downloaded plain 874
+Downloaded ps 9738
+Downloaded svg 4353
+Expected DOT syntax error syntax error in line 1 near ';'
+PASS 390 native Ace cursor, keyboard, undo, redo, search and settings, native formats, error recovery
+CSS viewport {
+  width: 320,
+  height: 480,
+  w: 320,
+  h: 480,
+  dpr: 1,
+  lang: 'en-US',
+  touch: 1
+}
+FAIL AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+... Skipped lines
+
+  'digraph review {\n' +
+    '  graph [rankdir=LR, bgcolor="#f7f8fb"];\n' +
+    '  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];\n' +
+    '  intake [label="Intake"];\n' +
+    '  check_east [label="Check"];\n' +
+...
+    '  records -> publish;\n' +
++   '}\n' +
++   ' //'
+-   '}\n'
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g09/output/native2.cjs:17:10
+    at async main (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g09/output/runner.cjs:46:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'digraph review {\n' +
+    '  graph [rankdir=LR, bgcolor="#f7f8fb"];\n' +
+    '  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];\n' +
+    '  intake [label="Intake"];\n' +
+    '  check_east [label="Check"];\n' +
+    '  check_west [label="Check"];\n' +
+    '  records [label="Records"];\n' +
+    '  publish [label="Publish"];\n' +
+    '  intake -> check_east;\n' +
+    '  intake -> check_west;\n' +
+    '...',
+  expected: 'digraph review {\n' +
+    '  graph [rankdir=LR, bgcolor="#f7f8fb"];\n' +
+    '  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];\n' +
+    '  intake [label="Intake"];\n' +
+    '  check_east [label="Check"];\n' +
+    '  check_west [label="Check"];\n' +
+    '  records [label="Records"];\n' +
+    '  publish [label="Publish"];\n' +
+    '  intake -> check_east;\n' +
+    '  intake -> check_west;\n' +
+    '...',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+End 2026-12-13T20:26:34.942Z
