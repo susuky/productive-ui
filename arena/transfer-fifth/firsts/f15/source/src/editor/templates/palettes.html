@@ -1,0 +1,67 @@
+<button class="palette_expand_btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="palette_popup">
+  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <rect x="0" y="0" width="7" height="7" rx="1.5"/><rect x="9" y="0" width="7" height="7" rx="1.5"/>
+    <rect x="0" y="9" width="7" height="7" rx="1.5"/><rect x="9" y="9" width="7" height="7" rx="1.5" fill="white"/>
+  </svg>
+  Palettes
+</button>
+<div id="js-se-palette" role="toolbar" aria-label="Palette colors"></div>
+<dialog id="palette_popup" aria-labelledby="heading">
+  <header class="bar">
+    <h2 id="heading">Palettes</h2>
+    <div class="bar" id="library-tools">
+      <button id="import" title="Import palette from JSON">Import</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="new" class="primary" title="Create a new palette">+&nbsp;New</button>
+      <button class="icon" id="close" aria-label="Close palettes" title="Close">
+        <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+  </header>
+  <section id="library">
+    <div id="palette-picker" class="bar">
+      <select id="palette-select" aria-label="Active palette" autofocus></select>
+      <button id="edit">Edit</button>
+      <button id="export" title="Export palette as JSON">Export</button>
+    </div>
+    <div id="fill-target"></div>
+    <div id="swatches" role="group" aria-labelledby="fill-target"></div>
+  </section>
+  <form id="editor" hidden novalidate>
+    <div id="fields">
+      <label for="palette-name">Palette name</label>
+      <input id="palette-name" autocomplete="off" placeholder="Name your palette" required>
+      <strong>Colors</strong>
+      <div id="rows"></div>
+      <button type="button" id="add">+&nbsp;Add color</button>
+    </div>
+    <footer id="actions" class="bar">
+      <button type="button" id="remove" class="danger">Delete</button>
+      <button type="button" id="cancel">Cancel</button>
+      <button class="primary" type="submit" id="save">Save palette</button>
+    </footer>
+  </form>
+  <section id="confirmation" hidden>
+    <p></p>
+    <div class="bar">
+      <button id="back">Cancel</button>
+      <button id="delete">Delete palette</button>
+    </div>
+  </section>
+  <div id="error" role="alert"></div>
+</dialog>
+<template id="color-template">
+  <div class="bar color-row">
+    <input type="color">
+    <input class="hex" autocomplete="off" spellcheck="false" placeholder="#RRGGBB">
+    <button type="button" class="icon up" title="Move up">
+      <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 13l6-6 6 6"/></svg>
+    </button>
+    <button type="button" class="icon down" title="Move down">
+      <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>
+    </button>
+    <button type="button" class="icon danger remove" title="Remove color">
+      <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M2 5h16M7 5V2h6v3M4 5l1 13h10l1-13M8 8v7m4-7v7"/></svg>
+    </button>
+  </div>
+</template>

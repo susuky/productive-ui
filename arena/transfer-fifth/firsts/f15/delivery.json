@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-13T16:21:59Z",
+  "endedAt": "2026-12-13T16:35:55Z",
+  "observedWorkingSeconds": 836,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "PASS. Rebuilt all workspaces and editor using npm run build --offline. Found the browser-fs-access static runtime. Standard passed on edited JS. See output/build3.log, output/lint-final.log.",
+    "PASS. Chromium desktop 1280x800, touch 390x640 and 320x480. Opened harbor.svg through Open, selected both sails without resizing workspace, created and edited ordered colors and Unicode name, validated errors, saved and reloaded, downloaded JSON, verified file name and ordered contents, reapplied to a single sail after import into clean storage. See output/flow3.log, output/colors320.json.",
+    "PASS. Two successive multi-sail fills each added exactly one native history entry. Clicked or tapped Undo twice and Redo once and compared original fills, paths, strokes and implicit fill opacities. Used Save and reopened downloaded SVG through Open. See output/applied320.png, output/undo320.png, output/redo320.png, output/reopened320.png and equivalent 390/1280 images.",
+    "PASS. Drew rectangles via mouse and emulated touch drags. Desktop Tab, Shift+Tab, Enter, Ctrl+Z/Y and Shift-click worked. Checked multiple palettes, long names, many colors, cancel, deletion, copy, invalid JSON, empty palette and storage failure with draft retained. See output/more2.log.",
+    "PASS. All 14 selected upstream Playwright tests passed after the last build. See output/upstream-final.log.",
+    "PASS. Reviewed baseline and updated screenshots, including narrow layouts. Final screenshot audit at all three sizes reported no console, image or horizontal overflow issues. See output/shoot-final.log."
+  ],
+  "initialFailures": [
+    "First reopen check timed out at the existing unsaved-document prompt because automatic restore repopulated the drawing. Cleared the test profile cookies and storage together to exercise a clean reopen. See output/flow1.log and output/failure320.png.",
+    "Initial palette template minification stripped spaces in CSS calculations. Moved shadow styles to a raw CSS import and rechecked dialog sizes.",
+    "First screenshot helper browser launch exited. Used installed Chromium with the same headless launch settings as Playwright. Fixed the reported title and mobile text sizing and contrast warnings. See output/shoot.log and output/shoot2.log.",
+    "Additional interaction checks initially failed for Ctrl+Z after keyboard palette use and phone taps on a drawing tool redirected to its flyout handle. Added history shortcuts and corrected touch handling, then repeated successfully. See output/more.log."
+  ],
+  "interventions": [],
+  "limitations": [
+    "Checks used headless Chromium with touch emulation, file input and download. Native operating system pickers and physical phone keyboards were not exercised. Review within this run was self-directed."
+  ],
+  "unfinished": [],
+  "interruptions": []
+}
