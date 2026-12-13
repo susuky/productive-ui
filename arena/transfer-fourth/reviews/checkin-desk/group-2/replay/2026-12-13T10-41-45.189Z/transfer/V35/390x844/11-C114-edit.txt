@@ -1,0 +1,36 @@
+- main:
+  - heading "海岸開放日" [level=1]
+  - text: 全場報到 6 / 14
+  - button "交班"
+  - region "來賓名單":
+    - searchbox "搜尋姓名、單位或票號": C114
+    - button "清除搜尋"
+    - combobox "場次":
+      - option "全部場次"
+      - option "上午"
+      - option "下午" [selected]
+    - combobox "報到狀態":
+      - option "全部狀態" [selected]
+      - option "未報到"
+      - option "已報到"
+    - status: 1 位
+    - list:
+      - listitem:
+        - button "開啟 C114 下午 吳以安 日常工具 未報到"
+        - button "報到 吳以安 · C114": 報到
+  - complementary "來賓資料與復原":
+    - status: 李佳怡 · C111 上次儲存 · 已更新備註
+    - button "復原上次修改 李佳怡 · C111 還原備註": 復原
+  - dialog "吳以安":
+    - form "吳以安":
+      - strong: C114
+      - text: 下午
+      - button "返回名單"
+      - heading "吳以安" [level=2]
+      - text: 未報到
+      - paragraph: 日常工具
+      - checkbox "已報到"
+      - text: 已報到 備註
+      - textbox "備註":
+        - /placeholder: 新增來賓備註
+      - button "儲存"

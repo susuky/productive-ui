@@ -1,0 +1,19 @@
+{
+  "frozenAt": "2026-12-13T08:01:24Z",
+  "task": "curve-desk",
+  "allChecksAreCore": true,
+  "checks": [
+    "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+    "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+    "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+    "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+    "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+    "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+    "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+    "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+    "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+    "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+    "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+    "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs."
+  ]
+}

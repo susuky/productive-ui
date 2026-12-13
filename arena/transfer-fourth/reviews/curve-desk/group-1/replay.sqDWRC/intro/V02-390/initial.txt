@@ -1,0 +1,42 @@
+- banner:
+  - heading "校正曲線" [level=1]
+  - button "復原"
+  - button "重做"
+  - button "檔案"
+  - button "匯入"
+  - button "匯出"
+- navigation "前往分析區塊":
+  - link "曲線":
+    - /url: "#curve"
+  - link "標準品":
+    - /url: "#standard"
+  - link "未知樣本":
+    - /url: "#unknown"
+- main:
+  - region "線性擬合":
+    - heading "線性擬合" [level=2]
+    - text: 標準品 擬合線
+    - button
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - button "最大殘差"
+    - table:
+      - rowgroup:
+        - row "納入 ID / 名稱 濃度 mg/L 響應 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "ID / 名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "響應 AU"
+          - columnheader "殘差 AU"
+      - rowgroup
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - button "匯出結果"
+    - table:
+      - rowgroup:
+        - row "ID / 名稱 響應 AU 推算濃度 mg/L":
+          - columnheader "ID / 名稱"
+          - columnheader "響應 AU"
+          - columnheader "推算濃度 mg/L"
+      - rowgroup
+- status

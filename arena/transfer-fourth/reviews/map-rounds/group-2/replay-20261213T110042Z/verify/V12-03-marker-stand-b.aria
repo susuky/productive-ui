@@ -1,0 +1,86 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - status: 已儲存於本機
+  - navigation "巡點工具":
+    - button "匯入":
+      - img
+      - text: 匯入
+    - button "匯出":
+      - img
+      - text: 匯出
+    - button "新增巡點":
+      - img
+      - text: 新增巡點
+- complementary "巡點記錄":
+  - heading "巡點清單" [level=2]
+  - text: 2 / 6 已完成
+  - heading "04 編輯巡點" [level=2]
+  - checkbox "已完成"
+  - text: 已完成
+  - button "取消編輯":
+    - img
+  - text: 名稱
+  - textbox "名稱":
+    - /placeholder: 巡點名稱
+    - text: A-12
+  - text: X
+  - textbox "X": "355.625"
+  - text: "Y"
+  - textbox "Y": "425.375"
+  - text: 備註
+  - textbox "備註":
+    - /placeholder: 可換行
+    - text: 共用展示架，勿移動
+  - button "刪除":
+    - img
+    - text: 刪除
+  - button "儲存"
+  - list "所有巡點":
+    - listitem:
+      - button "01 入口 西側門片 先檢查下緣 X 90.25 · Y 300.5"
+      - button "標記完成 · 01 入口":
+        - img
+    - listitem:
+      - button "02 入口 東側讀卡機 X 809.75 · Y 300.5"
+      - button "取消完成 · 02 入口" [pressed]:
+        - img
+    - listitem:
+      - button "03 A-12 電源在桌下 X 350.125 · Y 420.875"
+      - button "標記完成 · 03 A-12":
+        - img
+    - listitem:
+      - button "04 A-12 共用展示架，勿移動 X 355.625 · Y 425.375"
+      - button "標記完成 · 04 A-12":
+        - img
+    - listitem:
+      - button "05 茶水台 補 3 個杯子 🌿 X 680.5 · Y 125.25"
+      - button "標記完成 · 05 茶水台":
+        - img
+    - listitem:
+      - button "06 講台 字幕投影 X 450.5 · Y 530.75"
+      - button "取消完成 · 06 講台" [pressed]:
+        - img
+- main "海風展館地圖":
+  - region "展館平面圖":
+    - img "海風展館平面圖"
+    - button "01 入口 · 待巡 · X 90.25 · Y 300.5": "01"
+    - button "02 入口 · 已完成 · X 809.75 · Y 300.5": "02"
+    - button "03 A-12 · 待巡 · X 350.125 · Y 420.875": "03"
+    - button "04 A-12 · 待巡 · X 355.625 · Y 425.375" [pressed]: "04"
+    - button "05 茶水台 · 待巡 · X 680.5 · Y 125.25": "05"
+    - button "06 講台 · 已完成 · X 450.5 · Y 530.75": "06"
+    - button "放大"
+    - button "縮小"
+    - radio "平面圖" [checked]
+    - text: 平面圖
+    - radio "分區圖"
+    - text: 分區圖
+    - link "Leaflet":
+      - /url: https://leafletjs.com
+    - text: Venue plan · Productive UI
+  - button "全館":
+    - img
+    - text: 全館
+  - img
+  - status: 點選地圖查看座標
+- status: 已匯入 6 個巡點

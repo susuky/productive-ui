@@ -1,0 +1,58 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - button "匯入":
+    - img
+    - text: 匯入
+  - button "匯出":
+    - img
+    - text: 匯出
+- main:
+  - region "展館地圖":
+    - button "01 入口，待巡，X 90.25 · Y 300.5": "01"
+    - button "02 入口，已完成，X 809.75 · Y 300.5": 02 ✓
+    - button "03 A-12，待巡，X 350.125 · Y 420.875": "03"
+    - button "04 A-12 接線，已完成，X 365.625 · Y 435.375" [pressed]: 04 ✓
+    - button "05 茶水台，待巡，X 680.5 · Y 125.25": "05"
+    - button "06 講台，已完成，X 450.5 · Y 530.75": 06 ✓
+    - button "07 備用燈，待巡，X 180.5 · Y 150.25": "07"
+    - button "Zoom in"
+    - button "Zoom out"
+    - radio "平面圖"
+    - text: 平面圖
+    - radio "分區圖" [checked]
+    - text: 分區圖
+    - link "Leaflet":
+      - /url: https://leafletjs.com
+    - text: Venue plan · Productive UI
+    - button "全館":
+      - img
+      - text: 全館
+    - status: X 365.625 · Y 435.375
+  - complementary "巡點記錄":
+    - heading "巡點 04" [level=2]
+    - button "定位":
+      - img
+      - text: 定位
+    - button "取消編輯":
+      - img
+    - text: 名稱
+    - textbox "名稱":
+      - /placeholder: 例：西入口
+      - text: A-12 接線
+    - text: X 座標
+    - spinbutton "X 座標": "365.625"
+    - text: Y 座標
+    - spinbutton "Y 座標": "435.375"
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 輸入巡查事項或交接內容
+      - text: 已複查，留 1 條 線槽 🌿
+    - checkbox "標記完成" [checked]
+    - text: 標記完成
+    - button "刪除":
+      - img
+      - text: 刪除
+    - button "取消"
+    - button "儲存":
+      - img
+      - text: 儲存

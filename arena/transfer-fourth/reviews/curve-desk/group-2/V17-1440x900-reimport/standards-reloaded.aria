@@ -1,0 +1,94 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - status: 已存於本機
+  - navigation "分析檔案":
+    - button "新分析"
+    - button "匯入 CSV"
+    - button "開啟工作檔"
+    - button "儲存工作檔"
+- main:
+  - region "線性擬合":
+    - heading "線性擬合" [level=2]
+    - text: 納入 排除 擬合線 選取 y = 0.0206x + 0.1 R² = 0.994097
+    - img "標準品校正曲線與殘差"
+    - text: s3 B, 30 濃度 30 mg/L 0.76 AU
+    - strong: 殘差 +0.042 AU
+    - button "上一筆標準品"
+    - button "下一筆標準品"
+    - button "修正 s3 反應值": 修正
+    - button "排除標準品 s3": 排除
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 5 / 6 納入
+    - button "最大殘差"
+    - button "匯出 CSV（標準品）": 匯出 CSV
+    - table "標準品":
+      - rowgroup:
+        - row "納入 ID / 名稱 濃度 mg/L 反應值 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "ID / 名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "反應值 AU"
+          - columnheader "殘差 AU"
+      - rowgroup:
+        - row "納入標準品 s0 s0 Blank 0 修正標準品 s0 反應值 0.10 AU 0":
+          - cell "納入標準品 s0":
+            - checkbox "納入標準品 s0" [checked]
+          - cell "s0 Blank":
+            - button "s0 Blank"
+          - cell "0"
+          - cell "修正標準品 s0 反應值 0.10 AU":
+            - button "修正標準品 s0 反應值 0.10 AU": "0.10"
+          - cell "0"
+        - row "納入標準品 s1 s1 A1 10 修正標準品 s1 反應值 0.30 AU −0.006":
+          - cell "納入標準品 s1":
+            - checkbox "納入標準品 s1" [checked]
+          - cell "s1 A1":
+            - button "s1 A1"
+          - cell "10"
+          - cell "修正標準品 s1 反應值 0.30 AU":
+            - button "修正標準品 s1 反應值 0.30 AU": "0.30"
+          - cell "−0.006"
+        - row "納入標準品 s2 s2 A1 20 修正標準品 s2 反應值 0.50 AU −0.012":
+          - cell "納入標準品 s2":
+            - checkbox "納入標準品 s2" [checked]
+          - cell "s2 A1":
+            - button "s2 A1"
+          - cell "20"
+          - cell "修正標準品 s2 反應值 0.50 AU":
+            - button "修正標準品 s2 反應值 0.50 AU": "0.50"
+          - cell "−0.012"
+        - row "納入標準品 s3 s3 B, 30 30 修正標準品 s3 反應值 0.76 AU +0.042":
+          - cell "納入標準品 s3":
+            - checkbox "納入標準品 s3" [checked]
+          - cell "s3 B, 30":
+            - button "s3 B, 30" [pressed]
+          - cell "30"
+          - cell "修正標準品 s3 反應值 0.76 AU":
+            - button "修正標準品 s3 反應值 0.76 AU": "0.76"
+          - cell "+0.042"
+        - row "納入標準品 s4 s4 C \"40\" 40 修正標準品 s4 反應值 0.90 AU −0.024":
+          - cell "納入標準品 s4":
+            - checkbox "納入標準品 s4" [checked]
+          - cell "s4 C \"40\"":
+            - button "s4 C \"40\""
+          - cell "40"
+          - cell "修正標準品 s4 反應值 0.90 AU":
+            - button "修正標準品 s4 反應值 0.90 AU": "0.90"
+          - cell "−0.024"
+        - row "納入標準品 s5 s5 重測 50 mg/L 50 修正標準品 s5 反應值 1.45 AU 已排除":
+          - cell "納入標準品 s5":
+            - checkbox "納入標準品 s5"
+          - cell "s5 重測 50 mg/L":
+            - button "s5 重測 50 mg/L"
+          - cell "50"
+          - cell "修正標準品 s5 反應值 1.45 AU":
+            - button "修正標準品 s5 反應值 1.45 AU": "1.45"
+          - cell "已排除"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 0 筆
+    - button "匯出結果 CSV（未知樣本）" [disabled]: 匯出結果 CSV
+    - text: 尚無未知樣本
+    - button "匯入未知樣本 CSV"
+- status: 已匯入 CSV

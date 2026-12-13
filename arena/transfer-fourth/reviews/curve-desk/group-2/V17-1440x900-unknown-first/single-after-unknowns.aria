@@ -1,0 +1,59 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - status: 已存於本機
+  - navigation "分析檔案":
+    - button "新分析"
+    - button "匯入 CSV"
+    - button "開啟工作檔"
+    - button "儲存工作檔"
+- main:
+  - region "線性擬合":
+    - heading "線性擬合" [level=2]
+    - text: 納入 擬合線 選取
+    - img "標準品校正曲線與殘差":
+      - heading "建立校正曲線" [level=2]
+      - paragraph: 匯入標準品的濃度與反應值
+      - button "匯入 CSV"
+    - text: u01 北側 濃度 — mg/L 0.50 AU
+    - strong: 未知樣本
+    - button "上一筆未知樣本"
+    - button "下一筆未知樣本"
+    - button "修正 u01 反應值": 修正
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 0 / 0 納入
+    - button "最大殘差" [disabled]
+    - button "匯出 CSV（標準品）" [disabled]: 匯出 CSV
+    - text: 尚無標準品
+    - button "匯入標準品 CSV"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 3 筆
+    - button "匯出結果 CSV（未知樣本）" [disabled]: 匯出結果 CSV
+    - status: 至少要納入兩筆標準品。 暫停回算。
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID / 名稱 反應值 AU 濃度 mg/L":
+          - columnheader "ID / 名稱"
+          - columnheader "反應值 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup:
+        - row "u01 北側 修正未知樣本 u01 反應值 0.50 AU —":
+          - cell "u01 北側":
+            - button "u01 北側" [pressed]
+          - cell "修正未知樣本 u01 反應值 0.50 AU":
+            - button "修正未知樣本 u01 反應值 0.50 AU": "0.50"
+          - cell "—"
+        - row "u02 北側 修正未知樣本 u02 反應值 0.70 AU —":
+          - cell "u02 北側":
+            - button "u02 北側"
+          - cell "修正未知樣本 u02 反應值 0.70 AU":
+            - button "修正未知樣本 u02 反應值 0.70 AU": "0.70"
+          - cell "—"
+        - row "u03 QC, \"低值\" 第二次 修正未知樣本 u03 反應值 0.20 AU —":
+          - cell "u03 QC, \"低值\" 第二次":
+            - button "u03 QC, \"低值\" 第二次"
+          - cell "修正未知樣本 u03 反應值 0.20 AU":
+            - button "修正未知樣本 u03 反應值 0.20 AU": "0.20"
+          - cell "—"
+- status: 已匯入 CSV

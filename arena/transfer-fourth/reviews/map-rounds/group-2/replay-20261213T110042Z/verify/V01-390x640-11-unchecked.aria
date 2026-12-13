@@ -1,0 +1,78 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - button "交接"
+  - button "新增巡點": 新增
+- main:
+  - region "展館地圖":
+    - region "海風展館地圖，方向鍵平移，加減鍵縮放，Enter 選取中心座標":
+      - img "海風展館分區圖"
+      - button "第 1 點 入口，X 90.25，Y 300.5，待巡"
+      - button "第 2 點 入口，X 809.75，Y 300.5，已完成"
+      - button "第 3 點 A-12，X 350.125，Y 420.875，待巡"
+      - button "第 4 點 A-12 接線，X 365.625，Y 435.375，已完成" [pressed]
+      - button "第 5 點 茶水台，X 680.5，Y 125.25，待巡"
+      - button "第 6 點 講台，X 450.5，Y 530.75，已完成"
+      - button "第 7 點 備用燈，X 180.5，Y 150.25，待巡"
+      - radio "平面圖"
+      - text: 平面圖
+      - radio "分區圖" [checked]
+      - text: 分區圖
+      - link "Leaflet":
+        - /url: https://leafletjs.com
+      - text: Venue plan · Productive UI
+    - button "全館"
+    - button "放大"
+    - button "縮小"
+    - status: X 365.625 · Y 435.375
+  - region "巡點清單":
+    - heading "巡點清單" [level=2]
+    - status: 已完成 3 / 7
+    - button "復原" [disabled]
+    - button "重做" [disabled]
+    - button "展開清單"
+    - list:
+      - listitem:
+        - button "入口 西側門片 先檢查下緣 X 90.25 Y 300.5"
+        - checkbox "第 1 點 入口，標記完成": 待巡
+      - listitem:
+        - button "入口 東側讀卡機 X 809.75 Y 300.5"
+        - checkbox "第 2 點 入口，取消完成" [checked]: 完成
+      - listitem:
+        - button "A-12 電源在桌下 X 350.125 Y 420.875"
+        - checkbox "第 3 點 A-12，標記完成": 待巡
+      - listitem:
+        - button "A-12 接線 已固定, 留 2 條 線槽 🌿 X 365.625 Y 435.375" [pressed]
+        - checkbox "第 4 點 A-12 接線，取消完成" [checked]: 完成
+        - button "編輯"
+        - button "定位"
+        - button "刪除"
+      - listitem:
+        - button "茶水台 補 3 個杯子 🌿 X 680.5 Y 125.25"
+        - checkbox "第 5 點 茶水台，標記完成": 待巡
+      - listitem:
+        - button "講台 字幕投影 X 450.5 Y 530.75"
+        - checkbox "第 6 點 講台，取消完成" [checked]: 完成
+      - listitem:
+        - button "備用燈 晚場使用 X 180.5 Y 150.25"
+        - checkbox "第 7 點 備用燈，標記完成": 待巡
+- status: 已載入 7 個巡點
+- dialog "編輯第 4 個巡點":
+  - heading "編輯第 4 個巡點" [level=2]
+  - button "取消編輯"
+  - text: 名稱
+  - textbox "名稱":
+    - /placeholder: 例：西入口
+    - text: A-12 接線
+  - text: X 座標
+  - spinbutton "X 座標": "365.625"
+  - text: Y 座標
+  - spinbutton "Y 座標": "435.375"
+  - text: 備註
+  - textbox "備註":
+    - /placeholder: 記下檢查結果或待辦事項
+    - text: 已複查，留 1 條 線槽 🌿
+  - checkbox "已完成"
+  - text: 已完成
+  - contentinfo:
+    - button "取消"
+    - button "儲存變更"

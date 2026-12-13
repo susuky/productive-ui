@@ -1,0 +1,80 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - text: 已存於本機
+  - button "匯入交接檔": 匯入
+  - button "匯出交接檔或 CSV": 匯出 交接檔
+  - button "新增巡點": 新增 巡點
+- main:
+  - region "場地地圖":
+    - img "海風展館分區圖"
+    - button "1 號 入口，X 90.25 Y 300.5，待巡": "1"
+    - button "2 號 入口，X 809.75 Y 300.5，已完成": "2"
+    - button "3 號 A-12，X 350.125 Y 420.875，待巡": "3"
+    - button "4 號 A-12 接線，X 365.625 Y 435.375，已完成" [pressed]: "4"
+    - button "5 號 茶水台，X 680.5 Y 125.25，待巡": "5"
+    - button "6 號 講台，X 450.5 Y 530.75，已完成": "6"
+    - button "7 號 備用燈，X 180.5 Y 150.25，待巡": "7"
+    - button "放大"
+    - button "縮小"
+    - radio "平面圖"
+    - text: 平面圖
+    - radio "分區圖" [checked]
+    - text: 分區圖
+    - link "Leaflet":
+      - /url: https://leafletjs.com
+    - text: Venue plan · Productive UI 方向鍵移動地圖，加減鍵縮放，Enter 在中心新增巡點
+    - button "全館"
+  - region "巡點清單":
+    - heading "巡點清單" [level=2]
+    - text: 已完成 3 / 7
+    - list:
+      - listitem:
+        - button "1 入口 西側門片 先檢查下緣":
+          - text: "1"
+          - strong: 入口
+          - text: 西側門片 先檢查下緣
+        - button "編輯 1 號 入口，X 90.25 Y 300.5"
+        - checkbox "1 號 入口，X 90.25 Y 300.5 已完成"
+      - listitem:
+        - button "2 入口 東側讀卡機":
+          - text: "2"
+          - strong: 入口
+          - text: 東側讀卡機
+        - button "編輯 2 號 入口，X 809.75 Y 300.5"
+        - checkbox "2 號 入口，X 809.75 Y 300.5 已完成" [checked]
+      - listitem:
+        - button "3 A-12 電源在桌下":
+          - text: "3"
+          - strong: A-12
+          - text: 電源在桌下
+        - button "編輯 3 號 A-12，X 350.125 Y 420.875"
+        - checkbox "3 號 A-12，X 350.125 Y 420.875 已完成"
+      - listitem:
+        - button "4 A-12 接線 已固定, 留 2 條 線槽 🌿 X 365.625 Y 435.375" [pressed]:
+          - text: "4"
+          - strong: A-12 接線
+          - text: 已固定, 留 2 條 線槽 🌿 X 365.625 Y 435.375
+        - button "編輯 4 號 A-12 接線，X 365.625 Y 435.375"
+        - checkbox "4 號 A-12 接線，X 365.625 Y 435.375 已完成" [checked]
+      - listitem:
+        - button "5 茶水台 補 3 個杯子 🌿":
+          - text: "5"
+          - strong: 茶水台
+          - text: 補 3 個杯子 🌿
+        - button "編輯 5 號 茶水台，X 680.5 Y 125.25"
+        - checkbox "5 號 茶水台，X 680.5 Y 125.25 已完成"
+      - listitem:
+        - button "6 講台 字幕投影":
+          - text: "6"
+          - strong: 講台
+          - text: 字幕投影
+        - button "編輯 6 號 講台，X 450.5 Y 530.75"
+        - checkbox "6 號 講台，X 450.5 Y 530.75 已完成" [checked]
+      - listitem:
+        - button "7 備用燈 晚場使用":
+          - text: "7"
+          - strong: 備用燈
+          - text: 晚場使用
+        - button "編輯 7 號 備用燈，X 180.5 Y 150.25"
+        - checkbox "7 號 備用燈，X 180.5 Y 150.25 已完成"
+- status

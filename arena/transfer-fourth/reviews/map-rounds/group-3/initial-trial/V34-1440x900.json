@@ -1,0 +1,103 @@
+[
+  {
+    "action": "received",
+    "roles": "- banner:\n  - heading \"海風展館\" [level=1]\n  - text: 巡點記錄\n  - status:\n    - img\n    - text: 已儲存至本機\n  - navigation \"巡點檔案\":\n    - button \"匯入 JSON\":\n      - img\n      - text: 匯入 JSON\n    - button \"匯出 CSV\":\n      - img\n      - text: 匯出 CSV\n    - button \"匯出 交接檔\":\n      - img\n      - text: 匯出 交接檔\n- main:\n  - region \"展館平面圖\":\n    - button \"01 入口，待巡\": \"01\"\n    - button \"02 入口，已完成\": 02 ✓\n    - button \"03 A-12，待巡\": \"03\"\n    - button \"04 A-12，待巡\" [pressed]: \"04\"\n    - button \"05 茶水台，待巡\": \"05\"\n    - button \"06 講台，已完成\": 06 ✓\n    - button \"Zoom in\"\n    - button \"Zoom out\"\n    - radio \"平面圖\" [checked]\n    - text: 平面圖\n    - radio \"分區圖\"\n    - text: 分區圖\n    - link \"Leaflet\":\n      - /url: https://leafletjs.com\n    - text: Venue plan · Productive UI\n    - button \"全館\":\n      - img\n      - text: 全館\n    - img\n    - status: X 355.625 · Y 425.375\n  - complementary \"巡點記錄\":\n    - heading \"巡點清單\" [level=2]\n    - button \"新增巡點\":\n      - img\n      - text: 新增巡點\n    - text: 已完成 2 / 6\n    - progressbar \"完成進度\"\n    - checkbox \"只看待巡\"\n    - text: 只看待巡\n    - list \"巡點清單\":\n      - listitem:\n        - button \"01 入口 X 90.25 · Y 300.5 西側門片 先檢查下緣\":\n          - text: \"01\"\n          - strong: 入口\n          - text: X 90.25 · Y 300.5 西側門片 先檢查下緣\n        - checkbox \"01 入口 已完成\"\n      - listitem:\n        - button \"02 入口 X 809.75 · Y 300.5 東側讀卡機\":\n          - text: \"02\"\n          - strong: 入口\n          - text: X 809.75 · Y 300.5 東側讀卡機\n        - checkbox \"02 入口 已完成\" [checked]\n      - listitem:\n        - button \"03 A-12 X 350.125 · Y 420.875 電源在桌下\":\n          - text: \"03\"\n          - strong: A-12\n          - text: X 350.125 · Y 420.875 電源在桌下\n        - checkbox \"03 A-12 已完成\"\n      - listitem:\n        - button \"04 A-12 X 355.625 · Y 425.375 共用展示架，勿移動\" [pressed]:\n          - text: \"04\"\n          - strong: A-12\n          - text: X 355.625 · Y 425.375 共用展示架，勿移動\n        - checkbox \"04 A-12 已完成\"\n      - listitem:\n        - button \"05 茶水台 X 680.5 · Y 125.25 補 3 個杯子 🌿\":\n          - text: \"05\"\n          - strong: 茶水台\n          - text: X 680.5 · Y 125.25 補 3 個杯子 🌿\n        - checkbox \"05 茶水台 已完成\"\n      - listitem:\n        - button \"06 講台 X 450.5 · Y 530.75 字幕投影\":\n          - text: \"06\"\n          - strong: 講台\n          - text: X 450.5 · Y 530.75 字幕投影\n        - checkbox \"06 講台 已完成\" [checked]\n- status: 已匯入 6 筆巡點"
+  },
+  {
+    "action": "keyboard",
+    "label": "open row 04",
+    "v": {
+      "x": 165,
+      "y": 523,
+      "ok": true
+    }
+  },
+  {
+    "action": "first-input",
+    "name": "名稱",
+    "v": {
+      "x": 194,
+      "y": 291,
+      "ok": true
+    },
+    "method": "click",
+    "focus": true,
+    "before": "A-12",
+    "expected": "A-12 接線",
+    "actual": "A-12 接線",
+    "retainedFocus": true
+  },
+  {
+    "action": "first-input",
+    "name": "X 座標",
+    "v": {
+      "x": 105,
+      "y": 364,
+      "ok": true
+    },
+    "method": "Tab",
+    "focus": true,
+    "before": "355.625",
+    "expected": "365.625",
+    "actual": "365.625",
+    "retainedFocus": true
+  },
+  {
+    "action": "first-input",
+    "name": "Y 座標",
+    "v": {
+      "x": 283,
+      "y": 364,
+      "ok": true
+    },
+    "method": "Tab",
+    "focus": true,
+    "before": "425.375",
+    "expected": "435.375",
+    "actual": "435.375",
+    "retainedFocus": true
+  },
+  {
+    "action": "first-input",
+    "name": "備註",
+    "v": {
+      "x": 194,
+      "y": 448,
+      "ok": true
+    },
+    "method": "Tab",
+    "focus": true,
+    "before": "共用展示架，勿移動",
+    "expected": "已固定, 留 2 條\n線槽 🌿",
+    "actual": "已固定, 留 2 條\n線槽 🌿",
+    "retainedFocus": true
+  },
+  {
+    "action": "keyboard",
+    "label": "完成 ↔ 待巡",
+    "v": {
+      "x": 268,
+      "y": 219,
+      "ok": true
+    }
+  },
+  {
+    "action": "check",
+    "was": false,
+    "want": true,
+    "actual": true
+  },
+  {
+    "action": "keyboard",
+    "label": "儲存",
+    "v": {
+      "x": 323,
+      "y": 510,
+      "ok": true
+    }
+  },
+  {
+    "action": "settled",
+    "roles": "- banner:\n  - heading \"海風展館\" [level=1]\n  - text: 巡點記錄\n  - status:\n    - img\n    - text: 已儲存至本機\n  - navigation \"巡點檔案\":\n    - button \"匯入 JSON\":\n      - img\n      - text: 匯入 JSON\n    - button \"匯出 CSV\":\n      - img\n      - text: 匯出 CSV\n    - button \"匯出 交接檔\":\n      - img\n      - text: 匯出 交接檔\n- main:\n  - region \"展館平面圖\":\n    - button \"01 入口，待巡\": \"01\"\n    - button \"02 入口，已完成\": 02 ✓\n    - button \"03 A-12，待巡\": \"03\"\n    - button \"04 A-12 接線，已完成\" [pressed]: 04 ✓\n    - button \"05 茶水台，待巡\": \"05\"\n    - button \"06 講台，已完成\": 06 ✓\n    - button \"Zoom in\"\n    - button \"Zoom out\"\n    - radio \"平面圖\" [checked]\n    - text: 平面圖\n    - radio \"分區圖\"\n    - text: 分區圖\n    - link \"Leaflet\":\n      - /url: https://leafletjs.com\n    - text: Venue plan · Productive UI\n    - button \"全館\":\n      - img\n      - text: 全館\n    - img\n    - status: X 365.625 · Y 435.375\n  - complementary \"巡點記錄\":\n    - heading \"巡點清單\" [level=2]\n    - button \"新增巡點\":\n      - img\n      - text: 新增巡點\n    - text: 已完成 3 / 6\n    - progressbar \"完成進度\"\n    - checkbox \"只看待巡\"\n    - text: 只看待巡\n    - list \"巡點清單\":\n      - listitem:\n        - button \"01 入口 X 90.25 · Y 300.5 西側門片 先檢查下緣\":\n          - text: \"01\"\n          - strong: 入口\n          - text: X 90.25 · Y 300.5 西側門片 先檢查下緣\n        - checkbox \"01 入口 已完成\"\n      - listitem:\n        - button \"02 入口 X 809.75 · Y 300.5 東側讀卡機\":\n          - text: \"02\"\n          - strong: 入口\n          - text: X 809.75 · Y 300.5 東側讀卡機\n        - checkbox \"02 入口 已完成\" [checked]\n      - listitem:\n        - button \"03 A-12 X 350.125 · Y 420.875 電源在桌下\":\n          - text: \"03\"\n          - strong: A-12\n          - text: X 350.125 · Y 420.875 電源在桌下\n        - checkbox \"03 A-12 已完成\"\n      - listitem:\n        - button \"04 A-12 接線 X 365.625 · Y 435.375 已固定, 留 2 條 線槽 🌿\" [pressed]:\n          - text: \"04\"\n          - strong: A-12 接線\n          - text: X 365.625 · Y 435.375 已固定, 留 2 條 線槽 🌿\n        - checkbox \"04 A-12 接線 已完成\" [checked]\n      - listitem:\n        - button \"05 茶水台 X 680.5 · Y 125.25 補 3 個杯子 🌿\":\n          - text: \"05\"\n          - strong: 茶水台\n          - text: X 680.5 · Y 125.25 補 3 個杯子 🌿\n        - checkbox \"05 茶水台 已完成\"\n      - listitem:\n        - button \"06 講台 X 450.5 · Y 530.75 字幕投影\":\n          - text: \"06\"\n          - strong: 講台\n          - text: X 450.5 · Y 530.75 字幕投影\n        - checkbox \"06 講台 已完成\" [checked]\n- status: 已儲存變更"
+  }
+]

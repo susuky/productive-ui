@@ -1,0 +1,32 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - button "未命名分析"
+  - status "重新整理後會繼續這次分析": 已儲存於本機
+  - button "復原上一步"
+  - button "重做" [disabled]
+  - navigation "工作檔":
+    - button "新建"
+    - button "開啟 工作檔"
+    - button "儲存工作檔"
+- main:
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - button "匯入標準品 CSV": 匯入 CSV
+    - button "匯出標準品 CSV" [disabled]: 匯出 CSV
+    - strong: 匯入已知濃度與響應值
+    - code: id,label,concentration,response,included
+    - link "下載標準品範例":
+      - /url: ./samples/standards.csv
+  - region "線性擬合":
+    - heading "線性擬合" [level=2]
+    - strong: 從兩筆以上不同濃度的標準品開始
+    - button "匯入標準品 CSV"
+    - button "載入示範分析"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - button "匯入未知樣本 CSV": 匯入 CSV
+    - button "匯出未知樣本結果 CSV" [disabled]: 匯出結果 CSV
+    - strong: 匯入待測樣本的響應值
+    - code: id,label,response
+    - link "下載未知樣本範例":
+      - /url: ./samples/unknowns.csv

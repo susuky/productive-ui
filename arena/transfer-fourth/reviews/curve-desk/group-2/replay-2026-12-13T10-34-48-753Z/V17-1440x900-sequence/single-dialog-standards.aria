@@ -1,0 +1,47 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - status: 已存於本機
+  - navigation "分析檔案":
+    - button "新分析"
+    - button "匯入 CSV"
+    - button "開啟工作檔"
+    - button "儲存工作檔"
+- main:
+  - region "線性擬合":
+    - heading "線性擬合" [level=2]
+    - text: 納入 擬合線 選取
+    - img "標準品校正曲線與殘差":
+      - heading "建立校正曲線" [level=2]
+      - paragraph: 匯入標準品的濃度與反應值
+      - button "匯入 CSV"
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 0 / 0 納入
+    - button "最大殘差" [disabled]
+    - button "匯出 CSV（標準品）" [disabled]: 匯出 CSV
+    - text: 尚無標準品
+    - button "匯入標準品 CSV"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 0 筆
+    - button "匯出結果 CSV（未知樣本）" [disabled]: 匯出結果 CSV
+    - text: 尚無未知樣本
+    - button "匯入未知樣本 CSV"
+- status: 建立空白分析
+- dialog "匯入 CSV":
+  - heading "匯入 CSV" [level=2]
+  - button "關閉"
+  - paragraph: 選擇一份或兩份檔案。未選取的資料表維持原狀。
+  - text: 標準品 CSV
+  - link "下載格式範例":
+    - /url: samples/standards.csv
+  - button "標準品 CSV"
+  - text: 未知樣本 CSV
+  - link "下載格式範例":
+    - /url: samples/unknowns.csv
+  - button "未知樣本 CSV"
+  - status: 匯入標準品 6 筆
+  - alert
+  - contentinfo:
+    - button "取消"
+    - button "匯入資料"
