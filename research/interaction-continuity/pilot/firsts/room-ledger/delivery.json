@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-13T07:23:46Z",
+  "endedAt": "2026-12-13T07:37:59Z",
+  "observedWorkingSeconds": 852,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "原版 320 × 568 交班檔實測，備註起點 y=562，儲存時捲至 y=196，改選首間回到 y=0。見 output/before.cjs。",
+    "兩種構圖以同一筆晚班資料在 320 × 568、1280 × 800 進行狀態、備註、儲存及換房操作。採用編輯區位置固定的版面。見 output/design.md 與 output/compare.cjs。",
+    "Node 語法檢查通過。以暫時本機 HTTP 子路徑開啟產品，Playwright Chromium 載入後切至離線，320 × 568 以觸控座標匯入、編輯、改完成、儲存、換到 3F 301 並復原 3F 交誼廳。備註、儲存與換房都在首屏，無額外捲動、重開或重試。見 output/final-ops.cjs、output/touch-result.json 與 output/final-arrival.png。",
+    "桌面用鍵盤匯入，焦點在房間標題，第一次 Tab 到已選狀態，第二次到跨行備註。1280 × 720 首屏顯示 14 間房與表單。見 output/arrive.cjs、output/final-desktop.png。",
+    "另以 Playwright 定位器與鍵盤通過新舊版雙向 JSON 匯出再匯入、既有 localStorage、前導零、空白、CRLF、Unicode、跨樓層同名房、隱藏資料、篩選外選房、未改動再儲存及重載復原。見 output/flows.cjs、output/flows.txt。",
+    "320 × 278 縮短視窗模擬鍵盤，儲存鍵底端 y=269，實際觸控成功。通過暫存未儲存文字、空篩選、null 選房、84 間已捲動清單返回及連續九次換房。見 output/short-note.png、output/sizes.txt。"
+  ],
+  "interventions": []
+}

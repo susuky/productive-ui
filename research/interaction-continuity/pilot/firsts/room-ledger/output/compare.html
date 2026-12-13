@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#173937;font:16px/1.5 Arial,"Noto Sans CJK TC",sans-serif}
+body.b{background:white}header,nav,form>div,footer,article{display:flex;align-items:center;gap:10px}header{background:#173937;color:#fff;padding:12px 3%}b{margin-right:auto}
+main{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;gap:24px;grid-template-columns:1.75fr 1fr;align-items:start}
+button,textarea{font:inherit;color:inherit;border:1px solid #a3b6b3;background:white;border-radius:8px;min-height:44px;padding:7px 12px;cursor:pointer}article{flex-wrap:wrap;gap:8px;margin-top:14px}
+article button{display:grid;text-align:left;gap:6px;flex:0 0 23%;font-weight:bold;font-size:23px;padding:14px}small{font-size:14px;color:#785421}article span{font-weight:400;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px;color:#6a7471}
+article .selected,footer button:nth-child(2),.chosen{background:#185a51;color:white}article .selected *{color:#f3d196}
+aside{border-radius:16px;background:white;overflow:hidden;border:1px solid #d6dcd7}
+div#name{background:#173937;color:#fff;font-size:38px;font-weight:bold;display:flex;align-items:center;padding:22px;gap:14px}
+#name small{font-size:22px;color:#f3d195;border:1px solid currentColor;padding:4px;border-radius:6px}
+form{padding:20px;display:grid;gap:16px}form button{flex:1}textarea{display:block;width:100%;height:110px}
+.b header{background:white;color:#2c3554;border-bottom:1px solid #dae0eb}.b main{display:block;max-width:1010px;margin-top:10px}
+.b article{display:block;margin-top:6px}.b article button{font-size:17px;display:grid;width:100%;grid-template-columns:15% 15% auto;flex:1;text-align:left;padding:8px;border:none;border-bottom:1px solid #d9dfea;border-radius:0;background:none}
+.b article span{max-width:none}.b article .selected{background:#e6eefd;color:#344675}.b article .selected *{color:#344675}
+.b aside{border-radius:0;display:flex;align-items:center;flex-wrap:wrap;background:#e7edff;border:none}.b #name{background:none;color:#334574;padding:12px;font-size:24px}.b #name small{color:#334574}.b form{flex:1;display:flex;align-items:center;padding:10px}.b form button{white-space:nowrap}.b textarea{height:74px}.b form button.chosen,.b footer button:nth-child(2){background:#364b8b}
+@media(max-width:700px){
+main{display:block;margin:8px 0;padding:0 10px}article{flex-wrap:nowrap;overflow-x:auto;margin:8px 0}
+article button{padding:6px 14px;white-space:nowrap;gap:0;font-size:16px}article span{display:none}#name{padding:12px 16px!important;font-size:30px!important}form{padding:14px;gap:10px}form button{padding:6px;white-space:nowrap}
+.b article{max-height:115px;overflow:auto}.b article button{grid-template-columns:28% 14% auto}.b form{display:grid;gap:10px}.b aside{margin-top:12px}
+}
+</style>
+<body>
+<header><b>旅館巡房</b> 復原　匯入　匯出</header><main>
+<section><nav><button>樓層 3F⌄</button><button>狀態 全部⌄</button> 7 / 14</nav><article></article></section>
+<aside><div id="name"></div><form><div id="status"></div><label>備註<textarea></textarea></label><footer><button type="button" id="prev">上一間</button><button type="button" id="save">儲存</button><button type="button" id="next">下一間</button></footer></form></aside></main>
+<script>
+document.body.className=location.search.slice(1)
+const rooms=sample.rooms.filter(r=>r.floor==='3F'), $=s=>document.querySelector(s)
+let index=rooms.findIndex(v=>v.id===sample.selectedId)
+function render(i){
+ index=(i+rooms.length)%rooms.length;const r=rooms[index]
+ $('#name').innerHTML='<small>'+r.floor+'</small> '+r.name
+ $('textarea').value=r.note
+ $('article').replaceChildren(...rooms.map((v,idx)=>{
+ const btn=document.createElement('button');btn.className=idx===index?'selected':''
+ btn.innerHTML=v.name+' <small>'+v.status+'</small><span>'+v.note+'</span>'
+ btn.onclick=()=>render(idx);return btn}))
+ $('#status').replaceChildren(...['待檢','待修','完成'].map(v=>{
+ const b=document.createElement('button');b.textContent=v;b.type='button';b.className=r.status===v?'chosen':''
+ b.onclick=()=>{$('.chosen').className='';b.className='chosen'};return b}))
+ $('.selected').scrollIntoView({block:'nearest',inline:'nearest'})
+}
+$('#prev').onclick=()=>render(index-1)
+$('#next').onclick=()=>render(index+1)
+$('#save').onclick=()=>{rooms[index].note=$('textarea').value;rooms[index].status=$('.chosen').textContent;render(index)}
+render(index)
+</script>

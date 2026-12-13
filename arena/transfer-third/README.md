@@ -25,3 +25,7 @@
 指定自備 Chromium 時，JSON group-2 副本使用環境變數 CHROMIUM；JSON group-1 與 Room Ledger group-1 副本使用 CHROMIUM_PATH。未指定時使用 Playwright 預設安裝的 Chromium。
 
 最終採用決策將已獨立解析的後續損毀納入資料正確性門檻並標記失敗；[原獨立判定](adoption-review/decision.json) 仍保留只針對九組固定流程的分項範圍與後續風險紀錄。
+
+## 公開研究入口驗收
+
+[新代理獨立驗收](publication-review/review.md)完成 36 份首次成品、216 張預覽、九組判斷、432 項固定檢查與四次實際重播。兩個手機可讀性問題已修正並複驗；local release gate passed，部署後依報告列出的入口抽測。

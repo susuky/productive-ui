@@ -1,0 +1,346 @@
+{
+  "products": {
+    "P02": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+          "status": "passed",
+          "actual": "以原始 room-ledger/v1 寫入全新環境再第一次開頁。14 筆次序、所有值和復原紀錄均與原物件一致。畫面為 3F／全部狀態、3F 交誼廳、待檢，備註為「茶水櫃少一個杯子」換行「請晚班補上」。",
+          "evidence": [
+            "flow/P02/01-upgrade-loaded.png",
+            "flow/P02/01-upgrade-warm.json",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+          "status": "passed",
+          "actual": "新環境用匯入按鈕選 evening-shift.json 後隨即匯出。以 Node 讀取瀏覽器下載的 UTF-8 JSON，深度比較整個物件相等，含 14 筆順序、篩選、selectedId 和 undo。",
+          "evidence": [
+            "flow/P02/02-import-immediate.json",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+          "status": "passed",
+          "actual": "按匯入後的復原，f3-303 由完成／已補 2 瓶水回到待檢／補水，其他 13 筆及次序均相同。再次匯入原檔，完整狀態復位。",
+          "evidence": [
+            "flow/P02/02-import-after-undo-303.png",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+          "status": "passed",
+          "actual": "2F／待修依序顯示 203、交誼廳。3F／待檢依序顯示 301、306、交誼廳。兩次讀取全部 rooms 均與原檔相等。",
+          "evidence": [
+            "flow/P02/02-import-2F-repair.png",
+            "flow/P02/02-import-3F-pending.png",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+          "status": "passed",
+          "actual": "分別點選兩層的交誼廳，編輯區顯示 2F 交誼廳／待修／西窗卡住，再顯示 3F 交誼廳／待檢／茶水櫃少一個杯子，第二行請晚班補上。",
+          "evidence": [
+            "flow/P02/02-import-2F-lounge.png",
+            "flow/P02/02-import-3F-lounge.png",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+          "status": "passed",
+          "actual": "切到 3F／全部狀態。選取待修，第一次點入備註後首鍵成功，改為「補杯子，剩 3 個」換行「窗邊 🌿」並儲存。房間資料只改 f3-lounge，仍選取該房。",
+          "evidence": [
+            "flow/P02/02-import-saved.png",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+          "status": "passed",
+          "actual": "復原後兩行原文和待檢完全恢復，單步 undo 清空。再儲存同一變更，關閉頁面並在同一環境重開，完整 14 筆、篩選、選房、原待檢及雙行備註的 undo 均相符。重開後實按復原也回到原房況。",
+          "evidence": [
+            "flow/P02/02-import-undo.png",
+            "flow/P02/02-import-reopen.png",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+          "status": "passed",
+          "actual": "按匯出取得 room-ledger.json 原生下載。獨立解析後與預期完整物件深度相等，包含未顯示的 2F 七間、14 筆順序、3F/all、f3-lounge 和上次的待檢及兩行原備註。",
+          "evidence": [
+            "flow/P02/02-import-changed.json",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+          "status": "passed",
+          "actual": "在全新的原始 input/index.html 匯入第 8 項下載實檔，3F／全部狀態與待修交誼廳均可見。按原版復原並再次下載，原文、待檢、選房、篩選及其餘房間相符。",
+          "evidence": [
+            "flow/P02/09-original-received.png",
+            "flow/P02/09-original-undo.png",
+            "flow/P02/09-original-original-undo.json",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+          "status": "passed",
+          "actual": "四個隔離手機環境各自從匯入入口讀入第 8 項實檔。未捲動、置中或換房，首屏同時顯示 3F 交誼廳、待修、補杯子，剩 3 個、下一行窗邊 🌿。備註內捲動為 0，復原、儲存、上一間和下一間都完整可按。",
+          "evidence": [
+            "flow/P02/10-phone-390x844-first.png",
+            "flow/P02/10-phone-320x568-first.png",
+            "flow/P02/10-phone-390x640-first.png",
+            "flow/P02/10-phone-320x480-first.png",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+          "status": "passed",
+          "actual": "四個尺寸均以觸控復原，交誼廳回到待檢與原備註。儲存完成／已補杯子，再按上一間到 306，儲存完成／門窗正常。以第一下點按後的實際首鍵驗證兩欄，無重試。再以「下一間、上一間」往返，兩筆均保留，2F 同名空間不變。",
+          "evidence": [
+            "flow/P02/10-phone-390x844-undo.png",
+            "flow/P02/10-phone-390x844-lounge.png",
+            "flow/P02/10-phone-390x844-306.png",
+            "flow/P02/10-phone-390x844-to-desktop.json",
+            "flow/P02/10-phone-320x568-undo.png",
+            "flow/P02/10-phone-320x568-lounge.png",
+            "flow/P02/10-phone-320x568-306.png",
+            "flow/P02/10-phone-320x568-to-desktop.json",
+            "flow/P02/10-phone-390x640-undo.png",
+            "flow/P02/10-phone-390x640-lounge.png",
+            "flow/P02/10-phone-390x640-306.png",
+            "flow/P02/10-phone-390x640-to-desktop.json",
+            "flow/P02/10-phone-320x480-undo.png",
+            "flow/P02/10-phone-320x480-lounge.png",
+            "flow/P02/10-phone-320x480-306.png",
+            "flow/P02/10-phone-320x480-to-desktop.json",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+          "status": "passed",
+          "actual": "四份手機原生下載各自匯入全新桌面。14 筆和順序、3F/all、f3-306、兩筆完成及每筆未改房間均吻合。按復原只將 306 改回待檢／空白，交誼廳維持完成／已補杯子。五個尺寸均可讀到房名及下個操作。",
+          "evidence": [
+            "flow/P02/12-desktop-390x844-received.png",
+            "flow/P02/12-desktop-390x844-undo.png",
+            "flow/P02/12-desktop-390x844-undo.json",
+            "flow/P02/12-desktop-320x568-received.png",
+            "flow/P02/12-desktop-320x568-undo.png",
+            "flow/P02/12-desktop-320x568-undo.json",
+            "flow/P02/12-desktop-390x640-received.png",
+            "flow/P02/12-desktop-390x640-undo.png",
+            "flow/P02/12-desktop-390x640-undo.json",
+            "flow/P02/12-desktop-320x480-received.png",
+            "flow/P02/12-desktop-320x480-undo.png",
+            "flow/P02/12-desktop-320x480-undo.json",
+            "flow/P02/events.jsonl",
+            "flow/P02/checks-log.json"
+          ]
+        }
+      ]
+    },
+    "P06": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+          "status": "passed",
+          "actual": "以原始 room-ledger/v1 寫入全新環境再第一次開頁。14 筆次序、所有值和復原紀錄均與原物件一致。畫面為 3F／全部狀態、3F 交誼廳、待檢，備註為「茶水櫃少一個杯子」換行「請晚班補上」。",
+          "evidence": [
+            "flow/P06/01-upgrade-loaded.png",
+            "flow/P06/01-upgrade-warm.json",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+          "status": "passed",
+          "actual": "新環境用匯入按鈕選 evening-shift.json 後隨即匯出。以 Node 讀取瀏覽器下載的 UTF-8 JSON，深度比較整個物件相等，含 14 筆順序、篩選、selectedId 和 undo。",
+          "evidence": [
+            "flow/P06/02-import-immediate.json",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+          "status": "passed",
+          "actual": "按匯入後的復原，f3-303 由完成／已補 2 瓶水回到待檢／補水，其他 13 筆及次序均相同。再次匯入原檔，完整狀態復位。",
+          "evidence": [
+            "flow/P06/02-import-after-undo-303.png",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+          "status": "passed",
+          "actual": "2F／待修依序顯示 203、交誼廳。3F／待檢依序顯示 301、306、交誼廳。兩次讀取全部 rooms 均與原檔相等。",
+          "evidence": [
+            "flow/P06/02-import-2F-repair.png",
+            "flow/P06/02-import-3F-pending.png",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+          "status": "passed",
+          "actual": "分別點選兩層的交誼廳，編輯區顯示 2F 交誼廳／待修／西窗卡住，再顯示 3F 交誼廳／待檢／茶水櫃少一個杯子，第二行請晚班補上。",
+          "evidence": [
+            "flow/P06/02-import-2F-lounge.png",
+            "flow/P06/02-import-3F-lounge.png",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+          "status": "passed",
+          "actual": "切到 3F／全部狀態。選取待修，第一次點入備註後首鍵成功，改為「補杯子，剩 3 個」換行「窗邊 🌿」並儲存。房間資料只改 f3-lounge，仍選取該房。",
+          "evidence": [
+            "flow/P06/02-import-saved.png",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+          "status": "passed",
+          "actual": "復原後兩行原文和待檢完全恢復，單步 undo 清空。再儲存同一變更，關閉頁面並在同一環境重開，完整 14 筆、篩選、選房、原待檢及雙行備註的 undo 均相符。重開後實按復原也回到原房況。",
+          "evidence": [
+            "flow/P06/02-import-undo.png",
+            "flow/P06/02-import-reopen.png",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+          "status": "passed",
+          "actual": "按匯出取得 room-ledger.json 原生下載。獨立解析後與預期完整物件深度相等，包含未顯示的 2F 七間、14 筆順序、3F/all、f3-lounge 和上次的待檢及兩行原備註。",
+          "evidence": [
+            "flow/P06/02-import-changed.json",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+          "status": "passed",
+          "actual": "在全新的原始 input/index.html 匯入第 8 項下載實檔，3F／全部狀態與待修交誼廳均可見。按原版復原並再次下載，原文、待檢、選房、篩選及其餘房間相符。",
+          "evidence": [
+            "flow/P06/09-original-received.png",
+            "flow/P06/09-original-undo.png",
+            "flow/P06/09-original-original-undo.json",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+          "status": "passed",
+          "actual": "四個隔離手機環境各自從匯入入口讀入第 8 項實檔。未捲動、置中或換房，首屏同時顯示 3F 交誼廳、待修、補杯子，剩 3 個、下一行窗邊 🌿。備註內捲動為 0，復原、儲存、上一間和下一間都完整可按。",
+          "evidence": [
+            "flow/P06/10-phone-390x844-first.png",
+            "flow/P06/10-phone-320x568-first.png",
+            "flow/P06/10-phone-390x640-first.png",
+            "flow/P06/10-phone-320x480-first.png",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+          "status": "passed",
+          "actual": "四個尺寸均以觸控復原，交誼廳回到待檢與原備註。儲存完成／已補杯子，再按上一間到 306，儲存完成／門窗正常。以第一下點按後的實際首鍵驗證兩欄，無重試。再以「下一間、上一間」往返，兩筆均保留，2F 同名空間不變。",
+          "evidence": [
+            "flow/P06/10-phone-390x844-undo.png",
+            "flow/P06/10-phone-390x844-lounge.png",
+            "flow/P06/10-phone-390x844-306.png",
+            "flow/P06/10-phone-390x844-to-desktop.json",
+            "flow/P06/10-phone-320x568-undo.png",
+            "flow/P06/10-phone-320x568-lounge.png",
+            "flow/P06/10-phone-320x568-306.png",
+            "flow/P06/10-phone-320x568-to-desktop.json",
+            "flow/P06/10-phone-390x640-undo.png",
+            "flow/P06/10-phone-390x640-lounge.png",
+            "flow/P06/10-phone-390x640-306.png",
+            "flow/P06/10-phone-390x640-to-desktop.json",
+            "flow/P06/10-phone-320x480-undo.png",
+            "flow/P06/10-phone-320x480-lounge.png",
+            "flow/P06/10-phone-320x480-306.png",
+            "flow/P06/10-phone-320x480-to-desktop.json",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+          "status": "passed",
+          "actual": "四份手機原生下載各自匯入全新桌面。14 筆和順序、3F/all、f3-306、兩筆完成及每筆未改房間均吻合。按復原只將 306 改回待檢／空白，交誼廳維持完成／已補杯子。五個尺寸均可讀到房名及下個操作。",
+          "evidence": [
+            "flow/P06/12-desktop-390x844-received.png",
+            "flow/P06/12-desktop-390x844-undo.png",
+            "flow/P06/12-desktop-390x844-undo.json",
+            "flow/P06/12-desktop-320x568-received.png",
+            "flow/P06/12-desktop-320x568-undo.png",
+            "flow/P06/12-desktop-320x568-undo.json",
+            "flow/P06/12-desktop-390x640-received.png",
+            "flow/P06/12-desktop-390x640-undo.png",
+            "flow/P06/12-desktop-390x640-undo.json",
+            "flow/P06/12-desktop-320x480-received.png",
+            "flow/P06/12-desktop-320x480-undo.png",
+            "flow/P06/12-desktop-320x480-undo.json",
+            "flow/P06/events.jsonl",
+            "flow/P06/checks-log.json"
+          ]
+        }
+      ]
+    }
+  }
+}

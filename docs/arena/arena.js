@@ -110,7 +110,7 @@ function renderSetup(run){
  panel.innerHTML='<summary>Run conditions and provenance</summary><dl>'+fields.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(typeof v==='object'?JSON.stringify(v):v)+'</dd>').join('')+'</dl>'+(run.notes?'<p>'+esc(run.notes)+'</p>':'')+(run.runNotes?'<a href="'+esc(run.runNotes)+'">Generation notes</a>':'')+(run.skillSource?' <a href="'+esc(run.skillSource)+'">Skill input</a>':'');
  $('#run-content').append(panel);
 }
-$('#run-select').innerHTML=reports.map((r,i)=>'<option value="'+i+'">'+esc(label(r)+' · '+r.id)+'</option>').join('');
+$('#run-select').innerHTML=reports.map((r,i)=>'<option value="'+i+'">'+esc(r.id+' · '+label(r))+'</option>').join('');
 $('#run-select').disabled=reports.length===0;
 $('#run-count').textContent=runs.filter(r=>r.summary).length+' rendered evaluations · '+reports.filter(r=>!r.summary).length+' unrendered attempts';
 function selectRun(index,show=true){

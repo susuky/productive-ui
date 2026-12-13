@@ -1,0 +1,280 @@
+:root {
+  --ink:#22362b;
+  --grass:#24533d;
+  --muted:#646c61;
+  --orange:#b3371e;
+  --rule:#dadccf;
+  --paper:#fffefa;
+  --cream:#f7f5ed;
+  --side:clamp(18px,3.4vw,56px);
+  --serif:"Songti TC","Noto Serif CJK TC","Noto Serif TC","PMingLiU",serif;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  background:var(--cream);
+  text-size-adjust:100%;
+  -webkit-text-size-adjust:100%;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+h1,h2,h3,p,body{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.4}
+h1{font-size:1.4rem;display:flex;align-items:center;gap:10px;white-space:nowrap}
+h1 img{width:37px;height:37px}
+h2{font-size:1.55rem}
+h3{font-weight:600;color:var(--muted);display:flex;align-items:center;gap:10px;font-size:.91rem;margin:26px 0 8px}
+h3::after{content:"";flex:1;height:1px;background:#d6d6c6}
+h3 span{font-size:.86rem;font-weight:400}
+button,input{font:inherit;color:inherit}
+button{
+  display:inline-flex;gap:7px;justify-content:center;align-items:center;cursor:pointer;min-height:42px;
+  padding:8px 13px;border:1px solid transparent;border-radius:10px;background:none;
+  font-size:.935rem;font-weight:600;line-height:1.35;touch-action:manipulation;
+}
+button:not(:disabled):active{background-color:#eae9de}
+button:disabled{cursor:default;opacity:.5}
+button svg,#saved svg{flex:none;width:1.16rem;height:1.16rem;display:block}
+button:focus-visible,input:focus-visible{outline:3px solid #1f71a7;outline-offset:2px}
+button.primary{background:var(--grass);color:white;border-color:var(--grass);padding-inline:17px}
+button.primary:not(:disabled):active{background:#142e23}
+.outlined{border-color:#c3c8b8;background:var(--paper);color:var(--grass)}
+.icon{width:42px;min-height:42px;padding:0}
+.mobile,#closeBook,.initial .work{display:none}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+header{background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar,main,#messages{width:min(100% - var(--side)*2,1210px);margin-inline:auto}
+.bar,.heading,#workMenu,.start{display:flex;align-items:center;gap:10px}
+.bar{min-height:74px;gap:18px}
+#saved{display:flex;align-items:center;color:var(--muted);gap:5px;font-size:.82rem}
+#saved svg{width:16px;color:var(--grass)}
+#saved.failed{color:var(--orange)}
+.work,.heading button:first-of-type{margin-inline-start:auto}
+#messages:empty{display:none}
+#error,#undoRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:3px 8px 3px 18px;border-radius:10px;font-size:.94rem}
+#error span,#undoRow span{overflow-wrap:anywhere}
+#error{background:#ffe3d7;color:#8a2619}
+#undoRow{background:#e4e9d9;color:#233d2a}
+#undoRow button,#error button{flex:none}
+#undoRow button{color:var(--grass)}
+#welcome,#emptyPlan{display:flex;flex-direction:column;align-items:center;text-align:center}
+#welcome{min-height:calc(90svh - 74px);justify-content:center;padding-block:32px}
+#welcome img{width:min(78vw,312px,41svh);margin-bottom:22px}
+#welcome h2{font-size:clamp(1.75rem,3.4vw,2.45rem);letter-spacing:.02em}
+#welcome p,#emptyPlan p{color:var(--muted);margin:13px 0 28px}
+.start{justify-content:center;gap:14px;flex-wrap:wrap}
+.start button{min-height:50px;font-size:1rem;padding-inline:21px}
+#emptyPlan{border:1px dashed #c8cabc;background:#faf9f3;justify-content:center;min-height:440px;height:calc(100svh - 172px);max-height:620px;padding:22px;border-radius:18px}
+#emptyPlan img{width:min(200px,50%);margin-bottom:18px}
+#workspace{display:grid;grid-template-columns:minmax(300px,32%) minmax(0,1fr);align-items:start;gap:clamp(26px,4vw,72px);margin:36px 0 60px}
+#shelf{position:sticky;top:18px;max-height:calc(100svh - 36px);overflow:auto;padding:4px 6px 6px;margin:-2px -6px 0;scrollbar-width:thin}
+#book .heading{padding-inline:4px}
+.recipe{display:flex;align-items:center;border-radius:13px;position:relative;padding-right:6px;min-width:0}
+.recipe+.recipe{margin-top:4px}
+.recipe .select{min-width:0;flex:1;padding:10px 6px 10px 9px;gap:11px;text-align:left}
+.recipe .recipe-name{font-weight:600;font-size:1.035rem;flex:1;overflow-wrap:anywhere}
+.recipe .portion{font-weight:500;font-size:.94rem;color:#506153;white-space:nowrap}
+.recipe .plate{width:48px;height:48px;flex:none}
+.download{color:var(--muted);flex:none;margin-left:3px}
+.recipe.selected{background:#e1e9d9}
+.recipe.selected::before{content:"";width:4px;height:55%;background:var(--grass);position:absolute;left:0;border-radius:4px}
+.selected .recipe-name,.selected .portion{font-weight:700;color:#19422c}
+.remove{color:#6e756a;flex:none;margin-left:3px}
+.verb{color:var(--grass);display:flex;align-items:center;gap:3px;white-space:nowrap}
+.verb svg{width:16px}
+#plan{min-width:0;filter:drop-shadow(0 2px 2px #46330b09)}
+#dish{border-radius:18px 18px 0 0;background:#f4e7c6;border:1px solid #e6d8b3;border-bottom:0;display:flex;align-items:center;padding:23px clamp(18px,2.15vw,38px);gap:17px}
+#art{width:clamp(76px,7.3vw,104px);flex:none}
+.plate{width:100%;display:block}
+.detail{min-width:0;flex:1}
+#title{font-family:var(--serif);font-size:clamp(1.56rem,2.25vw,2.1rem);overflow-wrap:anywhere;line-height:1.3}
+#original{color:#675734;font-size:.91rem;padding:7px 5px;min-height:36px;margin:3px 0 -5px -5px;font-weight:500;justify-content:flex-start;text-align:left}
+#original svg{width:16px}
+#quantity{display:flex;align-items:flex-end;flex-direction:column;gap:6px;flex:none;max-width:100%}
+.stepper{display:flex;align-items:stretch;background:var(--paper);border:1px solid #d7c6a0;border-radius:13px;box-shadow:0 2px 0 #ab74231a;max-width:100%}
+.stepper label{display:flex;align-items:center;justify-content:center;gap:5px;font-size:1rem;padding:0 6px;color:var(--ink);min-width:0}
+.stepper button{width:48px;padding:0;min-height:50px;color:var(--grass);flex:none}
+.stepper svg{width:21px;height:21px}
+.stepper input{border:0;padding:0;min-height:44px;min-width:1.5ch;max-width:9ch;appearance:textfield;background:transparent;color:var(--ink);text-align:center;font-size:1.5rem;font-weight:700;line-height:1.2;font-family:inherit;border-radius:4px}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#invalid{color:#8e2715;font-size:.82rem}
+#receipt{position:relative;background:var(--paper);border-inline:1px solid #e0e0d4;padding:23px clamp(18px,2.5vw,38px) 22px}
+#receipt::after{content:"";position:absolute;bottom:-9px;left:0;right:0;height:10px;background:var(--paper);mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,transparent 0) 0/18px 100%}
+#receipt .heading{margin-bottom:14px;gap:14px}
+#count{font-size:.92rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+th,td{padding:0}
+thead th{font-size:.875rem;font-weight:500;color:var(--muted);padding-block:11px;border-bottom:1px solid #9fa898}
+thead th:first-child{width:48%}
+thead th:nth-child(2){color:var(--orange)}
+th+th,td{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:not(:last-child){border-bottom:1px solid #e7e6dc}
+tbody th{font-size:1.045rem;font-weight:600;overflow-wrap:anywhere}
+tbody label{display:flex;align-items:center;gap:15px;min-height:54px;cursor:pointer;padding:7px 0}
+tbody input{margin:0;appearance:none;width:21px;height:21px;border:1.65px solid #8e9b8a;border-radius:7px;flex:none;cursor:pointer;display:grid;place-items:center;background:#fff}
+tbody input:checked{background:var(--grass);border-color:var(--grass)}
+tbody input:checked::before{content:"";display:block;width:5px;height:10px;border-right:2px solid white;border-bottom:2px solid white;transform:translateY(-1px) rotate(45deg)}
+.variant,tbody small{font-size:.88rem;font-weight:400;color:var(--muted);margin-left:4px}
+.part,.total{font-family:Arial,"PingFang TC","Noto Sans CJK TC",sans-serif;overflow-wrap:anywhere}
+.part{font-size:1rem;color:#898f85}
+.present .part{color:var(--orange);font-weight:500}
+.part div{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.share{height:5px;width:clamp(24px,4vw,70px);border-radius:3px;background:#f0e6d4;overflow:hidden;margin-right:auto}
+.share span{display:block;background:#d16c45;height:100%;border-radius:inherit}
+.total{font-size:1.17rem;color:var(--ink)}
+.total span{width:1.3rem;display:inline-block;text-align:left;color:var(--muted);font-size:.94rem}
+.bought label>span,.bought td{color:#737a70;text-decoration:line-through;font-weight:400}
+.bought .share{opacity:.5}
+dialog{color:var(--ink);background:var(--paper);border:0;padding:0;border-radius:16px;width:min(425px,94vw);max-height:90svh}
+dialog::backdrop{background:#13271c65}
+body:has(dialog[open]){overflow:hidden}
+#replace{padding:26px}
+#replace p{margin:15px 0 26px;color:var(--muted)}
+#replace form{display:flex;gap:12px;justify-content:flex-end}
+#drawer{background:var(--cream);overscroll-behavior:contain}
+#drawer #book{padding:0 14px 20px}
+#drawer .heading{position:sticky;top:0;z-index:3;background:var(--cream);padding:12px 0;border-bottom:1px solid var(--rule)}
+#drawer #closeBook{display:inline-flex}
+#drawer #messages{width:100%;position:sticky;top:70px;z-index:2}
+#drawer h3{margin:15px 0 5px}
+#drawer .recipe{scroll-margin-top:116px}
+@media(hover:hover){
+  .outlined:hover,.plain:hover,.stepper button:hover,.add:hover,#undo:hover,#original:hover{background:#244f3810}
+  .recipe:not(.selected):hover{background:#ecece1}
+  .remove:hover{background:#f5d9cd;color:#9d2915}
+  button.primary:not(:disabled):hover{background:#173d2b}
+  tbody tr:hover{background:#faf8f0}
+  .download:hover{background:#e1e9d9;color:var(--grass)}
+}
+@media(max-width:1040px){
+  #workspace{gap:22px;grid-template-columns:290px minmax(0,1fr)}
+  .recipe .select{padding-inline:7px;gap:6px}
+  .recipe .plate{width:40px;height:40px}
+  #dish{gap:10px;padding:20px 16px}
+  #art{width:62px}
+  .stepper button{width:44px;min-height:44px}
+  .stepper input{font-size:1.3rem}
+  .stepper label{padding:0 3px}
+  #title{font-size:1.4rem}
+  .share{display:none}
+  thead th:first-child{width:45%}
+  thead th:nth-child(2){width:22%}
+}
+@media(max-width:800px){
+  :root{--side:16px}
+  .bar,main,#messages{max-width:660px}
+  .bar{min-height:62px;gap:6px}
+  h1{font-size:1.21rem;gap:6px}
+  h1 img{width:30px;height:30px}
+  h2{font-size:1.28rem}
+  .mobile{display:inline-flex}
+  #saved:not(.failed){display:none}
+  #saved.failed{position:absolute;top:61px;right:5px;background:var(--paper);font-size:.75rem}
+  #showBook,.bar .work:first-of-type{margin-inline-start:auto}
+  .planning .work{margin-left:auto}
+  .work{position:relative}
+  #workMenu{display:none;position:absolute;z-index:5;right:0;top:calc(100% + 3px);width:180px;background:var(--paper);padding:6px;box-shadow:0 8px 30px #253b292b;border:1px solid var(--rule);border-radius:14px}
+  #workMenu.shown{display:grid;gap:2px}
+  #workMenu button{justify-content:flex-start;border:0}
+  .soft{padding:5px 9px;gap:6px;border:1px solid #d2d6c9}
+  button{min-height:44px}
+  #workspace{display:block;margin:18px 0 42px}
+  #emptyPlan,.planning #shelf{display:none}
+  #shelf{position:static;max-height:none;overflow:visible}
+  #shelf #book .heading{padding:0}
+  #dish{padding:16px;gap:12px}
+  #art{width:72px}
+  #receipt{padding:15px 17px 18px}
+  #receipt .heading{gap:10px;margin-bottom:5px}
+  #count{font-size:.85rem}
+  #original{min-height:40px;margin-block:0 -6px;font-size:.85rem;gap:5px}
+  tbody label{gap:10px;min-height:51px}
+  tbody th{font-size:1rem}
+  .total{font-size:1.11rem}
+  .part{font-size:.975rem}
+  .total span{font-size:.85rem;width:1.18rem}
+  .recipe{padding-right:0}
+  .recipe .plate{width:46px;height:46px}
+  .recipe .select{gap:10px}
+  .recipe .recipe-name{font-size:1rem}
+  #drawer .heading{gap:5px}
+  #drawer .heading .outlined{font-size:.9rem;padding-inline:8px}
+  .icon{width:44px;min-height:44px}
+  #welcome{min-height:calc(90svh - 62px)}
+  #welcome p{max-width:21em}
+  .start{gap:10px}
+  .start button{padding-inline:15px}
+}
+@media(max-width:520px){
+  :root{--side:12px}
+  .bar{min-height:58px;gap:5px;flex-wrap:wrap}
+  .soft{white-space:nowrap}
+  .soft{border:0;padding-inline:7px;font-size:.92rem;gap:4px}
+  #workspace{margin-top:12px}
+  #dish{padding:14px;display:grid;grid-template-columns:58px 1fr auto;gap:9px 11px}
+  #art{width:58px}
+  .detail{grid-column:2/-1}
+  #quantity{grid-column:1/-1;justify-self:stretch;align-items:stretch}
+  .stepper{justify-content:space-between}
+  .stepper button{width:30%}
+  .stepper label{flex:1}
+  #title{font-size:1.32rem}
+  #original{min-height:44px;margin-bottom:-10px;margin-top:-4px}
+  #receipt{padding:12px 13px 15px}
+  #receipt .heading{gap:7px;flex-wrap:wrap;margin-bottom:3px}
+  #receipt h2{font-size:1.22rem}
+  #count{font-size:.81rem}
+  #csv{font-size:.875rem;padding-inline:10px;gap:4px}
+  thead th{font-size:.82rem;padding-block:9px}
+  thead th:first-child{width:46%}
+  thead th:nth-child(2){width:20%}
+  tbody label{gap:9px}
+  .variant,tbody small{font-size:.82rem;margin-left:0;display:inline-block}
+  .start{flex-direction:column;align-items:stretch}
+  #welcome p{max-width:17em;font-size:.95rem}
+  #welcome img{width:min(70vw,37svh)}
+  #welcome{padding:20px 0}
+  .start button{padding-inline:24px}
+  #undoRow,#error{padding-left:10px;font-size:.88rem}
+  #replace{padding:18px}
+}
+@media(max-width:355px){
+  :root{--side:8px}
+  .soft{padding-inline:4px}
+  h1{font-size:1.13rem;gap:4px}
+  h1 img{width:27px;height:27px}
+  #receipt{padding-inline:10px}
+  .recipe .plate{width:33px;height:33px}
+  .recipe .select{gap:6px}
+  #drawer #book{padding-inline:9px}
+  .recipe .portion{font-size:.86rem}
+  .recipe .recipe-name{font-size:.95rem}
+  #dish{padding:11px}
+  #original .format{display:none}
+  .total{font-size:1.03rem}
+  .part{font-size:.92rem}
+}
+@media(max-width:520px) and (max-height:640px){
+  #plan{container-type:inline-size}
+  #dish{grid-template-columns:minmax(0,1fr) auto;column-gap:6px}
+  #art{display:none}
+  .detail{grid-column:1}
+  #quantity{grid-column:2;align-self:center}
+  #title{font-size:1.19rem}
+  .stepper button{width:44px}
+  .stepper input{font-size:1.17rem;max-width:4ch}
+  .stepper label{gap:1px}
+  #original{margin-top:0;margin-bottom:-14px}
+  #original{font-size:.79rem}
+  #receipt{padding-block:9px}
+}
+
+@container (max-width:17rem){
+  #dish{display:flex;flex-wrap:wrap}
+  .detail{flex-basis:100%}
+  #quantity,.stepper{width:100%}
+  #original .format{display:none}
+  thead th:first-child{width:40%}
+  thead th:nth-child(2){width:26%}
+  .part div{padding-right:6px}
+}

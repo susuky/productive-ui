@@ -1,0 +1,38 @@
+two notes [
+  '東區 › 活動中心海邊的信copies3$.branches[0].stops[0].books[0].copies東區補 2 本，週三帶到。',
+  '西區 › 活動中心海邊的信copies2$.branches[1].stops[1].books[1].copies西區補 3 本，週五核對。\n' +
+    '留一份預約單。'
+]
+after edit [ 'branches', 1, 'stops', 1, 'books', 1, 'copies' ] 12
+Tree undo and redo passed
+search hit [ 'branches', 0, 'stops', 0, 'books', 1, 'copies' ] [ 'branches', 0, 'stops', 0, 'books', 1, 'copies' ]
+Code edit and plain JSON match including "03", false, null, arrays and Unicode
+desktop work file OK
+import view before next locator {
+  width: 320,
+  height: 536,
+  row: [ 193, 228 ],
+  tree: [ 112, 309.71875 ],
+  note: [ 436, 524 ],
+  fullyVisible: true
+}
+typing [ 'note', 'done', '週五已補 3 本。\n通知珮雯 📚' ]
+mobile export [ 'branches', 1, 'stops', 1, 'books', 1, 'copies' ] [
+  {
+    path: [ 'branches', 0, 'stops', 0, 'books', 0, 'copies' ],
+    note: '東區補 2 本，週三帶到。'
+  },
+  {
+    path: [ 'branches', 1, 'stops', 1, 'books', 1, 'copies' ],
+    note: '週五已補 3 本。\n通知珮雯 📚'
+  }
+] { title: '海邊的信', copies: 19, shelf: '08', reserved: null }
+desktop restored selected {
+  width: 1120,
+  height: 680,
+  row: [ 540, 568 ],
+  tree: [ 118, 680 ],
+  note: [ 201.625, 289.125 ],
+  fullyVisible: true
+}
+PASS round trip mobile and desktop, removal, undo removal, remaining mark and plain file

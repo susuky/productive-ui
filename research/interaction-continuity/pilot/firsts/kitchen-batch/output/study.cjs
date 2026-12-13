@@ -1,0 +1,18 @@
+const {chromium}=require("playwright"),fs=require("fs")
+const recipes=fs.readdirSync('input/samples').map(n=>JSON.parse(fs.readFileSync('input/samples/'+n)))
+const active=recipes[3], servings=[3,1,2,3]
+const get=(n)=>n.toFixed(6).replace(/\.?0+$/,'')
+const paint=(c)=>{
+let amounts=new Map()
+recipes.forEach((r,i)=>r.ingredients.forEach(t=>{
+ let key=t.itemId+t.unit
+ if(!amounts.has(key))amounts.set(key,{...t,m:0,total:0})
+ let a=amounts.get(key),n=servings[i]*t.quantity/r.servings;a.total+=n;if(i===3)a.m+=n
+}))
+const menu=recipes.map((r,i)=>'<p class="'+(i===3?'active':'')+'"><strong>'+r.title+'</strong><span>'+servings[i]+' 份</span></p>').join('')
+const lines=(all)=>Array.from(amounts.values()).filter(x=>all||x.m>0).map(x=>'<p><strong>'+(all?'◯  ':'')+x.name+' <small>'+x.variant+'</small></strong>'+(c==='B'?'<em>'+(x.m?get(x.m):'')+'</em>':'')+'<span>'+get(all?x.total:x.m)+' '+x.unit+'</span></p>').join('')
+let adjustment='<div class="now"><h1>'+active.title+'</h1><button>−　'+servings[3]+' 份　＋</button></div>'
+let list='<h2>購物清單 <small>12 項</small> <b>↓ CSV</b></h2>'
+return '<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#f6f3eb;font:16px/1.4 Arial,"Noto Sans CJK TC";color:#263a30}header{padding:17px 3%;background:#fff;font-size:20px;font-weight:bold;border-bottom:1px solid #cfcec6}b{float:right;color:#315942;font:bold 15px sans-serif;padding:4px 12px}main{display:grid;grid-template-columns:255px auto 350px;gap:24px;margin:30px 4%}section{padding:18px 23px;background:white;border-radius:12px}aside{padding:0 14px}h1,h2{font:700 24px "Noto Serif CJK TC";margin:8px 0 18px}h2{font-size:21px}.now{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}button{border:0;border-radius:30px;background:#c74b26;color:white;padding:12px 18px;font-size:18px}p{padding:12px 0;margin:0;display:flex;border-bottom:1px solid #e1e1da;gap:10px}strong{flex:1}span{width:88px;text-align:right;font-variant-numeric:tabular-nums}small{font:14px sans-serif;color:#756d60}em{font:500 16px Arial;color:#ad4727;width:72px;text-align:right}aside p{padding:20px 8px}aside span{width:auto}.active{background:#f3ddc7;color:#91351d}.B main{grid-template-columns:280px auto;max-width:1040px;margin-inline:auto}.B .now{padding:18px 0;background:#fff6e9;border-bottom:2px solid #264434;margin:-18px -23px 18px;padding-inline:23px;border-radius:10px 10px 0 0}.B .now h1{margin:0}.B section{padding:18px 26px}.keys{font-size:14px;color:#6e665c}.keys em{font-size:14px}.keys strong{font-weight:400}@media(max-width:810px){aside{display:none}main,.B main{display:block;margin:10px}section,.B section{padding:12px 14px;margin-bottom:12px}.B .now{margin:-12px -14px 12px;padding-inline:14px}.now{gap:6px}h1{font-size:19px;margin:0}button{font-size:15px;padding-inline:10px}p{gap:6px}span{width:75px}em{width:52px}}</style><body class="'+c+'"><header>週末備餐 <b>食譜　工作檔</b></header><main><aside><h2>這次備餐 <b>＋</b></h2>'+menu+'</aside><section>'+adjustment+(c==='A'?'<h2>這道菜用量</h2>'+lines(false)+'</section><section>':"")+list+(c==="B"?'<p class="keys"><strong>食材</strong><em>這道菜</em><span>合計</span></p>':'')+lines(true)+'</section></main></body></html>'
+}
+;(async()=>{let b=await chromium.launch({args:['--disable-gpu']});try {for(let v of [{width:1180,height:760},{width:360,height:600}]){for(let c of ['A','B']){let p=await b.newPage({viewport:v});await p.setContent(paint(c));await p.screenshot({path:'output/experiment-'+c+v.width+'.png'});await p.close()}}}finally{await b.close()}})()

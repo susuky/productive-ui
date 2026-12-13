@@ -18,7 +18,7 @@
 
 ## 正在收斂的項目
 
-- Productive UI 新原型已由未讀舊結論的代理從第一性原理重寫，三個已公開舊題的首次試作完成，正在匿名操作比較。新的三類陌生題目與原始工具正在固定及預驗；本輪採用門檻維持不變。
+- Productive UI [第一性原理開發試用](../../interaction-continuity/README.md)三個舊題完成：整體 2／3、視覺 1／3，兩版固定功能各 36／36。第四輪候選經獨立審查修訂，於 2026-12-13T08:01:24Z 凍結校正曲線、活動報到、Leaflet 巡點三題與四條件；36 份首次建構進行中，原採用門檻維持不變。見[凍結協議](../../../arena/transfer-fourth/protocol.json)。
 - Productive UI 採用後正式 Skill 發布與三種普通需求的乾淨公開安裝驗收。
 - AI Discoverability [0.1.0 已正式發布](https://github.com/susuky/ai-discoverability/releases/tag/v0.1.0)，tag 與 main 同為 `5b4a174`。90 項測試、fixture、20 組歷史重播及公開乾淨安裝通過；新代理獨立核對來源與分母，原始失敗完整保留。最終三道 CI 成功，Git 乾淨，完整 checkout 約 200 MB。
 - 歷史產品截圖以確切 Git 版本提供；目前正式發布為 796,472,564 bytes。原 1,566 張目的地驗證保留，獨立審查所提兩項比較控制問題已修，新的 Reviewer 已通過完整公開操作；原始失敗與修正後證據均保留。
