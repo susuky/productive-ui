@@ -1,0 +1,51 @@
+import {start,shot,audit} from './helpers.mjs'
+import assert from 'node:assert/strict'
+const pick=async(p,content)=>{
+ await p.locator('#bar [data-action=import]').click()
+ await p.locator('#upload').setInputFiles(content.map((c,i)=>({name:'file'+i+'.csv',mimeType:'text/csv',buffer:Buffer.from(c)})))
+ await p.locator('#modal-body button[type=submit]').click()
+}
+await start(async page=>{
+ const p=await page(1280,720)
+ const a='\uFEFFid,label,concentration,response,included\r\n'
+ const b='id,label,response\r\n'
+ await pick(p,[a+'r1,"line 1\r\nline 2",-2.5,2.5,true\r\nr2,x,0,1.0,true\r\nr3,y,1.25,.25,true\r\nr4,z,2.0,1.75,false\r\n',b+'r1,X,0.25\r\nu2,X,1.25\r\nu3,"a ""unit""",3.4\r\n'])
+ assert.deepEqual(await p.locator('#unknown-table tbody .value').allTextContents(),['1.250000','−0.416667','−4.000000外推'])
+ await p.locator('#unknown-table .record').last().click()
+ await shot(p,'negative');await audit(p,'negative')
+ await p.locator('#standard-table .record').first().click()
+ await p.locator('#detail button').click()
+ assert.equal(await p.locator('.include input').first().isChecked(),false)
+ assert.equal(await p.locator('.include input').last().isChecked(),false)
+ console.log('PASS negative slope, BOM, CRLF quoted label, pre-excluded row, signed inverse and extrapolation, reused ID across tables')
+ await pick(p,[a+'r1,A,5,0.1,true\nr2,A,5,0.2,true\n'])
+ assert.match(await p.locator('#equation').innerText(),/相同/)
+ assert.equal(await p.locator('#results').isDisabled(),true)
+ await pick(p,[a+'r1,A,0,0.25,true\nr2,A,1,0.25,true\nr3,A,2,0.25,true\n'])
+ assert.equal(await p.locator('#results').isDisabled(),true)
+ assert.match(await p.locator('#equation').innerText(),/斜率為零/)
+ await p.locator('#standard-table .resp input').last().fill('0.46')
+ await p.locator('#standard-table .resp input').last().press('Tab')
+ assert.equal(await p.locator('#results').isDisabled(),false)
+ console.log('PASS identical concentrations, zero slope, direct edit + Tab recovered fit')
+ await p.locator('#rename').click();await p.locator('#newname').fill('第三組樣本');await p.locator('#newname').press('Enter')
+ await p.reload();assert.equal(await p.locator('#title').textContent(),'第三組樣本')
+ await p.locator('#bar [data-action=new]').click();await p.locator('[data-action=demo]').click()
+ await p.locator('#undo').click();assert.equal(await p.locator('#title').textContent(),'第三組樣本')
+ await p.locator('#redo').click();assert.equal(await p.locator('#title').textContent(),'示範分析')
+ console.log('PASS rename/reload, replace analysis, undo and redo')
+ const q=await page(320,568,true);
+ await shot(q,'short-phone')
+ const check=async (selector)=>{const box=await q.locator(selector).boundingBox();assert.ok(box.y+box.height<519,JSON.stringify(box))}
+ await check('#detail button');await check('.focusval')
+ await q.locator('#detail button').tap();await q.locator('#detail button').tap()
+ assert.equal(await q.locator('.include input').last().isChecked(),true)
+ await q.locator('#more').tap();await q.locator('#modal-body [data-action=open]').tap()
+ await q.locator('#upload').setInputFiles('output/work.json')
+ await q.locator('button[type=submit]').tap();await q.reload()
+ assert.equal(await q.locator('.include input').last().isChecked(),false)
+ assert.equal(await q.locator('#standard-table .resp input').nth(2).inputValue(),'0.5034567891234567')
+ await q.locator('a[href="#unknowns"]').tap()
+ await shot(q,'short-unknowns')
+ console.log('PASS short screen fully visible outlier, paired touch exclusion and restoration, portable mobile open and reload')
+})
