@@ -17,14 +17,15 @@
 | AI Discoverability 評測 | 引用來源、品牌、部分排名及分母修正；既有三項驗證流程通過 | [評測案例](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/evaluator) · [最新檢查](https://github.com/susuky/ai-discoverability/tree/main/examples/publication/joint-2026-12-13) |
 | AI Discoverability 策略 | 第一輪失敗保留，第二輪候選對正式版及無 Skill 均為 2／3 匿名偏好、三項功能門檻通過，受測指令已發布 | [策略比較](https://github.com/susuky/ai-discoverability/tree/main/examples/strategy-benchmark/second) |
 | 曝光後測 | 原四產品固定搜尋 0／20、未登入 Gemini 推薦 0／9；GitHub 品牌查詢找到儲存庫。四個新工具與 13 個獨立代理回答各自保留 | [完整後測](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/after) |
-| 公開部署 | 第三輪研究已由 `d0585005d` 發布；5 個 HTTP 入口、12 張結果卡、3 組比較圖片及 320／390 px 手機操作通過。既有比較元件的 300 個狀態、20 次重開與 16 次原圖分頁驗收保留 | [第三輪公開驗收](../../../arena/transfer-third/publication-live/README.md) · [比較元件獨立驗收](case-public-recheck/review.md) |
+| 公開部署 | 第四輪由 `9fab38e` 發布；新 Reviewer 核對 36 份成品、216 張圖、55 個 sitemap 入口及 523 個連結。三種正式產品完整匯檔、重開及交接通過；儲存隔離與原圖索引的公開說明正修正後重驗 | [第四輪首次公開審查](../../../arena/transfer-fourth/publication-live/README.md) · [比較元件獨立驗收](case-public-recheck/review.md) |
+| 巡點連續點按 | 原 r12 快速點按漏選已重現；單行標記事件修正通過新 Reviewer 的 66 項操作及短屏六次原失敗順序，30 份原生下載正確；原始成績保留 | [修正與獨立證據](../../../arena/transfer-fourth/follow-up/r12-correction/README.md) |
 
 ## 正在收斂的項目
 
 - 第四輪原巡點題的外部部分是 Leaflet 函式庫與自製應用。已於 2026-12-13T12:30:27Z 固定[成熟外部完整產品補充實驗](../../../arena/mature-extension/protocol.json)：完整 jbt/markdown-editor 新增具名版本、差異比較、還原與交接；四條件各三次、相同候選，獨立門檻先固定，正在建構。原第四輪九組分母保持原樣。
 - Productive UI 採用後正式 Skill 發布與三種普通需求的乾淨公開安裝驗收。
 - AI Discoverability [0.1.0 已正式發布](https://github.com/susuky/ai-discoverability/releases/tag/v0.1.0)，tag 與 main 同為 `5b4a174`。90 項測試、fixture、20 組歷史重播及公開乾淨安裝通過；新代理獨立核對來源與分母，原始失敗完整保留。最終三道 CI 成功，Git 乾淨，完整 checkout 約 200 MB。
-- 歷史產品截圖以確切 Git 版本提供；上一個已驗證正式發布為 813,156,235 bytes。原 1,566 張目的地驗證保留，獨立審查所提兩項比較控制問題已修，新的 Reviewer 已通過完整公開操作；原始失敗與修正後證據均保留。
+- 歷史產品截圖以確切 Git 版本提供；第四輪實際發布為 818,403,033 bytes。原 1,566 張目的地驗證保留，獨立審查所提兩項比較控制問題已修，新的 Reviewer 已通過完整公開操作；原始失敗與修正後證據均保留。
 - 兩個專案正式版本、最後獨立審查、遠端與部署核對、工作區及容量收尾。
 
 Host 未提供實際 Token 與成本，所有觀察保留 `null`；降低 20% 的效率門檻保持未完成。Google 第一名與長期 AI 推薦率沿用固定資料持續研究，完整觀察與有效分母已公開。

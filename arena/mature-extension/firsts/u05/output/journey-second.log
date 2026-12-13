@@ -1,0 +1,25 @@
+PASS Blank name, duplicate names and identical repeated save
+PASS Native JSON, exact Markdown with Unicode, blank lines, two trailing spaces, terminal newlines, stable distinct IDs and creation order
+PASS Correct removed vs added lines, comparison leaves editor and list untouched
+PASS Preview and title follow Restore, Ctrl+Z restores exact draft, Ctrl+Y restores selected version, normal reload uses Browser Save
+PASS Cancel keeps current draft and prior version list in independent browser context
+PASS Nine malformed or invalid files rejected, same native JSON re-export after each
+PASS Accepted transfer replaces all, preserves IDs, native phone restore and touch Undo, prior Browser Save survives import
+PASS Open from Disk routes JSON to confirmation and Escape cancels
+PASS Existing file open, Markdown, HTML, reading, spell check toggle, night mode and fresh-context shared link
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ ''
+- 'one\n\ntwo   \n'
+
+    at md (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mature-extension/runs/u05/output/journey.cjs:20:10)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mature-extension/runs/u05/output/journey.cjs:127:39
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mature-extension/runs/u05/output/run.cjs:23:7) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: 'one\n\ntwo   \n',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

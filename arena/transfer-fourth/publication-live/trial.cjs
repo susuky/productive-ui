@@ -1,0 +1,4 @@
+const {fs,out,save,load,url,study,start,opts,shot,pause,snapshot}=require('./common.cjs');
+(async()=>{const b=await start();try{await Promise.all([1440,390,320].map(async(w,i)=>{let p=await b.newPage(opts(w));p.setDefaultTimeout(10500);const logs=[];p.on('pageerror',e=>logs.push(e.message));try{
+await p.goto(study);let link=p.getByRole('link',{name:'Trial 1',exact:true}).nth(4*i+2);await link.click();await p.locator('#runs-tab').waitFor();await pause(1500);await shot(p,'visitor/trial-'+w);let s=await snapshot(p);save('visitor/trial-'+w+'.json',s);if(w===390)console.log(s.text.slice(0,1850),s.text.slice(-1450),s.controls.slice(-15));console.log(w,p.url(),s.content,s.controls.filter(x=>x[2].includes('transfer4')&&x[2].includes('index.html')).slice(-3));
+}catch(e){logs.push(e.message)}finally{save('visitor/log-'+w+'.json',logs);await p.close()}}))}finally{await b.close()}})();

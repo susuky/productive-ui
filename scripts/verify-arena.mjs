@@ -199,7 +199,7 @@ try{
     assert.equal('# '+await prompt.locator('.task-brief h1').textContent()+'\n\n'+await prompt.locator('.task-brief pre').textContent(),await readFile('arena/tasks/'+task+'/TASK.md','utf8'));
     assert.ok(await prompt.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await prompt.close();
-    assert.equal(await page.getByRole('link',{name:'Open candidate'}).getAttribute('href'),'candidates/'+id+'/index.html');
+    assert.equal(await page.getByRole('link',{name:'Open isolated preview'}).getAttribute('href'),'candidates/'+id+'/index.html');
     await page.locator('#conditions-tab').click();
     assert.equal(await page.locator('#prepare-arm').inputValue(),matching.find(r=>r.id===id).arm);
     assert.match(await page.locator('#prepare-command').innerText(),new RegExp('--task '+task+' --arm'));

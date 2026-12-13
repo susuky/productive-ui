@@ -123,7 +123,7 @@ for row in identity:
         sourceFiles=sorted(str(p.relative_to(source)) for p in source.rglob("*") if p.is_file()),
         source="candidates/transfer4-" + rid + "/index.html",
         runNotes=WEB + f"arena/transfer-fourth/firsts/{rid}/delivery.json",
-        publication=dict(publishedAt=now, method="Preserved first submission and original anonymous judgments. No product edits during publication.")
+        publication=dict(publishedAt=now, method="Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.", storage="per-run", deploymentSource=WEB + "scripts/build-pages.py")
     )
     if condition == "candidate":
         record["skillSource"] = WEB + "arena/transfer-fourth/guides/candidate/GUIDE.md"
@@ -131,6 +131,13 @@ for row in identity:
         record["skillSource"] = "https://github.com/susuky/productive-ui/blob/" + protocol["release"] + "/skills/productive-ui/SKILL.md"
     elif condition == "oil-ui":
         record["skillSource"] = "https://github.com/oil-oil/oil-ui/tree/" + protocol["competitor"]["revision"]
+    if rid == "r12":
+        record["followUp"] = dict(
+            requiresRepair=True,
+            summary="Further testing of this first submission found missed rapid marker selections. A separately corrected copy passed independent review.",
+            evidence=WEB + "arena/transfer-fourth/follow-up/r12/README.md",
+            correctedSource="candidates/transfer4-r12-corrected/index.html",
+            repairEvidence=WEB + "arena/transfer-fourth/follow-up/r12-correction/README.md")
     save(DOCS / "runs" / ("transfer4-" + rid + ".json"), record)
     records.append(record)
 
@@ -161,6 +168,8 @@ for other in ["oil-ui", "release", "no-skill"]:
         cells.append(f'<td>{p["wins"]} / {p["ties"]} / {p["losses"]}</td>')
     page.append('<tr><th scope="row">' + e(LABELS[other]) + '</th>' + "".join(cells) + '</tr>')
 page.extend([
+    '<p>Further rapid-selection testing found that the original r12 map could select the wrong final point. The <a href="candidates/transfer4-r12-corrected/index.html">corrected map preview</a> passed independent editing, handoff and native map tests at five screen sizes. <a href="https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/follow-up/r12-correction/README.md">Read the original failure and repair evidence</a>. First-submission scores and judgments retain their original values.</p>',
+    '<p>Each live preview keeps its own browser storage. Import a workspace file to continue existing work in a preview. The <a href="https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py">Pages build</a> scopes storage to each run and adds indexing metadata; original source files and offline replay inputs remain preserved.</p>',
     '</tbody></table></div><p>Wins / ties / losses. Each column includes all nine planned comparisons. Each anonymous group was judged by a fresh gpt-6.3-astra/max agent. Visual judgments were saved before operational review; ease and the choice of which product to keep followed actual use.</p>',
     '<p><a href="' + RAW + 'arena/transfer-fourth/results.json">Results by task and condition</a> · <a href="' + RAW + 'arena/transfer-fourth/identity-reveal.json">Identity reveal</a> · <a href="' + WEB + 'arena/transfer-fourth/recompute.py">Recompute</a></p></section>'
 ])
@@ -187,7 +196,7 @@ for task in protocol["tasks"]:
         f'<a href="./?view=conditions&amp;task={task}">Run this task</a></div></main></body></html>\n'
     )
 page.extend([
-    '<section><h2>Conditions and evidence</h2><p>Every first build remains available, including failures. Five matched sizes cover 1440 × 900, 390 × 844, 320 × 568, 390 × 640 and 320 × 480. Captures preserve the recorded starting state, the same edit and the first received view after a saved workspace opens on a smaller phone. Each published preview links to its original capture and recorded state.</p>',
+    '<section><h2>Conditions and evidence</h2><p>Every first build remains available, including failures. Five matched sizes cover 1440 × 900, 390 × 844, 320 × 568, 390 × 640 and 320 × 480. Captures preserve the recorded starting state, the same edit and the first received view after a saved workspace opens on a smaller phone. The Original preview sources index maps each preview to its recorded PNG and state.</p>',
     '<p>Each of the twelve checks per task is core. The candidate must match or exceed the formal release’s pass count on every check across three attempts and retain each task’s total. The frozen preference gates require at least six visual wins against Oil UI and six overall wins against the formal release, including one overall win per task.</p>',
     '<p>The 900-second working target was soft. Elapsed time uses recorded UTC start and end; work time is the duration reported by each builder. Both are shown. Original deliveries and execution logs retain timing details, interruptions and recorded waits. Actual tokens and costs are null; the 20% token-reduction gate remains unmet.</p>',
     '<p><a href="' + WEB + 'arena/transfer-fourth/protocol.json">Frozen protocol</a> · <a href="' + WEB + 'arena/transfer-fourth/prepare-replay.py">Prepare a replay</a> · <a href="' + WEB + 'arena/transfer-fourth/preview-sources.json">Original preview sources</a></p></section>',

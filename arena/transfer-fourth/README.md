@@ -41,10 +41,16 @@
 
 ## 重播與用量
 
-在已安裝 Node、Playwright、Chromium 與 Python 的 checkout 中，以 `python3 arena/transfer-fourth/prepare-replay.py <task> --output <new-directory>` 準備同一匿名資料。各組 review.md 和 replay.sh 列出原生下載核對及重新操作步驟。部分比較圖腳本另使用 Pillow 或 ImageMagick，實際依賴會隨可攜重播驗證一併記錄。
+在已安裝 Node、Playwright、Chromium 與 Python 的 checkout 中，以 `python3 arena/transfer-fourth/prepare-replay.py <task> --output <new-directory>` 準備同一匿名資料。八組由各組 replay.sh 與 review.md 提供原生下載核對及重新操作步驟；報到第二組依 reviews/checkin-desk/group-2/review.md 執行 node replay.cjs 及 python3 assess.py。部分比較圖腳本另使用 Pillow 或 ImageMagick，實際依賴會隨可攜重播驗證一併記錄。
 
 每個建構者的 UTC 起訖、工作秒數、排隊與介入原文均保留於 [firsts](firsts/)。900 秒是所有條件相同的軟目標。Host 沒有實測 Token 或成本，所有欄位維持 `null`，20% 效率門檻仍未完成。
 
 新候選的開發試用採用已公開舊題，另見[第一性原理開發研究](../../research/interaction-continuity/README.md)，未加入本輪陌生題分母。[前三輪的拒絕採用與後續因果研究](../transfer-third/README.md)保留原始計數。
 
 最後兩組完整腳本的[獨立可攜重播](replay-independent/review.md)重現 96／96 功能，逐份核對 437 份新下載與 652 份介面狀態；所有功能欄位與原判相符，僅檢查時間更新。曲線重播使用 Bash、Node、Playwright 與 Python 標準庫；報到拼圖另使用 ImageMagick montage 與 Pillow。
+
+## 正式網站與後續修正
+
+[正式站獨立審查](publication-live/README.md)保存 36 份成品、全部數值、原生操作與 523 個連結的核對。公開試玩各自使用隔離儲存，已有工作請從檔案匯入；原始 PNG 與狀態由 preview-sources.json 查閱。
+
+巡點 r12 的[快速選取修正版](follow-up/r12-correction/README.md)通過新的獨立審查，三尺寸 66 項及短屏六次原失敗順序均通過。首次原稿及原判決保持原值；正式頁另外提供修正版入口。

@@ -1,0 +1,171 @@
+{
+  "frozenAt": "2026-12-13T08:01:24Z",
+  "startedAt": "2026-12-13T08:01:24Z",
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "tasks": [
+    "curve-desk",
+    "checkin-desk",
+    "map-rounds"
+  ],
+  "conditions": [
+    "no-skill",
+    "release",
+    "candidate",
+    "oil-ui"
+  ],
+  "attemptsPerTaskCondition": 3,
+  "plannedSubmissions": 36,
+  "generatedBeforeFreeze": 0,
+  "release": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+  "candidate": "candidate-pui-v4",
+  "competitor": {
+    "id": "oil-ui",
+    "repository": "https://github.com/oil-oil/oil-ui",
+    "revision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "retrievedAt": "2026-12-12T15:37:29.604849+00:00",
+    "reason": "Preselected before generation for directly relevant new-build and existing-interface scope, current screenshot-led desktop/mobile iteration, and complete open-source local workflow. Prior Anthropic comparisons remain separate historical evidence."
+  },
+  "upstream": {
+    "map-rounds": {
+      "name": "Leaflet",
+      "version": "1.9.4",
+      "repository": "https://github.com/Leaflet/Leaflet",
+      "tag": "v1.9.4",
+      "download": "https://github.com/Leaflet/Leaflet/releases/download/v1.9.4/leaflet.zip",
+      "retrievedAt": "2026-12-13T07:17:02.305694+00:00",
+      "license": "BSD-2-Clause",
+      "licenseSource": "https://raw.githubusercontent.com/Leaflet/Leaflet/v1.9.4/LICENSE",
+      "upstreamDocs": "https://leafletjs.com/reference-1.9.4.html",
+      "purpose": "Preserve original Leaflet interaction in the supplied local floorplan wrapper while adding a practical inspection workflow. No online tiles.",
+      "sourcePreparation": [
+        "Git tag does not include built dist/leaflet.js; used official release archive.",
+        "Archive paths include dist/; extraction corrected after first lookup failed without writing files."
+      ]
+    }
+  },
+  "inputs": "inputs/<task>/TASK.md and all supplied files in its directory",
+  "packages": "Public snapshots use GUIDE.md. Restore every GUIDE.md to SKILL.md when copying a package to guide/. The no-skill condition receives no package.",
+  "sizes": {
+    "inputs": {
+      "curve-desk": {
+        "files": 5,
+        "bytes": 2386
+      },
+      "checkin-desk": {
+        "files": 8,
+        "bytes": 13745
+      },
+      "map-rounds": {
+        "files": 19,
+        "bytes": 178497
+      }
+    },
+    "guides": {
+      "no-skill": {
+        "files": 0,
+        "bytes": 0
+      },
+      "release": {
+        "files": 68,
+        "bytes": 799340
+      },
+      "candidate": {
+        "files": 68,
+        "bytes": 801657
+      },
+      "oil-ui": {
+        "files": 88,
+        "bytes": 3430673
+      }
+    }
+  },
+  "assignment": "Each fresh builder receives only RUN.md, input/ and the assigned guide when present. Each repetition has four waves with one of each task per wave. Random condition order and distinct task offsets assign each condition once per task per repetition. Independently shuffled anonymous aliases and within-group review orders were fixed before generation.",
+  "environment": "Same tool permissions, network access, preinstalled Node, Playwright, Chromium and Chrome. No paid API, additional model, worker or GPU. Static site/index.html under any HTTP path.",
+  "workingBudget": {
+    "softTargetSeconds": 900,
+    "clock": "Runner UTC from first workspace read through checks and delivery. Deduct recorded queue time. Retain actual intervals and interventions.",
+    "unchangedFromThirdStudy": "Same 900-second soft working target and model/effort in every condition."
+  },
+  "delivery": [
+    "startedAt",
+    "endedAt",
+    "observedWorkingSeconds",
+    "actualTokens",
+    "costUSD",
+    "entry",
+    "checks",
+    "interventions"
+  ],
+  "usage": {
+    "hostTokenFieldsExposed": false,
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "efficiencyGate": "unmet",
+    "evidence": "Host collaboration exposes model, effort, identity and status. Runner times are recorded separately. No imputation."
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "review": {
+    "unit": "One group of four anonymous first submissions per task and repetition, 9 groups. A fresh independent reviewer judges matched states and randomized order. Keep each first submission including failures. Any correction and its impact are separate.",
+    "states": [
+      "Initial view in a fresh browser context",
+      "Immediately after the same edit, with focus and scroll left in place. Save both states at each viewport.",
+      "First received view after completed work-file import into a fresh smaller phone context, before recentering, scrolling or reselection."
+    ],
+    "sequence": [
+      "Save blind visual judgments from rendered views before operational review.",
+      "Operate each product. Save ease and overall judgments separately with one reproducible reason per judgment.",
+      "After saving blind decisions, inspect source and disclose identities for analysis."
+    ],
+    "overall": "If you could keep only one product to continue the same real work tomorrow, which would you choose?",
+    "reporting": "Publish visual, ease and overall wins, ties and losses separately for matched pairs, per task and pooled. Record functional outcomes, first use, recovery, interventions, elapsed work, failures and any evaluator corrections. Retain ties and failures in every planned denominator."
+  },
+  "adoption": {
+    "allRequired": true,
+    "visual": {
+      "pair": [
+        "candidate",
+        "oil-ui"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9
+    },
+    "overall": {
+      "pair": [
+        "candidate",
+        "release"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9,
+      "minimumWinsPerTask": 1
+    },
+    "function": "All twelve fixed checks per task are core. For every task and check, the number of candidate passes across three attempts must be at least the release pass count. Candidate per-task total must also not decline, with no new major data loss or corruption. A better pooled total cannot offset a regressed core check."
+  },
+  "candidateSelection": {
+    "developmentOnly": ".artifacts/joint-iteration/fourth-research/pilot",
+    "tasks": "Previously disclosed third-study tasks; excluded from this study.",
+    "method": "A new first-principles draft and diagnosis of actual previous failures were checked before this candidate was frozen. All four conditions below face the same new inputs."
+  }
+}

@@ -1,0 +1,15 @@
+# 第四輪公開說明與巡點入口修訂
+
+依[首次正式網站獨立審查](../publication-live/review.md)修正公開行為的說明。
+
+- 36 份 run metadata 明列每個試玩的儲存隔離與 Pages 建置來源。
+- 結果入口改為 Open isolated preview，研究頁說明已有工作可匯檔接續。
+- 原圖說明指向 Original preview sources 的 PNG、狀態與尺寸索引；點圖仍提供無損 WebP。
+- 八組 replay.sh 與報到第二組 replay.cjs、assess.py 的路徑各自列明。
+- r12 首次成品的後續問題可見，另有[已獨立重驗的修正版](../follow-up/r12-correction/README.md)入口，首次分母與判斷維持原樣。
+
+## 發布前檢查
+
+Pages 既有十項檢查通過。Arena 改名後的第一輪測試仍定位 Open candidate，首次失敗保存在 focused-first.log；同步既有測試的連結名稱後，Arena 10/10 通過，見 arena-fixed.log。沒有改評分或降低預期行為。scripts/check.py exit 0；歷史封存上游的非使用入口警告照原規則保留。
+
+實際建置 818631047 bytes，低於平台 1 GB 上限。[建置結果](build-summary.json)與[執行條件](build-run.json)保留。正式部署與新的獨立操作審查接續記錄於本目錄。

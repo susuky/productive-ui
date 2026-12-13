@@ -319195,7 +319195,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r01/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -319571,7 +319573,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r02/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -320022,7 +320026,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r03/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -320474,7 +320480,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r04/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -320851,7 +320859,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r05/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -321287,7 +321297,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r06/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -321735,7 +321747,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r07/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -322189,7 +322203,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r08/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -322566,7 +322582,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r09/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -323027,7 +323045,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r10/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -323461,7 +323481,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r11/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -323837,9 +323859,18 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r12/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
-    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md",
+    "followUp": {
+      "requiresRepair": true,
+      "summary": "Further testing of this first submission found missed rapid marker selections. A separately corrected copy passed independent review.",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/follow-up/r12/README.md",
+      "correctedSource": "candidates/transfer4-r12-corrected/index.html",
+      "repairEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/follow-up/r12-correction/README.md"
+    }
   },
   {
     "kind": "agent-evaluation",
@@ -324269,7 +324300,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r13/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -324642,7 +324675,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r14/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -325061,7 +325096,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r15/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -325434,7 +325471,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r16/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -325875,7 +325914,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r17/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -326288,7 +326329,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r18/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -326661,7 +326704,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r19/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -327076,7 +327121,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r20/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -327507,7 +327554,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r21/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -327880,7 +327929,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r22/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -328295,7 +328346,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r23/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -328725,7 +328778,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r24/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -329175,7 +329230,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r25/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -329555,7 +329612,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r26/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -329963,7 +330022,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r27/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -330345,7 +330406,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r28/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -330798,7 +330861,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r29/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -331200,7 +331265,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r30/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
   },
@@ -331652,7 +331719,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r31/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -332035,7 +332104,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r32/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -332435,7 +332506,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r33/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   },
@@ -332819,7 +332892,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r34/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
   },
@@ -333221,7 +333296,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r35/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     }
   },
   {
@@ -333672,7 +333749,9 @@ window.ARENA_RESULTS = [
     "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r36/delivery.json",
     "publication": {
       "publishedAt": "2026-12-13T12:35:50Z",
-      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+      "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
     },
     "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
   }
