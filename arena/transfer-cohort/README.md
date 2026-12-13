@@ -23,3 +23,5 @@
 執行 `python3 arena/transfer-cohort/recompute.py`，直接從匿名原始判決及功能結果重算偏好與功能分母。執行 `python3 arena/transfer-cohort/prepare-replay.py --help` 查看如何準備完整本機產品與測試輸入。
 
 Host 未提供實際 Token 與成本，36 份使用量均為 `null`，20% Token 降幅驗收保持未完成。實際耗時與中斷保留在首次交付記錄中。
+
+建構者收到的原始 `AGENTS.md` 內容以 `builders/<run>/BUILDER_INSTRUCTIONS.md` 保存，當次需求以同目錄的 `TASK.md` 保存。執行中的原始指令與研究封存名稱分開，內容維持原樣。已發布的首次成品、下載、截圖、失敗與匿名判斷保留；臨時工作副本可由 `prepare-replay.py` 重建。

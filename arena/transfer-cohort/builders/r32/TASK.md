@@ -1,0 +1,5 @@
+# Find my place in a long Markdown document
+
+I use this existing Markdown Editor to write long workshop handouts. Add a chapter navigator and named bookmarks so I can jump between the sections I am working on, switch to reading and come back to the same place. The handout has repeated section names and code examples containing Markdown headings; navigation should reflect the real document.
+
+Keep the actual upstream editor and its live rendering, formatting shortcuts, file opening, local save, Markdown and HTML downloads, reading view, and night mode. Work already saved in the browser must still open. Let me add, rename and remove bookmarks, retain them when I reopen, and download a workspace file that opens with the same document and bookmarks on another device. A plain Markdown download must keep my complete original text. Make the new chapter and bookmark workflow comfortable with keyboard and at 390px and 320px. No account or online service is needed. The upstream source and ISC license are supplied.
