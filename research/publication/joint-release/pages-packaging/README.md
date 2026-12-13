@@ -47,3 +47,7 @@ node .artifacts/pages-media-replay/menu.mjs
 ~~~
 
 原測試程式使用真正的 HTTP、產品控制項、檔案選擇與瀏覽器下載。第一次失敗、修改過的測具與重驗分開保存。完整網站可依同一提交重建，驗收後已移除本輪暫存的完整建置，保留原始觀察與發布清單。
+
+## 正式部署
+
+2026-12-13 21:07 UTC，0c400b382d7014832b0d19bf5c8dcd0a882a33a6 的 Pages run 49163124430 完成 build／deploy。真正公開的第五輪研究頁回傳 HTTP 200；詳細事件在 deployment.json 與 pages-media-fix-status.json。原先兩次部署失敗紀錄保留。新的獨立審查正操作公開網站與音訊流程，結果存於 arena/transfer-fifth/publication-live。

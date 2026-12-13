@@ -1,0 +1,143 @@
+{
+  "startedAt": "2026-12-13T20:02:47Z",
+  "agentClockBeforeFirstRead": "2026-12-13T20:02:31Z",
+  "observedQueueSeconds": 0,
+  "queueObservation": "The runner returned queued snapshots while writing the design note, HTML and JS. No measured interval distinguished queue time from transport and execution. No time deducted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "product": "Heat Sheet for Riverside Club Meet. Six lanes per heat, two events. Original entries and current assignments travel together in JSON, including pending edits. CSV can also be imported and exported. Automatic local save includes undo history.",
+  "design": "Two pool sheets side by side at the desk and stacked on phones. Tap any swimmer to edit or scratch, then use the arrow action to move or swap. The original lane block and wave motif show heat grouping. A short row highlight and status message mark changes.",
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "steps": [
+        "Open [1440,900,1,\"en-US\",0]",
+        "All 24 original slots, ID, blank times last and both event orders",
+        "Vacancy move and undo, invalid seed feedback, reload unfinished draft, edit seconds and keep identity, placement and note",
+        "Entries, reseed, cross-heat swap, undo after reload, scratch, refill, restore to unassigned, undo twice, independent E100",
+        "Native print command + both event sheets + two-page Letter PDF text",
+        "Both downloads, original records, CSV escaping comma, quotes, multiline, invalid file error without mutation",
+        "Open [1440,900,1,\"en-US\",0]",
+        "Clean device JSON handoff and next correction, CSV round trip, original CSV import and undo",
+        "Open [1440,900,1,\"en-US\",0]",
+        "Paused move on reload, portable incomplete draft, restore to original lane, clear seed and undo, unassigned CSV and reassignment",
+        "Tie resolved by entry ID, quoted name round trip, duplicate ID rejection without mutation"
+      ],
+      "errors": [],
+      "blocked": [],
+      "viewport": [
+        1440,
+        900,
+        1,
+        "en-US",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "steps": [
+        "Open [390,640,1,\"en-US\",1]",
+        "All 24 original slots, ID, blank times last and both event orders",
+        "Vacancy move and undo, invalid seed feedback, reload unfinished draft, edit seconds and keep identity, placement and note",
+        "Entries, reseed, cross-heat swap, undo after reload, scratch, refill, restore to unassigned, undo twice, independent E100",
+        "Native print command + both event sheets",
+        "Both downloads, original records, CSV escaping comma, quotes, multiline, invalid file error without mutation",
+        "Open [390,640,1,\"en-US\",1]",
+        "Clean device JSON handoff and next correction, CSV round trip, original CSV import and undo",
+        "Open [390,640,1,\"en-US\",1]",
+        "Paused move on reload, portable incomplete draft, restore to original lane, clear seed and undo, unassigned CSV and reassignment",
+        "Tie resolved by entry ID, quoted name round trip, duplicate ID rejection without mutation"
+      ],
+      "errors": [],
+      "blocked": [],
+      "viewport": [
+        390,
+        640,
+        1,
+        "en-US",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "steps": [
+        "Open [320,480,1,\"en-US\",1]",
+        "All 24 original slots, ID, blank times last and both event orders",
+        "Vacancy move and undo, invalid seed feedback, reload unfinished draft, edit seconds and keep identity, placement and note",
+        "Entries, reseed, cross-heat swap, undo after reload, scratch, refill, restore to unassigned, undo twice, independent E100",
+        "Native print command + both event sheets",
+        "Both downloads, original records, CSV escaping comma, quotes, multiline, invalid file error without mutation",
+        "Open [320,480,1,\"en-US\",1]",
+        "Clean device JSON handoff and next correction, CSV round trip, original CSV import and undo",
+        "Open [320,480,1,\"en-US\",1]",
+        "Paused move on reload, portable incomplete draft, restore to original lane, clear seed and undo, unassigned CSV and reassignment",
+        "Tie resolved by entry ID, quoted name round trip, duplicate ID rejection without mutation"
+      ],
+      "errors": [],
+      "blocked": [],
+      "viewport": [
+        320,
+        480,
+        1,
+        "en-US",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "check": "Browser setup",
+      "result": "Playwright with preinstalled Chromium 159.0.8154.6, nested local HTTP path, external requests blocked, en-US, DPR 1. Phones use isMobile and hasTouch with actual taps. Desktop used Tab, focus, Enter and Control+Z. Browser contexts and server closed."
+    },
+    {
+      "check": "Guide screenshot lint and visual self-review",
+      "result": "Final lint clean on all three sizes. Inspected desktop, phone, edit, move, roster, scratch and printed output. Increased label sizing, reduced heading weight and fixed wrapped scratch label.",
+      "evidence": "output/lint-final/report.json"
+    },
+    {
+      "check": "Print",
+      "result": "Print button invocation intercepted for testing. Chromium Letter PDF has one page per event, including scratch and vacancy. Text checked with pdftotext.",
+      "evidence": "output/final/1440.pdf"
+    }
+  ],
+  "failures": [
+    {
+      "evidence": "output/start.txt",
+      "result": "Absolute runner cwd initially rejected. Relative path opened the assigned workspace."
+    },
+    {
+      "evidence": "output/lint-log.txt",
+      "result": "Initial guide helper browser exited early. Used the installed headless Chrome with explicit launch flags via output/chromium."
+    },
+    {
+      "evidence": "output/lint-second.log",
+      "result": "First rendered lint reported small mobile labels and heavy text. Both adjusted and rechecked."
+    },
+    {
+      "evidence": "output/first.log",
+      "result": "Desktop PDF assertion failed while the test forced screen media. Cleared that media override for PDF generation. Second and final runs passed all three viewports."
+    }
+  ],
+  "evidence": [
+    "output/check-final.cjs",
+    "output/final/report.json",
+    "output/final/",
+    "output/lint-final/",
+    "output/design.txt"
+  ],
+  "limitations": [
+    "Testing used simulated mobile touch viewports. No physical mobile keyboard or paper printer was used.",
+    "Independent review omitted per the isolation requirement."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": [],
+  "endedAt": "2026-12-13T20:15:57Z",
+  "observedWorkingSeconds": 790
+}
