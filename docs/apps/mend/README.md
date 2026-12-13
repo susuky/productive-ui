@@ -16,7 +16,7 @@ Choose **Show all sessions** to return to the rota. Open **Edit** to change time
 
 ## Hand over an editable schedule
 
-1. Click a note, expanding **Notes** first on phones. **Save note** commits the change. Closing with **×** keeps a draft for **Resume**. **Discard** removes the note draft. In the session editor, **Discard** removes that editor’s unfinished changes and keeps a separately edited handover note; **×** and Escape keep it. Use the session’s **Edit** button to change its time while a note is unfinished. The draft count and note button resume the note. Editing Session notes keeps the independent handover draft. Saving either editor keeps different unfinished text in the other; matching text is already saved. Open editors then follow subsequent saved changes to that text. Drafts for different sessions remain available across tabs. On HTTPS or localhost, two tabs can save a time and a handover note at the same moment, even for the same session. Undo restores one saved change at a time, in reverse order. Saving a form that already matches the rota leaves Undo unchanged.
+1. Open **Edit** or select a note. On phones, expand **Notes** first. **×** keeps a draft for **Resume**. **Discard** withdraws the draft you see. **Save** or **Save note** commits your changes. On HTTPS or localhost, other tabs keep their own unfinished edits. **Undo** reverses one saved change at a time.
 2. To transfer the work, choose **Files → Save workspace (.json)** and send that file privately to the next organiser. It includes all six sessions, undo history, unfinished session and note drafts, the current filters and expanded notes.
 3. On the other phone, choose **Files → Open workspace…**, select the file, review the preview and confirm replacement. Tap the draft count at the top to resume even when a filter hides the session. Save the note, reload and choose **Show all sessions** if the draft was outside the filter. **Undo** restores the preceding saved state.
 
@@ -26,6 +26,6 @@ Try the [working handover](handover.json) with one saved Chairs note, an unfinis
 
 ## Run locally
 
-Serve the Productive UI docs directory over HTTP and open /apps/mend/. In a preview mounted at /productive-ui/ use /productive-ui/apps/mend/. MEND keeps the schedule, undo history and unfinished drafts in local storage. Reopen MEND in the same browser profile to resume. Use the same URL to restore the filters and expanded notes.
+Serve the Productive UI docs directory over HTTP and open /apps/mend/. In a preview mounted at /productive-ui/ use /productive-ui/apps/mend/. MEND keeps the schedule, undo history and unfinished drafts in IndexedDB in this browser. Reopen MEND in the same browser profile to resume. Use the same URL to restore the filters and expanded notes.
 
 [MEND source by susuky](https://github.com/susuky/productive-ui/tree/main/docs/apps/mend) · [Application source](assets/app.js) · [Original request](../../studies/current-input/continuation/TASK.md) · [MIT license](LICENSE)
