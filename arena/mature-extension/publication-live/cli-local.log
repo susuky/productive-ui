@@ -1,0 +1,63 @@
+Prepared .artifacts/arena/no-skill-editor-versions-1
+Fill run.json with the actual conditions before generation.
+Give a fresh agent candidate/TASK.md, the isolated candidate directory and the selected skill.
+Fresh agent with the task and candidate files.
+Evaluate:
+node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/no-skill-editor-versions-1/run.json
+Follow arena/mature-extension/judging/editor-versions/REVIEW.md for independent browser judgments and functional checks.
+{
+  "id": "no-skill-editor-versions-1",
+  "task": "editor-versions",
+  "kind": "agent-evaluation",
+  "arm": "no-skill",
+  "cohort": "editor-versions-local",
+  "split": "public-practice",
+  "status": "prepared",
+  "model": null,
+  "modelSource": "Exact label reported by the host",
+  "modelSettings": null,
+  "tools": [],
+  "serviceMode": "local",
+  "services": [],
+  "skillSource": null,
+  "skillRevision": null,
+  "skillFilesRead": [],
+  "fixtureRevision": "mature-extension-inputs-2026-12-13",
+  "repetition": 1,
+  "prompt": "arena/mature-extension/inputs/editor-versions/TASK.md",
+  "generation": {
+    "seconds": null,
+    "inputTokens": null,
+    "outputTokens": null,
+    "costUSD": null,
+    "totalTokens": null
+  },
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "candidate": ".artifacts/arena/no-skill-editor-versions-1/candidate",
+  "interruptions": [],
+  "notes": "Replace null condition fields with observed values. Keep unavailable costs null. Use a new ID for every attempt; record feedback as development-validation.",
+  "entry": "app/index.html"
+}
+.artifacts/arena/no-skill-editor-versions-1/candidate/announcement.md
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/favicon.png
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/.gitignore
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/index.css
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/index.html
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/index.js
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/LICENSE
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/README.md
+.artifacts/arena/no-skill-editor-versions-1/candidate/app/UPSTREAM_SOURCE.json
+.artifacts/arena/no-skill-editor-versions-1/candidate/TASK.md
+# 匿名產品獨立審查
+
+只使用指定 task 與 group 的匿名產品、TASK.md、original/、checks.json、review.json。不要讀身分對照、作者輸出、其他組別、原專案 Skill、歷史評分或主代理結論。產品及原始輸入不可修改。評審結果、測試與截圖寫在 review/group-N/。
+7.0M	.artifacts/arena/no-skill-editor-versions-1/candidate
+Total file count 935
+candidate/app/index.html exists
+candidate/input/app/index.html absent
+candidate/site/index.html absent
+Extend the supplied application at `site/index.html`, starting from the full upstream copy in `input/app/`. Keep its existing CodeMirror editor, live preview, file opening, Browser Save, sharing, display modes, spell check and Markdown and HTML downloads working. Keep the writing space usable on desktop and on short phones as narrow as 320 CSS pixels. The new workflow should work locally in the browser.

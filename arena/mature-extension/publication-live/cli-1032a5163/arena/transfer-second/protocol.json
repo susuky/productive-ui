@@ -1,0 +1,155 @@
+{
+  "frozenAt": "2026-12-12T21:24:02Z",
+  "startedAt": "2026-12-12T21:24:02Z",
+  "model": "gpt-6.3-astra",
+  "reasoning": "max",
+  "tasks": [
+    "heat-sheet",
+    "label-sheet",
+    "graph-notes"
+  ],
+  "conditions": [
+    "no-skill",
+    "release",
+    "candidate",
+    "oil-ui"
+  ],
+  "attemptsPerTaskCondition": 3,
+  "plannedSubmissions": 36,
+  "generatedBeforeFreeze": 0,
+  "release": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+  "candidate": "candidate-pui-v2",
+  "competitor": {
+    "id": "oil-ui",
+    "repository": "https://github.com/oil-oil/oil-ui",
+    "revision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "retrievedAt": "2026-12-12T15:37:29.604849+00:00",
+    "reason": "Preselected before generation for directly relevant new-build and existing-interface scope, current screenshot-led desktop/mobile iteration, and complete open-source local workflow. Prior Anthropic comparisons remain separate historical evidence."
+  },
+  "upstream": {
+    "graph-notes": {
+      "repository": "https://github.com/dreampuf/GraphvizOnline",
+      "revision": "ecaf161aade6111e60f49abf03a5442a6f6beec5",
+      "distribution": "inputs/graph-notes/UPSTREAM.md",
+      "aceFiles": 380,
+      "transportChange": "Local lz-string 1.5.0 script source."
+    }
+  },
+  "inputs": "inputs/<task>/TASK.md and all supplied files in its directory",
+  "packages": "Public snapshots use GUIDE.md. Restore every GUIDE.md to SKILL.md when copying a package to guide/. The no-skill condition receives no package.",
+  "sizes": {
+    "inputs": {
+      "heat-sheet": {
+        "files": 5,
+        "bytes": 4355
+      },
+      "label-sheet": {
+        "files": 7,
+        "bytes": 31061
+      },
+      "graph-notes": {
+        "files": 400,
+        "bytes": 9526224
+      }
+    },
+    "guides": {
+      "no-skill": {
+        "files": 0,
+        "bytes": 0
+      },
+      "release": {
+        "files": 68,
+        "bytes": 799340
+      },
+      "candidate": {
+        "files": 68,
+        "bytes": 799656
+      },
+      "oil-ui": {
+        "files": 88,
+        "bytes": 3430673
+      }
+    }
+  },
+  "assignment": "Each fresh builder receives only RUN.md, input/ and the assigned guide when present. Each repetition has four waves with one of each task per wave. Random condition order and distinct task offsets assign each condition once per task per repetition. Independently shuffled anonymous aliases and within-group review orders were fixed before generation.",
+  "environment": "Same tool permissions, network access, preinstalled Node, Playwright, Chromium and Chrome. No paid API, additional model, worker or GPU. Static site/index.html under any HTTP path.",
+  "workingBudget": {
+    "softTargetSeconds": 600,
+    "clock": "Runner UTC from first workspace read through checks and delivery. Deduct recorded queue time. Retain actual intervals and interventions."
+  },
+  "delivery": [
+    "startedAt",
+    "endedAt",
+    "observedWorkingSeconds",
+    "actualTokens",
+    "costUSD",
+    "entry",
+    "checks",
+    "interventions"
+  ],
+  "usage": {
+    "hostTokenFieldsExposed": false,
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "efficiencyGate": "unmet",
+    "evidence": "Host collaboration exposes model, effort, identity and status. Runner times are recorded separately. No imputation."
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "review": {
+    "unit": "One group of four anonymous first submissions per task and repetition, 9 groups. A fresh independent reviewer judges matched states and randomized order. Keep each first submission including failures. Any correction and its impact are separate.",
+    "states": [
+      "Initial view in a fresh browser context",
+      "Immediately after the same edit, with focus and scroll left in place. Save both states at each viewport."
+    ],
+    "sequence": [
+      "Save blind visual judgments from rendered views before operational review.",
+      "Operate each product. Save ease and overall judgments separately with one reproducible reason per judgment.",
+      "After saving blind decisions, inspect source and disclose identities for analysis."
+    ],
+    "overall": "If you could keep only one product to continue the same real work tomorrow, which would you choose?",
+    "reporting": "Publish visual, ease and overall wins, ties and losses separately for matched pairs, per task and pooled. Record functional outcomes, first use, recovery, interventions, elapsed work, failures and any evaluator corrections. Retain ties and failures in every planned denominator."
+  },
+  "adoption": {
+    "allRequired": true,
+    "visual": {
+      "pair": [
+        "candidate",
+        "oil-ui"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9
+    },
+    "overall": {
+      "pair": [
+        "candidate",
+        "release"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9,
+      "minimumWinsPerTask": 1
+    },
+    "function": "Candidate must match or exceed the release on fixed core functionality with no new major data loss or corruption."
+  }
+}
