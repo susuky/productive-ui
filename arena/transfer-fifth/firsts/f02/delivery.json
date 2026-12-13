@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-13T14:56:23Z",
+  "endedAt": "2026-12-13T15:10:24Z",
+  "observedWorkingSeconds": 841,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "node --check passed for site/log.js and output/check.cjs.",
+    "Chromium with Playwright passed at desktop 1280x850 and touch-emulated 390x844 and 320x568. The test used a nested offline HTTP path and checked for outside requests and browser errors. See output/run3.txt.",
+    "Passed interval checks on the two sample meters and a shuffled v1 log with same-named meters, one-minute and six-day gaps, DST wall times, tiny rates, first readings, zero differences, drops, high and low rates and exact thresholds.",
+    "Passed keyboard navigation, touch input, editing both endpoints, live previews, duplicate and invalid input, backdating, changes to meter and time, delete, undo, empty log, new meter and reload. Reduced viewport height to 350 px during phone editing to check Save.",
+    "Passed invalid, canceled, confirmed and undone JSON replacement. Downloaded whole-book JSON and six-column UTF-8 CSV matched expected data including Unicode, quotes and multiline notes. CRLF survived a total correction.",
+    "The final 16 screenshot reports at 1440, 768, 390 and 320 CSS pixels have no issues or lint findings. Representative screens were inspected visually. See output/verified/report.json and output/review.md."
+  ],
+  "initialFailures": [
+    "Initial Chromium launch exceeded its socket path limit. A short path resolving to the same output folder fixed it.",
+    "Initial inspection exposed 0.6335 rounding down, a scrolled help heading on short phones, and a label-weight lint warning. Corrected and rechecked.",
+    "The first keyboard test assumed focus on the meter after programmatic selection. The corrected test traversed from CSV through the meter to Add reading. The failed run remains in output/run1.txt."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "limitations": [
+    "Phone touch and shortened viewport were emulated in Chromium. Independent review was excluded by this work order."
+  ]
+}

@@ -1,0 +1,31 @@
+
+/* Scale the editor rows with text size, including when only text is enlarged. */
+#palette-dialog form { container: palette-form / inline-size; }
+#palette-dialog { scroll-padding-block: 6px 80px; }
+#palette-dialog #palette-message { width: 100%; }
+#palette-dialog .palette-row { align-items: center; }
+#palette-dialog .palette-row input[type=text] { scroll-margin-block: 8px 18px; }
+@container palette-form (width < 14em) {
+  #palette-dialog #palette-save span { display: none; }
+  #palette-dialog .palette-row { grid-template-columns: 32px minmax(0, 1fr) repeat(3, 28px); gap: 2px; }
+  #palette-dialog .palette-row input[type=text] { padding-inline: 4px; }
+  #palette-dialog .palette-row input[type=color] { width: 32px; }
+  #palette-dialog footer { gap: 4px; }
+  #palette-dialog footer button { padding-inline: 7px; }
+}
+#palette-dock { container: swatch-dock / inline-size; }
+@container swatch-dock (width < 20em) {
+  .palette-tools { flex-wrap: wrap; }
+  #palette-list { min-width: 100%; }
+  .palette-transfer { flex-direction: column; }
+}
+#palette-swatches button:focus-visible { outline-offset: 0; }
+#palette-dock #palette-swatches button[aria-pressed=true] { background: #203239; color: #fff; }
+#palette-dock #palette-swatches button[aria-pressed=true]::after { color: #fff; }
+#palette-list:focus-visible { outline-offset: 0; }
+#palette-dock #palette-multi { white-space: nowrap; }
+#palette-dock #palette-multi[aria-pressed=true]:hover { color: white; }
+@media (max-width: 760px) {
+  #palette-dock .palette-context { justify-content: space-between; padding-inline-end: 4px; }
+}
+
