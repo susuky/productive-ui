@@ -1,0 +1,86 @@
+{
+  "startedAt": "2026-12-13T21:38:17Z",
+  "endedAt": "2026-12-13T21:51:55Z",
+  "observedWorkingSeconds": 818,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Environment and entry",
+      "result": "passed",
+      "detail": "Installed Playwright Chromium, en-US, DPR 1, isolated local HTTP under /case/riverside/ with other requests blocked. Recorded 1440x900 desktop, 390x640 and 320x480 mobile with maxTouchPoints=1. No external runtime requests or page errors in the journeys. Browsers and temporary HTTP servers stopped.",
+      "evidence": [
+        "output/env.cjs",
+        "output/journey2/flow.json"
+      ]
+    },
+    {
+      "name": "Working meet and independence",
+      "result": "passed",
+      "detail": "Checked both initial event orders and empty lanes. Corrected South S007 to 00:30.21, retained North S001 and the other event. Rejected invalid seconds. Cleared to unseeded, explicitly reseeded with an equal-time tie, and undid it. Occupied swaps, vacant moves, scratch, fill, reinstate and event-specific history survived no-op save and reopening.",
+      "evidence": [
+        "output/run.cjs",
+        "output/journey2/log.txt"
+      ]
+    },
+    {
+      "name": "Input and focus",
+      "result": "passed",
+      "detail": "Desktop keyboard-only correction, cross-heat swap, scratch, reseed excluding scratch, undo, JSON download and Escape focus return. Both phones used taps, bottom row inner edge and time label focus.",
+      "evidence": [
+        "output/keyboard.log",
+        "output/key-transfer.json",
+        "output/journey2/flow.json"
+      ]
+    },
+    {
+      "name": "Native downloads, print and new context",
+      "result": "passed",
+      "detail": "For each viewport downloaded JSON and CSV, invoked Print with a print-call observer and generated Chromium A4 PDFs. Python JSON, CSV and pdftotext independently compared all 20 entries, names, IDs, teams including North, Masters, lanes, times and scratch. Two pages, one per event. Rejected malformed import. On a new context imported downloaded JSON, reloaded, compared the complete re-export, finished draft 00:39. as 00:39.28 and used transferred undo history.",
+      "evidence": [
+        "output/read_files.py",
+        "output/journey2/independent.log",
+        "output/journey2/1440-current.json",
+        "output/journey2/1440-current.csv",
+        "output/journey2/1440-heats.pdf",
+        "output/journey2/1440-print.txt",
+        "output/journey2/1440-received.json"
+      ]
+    },
+    {
+      "name": "Persistence failure",
+      "result": "passed",
+      "detail": "Simulated a full local store for each viewport. Observed unsaved notice, exported the in-memory correction, retried local save and read it after reload.",
+      "evidence": [
+        "output/probe.cjs",
+        "output/probe2/console.log",
+        "output/probe2/320-failedsave.png"
+      ]
+    },
+    {
+      "name": "Rendered checks",
+      "result": "passed",
+      "detail": "All three sizes, five surfaces per size including edit, move, entries and files. Zero final rendered-audit findings and axe violations on these surfaces. Both 200 percent passes completed with root enlarged and fixed. Checked enlarged lane and form views.",
+      "evidence": [
+        "output/third/console.log",
+        "output/third/1440-start.png",
+        "output/third/390-start.png",
+        "output/third/320-start.png",
+        "output/probe2/320-root-lane.png",
+        "output/probe2/320-fixed-form.png"
+      ]
+    }
+  ],
+  "failures": [
+    "Absolute working directory rejected by runner before the first successful workspace read. Used its project-relative equivalent.",
+    "First render showed overlapping Undo and Redo icons on phones, undersized toolbar text and row accessible-name mismatches. Retained output/first, adjusted grid and semantic labels and replayed.",
+    "First independent reader used len on a Python DictReader. Kept output/journey1/first_reader.py and independent.log, materialized rows and read the same downloads successfully.",
+    "First enlarged narrow layout crowded column headings and wrapped team names poorly. Captured output/probe1, then stacked times at larger text sizes and verified in output/probe2. Moved phone save retry and undo into the scrolling toolbar, aligned print columns and repeated the full journey."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}

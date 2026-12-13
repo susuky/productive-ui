@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riverside Club Meet · Heat sheets</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="entries.js"></script>
+<script defer src="meet.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap top">
+    <div class="brand">
+      <svg viewBox="0 0 60 60" aria-hidden="true" class="mark">
+        <rect width="60" height="60" rx="17" fill="#073265"/>
+        <path d="M8 34 23 17l11 2 9-6 9 3-17 16-9-3-8 8Z" fill="#57eddb"/>
+        <path d="M9 40q6 4 13 0t15 0 14 0m-41 6q6 4 12 0t15 0 13 0" stroke="white" stroke-linecap="round" stroke-width="3.3" fill="none"/>
+      </svg>
+      <div><h1>Riverside Club Meet</h1><div class="sub"><time datetime="2027-03-20">Mar 20, 2027</time><span id="saved" role="status"></span></div></div>
+    </div>
+    <div class="tools">
+      <button type="button" id="undo" class="tool" aria-keyshortcuts="Control+Z Meta+Z" disabled>Undo</button>
+      <button type="button" id="redo" class="tool" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" disabled>Redo</button>
+      <button type="button" id="print" class="tool" title="Print heat sheets for both events">Print</button>
+      <button type="button" id="files" class="solid" aria-haspopup="dialog" title="Export or import meet files">Meet files</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="problem" role="alert" hidden></div>
+  <div id="controls">
+    <nav id="events" aria-label="Events"></nav>
+    <div class="actions">
+      <button type="button" id="roster" aria-haspopup="dialog">Entries</button>
+      <button type="button" id="seed" aria-haspopup="dialog">Reseed</button>
+    </div>
+  </div>
+  <div id="moving" hidden></div>
+  <div id="boards"></div>
+  <div class="sr" id="notice" role="status"></div>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<input type="file" accept=".json,application/json" id="upload" hidden>
+<div id="paper"></div>
+</body>
+</html>
