@@ -1,0 +1,134 @@
+{
+  "name": "範例分析",
+  "standards": [
+    {
+      "id": "s0",
+      "label": "Blank",
+      "concentration": "0",
+      "response": "0.10",
+      "original": "0.10",
+      "included": true
+    },
+    {
+      "id": "s1",
+      "label": "A1",
+      "concentration": "10",
+      "response": "0.335197521998",
+      "original": "0.30",
+      "included": true
+    },
+    {
+      "id": "s2",
+      "label": "A1",
+      "concentration": "20",
+      "response": "0.50",
+      "original": "0.50",
+      "included": true
+    },
+    {
+      "id": "s3",
+      "label": "B, 30",
+      "concentration": "30",
+      "response": "0.70",
+      "original": "0.70",
+      "included": true
+    },
+    {
+      "id": "s4",
+      "label": "C \"40\"",
+      "concentration": "40",
+      "response": "0.90",
+      "original": "0.90",
+      "included": true
+    },
+    {
+      "id": "s5",
+      "label": "重測\n50 mg/L",
+      "concentration": "50",
+      "response": "1.45",
+      "original": "1.45",
+      "included": false
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "u01",
+      "label": "北側",
+      "response": "0.50",
+      "original": "0.50"
+    },
+    {
+      "id": "u02",
+      "label": "北側",
+      "response": "0.70",
+      "original": "0.70"
+    },
+    {
+      "id": "u03",
+      "label": "QC, \"低值\"\n第二次",
+      "response": "0.20",
+      "original": "0.20"
+    }
+  ],
+  "showUnknown": true,
+  "past": [
+    {
+      "kind": "standards",
+      "index": 5,
+      "field": "included",
+      "before": true,
+      "after": false
+    },
+    {
+      "kind": "standards",
+      "index": 5,
+      "field": "included",
+      "before": false,
+      "after": true
+    },
+    {
+      "kind": "standards",
+      "index": 5,
+      "field": "included",
+      "before": true,
+      "after": false
+    },
+    {
+      "kind": "standards",
+      "index": 1,
+      "field": "response",
+      "before": "0.30",
+      "after": "0.335197521998"
+    }
+  ],
+  "future": [
+    {
+      "kind": "standards",
+      "index": 1,
+      "field": "response",
+      "before": "0.335197521998",
+      "after": "0.30"
+    }
+  ],
+  "analysis": {
+    "model": "OLS",
+    "concentrationUnit": "mg/L",
+    "responseUnit": "AU",
+    "slope": 0.01964802478002,
+    "intercept": 0.11407900879919997,
+    "r2": 0.997758648734382,
+    "residuals": [
+      -0.01407900879919996,
+      0.024638265398600034,
+      -0.007039504399599994,
+      -0.0035197521998000525,
+      0,
+      null
+    ],
+    "concentrations": [
+      19.641719486899344,
+      29.820859743449667,
+      4.3730091020738495
+    ]
+  }
+}
