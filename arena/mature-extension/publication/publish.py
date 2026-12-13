@@ -158,7 +158,7 @@ page = [
     '<p class="lead">One complete upstream application, four conditions, three independent first extensions each.</p>',
     '<dl class="facts"><div><dt>First builds</dt><dd>12 / 12</dd></div><div><dt>Anonymous comparisons</dt><dd>3 groups</dd></div><div><dt>Model</dt><dd>gpt-6.3-astra · max</dd></div><div><dt>Working target</dt><dd>900 seconds</dd></div></dl>',
     '<section><h2>Release decision</h2><p>' + e(decision["publicSummary"]) + '</p>',
-    '<p><a href="' + WEB + 'arena/mature-extension/decision.json">Recorded decision</a> · <a href="' + WEB + 'arena/mature-extension/adoption-review/review.md">Independent adoption review</a> · <a href="' + WEB + 'arena/mature-extension/README.md">Research and observed failures</a></p></section>',
+    '<p><a href="' + WEB + 'arena/mature-extension/adoption-review/decision.json">Recorded decision</a> · <a href="' + WEB + 'arena/mature-extension/adoption-review/review.md">Independent adoption review</a> · <a href="' + WEB + 'arena/mature-extension/README.md">Research and observed failures</a></p></section>',
     '<section><h2>Anonymous preference</h2><div class="table-scroll"><table class="batch-table"><thead><tr><th>Candidate vs</th><th>Visual</th><th>Ease</th><th>Overall</th></tr></thead><tbody>'
 ]
 for other in ["oil-ui", "release", "no-skill"]:

@@ -14,6 +14,6 @@
 
 ## Independent release decision
 
-The independent review retained the formal release. Candidate overall preference was 1/3 against the release; the frozen requirement was 2/3. The candidate led ease of use in all three groups and visual preference against Oil UI in all three. All conditions passed 36/36 core checks. [Decision](decision.json) · [Independent evidence](adoption-review/review.md).
+The independent review retained the formal release. Candidate overall preference was 1/3 against the release; the frozen requirement was 2/3. The candidate led ease of use in all three groups and visual preference against Oil UI in all three. All conditions passed 36/36 core checks. [Decision](adoption-review/decision.json) · [Independent evidence](adoption-review/review.md).
 
 The separate drop correction preserves first-submission scores. The public workflow follow-up and the next candidate study remain in progress.

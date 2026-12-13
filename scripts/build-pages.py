@@ -235,7 +235,9 @@ def rewrite_script(content, origin):
         value = string_value(match)
         if len(value) > 2048:
             return match[0]
-        return match[0][0] + published_url(value, origin) + match[0][-1]
+        # These initial-preview URLs are consumed by arena/index.html.
+        base = source / "arena/data.js" if origin == source / "arena/v08/batch-data.js" and value.startswith("images/") else origin
+        return match[0][0] + published_url(value, base) + match[0][-1]
     return quoted_path.sub(replace, content)
 
 
