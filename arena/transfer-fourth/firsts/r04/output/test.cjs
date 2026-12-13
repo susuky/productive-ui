@@ -1,0 +1,187 @@
+const assert=require('assert/strict'),fs=require('fs'),{execFileSync}=require('child_process')
+const out='output/'+(process.argv[2]||'qa')
+require('./serve.cjs')(async(browser,url)=>{
+  const errors=[]
+  const fresh=async(phone=false)=>{
+    const ctx=await browser.newContext(phone?{viewport:{width:375,height:585},isMobile:true,hasTouch:true}:{viewport:{width:1360,height:810}})
+    const p=await ctx.newPage()
+    p.setDefaultTimeout(3000)
+    p.on('pageerror',e=>errors.push(e.message))
+    p.on('request',r=>{if(!r.url().startsWith(url)&&!r.url().startsWith('blob:'))errors.push(r.url())})
+    await p.goto(url)
+    await p.waitForSelector('#drawing svg')
+    return p
+  }
+  let p=await fresh()
+  const press=k=>p.keyboard.press(k),click=sel=>p.locator(sel).click()
+  const get=sel=>p.locator(sel).textContent()
+  const seen=sel=>p.locator(sel).isVisible()
+  const focus=()=>p.evaluate(()=>document.activeElement.id||document.activeElement.closest('tr')?.id+' '+document.activeElement.className)
+  const download=async id=>{
+   const event=p.waitForEvent('download')
+   await click(id)
+   const d=await event, path=out+'-'+d.suggestedFilename()
+   await d.saveAs(path);return path
+  }
+  const st=i=>'#standards-'+i
+  const un=i=>'#unknowns-'+i
+  const selectFile=async(id,path)=>p.locator(id).setInputFiles(path)
+  const screenshot=name=>p.screenshot({path:out+'-'+name+'.png'})
+  const result=()=>p.locator('#unknowns .result').allTextContents()
+  const tabTo=async target=>{
+    let steps=[]
+    for(let i=0;i<35;i++){await press('Tab');const f=await focus();steps.push(f);if(f===target){console.log('Tab',steps.join(' > '));return}}
+    assert.fail('Tab focus '+target+' '+steps.join(' '))
+  }
+  assert.equal(await get('.r2'),'R² = 0.949367')
+  assert.deepEqual(await result(),['18.666667','26.666667','6.666667'])
+  assert.deepEqual(await p.locator('#standards .result').allTextContents(),['+0.066667','+0.016667','−0.033333','−0.083333','−0.133333','+0.166667'])
+  console.log('PASS OLS, residuals, concentrations')
+  await tabTo('toggle')
+  await press('Space')
+  assert.equal(await focus(),'toggle')
+  assert.equal(await get('.r2'),'R² = 1.000000')
+  assert.deepEqual(await result(),['20.000000','30.000000','5.000000'])
+  await screenshot('excluded')
+  await press('Enter')
+  assert.equal(await get(st(5)+' .result'),'+0.166667')
+  await press('Space')
+  await tabTo('standards-2 response')
+  await press('Enter')
+  assert.equal(await focus(),'value')
+  await p.keyboard.type('bad');await press('Enter')
+  assert.ok(await seen('#actionError'));assert.equal(await focus(),'value')
+  await press('Control+a');await p.keyboard.type('0.5345678901');await press('Enter')
+  assert.equal(await focus(),'standards-2 response')
+  await press('Enter')
+  assert.equal(await p.locator('#value').inputValue(),'0.5345678901')
+  await press('Escape')
+  assert.equal(await focus(),'standards-2 response')
+  await press('Control+z')
+  assert.equal(await get(st(2)+' .response'),'0.50')
+  assert.equal(await get(st(1)+' .response'),'0.30')
+  await press('Control+Shift+z')
+  assert.equal(await get(st(2)+' .response'),'0.5345678901')
+  await p.reload()
+  assert.equal(await get(st(2)+' .response'),'0.5345678901')
+  assert.equal(await get(st(5)+' .result'),'已排除')
+  await press('Control+z')
+  assert.equal(await get(st(2)+' .response'),'0.50')
+  await press('Control+Shift+z')
+  console.log('PASS keyboard, immediate second activation, correction, invalid retry, Escape, undo/redo, reload')
+  await click(un(0)+' .response')
+  await p.fill('#value','0.5012345678');await click('#confirm')
+  const expected=await result()
+  await click('#exportBtn')
+  const std=await download('#outStandard')
+  await click('#exportBtn')
+  const unknown=await download('#outUnknown')
+  const saved=await download('#saveBtn')
+  execFileSync('python3',['-c',String.raw`import csv,sys,json
+def read(path):
+ with open(path,encoding='utf-8',newline='') as f:return list(csv.reader(f))
+std=read('input/samples/standards.csv')
+std[-1][-1]='false'
+std[3][3]='0.5345678901'
+assert read(sys.argv[1])==std
+un=read('input/samples/unknowns.csv')
+un[1][2]='0.5012345678'
+actual=read(sys.argv[2])
+assert actual[0]==['id','label','response','concentration']
+assert [row[:3] for row in actual[1:]]==un[1:]
+s=[r for r in std[1:] if r[4]=='true']
+x=[float(r[2]) for r in s]; y=[float(r[3]) for r in s]
+import statistics
+slope,intercept=statistics.linear_regression(x,y)
+for r in actual[1:]:
+ assert abs(float(r[-1])-(float(r[2])-intercept)/slope)<1e-9
+ assert len(r[-1].split('.')[-1])>=6
+work=json.load(open(sys.argv[3]))
+assert len(work['standards'])==6 and len(work['unknowns'])==3 and not work['standards'][5]['included']
+print('PASS independent CSV roundtrip, Python OLS and JSON',actual)
+`,std,unknown,saved],{stdio:'inherit'})
+  p=await fresh()
+  await click('#fileBtn');await click('#load')
+  await selectFile('#workfile',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{bad')})
+  await p.waitForSelector('#actionError')
+  await selectFile('#workfile',saved);await click('#confirm')
+  assert.deepEqual(await result(),expected)
+  assert.equal(await get(st(2)+' .response'),'0.5345678901')
+  assert.equal(await get(st(5)+' .result'),'已排除')
+  await click('#undo')
+  assert.equal(await get(un(0)+' .response'),'0.50')
+  assert.equal(await get(un(1)+' .response'),'0.70')
+  await click('#undo')
+  assert.equal(await get(st(2)+' .response'),'0.50')
+  console.log('PASS work file recovery in clean browser and independent undo')
+  await click('#fileBtn');await click('#new');await click('#confirm')
+  await p.reload()
+  assert.equal(await p.locator('#standards tr').count(),0)
+  await click('#startImport')
+  await selectFile('#csv-standards','input/samples/standards.csv')
+  await selectFile('#csv-unknowns','input/samples/unknowns.csv')
+  await p.waitForSelector('#msg-unknowns:not(:empty)')
+  await click('#confirm')
+  assert.equal(await get('#source'),'我的分析')
+  assert.equal(await p.locator('#standards tr').count(),6)
+  assert.equal(await p.locator('#unknowns tr').count(),3)
+  await click('#drawing g[data-point="1"] circle[fill="transparent"]')
+  assert.equal(await get('#identity .code'),'s1')
+  await click(st(5)+' input')
+  assert.deepEqual(await result(),['20.000000','30.000000','5.000000'])
+  await click('#importBtn')
+  await click('details:first-of-type summary >> nth=0')
+  const header='id,label,concentration,response,included\n'
+  await p.fill('#paste-standards',header+'x,x,10,3,true\nx,x,20,5,true')
+  assert.equal(await p.locator('#confirm').isDisabled(),true)
+  await p.fill('#paste-standards',header+'a1,"試,驗",10,3,true\na2,x,20,5,true\na3,"",30,98,false')
+  await click('#confirm')
+  assert.equal(await p.locator('#unknowns tr').count(),3)
+  assert.equal(await get(st(2)+' .result'),'已排除')
+  await click(st(1)+' input')
+  assert.ok(await seen('#fitError'))
+  assert.ok(await p.locator('#downloadResults').isDisabled())
+  await click(st(1)+' input')
+  await click(st(1)+' .response')
+  await p.fill('#value','3');await click('#confirm')
+  assert.ok((await get('#fitError')).includes('斜率'))
+  await click('#undo')
+  assert.equal(await seen('#fitError'),false)
+  console.log('PASS empty, CSV import, duplicate ID retry, fit errors, unknowns preserved')
+  p=await fresh(true)
+  const tap=async s=>{
+   const point=await p.evaluate(selector=>{
+     const el=document.querySelector(selector),b=el.getBoundingClientRect()
+     const x=b.left+b.width/2,y=b.top+b.height/2
+     return {x,y,hit:el.contains(document.elementFromPoint(x,y))}
+   },s)
+   assert.ok(point.hit,s+' '+JSON.stringify(point))
+   await p.touchscreen.tap(point.x,point.y)
+  }
+  await tap('#toggle')
+  assert.equal(await get(st(5)+' .result'),'已排除')
+  await tap('#toggle')
+  assert.notEqual(await get(st(5)+' .result'),'已排除')
+  await tap('.jump a[href="#standard"]')
+  await p.waitForTimeout(120)
+  await tap(st(2)+' .response')
+  await p.setViewportSize({width:375,height:330})
+  await p.fill('#value','0.540987654')
+  await screenshot('short')
+  await tap('#confirm')
+  await p.setViewportSize({width:375,height:585})
+  await p.waitForTimeout(120)
+  await screenshot('afterEdit')
+  await tap(st(2)+' .response')
+  assert.equal(await p.locator('#value').inputValue(),'0.540987654')
+  await tap('#cancel')
+  await tap('#undo')
+  assert.equal(await get(st(2)+' .response'),'0.50')
+  await tap('.jump a[href="#unknown"]')
+  await p.waitForTimeout(120)
+  await tap(un(1)+' .response');await tap('#cancel')
+  console.log('PASS phone touch twice on toggle and edited row, reduced-height save, undo and next unknown')
+  assert.deepEqual(errors,[])
+  console.log('PASS offline, no page errors')
+})
+
