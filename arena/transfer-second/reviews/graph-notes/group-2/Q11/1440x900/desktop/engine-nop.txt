@@ -1,0 +1,91 @@
+- banner:
+  - text: Graphviz Online
+  - button "Editor" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot"
+    - option "fdp"
+    - option "nop" [selected]
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main "Graph workspace":
+  - complementary "DOT editor":
+    - text: exhibit.dot 28 lines
+    - button "Download DOT source"
+    - textbox "DOT source": review_design [label="Copy review"]
+    - text: "digraph exhibit { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+    - status: ● Rendered
+    - text: Ln 7, Col 18 DOT
+  - separator "Editor width"
+  - region "Graph and notes":
+    - button "Find node"
+    - text: exhibit 8 nodes · 9 edges
+    - button "Notes 2"
+    - img:
+      - button "Intake intake": Intake
+      - button "Draft draft": Draft
+      - button "Review review_access · 1 notes": Review
+      - button "Copy review review_design · 1 notes" [pressed]: Copy review
+      - button "Print queue print_queue": Print queue
+      - button "Install install": Install
+      - button "Open open": Open
+      - button "Archive archive": Archive
+    - button "Zoom out"
+    - button "5377%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node"
+      - button "Next node" [disabled]
+      - heading "Copy review" [level=1]
+      - code: review_design
+      - text: Design
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - combobox "Trace direction":
+        - option "Both ways"
+        - option "Upstream" [selected]
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 2" [level=3]
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Print queue print_queue revise · ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: revise · ↺ Loop
+      - heading "Notes 1" [level=2]
+      - status
+      - paragraph: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - button "Edit note on review_design"
+      - button "Delete note on review_design"
+      - textbox "Note on review_design":
+        - /placeholder: Write a note on review_design…
+      - button "Save note" [disabled]

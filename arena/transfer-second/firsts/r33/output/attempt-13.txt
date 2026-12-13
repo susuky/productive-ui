@@ -1,0 +1,64 @@
+open [ 1366, 820, '8 nodes · 9 edges', '', 'review_design', 8, 1366 ]
+open [ 390, 844, '8 nodes · 9 edges', '', 'review_design', 8, 390 ]
+Incoming
+2
+Draft
+draft
+Print queue
+revise
+print_queue
+Outgoing
+1
+Print queue
+print_queue
+Note
+review_design
+link 922
+handoff {
+  version: 1,
+  dot: 'digraph exhibit {\n' +
+    '  graph [rankdir=LR]\n' +
+    '  intake [label="Intake"]\n' +
+    '  draft [label="Draft"]\n' +
+    '  subgraph cluster_design {\n' +
+    '    label="Design"\n' +
+    '    review_design [label="Review"]\n' +
+    '    print_queue [label="Print queue"]\n' +
+    '  }\n' +
+    '  subgraph cluster_access {\n' +
+    '    label="Access"\n' +
+    '    review_access [label="Review"]\n' +
+    '  }\n' +
+    '  install [label="Install"]\n' +
+    '  open [label="Open"]\n' +
+    '  archive [label="Archive"]\n' +
+    '\n' +
+    '  intake -> draft\n' +
+    '  draft -> review_design\n' +
+    '  review_design -> print_queue\n' +
+    '  print_queue -> review_design [label="revise"]\n' +
+    '  print_queue -> install\n' +
+    '  intake -> review_access\n' +
+    '  review_access -> install\n' +
+    '  install -> open\n' +
+    '  open -> archive\n' +
+    '}\n',
+  notes: { review_design: 'Design Ω 🐦', review_access: 'Access note' },
+  selected: 'review_access',
+  direction: 'out',
+  allSteps: true,
+  engine: 'dot',
+  format: 'svg',
+  raw: false,
+  view: { zoom: 1.0010000505447394, x: 403, y: 96.00000000000003 },
+  editor: {
+    cursor: { row: 0, column: 0 },
+    scrollTop: -12,
+    collapsed: false,
+    width: null
+  },
+  trail: [ 'review_design', 'review_access' ],
+  position: 1
+}
+open [ 390, 844, '8 nodes · 9 edges', '', 'review_access', 8, 390 ]
+PASS shared link and distinct notes, keyboard history

@@ -1,0 +1,86 @@
+- banner:
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+    - text: Graphviz Online
+  - button "Toggle DOT editor" [pressed]: </> DOT
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download":
+    - /url: blob:http://127.0.0.1:34323/eadacf98-9071-41e1-8052-42bff87a2aa4
+  - button "Open project"
+  - button "Share"
+- main:
+  - textbox "DOT source"
+  - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+  - region "Graph preview":
+    - button "Previous node" [disabled]: ←
+    - combobox "Select a node":
+      - option "Select node · 8"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "Review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "Review · review_access"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - combobox "Trace connections":
+      - option "Both ways" [selected]
+      - option "Upstream"
+      - option "Downstream"
+    - checkbox "All hops"
+    - text: All hops
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Review · review_design" [pressed]: Review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +
+    - region "Node details":
+      - heading "Incoming 2" [level=2]
+      - button "← Draft draft":
+        - text: ← Draft
+        - code: draft
+      - button "← Print queue print_queue · revise":
+        - text: ← Print queue
+        - code: print_queue · revise
+      - heading "Review" [level=1]
+      - code: review_design
+      - button "Center on node": ◎
+      - button "Clear selection": ×
+      - textbox "Note for review_design":
+        - /placeholder: Note for review_design…
+      - status
+      - button "Save note" [disabled]
+      - heading "Outgoing 1" [level=2]
+      - button "→ Print queue print_queue":
+        - text: → Print queue
+        - code: print_queue

@@ -1,0 +1,101 @@
+- banner:
+  - heading "Graphviz Online" [level=1]
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+    - img
+    - text: Graphviz
+  - button "DOT" [expanded]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Raw SVG"
+  - text: Raw SVG
+  - link "Download output":
+    - /url: blob:http://127.0.0.1:43297/4e949fcd-d739-4318-85e8-91e324f976e9
+    - img
+    - text: Download
+  - button "Share":
+    - img
+    - text: Share
+- complementary:
+  - text: exhibit.dot
+  - status: Ready
+  - textbox "DOT source": "digraph exhibit { // Proof 02 – 保留"
+  - text: "digraph exhibit { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label =\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+- main:
+  - button "Find node":
+    - img
+    - text: Find node
+  - text: 8 nodes · 9 edges
+  - button "Notes 2":
+    - img
+    - text: Notes 2
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · Access · review_access": Review
+      - button "Copy review · Design · review_design" [pressed]: Copy review
+      - button "Print queue · Design · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - status: 100%
+    - button "Zoom in": +
+    - button "Fit whole graph":
+      - img
+      - text: Fit
+  - region "Node details":
+    - strong: Copy review
+    - text: Design
+    - code: review_design
+    - button "Previous node": ←
+    - button "Next node" [disabled]: →
+    - button "Clear selection": ×
+    - button "Both"
+    - button "Incoming" [pressed]
+    - button "Outgoing"
+    - combobox "Trace depth":
+      - option "Direct" [selected]
+      - option "All paths"
+    - text: ↘ Incoming · 2
+    - button "Draft draft"
+    - button "Print queue Design · print_queue ↻ Loop · revise"
+    - text: Node note
+    - status: Saved locally
+    - button "Clear"
+    - textbox "Note for review_design":
+      - /placeholder: Leave a note…
+      - text: 繁中：記得第二輪。 Keep the print proof with the draft.
+- dialog "Share workspace":
+  - heading "Share workspace" [level=2]
+  - button "Close": ×
+  - paragraph: exhibit · 2 notes · Reading review_design · dot
+  - button "DOT, notes & view" [pressed]
+  - button "DOT only"
+  - textbox "Share link": http://127.0.0.1:43297/Q31/index.html#workspace=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcLQPTe0AKUBAgBmtAAwAmWoGQCWoF35QJquAHSS1aZKnQDaFJAGsccKAF4AMgCUAuqvVwk+cvoi1tAG3IsIbk8pABJBycIPxs1WhwKEQ53T29fEAARKPxQ21oYAFcWTRpaAGM3TJh8aAB9HAh4EjVgdPUPLx8-RKrSJD962igIMDgIAHcKtprXRvi-AGEESgBPbt7+gbTw9Uooe3wygEdMiD2xuOaQQU3aXf2QkDD1AF90rJyKPMLi0qgy8nz8qphOLvGxwAgt9fp1Vgs+oNPqCYH9Yk0EhZFoMVnd0vYSuQ3G5Doi-IEsTi0bQZhA1AiJiAAPKUckk8hQfLMSB4qlApksq5hDFBZy0AC0AD4Iil0pFyNFBSKelChpVqh1wrKlsNFdLaOtNjs9nt0lqHDrLhqVdCFe02ccVTBufqNoaLgdhbRMY5ieFNsETSihl8fnD0qbfbC-s7Xdi3LyibjnWSleo4xrGcy4JBVPcUNhySR7BAiHhCNgRAgoABbciEVAgGBgEggbAUAZoETYm3YG1uCD5Uo4IhBtXtesgJAEKpoUD9801IiAQT9ALRygCx-wAYUYB0-UANN6AGLlAFTxgCAGVQAaQgEEotHw1BcBo462EYgG7DoZ5cEuiADoh-2-b8iCD-X8g6haE7chWUfBZyCMJASG6BBMlKAogKgF9VCUQAz5UAADlAFl5QAA6MAUADABC3QBMhUAbiidxAW5sCMHpu0QFAq3sIdKkoM8iHQId8AoOA3DQbQQEnEZMxAS8jT2d8fQHadsCEx08wbMSpwEj8Q1EuVxJQKxsHPcC0AANmwfJyFLaByHHEAGDQAAWSQAGZsFmNAAE5dJAAAvYRSzQdByJACAjHwEtaXJNB2L2LNfJLAB1OAcGYqsh3yTJYBLEyhCbVBxD0hAilLWjxC8mB8iEHE0AFdBJFuIA
+  - button "Copy link"
+  - status
+  - link "Export workspace":
+    - /url: blob:http://127.0.0.1:43297/1b29f1b6-06f3-4d47-b94a-489f111045c6
+  - button "Import workspace"

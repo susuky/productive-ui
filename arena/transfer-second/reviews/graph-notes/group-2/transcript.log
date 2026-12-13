@@ -1,0 +1,1415 @@
+ready 2026-12-13T00:06:39.904Z
+BEGIN 2026-12-13T00:06:54.243Z for(let a of qs){await focus(a);log(a);await show()}
+ERR page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://127.0.0.1:43297/Q11/
+Call log:
+[2m  - navigating to "http://127.0.0.1:43297/Q11/", waiting until "load"[22m
+
+    at create (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:20:13)
+    at async focus (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:26:53)
+    at async eval (<anonymous>:1:29)
+    at async execute (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:31:74)
+    at async main (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:33:106)
+END 2026-12-13T00:06:54.412Z
+BEGIN 2026-12-13T00:07:10.953Z await all.Q11.ctx.close();for(let a of qs){await focus(a+'/index.html',sizes[0],a);x.q=a;log(a);awai
+ERR page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://127.0.0.1:43297/Q11/index.html/
+Call log:
+[2m  - navigating to "http://127.0.0.1:43297/Q11/index.html/", waiting until "load"[22m
+
+    at create (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:20:13)
+    at async focus (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:26:53)
+    at async eval (<anonymous>:1:55)
+    at async execute (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:31:74)
+    at async main (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/blind/graph-notes/review/group-2/runner.cjs:33:106)
+END 2026-12-13T00:07:11.153Z
+BEGIN 2026-12-13T00:07:26.660Z await all.Q11.ctx.close();for(let a of qs){await focus(a+'/index.html?',sizes[0],a);x.q=a;log(a);awa
+Q11
+- banner:
+  - text: Graphviz Online
+  - button "Editor" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main "Graph workspace":
+  - complementary "DOT editor":
+    - text: exhibit.dot 28 lines
+    - button "Download DOT source"
+    - textbox "DOT source"
+    - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+    - status: ● Rendered
+    - text: Ln 1, Col 1 DOT
+  - separator "Editor width"
+  - region "Graph and notes":
+    - button "Find node"
+    - text: exhibit 8 nodes · 9 edges
+    - button "Notes 0"
+    - img:
+      - text: Design Access
+      - button "Intake intake": Intake
+      - button "Draft draft": Draft
+      - button "Review review_access": Review
+      - button "Review review_design" [pressed]: Review
+      - button "Print queue print_queue": Print queue
+      - text: revise
+      - button "Install install": Install
+      - button "Open open": Open
+      - button "Archive archive": Archive
+    - button "Zoom out"
+    - button "109%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node" [disabled]
+      - button "Next node" [disabled]
+      - heading "Review" [level=1]
+      - code: review_design
+      - text: Design
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - combobox "Trace direction":
+        - option "Both ways" [selected]
+        - option "Upstream"
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 2" [level=3]
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Print queue print_queue revise · ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: revise · ↺ Loop
+      - heading "Outgoing 1" [level=3]
+      - button "Print queue print_queue ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: ↺ Loop
+      - heading "Notes" [level=2]
+      - status
+      - textbox "Note on review_design":
+        - /placeholder: Write a note on review_design…
+      - button "Save note" [disabled]
+Q28
+- banner:
+  - link "Graphviz Online":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "DOT" [expanded]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open workspace or DOT": Open
+  - link "Download graph":
+    - /url: data:image/svg+xml;charset=utf-8,…
+    - text: Download
+  - button "Share"
+- main:
+  - complementary "DOT source":
+    - text: exhibit.dot
+    - button "Download DOT"
+    - button "Hide editor"
+    - textbox
+    - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive } Rendered Ln 1 Col 1"
+  - separator "Resize editor"
+  - region "Graph workspace":
+    - strong: exhibit
+    - text: 8 nodes · 9 edges
+    - searchbox "Find a node by label or DOT ID"
+    - button "Notes": Notes 0
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Review · review_design": Review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out"
+    - button "Fit graph": 100%
+    - button "Zoom in"
+    - region "Graph details":
+      - heading "Nodes" [level=2]
+      - text: "8"
+      - button "Intake intake":
+        - strong: Intake
+        - text: intake
+      - button "Draft draft":
+        - strong: Draft
+        - text: draft
+      - button "Review review_design":
+        - strong: Review
+        - text: review_design
+      - button "Print queue print_queue":
+        - strong: Print queue
+        - text: print_queue
+      - button "Review review_access":
+        - strong: Review
+        - text: review_access
+      - button "Install install":
+        - strong: Install
+        - text: install
+      - button "Open open":
+        - strong: Open
+        - text: open
+      - button "Archive archive":
+        - strong: Archive
+        - text: archive
+Q26
+- banner:
+  - text: Graphviz Online
+  - button "DOT" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Raw SVG"
+  - text: Raw SVG
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "Open"
+  - button "Share"
+- main:
+  - strong: exhibit.dot
+  - text: Ln 1, Col 1
+  - textbox: "digraph exhibit {"
+  - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive } ⋮"
+  - button "Find node /"
+  - text: 8 nodes · 9 edges
+  - button "Notes 0"
+  - img:
+    - text: Design Access
+    - button "Intake · intake": Intake
+    - button "Draft · draft": Draft
+    - button "Review · review_access": Review
+    - button "Review · review_design": Review
+    - button "Print queue · print_queue": Print queue
+    - text: revise
+    - button "Install · install": Install
+    - button "Open · open": Open
+    - button "Archive · archive": Archive
+  - button "Zoom out": −
+  - button "Fit graph"
+  - button "Zoom in": +
+  - region "Node list":
+    - text: Node DOT ID In Out Note
+    - button "Intake intake 0 2 —":
+      - text: Intake
+      - code: intake
+      - text: 0 2 —
+    - button "Draft draft 1 1 —":
+      - text: Draft
+      - code: draft
+      - text: 1 1 —
+    - button "Review review_design 2 1 —":
+      - text: Review
+      - code: review_design
+      - text: 2 1 —
+    - button "Print queue print_queue 1 2 —":
+      - text: Print queue
+      - code: print_queue
+      - text: 1 2 —
+    - button "Review review_access 1 1 —":
+      - text: Review
+      - code: review_access
+      - text: 1 1 —
+    - button "Install install 2 1 —":
+      - text: Install
+      - code: install
+      - text: 2 1 —
+    - button "Open open 1 1 —":
+      - text: Open
+      - code: open
+      - text: 1 1 —
+    - button "Archive archive 1 0 —":
+      - text: Archive
+      - code: archive
+      - text: 1 0 —
+Q31
+- banner:
+  - heading "Graphviz Online" [level=1]
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+    - img
+    - text: Graphviz
+  - button "DOT" [expanded]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Raw SVG"
+  - text: Raw SVG
+  - link "Download output":
+    - /url: blob:http://127.0.0.1:43297/7d86e408-c7ec-4aae-b3e6-8a65e7bd1568
+    - img
+    - text: Download
+  - button "Share":
+    - img
+    - text: Share
+- complementary:
+  - text: exhibit.dot
+  - status: Ready
+  - textbox "DOT source"
+  - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label =\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+- main:
+  - button "Find node":
+    - img
+    - text: Find node
+  - text: 8 nodes · 9 edges
+  - button "Notes 0":
+    - img
+    - text: Notes 0
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · Access · review_access": Review
+      - button "Review · Design · review_design" [pressed]: Review
+      - button "Print queue · Design · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - status: 100%
+    - button "Zoom in": +
+    - button "Fit whole graph":
+      - img
+      - text: Fit
+  - region "Node details":
+    - strong: Review
+    - text: Design
+    - code: review_design
+    - button "Previous node" [disabled]: ←
+    - button "Next node" [disabled]: →
+    - button "Clear selection": ×
+    - button "Both" [pressed]
+    - button "Incoming"
+    - button "Outgoing"
+    - combobox "Trace depth":
+      - option "Direct" [selected]
+      - option "All paths"
+    - text: ↘ Incoming · 2
+    - button "Draft draft"
+    - button "Print queue Design · print_queue ↻ Loop · revise"
+    - text: ↗ Outgoing · 1
+    - button "Print queue Design · print_queue ↻ Loop"
+    - text: Node note
+    - status: Saved locally
+    - button "Clear" [disabled]
+    - textbox "Note for review_design":
+      - /placeholder: Leave a note…
+END 2026-12-13T00:07:31.887Z
+BEGIN 2026-12-13T00:07:45.193Z for(let a of qs){use(a);await snap(a+'/1440x900/initial');let b=p.getByRole('img').getByRole('button
+Q11 "
+    - button "109%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node" [disabled]
+      - button "Next node" [disabled]
+      - heading "Review" [level=1]
+      - code: review_design
+      - text: Design
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - combobox "Trace direction":
+        - option "Both ways" [selected]
+        - option "Upstream"
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 2" [level=3]
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Print queue print_queue revise · ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: revise · ↺ Loop
+      - heading "Outgoing 1" [level=3]
+      - button "Print queue print_queue ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: ↺ Loop
+      - heading "Notes" [level=2]
+      - status
+      - textbox "Note on review_design":
+        - /placeholder: Write a note on review_design…
+      - button "Save note" [disabled]
+Q28 "
+    - button "Fit graph": 100%
+    - button "Zoom in"
+    - button "Center on selected node"
+    - region "Graph details":
+      - button "Previous node" [disabled]
+      - button "Next node" [disabled]
+      - heading "Review" [level=2]
+      - code: review_design
+      - text: Design
+      - button "Clear selection"
+      - group "Trace direction":
+        - button "Both" [pressed]
+        - button "Upstream"
+        - button "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming · 2" [level=3]
+      - button "Draft draft":
+        - strong: Draft
+        - text: draft
+      - button "Print queue · print_queue · Design · revise · Cycle":
+        - strong: Print queue
+        - text: print_queue
+        - emphasis: revise
+      - heading "Outgoing · 1" [level=3]
+      - button "Print queue · print_queue · Design · Cycle":
+        - strong: Print queue
+        - text: print_queue
+      - text: Node note
+      - button "Delete note" [disabled]
+      - textbox "Node note":
+        - /placeholder: Write a note…
+      - button "Save note"
+Q26 ": −
+  - button "Fit graph"
+  - button "Zoom in": +
+  - region "Node inspector":
+    - button "Previous node" [disabled]
+    - button "Next node" [disabled]
+    - strong: Review
+    - code: review_design
+    - button "Clear selection"
+    - button "Both" [pressed]
+    - button "Upstream"
+    - button "Downstream"
+    - combobox "Trace depth":
+      - option "Direct" [selected]
+      - option "All paths"
+    - strong: Upstream · 2
+    - button "Draft draft":
+      - text: Draft
+      - code: draft
+    - button "Print queue print_queue ↻ Loop":
+      - text: Print queue
+      - code: print_queue
+      - text: ↻ Loop
+    - strong: Downstream · 1
+    - button "Print queue print_queue ↻ Loop":
+      - text: Print queue
+      - code: print_queue
+      - text: ↻ Loop
+    - text: Node note
+    - status
+    - button "Save note"
+    - textbox "Node note":
+      - /placeholder: Write a note for this node…
+Q31 ": −
+    - status: 100%
+    - button "Zoom in": +
+    - button "Fit whole graph":
+      - img
+      - text: Fit
+  - region "Node details":
+    - strong: Review
+    - text: Design
+    - code: review_design
+    - button "Previous node" [disabled]: ←
+    - button "Next node" [disabled]: →
+    - button "Clear selection": ×
+    - button "Both" [pressed]
+    - button "Incoming"
+    - button "Outgoing"
+    - combobox "Trace depth":
+      - option "Direct" [selected]
+      - option "All paths"
+    - text: ↘ Incoming · 2
+    - button "Draft draft"
+    - button "Print queue Design · print_queue ↻ Loop · revise"
+    - text: ↗ Outgoing · 1
+    - button "Print queue Design · print_queue ↻ Loop"
+    - text: Node note
+    - status: Saved locally
+    - button "Clear" [disabled]
+    - textbox "Note for review_design":
+      - /placeholder: Leave a note…
+END 2026-12-13T00:07:48.905Z
+BEGIN 2026-12-13T00:08:10.740Z put('visual.js',"Object.assign(globalThis,{\n  btn:(s,name)=>s.p.getByRole('button',{name,exact:type
+EDIT Q11/1440x900 false
+EDIT Q28/1440x900 true
+EDIT Q26/1440x900 true
+EDIT Q31/1440x900 true
+EDIT Q11/390x844 false
+EDIT Q28/390x844 true
+EDIT Q26/390x844 true
+EDIT Q31/390x844 true
+EDIT Q11/320x568 false
+EDIT Q28/320x568 true
+EDIT Q26/320x568 true
+EDIT Q31/320x568 true
+EDIT Q11/390x640 false
+EDIT Q28/390x640 true
+EDIT Q26/390x640 true
+EDIT Q31/390x640 true
+EDIT Q11/320x480 false
+EDIT Q28/320x480 true
+EDIT Q26/320x480 true
+EDIT Q31/320x480 true
+END 2026-12-13T00:08:45.232Z
+BEGIN 2026-12-13T00:10:25.062Z let v={"reviewer":"graph-notes-g2","group":2,"visualOrder":[["Q31"],["Q11"],["Q26"],["Q28"]],"visual
+Q11 JoSS6ABm+oHBoeEgACKpYPFehCwArtrmqhzkJSxgAgD6kjBCiiZGiaZBIWEROc1KpBFFpigweDC0jf2t1l1ZEa5juBOFHYRQKD71AI4lMHuzmT0gAAqbMYS7+zCrpgC+RaXlKpZVNXUo9ZxcLCwGw4Q5scAIIcH4sIZrUbjSbfZp-DLdbKLGG3QgPRJUWpocjkQ5IiLRbG4tH0WAmRHzEDEclotAoDhafj4qnAhlMm4gBJFHx+GgAWgAfEl8kVkmg0oQhYRoctJk0WoNErKJlNFVLhRstlc9kUtTEdnsDtKVfLphSgdlZSxOQlTPqwIbrhrCFjfCTMTE+S7TV8wfCir64b8XW6ceQeaRiXjpWSYErTHGTNL6YzcPxjBiQLxSDJmggrKBcJI5KQxAB2ACc5bEACYAAwAVgb5YAHJX+fXsyBc005L6FQNu3V1LJEIBBP0AtHKALH-ABhRgHT9QA03oAYuUAVPGAIAZjABpGAwKCEMCYGgO9Yoej0FJ0PSWQ80cVpAB0IDu7ik+RYBdfIBt5BgHDqJaIAO5rDuguDkAWIDAYqXK8LUe4IPWUi4KM-7CKIiDaDImDdk0UCHnIYjdjCCCgPgiEPq2tZVvWABsla0Y2lZiAAzLR9blrw6gILWjZiA+tHtpWrblgALGIolMeWta8BACCtixAkcbRrGVqJNFqSxdy8PGihUHAiDSLIvApIwAC2aBjt+2CKN26C0AgKQ4javAcCUgiMKRUH0A58BISAHD0NUZkYfW2nfhwZ64ohOkKGAjAABLFk0GFgCgey8LQxYEYgLG1gApM+QA
+  - button "Copy link"
+  - status
+  - separator
+  - heading "Workspace file" [level=3]
+  - paragraph: Move the graph, notes, drafts and current view to another device.
+  - button "Export workspace"
+  - button "Import workspace"
+  - alert
+Q28 aph: Includes DOT, 1 note, selection, trace and view.
+  - textbox "Share URL": http://127.0.0.1:43297/Q28/index.html?engine=dot#workspace=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcADpK21lU6AbQpIA1jjhQAvABkASgF0efOEnzkxEWkIA25FhF3SuIAJLrNEU8t60cFAGYc9BoyZAARJ-hsraMACuLAI0tADGuoEw+NAA+jgQ8CS83HZ8+obGpp5JpEim-nxQEGBwEADuCXkpOpnupvKl5RV+6bSUUGr4cQCOgRADdW7ZIAAKXeq0-YPWILZ8AL7+QSEUYZHRsVBx5OHhSTCcRbT1owCC+4eF7SVllbtXMEeuWR5N963z-st2ajHkXS6YZvUwWAFAtp8BCUCC8V4NEAAeVhBW+dnIUHCzEgIMR5yxOLmtn83SstAAtAA+ew+fwOcjOSk0u4tarJAp2VkPRIc5kdSY9GYDfydbp9AZDam0blVXn5PGjVkwYmiwUS2b8-4aSF-Sxafmyx4HZ7+I17E1HaXawG6UlICHA6UwuH+F28aWY7FwSA8X4gbBwkhqCBEPCEbCOBBQAC25EIqBAMDAJADIAoFTQjkBKuwSAISTQoCN8pSREAgn6AWjlAFj-gAwowDp+oAab0AMXKAKnjAEAMPAA0hAIJRaPhqNoxVNOggEI5aBV2HRB9oGc4AHQgRbYFW6CDhWI4IglmoobCSEpbxAoRMsAjUNOJSiDojoNOfSjRhOgABe45jaCwIAYaAALAADAAzNgACeaAAJwAGyriAECSPg0YonCWY5hA2DMDE0YQagQjps0PL7vMeYFjASJILouHZrouYgDMUC4SAaa6HAMRqKmqA0SqixAA
+  - button "Copy link"
+  - separator
+  - button "Download workspace (.json)"
+  - button "Open workspace"
+Q26 evice.
+  - textbox "Share URL": http://127.0.0.1:43297/Q26/index.html?%2F=&engine=dot#workspace=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcADpK21lU6AbQpIA1jjhQAvABkASgF0efOEnzkxEWkIA25FhF3SuIAJLrNEU8t60cFAGYc9BoyZAARJ-hsraMACuLAI0tADGuoEw+NAA+jgQ8CS83HZ8+obGpp5JpEim-nxQEGBwEADuCXkpOpnupvKl5RV+6bSUUGr4cQCOgRADdW7ZIAAKXeq0-YPWILZ8AL7+QSEUYZHRsVBx5OHhSTCcRbT1owCC+4eF7SVllbtXMEeuWR5N963z-st2ajHkXS6YZvUwWAFAtp8BCUCC8V4NEAAeVhBW+dnIUHCzEgIMR5yxOLmtn83SstAAtAA+ew+fwOcjOSk0u4tarJAp2VkPRIc5kdSY9GYDfydbp9AZDam0blVXn5PGjVkwYmiwUS2b8-4aSF-Sxafmyx4HZ7+I17E1HaXawG6UlICHA6UwuH+F28aWY7FwSA8X4gbBIAhJNCgI3ylJEQCCfoBaOUAWP+ADCjAOn6gBpvQAxcoAqeMAQAw8ADSEAglFo+Go2jFU06CAQjloFXYdBL2gZzgAdCBFtg4SQ1BAiHhCNhHAgoABbciEVAgGBgEgBkAUCpoRyAlXYFW6CDhWI4IjhmoobCSEpbxAoScsAjUOeJSglvtSTcD8AtUMgBhoAAMLYAzOgAEx-gA7B+AAsACsABsf4ft+MHoFgIAAJ6fj+EEwQAHGB8HgYB35gWBf4QRB2AAF5ViOaB-i26AQSBf5gehACcUHoIxYGMYBkEdiA+AUHAuhoEI87NDy+7zGusSUJ+naSPgw6vlACCLqgH7YOECBRCOZ6qTxMJoBS-7YBuzjSSA6lAlQKo7qgvEDIsixAA
+  - button "Copy link"
+  - button "Download workspace (.json)"
+Q31 N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcADpK21lU6AbQpIA1jjhQAvABkASgF0efOEnzkxEWkIA25FhF3SuIAJLrNEU8t60cFAGYc9BoyZAARJ-hsraMACuLAI0tADGuoEw+NAA+jgQ8CS83HZ8+obGpp5JpEim-nxQEGBwEADuCXkpOpnupvKl5RV+6bSUUGr4cQCOgRADdW7ZIAAKXeq0-YPWILZ8AL7+QSEUYZHRsVBx5OHhSTCcRbT1owCC+4eF7SVllbtXMEeuWR5N963z-st2ajHkXS6YZvUwWAFAtp8BCUCC8V4NEAAeVhBW+dnIUHCzEgIMR5yxOLmtn83SstAAtAA+ew+fwOcjOSk0u4tarJAp2VkPRIc5kdSY9GYDfydbp9AZDam0blVXn5PGjVkwYmiwUS2b8-4aSF-Sxafmyx4HZ7+I17E1HaXawG6UlICHA6UwuH+F28aWY7FwSA8X4gbBwkhqCBEPCEbCOBBQAC25EIqBAMDAJADIAoFTQjkBKuwKt0EHCsRwRCN8pSaaQBCSaFAZZqKETgEE-QC0coAsf8AGFGAdP1ADTegBi5QBU8YAgBh4AGkIBBKLR8NRtGKpp0EAhHLQKuw6DPtAznAA6ECLbCSEpFxCNkAsAjUNOJSgzojoNP4ChwXRoITp5o8hvzbCz8gl1AAAZsHCcgY2gchaxABg0AAJgAVnQHcADYAA4AE50NQgB2bD4NQ5D0HQWCABZsAATzQNCd0w2jUNg2D0BI9DGIAZmwAAvJcYzgnd4IPEAIEkfBoxROEsxzCBA2E6MAHU4BwO9EzTcJAlgaMoKgBBMyAkCECiGNG0AgSYHCLSgTQYygA
+  - button "Copy link"
+  - status
+  - link "Export workspace":
+    - /url: blob:http://127.0.0.1:43297/4839304c-0fc1-439f-bfd8-a14a8649cd8d
+  - button "Import workspace"
+END 2026-12-13T00:10:26.368Z
+BEGIN 2026-12-13T00:10:55.603Z put('work.js',"Object.assign(globalThis,{\n rec:async(s,k,shot=false)=>{let name=folder(s)+'/'+k,out
+Q11         - option "Upstream"
+        - option "Downstream"
+      - heading "Incoming 1" [level=3]
+      - button "Review review_design ↺ Loop":
+        - code: review_design
+      - heading "Outgoing 2" [level=3]
+      - button "Review review_design revise · ↺ Loop":
+        - code: review_design
+        - text: revise · ↺ Loop
+Q11 field evel=3]
+      - button "Intake intake":
+        - text: Intake
+        - code: intake
+      - heading "Outgoing 1" [level=3]
+      - button "Install install":
+        - text: Install
+        - code: install
+      - heading "Notes 1" [level=2]
+      - status
+      - paragraph: "Access review: leave the reading route clear. 保留另一位讀者的備註。x"
+      - button "Edit note on review_access"
+      - button "Delete note on review_access"
+      - textbox "Note on review_access":
+        - /placeholder: Write a note on review_access…
+        - text: "Access review: leave the reading route clear. 保留另一位讀者的備註。x"
+      - text: Draft saved
+      - button "Cancel"
+      - button "Save changes"
+done Q11 normal
+Q28         - button "Upstream"
+        - button "Downstream"
+      - heading "Incoming · 1" [level=3]
+      - button "Review · review_design · Design · Cycle":
+        - text: review_design
+      - heading "Outgoing · 2" [level=3]
+      - button "Review · review_design · Design · revise · Cycle":
+        - text: review_design
+        - emphasis: revise
+done Q28 normal
+Q26     - button "Upstream"
+    - button "Downstream"
+    - strong: Upstream · 1
+    - button "Review review_design ↻ Loop":
+      - code: review_design
+    - strong: Downstream · 2
+    - button "Review review_design ↻ Loop":
+      - code: review_design
+done Q26 normal
+Q31     - button "Incoming"
+    - button "Outgoing"
+    - text: ↘ Incoming · 1
+    - button "Review Design · review_design ↻ Loop"
+    - text: ↗ Outgoing · 2
+    - button "Review Design · review_design ↻ Loop · revise"
+done Q31 normal
+download Q11/390x844/short.json graphviz-workspace.json
+done Q11390x844 mobile-export
+download Q28/390x844/short.json graphviz-workspace.json
+done Q28390x844 mobile-export
+download Q26/390x844/short.json graphviz-workspace.json
+done Q26390x844 mobile-export
+download Q31/390x844/short.json graphviz-workspace.json
+done Q31390x844 mobile-export
+download Q11/320x568/short.json graphviz-workspace.json
+done Q11320x568 mobile-export
+download Q28/320x568/short.json graphviz-workspace.json
+done Q28320x568 mobile-export
+download Q26/320x568/short.json graphviz-workspace.json
+done Q26320x568 mobile-export
+download Q31/320x568/short.json graphviz-workspace.json
+done Q31320x568 mobile-export
+download Q11/390x640/short.json graphviz-workspace.json
+done Q11390x640 mobile-export
+download Q28/390x640/short.json graphviz-workspace.json
+done Q28390x640 mobile-export
+download Q26/390x640/short.json graphviz-workspace.json
+done Q26390x640 mobile-export
+download Q31/390x640/short.json graphviz-workspace.json
+done Q31390x640 mobile-export
+download Q11/320x480/short.json graphviz-workspace.json
+done Q11320x480 mobile-export
+download Q28/320x480/short.json graphviz-workspace.json
+done Q28320x480 mobile-export
+download Q26/320x480/short.json graphviz-workspace.json
+done Q26320x480 mobile-export
+download Q31/320x480/short.json graphviz-workspace.json
+done Q31320x480 mobile-export
+END 2026-12-13T00:11:21.472Z
+BEGIN 2026-12-13T00:11:33.377Z put('finish.js',"Object.assign(globalThis,{\n editor:s=>s.p.getByRole('textbox').first(),\n reopen:a
+Q11 access corrected Access review: leave the reading route clear.
+保留另一位讀者的備註。
+FAILED Q11 close-reopen locator.press: Timeout 2600ms exceeded.
+Call log:
+[2m  - waiting for getByRole('img').getByRole('button', { name: /review_design$/ })[22m
+
+Q28 access corrected Access review: leave the reading route clear.
+保留另一位讀者的備註。
+Q28 design 繁中：記得第二輪。
+Keep the print proof with the draft.
+Q28 graph  { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\ [ '    - text: 8 nodes · 9 edges' ]
+Q28 view {
+  x: 684.767822265625,
+  y: 279.91632080078125,
+  width: 156.97613525390625,
+  height: 47.90576171875
+} {
+  x: 722.0743408203125,
+  y: 284.4013977050781,
+  width: 95.827392578125,
+  height: 43.4205322265625
+} notes null [
+  '- option "dot" [selected]',
+  '- option "svg" [selected]',
+  '- text: 8 nodes · 9 edges'
+]
+download Q28/1440x900/handoff.json graphviz-workspace.json
+done Q28 close-reopen
+Q26 access corrected Access review: leave the reading route clear.
+保留另一位讀者的備註。
+Q26 design 繁中：記得第二輪。
+Keep the print proof with the draft.
+Q26 graph  { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\ [ '  - text: 8 nodes · 9 edges' ]
+Q26 view {
+  x: 680.3089599609375,
+  y: 292.3401184082031,
+  width: 159.6566162109375,
+  height: 46.816680908203125
+} {
+  x: 680.3089599609375,
+  y: 292.3401184082031,
+  width: 159.6566162109375,
+  height: 46.816680908203125
+} notes 繁中：記得第二輪。
+Keep the print proof with the draft. [
+  '- button "DOT" [pressed]',
+  '- option "dot" [selected]',
+  '- option "svg" [selected]',
+  '- text: 8 nodes · 9 edges',
+  '- button "Notes 2"',
+  '- button "Copy Review · review_design" [pressed]: Copy Review',
+  '- code: review_design',
+  '- button "Upstream" [pressed]',
+  '- option "Direct" [selected]',
+  '- status: Saved'
+]
+download Q26/1440x900/handoff.json graphviz-workspace.json
+done Q26 close-reopen
+Q31 access corrected Access review: leave the reading route clear.
+保留另一位讀者的備註。
+Q31 design 繁中：記得第二輪。
+Keep the print proof with the draft.
+Q31 graph  { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\ [ '  - text: 8 nodes · 9 edges' ]
+Q31 view {
+  x: 400.1579284667969,
+  y: 279.9459533691406,
+  width: 431.4851379394531,
+  height: 184.399658203125
+} {
+  x: 400.1579284667969,
+  y: 279.9459533691406,
+  width: 431.4851379394531,
+  height: 184.399658203125
+} notes 繁中：記得第二輪。
+Keep the print proof with the draft. [
+  '- option "dot" [selected]',
+  '- option "svg" [selected]',
+  '- text: 8 nodes · 9 edges',
+  '- button "Notes 2":',
+  '- text: Notes 2',
+  '- button "Copy Review · Design · review_design" [pressed]: Copy Review',
+  '- status: 110%',
+  '- code: review_design',
+  '- button "Incoming" [pressed]',
+  '- option "Direct" [selected]',
+  '- status: Saved locally'
+]
+download Q31/1440x900/handoff.json graphviz-workspace.json
+done Q31 close-reopen
+END 2026-12-13T00:11:59.214Z
+BEGIN 2026-12-13T00:12:34.437Z put('normal.js',"Object.assign(globalThis,{\n  graphNode:(s,id)=>s.p.getByRole('img').getByRole('but
+Q11         - option "Upstream"
+        - option "Downstream"
+      - heading "Incoming 1" [level=3]
+      - button "Review review_design ↺ Loop":
+        - code: review_design
+      - heading "Outgoing 2" [level=3]
+      - button "Review review_design revise · ↺ Loop":
+        - code: review_design
+        - text: revise · ↺ Loop
+Q11 field evel=3]
+      - button "Intake intake":
+        - text: Intake
+        - code: intake
+      - heading "Outgoing 1" [level=3]
+      - button "Install install":
+        - text: Install
+        - code: install
+      - heading "Notes 1" [level=2]
+      - status
+      - paragraph: "Access review: leave the reading route clear. 保留另一位讀者的備註。x"
+      - button "Edit note on review_access"
+      - button "Delete note on review_access"
+      - textbox "Note on review_access":
+        - /placeholder: Write a note on review_access…
+        - text: "Access review: leave the reading route clear. 保留另一位讀者的備註。x"
+      - text: Draft saved
+      - button "Cancel"
+      - button "Save changes"
+Q11 rename [
+  '    - text: exhibit 8 nodes · 9 edges',
+  '      - button "Copy review review_design · 1 notes" [pressed]: Copy review'
+]
+download Q11/1440x900/desktop/handoff.json graphviz-workspace.json
+Q11 saved http://127.0.0.1:43297/Q11/index.html?engine=dot&format=svg#digraph%20exhibit%20 true - button "Editor" [pressed]; - option "dot" [selected]; - option "svg" [selected]; - text: exhibit 8 nodes · 9 edges; - button "Notes 2"; - button "Copy review review_design · 1 notes" [pressed]: Copy review; - button "133%"; - code: review_design; - option "Upstream" [selected]; - option "Direct" [selected]; - heading "Notes 1" [level=2] 163.86761474609375 163.86761474609375
+done Q11desktop normal
+Q28         - button "Upstream"
+        - button "Downstream"
+      - heading "Incoming · 1" [level=3]
+      - button "Review · review_design · Design · Cycle":
+        - text: review_design
+      - heading "Outgoing · 2" [level=3]
+      - button "Review · review_design · Design · revise · Cycle":
+        - text: review_design
+        - emphasis: revise
+- status: Saved · review_design
+Q28 rename [
+  '    - text: 8 nodes · 9 edges',
+  '      - button "Copy review · review_design" [pressed]: Copy review'
+]
+download Q28/1440x900/desktop/handoff.json graphviz-workspace.json
+Q28 saved http://127.0.0.1:43297/Q28/index.html?engine=dot#workspace=N4IgbgpgTgzglgewHYgFw false - option "dot" [selected]; - option "svg" [selected]; - text: 8 nodes · 9 edges 150.21905517578125 95.827392578125
+URL recheck Q28 {
+  visible: [
+    '- option "dot" [selected]',
+    '- option "svg" [selected]',
+    '- text: 8 nodes · 9 edges',
+    '- button "Notes": Notes 2',
+    '- button "Copy review · review_design" [pressed]: Copy review',
+    '- code: review_design',
+    '- button "Upstream" [pressed]',
+    '- option "Direct" [selected]',
+    '- text: Node note Saved'
+  ],
+  note: '繁中：記得第二輪。\nKeep the print proof with the draft.',
+  position: {
+    x: 686.5708618164062,
+    y: 279.5079040527344,
+    width: 150.21905517578125,
+    height: 48.245513916015625
+  }
+}
+done Q28desktop normal
+Q26     - button "Upstream"
+    - button "Downstream"
+    - strong: Upstream · 1
+    - button "Review review_design ↻ Loop":
+      - code: review_design
+    - strong: Downstream · 2
+    - button "Review review_design ↻ Loop":
+      - code: review_design
+- status: Note saved for review_design
+Q26 rename [
+  '  - text: 8 nodes · 9 edges',
+  '    - button "Copy review · review_design" [pressed]: Copy review'
+]
+download Q26/1440x900/desktop/handoff.json graphviz-workspace.json
+Q26 saved http://127.0.0.1:43297/Q26/index.html?engine=dot#digraph%20exhibit%20%7B%20%2F%2 true - button "DOT" [pressed]; - option "dot" [selected]; - option "svg" [selected]; - text: 8 nodes · 9 edges; - button "Notes 2"; - button "Copy review · review_design" [pressed]: Copy review; - code: review_design; - button "Upstream" [pressed]; - option "Direct" [selected]; - status: Saved 152.7841796875 152.7841796875
+done Q26desktop normal
+Q31     - button "Incoming"
+    - button "Outgoing"
+    - text: ↘ Incoming · 1
+    - button "Review Design · review_design ↻ Loop"
+    - text: ↗ Outgoing · 2
+    - button "Review Design · review_design ↻ Loop · revise"
+Q31 rename [
+  '  - text: 8 nodes · 9 edges',
+  '      - button "Copy review · Design · review_design" [pressed]: Copy review'
+]
+download Q31/1440x900/desktop/handoff.json graphviz-workspace.json
+Q31 saved http://127.0.0.1:43297/Q31/index.html?engine=dot#digraph%20exhibit%20%7B%20%2F%2 true - option "dot" [selected]; - option "svg" [selected]; - text: 8 nodes · 9 edges; - button "Notes 2":; - text: Notes 2; - button "Copy review · Design · review_design" [pressed]: Copy review; - status: 110%; - code: review_design; - button "Incoming" [pressed]; - option "Direct" [selected]; - status: Saved locally 426.42303466796875 426.42303466796875
+done Q31desktop normal
+END 2026-12-13T00:13:32.873Z
+BEGIN 2026-12-13T00:13:32.873Z put('receive.js',"Object.assign(globalThis,{\n importUI:async(s,filename)=>{\n let target\n if(s.q==
+Q11receive received [
+  '  - region "Graph and notes":',
+  '    - button "Notes 0"',
+  '- dialog "Share graph":',
+  '  - button "Close dialog"',
+  '  - paragraph: exhibit.dot · 0 notes · 0 drafts',
+  '  - paragraph: Includes notes, drafts, selection and zoom.',
+  '  - paragraph: Move the graph, notes, drafts and current view to another device.',
+  '  - button "Import workspace"',
+  '  - alert: Replace the current workspace with 2 notes and 0 drafts?',
+  '  - button "Replace workspace"'
+]
+done Q11receive receive
+Q28receive received [
+  '    - button "Notes": Notes 2',
+  '      - button "Copy review · review_design" [pressed]: Copy review'
+]
+Q28receive notes [
+  '      - button "Review · review_access": Review',
+  `      - 'button "Review review_access · Access review: leave the reading route clear. 保留另一位讀者的備註。"':`,
+  '        - text: "review_access · Access review: leave the reading route clear. 保留另一位讀者的備註。"'
+]
+done Q28receive receive
+Q26receive received [
+  '  - button "Notes 2"',
+  '    - button "Copy review · review_design" [pressed]: Copy review'
+]
+Q26receive notes [
+  '    - button "Review · review_access": Review',
+  '- dialog:',
+  '  - button "Close"',
+  `  - 'button "Review review_access Access review: leave the reading route clear. 保留另一位讀者的備註。"':`,
+  '    - code: review_access'
+]
+done Q26receive receive
+Q31receive received [
+  '  - button "Notes 0":',
+  '    - text: Notes 0',
+  '- dialog "Share workspace":',
+  '  - paragraph: exhibit · 0 notes · Reading review_design · dot',
+  '  - button "DOT, notes & view" [pressed]',
+  '  - button "Import workspace"',
+  '  - paragraph: Replace current DOT and notes with 2 notes and graph from handoff.json?',
+  '  - button "Replace workspace"',
+  '  - button "Cancel"'
+]
+done Q31receive receive
+END 2026-12-13T00:13:45.150Z
+BEGIN 2026-12-13T00:14:10.360Z put('confirm.js',"Object.assign(globalThis,{\n confirmUI:async s=>{let b=btn(s,'Replace workspace');
+Q11 [
+  '      - button "Review review_access · 1 notes": Review',
+  '- dialog "All notes":',
+  '  - button "Close dialog"',
+  '  - button "Review · review_access":',
+  '    - code: review_access'
+]
+FAILED Q11receive phone-correct locator.tap: Timeout 2600ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /review_access.*(Access review|保留)/i }).first()[22m
+
+Q28 access actual Access review: leave the reading route clear.
+保留另一位讀者的備註。
+download Q28/390x844/receive/corrected.json graphviz-workspace.json
+done Q28receive phone-correct
+Q26 access actual Access review: leave the reading route clear.
+保留另一位讀者的備註。
+download Q26/390x844/receive/corrected.json graphviz-workspace.json
+done Q26receive phone-correct
+Q31 [
+  '      - button "Review · Access · review_access": Review',
+  '- dialog "Node notes":',
+  '  - button "Close": ×',
+  `  - 'button "Review Access · review_access Access review: leave the reading route clear. 保留另一位讀者的備註。"'`
+]
+Q31 access actual Access review: leave the reading route clear.
+保留另一位讀者的備註。
+download Q31/390x844/receive/corrected.json graphviz-workspace.json
+done Q31receive phone-correct
+END 2026-12-13T00:14:26.913Z
+BEGIN 2026-12-13T00:14:47.079Z put('retry.js',"let retry=eval('('+phoneCorrect.toString().replace(\"if(['Q11','Q31'].includes(s.q))
+Q11 access actual Access review: leave the reading route clear.
+保留另一位讀者的備註。
+download Q11/390x844/receive/corrected.json graphviz-workspace.json
+done Q11receive phone-correct-fix
+Q11receive-other 320 568 [
+  '    - button "Notes 2"',
+  '      - button "Copy review review_design · 1 notes" [pressed]: Copy review'
+]
+done Q11receive-other small-import
+Q28receive-other 320 568 [
+  '    - button "Notes": Notes 2',
+  '      - button "Copy review · review_design" [pressed]: Copy review'
+]
+done Q28receive-other small-import
+Q26receive-other 320 568 [
+  '  - button "Notes 2"',
+  '    - button "Copy review · review_design" [pressed]: Copy review'
+]
+done Q26receive-other small-import
+Q31receive-other 320 568 [
+  '  - button "Notes 2":',
+  '    - text: Notes 2',
+  '      - button "Copy review · Design · review_design" [pressed]: Copy review'
+]
+done Q31receive-other small-import
+Q11receive-other 390 640 [
+  '    - button "Notes 2"',
+  '      - button "Copy review review_design · 1 notes" [pressed]: Copy review'
+]
+done Q11receive-other small-import
+Q28receive-other 390 640 [
+  '    - button "Notes": Notes 2',
+  '      - button "Copy review · review_design" [pressed]: Copy review'
+]
+done Q28receive-other small-import
+Q26receive-other 390 640 [
+  '  - button "Notes 2"',
+  '    - button "Copy review · review_design" [pressed]: Copy review'
+]
+done Q26receive-other small-import
+Q31receive-other 390 640 [
+  '  - button "Notes 2":',
+  '    - text: Notes 2',
+  '      - button "Copy review · Design · review_design" [pressed]: Copy review'
+]
+done Q31receive-other small-import
+Q11receive-other 320 480 [
+  '    - button "Notes 2"',
+  '      - button "Copy review review_design · 1 notes" [pressed]: Copy review'
+]
+done Q11receive-other small-import
+Q28receive-other 320 480 [
+  '    - button "Notes": Notes 2',
+  '      - button "Copy review · review_design" [pressed]: Copy review'
+]
+done Q28receive-other small-import
+Q26receive-other 320 480 [
+  '  - button "Notes 2"',
+  '    - button "Copy review · review_design" [pressed]: Copy review'
+]
+done Q26receive-other small-import
+Q31receive-other 320 480 [
+  '  - button "Notes 2":',
+  '    - text: Notes 2',
+  '      - button "Copy review · Design · review_design" [pressed]: Copy review'
+]
+done Q31receive-other small-import
+END 2026-12-13T00:15:29.990Z
+BEGIN 2026-12-13T00:16:03.981Z let {reviewer,group,visualOrder,visualReason,evidence}=JSON.parse(read("visual-first.json"));put("fi
+saved first-judgments
+END 2026-12-13T00:16:03.981Z
+BEGIN 2026-12-13T00:17:09.482Z put('output.js',"Object.assign(globalThis,{\n cleanTab:async(s,address,k)=>{let tmp=await browser.ne
+download Q11/1440x900/desktop/source.dot exhibit.dot
+Q11 full-shared [] 8 9
+Q11 dot-shared [] 8 9
+done Q11desktop source-download
+download Q28/1440x900/desktop/source.dot exhibit.dot
+Q28 full-shared [] 8 9
+Q28 dot-shared [] 8 9
+done Q28desktop source-download
+download Q26/1440x900/desktop/source.dot graph.dot
+Q26 full-shared [] 8 9
+Q26 dot-shared [] 8 9
+done Q26desktop source-download
+Q31 full-shared [] 8 9
+Q31 dot-shared [] 8 9
+done Q31desktop source-download
+download Q11/1440x900/desktop/graphviz.svg graphviz.svg
+FAILED Q11desktop svg locator.ariaSnapshot: Timeout 4000ms exceeded.
+Call log:
+[2m  - waiting for locator('body')[22m
+
+download Q28/1440x900/desktop/graphviz.svg graphviz.svg
+FAILED Q28desktop svg locator.ariaSnapshot: Timeout 4000ms exceeded.
+Call log:
+[2m  - waiting for locator('body')[22m
+
+download Q26/1440x900/desktop/graphviz.svg graphviz.svg
+FAILED Q26desktop svg locator.ariaSnapshot: Timeout 4000ms exceeded.
+Call log:
+[2m  - waiting for locator('body')[22m
+
+download Q31/1440x900/desktop/graphviz.svg graphviz.svg
+FAILED Q31desktop svg locator.ariaSnapshot: Timeout 4000ms exceeded.
+Call log:
+[2m  - waiting for locator('body')[22m
+
+download Q11/1440x900/desktop/graphviz.png graphviz.png
+Q11 independent-png [ [ 1128, 256 ] ] 0 0
+done Q11desktop png
+download Q28/1440x900/desktop/graphviz.png graphviz.png
+Q28 independent-png [ [ 1128, 256 ] ] 0 0
+done Q28desktop png
+download Q26/1440x900/desktop/graphviz.png graphviz.png
+Q26 independent-png [ [ 1128, 256 ] ] 0 0
+done Q26desktop png
+download Q31/1440x900/desktop/graphviz.png graphviz.png
+Q31 independent-png [ [ 1128, 256 ] ] 0 0
+done Q31desktop png
+download Q11/1440x900/desktop/graphviz.json graphviz.json
+done Q11desktop json
+download Q28/1440x900/desktop/graphviz.json graphviz.json
+done Q28desktop json
+download Q26/1440x900/desktop/graphviz.json graphviz.json
+done Q26desktop json
+download Q31/1440x900/desktop/graphviz.json graphviz.json
+done Q31desktop json
+download Q11/1440x900/desktop/graphviz.xdot graphviz.xdot
+done Q11desktop xdot
+download Q28/1440x900/desktop/graphviz.xdot graphviz.xdot
+done Q28desktop xdot
+download Q26/1440x900/desktop/graphviz.xdot graphviz.xdot
+done Q26desktop xdot
+download Q31/1440x900/desktop/graphviz.xdot graphviz.xdot
+done Q31desktop xdot
+download Q11/1440x900/desktop/graphviz.plain graphviz.plain
+done Q11desktop plain
+download Q28/1440x900/desktop/graphviz.plain graphviz.plain
+done Q28desktop plain
+download Q26/1440x900/desktop/graphviz.plain graphviz.plain
+done Q26desktop plain
+download Q31/1440x900/desktop/graphviz.plain graphviz.plain
+done Q31desktop plain
+download Q11/1440x900/desktop/graphviz.ps graphviz.ps
+done Q11desktop ps
+download Q28/1440x900/desktop/graphviz.ps graphviz.ps
+done Q28desktop ps
+download Q26/1440x900/desktop/graphviz.ps graphviz.ps
+done Q26desktop ps
+download Q31/1440x900/desktop/graphviz.ps graphviz.ps
+done Q31desktop ps
+done Q11desktop reset-svg
+done Q28desktop reset-svg
+done Q26desktop reset-svg
+done Q31desktop reset-svg
+END 2026-12-13T00:18:23.799Z
+BEGIN 2026-12-13T00:18:23.799Z put('test.js',"Object.assign(globalThis,{\n openSVG:async(s)=>{let tmp=await browser.newContext({vie
+Q11 svg 8 9
+done Q11desktop open-svg
+Q28 svg 8 9
+done Q28desktop open-svg
+Q26 svg 8 9
+done Q26desktop open-svg
+Q31 svg 8 9
+done Q31desktop open-svg
+Q11 phone-editor [
+  '    - text: exhibit.dot 28 lines',
+  '    - button "Download DOT source"',
+  '    - textbox "DOT source"'
+] true
+done Q11receive phone-editor
+Q28 phone-editor [
+  '  - complementary "DOT source":',
+  '    - text: exhibit.dot',
+  '    - textbox: "digraph exhibit { // Proof 02 – 保留"',
+  '      - textbox "Node note":'
+] true
+done Q28receive phone-editor
+Q26 phone-editor [
+  '  - strong: exhibit.dot',
+  '  - textbox: "digraph exhibit { // Proof 02 – 保留"',
+  '    - textbox "Node note":'
+] true
+done Q26receive phone-editor
+Q31 phone-editor [ '  - text: exhibit.dot', '  - textbox "DOT source"' ] true
+done Q31receive phone-editor
+Q11 malformed 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '    - status: Render failed',
+  '    - text: exhibit 8 nodes · 9 edges',
+  '    - button "Notes 2"',
+  "    - alert: syntax error in line 1 near '!'"
+]
+Q11 undo 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [ '    - text: exhibit 8 nodes · 9 edges', '    - button "Notes 2"' ]
+Q11 redo 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '    - status: Render failed',
+  '    - text: exhibit 8 nodes · 9 edges',
+  '    - button "Notes 2"',
+  "    - alert: syntax error in line 1 near '!'"
+]
+Q11 restored 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [ '    - text: exhibit 8 nodes · 9 edges', '    - button "Notes 2"' ]
+download Q11/1440x900/desktop/after-error.json graphviz-workspace.json
+done Q11desktop error-recovery
+Q28 malformed 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '    - text: 8 nodes · 9 edges',
+  '    - button "Notes": Notes 2',
+  "    - alert: syntax error in line 1 near '!'"
+]
+Q28 undo 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [ '    - text: 8 nodes · 9 edges', '    - button "Notes": Notes 2' ]
+Q28 redo 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '    - text: 8 nodes · 9 edges',
+  '    - button "Notes": Notes 2',
+  "    - alert: syntax error in line 1 near '!'"
+]
+Q28 restored 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [ '    - text: 8 nodes · 9 edges', '    - button "Notes": Notes 2' ]
+download Q28/1440x900/desktop/after-error.json graphviz-workspace.json
+done Q28desktop error-recovery
+Q26 malformed 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '  - button "Notes 2"',
+  "  - alert: syntax error in line 1 near '!'"
+]
+Q26 undo 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [ '  - text: 8 nodes · 9 edges', '  - button "Notes 2"' ]
+Q26 redo 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '  - button "Notes 2"',
+  "  - alert: syntax error in line 1 near '!'"
+]
+Q26 restored 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [ '  - text: 8 nodes · 9 edges', '  - button "Notes 2"' ]
+download Q26/1440x900/desktop/after-error.json graphviz-workspace.json
+done Q26desktop error-recovery
+Q31 malformed 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '  - text: 8 nodes · 9 edges',
+  '  - button "Notes 2":',
+  '    - text: Notes 2',
+  "  - alert: syntax error in line 1 near '!' · Showing last valid graph"
+]
+Q31 undo 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [
+  '  - text: 8 nodes · 9 edges',
+  '  - button "Notes 2":',
+  '    - text: Notes 2'
+]
+Q31 redo 8 9 !digraph exhibit { // Proof 02 – 保留
+  graph [ran [
+  '  - text: 8 nodes · 9 edges',
+  '  - button "Notes 2":',
+  '    - text: Notes 2',
+  "  - alert: syntax error in line 1 near '!' · Showing last valid graph"
+]
+Q31 restored 8 9 digraph exhibit { // Proof 02 – 保留
+  graph [rank [
+  '  - text: 8 nodes · 9 edges',
+  '  - button "Notes 2":',
+  '    - text: Notes 2'
+]
+download Q31/1440x900/desktop/after-error.json graphviz-workspace.json
+done Q31desktop error-recovery
+Q11 settings [
+  '  - row "Mode Dot":',
+  '    - cell "Mode"',
+  '      - combobox "Mode":',
+  '  - row "Theme Twilight":',
+  '    - cell "Theme"',
+  '      - combobox "Theme"',
+  '  - row "Font Size 12px 24px":',
+  '    - cell "Font Size"'
+]
+Q11 replace [
+  '    - textbox "DOT source": "digraph exhibit { // Proof 02 – 保留"',
+  '    - textbox "Search for"',
+  '    - textbox "Replace with"',
+  '    - text: Replace All - 0 of 0 .*Aa\\bS',
+  '    - button "Find node"',
+  '      - button "Find in DOT"',
+  '      - textbox "Note on review_design":'
+]
+done Q11desktop inspect-ace
+Q28 settings [
+  '  - row "Mode Dot":',
+  '    - cell "Mode"',
+  '      - combobox "Mode":',
+  '  - row "Theme Twilight":',
+  '    - cell "Theme"',
+  '      - combobox "Theme"',
+  '  - row "Font Size 12px 24px":',
+  '    - cell "Font Size"'
+]
+Q28 replace [
+  '    - textbox: "digraph exhibit { // Proof 02 – 保留"',
+  '    - textbox "Search for"',
+  '    - textbox "Replace with"',
+  '    - text: Replace All - 0 of 0 .*Aa\\bS Rendered Ln 1 Col 1',
+  '    - searchbox "Find a node by label or DOT ID"',
+  '      - textbox "Node note":'
+]
+done Q28desktop inspect-ace
+Q26 settings [
+  '  - row "Mode Dot":',
+  '    - cell "Mode"',
+  '      - combobox "Mode":',
+  '  - row "Theme Twilight":',
+  '    - cell "Theme"',
+  '      - combobox "Theme"',
+  '  - row "Font Size 12px 24px":',
+  '    - cell "Font Size"'
+]
+Q26 replace [
+  '  - textbox: "digraph exhibit { // Proof 02 – 保留"',
+  '  - textbox "Search for"',
+  '  - textbox "Replace with"',
+  '  - text: Replace All - 0 of 0 .*Aa\\bS ⋮',
+  '  - button "Find node /"',
+  '    - textbox "Node note":'
+]
+done Q26desktop inspect-ace
+Q31 settings [
+  '  - row "Mode Dot":',
+  '    - cell "Mode"',
+  '      - combobox "Mode":',
+  '  - row "Theme Twilight":',
+  '    - cell "Theme"',
+  '      - combobox "Theme"',
+  '  - row "Font Size 12px 24px":',
+  '    - cell "Font Size"'
+]
+Q31 replace [
+  '  - textbox "DOT source": "digraph exhibit { // Proof 02 – 保留"',
+  '  - textbox "Search for"',
+  '  - textbox "Replace with"',
+  '  - text: Replace All - 0 of 0 .*Aa\\bS',
+  '  - button "Find node":',
+  '    - text: Find node',
+  '    - textbox "Note for review_design":'
+]
+done Q31desktop inspect-ace
+END 2026-12-13T00:19:01.201Z
+BEGIN 2026-12-13T00:19:36.648Z put('native.js',"Object.assign(globalThis,{\n replaceTest:async s=>{\n  let p=s.p,kb=p.keyboard,a=p.
+baseline settings [
+  '  - row "Mode Dot":',
+  '    - cell "Mode"',
+  '      - combobox "Mode":',
+  '  - row "Theme Twilight":',
+  '    - cell "Theme"',
+  '      - combobox "Theme"',
+  '  - row "Font Size 12px 24px":',
+  '    - cell "Font Size"'
+]
+baseline replace [
+  '- textbox',
+  '- textbox "Search for"',
+  '- textbox "Replace with"',
+  '- text: "Replace All - 0 of 0 .*Aa\\\\bS ⋮ Engine:"'
+]
+done original/productbaseline baseline-ace
+baseline replacement true
+baseline changed Show Invisibles true restored true
+done original/productbaseline baseline-replace
+Q11 replacement true
+Q11 changed Show Invisibles true restored true
+done Q11desktop replace-test
+Q28 replacement true
+Q28 changed Show Invisibles true restored true
+done Q28desktop replace-test
+Q26 replacement true
+Q26 changed Show Invisibles true restored true
+done Q26desktop replace-test
+Q31 replacement true
+Q31 changed Show Invisibles true restored true
+done Q31desktop replace-test
+baseline circo circo 8 9  [ '123.71', '-13.8' ]
+baseline dot dot 8 9  [ '35.16', '-60.8' ]
+baseline fdp fdp 8 9  [ '356.7', '-170.63' ]
+baseline nop nop 8 1  [ '0', '4.2' ]
+baseline nop2 nop2 8 1  [ '0', '4.2' ]
+baseline neato neato 8 9  [ '128.39', '-289.84' ]
+baseline sfdp sfdp 8 9  [ '271.51', '-102.22' ]
+baseline twopi twopi 8 9  [ '60.65', '-85.8' ]
+baseline osage osage 8 9  [ '286.16', '-53.8' ]
+baseline patchwork patchwork 8 0  [ '17.89', '-37.73' ]
+done original/productbaseline baseline-engines
+Q11 circo circo 8 9 syntax error in line 1 near '!' [ '123.71', '-13.8' ]
+Q11 dot dot 8 9 syntax error in line 1 near '!' [ '35.16', '-60.8' ]
+Q11 fdp fdp 8 9 syntax error in line 1 near '!' [ '356.7', '-170.63' ]
+Q11 nop nop 8 1 syntax error in line 1 near '!' [ '0', '4.2' ]
+Q11 nop2 nop2 8 1 syntax error in line 1 near '!' [ '0', '4.2' ]
+Q11 neato neato 8 9 syntax error in line 1 near '!' [ '128.39', '-289.84' ]
+Q11 sfdp sfdp 8 9 syntax error in line 1 near '!' [ '271.51', '-102.22' ]
+Q11 twopi twopi 8 9 syntax error in line 1 near '!' [ '60.65', '-85.8' ]
+Q11 osage osage 8 9 syntax error in line 1 near '!' [ '286.16', '-53.8' ]
+Q11 patchwork patchwork 8 0 syntax error in line 1 near '!' [ '17.89', '-37.73' ]
+download Q11/1440x900/desktop/after-native.json graphviz-workspace.json
+done Q11desktop engines
+Q28 circo circo 8 9 syntax error in line 1 near '!' [ '123.71', '-13.8' ]
+Q28 dot dot 8 9 syntax error in line 1 near '!' [ '35.16', '-60.8' ]
+Q28 fdp fdp 8 9 syntax error in line 1 near '!' [ '356.7', '-170.63' ]
+Q28 nop nop 8 1 syntax error in line 1 near '!' [ '0', '4.2' ]
+Q28 nop2 nop2 8 1 syntax error in line 1 near '!' [ '0', '4.2' ]
+Q28 neato neato 8 9 syntax error in line 1 near '!' [ '128.39', '-289.84' ]
+Q28 sfdp sfdp 8 9 syntax error in line 1 near '!' [ '271.51', '-102.22' ]
+Q28 twopi twopi 8 9 syntax error in line 1 near '!' [ '60.65', '-85.8' ]
+Q28 osage osage 8 9 syntax error in line 1 near '!' [ '286.16', '-53.8' ]
+Q28 patchwork patchwork 8 0 syntax error in line 1 near '!' [ '17.89', '-37.73' ]
+download Q28/1440x900/desktop/after-native.json graphviz-workspace.json
+done Q28desktop engines
+Q26 circo circo 8 9 syntax error in line 1 near '!' [ '123.71', '-13.8' ]
+Q26 dot dot 8 9 syntax error in line 1 near '!' [ '35.16', '-60.8' ]
+Q26 fdp fdp 8 9 syntax error in line 1 near '!' [ '356.7', '-170.63' ]
+Q26 nop nop 8 1 syntax error in line 1 near '!' [ '0', '4.2' ]
+Q26 nop2 nop2 8 1 syntax error in line 1 near '!' [ '0', '4.2' ]
+Q26 neato neato 8 9 syntax error in line 1 near '!' [ '128.39', '-289.84' ]
+Q26 sfdp sfdp 8 9 syntax error in line 1 near '!' [ '271.51', '-102.22' ]
+Q26 twopi twopi 8 9 syntax error in line 1 near '!' [ '60.65', '-85.8' ]
+Q26 osage osage 8 9 syntax error in line 1 near '!' [ '286.16', '-53.8' ]
+Q26 patchwork patchwork 8 0 syntax error in line 1 near '!' [ '17.89', '-37.73' ]
+download Q26/1440x900/desktop/after-native.json graphviz-workspace.json
+done Q26desktop engines
+Q31 circo circo 8 9  [ '123.71', '-13.8' ]
+Q31 dot dot 8 9  [ '35.16', '-60.8' ]
+Q31 fdp fdp 8 9  [ '356.7', '-170.63' ]
+Q31 nop nop 8 1  [ '0', '4.2' ]
+Q31 nop2 nop2 8 1  [ '0', '4.2' ]
+Q31 neato neato 8 9  [ '128.39', '-289.84' ]
+Q31 sfdp sfdp 8 9  [ '90.16', '-143.33' ]
+Q31 twopi twopi 8 9  [ '60.65', '-85.8' ]
+Q31 osage osage 8 9  [ '286.16', '-53.8' ]
+Q31 patchwork patchwork 8 0  [ '17.89', '-37.73' ]
+download Q31/1440x900/desktop/after-native.json graphviz-workspace.json
+done Q31desktop engines
+END 2026-12-13T00:21:11.248Z
+BEGIN 2026-12-13T00:21:11.248Z put('present.js',"Object.assign(globalThis,{\n present:async a=>{\n  let run=a==='baseline'?'origina
+baseline locked [ false, false, false, false, false ] 0 undefined true 8 9
+baseline editable [ true, false, true, true, true ] 0 715 true 8 9
+baseline normal [ true, true, true, true, true ] 0 715 true 8 9
+done original/productbaseline presentation
+Q11 locked [ false, false, false, false, false ] undefined undefined true 8 9
+Q11 editable [ true, false, true, true, true ] undefined 460.796875 true 8 9
+Q11 normal [ true, true, true, true, true ] undefined 460.796875 true 8 9
+done Q11desktop presentation
+Q28 locked [ false, false, false, false, false ] undefined undefined true 8 9
+Q28 editable [ true, false, true, true, true ] undefined 446.390625 true 8 9
+Q28 normal [ true, true, true, true, true ] undefined 446.390625 true 8 9
+done Q28desktop presentation
+Q26 locked [ false, false, false, false, false ] 0 undefined true 8 9
+Q26 editable [ true, false, true, true, true ] 0 446.390625 true 8 9
+Q26 normal [ true, true, true, true, true ] 0 446.390625 true 8 9
+done Q26desktop presentation
+Q31 locked [ false, false, false, false, false ] undefined undefined true 8 9
+Q31 editable [ true, false, true, true, true ] undefined 432 true 8 9
+Q31 normal [ true, true, true, true, true ] undefined 432 true 8 9
+done Q31desktop presentation
+Q11 reimport size 163.86761474609375 original 163.86761474609375 note true
+download Q11/1440x900/desktop/after-import.json graphviz-workspace.json
+done Q11desktop desktop-import
+Q28 reimport size 150.21905517578125 original 150.21905517578125 note true
+download Q28/1440x900/desktop/after-import.json graphviz-workspace.json
+done Q28desktop desktop-import
+Q26 reimport size 152.7841796875 original 152.7841796875 note true
+download Q26/1440x900/desktop/after-import.json graphviz-workspace.json
+done Q26desktop desktop-import
+Q31 reimport size 426.42303466796875 original 426.42303466796875 note true
+download Q31/1440x900/desktop/after-import.json graphviz-workspace.json
+done Q31desktop desktop-import
+END 2026-12-13T00:22:11.951Z

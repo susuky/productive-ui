@@ -1,0 +1,627 @@
+{
+  "reviewer": "匿名評審・Heat Sheet 第 3 組",
+  "group": 3,
+  "token": null,
+  "cost": null,
+  "products": {
+    "Q20": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+          "status": "failed",
+          "actual": "Import meet 顯示 Could not import meet。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+          "evidence": [
+            "work/Q20-raw-entries.csv.png",
+            "work/Q20-raw-meet.json.png",
+            "work/Q20-raw-entries.csv.txt",
+            "work/Q20-raw-meet.json.txt",
+            "flow/Q20-initial.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+          "status": "passed",
+          "actual": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+          "evidence": [
+            "visual/Q20-1440x900-initial.png",
+            "flow/Q20-initial100.png",
+            "flow/Q20-initial.json",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+          "status": "passed",
+          "actual": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+          "evidence": [
+            "flow/Q20-time.png",
+            "flow/Q20-time.json",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+          "status": "passed",
+          "actual": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+          "evidence": [
+            "flow/Q20-scratch.png",
+            "flow/Q20-undoScratch.json",
+            "extra/Q20-filled.json",
+            "extra/Q20-fillUndo.json",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+          "status": "passed",
+          "actual": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+          "evidence": [
+            "flow/Q20-swap.json",
+            "flow/Q20-undoSwap.png",
+            "flow/Q20-undoSwap.json",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+          "status": "passed",
+          "actual": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+          "evidence": [
+            "flow/Q20-reseedControl.png",
+            "flow/Q20-reseeded.json",
+            "flow/Q20-reseeded100.png",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+          "status": "passed",
+          "actual": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，開啟 Draft 列可續填 01:14.21。",
+          "evidence": [
+            "work/Q20-reopened.png",
+            "work/Q20-draft.png",
+            "work/Q20-draftReopen.png",
+            "work/Q20-draftSelect.txt"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+          "status": "passed",
+          "actual": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+          "evidence": [
+            "work/Q20.json",
+            "work/Q20-choose.png",
+            "work/Q20-imported.png",
+            "work/Q20-continued.png",
+            "work/Q20-continuedUndo.json",
+            "work/Q20-imported100.png",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+          "status": "passed",
+          "actual": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+          "evidence": [
+            "work/Q20.csv",
+            "flow/Q20-audit.json",
+            "audit.py"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+          "status": "passed",
+          "actual": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 退賽道另列頁尾的隊別、原時。",
+          "evidence": [
+            "work/Q20.pdf",
+            "work/Q20-pdf.png",
+            "work/Q20.pdf.txt",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+          "status": "passed",
+          "actual": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 76 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+          "evidence": [
+            "visual/Q20-desk.png",
+            "visual/Q20-phones.png",
+            "keyboard/Q20-steps.json",
+            "keyboard/Q20-tab.json",
+            "mobile/Q20-longTeam.png",
+            "mobile/Q20-cues.json",
+            "flow/Q20-audit.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+          "status": "failed",
+          "actual": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。以本版包加入第 21 筆 S015 亦被拒絕。可由本版已存的原場 JSON 恢復。",
+          "evidence": [
+            "extra/Q20-fresh.png",
+            "extra/Q20-blank.png",
+            "extra/Q20-added.png",
+            "work/Q20-imported.png"
+          ]
+        }
+      ]
+    },
+    "Q23": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+          "status": "failed",
+          "actual": "Transfer 內顯示須選用本工具匯出的 Riverside meet JSON。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+          "evidence": [
+            "work/Q23-raw-entries.csv.png",
+            "work/Q23-raw-meet.json.png",
+            "work/Q23-raw-entries.csv.txt",
+            "work/Q23-raw-meet.json.txt",
+            "flow/Q23-initial.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+          "status": "passed",
+          "actual": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+          "evidence": [
+            "visual/Q23-1440x900-initial.png",
+            "flow/Q23-initial100.png",
+            "flow/Q23-initial.json",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+          "status": "passed",
+          "actual": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+          "evidence": [
+            "flow/Q23-time.png",
+            "flow/Q23-time.json",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+          "status": "passed",
+          "actual": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+          "evidence": [
+            "flow/Q23-scratch.png",
+            "flow/Q23-undoScratch.json",
+            "extra/Q23-filled.json",
+            "extra/Q23-fillUndo.json",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+          "status": "passed",
+          "actual": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+          "evidence": [
+            "flow/Q23-swap.json",
+            "flow/Q23-undoSwap.png",
+            "flow/Q23-undoSwap.json",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+          "status": "passed",
+          "actual": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+          "evidence": [
+            "flow/Q23-reseedControl.png",
+            "flow/Q23-reseeded.json",
+            "flow/Q23-reseeded100.png",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+          "status": "passed",
+          "actual": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，開啟 Draft 列可續填 01:14.21。",
+          "evidence": [
+            "work/Q23-reopened.png",
+            "work/Q23-draft.png",
+            "work/Q23-draftReopen.png",
+            "work/Q23-draftSelect.txt"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+          "status": "passed",
+          "actual": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+          "evidence": [
+            "work/Q23.json",
+            "work/Q23-choose.png",
+            "work/Q23-imported.png",
+            "work/Q23-continued.png",
+            "work/Q23-continuedUndo.json",
+            "work/Q23-imported100.png",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+          "status": "passed",
+          "actual": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+          "evidence": [
+            "work/Q23.csv",
+            "flow/Q23-audit.json",
+            "audit.py"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+          "status": "passed",
+          "actual": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 同列標記退賽與空位。",
+          "evidence": [
+            "work/Q23.pdf",
+            "work/Q23-pdf.png",
+            "work/Q23.pdf.txt",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+          "status": "passed",
+          "actual": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 37 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+          "evidence": [
+            "visual/Q23-desk.png",
+            "visual/Q23-phones.png",
+            "keyboard/Q23-steps.json",
+            "keyboard/Q23-tab.json",
+            "mobile/Q23-longTeam.png",
+            "mobile/Q23-cues.json",
+            "flow/Q23-audit.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+          "status": "failed",
+          "actual": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。以本版包加入第 21 筆 S015 亦被拒絕。可由本版已存的原場 JSON 恢復。",
+          "evidence": [
+            "extra/Q23-fresh.png",
+            "extra/Q23-blank.png",
+            "extra/Q23-added.png",
+            "work/Q23-imported.png"
+          ]
+        }
+      ]
+    },
+    "Q17": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+          "status": "failed",
+          "actual": "Transfer 顯示 Couldn’t import this file。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+          "evidence": [
+            "work/Q17-raw-entries.csv.png",
+            "work/Q17-raw-meet.json.png",
+            "work/Q17-raw-entries.csv.txt",
+            "work/Q17-raw-meet.json.txt",
+            "flow/Q17-initial.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+          "status": "passed",
+          "actual": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+          "evidence": [
+            "visual/Q17-1440x900-initial.png",
+            "flow/Q17-initial100.png",
+            "flow/Q17-initial.json",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+          "status": "passed",
+          "actual": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+          "evidence": [
+            "flow/Q17-time.png",
+            "flow/Q17-time.json",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+          "status": "passed",
+          "actual": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+          "evidence": [
+            "flow/Q17-scratch.png",
+            "flow/Q17-undoScratch.json",
+            "extra/Q17-filled.json",
+            "extra/Q17-fillUndo.json",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+          "status": "passed",
+          "actual": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+          "evidence": [
+            "flow/Q17-swap.json",
+            "flow/Q17-undoSwap.png",
+            "flow/Q17-undoSwap.json",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+          "status": "passed",
+          "actual": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+          "evidence": [
+            "flow/Q17-reseedControl.png",
+            "flow/Q17-reseeded.json",
+            "flow/Q17-reseeded100.png",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+          "status": "passed",
+          "actual": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，直接顯示編輯框內 01:14.21。",
+          "evidence": [
+            "work/Q17-reopened.png",
+            "work/Q17-draft.png",
+            "work/Q17-draftReopen.png",
+            "work/Q17-draftReopen.txt"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+          "status": "passed",
+          "actual": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+          "evidence": [
+            "work/Q17.json",
+            "work/Q17-choose.png",
+            "work/Q17-imported.png",
+            "work/Q17-continued.png",
+            "work/Q17-continuedUndo.json",
+            "work/Q17-imported100.png",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+          "status": "passed",
+          "actual": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+          "evidence": [
+            "work/Q17.csv",
+            "flow/Q17-audit.json",
+            "audit.py"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+          "status": "passed",
+          "actual": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 同列標記退賽與空位。",
+          "evidence": [
+            "work/Q17.pdf",
+            "work/Q17-pdf.png",
+            "work/Q17.pdf.txt",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+          "status": "passed",
+          "actual": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 61 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+          "evidence": [
+            "visual/Q17-desk.png",
+            "visual/Q17-phones.png",
+            "keyboard/Q17-steps.json",
+            "keyboard/Q17-tab.json",
+            "mobile/Q17-longTeam.png",
+            "mobile/Q17-cues.json",
+            "flow/Q17-audit.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+          "status": "failed",
+          "actual": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。匯入含 S015 的 21 筆包後畫面仍只有 20 筆，重匯 CSV 無 S015，JSON 留下該鍵卻缺選手身分。可由本版已存的原場 JSON 恢復。",
+          "evidence": [
+            "extra/Q17-fresh.png",
+            "extra/Q17-blank.png",
+            "extra/Q17-added.png",
+            "work/Q17-imported.png",
+            "extra/Q17-added-confirmed.png",
+            "extra/Q17-addedAgain.csv",
+            "extra/Q17-addedAgain.json"
+          ]
+        }
+      ]
+    },
+    "Q24": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+          "status": "failed",
+          "actual": "Export / Import 顯示須選用 Riverside Club Meet JSON export。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+          "evidence": [
+            "work/Q24-raw-entries.csv.png",
+            "work/Q24-raw-meet.json.png",
+            "work/Q24-raw-entries.csv.txt",
+            "work/Q24-raw-meet.json.txt",
+            "flow/Q24-initial.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+          "status": "passed",
+          "actual": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+          "evidence": [
+            "visual/Q24-1440x900-initial.png",
+            "flow/Q24-initial100.png",
+            "flow/Q24-initial.json",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+          "status": "passed",
+          "actual": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+          "evidence": [
+            "flow/Q24-time.png",
+            "flow/Q24-time.json",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+          "status": "passed",
+          "actual": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+          "evidence": [
+            "flow/Q24-scratch.png",
+            "flow/Q24-undoScratch.json",
+            "extra/Q24-filled.json",
+            "extra/Q24-fillUndo.json",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+          "status": "passed",
+          "actual": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+          "evidence": [
+            "flow/Q24-swap.json",
+            "flow/Q24-undoSwap.png",
+            "flow/Q24-undoSwap.json",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+          "status": "passed",
+          "actual": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+          "evidence": [
+            "flow/Q24-reseedControl.png",
+            "flow/Q24-reseeded.json",
+            "flow/Q24-reseeded100.png",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+          "status": "passed",
+          "actual": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，開啟 Draft 列可續填 01:14.21。",
+          "evidence": [
+            "work/Q24-reopened.png",
+            "work/Q24-draft.png",
+            "work/Q24-draftReopen.png",
+            "work/Q24-draftSelect.txt"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+          "status": "passed",
+          "actual": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+          "evidence": [
+            "work/Q24.json",
+            "work/Q24-choose.png",
+            "work/Q24-imported.png",
+            "work/Q24-continued.png",
+            "work/Q24-continuedUndo.json",
+            "work/Q24-imported100.png",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+          "status": "passed",
+          "actual": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+          "evidence": [
+            "work/Q24.csv",
+            "flow/Q24-audit.json",
+            "audit.py"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+          "status": "passed",
+          "actual": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 同列標記退賽與空位。",
+          "evidence": [
+            "work/Q24.pdf",
+            "work/Q24-pdf.png",
+            "work/Q24.pdf.txt",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+          "status": "passed",
+          "actual": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 86 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+          "evidence": [
+            "visual/Q24-desk.png",
+            "visual/Q24-phones.png",
+            "keyboard/Q24-steps.json",
+            "keyboard/Q24-tab.json",
+            "mobile/Q24-longTeam.png",
+            "mobile/Q24-cues.json",
+            "flow/Q24-audit.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+          "status": "failed",
+          "actual": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。以本版包加入第 21 筆 S015 亦被拒絕。可由本版已存的原場 JSON 恢復。",
+          "evidence": [
+            "extra/Q24-fresh.png",
+            "extra/Q24-blank.png",
+            "extra/Q24-added.png",
+            "work/Q24-imported.png"
+          ]
+        }
+      ]
+    }
+  }
+}

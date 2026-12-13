@@ -1,0 +1,74 @@
+- banner:
+  - button "Editor"
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download output":
+    - /url: data:image/svg+xml;charset=utf-8,…
+    - img
+  - button "Open workspace or DOT":
+    - img
+  - button "Share":
+    - img
+- main:
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access" [pressed]: Review
+      - button "Copy review · review_design": Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +
+    - region "Node inspector":
+      - button "All nodes":
+        - img
+      - heading "Review Access · review_access" [level=2]:
+        - text: Review
+        - code: Access · review_access
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "All paths"
+      - button "Clear selection": ×
+      - button "Incoming 1"
+      - button "Outgoing 1"
+      - button "Both" [pressed]
+      - button "← Intake intake":
+        - text: ← Intake
+        - code: intake
+      - button "→ Install install":
+        - text: → Install
+        - code: install
+      - text: Notes 1
+      - button "Save note" [disabled]
+      - textbox "Notes 1":
+        - /placeholder: Note for review_access…
+      - article:
+        - paragraph: "Access review: leave the reading route clear. 保留另一位讀者的備註。"
+        - button "Edit"
+        - button "Delete"
+- status: Workspace opened

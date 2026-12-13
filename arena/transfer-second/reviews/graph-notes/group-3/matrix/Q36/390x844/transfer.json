@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "dot": "digraph exhibit {\n  graph [rankdir=LR]\n  intake [label=\"Intake\"]\n  draft [label=\"Draft\"]\n  subgraph cluster_design {\n    label=\"Design\"\n    review_design [label=\"Review\"]\n    print_queue [label=\"Print queue\"]\n  }\n  subgraph cluster_access {\n    label=\"Access\"\n    review_access [label=\"Review\"]\n  }\n  install [label=\"Install\"]\n  open [label=\"Open\"]\n  archive [label=\"Archive\"]\n\n  intake -> draft\n  draft -> review_design\n  review_design -> print_queue\n  print_queue -> review_design [label=\"revise\"]\n  print_queue -> install\n  intake -> review_access\n  review_access -> install\n  install -> open\n  open -> archive\n}\n",
+  "engine": "dot",
+  "format": "svg",
+  "raw": false,
+  "selected": "review_design",
+  "trail": [
+    "review_design",
+    "print_queue"
+  ],
+  "notes": [
+    [
+      "review_design",
+      "繁中：記得第二輪。\nKeep the print proof with the draft."
+    ]
+  ],
+  "drafts": [],
+  "view": {
+    "zoom": 2.1416827914439978,
+    "x": 0.3620099087111483,
+    "y": 0.38612346074623094
+  },
+  "direction": "both",
+  "all": false,
+  "cursor": {
+    "row": 0,
+    "column": 0
+  },
+  "scroll": 0,
+  "editorOpen": false,
+  "phone": true
+}

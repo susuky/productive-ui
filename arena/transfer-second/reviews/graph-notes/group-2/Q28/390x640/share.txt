@@ -1,0 +1,92 @@
+- banner:
+  - button "DOT"
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open workspace or DOT"
+  - link "Download graph":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main:
+  - region "Graph workspace":
+    - strong: exhibit
+    - searchbox "Find a node by label or DOT ID"
+    - button "Notes": Notes 1
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Review · review_design" [pressed]: Review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out"
+    - button "Fit graph": 100%
+    - button "Zoom in"
+    - button "Center on selected node"
+    - region "Graph details":
+      - button "Previous node" [disabled]
+      - button "Next node" [disabled]
+      - heading "Review" [level=2]
+      - code: review_design
+      - button "Clear selection"
+      - group "Trace direction":
+        - button "Both" [pressed]
+        - button "Upstream"
+        - button "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming · 2" [level=3]
+      - button "Draft draft":
+        - strong: Draft
+        - text: draft
+      - button "Print queue · print_queue · Design · revise · Cycle":
+        - strong: Print queue
+        - text: print_queue
+        - emphasis: revise
+      - heading "Outgoing · 1" [level=3]
+      - button "Print queue · print_queue · Design · Cycle":
+        - strong: Print queue
+        - text: print_queue
+      - text: Node note Saved
+      - button "Delete note"
+      - textbox "Node note":
+        - /placeholder: Write a note…
+        - text: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - button "Save note"
+- dialog:
+  - heading "Share graph" [level=2]
+  - button "Close share dialog"
+  - radio "Workspace" [checked]
+  - text: Workspace
+  - radio "Graph only"
+  - text: Graph only
+  - paragraph: Includes DOT, 1 note, selection, trace and view.
+  - textbox "Share URL": http://127.0.0.1:43297/Q28/index.html?engine=dot#workspace=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcADpK21lU6AbQpIA1jjhQAvABkASgF0efOEnzkxEWkIA25FhF3SuIAJLrNEU8t60cFAGYc9BoyZAARJ-hsraMACuLAI0tADGuoEw+NAA+jgQ8CS83HZ8+obGpp5JpEim-nxQEGBwEADuCXkpOpnupvKl5RV+6bSUUGr4cQCOgRADdW7ZIAAKXeq0-YPWILZ8AL7+QSEUYZHRsVBx5OHhSTCcRbT1owCC+4eF7SVllbtXMEeuWR5N963z-st2ajHkXS6YZvUwWAFAtp8BCUCC8V4NEAAeVhBW+dnIUHCzEgIMR5yxOLmtn83SstAAtAA+ew+fwOcjOSk0u4tarJAp2VkPRIc5kdSY9GYDfydbp9AZDam0blVXn5PGjVkwYmiwUS2b8-4aSF-Sxafmyx4HZ7+I17E1HaXawG6UlICHA6UwuH+F28aWY7FwSA8X4gbBwkhqCBEPCEbCOBBQAC25EIqBAMDAJADIAoFTQjkBKuwSAISTQoCN8pSREAgn6AWjlAFj-gAwowDp+oAab0AMXKAKnjAEAMPAA0hAIJRaPhqNoxVNOggEI5aBV2HRB9oGc4AHQgRbYFW6CDhWI4IglmoobCSEpbxAoRMsAjUNOJSiDojoNOfSjRhOgABe45jaCwIAYaAALAADAAzNgACeaAAJwAGyriAECSPg0YonCWY5hA2DMDE0YQagQjps0PL7vMeYFjASJILouHZrouYgDMUC4SAaa6HAMRqKmqA0SqixAA
+  - button "Copy link"
+  - separator
+  - button "Download workspace (.json)"
+  - button "Open workspace"

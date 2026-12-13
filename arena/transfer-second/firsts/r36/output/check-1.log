@@ -1,0 +1,55 @@
+Starting checks 2026-12-13T01:33:49.805Z
+Browser and server closed 2026-12-13T01:33:50.220Z
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'E100-S013',
++   'E100-S001',
+-   '',
+-   '',
+    'E100-S006',
+    'E100-S014',
++   'E100-S005',
++   'E100-S003',
+    '',
+    '',
+-   'E100-S013',
+-   'E100-S001',
+    'E100-S004',
+    'E100-S002',
++   '',
++   ''
+-   'E100-S005',
+-   'E100-S003'
+  ]
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r36/output/check.cjs:31:42
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r36/output/host.cjs:25:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'E100-S013', 'E100-S001',
+    'E100-S006', 'E100-S014',
+    'E100-S005', 'E100-S003',
+    '',          '',
+    'E100-S004', 'E100-S002',
+    '',          ''
+  ],
+  expected: [
+    '',          '',
+    'E100-S006', 'E100-S014',
+    '',          '',
+    'E100-S013', 'E100-S001',
+    'E100-S004', 'E100-S002',
+    'E100-S005', 'E100-S003'
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

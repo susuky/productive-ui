@@ -1,0 +1,54 @@
+edges [
+  [ 'edge1', 'intake->draft', undefined ],
+  [ 'edge6', 'intake->review_access', undefined ],
+  [ 'edge2', 'draft->review_design', undefined ],
+  [ 'edge3', 'review_design->print_queue', 'in' ],
+  [ 'edge4', 'print_queue->review_design', 'out' ],
+  [ 'edge5', 'print_queue->install', 'in' ],
+  [ 'edge7', 'review_access->install', undefined ],
+  [ 'edge8', 'install->open', undefined ],
+  [ 'edge9', 'open->archive', undefined ]
+]
+FAIL exhibit Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'review_design->print_queue',
++   'print_queue->install'
+-   'draft->review_design',
+-   'print_queue->review_design'
+  ]
+
+PASS distinct notes
+PASS loop
+file graphviz-project.json 1259
+FAIL share link Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    [
++     'review_access',
++     'Audit access.'
++   ],
++   [
+      'review_design',
+      'Approve 設計\n“首刷” <A>&'
+    ],
+-   [
+-     'review_access',
+-     'Audit access.'
+-   ]
+  ]
+
+PASS file import
+PASS change DOT
+file graphviz.svg 6082
+file graphviz.png 43985
+file graphviz.json 16518
+file graphviz.xdot 5033
+file graphviz.ps 9597
+file graphviz.plain 1562
+PASS download formats
+PASS touch
+PASS raw and legacy
+{ passed: 7, failed: 2 }

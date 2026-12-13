@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heat Sheet • Riverside Club Meet</title>
+<link rel="stylesheet" href="style.css">
+<script src="meet.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="screen">
+ <div class="wrap top">
+  <strong class="brand"><svg width="35" height="34" viewBox="0 0 35 34" aria-hidden="true"><rect width="35" height="34" rx="10" fill="#077974"/><circle cx="24" cy="10" r="4" fill="#ffca60"/><path d="M6 15q5-4 11 0t12 0M6 22q5-4 11 0t12 0" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Heat Sheet</strong>
+  <span id="saved"></span>
+  <button id="undo" class="plain" title="Undo last change" aria-label="Undo last change" disabled><i data-icon="undo"></i><span>Undo</span></button>
+  <div class="anchor">
+   <button id="files" aria-controls="menu" aria-expanded="false" aria-label="Meet file options"><i data-icon="folder"></i><span>Meet file</span><i data-icon="down"></i></button>
+   <div id="menu" hidden>
+    <button id="download"><i data-icon="download"></i>Export meet (.json)</button>
+    <button id="open"><i data-icon="open"></i>Import meet (.json)</button>
+    <button id="csv"><i data-icon="table"></i>Export entries (.csv)</button>
+   </div>
+  </div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <button class="primary" id="print" aria-label="Print heat sheets"><i data-icon="print"></i><span>Print sheets</span></button>
+ </div>
+ <div class="hero"><div class="wrap">
+   <h1>Riverside Club Meet</h1>
+   <div class="details"><span><i data-icon="calendar"></i>Mar 20, 2027</span><span>2 events</span><span>6 lanes</span></div>
+ </div></div>
+ <nav class="wrap" aria-label="Events"></nav>
+</header>
+<main class="screen wrap">
+ <div class="tools">
+  <strong id="summary"></strong>
+  <button id="swap"><i data-icon="swap"></i>Swap lanes</button>
+  <button id="reseed"><i data-icon="reseed"></i>Reseed</button>
+ </div>
+ <div id="message" role="status"></div>
+ <div id="drafts"></div>
+ <section id="heats" aria-label="Heats"></section>
+ <section id="extra"></section>
+</main>
+<div id="paper"></div>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

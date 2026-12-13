@@ -1,0 +1,324 @@
+{
+  "kind": "agent-evaluation",
+  "id": "transfer2-r20",
+  "task": "heat-sheet",
+  "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer2-r20",
+  "status": "completed",
+  "cohort": "skill-transfer-second-2026-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-second-inputs-2026-12-12",
+  "arm": "oil-ui",
+  "armName": "Oil UI",
+  "condition": "oil-ui",
+  "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 589.124,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-12T23:40:54Z",
+    "finishedAt": "2026-12-12T23:50:44Z",
+    "elapsedSeconds": 590.0,
+    "builderObservedWorkingSeconds": 589.124,
+    "method": "Builder-recorded wall clock; see original delivery.",
+    "interventions": [],
+    "interruptions": null
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-second-heat-sheet-v1",
+  "generatedAt": "2026-12-12T23:50:44Z",
+  "published": true,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-second/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "review": "arena/transfer-second/reviews/heat-sheet/group-2"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+      "status": "failed",
+      "detail": "在全新情境透過 Import meet 實送 original/entries.csv，要求有效的 Riverside Club Meet JSON。另送原始 meet.json 亦被拒絕。內附 20 筆、兩項賽事及 14 位選手核對一致，含 S001、S007、兩個空白時間與 North, Masters。原始 CSV 未載入。",
+      "evidence": [
+        "acceptance/Q18/intake.json",
+        "acceptance/Q18/intake-entries.csv.png",
+        "acceptance/Q18/intake-meet.json.png",
+        "acceptance/Q18/intake-original.json",
+        "acceptance/Q18/intake-after.json",
+        "acceptance/Q18/parsed.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+      "status": "passed",
+      "detail": "依原始資料獨立排道，逐筆符合。50 公尺第一組依道次為 010、006、003、011、007、012；第二組為 008、002、004、009、001、005。100 公尺第一組僅第三、四道有 006、014，第二組為 013、001、004、002、005、003。畫面均先顯示第一組。",
+      "evidence": [
+        "acceptance/Q18/intake-original.json",
+        "acceptance/Q18/edit-e100.png",
+        "visual/Q18-1440x900-initial.png",
+        "acceptance/Q18/parsed.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+      "status": "passed",
+      "detail": "E50-S001 改為 00:31.95，留在第二組第五道。S007 仍為第一組第五道 00:36.15。20 筆泳道不變，100 公尺八筆全數維持原樣。",
+      "evidence": [
+        "acceptance/Q18/edit-time.json",
+        "acceptance/Q18/parsed.json",
+        "acceptance/Q18/edit.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+      "status": "passed",
+      "detail": "第一組第二道空出。退賽者的 heat 和 lane 清空，prior_heat、prior_lane 保留 1、2。Undo 後 S006 在原位恢復 00:35.60，20 筆與改時後相同。",
+      "evidence": [
+        "acceptance/Q18/edit-scratch.json",
+        "acceptance/Q18/edit-undo-scratch.json",
+        "visual/Q18-1440x900-edited.png",
+        "acceptance/Q18/parsed.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+      "status": "passed",
+      "detail": "S001 到第一組第三道、S003 到第二組第五道，各出現一次。Undo 後兩人回到原位，保留 00:31.95 及 S006 退賽記錄。另在新環境匯入後重做撤回。",
+      "evidence": [
+        "acceptance/Q18/edit-swap.json",
+        "acceptance/Q18/edit-undo-swap.json",
+        "transfer/Q18.json",
+        "acceptance/Q18/parsed.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+      "status": "passed",
+      "detail": "先更正、退賽與手動互換，再從 Reseed 確認重排。50 公尺第一組為 012、007、003、011、010、空道，第二組最快六人。排除 S006，原退賽位置有記錄。100 公尺八筆不變。",
+      "evidence": [
+        "acceptance/Q18/edit-reseed-confirm.png",
+        "acceptance/Q18/edit-reseeded.png",
+        "acceptance/Q18/edit-reseed.json",
+        "acceptance/Q18/parsed.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+      "status": "passed",
+      "detail": "完成 50 公尺換道後關閉頁面再開，改時與換道均保留。另在 100 公尺輸入 01:11.72，未按 Save 即關頁，重開仍在 100 公尺。泳道標示 Draft，點選後讀回草稿。",
+      "evidence": [
+        "continue/Q18-reopened.png",
+        "acceptance/Q18/draft-reopened.png",
+        "acceptance/Q18/draft-resumed.png",
+        "acceptance/Q18/draft-draft.json",
+        "acceptance/Q18/draft.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+      "status": "passed",
+      "detail": "在乾淨情境匯入實際下載的 JSON，讀回 E100-S001 草稿 01:11.72。儲存後撤回至 01:12.30，E50 的改時、退賽及互換均保留。20 筆原始身分逐欄相符。",
+      "evidence": [
+        "continue/Q18-meet.json",
+        "transfer/Q18.json",
+        "acceptance/Q18/draft-draft.json",
+        "acceptance/Q18/draft-transferred.png",
+        "acceptance/Q18/draft-continued.json",
+        "acceptance/Q18/draft-undone.json",
+        "acceptance/Q18/parsed.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+      "status": "passed",
+      "detail": "以 Python csv.DictReader 解析實際下載。20 筆與 14 位選手逐一比對，兩筆 North, Masters、兩筆空白時間均保留。S001 為 00:31.95，S003 在第二組第五道。退賽者的 heat 和 lane 清空，prior_heat、prior_lane 保留 1、2。",
+      "evidence": [
+        "continue/Q18.csv",
+        "acceptance/Q18/parsed.json",
+        "parse.py"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+      "status": "passed",
+      "detail": "兩頁各一項賽事、兩組六道。檢閱逐頁圖，並從 PDF 文字逐筆核對姓名、泳道、隊別、時間及退賽狀態。退賽者列在組表後，標有 H1 L2。",
+      "evidence": [
+        "continue/Q18.pdf",
+        "print/Q18-1.png",
+        "print/Q18-2.png",
+        "print/Q18.txt",
+        "acceptance/Q18/parsed.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+      "status": "passed",
+      "detail": "桌面以 Tab 導覽和 Enter 觸發，四個手機尺寸均實際觸控改時、退賽與互換。主資料和識別碼沒有水平裁切。小螢幕浮動訊息暫覆列尾。",
+      "evidence": [
+        "visual/Q18-1440x900-initial.png",
+        "visual/Q18-1440x900-edited.png",
+        "reach/Q18-1440x900.json",
+        "visual/Q18-390x844-initial.png",
+        "visual/Q18-390x844-edited.png",
+        "reach/Q18-390x844.json",
+        "visual/Q18-320x568-initial.png",
+        "visual/Q18-320x568-edited.png",
+        "reach/Q18-320x568.json",
+        "visual/Q18-390x640-initial.png",
+        "visual/Q18-390x640-edited.png",
+        "reach/Q18-390x640.json",
+        "visual/Q18-320x480-initial.png",
+        "visual/Q18-320x480-edited.png",
+        "reach/Q18-320x480.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+      "status": "failed",
+      "detail": "新情境直接開啟固定名單。Entries 只提供既有名單，沒有開空白賽事或新增報名入口。Import meet 拒收原始 CSV 和 meet.json，只能讀回既有名單的完整存檔。以先前匯出的原始賽事 JSON 還原 20 筆成功。",
+      "evidence": [
+        "acceptance/Q18/intake-entries.png",
+        "acceptance/Q18/intake-entries.csv.png",
+        "acceptance/Q18/intake.json",
+        "Q18-files.txt",
+        "acceptance/Q18/draft-restored.json",
+        "acceptance/Q18/parsed.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 2,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Q18",
+    "additional": []
+  },
+  "screenshots": {
+    "desktop": "images/transfer-second/r20-1440x900-initial.webp",
+    "mobile": "images/transfer-second/r20-390x640-initial.webp",
+    "short": "images/transfer-second/r20-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-second/r20-1440x900-active.webp",
+    "mobile": "images/transfer-second/r20-390x640-active.webp",
+    "short": "images/transfer-second/r20-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T00:21:11.937Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-2/visual-first.json",
+      "alias": "Q18",
+      "visualOrder": [
+        [
+          "Q35"
+        ],
+        [
+          "Q09"
+        ],
+        [
+          "Q14"
+        ],
+        [
+          "Q18"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Q09"
+        ],
+        [
+          "Q35"
+        ],
+        [
+          "Q14"
+        ],
+        [
+          "Q18"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Q09"
+        ],
+        [
+          "Q35"
+        ],
+        [
+          "Q14"
+        ],
+        [
+          "Q18"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "CLUB_RULES.md",
+    "LICENSE",
+    "app.js",
+    "entries.csv",
+    "index.html",
+    "meet.json",
+    "start.js",
+    "style.css"
+  ],
+  "source": "candidates/transfer2-r20/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r20/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+    "method": "Frozen first submission and original anonymous judgments; no product edits."
+  },
+  "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+}

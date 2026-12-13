@@ -1,0 +1,268 @@
+{
+  "audit": {
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "observed": {
+      "textNodes": 34,
+      "controls": 28
+    },
+    "targets": {
+      "minTextPx": 12,
+      "targetPx": 24
+    },
+    "findings": [
+      {
+        "rule": "target-size",
+        "selector": "#raw > input:nth-of-type(1)",
+        "width": 16,
+        "height": 16,
+        "targetPx": 24
+      },
+      {
+        "rule": "control-clipped-by-ancestor",
+        "selector": "#node3",
+        "name": "Review · review_design · Design",
+        "ancestor": "#review",
+        "clippedWidth": 6.91,
+        "clippedHeight": 0,
+        "control": {
+          "left": -6.91,
+          "top": 148.35,
+          "right": 63.63,
+          "bottom": 179.67
+        },
+        "clip": {
+          "left": 0,
+          "top": 94,
+          "right": 320,
+          "bottom": 281
+        }
+      },
+      {
+        "rule": "small-text",
+        "selector": "#id",
+        "kind": "text",
+        "fontSizePx": 11.48,
+        "targetPx": 12,
+        "text": "review_design"
+      }
+    ],
+    "manual": [
+      {
+        "rule": "painted-background",
+        "selector": "#clust1 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Design"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#clust2 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Access"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node1 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Intake"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node2 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Draft"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node5 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Review"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node3 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Review"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node4 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Print queue"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#edge4 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "revise"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node6 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Install"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node7 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Open"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node8 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Archive"
+      }
+    ]
+  },
+  "axe": [
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "tags": [
+        "cat.semantics",
+        "wcag21a",
+        "wcag253",
+        "EN-301-549",
+        "EN-9.2.5.3",
+        "RGAAv4",
+        "RGAA-6.1.5"
+      ],
+      "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button id=\"incoming\" title=\"Highlight incoming paths\" aria-pressed=\"false\" aria-label=\"Highlight incoming · 2\">",
+          "target": [
+            "#incoming"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button data-id=\"draft\" title=\"Draft · draft\" aria-label=\"Draft · draft\"><span>Draft</span><code>draft</code></button>",
+          "target": [
+            "button[data-id=\"draft\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button data-id=\"print_queue\" title=\"Print queue · print_queue · Design · revise · Return path\" aria-label=\"Print queue · print_queue · Design · revise · Return path\"><span>↻ Print queue · revise</span><code>print_queue</code></button>",
+          "target": [
+            "#from > button[data-id=\"print_queue\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button id=\"outgoing\" title=\"Highlight outgoing paths\" aria-pressed=\"false\" aria-label=\"Highlight outgoing · 1\">",
+          "target": [
+            "#outgoing"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        },
+        {
+          "any": [
+            {
+              "id": "label-content-name-mismatch",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Text inside the element is not included in the accessible name"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button data-id=\"print_queue\" title=\"Print queue · print_queue · Design · Return path\" aria-label=\"Print queue · print_queue · Design · Return path\"><span>↻ Print queue</span><code>print_queue</code></button>",
+          "target": [
+            "#to > button[data-id=\"print_queue\"]"
+          ],
+          "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+        }
+      ]
+    },
+    {
+      "id": "page-has-heading-one",
+      "impact": "moderate",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+      "help": "Page should contain a level-one heading",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=playwright",
+      "nodes": [
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "page-has-heading-one",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "moderate",
+              "message": "Page must have a level-one heading"
+            }
+          ],
+          "none": [],
+          "impact": "moderate",
+          "html": "<html lang=\"en\" class=\"editor-collapsed\">",
+          "target": [
+            "html"
+          ],
+          "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
+        }
+      ]
+    }
+  ]
+}

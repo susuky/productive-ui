@@ -147,7 +147,7 @@ for origin in all_files:
         suffix in raster or suffix in records
     )
     retained = origin in protected_files or bool(protected_trees.intersection(origin.parents))
-    historical_preview = origin.is_relative_to(source / "arena/images") and not origin.is_relative_to(source / "arena/images/transfer") and suffix in raster
+    historical_preview = origin.is_relative_to(source / "arena/images") and suffix in raster
     if suffix == ".zip" or historical_preview or (candidate and not retained):
         archives[origin] = origin
     elif candidate:

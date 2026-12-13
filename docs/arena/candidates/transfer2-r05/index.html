@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphviz · Graph notes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="options">
+  <a id="github-link" href="https://github.com/dreampuf/GraphvizOnline" target="_blank" title="Graphviz Online on GitHub" rel="noopener">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="8" fill="#6849db"/><path d="M8 8L22 15L8 22Z" stroke="white" stroke-width="1.8"/><g fill="white"><circle cx="8" cy="8" r="3.2"/><circle cx="8" cy="22" r="3.2"/><circle cx="22" cy="15" r="3.2"/></g></svg>
+    <span>Graphviz</span>
+  </a>
+  <button id="toggle-btn" title="Toggle DOT editor" aria-label="Toggle DOT editor" data-icon="code"><span>Editor</span></button>
+  <label id="engine" title="Layout engine"><span>Layout</span><select aria-label="Layout engine">
+          <option>circo</option>
+          <option selected="">dot</option>
+          <option>fdp</option>
+          <option>nop</option>
+          <option>nop2</option>
+          <option>neato</option>
+          <option>sfdp</option>
+          <option>twopi</option>
+          <option>osage</option>
+          <option>patchwork</option>
+        </select></label>
+  <label id="format" title="Output format"><span>Format</span><select aria-label="Output format">
+          <option selected="">svg</option>
+          <option>png</option>
+          <option>json</option>
+          <option>xdot</option>
+          <option>plain</option>
+          <option>ps</option>
+        </select></label>
+  <label id="raw" title="Show raw SVG output"><input type="checkbox">Raw<span> output</span></label>
+  <div class="spacer"></div>
+  <button id="openFile" data-icon="folder" title="Open review or DOT file" aria-label="Open review or DOT file"><span>Open</span></button>
+  <input type="file" id="file" accept=".json,.dot,.gv,.txt" hidden>
+  <a id="download" data-icon="download" title="Download output" aria-label="Download output"><span>Download</span></a>
+  <button id="share" class="primary" data-icon="share">Share</button>
+</header>
+<main>
+  <section id="editor-pane">
+    <div class="filebar"><span data-icon="file" id="filename">exhibit.dot</span><button id="run" data-icon="play" title="Render now (Ctrl + Enter)">Run</button></div>
+    <pre id="editor">digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Review"]
+    print_queue [label="Print queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+
+  intake -> draft
+  draft -> review_design
+  review_design -> print_queue
+  print_queue -> review_design [label="revise"]
+  print_queue -> install
+  intake -> review_access
+  review_access -> install
+  install -> open
+  open -> archive
+}
+</pre>
+    <footer><span id="status" role="status"></span><span id="cursor"></span></footer>
+  </section>
+  <div id="splitter" title="Drag to resize. Double-click for equal panes."></div>
+  <section id="review-pane">
+    <div id="stage">
+      <div id="review"></div>
+      <div id="error" role="alert" hidden></div>
+      <div id="tools">
+        <button id="find" data-icon="search" title="Find node (Ctrl / Cmd + K)">Find node</button>
+        <span class="counts"></span>
+        <button id="allNotes" data-icon="note" title="Browse notes">Notes <b id="total">0</b></button>
+      </div>
+      <div id="zoom">
+        <button id="minus" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+        <button id="fit" title="Fit graph to view" aria-label="Fit graph to view">100%</button>
+        <button id="plus" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+        <button id="center" data-icon="fit" title="Center selected node" aria-label="Center selected node"></button>
+      </div>
+      <div id="crumbs"><button id="back" data-icon="back" title="Previous node" aria-label="Previous node"></button><button id="forward" data-icon="next" title="Next node" aria-label="Next node"></button></div>
+    </div>
+    <section id="detail">
+      <div class="heading">
+        <i></i><strong id="nodeName"></strong><code id="nodeId"></code>
+        <div class="spacer"></div><button id="clear" data-icon="close" title="Clear selection" aria-label="Clear selection"></button>
+      </div>
+      <div class="body">
+        <div id="routes">
+          <div class="row">
+            <div class="seg" id="direction" aria-label="Highlight paths">
+              <button data-dir="both">Both</button>
+              <button data-dir="in">Upstream</button>
+              <button data-dir="out">Downstream</button>
+            </div>
+            <select id="depth" aria-label="Trace distance"><option value="all">All hops</option><option value="one">Direct</option></select>
+          </div>
+          <div id="lists"></div>
+        </div>
+        <div id="notes">
+          <div class="row"><label for="note" data-icon="note">Node note</label><small id="saved" aria-live="polite"></small><button id="delete" title="Delete note" data-icon="delete" aria-label="Delete note"></button></div>
+          <textarea id="note" placeholder="Write a note…" spellcheck="true"></textarea>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+<dialog id="browse">
+  <div class="heading"><strong id="browseTitle"></strong><div class="spacer"></div><button data-icon="close" aria-label="Close"></button></div>
+  <input type="search" id="query" placeholder="Search by label or DOT ID" aria-label="Search nodes">
+  <div id="results"></div>
+</dialog>
+<dialog id="handoff">
+  <div class="heading"><strong>Share graph</strong><div class="spacer"></div><button data-icon="close" aria-label="Close"></button></div>
+  <div class="seg" id="shareMode"><button data-kind="review">Full review</button><button data-kind="dot">DOT only</button></div>
+  <p id="summary"></p>
+  <div class="row"><input readonly id="shareurl" aria-label="Share link"><button class="primary" id="copy" data-icon="copy">Copy link</button></div>
+  <div class="row downloads"><a id="save" data-icon="download">Save review</a><button id="import" data-icon="folder">Open file</button></div>
+</dialog>
+<div id="message" role="status" hidden></div>
+<script src="icons.js"></script>
+  <script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+  <script src="lz-string.min.js"
+    integrity="sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="viz-global.js"></script>
+  <script src="svg-pan-zoom.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="hammer.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="main.js" type="text/javascript" charset="utf-8"></script>
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+- banner:
+  - text: Graphviz Online
+  - button "Editor" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main "Graph workspace":
+  - complementary "DOT editor":
+    - text: exhibit.dot 28 lines
+    - button "Download DOT source"
+    - textbox "DOT source": "digraph exhibit { // Proof 02 – 保留"
+    - text: "digraph exhibit { // Proof 02 – 保 留 graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+    - status: ● Rendered
+    - text: Ln 1, Col 35 DOT
+  - separator "Editor width"
+  - region "Graph and notes":
+    - button "Find node"
+    - text: exhibit 8 nodes · 9 edges
+    - button "Notes 2"
+    - img:
+      - text: Design Access
+      - button "Intake intake": Intake
+      - button "Draft draft": Draft
+      - button "Review review_access · 1 notes": Review
+      - button "Copy review review_design · 1 notes" [pressed]: Copy review
+      - button "Print queue print_queue": Print queue
+      - text: revise
+      - button "Install install": Install
+      - button "Open open": Open
+      - button "Archive archive": Archive
+    - button "Zoom out"
+    - button "133%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node"
+      - button "Next node" [disabled]
+      - heading "Copy review" [level=1]
+      - code: review_design
+      - text: Design
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - combobox "Trace direction":
+        - option "Both ways"
+        - option "Upstream" [selected]
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 2" [level=3]
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Print queue print_queue revise · ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: revise · ↺ Loop
+      - heading "Notes 1" [level=2]
+      - status
+      - paragraph: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - button "Edit note on review_design"
+      - button "Delete note on review_design"
+      - textbox "Note on review_design":
+        - /placeholder: Write a note on review_design…
+      - button "Save note" [disabled]
+- dialog "Share graph":
+  - heading "Share graph" [level=2]
+  - button "Close dialog"
+  - paragraph: exhibit.dot · 2 notes · 0 drafts
+  - group "Include in link":
+    - text: Include in link
+    - radio "Workspace" [checked]
+    - text: Workspace
+    - radio "DOT only"
+    - text: DOT only
+  - paragraph: Includes notes, drafts, selection and zoom.
+  - textbox "Share URL": http://127.0.0.1:43297/Q11/index.html?engine=dot#workspace=N4IgLgngDgpiBcIDiAnAhlAFgNwJYC8ACAeQDsAbXUmQgdwHsUBrAZyjQGM4AaEbGFC1z1SCAIy8AJvTAIQk3AHN0WQjAAemXACNcYQsEIB6I4QAKKevQBmhAAwAmQoGQCQoF35QJquAHVKFCyjExCAG10UiYFFABeABkAJQBdHz8qMDQmGmDyNG0YciivEABJUjSMwqTfQkl0a30snLyCkAARWrAK5MIWAFdtANUOch6WMAEAfUkYIUVfYC6-bNz8wpbppVJChcIUGDwYWkn12ZClpsKAYXooCB293APOqr8oFFTxgEcemG-TxpWQBZUoQvj8YE8-ABfLq9foqIJDEZjFDjThcFgsAzbM4AgCCHHRLC2zzu+0OaOmmIay2acXujxAlShXSoozQ5HIfxphRKbI5EMI1xgvmp5xAxFgm0ZXTQKA4Wn4XLFuLlCvB0s2VVS6RoAFoAHzVdpdGpoOqEA2kh6HKYzTV+XZko52i2G17vUHfLru0qfb6-S2O63OjZKgFBljqpmEH1gP1g12EVlpfla0o6xNBg6ogmUrpZ8m5jGJ5Ps8gs0h8zmWoX2wWSxOy+W4fg+aGiXikGTTBDBUC4SRyUhiADsAE4R2IHHYRwBWMdiADMi91YhAnfoUzkBZzhPX4A0skQ+MJVoO8EI5BgaEVYEwNF2aAUpEUO3oPTGhCG15QADofJ4gBnyoAAHKALLygAB0YAoAGACFugCZCoA3FGAEAMICQtw-aDogw7jpO05zgAbMuI66nY+5dluiA7raGz7mM6hHiAgCCfoAtHKAFj-gAYUYA6fqADTegAxcoAVPGIT4ADSMAwFAhB3jQsYxpYNh0HoQSSUaZpgL+KEJFI7QsL2GkgJGV4cGMGEgJRxwduA6C4OQvYmfSNpmfusbxt8+6mXajlvL6no8LZTpUbMrl2bulKBX5Dm6aMYkIHhUi4LshnCKIiBUPuUxQHechrrwZIIKA+DiL+i4OHhAAcBGzrO2FiCVdizrw6gIAALI4v5jm1bV2I1RViLOXWLrwEAIGOs6te1E4jtOJViHYw2oSAwqKFQcCINIsi8NYjAALZoPRLDYIorloLQCDWOyka8BwPSCIwuUmfQx3wHYF30MMm1JYujVzSwHCWByCBPfNChgIwAASA5TElp3kOdIC0AOGWIEVACkKFAA
+  - button "Copy link"
+  - status
+  - separator
+  - heading "Workspace file" [level=3]
+  - paragraph: Move the graph, notes, drafts and current view to another device.
+  - button "Export workspace"
+  - button "Import workspace"
+  - alert
+- status:
+  - text: Note updated
+  - button "Undo"

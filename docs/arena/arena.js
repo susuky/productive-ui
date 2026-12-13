@@ -18,6 +18,9 @@ const prompts={queue:'Find a blocked release, assign its owner, save, and return
  'seating-plan':'Seat the right guest, correct a swap and transfer the complete supper plan.',
  'night-rail':'Connect two trains across midnight and keep a usable saved journey.',
  'contrast-palette':'Compare shared colors across surfaces and export corrected results.',
+ 'heat-sheet':'Seed a swim meet, correct assignments and hand off the complete meet.',
+ 'label-sheet':'Edit the right label and keep precise positions through print and transfer.',
+ 'graph-notes':'Read graph relationships, annotate distinct nodes and continue in the original editor.',
  'dilution-desk':'Calculate a workshop, correct a shortage and transfer the exact recipes.',
  'ceramic-shelves':'Place ceramic pieces, correct collisions and retain the complete kiln load.',
  'markdown-workbench':'Navigate real chapters and bookmarks while preserving the original editor and exports.',
@@ -28,7 +31,8 @@ const confirmation=task=>['observing-night','fossil-catalog','path-alternatives'
 const third=task=>['seating-plan','night-rail','contrast-palette'].includes(task);
 const fourth=task=>['court-score','bakery-pickup','trail-signs'].includes(task);
 const transfer=task=>['dilution-desk','ceramic-shelves','markdown-workbench'].includes(task);
-const domain=task=>transfer(task)||fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
+const secondTransfer=task=>['heat-sheet','label-sheet','graph-notes'].includes(task);
+const domain=task=>secondTransfer(task)||transfer(task)||fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
 const taskLink=task=>'task-'+(Object.hasOwn(prompts,task)?task:'queue')+'.html';
 function label(run){
  if(run.arm==='fixture-baseline')return 'Original fixture';
@@ -70,7 +74,7 @@ function render(run){
  const checks=(run.recheck?.checks||run.checks||[]).map(c=>'<tr><td class="'+(c.status==='passed'?'status-pass':c.status==='failed'?'status-fail':'')+'">'+esc(c.status)+'</td><td>'+esc(c.name)+(c.detail?'<small>'+esc(c.detail)+'</small>':'')+'</td></tr>').join('');
  const state=run.status==='dependency-unavailable'?'Service unavailable':'Generation failed';
  const verdict=outcome?.failed?'Needs repair':outcome?.unassessed?'Partial review':'Passed';
- const method=transfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/REVIEW.md':fourth(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/fourth-cohort/protocol.json':third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
+ const method=secondTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/protocol.json':transfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/REVIEW.md':fourth(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/fourth-cohort/protocol.json':third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
  const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+' after action</a>':''].join('')).join(''):'';
  const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('');
  const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks'+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':'')+'</p><span class="badge '+(outcome.failed?'failed':outcome.unassessed?'neutral':'')+'">'+verdict+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
@@ -152,7 +156,7 @@ function prepareCommand(update=true){
  const arm=$('#prepare-arm').value,task=$('#prepare-task').value,id=arm+'-'+task+'-1';
  $('#prepare-prompt').href=taskLink(task);
  $('#prepare-command').textContent='node scripts/arena-run.mjs prepare --task '+task+' --arm '+arm+' --id '+id+' --cohort '+task+'-local';
- $('#evaluate-command').textContent=transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
+ $('#evaluate-command').textContent=secondTransfer(task)?'cat arena/transfer-second/judging/'+task+'/REVIEW.md':transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
  $('#copy-status').textContent='';
  if(update){const url=new URL(location.href);url.searchParams.set('arm',arm);url.searchParams.set('task',task);history.replaceState(null,'',url)}
 }

@@ -1,0 +1,202 @@
+- banner:
+  - link "Graphviz Online":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "DOT" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Workspace"
+  - button "Share"
+- main:
+  - heading "Graphviz Online" [level=1]
+  - region "DOT source":
+    - text: exhibit.dot
+    - button "Hide editor"
+    - textbox "DOT source"
+    - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+    - status: Rendered
+    - text: Ln 1 Col 1
+  - separator "Resize editor"
+  - region "Graph":
+    - button "Find node /"
+    - button "Notes 2"
+    - img:
+      - text: Design Access
+      - button "Intake, intake": Intake
+      - button "Draft, draft": Draft
+      - button "Review, Access, review_access, Has note" [pressed]: Review
+      - button "Review, Design, review_design, Has note": Review
+      - button "Print queue, Design, print_queue": Print queue
+      - text: revise
+      - button "Install, install": Install
+      - button "Open, open": Open
+      - button "Archive, archive": Archive
+    - text: 8 nodes · 9 edges
+    - button "Zoom out"
+    - button "100%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - region "Node details":
+      - button "Previous node"
+      - button "Next visited node" [disabled]
+      - button "Review review_access Access":
+        - strong: Review
+        - code: review_access
+        - text: Access
+      - button "Find ID in DOT"
+      - button "Close node details"
+      - text: Connections
+      - button "Direct" [pressed]
+      - button "All steps"
+      - button "Incoming 1"
+      - button "Intake intake":
+        - text: Intake
+        - code: intake
+      - button "Outgoing 1"
+      - button "Install install":
+        - text: Install
+        - code: install
+      - text: Node note
+      - status: Saved locally
+      - button "Undo note change"
+      - button "Delete note"
+      - textbox "Node note for review_access":
+        - /placeholder: Write a note for review_access…
+        - text: "Access review: leave the reading route clear. 保留另一位讀者的備註。"
+
+Graphviz Online
+DOT
+Engine
+circo
+dot
+fdp
+nop
+nop2
+neato
+sfdp
+twopi
+osage
+patchwork
+Format
+svg
+png
+json
+xdot
+plain
+ps
+Raw
+Download
+Workspace
+Share
+Graphviz Online
+exhibit.dot
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Review"]
+    print_queue [label="Print queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+  intake -> draft
+  draft -> review_design
+  review_design -> print_queue
+  print_queue -> review_design [label="revise"]
+  print_queue -> install
+  intake -> review_access
+  review_access -> install
+  install -> open
+  open -> archive
+}
+Rendered
+Ln 1 Col 1
+Find node
+/
+Notes
+2
+Design
+Access
+Intake
+Draft
+Review
+Review
+Print queue
+revise
+Install
+Open
+Archive
+8 nodes · 9 edges
+100%
+Review
+review_access
+Access
+Connections
+Direct
+All steps
+Incoming
+1
+Intake
+intake
+Outgoing
+1
+Install
+install
+Node note
+Saved locally

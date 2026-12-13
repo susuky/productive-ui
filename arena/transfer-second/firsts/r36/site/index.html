@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heat Sheet · Riverside Club Meet</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <script src="data.js" defer></script>
+  <script src="meet.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Meet actions">
+      <div class="brand"><img src="logo.svg" alt="" width="37" height="37">Heat Sheet</div>
+      <span id="save" role="status"></span>
+      <div class="bar">
+        <button id="undo" data-do="undo" title="Undo last change (Ctrl or ⌘ Z)" aria-label="Undo"><i data-i="undo"></i><span>Undo</span></button>
+        <button id="transfer" data-do="transfer" aria-expanded="false" aria-controls="menu" aria-label="Transfer meet and export files"><i data-i="transfer"></i><span>Transfer</span><i data-i="down"></i></button>
+        <button id="printBtn" data-do="print" class="mint" aria-label="Print heat sheets" title="Print all events"><i data-i="print"></i><span>Print sheets</span></button>
+      </div>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </nav>
+    <section class="wrap mast">
+      <div><h1 id="meetName"></h1><div id="meetFacts"></div></div>
+      <div class="water" aria-hidden="true"><img src="pool.svg" alt=""></div>
+    </section>
+  </header>
+  <main>
+    <div class="control" id="control">
+      <div class="wrap">
+        <nav id="events" aria-label="Events"></nav>
+        <div class="tools"><span id="eventTotal"></span>
+          <button data-do="swap" id="swap"><i data-i="swap"></i>Swap lanes</button>
+          <button data-do="reseed" id="reseed"><i data-i="refresh"></i>Reseed</button>
+        </div>
+      </div>
+    </div>
+    <section id="instruction" class="wrap" aria-live="polite" hidden></section>
+    <div id="board" class="wrap"></div>
+    <section id="pending" class="wrap" hidden></section>
+  </main>
+  <div id="menu" hidden></div>
+  <dialog id="panel" aria-labelledby="heading"></dialog>
+  <div id="notice" role="status" hidden></div>
+  <div id="printout"></div>
+</body>
+</html>

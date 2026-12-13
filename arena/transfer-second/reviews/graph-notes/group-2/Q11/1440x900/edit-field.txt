@@ -1,0 +1,96 @@
+- banner:
+  - text: Graphviz Online
+  - button "Editor" [pressed]
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main "Graph workspace":
+  - complementary "DOT editor":
+    - text: exhibit.dot 28 lines
+    - button "Download DOT source"
+    - textbox "DOT source"
+    - text: "digraph exhibit { graph [rankdir=LR] intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+    - status: ● Rendered
+    - text: Ln 1, Col 1 DOT
+  - separator "Editor width"
+  - region "Graph and notes":
+    - button "Find node"
+    - text: exhibit 8 nodes · 9 edges
+    - button "Notes 2"
+    - img:
+      - text: Design Access
+      - button "Intake intake": Intake
+      - button "Draft draft": Draft
+      - button "Review review_access · 1 notes" [pressed]: Review
+      - button "Review review_design · 1 notes": Review
+      - button "Print queue print_queue": Print queue
+      - text: revise
+      - button "Install install": Install
+      - button "Open open": Open
+      - button "Archive archive": Archive
+    - button "Zoom out"
+    - button "109%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node"
+      - button "Next node" [disabled]
+      - heading "Review" [level=1]
+      - code: review_access
+      - text: Access
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - combobox "Trace direction":
+        - option "Both ways" [selected]
+        - option "Upstream"
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 1" [level=3]
+      - button "Intake intake":
+        - text: Intake
+        - code: intake
+      - heading "Outgoing 1" [level=3]
+      - button "Install install":
+        - text: Install
+        - code: install
+      - heading "Notes 1" [level=2]
+      - status
+      - paragraph: "Access review: leave the reading route clear. 保留另一位讀者的備註。x"
+      - button "Edit note on review_access"
+      - button "Delete note on review_access"
+      - textbox "Note on review_access":
+        - /placeholder: Write a note on review_access…
+        - text: "Access review: leave the reading route clear. 保留另一位讀者的備註。x"
+      - text: Draft saved
+      - button "Cancel"
+      - button "Save changes"

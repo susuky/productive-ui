@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3143">
+<title>Heat Sheet · Riverside Club Meet</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+ <div class="frame line">
+   <div class="brand"><img src="mark.svg" width="37" height="32" alt="">Heat Sheet</div>
+   <div id="stored" role="status"></div>
+   <div class="actions">
+     <button id="undo" disabled aria-label="Undo" data-icon="undo"><span>Undo</span></button>
+     <button id="files" data-icon="folder" aria-label="Meet file, export or import"><span>Meet file</span></button>
+     <button id="print" class="print" data-icon="print" aria-label="Print sheets for all events"><span>Print sheets</span></button>
+   </div>
+ </div>
+</header>
+<main class="frame">
+ <div id="failure" role="alert" hidden>Changes could not be saved on this device. <button id="retry">Try again</button> <button id="backup">Export meet</button></div>
+ <div class="title">
+   <div><h1>Riverside Club Meet</h1><time datetime="2027-03-20" data-icon="calendar">Saturday, March 20, 2027</time></div>
+   <img src="pool.svg" width="415" height="114" alt="">
+ </div>
+ <div class="toolbar">
+  <nav aria-label="Events" id="events"></nav>
+  <div class="tools">
+   <button id="entries" data-icon="people" aria-label="Entries, view original entries"><span>Entries</span></button>
+   <button id="reseed" data-icon="reseed" aria-label="Reseed event"><span>Reseed</span></button>
+  </div>
+ </div>
+ <div id="board"></div>
+ <section id="scratches" hidden></section>
+</main>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div class="message" hidden><span role="status" id="note"></span><button id="rollback">Undo</button></div>
+<div id="sheets"></div>
+</body>
+</html>

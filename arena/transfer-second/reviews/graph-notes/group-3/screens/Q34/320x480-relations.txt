@@ -1,0 +1,79 @@
+- banner:
+  - heading "Graphviz" [level=1]:
+    - link "Graphviz":
+      - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "Show DOT editor"
+  - button "Open DOT or graph notes file"
+  - link "Download SVG":
+    - /url: blob:http://127.0.0.1:46749/0fed32ac-a865-42e2-98d2-6401951319ed
+  - button "Share"
+- main:
+  - region "Graph preview":
+    - combobox "Engine":
+      - option "circo"
+      - option "dot" [selected]
+      - option "fdp"
+      - option "nop"
+      - option "nop2"
+      - option "neato"
+      - option "sfdp"
+      - option "twopi"
+      - option "osage"
+      - option "patchwork"
+    - combobox "Format":
+      - option "svg" [selected]
+      - option "png"
+      - option "json"
+      - option "xdot"
+      - option "plain"
+      - option "ps"
+    - checkbox "Raw"
+    - text: Raw
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access · Access": Review
+      - button "Review · review_design · Design" [pressed]: Review
+      - button "Print queue · print_queue · Design": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit graph"
+    - button "Zoom in": +
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Back to previous node" [disabled]
+      - strong: Review
+      - code: review_design
+      - combobox "Select node by label or DOT ID":
+        - option "Intake · intake"
+        - option "Draft · draft"
+        - option "Review · review_design · Design" [selected]
+        - option "Print queue · print_queue · Design"
+        - option "Review · review_access · Access"
+        - option "Install · install"
+        - option "Open · open"
+        - option "Archive · archive"
+      - group "Trace distance":
+        - button "Direct" [pressed]
+        - button "All paths"
+      - button "Incoming 2"
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "↻ Print queue · revise print_queue":
+        - text: ↻ Print queue · revise
+        - code: print_queue
+      - button "Outgoing 1"
+      - button "↻ Print queue print_queue":
+        - text: ↻ Print queue
+        - code: print_queue
+      - text: Node note
+      - status
+      - button "Undo note edit" [disabled]
+      - button "Redo note edit" [disabled]
+      - textbox "Note for review_design":
+        - /placeholder: Add a note for review_design…

@@ -1,0 +1,75 @@
+- banner:
+  - button "DOT"
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open workspace or DOT"
+  - link "Download graph":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main:
+  - region "Graph workspace":
+    - strong: exhibit
+    - searchbox "Find a node by label or DOT ID"
+    - button "Notes": Notes 2
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Copy review · review_design" [pressed]: Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out"
+    - button "Fit graph": 110%
+    - button "Zoom in"
+    - button "Center on selected node"
+    - region "Graph details":
+      - button "Previous node"
+      - button "Next node" [disabled]
+      - heading "Copy review" [level=2]
+      - code: review_design
+      - button "Clear selection"
+      - group "Trace direction":
+        - button "Both"
+        - button "Upstream" [pressed]
+        - button "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming · 2" [level=3]
+      - button "Draft draft":
+        - strong: Draft
+        - text: draft
+      - button "Print queue · print_queue · Design · revise · Cycle":
+        - strong: Print queue
+        - text: print_queue
+        - emphasis: revise
+      - text: Node note Saved
+      - button "Delete note"
+      - textbox "Node note":
+        - /placeholder: Write a note…
+        - text: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - button "Save note"

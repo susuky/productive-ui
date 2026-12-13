@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Graphviz Online</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="options">
+<div class="brand"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#2855cc"/><path stroke="white" stroke-width="2" fill="none" d="M8 8h7q7 0 7 7M8 8v7q0 7 7 7h7"/><g fill="white"><circle cx="8" cy="8" r="3.3"/><circle cx="22" cy="15" r="3.3"/><circle cx="22" cy="22" r="2.1"/></g></svg><b>Graphviz <span>Online</span></b></div>
+<div id="editor-toggle"><button id="toggle-btn" aria-label="Editor" title="Toggle DOT editor"><i data-icon="code"></i><span>Editor</span></button></div>
+<button id="settings" aria-label="Layout and output settings" title="Layout and output settings"><i data-icon="sliders"></i></button>
+<div id="controls">
+<label id="engine">
+        Engine
+        <select>
+          <option>circo</option>
+          <option selected="">dot</option>
+          <option>fdp</option>
+          <option>nop</option>
+          <option>nop2</option>
+          <option>neato</option>
+          <option>sfdp</option>
+          <option>twopi</option>
+          <option>osage</option>
+          <option>patchwork</option>
+        </select>
+      </label>
+
+      <label id="format">
+        Format
+        <select>
+          <option selected="">svg</option>
+          <option>png</option>
+          <option>json</option>
+          <option>xdot</option>
+          <option>plain</option>
+          <option>ps</option>
+        </select>
+      </label>
+
+      <label id="raw" class="disabled">
+        <input aria-label="Show raw output" type="checkbox" disabled=""> Raw
+      </label>
+
+      
+<a id="github-link" aria-label="Graphviz Online on GitHub" title="Graphviz Online on GitHub" target="_blank" href="https://github.com/dreampuf/GraphvizOnline"></a>
+</div>
+<div id="actions">
+<a id="download" title="Download" aria-label="Download"><i data-icon="download"></i><span>Download</span></a>
+<button id="share" aria-label="Share" title="Share"><i data-icon="share"></i><span>Share</span></button>
+</div>
+</header>
+<div id="workspace" role="main" aria-label="Graph workspace">
+<aside id="editor-pane" aria-label="DOT editor">
+<div class="filebar"><i data-icon="file"></i><b id="fileName">exhibit.dot</b><span id="linecount"></span><button id="saveDot" aria-label="Download DOT source" title="Download DOT source"><i data-icon="download"></i></button></div>
+<pre id="editor">digraph exhibit {
+  graph [rankdir=LR]
+  intake [label="Intake"]
+  draft [label="Draft"]
+  subgraph cluster_design {
+    label="Design"
+    review_design [label="Review"]
+    print_queue [label="Print queue"]
+  }
+  subgraph cluster_access {
+    label="Access"
+    review_access [label="Review"]
+  }
+  install [label="Install"]
+  open [label="Open"]
+  archive [label="Archive"]
+
+  intake -> draft
+  draft -> review_design
+  review_design -> print_queue
+  print_queue -> review_design [label="revise"]
+  print_queue -> install
+  intake -> review_access
+  review_access -> install
+  install -> open
+  open -> archive
+}
+</pre>
+<div class="codefoot"><span id="status" role="status"></span><span id="cursor"></span><span>DOT</span></div>
+</aside>
+<div id="splitter" tabindex="0" aria-label="Editor width" role="separator" aria-orientation="vertical" aria-valuenow="32"></div>
+<section id="review-pane" aria-label="Graph and notes">
+<div id="graphbar">
+<button id="browse" aria-label="Find node" title="Find a node"><i data-icon="search"></i><span>Find node</span></button>
+<span id="graphname"></span><span id="counts"></span>
+<button id="notes" title="Browse all notes"><i data-icon="note"></i>Notes <b id="noteCount">0</b></button>
+</div>
+<div id="canvas">
+<div id="review"></div>
+<div id="error" role="alert" hidden></div>
+<div id="zoom">
+<button id="minus" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button><button id="scale" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button><button id="fit" aria-label="Fit graph" title="Fit graph"><i data-icon="fit"></i></button><button id="reveal" aria-label="Center selected node" title="Center selected node"><i data-icon="locate"></i></button>
+</div>
+</div>
+<section id="inspector" aria-label="Selected node" hidden>
+<div id="identity">
+<div id="history"><button id="previous" aria-label="Previous node" title="Previous node"><i data-icon="left"></i></button><button id="next" aria-label="Next node" title="Next node"><i data-icon="right"></i></button></div>
+<div id="who"><h1></h1><code id="nodeId"></code><span id="group"></span></div>
+<button id="source" aria-label="Find in DOT" title="Find in DOT"><i data-icon="code"></i></button><button id="clear" aria-label="Clear selection" title="Clear selection"><i data-icon="x"></i></button>
+</div>
+<div id="panel">
+<section id="links">
+<div class="row"><h2>Connections</h2><button id="write" aria-label="Write a note" title="Write a note"><i data-icon="edit"></i></button>
+<select aria-label="Trace direction" id="direction"><option value="both">Both ways</option><option value="in">Upstream</option><option value="out">Downstream</option></select>
+<select aria-label="Trace depth" id="depth"><option value="1">Direct</option><option value="2">2 hops</option><option value="3">3 hops</option><option value="all">All hops</option></select>
+</div>
+<div id="paths"></div>
+</section>
+<section id="journal">
+<div class="row"><h2>Notes <span id="localCount"></span></h2><span id="recordState" role="status"></span></div>
+<div id="entries"></div>
+<form id="compose">
+<textarea rows="2" id="note" aria-label="Node note" placeholder="Write a note…" spellcheck="true"></textarea>
+<div class="row"><span id="draftState"></span><button type="button" id="cancel" hidden>Cancel</button><button id="save" class="primary">Save note</button></div>
+</form>
+</section>
+</div>
+</section>
+</section>
+</div>
+<dialog id="picker" aria-labelledby="pickerTitle"><div class="row"><h2 id="pickerTitle">Find a node</h2><button class="close" aria-label="Close dialog" onclick="this.closest('dialog').close()"><i data-icon="x"></i></button></div><input type="search" aria-label="Search nodes" placeholder="Search label or DOT ID…" id="query"><div id="results"></div></dialog>
+<dialog id="handoff" aria-labelledby="shareTitle">
+<div class="row"><h2 id="shareTitle">Share graph</h2><button class="close" aria-label="Close dialog" onclick="this.closest('dialog').close()"><i data-icon="x"></i></button></div>
+<p id="summary"></p>
+<fieldset><legend>Include in link</legend>
+<label><input type="radio" name="scope" value="workspace" checked>Workspace</label>
+<label><input type="radio" name="scope" value="dot">DOT only</label></fieldset>
+<p id="scopeInfo"></p><div class="row"><input id="shareurl" readonly aria-label="Share URL"><button id="copy" class="primary">Copy link</button></div>
+<div class="row"><span id="copyState" role="status"></span><button id="short" hidden>Shorten via is.gd</button></div>
+<hr><h3>Workspace file</h3><p>Move the graph, notes, drafts and current view to another device.</p>
+<div class="row wrap"><button id="export" aria-label="Export workspace" title="Export workspace"><i data-icon="download"></i><span>Export workspace</span></button><button id="import" aria-label="Import workspace" title="Import workspace"><i data-icon="upload"></i><span>Import workspace</span></button><input type="file" accept=".json,application/json" id="openFile" hidden></div>
+<div id="importMessage" role="alert"></div><button id="replace" class="primary" hidden>Replace workspace</button>
+</dialog>
+<div id="notice" role="status" hidden><span></span><button hidden></button></div>
+<script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+  <script src="lz-string.min.js"
+    integrity="sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="viz-global.js"></script>
+  <script src="svg-pan-zoom.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="hammer.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="main.js" type="text/javascript" charset="utf-8"></script>
+</body>
+
+</html>

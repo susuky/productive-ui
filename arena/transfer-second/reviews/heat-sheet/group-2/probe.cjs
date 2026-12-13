@@ -1,0 +1,2 @@
+const {serve,qs,dims,ui,write}=require('./common.cjs'),{button,opener,use}=require('./actions.cjs');
+serve(async open=>{for(const q of qs){for(let m of ['time','scratch','swap']){let pg=await open(q,dims[0]);let before=await ui(pg);try{await use(pg,opener(q,m==='time'?'S001':m==='swap'?'S003':'S006',m));let after=await ui(pg);write(q+'-'+m+'.txt',after);console.log(q,m,after.split('\n').filter(x=>!before.includes(x)).slice(0,24).join('\n'))}catch(e){console.log(String(e))}finally{await pg.context().close()}}}})

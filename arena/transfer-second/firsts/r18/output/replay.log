@@ -1,0 +1,35 @@
+1280  review_design 103%
+edges [
+  [ 'edge1', 'intake->draft', 'edge' ],
+  [ 'edge6', 'intake->review_access', 'edge' ],
+  [ 'edge2', 'draft->review_design', 'edge incoming' ],
+  [ 'edge3', 'review_design->print_queue', 'edge outgoing' ],
+  [ 'edge4', 'print_queue->review_design', 'edge incoming' ],
+  [ 'edge5', 'print_queue->install', 'edge' ],
+  [ 'edge7', 'review_access->install', 'edge' ],
+  [ 'edge8', 'install->open', 'edge' ],
+  [ 'edge9', 'open->archive', 'edge' ]
+]
+saved { z: 1.2566000043078622, x: 403.00000000000006, y: 96 }
+390  review_access 126%
+link reload OK
+320  review_design 102%
+file transfer OK
+json and SVG OK
+raw circo PNG download OK
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: '設計 — 7\n<Review>' == '設計 — 7\\n<Review>'
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r18/output/test.cjs:18:366
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r18/output/walk.cjs:13:3) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '設計 — 7\n<Review>',
+  expected: '設計 — 7\\n<Review>',
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

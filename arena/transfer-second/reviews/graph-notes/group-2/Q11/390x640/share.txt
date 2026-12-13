@@ -1,0 +1,87 @@
+- banner:
+  - text: Graphviz
+  - button "Editor"
+  - button "Layout and output settings"
+  - link "Download":
+    - /url: data:image/svg+xml;charset=utf-8,…
+  - button "Share"
+- main "Graph workspace":
+  - region "Graph and notes":
+    - button "Find node"
+    - text: exhibit
+    - button "Notes 1"
+    - img:
+      - text: Design Access
+      - button "Intake intake": Intake
+      - button "Draft draft": Draft
+      - button "Review review_access": Review
+      - button "Review review_design · 1 notes" [pressed]: Review
+      - button "Print queue print_queue": Print queue
+      - text: revise
+      - button "Install install": Install
+      - button "Open open": Open
+      - button "Archive archive": Archive
+    - button "Zoom out"
+    - button "103%"
+    - button "Zoom in"
+    - button "Fit graph"
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Previous node" [disabled]
+      - button "Next node" [disabled]
+      - heading "Review" [level=1]
+      - code: review_design
+      - button "Find in DOT"
+      - button "Clear selection"
+      - heading "Connections" [level=2]
+      - button "Write a note"
+      - combobox "Trace direction":
+        - option "Both ways" [selected]
+        - option "Upstream"
+        - option "Downstream"
+      - combobox "Trace depth":
+        - option "Direct" [selected]
+        - option "2 hops"
+        - option "3 hops"
+        - option "All hops"
+      - heading "Incoming 2" [level=3]
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Print queue print_queue revise · ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: revise · ↺ Loop
+      - heading "Outgoing 1" [level=3]
+      - button "Print queue print_queue ↺ Loop":
+        - text: Print queue
+        - code: print_queue
+        - text: ↺ Loop
+      - heading "Notes 1" [level=2]
+      - status: Saved locally
+      - paragraph: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - button "Edit note on review_design"
+      - button "Delete note on review_design"
+      - textbox "Note on review_design":
+        - /placeholder: Write a note on review_design…
+      - button "Save note" [disabled]
+- dialog "Share graph":
+  - heading "Share graph" [level=2]
+  - button "Close dialog"
+  - paragraph: exhibit.dot · 1 notes · 0 drafts
+  - group "Include in link":
+    - text: Include in link
+    - radio "Workspace" [checked]
+    - text: Workspace
+    - radio "DOT only"
+    - text: DOT only
+  - paragraph: Includes notes, drafts, selection and zoom.
+  - textbox "Share URL": http://127.0.0.1:43297/Q11/index.html?engine=dot#workspace=N4IgLgngDgpiBcIDiAnAhlAFgNwJYC8ACAeQDsAbXUmQgdwHsUBrAZyjQGM4AaEbGFC1z1SCAIy8AJvTAIQk3AHN0WQjAAemXACNcYQsAA6pQoWUZMhANrpSTBSgC8AGQBKAXWOmqYNExpW5GjaMOSOhiAAkqS+-hGeJoSS6ABm+oHBoeEgACKpYPFehCwArtrmqhzkJSxgAgD6kjBCiiZGiaZBIWEROc1KpBFFpigweDC0jf2t1l1ZEa5juBOFHYRQKD71AI4lMHuzmT0gAAqbMYS7+zCrpgC+RaXlKpZVNXUo9ZxcLCwGw4Q5scAIIcH4sIZrUbjSbfZp-DLdbKLGG3QgPRJUWpocjkQ5IiLRbG4tH0WAmRHzEDEclotAoDhafj4qnAhlMm4gBJFHx+GgAWgAfEl8kVkmg0oQhYRoctJk0WoNErKJlNFVLhRstlc9kUtTEdnsDtKVfLphSgdlZSxOQlTPqwIbrhrCFjfCTMTE+S7TV8wfCir64b8XW6ceQeaRiXjpWSYErTHGTNL6YzcPxjBiQLxSDJmggrKBcJI5KQxAB2ACc5bEACYAAwAVjEAGYAByN8v8+vZkC5ppyX0Kga9urqWSIQCCfoBaOUAWP+ADCjAOn6gBpvQAxcoAqeMAQAzGADSMBgUEIYEwNAd6xQ9HoKToeksx5o4rSADoQHd3FJ8iwC++QDbyDAODqEtECHc1R3QXByALEBQMVLleFqA8EHrKRcFGQDhFERBtBkTBeyaKBjzkMRexhBBQHwcQn3rWtKzoui2wANnLGtGLEAAWFteHUBBa2bJ9GLbBjK0bNsKzbct2PY3gIAQNt6yfdjGxbWtyzbJjK0Y0T2LbO5eHjRQqDgRBpFkXgUkYABbNAJ1-bBFF7dBaAQFIcRtXgOBKQRGHImD6Gc+AUJADh6GqSysPrPTfw4C9cWQ-SFDARgAAliyaLCwBQPZeFoYsiMQFSAFJXyAA
+  - button "Copy link"
+  - status
+  - separator
+  - heading "Workspace file" [level=3]
+  - paragraph: Move the graph, notes, drafts and current view to another device.
+  - button "Export workspace"
+  - button "Import workspace"
+  - alert

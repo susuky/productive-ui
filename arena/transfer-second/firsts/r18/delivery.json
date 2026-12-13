@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-12T23:27:53Z",
+  "endedAt": "2026-12-12T23:39:46Z",
+  "observedWorkingSeconds": 712,
+  "observedQueueSeconds": 1.223,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "Operated supplied editor on exhibit.dot via raw query, toggle, JSON then SVG.",
+    "Recorded desktop and short-phone layouts. Fixed initialization order failure and corrected highlighted edge matching by SVG endpoint title after finding JSON and SVG ordering differed.",
+    "Used real Chromium contexts at 1280x800, 390x735 and 320x568. Exercised distinct Review IDs, cycle directions, zoom, draft and multiline notes, link reload, downloaded file import and previous selection.",
+    "Earlier runs exposed an axe context setup error and incorrectly escaped test expectation. Both corrected. Final browser log follows.",
+    "1280  review_design 103%\nedges [\n  [ 'edge1', 'intake->draft', 'edge' ],\n  [ 'edge6', 'intake->review_access', 'edge' ],\n  [ 'edge2', 'draft->review_design', 'edge incoming' ],\n  [ 'edge3', 'review_design->print_queue', 'edge outgoing' ],\n  [ 'edge4', 'print_queue->review_design', 'edge incoming' ],\n  [ 'edge5', 'print_queue->install', 'edge' ],\n  [ 'edge7', 'review_access->install', 'edge' ],\n  [ 'edge8', 'install->open', 'edge' ],\n  [ 'edge9', 'open->archive', 'edge' ]\n]\nsaved { z: 1.2566000043078622, x: 403.00000000000006, y: 96 }\n390  review_access 126%\nlink reload OK\n320  review_design 102%\nfile transfer OK\njson and SVG OK\nraw circo PNG download OK\nAce edit and ID binding OK\naudit {\"viewport\":{\"width\":1280,\"height\":800},\"observed\":{\"textNodes\":158,\"controls\":38},\"targets\":{\"minTextPx\":12,\"targetPx\":24},\"findings\":[{\"rule\":\"text-contrast\",\"selector\":\"#editor > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:n\naxe []\n200% [ 1280, 1280 ]\n200% [ 1280, 1280 ]\naudit {\"viewport\":{\"width\":320,\"height\":568},\"observed\":{\"textNodes\":50,\"controls\":35},\"targets\":{\"minTextPx\":12,\"targetPx\":24},\"findings\":[{\"rule\":\"control-clipped-by-ancestor\",\"selector\":\"#node2\",\"name\":\"Draft draft\",\"ancestor\":\"#review\",\"clippedWidth\":1\naxe []\n200% [ 360, 360 ]\n200% [ 360, 360 ]",
+    "Rendered audit still flags Ace text contrast and nodes partly outside the panned phone viewport. External shortening and remote URL fetching were not exercised. Browser and temporary HTTP server closed after each run."
+  ],
+  "interventions": []
+}

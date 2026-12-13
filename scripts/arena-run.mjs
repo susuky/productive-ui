@@ -8,7 +8,7 @@ const args=process.argv.slice(2),command=args[0];
 const option=(name,fallback)=>{const i=args.indexOf('--'+name);return i<0?fallback:args[i+1]};
 const publish=args.includes('--publish');
 const usage=`Usage:
-  node scripts/arena-run.mjs prepare [--task queue|checkin|handoff|seed-library|studio-ledger|audio-regions|observing-night|fossil-catalog|path-alternatives|seating-plan|night-rail|contrast-palette|court-score|bakery-pickup|trail-signs|dilution-desk|ceramic-shelves|markdown-workbench] --arm ARM --id ID --cohort COHORT
+  node scripts/arena-run.mjs prepare [--task queue|checkin|handoff|seed-library|studio-ledger|audio-regions|observing-night|fossil-catalog|path-alternatives|seating-plan|night-rail|contrast-palette|court-score|bakery-pickup|trail-signs|dilution-desk|ceramic-shelves|markdown-workbench|heat-sheet|label-sheet|graph-notes] --arm ARM --id ID --cohort COHORT
   node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/ID/run.json [--publish] [--publish-source]
   node scripts/arena-run.mjs record --metadata PATH [--publish]
 
@@ -24,6 +24,7 @@ const confirmationRevisions={candidate:'2acf85339c8076d8aab00a7fafdab193e7073727
 const third=JSON.parse(await readFile(join(root,'arena/third-cohort/protocol.json'),'utf8'));
 const fourth=JSON.parse(await readFile(join(root,'arena/fourth-cohort/protocol.json'),'utf8'));
 const transfer=JSON.parse(await readFile(join(root,'arena/transfer-cohort/protocol.json'),'utf8'));
+const secondTransfer=JSON.parse(await readFile(join(root,'arena/transfer-second/protocol.json'),'utf8'));
 const domainRevisions={
  baseline:protocol.efficiency.baseline,
  candidate:'40d02faa06a3be230b028105420b062a2ef471ec',
@@ -31,6 +32,7 @@ const domainRevisions={
  'no-skill':null
 };
 const tasks={
+ ...Object.fromEntries(secondTransfer.tasks.map(task=>[task,{fixtureRevision:'transfer-second-inputs-2026-12-12',transferSecond:true}])),
  ...Object.fromEntries(transfer.tasks.map(task=>[task,{fixtureRevision:'transfer-fixtures-2026-12-12',transfer:true}])),
  ...Object.fromEntries(Object.keys(protocol.tasks).map(task=>[task,{fixtureRevision:domainFixtures,domain:true}])),
  ...Object.fromEntries(Object.keys(confirmation.tasks).map(task=>[task,{fixtureRevision:confirmationFixtures,confirmation:true}])),
@@ -89,15 +91,15 @@ if(command==='prepare'){
  if(!validId(id)||!arm)throw new Error('Choose --arm from arena/competitors.json and supply a simple --id.');
  const cohort=option('cohort');if(!cohort)throw new Error('Supply --cohort for the shared experimental conditions.');
  const work=join(root,'.artifacts/arena',id);await unused(work);
- const start=(fixture.transfer?'arena/transfer-cohort/':fixture.fourth?'arena/fourth-cohort/':fixture.third?'arena/third-cohort/':fixture.confirmation?'arena/confirmation/':'arena/tasks/')+task,candidate=join(work,'candidate');
+ const start=(fixture.transferSecond?'arena/transfer-second/inputs/':fixture.transfer?'arena/transfer-cohort/':fixture.fourth?'arena/fourth-cohort/':fixture.third?'arena/third-cohort/':fixture.confirmation?'arena/confirmation/':'arena/tasks/')+task,candidate=join(work,'candidate');
  await mkdir(work,{recursive:true});await cp(join(root,start),candidate,{recursive:true});
  if(task==='handoff')await cp(join(root,handoffSource),join(candidate,'index.html'));
  const run=await readJSON(join(root,'arena/run.example.json'));
  Object.assign(run,{id,task,prompt:start+'/TASK.md',fixtureRevision:fixture.fixtureRevision,arm:arm.id,cohort,status:'prepared',skillSource:arm.source,skillRevision:null,serviceMode:arm.serviceMode==='service-assisted'?'service-assisted':'local',services:arm.dependency?[{name:arm.dependency,status:'not-checked'}]:[],candidate:relative(root,candidate)});
- if(fixture.transfer){
+ if(fixture.transfer||fixture.transferSecond){
   run.budget={seconds:600,enforced:false,tokens:null};
   run.generation.totalTokens=null;
-  run.entry=task==='markdown-workbench'?'upstream/index.html':'index.html';
+  run.entry=task==='markdown-workbench'?'upstream/index.html':task==='graph-notes'?'product/index.html':'index.html';
  }else if(fixture.third||fixture.fourth){
   const selected=fixture.fourth?fourth:third;
   run.budget={...selected.budget};
@@ -110,7 +112,7 @@ if(command==='prepare'){
   run.entry=task==='audio-regions'?'upstream/src/index.html':task==='path-alternatives'?'upstream/dist/svg-path-editor/browser/index.html':'index.html';
  }
  await writeFile(join(work,'run.json'),JSON.stringify(run,null,2)+'\n');
- console.log('Prepared '+relative(root,work)+'\nFill run.json with the actual conditions before generation.\nGive a fresh agent candidate/TASK.md, the isolated candidate directory and the selected skill.\n'+arm.setup+'\nEvaluate:\nnode scripts/arena-run.mjs evaluate --metadata '+relative(root,join(work,'run.json'))+(fixture.transfer?'\nFollow arena/transfer-cohort/REVIEW.md for independent browser judgments and functional checks.':'\nAdd --publish --publish-source when ready to publish all outcomes.'));
+ console.log('Prepared '+relative(root,work)+'\nFill run.json with the actual conditions before generation.\nGive a fresh agent candidate/TASK.md, the isolated candidate directory and the selected skill.\n'+arm.setup+'\nEvaluate:\nnode scripts/arena-run.mjs evaluate --metadata '+relative(root,join(work,'run.json'))+(fixture.transferSecond?'\nFollow arena/transfer-second/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transfer?'\nFollow arena/transfer-cohort/REVIEW.md for independent browser judgments and functional checks.':'\nAdd --publish --publish-source when ready to publish all outcomes.'));
 }else if(command==='evaluate'||command==='record'){
  const path=option('metadata');if(!path)throw new Error('Supply --metadata PATH.');
  const run=await readJSON(resolve(root,path));conditions(run);
@@ -118,6 +120,10 @@ if(command==='prepare'){
  await unused(join(out,'runs',run.id+'.json'));
  let report;
  if(command==='evaluate'){
+  if(taskFor(run.task).transferSecond){
+   console.log('Use arena/transfer-second/judging/'+run.task+'/REVIEW.md with the first delivery. Replay the published submissions with arena/transfer-second/prepare-replay.py. No score was created.');
+   process.exit(0);
+  }
   if(taskFor(run.task).transfer){
    console.log('Transfer tasks use an independent browser review. Follow arena/transfer-cohort/REVIEW.md with the prepared task and its saved first delivery. To replay the published first submissions, use arena/transfer-cohort/prepare-replay.py. No score was created.');
    process.exit(0);

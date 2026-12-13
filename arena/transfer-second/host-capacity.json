@@ -1,0 +1,80 @@
+{
+  "reportedAt": "2026-12-12T23:57:42Z",
+  "reportedBy": "r22",
+  "hostResponse": "Too many running processes",
+  "rootObservation": {
+    "taskRunningProcesses": 2,
+    "processes": [
+      "5a87a658c69a4a5fb20c04ac1e632ea6",
+      "b0f64026ca6543588f5f5890fdbb5b91"
+    ],
+    "meaning": "Both were required browser regressions; no unrelated task processes were inspected or stopped."
+  },
+  "coordinatorMessages": [
+    {
+      "run": "r22",
+      "message": "Retain Host refusals and observed waiting time separately from workingSeconds; preserve the original first submission and reuse existing process output rather than starting duplicate tests. Do not operate other tasks' processes."
+    },
+    {
+      "run": "r23",
+      "message": "If Host reports Too many running processes, retain refusals and observed waiting time separately from workingSeconds; reuse the existing test process and preserve the first submission. Do not operate other tasks' processes."
+    },
+    {
+      "run": "r24",
+      "message": "If Host reports Too many running processes, retain refusals and observed waiting time separately from workingSeconds; reuse the existing test process and preserve the first submission. Do not operate other tasks' processes."
+    },
+    {
+      "run": "r25",
+      "message": "Retain observed interruption and resume timestamps, preserve the same first submission, record actual work without guessing an unobserved pause duration. No product advice supplied."
+    }
+  ],
+  "productAdviceGiven": false,
+  "actualQueueSeconds": "Recorded separately in each builder delivery; not inferred from the coordinator messages.",
+  "nativeAgentInterruptions": [
+    {
+      "observedAt": "2026-12-13T00:34:55Z",
+      "affected": [
+        "r25",
+        "mend_transaction_repair",
+        "heat-sheet group-2 reviewer"
+      ],
+      "observation": "Native agent list showed MEND and Heat reviewers interrupted and omitted r25. All were resumed with followup_task; no user cancellation was received.",
+      "r25ObservedTimes": {
+        "firstToolRead": "2026-12-13T00:26:10Z",
+        "lastObservedPreInterruptionFileWrite": "2026-12-13T00:28:20Z",
+        "resumed": "2026-12-13T00:35:33Z"
+      },
+      "interruptionStartedAt": null,
+      "deductedSeconds": null,
+      "timingTreatment": "Retain elapsed time. The interval from last file write to resumption is not measured Host queue or suspension time and is not deducted.",
+      "coordinatorScope": "Status and recovery only; no product advice.",
+      "r25DeliveryTiming": {
+        "startedAt": "2026-12-13T00:26:10Z",
+        "finishedAt": "2026-12-13T00:42:15Z",
+        "elapsedSeconds": 965,
+        "actualDeductedQueueSeconds": 0,
+        "actualTokens": null,
+        "actualCostUSD": null
+      }
+    }
+  ],
+  "timingPresentation": "Report the recorded UTC start-to-end interval alongside the original builder-reported work duration. Refusal-to-retry intervals that include transport or retry preparation are not labeled as pure queue time. No original first-delivery timing is changed.",
+  "laterCapacityReports": [
+    {
+      "run": "r28",
+      "elapsedSeconds": 599,
+      "reportedWorkingSeconds": 586.606357,
+      "reportedRefusalToRetrySeconds": 12.393643,
+      "includes": "transport",
+      "original": "firsts/r28/output/host.json"
+    },
+    {
+      "run": "r29",
+      "elapsedSeconds": 605,
+      "reportedWorkingSeconds": 587.986,
+      "reportedRefusalToRetrySeconds": 17.014,
+      "includes": "retry preparation",
+      "original": "firsts/r29/output/host-refusal.json"
+    }
+  ]
+}

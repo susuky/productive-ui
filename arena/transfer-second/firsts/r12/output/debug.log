@@ -1,0 +1,27 @@
+PASS safe area, edge contact, fractional overlap, warning selection, undo returns target, invalid size
+{ x: 101.15625, y: 125.015625, width: 197.703125, height: 279.59375 } 249.43359375 158.62515625 <rect width="90" height="50" rx="2.75" fill="#ffaecd"></rect>
+pointerdown rect studio-21 249.43359375 158.62515258789062 108
+pointermove svg undefined 257.43359375 158.62515258789062 108
+pointermove svg undefined 272.43359375 158.62515258789062 116.5
+pointercancel svg undefined 0 0 132.4
+lostpointercapture svg undefined 0 0 108
+after 108
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(x2>108)
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r12/output/debug.cjs:35:79
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r12/output/browser.cjs:18:2) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

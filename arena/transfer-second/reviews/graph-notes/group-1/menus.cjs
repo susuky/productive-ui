@@ -1,0 +1,2 @@
+const {boot,sizes,aliases,wait,snap}=require('./common.cjs');
+boot(async open=>{for(let alias of aliases){let x=await open(alias,sizes[0]);const {p,role,act,photo,ctx}=x;let old=await snap(p);await act(role("button",alias==="Q32"?"Workspace":"Share"));await wait(400);await photo('discovery/'+alias+'-menu');console.log(alias,(await snap(p)).split('\n').filter(l=>!old.includes(l)).join('\n').slice(0,1500));await ctx.close()}})

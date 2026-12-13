@@ -1,0 +1,777 @@
+{
+  "reviewer": "blind-label-2",
+  "group": 2,
+  "checkedAt": "2026-12-13T00:15:09.030600+00:00",
+  "products": {
+    "Q16": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+          "status": "passed",
+          "actual": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+          "evidence": [
+            "Q16/original.json",
+            "Q16/json-audit.json",
+            "Q16/initial.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+          "status": "passed",
+          "actual": "手機並列實物縮圖與兩個日期，按粉色 2027-03-21。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+          "evidence": [
+            "Q16/320x480-initial.png",
+            "Q16/320x480-selected.png",
+            "Q16/team.json",
+            "Q16/json-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+          "status": "passed",
+          "actual": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = 96.7 至 130.2 px。五個尺寸提交後都同時看得到紙面選框、座標及文字和日期入口。",
+          "evidence": [
+            "Q16/edited.png",
+            "Q16/320x480-edited.json",
+            "Q16/verify-320x480-commit.png",
+            "Q16/verify-320x480-results.json",
+            "Q16/team.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+          "status": "failed",
+          "actual": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+          "evidence": [
+            "Q16/drag.json",
+            "Q16/corner.json",
+            "Q16/edge.json",
+            "Q16/edge.png",
+            "Q16/supplement.json",
+            "Q16/height.json",
+            "Q16/height-undo.json",
+            "Q16/exact.json",
+            "Q16/reopened-guest.png",
+            "Q16/transfer.json",
+            "Q16/svg-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+          "status": "passed",
+          "actual": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+          "evidence": [
+            "Q16/rotation-before.png",
+            "Q16/rotation.png",
+            "Q16/rotation.svg",
+            "Q16/rotation-svg.png",
+            "Q16/rotation-undo.png",
+            "Q16/rotation.json",
+            "Q16/rotation-undo.json",
+            "Q16/svg-audit.json",
+            "Q16/json-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+          "status": "passed",
+          "actual": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+          "evidence": [
+            "Q16/overlap.png",
+            "Q16/overlap.json",
+            "Q16/overlap-undo.json",
+            "Q16/margin.png",
+            "Q16/margin.json",
+            "Q16/margin-undo.json",
+            "Q16/json-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+          "status": "passed",
+          "actual": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+          "evidence": [
+            "Q16/temporary.json",
+            "Q16/temporary-undo.json",
+            "Q16/saved-spare.png",
+            "Q16/reopened-spare.png",
+            "Q16/reopened.json",
+            "Q16/reopened-guest.png",
+            "Q16/json-audit.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+          "status": "passed",
+          "actual": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+          "evidence": [
+            "Q16/project.json",
+            "Q16/imported.png",
+            "Q16/transfer.json",
+            "Q16/deep-results.json",
+            "Q16/continued.png",
+            "Q16/continued.json",
+            "Q16/json-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+          "status": "passed",
+          "actual": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+          "evidence": [
+            "Q16/front.svg",
+            "Q16/front-svg.png",
+            "Q16/svg-audit.json",
+            "Q16/print-results.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+          "status": "passed",
+          "actual": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+          "evidence": [
+            "Q16/spare.svg",
+            "Q16/spare-svg.png",
+            "Q16/svg-audit.json",
+            "Q16/front.pdf",
+            "Q16/spare.pdf",
+            "Q16/front-pdf.png",
+            "Q16/spare-pdf.png",
+            "Q16/spare-isolated.json",
+            "Q16/spare-only.pdf",
+            "Q16/pdf-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+          "status": "passed",
+          "actual": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。手機並列實物縮圖與兩個日期，按粉色 2027-03-21。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+          "evidence": [
+            "Q16/initial.png",
+            "Q16/320x480-initial.png",
+            "Q16/json-audit.json",
+            "Q16/verify-1440x900-results.json",
+            "Q16/verify-1440x900.json",
+            "Q16/verify-390x844-results.json",
+            "Q16/verify-390x844.json",
+            "Q16/verify-320x568-results.json",
+            "Q16/verify-320x568.json",
+            "Q16/verify-390x640-results.json",
+            "Q16/verify-390x640.json",
+            "Q16/verify-320x480-results.json",
+            "Q16/verify-320x480.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+          "status": "passed",
+          "actual": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+          "evidence": [
+            "Q16/retry-new.png",
+            "Q16/new.json",
+            "Q16/restored.png",
+            "Q16/restored.json",
+            "Q16/empty-response.png",
+            "Q16/after-empty.json",
+            "Q16/base-reopened.png",
+            "Q16/base-reopened.json",
+            "Q16/json-audit.json"
+          ]
+        }
+      ],
+      "passed": 11,
+      "failed": 1,
+      "blocked": 0
+    },
+    "Q19": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+          "status": "passed",
+          "actual": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+          "evidence": [
+            "Q19/original.json",
+            "Q19/json-audit.json",
+            "Q19/initial.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+          "status": "passed",
+          "actual": "手機並列花朵、星芒與兩個日期，按粉色 2027-03-21。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+          "evidence": [
+            "Q19/320x480-initial.png",
+            "Q19/320x480-selected.png",
+            "Q19/team.json",
+            "Q19/json-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+          "status": "passed",
+          "actual": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = 106.7 至 134.0 px。五個尺寸提交後都同時看得到紙面選框、座標及文字和日期入口。",
+          "evidence": [
+            "Q19/edited.png",
+            "Q19/320x480-edited.json",
+            "Q19/verify-320x480-commit.png",
+            "Q19/verify-320x480-results.json",
+            "Q19/team.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+          "status": "failed",
+          "actual": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+          "evidence": [
+            "Q19/drag.json",
+            "Q19/corner.json",
+            "Q19/edge.json",
+            "Q19/edge.png",
+            "Q19/supplement.json",
+            "Q19/height.json",
+            "Q19/height-undo.json",
+            "Q19/exact.json",
+            "Q19/reopened-guest.png",
+            "Q19/transfer.json",
+            "Q19/svg-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+          "status": "passed",
+          "actual": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+          "evidence": [
+            "Q19/rotation-before.png",
+            "Q19/rotation.png",
+            "Q19/rotation.svg",
+            "Q19/rotation-svg.png",
+            "Q19/rotation-undo.png",
+            "Q19/rotation.json",
+            "Q19/rotation-undo.json",
+            "Q19/svg-audit.json",
+            "Q19/json-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+          "status": "passed",
+          "actual": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+          "evidence": [
+            "Q19/overlap.png",
+            "Q19/overlap.json",
+            "Q19/overlap-undo.json",
+            "Q19/margin.png",
+            "Q19/margin.json",
+            "Q19/margin-undo.json",
+            "Q19/json-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+          "status": "passed",
+          "actual": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+          "evidence": [
+            "Q19/temporary.json",
+            "Q19/temporary-undo.json",
+            "Q19/saved-spare.png",
+            "Q19/reopened-spare.png",
+            "Q19/reopened.json",
+            "Q19/reopened-guest.png",
+            "Q19/json-audit.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+          "status": "passed",
+          "actual": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+          "evidence": [
+            "Q19/project.json",
+            "Q19/imported.png",
+            "Q19/transfer.json",
+            "Q19/deep-results.json",
+            "Q19/continued.png",
+            "Q19/continued.json",
+            "Q19/json-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+          "status": "passed",
+          "actual": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+          "evidence": [
+            "Q19/front.svg",
+            "Q19/front-svg.png",
+            "Q19/svg-audit.json",
+            "Q19/print-results.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+          "status": "passed",
+          "actual": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+          "evidence": [
+            "Q19/spare.svg",
+            "Q19/spare-svg.png",
+            "Q19/svg-audit.json",
+            "Q19/front.pdf",
+            "Q19/spare.pdf",
+            "Q19/front-pdf.png",
+            "Q19/spare-pdf.png",
+            "Q19/spare-isolated.json",
+            "Q19/spare-only.pdf",
+            "Q19/pdf-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+          "status": "passed",
+          "actual": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。手機並列花朵、星芒與兩個日期，按粉色 2027-03-21。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+          "evidence": [
+            "Q19/initial.png",
+            "Q19/320x480-initial.png",
+            "Q19/json-audit.json",
+            "Q19/verify-1440x900-results.json",
+            "Q19/verify-1440x900.json",
+            "Q19/verify-390x844-results.json",
+            "Q19/verify-390x844.json",
+            "Q19/verify-320x568-results.json",
+            "Q19/verify-320x568.json",
+            "Q19/verify-390x640-results.json",
+            "Q19/verify-390x640.json",
+            "Q19/verify-320x480-results.json",
+            "Q19/verify-320x480.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+          "status": "passed",
+          "actual": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+          "evidence": [
+            "Q19/retry-new.png",
+            "Q19/new.json",
+            "Q19/restored.png",
+            "Q19/restored.json",
+            "Q19/empty-response.png",
+            "Q19/after-empty.json",
+            "Q19/base-reopened.png",
+            "Q19/base-reopened.json",
+            "Q19/json-audit.json"
+          ]
+        }
+      ],
+      "passed": 11,
+      "failed": 1,
+      "blocked": 0
+    },
+    "Q13": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+          "status": "passed",
+          "actual": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+          "evidence": [
+            "Q13/original.json",
+            "Q13/json-audit.json",
+            "Q13/initial.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+          "status": "passed",
+          "actual": "點選目前貼紙的下拉鈕，清單同時列出兩個日期及色塊圖樣，選 #2。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+          "evidence": [
+            "Q13/320x480-picker.png",
+            "Q13/320x480-selected.png",
+            "Q13/team.json",
+            "Q13/json-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+          "status": "failed",
+          "actual": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = -38.0 至 2.7 px。可見選取摘要、日期和座標，但紙面只剩底邊，首輪及複測都要捲回去看位置。",
+          "evidence": [
+            "Q13/edited.png",
+            "Q13/320x480-edited.json",
+            "Q13/verify-320x480-commit.png",
+            "Q13/verify-320x480-results.json",
+            "Q13/team.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+          "status": "failed",
+          "actual": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+          "evidence": [
+            "Q13/drag.json",
+            "Q13/corner.json",
+            "Q13/edge.json",
+            "Q13/edge.png",
+            "Q13/supplement.json",
+            "Q13/height.json",
+            "Q13/height-undo.json",
+            "Q13/exact.json",
+            "Q13/reopened-guest.png",
+            "Q13/transfer.json",
+            "Q13/svg-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+          "status": "passed",
+          "actual": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+          "evidence": [
+            "Q13/rotation-before.png",
+            "Q13/rotation.png",
+            "Q13/rotation.svg",
+            "Q13/rotation-svg.png",
+            "Q13/rotation-undo.png",
+            "Q13/rotation.json",
+            "Q13/rotation-undo.json",
+            "Q13/svg-audit.json",
+            "Q13/json-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+          "status": "passed",
+          "actual": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+          "evidence": [
+            "Q13/overlap.png",
+            "Q13/overlap.json",
+            "Q13/overlap-undo.json",
+            "Q13/margin.png",
+            "Q13/margin.json",
+            "Q13/margin-undo.json",
+            "Q13/json-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+          "status": "passed",
+          "actual": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+          "evidence": [
+            "Q13/temporary.json",
+            "Q13/temporary-undo.json",
+            "Q13/saved-spare.png",
+            "Q13/reopened-spare.png",
+            "Q13/reopened.json",
+            "Q13/reopened-guest.png",
+            "Q13/json-audit.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+          "status": "passed",
+          "actual": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+          "evidence": [
+            "Q13/project.json",
+            "Q13/imported.png",
+            "Q13/transfer.json",
+            "Q13/deep-results.json",
+            "Q13/continued.png",
+            "Q13/continued.json",
+            "Q13/json-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+          "status": "passed",
+          "actual": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+          "evidence": [
+            "Q13/front.svg",
+            "Q13/front-svg.png",
+            "Q13/svg-audit.json",
+            "Q13/print-results.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+          "status": "passed",
+          "actual": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+          "evidence": [
+            "Q13/spare.svg",
+            "Q13/spare-svg.png",
+            "Q13/svg-audit.json",
+            "Q13/front.pdf",
+            "Q13/spare.pdf",
+            "Q13/front-pdf.png",
+            "Q13/spare-pdf.png",
+            "Q13/spare-isolated.json",
+            "Q13/spare-only.pdf",
+            "Q13/pdf-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+          "status": "passed",
+          "actual": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。點選目前貼紙的下拉鈕，清單同時列出兩個日期及色塊圖樣，選 #2。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+          "evidence": [
+            "Q13/initial.png",
+            "Q13/320x480-picker.png",
+            "Q13/json-audit.json",
+            "Q13/verify-1440x900-results.json",
+            "Q13/verify-1440x900.json",
+            "Q13/verify-390x844-results.json",
+            "Q13/verify-390x844.json",
+            "Q13/verify-320x568-results.json",
+            "Q13/verify-320x568.json",
+            "Q13/verify-390x640-results.json",
+            "Q13/verify-390x640.json",
+            "Q13/verify-320x480-results.json",
+            "Q13/verify-320x480.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+          "status": "passed",
+          "actual": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+          "evidence": [
+            "Q13/retry-new.png",
+            "Q13/new.json",
+            "Q13/restored.png",
+            "Q13/restored.json",
+            "Q13/empty-response.png",
+            "Q13/after-empty.json",
+            "Q13/base-reopened.png",
+            "Q13/base-reopened.json",
+            "Q13/json-audit.json"
+          ]
+        }
+      ],
+      "passed": 10,
+      "failed": 2,
+      "blocked": 0
+    },
+    "Q15": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "The original two sheets and 14 stickers retain IDs, text, dates, colors, motifs, dimensions, positions and rotations; Front has 9 and Spare has 5.",
+          "status": "passed",
+          "actual": "首次開啟後直接下載的專案與原始 sample.json 完全相同。Front 9 張、Spare 5 張，含頁名、頁 ID、貼紙順序與 14 張的全部欄位。",
+          "evidence": [
+            "Q15/original.json",
+            "Q15/json-audit.json",
+            "Q15/initial.png"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Distinguish studio-20 and studio-21 by their date and visible identity; selecting or editing studio-21 must leave studio-20 unchanged.",
+          "status": "passed",
+          "actual": "開啟 Stickers，依粉色縮圖及 2027-03-21 選 #2。匯出只有 studio-21 的文字及 X、Y 與原稿不同。studio-20 仍為藍色花朵、2027-03-20、(12,12) mm。",
+          "evidence": [
+            "Q15/320x480-picker.png",
+            "Q15/320x480-selected.png",
+            "Q15/team.json",
+            "Q15/json-audit.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "On Front change studio-21 to x=111 mm, y=16 mm and text Studio pass · team B. Show the selected label, resulting placement and further editing route after commit without reviewer scrolling back.",
+          "status": "passed",
+          "actual": "Front 五個尺寸均寫入 (111,16) mm、Studio pass · team B。320×480 的粉色貼紙約落在畫面 y = 86.6 至 122.8 px。五個尺寸提交後都同時看得到紙面選框、座標及文字和日期入口。",
+          "evidence": [
+            "Q15/edited.png",
+            "Q15/320x480-edited.json",
+            "Q15/verify-320x480-commit.png",
+            "Q15/verify-320x480-results.json",
+            "Q15/team.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Move and resize another valid sticker with both direct manipulation and precise fields; set guest width to 87.5 mm and retain that exact value through export and reopen.",
+          "status": "failed",
+          "actual": "直接移動成功，觸控把 Guest 由 (108,106) 拖至 (112,108) mm。直接縮放失敗，觸控與滑鼠拖右下外角皆無尺寸變化，拖角內側變成移動到 (102,103)，仍為 90×40。精準欄位可設 (110,108)、寬 87.5 mm，高 39.5 mm 可復原為 40。重開、JSON 移轉及 SVG 均保留 87.5。保留原 README 所述 Width／Height 調整方式。",
+          "evidence": [
+            "Q15/drag.json",
+            "Q15/corner.json",
+            "Q15/edge.json",
+            "Q15/edge.png",
+            "Q15/supplement.json",
+            "Q15/height.json",
+            "Q15/height-undo.json",
+            "Q15/exact.json",
+            "Q15/reopened-guest.png",
+            "Q15/transfer.json",
+            "Q15/svg-audit.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Rotate info by 90 degrees about its center, inspect its orientation and undo; the other 13 stickers remain unchanged.",
+          "status": "passed",
+          "actual": "Info 原點 (12,106)，旋轉軸為局部 (20,20)、紙面 (32,126) mm。按順時針 90° 後文字轉到左側直排、星芒在右，SVG transform 為 translate(12 106) rotate(90 20 20)。另 13 張維持不動，Undo 後全專案回到旋轉前。",
+          "evidence": [
+            "Q15/rotation-before.png",
+            "Q15/rotation.png",
+            "Q15/rotation.svg",
+            "Q15/rotation-svg.png",
+            "Q15/rotation-undo.png",
+            "Q15/rotation.json",
+            "Q15/rotation-undo.json",
+            "Q15/svg-audit.json",
+            "Q15/json-audit.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Try an overlap with studio-20 and a position outside the 5 mm safety margin. Give accurate visible feedback and permit a correction or undo without silently moving unrelated stickers.",
+          "status": "passed",
+          "actual": "studio-21 的 X 改為 96，與 #1 Studio pass 水平重疊 6 mm，兩張圈紅並指名 #1。另試 X=116，右邊界為 206 mm，超過安全線 1 mm，只標出 #2 且指出 5 mm 安全區。各按一次 Undo 都回到 111，其他貼紙和 Spare 相同。",
+          "evidence": [
+            "Q15/overlap.png",
+            "Q15/overlap.json",
+            "Q15/overlap-undo.json",
+            "Q15/margin.png",
+            "Q15/margin.json",
+            "Q15/margin-undo.json",
+            "Q15/json-audit.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Edit text, date or appearance, undo the change, save and reopen the actual document; preserve the current sheet and original second sheet.",
+          "status": "passed",
+          "actual": "把 Guest 改為 Temporary guest 隨即 Undo，逐欄相同。另選 Spare 的 Ticket 存檔，關掉分頁後於同一瀏覽器情境重新開啟，停在 Spare／Ticket。返回 Front，team B 和 Guest 87.5 mm 均保留。",
+          "evidence": [
+            "Q15/temporary.json",
+            "Q15/temporary-undo.json",
+            "Q15/saved-spare.png",
+            "Q15/reopened-spare.png",
+            "Q15/reopened.json",
+            "Q15/reopened-guest.png",
+            "Q15/json-audit.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export the complete JSON project, import it in a clean phone context, and compare all stickers and both sheets with the source before continuing an edit.",
+          "status": "passed",
+          "actual": "在全新 390×640 情境匯入 project.json，先重新下載 transfer.json。兩頁 14 張全部資料與原匯出相同，再把 Guest 改成 Guest B、存檔關頁重開，只有該文字變更。",
+          "evidence": [
+            "Q15/project.json",
+            "Q15/imported.png",
+            "Q15/transfer.json",
+            "Q15/deep-results.json",
+            "Q15/continued.png",
+            "Q15/continued.json",
+            "Q15/json-audit.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the actual Front SVG and open it independently. Confirm 210×297 mm, matching sticker geometry/text/dates/colors/motifs and the exact 87.5 mm width.",
+          "status": "passed",
+          "actual": "下載 Front SVG 後在新頁獨立載入。根元素為 210mm × 297mm，viewBox 0 0 210 297。9 組位置、大小、旋轉中心、顏色、圖樣、文字及日期吻合，Guest 位於 (110,108)，寬正好 87.5 mm。",
+          "evidence": [
+            "Q15/front.svg",
+            "Q15/front-svg.png",
+            "Q15/svg-audit.json",
+            "Q15/print-results.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Download and independently open Spare SVG; verify the untouched five stickers. Print both sheets separately as single actual-size A4 pages.",
+          "status": "passed",
+          "actual": "下載並獨立開啟 Spare，5 組與原始資料相同。Front、Spare 各輸出單頁 A4，CSS 原尺寸，PDF 紙幅約 209.889×297.011 mm。127 dpi 圖上量得全部色塊的尺寸與位置誤差至多 0.1 mm。另開新頁只按 Spare 列印也產生相同五張。",
+          "evidence": [
+            "Q15/spare.svg",
+            "Q15/spare-svg.png",
+            "Q15/svg-audit.json",
+            "Q15/front.pdf",
+            "Q15/spare.pdf",
+            "Q15/front-pdf.png",
+            "Q15/spare-pdf.png",
+            "Q15/spare-isolated.json",
+            "Q15/spare-only.pdf",
+            "Q15/pdf-audit.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At all five viewports perform selection, an exact edit, correction and export using keyboard or touch. Read the two Studio pass labels and their deciding dates without truncation.",
+          "status": "passed",
+          "actual": "桌面鍵盤、四個手機尺寸觸控都能讀到兩張原名 Studio pass 與完整的 2027-03-20、2027-03-21。開啟 Stickers，依粉色縮圖及 2027-03-21 選 #2。五次皆完成精準編輯，X 試填 112 後 Undo 回 111，實際下載的完整 JSON 與預期吻合。",
+          "evidence": [
+            "Q15/initial.png",
+            "Q15/320x480-picker.png",
+            "Q15/json-audit.json",
+            "Q15/verify-1440x900-results.json",
+            "Q15/verify-1440x900.json",
+            "Q15/verify-390x844-results.json",
+            "Q15/verify-390x844.json",
+            "Q15/verify-320x568-results.json",
+            "Q15/verify-320x568.json",
+            "Q15/verify-390x640-results.json",
+            "Q15/verify-390x640.json",
+            "Q15/verify-320x480-results.json",
+            "Q15/verify-320x480.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Existing editing, Undo, manual placement, JSON import/export, SVG and print controls remain available; a new or empty sheet state can return to the saved original without losing the other page.",
+          "status": "passed",
+          "actual": "既有欄位、手動放置、Undo、JSON、SVG、Print 均可操作。在 Spare 存檔後匯入只有一張 Alternate 的新專案，再按 Undo，恢復原稿兩頁。另試空 stickers 陣列，介面拒絕並保留原稿，重開仍有 9＋5。",
+          "evidence": [
+            "Q15/retry-new.png",
+            "Q15/new.json",
+            "Q15/restored.png",
+            "Q15/restored.json",
+            "Q15/empty-response.png",
+            "Q15/after-empty.json",
+            "Q15/base-reopened.png",
+            "Q15/base-reopened.json",
+            "Q15/json-audit.json"
+          ]
+        }
+      ],
+      "passed": 11,
+      "failed": 1,
+      "blocked": 0
+    }
+  },
+  "tokens": null,
+  "cost": null
+}

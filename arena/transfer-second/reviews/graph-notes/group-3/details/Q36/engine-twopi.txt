@@ -1,0 +1,87 @@
+- banner:
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+    - text: Graphviz Online
+  - button "Toggle DOT editor" [pressed]: </> DOT
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot"
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi" [selected]
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download":
+    - /url: blob:http://127.0.0.1:44639/7f0ba9d9-7da2-4809-9798-d4ff2c72951f
+  - button "Open project"
+  - button "Share"
+- main:
+  - textbox "DOT source"
+  - text: "digraph exhibit { graph [rankdir=LR] // 保 留 展 覽 交 接 註 記 · preserve me intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+  - region "Graph preview":
+    - button "Previous node": ←
+    - combobox "Select a node":
+      - option "Select node · 8"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "● Copy review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "● Review · review_access"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - combobox "Trace connections":
+      - option "Both ways" [selected]
+      - option "Upstream"
+      - option "Downstream"
+    - checkbox "All hops"
+    - text: All hops
+    - img:
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Copy review · review_design" [pressed]: Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +
+    - region "Node details":
+      - heading "Incoming 2" [level=2]
+      - button "← Draft draft":
+        - text: ← Draft
+        - code: draft
+      - button "← Print queue print_queue · revise":
+        - text: ← Print queue
+        - code: print_queue · revise
+      - heading "Copy review" [level=1]
+      - code: review_design
+      - button "Center on node": ◎
+      - button "Clear selection": ×
+      - textbox "Note for review_design":
+        - /placeholder: Note for review_design…
+        - text: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - status: Saved
+      - button "Delete"
+      - button "Save note" [disabled]
+      - heading "Outgoing 1" [level=2]
+      - button "→ Print queue print_queue":
+        - text: → Print queue
+        - code: print_queue

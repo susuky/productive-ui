@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092d40">
+<title>Riverside Club Meet · Heat Sheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23092d40'/%3E%3Cpath d='M5 17q5 6 10 0t10 0 10 0M5 25q5 6 10 0t10 0 10 0' fill='none' stroke='%232de0c9' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="start.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="wrap top">
+<div class="wordmark"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M2 6q4.75 5 9.5 0t9.5 0 9.5 0 9.5 0M2 15q4.75 5 9.5 0t9.5 0 9.5 0 9.5 0M2 24q4.75 5 9.5 0t9.5 0 9.5 0 9.5 0"/></svg>Heat Sheet</div>
+<div id="saved" role="status"></div>
+<button data-act="files" class="files"><i data-icon="folder"></i>Meet file<i data-icon="down"></i></button>
+<button data-act="print" class="print"><i data-icon="print"></i>Print<span> sheets</span></button>
+</div>
+</header>
+<main class="wrap">
+<section class="intro">
+<div><h1>Riverside Club Meet</h1>
+<div class="meta"><i data-icon="calendar"></i>Saturday, March 20, 2027 <span></span><i data-icon="lanes"></i>6 lanes</div></div>
+<button class="secondary roster" data-act="entries"><i data-icon="users"></i>Entries</button>
+</section>
+<div class="toolbar"><nav aria-label="Events" id="events"></nav><div class="tools"><button data-act="undo" id="undo"><i data-icon="undo"></i>Undo</button><button data-act="reseed"><i data-icon="refresh"></i>Reseed</button></div></div>
+<div id="board"></div>
+</main>
+<div id="paper"></div>
+<div id="toast" role="status"></div>
+<dialog aria-labelledby="dialog-title" id="modal"></dialog>
+<input type="file" hidden accept=".json,application/json" id="file">
+</body></html>

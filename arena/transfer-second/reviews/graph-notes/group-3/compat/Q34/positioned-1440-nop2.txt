@@ -1,0 +1,88 @@
+- banner:
+  - heading "Graphviz Online" [level=1]:
+    - link "Graphviz Online":
+      - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "Editor" [pressed]
+  - button "Open DOT or graph notes file": Open
+  - link "Download SVG":
+    - /url: blob:http://127.0.0.1:45047/345f1170-ce29-47e5-8815-7c8bc99ac347
+    - text: Download
+  - button "Share"
+- main:
+  - region "DOT source":
+    - strong: exhibit.dot
+    - button "Download DOT"
+    - textbox "Edit DOT source"
+    - text: "pos=\"e,552.4,73.144 484.22,45.976 501.47 ,52.851 523.3,61.549 541.72,68.89\"]; open [_draw_=\"c 7 -#000000 e 684.76 84 31 .95 18 \", _ldraw_=\"F 14 11 -Times-Roman c 7 -#000000 T 684.76 79.8 0 30.32 4 -Open \", height=0.5, label=Open, pos=\"684.76,84\", width=0.8876]; install -> open [_draw_=\"c 7 -#000000 B 4 616 .21 84 624.16 84 632.7 84 640.94 84 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 640.8 87.5 650.8 84 640 .8 80.5 \", pos=\"e,652.31,84 616.21,84 624.16,84 632 .7,84 640.94,84\"]; archive [_draw_=\"c 7 -#000000 e 795.86 84 42 .14 18 \", _ldraw_=\"F 14 11 -Times-Roman c 7 -#000000 T 795.86 79.8 0 45.09 7 -Archive \", height=0.5, label=Archive, pos=\"795.86,84\", width=1.1705]; open -> archive [_draw_=\"c 7 -#000000 B 4 717 .02 84 724.82 84 733.39 84 741.91 84 \", _hdraw_=\"S 5 -solid c 7 -#000000 C 7 -#000000 P 3 741.9 87.5 751.9 84 741 .9 80.5 \", pos=\"e,753.42,84 717.02,84 724.82,84 733 .39,84 741.91,84\"]; } Ln 107 Col 1 DOT"
+  - separator "Editor width"
+  - region "Graph preview":
+    - text: Engine
+    - combobox "Engine":
+      - option "circo"
+      - option "dot"
+      - option "fdp"
+      - option "nop"
+      - option "nop2" [selected]
+      - option "neato"
+      - option "sfdp"
+      - option "twopi"
+      - option "osage"
+      - option "patchwork"
+    - text: Format
+    - combobox "Format":
+      - option "svg" [selected]
+      - option "png"
+      - option "json"
+      - option "xdot"
+      - option "plain"
+      - option "ps"
+    - checkbox "Raw output"
+    - text: Raw output 8 nodes · 9 edges
+    - img:
+      - text: Design Access
+      - button "Copy review · review_design · Design" [pressed]: Copy review
+      - button "Print queue · print_queue · Design": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Review · review_access · Access": Review
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit graph"
+    - button "Zoom in": +
+    - button "Center selected node"
+    - region "Selected node":
+      - button "Back to previous node" [disabled]
+      - strong: Copy review
+      - code: review_design
+      - combobox "Select node by label or DOT ID":
+        - option "Copy review · review_design · Design" [selected]
+        - option "Print queue · print_queue · Design"
+        - option "Review · review_access · Access"
+        - option "Intake · intake"
+        - option "Draft · draft"
+        - option "Install · install"
+        - option "Open · open"
+        - option "Archive · archive"
+      - group "Trace distance":
+        - button "Direct" [pressed]
+        - button "All paths"
+      - button "Incoming 2"
+      - button "↻ Print queue · revise print_queue":
+        - text: ↻ Print queue · revise
+        - code: print_queue
+      - button "Draft draft":
+        - text: Draft
+        - code: draft
+      - button "Outgoing 1"
+      - button "↻ Print queue print_queue":
+        - text: ↻ Print queue
+        - code: print_queue
+      - text: Node note
+      - status
+      - button "Undo note edit" [disabled]
+      - button "Redo note edit" [disabled]
+      - textbox "Note for review_design":
+        - /placeholder: Add a note for review_design…

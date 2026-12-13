@@ -1,0 +1,316 @@
+{
+  "kind": "agent-evaluation",
+  "id": "transfer2-r36",
+  "task": "heat-sheet",
+  "prompt": "arena/transfer-second/inputs/heat-sheet/TASK.md",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer2-r36",
+  "status": "completed",
+  "cohort": "skill-transfer-second-2026-12",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-second-inputs-2026-12-12",
+  "arm": "no-skill",
+  "armName": "No additional skill",
+  "condition": "no-skill",
+  "skillRevision": null,
+  "budget": {
+    "seconds": 600,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 590,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T01:26:40Z",
+    "finishedAt": "2026-12-13T01:36:30Z",
+    "elapsedSeconds": 590.0,
+    "builderObservedWorkingSeconds": 590,
+    "method": "Builder-recorded wall clock; see original delivery.",
+    "interventions": [],
+    "interruptions": []
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-second-heat-sheet-v1",
+  "generatedAt": "2026-12-13T01:36:30Z",
+  "published": true,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-second/protocol.json",
+    "states": [
+      "initial",
+      "active"
+    ],
+    "review": "arena/transfer-second/reviews/heat-sheet/group-3"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Import the supplied 20 entries into two independent events; retain 14 swimmer identities, both Ava Chen records, blank seed times, hundredths and the comma in North, Masters.",
+      "status": "failed",
+      "detail": "Transfer 顯示 Couldn’t import this file。從全新環境分別選取 original/entries.csv 與 original/meet.json，兩檔皆遭拒。初始內建資料有 20 筆、14 人、兩項目、兩位 Ava 與兩筆空白時間。",
+      "evidence": [
+        "work/Q17-raw-entries.csv.png",
+        "work/Q17-raw-meet.json.png",
+        "work/Q17-raw-entries.csv.txt",
+        "work/Q17-raw-meet.json.txt",
+        "flow/Q17-initial.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Initial seeding matches the supplied club rules and separately held lane expectations for both events: six-lane priority, fastest final heat, slowest heat shown first, unseeded last.",
+      "status": "passed",
+      "detail": "內建兩項目的全部 20 個席位與獨立期望表逐項相同。各項慢組在前，E100 第一組僅第 3、4 道為 S006、S014，E50 第一組第 6 道為無成績的 S012。",
+      "evidence": [
+        "visual/Q17-1440x900-initial.png",
+        "flow/Q17-initial100.png",
+        "flow/Q17-initial.json",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Change E50-S001 seed time to 00:31.95 without implicitly moving any lane; the other Ava Chen and the complete E100 event remain unchanged.",
+      "status": "passed",
+      "detail": "北隊 S001 00:32.40 改為 00:31.95，仍在第 2 組第 5 道。南隊 S007 保持 00:36.15，20 筆都未換道，E100 逐欄相同。",
+      "evidence": [
+        "flow/Q17-time.png",
+        "flow/Q17-time.json",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Scratch E50-S006 while retaining the entry and the prior heat/lane as vacant; correct or undo the scratch without losing another entry.",
+      "status": "passed",
+      "detail": "S006 退賽保留原時 00:35.60、第 1 組第 2 道空缺；Undo 還原。另把 S003 移入該空位再 Undo，兩次復原均保留 20 筆。",
+      "evidence": [
+        "flow/Q17-scratch.png",
+        "flow/Q17-undoScratch.json",
+        "extra/Q17-filled.json",
+        "extra/Q17-fillUndo.json",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Swap E50-S003 with E50-S001 across occupied lanes, preserving both entrants exactly once; Undo restores both placements.",
+      "status": "passed",
+      "detail": "交換後 S001 在第 1 組第 3 道，S003 在第 2 組第 5 道，各一次。Undo 恢復兩者原位、31.95 及退賽狀態。",
+      "evidence": [
+        "flow/Q17-swap.json",
+        "flow/Q17-undoSwap.png",
+        "flow/Q17-undoSwap.json",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Explicit reseeding follows the club rules for current eligible entries; it must be a visible deliberate action, distinct from a simple time correction or scratch.",
+      "status": "passed",
+      "detail": "以 Reseed 並確認後才重排 11 名有效泳員。慢組依第 1 到第 6 道為 S012、S007、S003、S011、S010、空；快組為 S008、S002、S004、S009、S001、S005。E100 完整保留。",
+      "evidence": [
+        "flow/Q17-reseedControl.png",
+        "flow/Q17-reseeded.json",
+        "flow/Q17-reseeded100.png",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Reopen after closing the page, preserving current event, assignments and saved corrections. A meaningful uncompleted valid edit remains available or is explicitly saved before leaving.",
+      "status": "passed",
+      "detail": "保存後關閉原頁，重開保留交換、退賽與 31.95。再於 E100 S005 輸入 01:14.21，未按保存即關頁；重開仍在 E100，直接顯示編輯框內 01:14.21。",
+      "evidence": [
+        "work/Q17-reopened.png",
+        "work/Q17-draft.png",
+        "work/Q17-draftReopen.png",
+        "work/Q17-draftReopen.txt"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Export the actual complete meet, import into a clean browser context, and continue a correction and undo while both events and all original entry identities remain available.",
+      "status": "passed",
+      "detail": "下載現場 JSON，在獨立 Chrome 行程的新環境匯入，改 S007 至 00:36.25 再撤銷回 00:36.15。重匯出的 20 筆原始報名、現況、E100 及全部泳道均比對一致。",
+      "evidence": [
+        "work/Q17.json",
+        "work/Q17-choose.png",
+        "work/Q17-imported.png",
+        "work/Q17-continued.png",
+        "work/Q17-continuedUndo.json",
+        "work/Q17-imported100.png",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Parse the actual CSV export independently: the 20 entries remain represented, current heat/lane and scratch state are correct, hundredths and quoted comma-containing team names survive.",
+      "status": "passed",
+      "detail": "Python csv 獨立解析 20 列、14 人。兩列 North, Masters 皆有引號，兩筆空白種子時間保留，S001 00:31.95、S006 退賽與原第 1 組第 2 道、兩筆換道均符合。",
+      "evidence": [
+        "work/Q17.csv",
+        "flow/Q17-audit.json",
+        "audit.py"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Print actual heat sheets to PDF and inspect the resulting pages: event, heat, lanes, names, teams, seed times and scratch markings match the current meet.",
+      "status": "passed",
+      "detail": "觸發列印後儲存 PDF，逐頁看圖並核對兩頁 24 個泳道。姓名、ID、隊別、成績、組別與空位都正確。S006 同列標記退賽與空位。",
+      "evidence": [
+        "work/Q17.pdf",
+        "work/Q17-pdf.png",
+        "work/Q17.pdf.txt",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "Operate a correction and lane change at all five viewports with touch on phones and keyboard on desktop; primary values and identity cues are legible without clipping.",
+      "status": "passed",
+      "detail": "桌面鍵盤及四種手機觸控均完成改時、退賽與跨組交換；另以純鍵盤從起點向前 Tab 61 次，匯出結果相同。320 寬仍可核對兩位 Ava、含逗號的隊名、ID 和時間。",
+      "evidence": [
+        "visual/Q17-desk.png",
+        "visual/Q17-phones.png",
+        "keyboard/Q17-steps.json",
+        "keyboard/Q17-tab.json",
+        "mobile/Q17-longTeam.png",
+        "mobile/Q17-cues.json",
+        "flow/Q17-audit.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "From a fresh/empty meet, add or import usable entries and recover the supplied meet through visible controls. Preserve untouched events and people during every affected action.",
+      "status": "failed",
+      "detail": "全新環境直接開啟固定賽事，操作入口沒有建立空白場或新增報名。匯入同格式空白名冊遭拒。匯入含 S015 的 21 筆包後畫面仍只有 20 筆，重匯 CSV 無 S015，JSON 留下該鍵卻缺選手身分。可由本版已存的原場 JSON 恢復。",
+      "evidence": [
+        "extra/Q17-fresh.png",
+        "extra/Q17-blank.png",
+        "extra/Q17-added.png",
+        "work/Q17-imported.png",
+        "extra/Q17-added-confirmed.png",
+        "extra/Q17-addedAgain.csv",
+        "extra/Q17-addedAgain.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 2,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Q17",
+    "additional": []
+  },
+  "screenshots": {
+    "desktop": "images/transfer-second/r36-1440x900-initial.webp",
+    "mobile": "images/transfer-second/r36-390x640-initial.webp",
+    "short": "images/transfer-second/r36-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-second/r36-1440x900-active.webp",
+    "mobile": "images/transfer-second/r36-390x640-active.webp",
+    "short": "images/transfer-second/r36-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T01:42:17.848Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/reviews/heat-sheet/group-3/visual-first.json",
+      "alias": "Q17",
+      "visualOrder": [
+        [
+          "Q24"
+        ],
+        [
+          "Q23"
+        ],
+        [
+          "Q20"
+        ],
+        [
+          "Q17"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Q24"
+        ],
+        [
+          "Q20"
+        ],
+        [
+          "Q17"
+        ],
+        [
+          "Q23"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Q24"
+        ],
+        [
+          "Q20"
+        ],
+        [
+          "Q23"
+        ],
+        [
+          "Q17"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "CLUB_RULES.md",
+    "LICENSE",
+    "data.js",
+    "entries.csv",
+    "index.html",
+    "logo.svg",
+    "meet.js",
+    "meet.json",
+    "pool.svg",
+    "style.css"
+  ],
+  "source": "candidates/transfer2-r36/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/firsts/r36/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T02:30:01.983856+00:00",
+    "method": "Frozen first submission and original anonymous judgments; no product edits."
+  }
+}

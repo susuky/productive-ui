@@ -1,0 +1,39 @@
+{
+  "startedAt": "2026-12-13T01:26:40Z",
+  "endedAt": "2026-12-13T01:36:30Z",
+  "elapsedSeconds": 590,
+  "observedWorkingSeconds": 590,
+  "observedQueueSeconds": 0,
+  "observedHostRejections": [],
+  "observedHostQueueEvents": [],
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "interventions": [],
+  "interruptions": [],
+  "firstDelivery": true,
+  "submissionNumber": 1,
+  "checks": [
+    "First run failed on E100: two fastest placed in final heat instead of six. Corrected heat index to total heats minus complete six-swimmer groups. See output/meet-first.js and output/check-1.log.",
+    "Second run timed out downloading after scroll. Repositioned open menu on scroll instead of closing it. See output/check-2.log. Full retest passed in output/check-3.log.",
+    "Final Playwright run passed at nested HTTP path. Verified all 20 initial entries, exact times and blanks, ID tie-breaks, separate events and same-name swimmers, explicit reseed, move, swap, scratch, reinstate, unassigned, reload and multi-step undo. See output/check-4.log.",
+    "Isolated phone and desktop contexts transferred current work, pending move, partial time drafts, original data, history and scratches via JSON. Invalid import left current work intact. No page errors or external requests, 12 widths from 320 to 1440 px.",
+    "Parsed current.csv and unassigned.csv for quoted names and teams, original data, status and lanes. Both have 20 entries. Printed A4 PDF contains two pages, one per event, four heat tables. See output/check-files.py and output/sheets.pdf.",
+    "Additional partial-heat test initially had an incorrect six-active expected order. Rechecked input times and corrected test only. Passed 7 and 6 active swimmers and four phone undos. See output/partial.log and output/partial-2.log.",
+    "All test browsers and temporary servers closed."
+  ],
+  "evidence": [
+    "output/check.cjs",
+    "output/check-4.log",
+    "output/desktop.png",
+    "output/mobile.png",
+    "output/mobile-edit.png",
+    "output/mobile-move.png",
+    "output/scratch.png",
+    "output/transfer.json",
+    "output/draft.json",
+    "output/sheets.pdf",
+    "output/current.csv",
+    "output/unassigned.csv"
+  ]
+}

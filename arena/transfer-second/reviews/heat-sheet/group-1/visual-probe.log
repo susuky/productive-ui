@@ -1,0 +1,127 @@
+Q08-1440x900 time   - button "Undo · Ava Chen · S001 · 00:31.95"
+    - button "2 Ethan Lee West · S006 00:35.60"
+    - button "Move or swap Heat 1 lane 2 · Ethan Lee · West · S006"
+    - button "3 Mila Wong East · S003 00:34.20"
+    - button "Move or swap Heat 1 lane 3 · Mila Wong · East · S003"
+    - button "5 Ava Chen North · S001 00:31.95"
+    - button "Move or swap Heat 2 lane 5 · Ava Chen · North · S001"
+- status: Ava Chen · S001 · 00:31.95
+Q08-1440x900 scratch   - button "Undo · Scratched Ethan Lee · S006 · Heat 1, lane 2"
+    - text: 2 Vacant Scratch · Ethan Lee S006
+    - button "3 Mila Wong East · S003 00:34.20"
+    - button "Move or swap Heat 1 lane 3 · Mila Wong · East · S003"
+    - button "5 Ava Chen North · S001 00:31.95"
+    - button "Move or swap Heat 2 lane 5 · Ava Chen · North · S001"
+  - heading "Scratches · 1" [level=2]
+  - button "Ethan Lee West · S006 00:35.60 Heat 1 · Lane 2"
+- status: Scratched Ethan Lee · S006 · Heat 1, lane 2
+Q08-1440x900 choose [
+  '  - strong: Move Mila Wong · S003',
+  '    - button "3 Mila Wong East · S003 00:34.20 Cancel"',
+  '    - button "5 Ava Chen North · S001 00:31.95 Swap"'
+]
+Q08-1440x900 swap     - text: 2 Vacant Scratch · Ethan Lee S006
+    - button "3 Ava Chen North · S001 00:31.95"
+    - button "Move or swap Heat 1 lane 3 · Ava Chen · North · S001"
+    - button "5 Mila Wong East · S003 00:34.20"
+    - button "Move or swap Heat 2 lane 5 · Mila Wong · East · S003"
+  - heading "Scratches · 1" [level=2]
+  - button "Ethan Lee West · S006 00:35.60 Heat 1 · Lane 2"
+- status: Swapped Mila Wong → Heat 2, lane 5
+Q06-1440x900 time     - button "Edit Heat 1 · Lane 2 · Ethan Lee · S006 · West · 00:35.60":
+      - text: S006 00:35.60
+    - button "Edit Heat 1 · Lane 3 · Mila Wong · S003 · East · 00:34.20":
+      - text: S003 00:34.20
+    - button "Edit Heat 2 · Lane 5 · Ava Chen · S001 · North · 00:31.95":
+      - text: S001 00:31.95 Edited
+- status: Ava Chen · S001 · 00:31.95 · Undo available
+Q06-1440x900 scratch   - text: 11 swimming · 1 scratched
+    - button "Edit Heat 1 · Lane 2 · Ethan Lee · S006 · West · 00:35.60 · Scratched":
+      - text: S006 00:35.60 Scratched · Vacant
+    - button "Edit Heat 1 · Lane 3 · Mila Wong · S003 · East · 00:34.20":
+      - text: S003 00:34.20
+    - button "Edit Heat 2 · Lane 5 · Ava Chen · S001 · North · 00:31.95":
+      - text: S001 00:31.95 Edited
+- status: Ethan Lee scratched · Undo available
+Q06-1440x900 choose [
+  '    - button "Move to Heat 2 · Lane 5 · Ava Chen · S001 · North · 00:31.95":',
+  '      - text: S001 00:31.95 Edited'
+]
+Q06-1440x900 TimeoutError: locator.press: Timeout 2400ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /^Select .*S001/ })[22m
+
+Q06-1440x900 fail [
+  0,
+  0,
+  1440,
+  900,
+  1440,
+  'BODY',
+  'Heat Sheet\nRiverside Club Meet\nMarch 20, 2027\nSaved locally\n'
+]
+Q10-1440x900 time   - status: Saved on device
+  - button "Undo Time for Ava Chen (S001) · 00:32.40 → 00:31.95 · 50 m Freestyle": Undo
+    - button "2 Ethan Lee West · S006 00:35.60"
+    - button "3 Mila Wong East · S003 00:34.20"
+    - button "5 Ava Chen North · S001 00:31.95"
+  - status: Time for Ava Chen (S001) · 00:32.40 → 00:31.95
+Q10-1440x900 scratch   - status: Saved on device
+  - button "Undo Scratched Ethan Lee (S006) · Heat 1 · Lane 2 · 50 m Freestyle": Undo
+    - button "2 Vacant Ethan Lee · West · S006 Scratched"
+    - button "3 Mila Wong East · S003 00:34.20"
+    - button "5 Ava Chen North · S001 00:31.95"
+  - heading "Scratches · 1" [level=2]
+  - button "Ethan Lee · West · S006 Heat 1 · Lane 2 · 00:35.60"
+  - status: Scratched Ethan Lee (S006) · Heat 1 · Lane 2
+Q10-1440x900 swap   - status: Saved on device
+    - button "2 Vacant Ethan Lee · West · S006 Scratched"
+    - button "3 Ava Chen North · S001 00:31.95"
+    - button "5 Mila Wong East · S003 00:34.20"
+  - heading "Scratches · 1" [level=2]
+  - button "Ethan Lee · West · S006 Heat 1 · Lane 2 · 00:35.60"
+  - status: Swapped Mila Wong and Ava Chen · Heat 2 · Lane 5
+Q03-1440x900 time   - status
+      - button "Edit Ethan Lee · S006": Ethan Lee S006
+      - button "Edit seed time for Ethan Lee · S006, 00:35.60": 00:35.60
+      - button "Actions for Ethan Lee · S006"
+      - button "Edit Mila Wong · S003": Mila Wong S003
+      - button "Edit seed time for Mila Wong · S003, 00:34.20": 00:34.20
+      - button "Actions for Mila Wong · S003"
+      - button "Edit Ava Chen · S001": Ava Chen S001
+      - button "Edit seed time for Ava Chen · S001, 00:31.95": 00:31.95
+      - button "Actions for Ava Chen · S001"
+- status:
+  - text: Ava Chen · S001 · 00:31.95
+Q03-1440x900 scratch   - strong: 2 heats 11 swimmers 1 scratch
+  - status
+      - button "Edit Ethan Lee · S006": Ethan Lee Scratched · Vacant · S006
+      - button "Edit seed time for Ethan Lee · S006, 00:35.60": 00:35.60
+      - button "Restore Ethan Lee · S006"
+      - button "Edit Mila Wong · S003": Mila Wong S003
+      - button "Edit seed time for Mila Wong · S003, 00:34.20": 00:34.20
+      - button "Actions for Mila Wong · S003"
+      - button "Edit Ava Chen · S001": Ava Chen S001
+      - button "Edit seed time for Ava Chen · S001, 00:31.95": 00:31.95
+      - button "Actions for Ava Chen · S001"
+- status:
+  - text: Ethan Lee · S006 scratched
+Q03-1440x900 choose [
+  '      - button "Edit Ava Chen · S001" [disabled]: Ava Chen S001',
+  '      - button "Edit seed time for Ava Chen · S001, 00:31.95" [disabled]: 00:31.95',
+  '      - button "Actions for Ava Chen · S001" [disabled]',
+  '      - button "Swap with Ava Chen · S001, Heat 2 · Lane 5"'
+]
+Q03-1440x900 TimeoutError: locator.press: Timeout 2400ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /^Select .*S001/ })[22m
+
+Q03-1440x900 fail [
+  0,
+  0,
+  1440,
+  900,
+  1440,
+  'BODY',
+  'Heat Sheet\nSaved\nUndo\nMeet file\nPrint sheets\nRiverside Club '
+]

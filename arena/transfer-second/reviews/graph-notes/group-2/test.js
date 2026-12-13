@@ -1,0 +1,13 @@
+Object.assign(globalThis,{
+ openSVG:async(s)=>{let tmp=await browser.newContext({viewport:{width:1200,height:500}});try{let pg=await tmp.newPage(),stem=folder(s);await pg.goto(url+'/review/group-2/'+stem+'/graphviz.svg');await stable(pg,450);await snap(stem+'/independent-svg',pg);let r=await pg.evaluate(()=>({root:document.documentElement.localName,nodes:[...document.querySelectorAll('g.node')].map(g=>[g.querySelector('title')?.textContent,g.querySelector('text')?.textContent]),edges:[...document.querySelectorAll('g.edge')].map(g=>g.querySelector('title')?.textContent)}));put(stem+'/independent-svg.json',r);log(s.q,r.root,r.nodes.length,r.edges.length)}finally{await tmp.close()}},
+ phoneEditor:async s=>{let b=btn(s,s.q==='Q11'?'Editor':'DOT');await act(s,b);await delay(620);let ar=await rec(s,'phone-editor',true);log(s.q,'phone-editor',ar.split('\n').filter(l=>/textbox|DOT source|exhibit.dot/.test(l)&&l.length<150),await s.p.locator('#editor').isVisible());if(await s.p.locator('#editor').isVisible()){await s.p.locator('#editor').tap();await delay(250);await rec(s,'phone-cursor',true)}},
+ ace:async(s,key)=>s.p.locator('#editor textarea').first().press(key),
+ actualText:s=>s.p.evaluate(()=>ace.edit('editor').getValue()),
+ stateRaw:async(s,k)=>{await stable(s.p,700);let ar=await rec(s,k,true),dotNow=await actualText(s),nodeCount=await s.p.locator('g.node').count(),edgeCount=await s.p.locator('g.edge').count();put(folder(s)+'/'+k+'.dot',dotNow);log(s.q,k,nodeCount,edgeCount,dotNow.slice(0,48),ar.split('\n').filter(l=>/syntax error|Render failed|[Ii]nvalid DOT|Notes 2|8 nodes/.test(l)&&l.length<150).slice(-4))},
+ invalid:async s=>{let kk=s.p.keyboard;await ace(s,'Control+Home');await kk.insertText('!');await stateRaw(s,'malformed');await ace(s,'Control+z');await stateRaw(s,'undo');await ace(s,'Control+Shift+z');await stateRaw(s,'redo');await ace(s,'Control+z');await stateRaw(s,'restored');await share(s,'after-error-share');await exportWork(s,'after-error');await closeShare(s)},
+ inspectACE:async s=>{await ace(s,'Control+,');await delay(500);let settings=await rec(s,'settings',true);log(s.q,'settings',settings.split('\n').filter(l=>/Theme|Tab Size|Show Gutter|Show Line|Mode|Font Size/.test(l)).slice(0,8));await s.p.keyboard.press('Escape');await delay(250);await ace(s,'Control+h');await delay(440);let find=await rec(s,'replace',true);log(s.q,'replace',find.split('\n').filter(l=>/Replace|Search|Find|textbox/.test(l)&&l.length<100).slice(0,10))}
+})
+await desktopEach('open-svg',openSVG)
+for(let a of qs)await runOne(all[a+'receive'],'phone-editor',phoneEditor)
+await desktopEach('error-recovery',invalid)
+await desktopEach('inspect-ace',inspectACE)

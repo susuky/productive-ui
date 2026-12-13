@@ -1,0 +1,98 @@
+- banner:
+  - link "Graphviz Online on GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+  - button "Toggle DOT editor": </> DOT
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - link "Download":
+    - /url: blob:http://127.0.0.1:39995/f28aee23-a059-4416-8e0b-2a9ed4a53291
+  - button "Open"
+  - button "Share"
+- main:
+  - region "Graph preview":
+    - button "Previous node": ←
+    - combobox "Select a node":
+      - option "Select node · 8"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "● Copy review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "● Review · review_access"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - combobox "Trace connections":
+      - option "Both ways" [selected]
+      - option "Upstream"
+      - option "Downstream"
+    - checkbox "All hops"
+    - text: All hops
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Copy review · review_design" [pressed]: Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Zoom out": −
+    - button "Fit"
+    - button "Zoom in": +
+    - region "Node details":
+      - heading "Incoming 2" [level=2]
+      - button "← Draft draft":
+        - text: ← Draft
+        - code: draft
+      - button "← Print queue print_queue · revise":
+        - text: ← Print queue
+        - code: print_queue · revise
+      - heading "Copy review" [level=1]
+      - code: review_design
+      - button "Center on node": ◎
+      - button "Clear selection": ×
+      - textbox "Note for review_design":
+        - /placeholder: Note for review_design…
+        - text: 繁中：記得第二輪。 Keep the print proof with the draft.
+      - status: Saved
+      - button "Delete"
+      - button "Save note" [disabled]
+      - heading "Outgoing 1" [level=2]
+      - button "→ Print queue print_queue":
+        - text: → Print queue
+        - code: print_queue
+- dialog "Share project":
+  - heading "Share project" [level=2]
+  - button "Close": ×
+  - paragraph: DOT · 2 notes · 0 drafts · review_design · dot view
+  - textbox "Project link": http://127.0.0.1:39995/Q36/index.html?engine=dot#project=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcADpK21lU6AbQpIA1jjhQAvABkASgF0efAPSragXflAmq6BVHUC9kYBK5QKXGgbijAGFG0A7bUpQIMaJFoBbCCtpwk+cmIi0hABtyFghA6S4QAElvX3cQZV5aHAoAMw4gkLCIkAARNPxIxL4YAFcWARpaAGNA0ph8aAB9HAdSXm4kvmDQ8MjctpIkSI8+ezA4CAB3FsHeTN6cgGEESgBPWnHJqaLR2ygvfCaAR1KIM4Ce7MiABQPvWlPz+OLaAF8PMoqKKtr6xqgTXI1WqDhgnD2Vz6IAAgiCwSMupsIBNpkD4TBwQtriB5Cjtrskh8kl4GuRAoFLlloTEyRTCXxVhB5lCcgB5SjMhm0chQarMZzY6EwvkCl48DyHOK0AC0AD5kgUPClyOlZQqtmjWvAhh5NTNte11ftDiczmcPHZTU8LvLkaiDXMqYtIltHNyrd4zc9jaSfPSSbE-Mb9ejQZi9fi0cDw+C7X7yYFJUg6ZS7UzhkkM8befy4JAeMSQNhmSQvBAiHhCNhUggoC5yIRUCAYGASMWQBQpmhUuTHNhHIEINVGjgiKHDUMO-gKHBAmghJ2o46dShsJ6jjaK9gJ3MOxvvWcO7vV8fl2GwWeHbNTzvzzHL4psEgCA4F4uT+0O4BBP0AtHKALH-zEAdP1ABpvQAYuUAKnjACAGHgAGkIAgShaHwah-A3fYEAQVJaCmdg6BQ-wVXSAA6BJMA-e8MRgDs4Vje1tlQWgh3IZwCORchJCQEhNgQUpGhqZioGIngdEAM+VAAA5QBZeUAAOjAFAAwAQt0ATIVTBgpBACfdEwEifXACmo1AhG0h00FAAAvTCXDQdBiPQAAGdBbJsmyAHYAA4ACYnIANgAZg8gAWbAGDQGziL8gBOCLIqi6KApANZgtC6KksilzvLebBJHsEdEBQZsWAIagO0THs+wgbBqlKWA62MzsEG7VA3Jc8qEDqFxcps9KW2qKAWvnVAbJLSR8DrDlmRKwJ+xAGhkArVAZzON4gA
+  - button "Copy link"
+  - paragraph:
+    - link "Download project (.json)":
+      - /url: data:application/json;charset=utf-8,…
+  - link "Download DOT only":
+    - /url: data:text/plain;charset=utf-8,…
+  - text: ·
+  - link "DOT link":
+    - /url: http://127.0.0.1:39995/Q36/index.html?engine=dot&compressed=CYSw5gTghgDgFgAgKYA84gEYgC4IN4BQCCksiA2tAHYDWoEAvADIBKAukQgPRcKC78oE1XQKo6gXsjAJXKBS40DcUYAwohAHaEMCEgDOSCADckCALZJOIKtig0d5ADZQMSCwwBEASWOmk9jsWDQAZrkvXbBwARH2x3TlUAVwxSeAQAYwtI1WwNAH1gNXAqfE5iKxs7eyCssCp7PIQVTRAkAHcM0pz-QocAYQB7GABPKqQa%2BvDiYmUjbDSAR0ikaYQWwPsABQgxhCmZtw8EAF8I6NjEROTUiDSoePi1VVzhhAKFgEELq4rb6tqG88vVa-miln6HyGO0MVBSUAsFjm9yKznBkOBXSQzRhDgA8jBkcCoBB4uhtNCAkUHrj8ZsCKCTGYEABaAB8CC8UF8nCZvlpDPe9UaqmynC5DUyvLKHKUK2Mk2m004owl61m9L6A0FTUJrXs73UwNl43lOkVRnhFkprlFArOzx%2B-MB3K%2BV1FhpMkNBRtFSKonHdopxeJA2gIuyAA
+  - status

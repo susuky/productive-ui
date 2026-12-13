@@ -1,0 +1,37 @@
+1280  review_design 103%
+edges [
+  [ 'edge1', 'intake->draft', 'edge' ],
+  [ 'edge6', 'intake->review_access', 'edge' ],
+  [ 'edge2', 'draft->review_design', 'edge' ],
+  [ 'edge3', 'review_design->print_queue', 'edge incoming' ],
+  [ 'edge4', 'print_queue->review_design', 'edge outgoing' ],
+  [ 'edge5', 'print_queue->install', 'edge incoming' ],
+  [ 'edge7', 'review_access->install', 'edge' ],
+  [ 'edge8', 'install->open', 'edge' ],
+  [ 'edge9', 'open->archive', 'edge' ]
+]
+saved { z: 1.2566000043078622, x: 403.00000000000006, y: 96 }
+390  review_access 126%
+link reload OK
+320  review_design 102%
+file transfer OK
+json and SVG OK
+audit {"viewport":{"width":1280,"height":800},"observed":{"textNodes":52,"controls":36},"targets":{"minTextPx":12,"targetPx":24},"findings":[{"rule":"target-size","selector":"#raw > input:nth-of-type(1)","width":16,"height":16,"targetPx":24},{"rule":"targe
+/home/nvidia/ping/productive-ui/node_modules/@axe-core/playwright/dist/index.js:271
+      throw new Error(
+            ^
+
+Error: Please use browser.newContext()
+ Please check out https://github.com/dequelabs/axe-core-npm/blob/develop/packages/playwright/error-handling.md
+    at AxeBuilder.analyze (/home/nvidia/ping/productive-ui/node_modules/@axe-core/playwright/dist/index.js:271:13)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r18/output/test.cjs:18:111
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r18/output/walk.cjs:13:3) {
+  [cause]: Error: Please use browser.newContext()
+      at _BrowserContext.newPage (/home/nvidia/ping/productive-ui/node_modules/playwright-core/lib/coreBundle.js:64528:17)
+      at AxeBuilder.finishRun (/home/nvidia/ping/productive-ui/node_modules/@axe-core/playwright/dist/index.js:368:37)
+      at AxeBuilder.analyze (/home/nvidia/ping/productive-ui/node_modules/@axe-core/playwright/dist/index.js:269:25)
+      at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r18/output/test.cjs:18:111
+      at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-second/runs/r18/output/walk.cjs:13:3)
+}
+
+Node.js v24.15.0

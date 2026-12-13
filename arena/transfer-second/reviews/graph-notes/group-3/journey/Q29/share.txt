@@ -1,0 +1,103 @@
+- banner:
+  - text: Graphviz Online
+  - button "Toggle editor" [pressed]: Editor
+  - text: Engine
+  - combobox "Engine":
+    - option "circo"
+    - option "dot" [selected]
+    - option "fdp"
+    - option "nop"
+    - option "nop2"
+    - option "neato"
+    - option "sfdp"
+    - option "twopi"
+    - option "osage"
+    - option "patchwork"
+  - text: Format
+  - combobox "Format":
+    - option "svg" [selected]
+    - option "png"
+    - option "json"
+    - option "xdot"
+    - option "plain"
+    - option "ps"
+  - checkbox "Show raw output"
+  - text: Raw
+  - button "Open file": Open
+  - link "Download graph":
+    - /url: blob:http://127.0.0.1:39995/46a681fa-729b-4935-8cdf-9a7fb9637d77
+    - text: Download
+  - button "Share"
+  - link "GitHub":
+    - /url: https://github.com/dreampuf/GraphvizOnline
+- main:
+  - region "DOT editor":
+    - strong: ‹/›
+    - text: exhibit.dot
+    - status: 8 nodes · 9 edges
+    - textbox
+    - text: "digraph exhibit { graph [rankdir=LR] // 保 留 展 覽 交 接 註 記 · preserve me intake [label=\"Intake\"] draft [label=\"Draft\"] subgraph cluster_design { label=\"Design\" review_design [label=\"Copy review\"] print_queue [label=\"Print queue\"] } subgraph cluster_access { label=\"Access\" review_access [label=\"Review\"] } install [label=\"Install\"] open [label=\"Open\"] archive [label=\"Archive\"] intake -> draft draft -> review_design review_design -> print_queue print_queue -> review_design [label=\"revise\"] print_queue -> install intake -> review_access review_access -> install install -> open open -> archive }"
+  - region "Graph":
+    - img:
+      - text: Design Access
+      - button "Intake · intake": Intake
+      - button "Draft · draft": Draft
+      - button "Review · review_access": Review
+      - button "Copy review · review_design" [pressed]: Copy review
+      - button "Print queue · print_queue": Print queue
+      - text: revise
+      - button "Install · install": Install
+      - button "Open · open": Open
+      - button "Archive · archive": Archive
+    - button "Center selected node"
+    - button "Zoom out"
+    - button "Fit graph"
+    - button "Zoom in"
+    - button "Previous node"
+    - button "Next node" [disabled]
+    - combobox "Select node":
+      - option "Select a node"
+      - option "Intake · intake"
+      - option "Draft · draft"
+      - option "Copy review · review_design" [selected]
+      - option "Print queue · print_queue"
+      - option "Review · review_access"
+      - option "Install · install"
+      - option "Open · open"
+      - option "Archive · archive"
+    - checkbox "All steps"
+    - text: All steps
+    - button "Notes 2"
+    - button "Clear selection"
+    - button "Incoming 2"
+    - button "Draft draft":
+      - text: Draft
+      - code: draft
+    - button "Print queue revise print_queue":
+      - text: Print queue
+      - emphasis: revise
+      - code: print_queue
+    - button "Outgoing 1"
+    - button "Print queue print_queue":
+      - text: Print queue
+      - code: print_queue
+    - text: Note
+    - code: review_design
+    - status: Saved
+    - button "Delete note"
+    - textbox "Node note":
+      - /placeholder: Add a note…
+      - text: 繁中：記得第二輪。 Keep the print proof with the draft.
+- dialog "Share workspace":
+  - heading "Share workspace" [level=2]
+  - button "Close share"
+  - paragraph: exhibit.dot · 2 notes · review_design
+  - checkbox "Include notes and reading position" [checked]
+  - text: Include notes and reading position
+  - textbox "Share URL": http://127.0.0.1:39995/Q29/index.html?engine=dot&format=svg#workspace=N4IgbgpgTgzglgewHYgFwEYA0IAmCAuaucA5lAIYAOAFgAQQAe1cARnPrcADpK21lU6AbQpIA1jjhQAvABkASgF0efAPSragXflAmq6BVHUC9kYBK5QKXGgbijAGFG0A7bUpQIMaJFoBbCCtpwk+cmIi0hABtyFghA6S4QAElvX3cQZV5aHAoAMw4gkLCIkAARNPxIxL4YAFcWARpaAGNA0ph8aAB9HAdSXm4kvmDQ8MjctpIkSI8+ezA4CAB3FsHeTN6cgGEESgBPWnHJqaLR2ygvfCaAR1KIM4Ce7MiABQPvWlPz+OLaAF8PMoqKKtr6xqgTXI1WqDhgnD2Vz6IAAgiCwSMupsIBNpkD4TBwQtriB5Cjtrskh8kl4GuRAoFLlloTEyRTCXxVhB5lCcgB5SjMhm0chQarMZzY6EwvkCl48DyHOK0AC0AD5kgUPClyOlZQqtmjWvAhh5NTNte11ftDiczmcPHZTU8LvLkaiDXMqYtIltHNyrd4zc9jaSfPSSbE-Mb9ejQZi9fi0cDw+C7X7yYFJUg6ZS7UzhkkM8befy4JAeMSQNgkAQHGhQKHDUMiIBBP0AtHKALH-zIB0-UANN6AGLlAFTxgCAGHgAaQgEEotHw1H8no4dgQCFStCm7DoY-8KvSADpiyBQzGwUQ4bH7dtULRAhByM5l8jyJIkCRNghSo0aqfeWueDpAGfKgAA5QCy8oAA6MAUADABC3QBMhVMHsQDebBHFPapGhwIgqzmTdJHsODEBQVAQBYAhqE3RMAGVGkoGA0FSclHGwZkSC8CAiDwQhsFSBAoBcchCCwmAwBITcKCmMiKIgbAHQrEAAC8ZxcNAACY12kgBWbAGDQAAWAAGWSAE5tM0gB2aSAGYADZtIM3SjN07A1jQTT5LXHTTOk9AAA4DPQIyVIMqCQAgSR8BY0TqlKWAAtQSsEH41BpOc7BqgQOoXEwtTvJgaooHiwIABVVjQGV0Gk2KMqoRwENQcjAkokAFxwMc0CQUoKW8-AKDgQI0CELco0dHUUGwSdvTOXiutmHrN36m06OwJDRqm4ad0xIaHRG9oEj6hB4HwDC0CMt4gA
+  - button "Copy link"
+  - link "Workspace (.json)":
+    - /url: blob:http://127.0.0.1:39995/256a470c-cbb7-4192-b859-0495d7ef0522
+  - link "DOT file":
+    - /url: blob:http://127.0.0.1:39995/ca45044b-b3b1-4fc6-97ea-ef03eb1a24c8
+  - text: Open the JSON file with Open on another device.
