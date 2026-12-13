@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-13T06:27:40Z",
+  "endedAt": "2026-12-13T06:42:21Z",
+  "observedWorkingSeconds": 881,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "原版操作通過。320×568 匯入晚班範例後備註頂端為 561.8px，儲存鍵在 653.8–691.8px，需捲動。保留 output/original-import-320.png。",
+    "首次手機排版的房間格未填滿寬度，見 output/first-320-example.png。已修正，最終 output/delivery-320-example.png 在捲動量 0 顯示 3F 交誼廳、待檢、兩行備註及儲存鍵，儲存鍵在 514–560px。",
+    "桌機 1366×768 和手機 390×844 初始 14 間同屏。雙樓層同名交誼廳、樓層與狀態複合篩選、篩選外選房、空清單、保留選房與復原均通過。",
+    "實際觸發三次下載，舊版檔匯入手機、新版檔回到舊版復原、桌機篩選外選房交給另一手機皆通過。完整 JSON 逐欄比對，含未顯示房間、順序、目前篩選、選房、undo、前後空格、Unicode 與換行。見 output/final-walk.log 及 output/final-*.json。",
+    "離線開啟本機檔、重載、原版裝置紀錄升級、無變更儲存、寫入失敗保留輸入及重試、格式錯誤保留舊紀錄皆通過。空選取、CRLF、字串房號見 output/continuation.log。",
+    "儲存並前進、篩選後循環選房、37 筆三個同名空間、320×480 至 1440×900、鍵盤與原生文字復原測試通過。首次模擬 320×302 鍵盤視窗時儲存鍵落在下方，見 output/edges1-keyboard.png。修正後儲存鍵在 248–294px，見 output/edges2.log 及 output/edges2-keyboard.png。使用無頭 Chromium 模擬手機與鍵盤縮小視窗。",
+    "首輪 axe 回報房間按鈕可及名稱缺失可見狀態，見 output/audit-first.log。修正後 320、390、1366 的初始與匯入畫面均為 auditInterface 0 findings、axe 0 violations。200% 文字根字級放大及固定兩種模式無橫向頁面溢位，手機需垂直捲動。見 output/delivery-audit.log。"
+  ],
+  "interventions": []
+}
