@@ -1,0 +1,47 @@
+const {run,file,download}=require('./common.cjs')
+run(async({page,assert,fs})=>{
+ const dir='output/handoff/'
+ fs.mkdirSync(dir,{recursive:true})
+ const input='output/desktop/transfer.json'
+ const source=JSON.parse(fs.readFileSync(input,'utf8'))
+ async function receive(path, phone=false){
+  const p=phone?await page(320,440,true):await page()
+  const method=phone?'tap':'click'
+  await p.locator('#versions-button')[method]()
+  await file(p,'#import-json',path,method)
+  await p.locator('#accept-transfer')[method]()
+  await p.locator('#versions').waitFor({state:'hidden'})
+  return p
+ }
+ const a=await receive(input,true)
+ await a.locator('#savebutton').tap()
+ assert.deepEqual(JSON.parse(await download(a,'#download-json',dir+'a.json','tap')),source)
+ await a.locator(".CodeMirror-lines").tap()
+ await a.keyboard.press('Control+End')
+ const change='Handoff 甲乙  '
+ await a.keyboard.insertText(change)
+ await a.waitForTimeout(160)
+ await a.locator('#versions-button').tap()
+ await a.locator('#version-name').tap()
+ await a.keyboard.insertText('Approved')
+ await a.locator('.name-row button').tap()
+ await a.locator('#versions').waitFor({state:'hidden'})
+ await a.locator('#savebutton').tap()
+ const next=JSON.parse(await download(a,'#download-json',dir+'next.json','tap'))
+ assert.equal(next.draft,source.draft+change)
+ assert.deepEqual(next.versions.slice(0,2),source.versions)
+ assert.equal(next.versions[2].text,next.draft)
+ assert.equal(next.versions[2].name,'Approved')
+ await a.context().close()
+ const b=await receive(dir+'next.json')
+ await b.locator('#versions-button').click()
+ await b.screenshot({path:dir+'new-browser.png'})
+ assert.deepEqual(JSON.parse(await download(b,'#export-json',dir+'b.json')),next)
+ await b.locator('.version-row').last().click()
+ await b.locator('#restore').click()
+ await b.waitForFunction(()=>document.title==='North Quay release')
+ await b.keyboard.press('Control+z')
+ await b.locator('#savebutton').click()
+ assert.equal(await download(b,'#saveas-markdown',dir+'after-undo.md'),next.draft)
+ console.log('PASS empty phone → edit → re-export → fresh desktop → restore → native Undo')
+})
