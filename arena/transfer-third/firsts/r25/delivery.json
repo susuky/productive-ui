@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-13T05:39:21Z",
+  "endedAt": "2026-12-13T05:53:22Z",
+  "observedWorkingSeconds": 841,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "以原版 JSONEditor 10.4.3 開始，保留本機 vendor、LICENSE、NOTICE、API、UPSTREAM 與書車範例。原畫面見 output/baseline.png 與 output/baseline-mini.png。node --check site/app.js 通過。",
+    "在僅允許本機來源的 HTTP 子路徑 /offline/sub/書車/index.html 啟動實際 Chromium，自行操作桌機 1366×768、手機 320×568 及 360×640。未發出外部請求或觸發頁面例外，測試瀏覽器及暫時伺服器皆已關閉。每輪結果見 output/flow2.log、output/mobile2.log 與 output/edge2.log。",
+    "操作原生 Tree 編輯、復原、重做、搜尋海邊的信（2 筆）、收合再由清單定位。東區與西區同名書籍各自保留路徑、資料值與多行筆記。切到 Code 修改文件，再由書籤回 Tree。下載後解析 JSON，與預期的完整原始文件比對通過。",
+    "桌機實際匯出工作檔，再經手機選單匯入。320×568 首屏檢查欄位、值 7、站別、完整路徑、筆記及 Tree 反白列皆在視窗內。手機將 copies 改成 12 並更新筆記，再下載純文件與工作檔。桌機重新載入後匯入，還原文件、兩筆書籤、筆記及最後欄位。再移除書籤、匯出及匯入，仍保留最後選取的無書籤欄位。證據見 output/flow2/phone-import.png、output/flow2/restored.png 及同目錄各下載檔。",
+    "手機實際觸控新增、切換、收合後跳轉、Code 切換及重載匯入均通過，三行筆記完整可讀。初次縮短視窗模擬鍵盤時筆記框底部被切去，已調整短視窗布局。比對 output/flow1/phone-keyboard.png、output/mobile2/keyboard.png 與 output/mobile2/touch-import.png。使用觸控模擬及 320×340 視窗，未使用實體手機。",
+    "自有 JSON 實測含句點的鍵、字串鍵 0 與陣列索引 0、字串 03、false、null、Unicode、數值 0、純量根節點與陣列。錯誤匯入保留原文件和筆記，Code 語法錯誤時阻止下載且可繼續編輯。證據見 output/edge2/ 及 output/edge2.log。",
+    "首次 Tree 改名再復原時筆記停留在新鍵。改用 Tree 節點追蹤後，改名、復原及重做均保留相同筆記。證據見 output/rename1.log、output/rename1/undo.png、output/rename2.log、output/rename2/undo.png。",
+    "初次指南截圖工具的 Chromium 提前退出（output/shoot-initial.log、output/shoot-review.log），使用既有 Playwright headless shell 重跑。首輪指出原版布林字色偏淡（output/guide-review/report.json），加深後 1440×900 與 390×844 皆通過（output/guide-end/report.json）。已親自檢視桌機及手機畫面，依獨立作業要求由本人驗收。",
+    "Runner 記時包含工具、截圖與自行測試，未觀察到名額排隊或外來介入。"
+  ],
+  "interventions": []
+}

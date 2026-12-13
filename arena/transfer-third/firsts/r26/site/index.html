@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6ed">
+<title>週末備餐</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./art.js"></script>
+<script defer src="./examples.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<h1 id="brand">週末備餐</h1>
+<div class="tools">
+<span id="saved"></span>
+<button data-act="open" class="wide" data-icon="folder">開啟工作檔</button>
+<button data-act="backup" class="wide secondary" data-icon="download">下載工作檔</button>
+<button data-act="files" class="narrow secondary" data-icon="folder" aria-haspopup="dialog">工作檔</button>
+</div>
+</div></header>
+<main class="wrap">
+<div id="warning" role="alert" hidden></div>
+<section aria-labelledby="menu-title" id="menu">
+<div class="heading">
+<h2 id="menu-title"></h2>
+<div class="actions">
+<button data-act="import" data-icon="upload" id="import">匯入食譜</button>
+<button data-act="library" data-icon="plus" id="library" class="primary" aria-haspopup="dialog">選菜</button>
+</div>
+</div>
+<div id="undo" hidden></div>
+<div id="planner"></div>
+</section>
+<section id="receipt" aria-labelledby="list-title">
+<div class="heading">
+<h2 id="list-title">購物清單</h2>
+<button class="primary" data-act="csv" data-icon="download" id="csv" aria-label="下載 CSV 購物清單">下載 CSV</button>
+</div>
+<div id="shopping"></div>
+</section>
+</main>
+<dialog id="sheet" aria-labelledby="dialog-title">
+<div class="heading"><h2 id="dialog-title"></h2>
+<button data-act="close" data-icon="close" aria-label="關閉"></button></div>
+<div id="dialog-content"></div>
+</dialog>
+<input hidden type="file" accept=".json,application/json" id="recipe-file" aria-label="匯入食譜 JSON" multiple>
+<input hidden type="file" accept=".json,application/json" id="work-file" aria-label="開啟工作檔 JSON">
+<div id="announce" role="status" class="sr"></div>
+</body>
+</html>

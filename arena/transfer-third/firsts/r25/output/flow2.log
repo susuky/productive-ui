@@ -1,0 +1,72 @@
+Tree edit {
+  field: 'copies',
+  value: '8',
+  path: '$.branches[0].stops[0].books[0].copies',
+  note: '東區先留三本，請貼「預約」。',
+  count: '1',
+  context: '東區 › 活動中心 › 海邊的信',
+  selected: '\t\n\t\n\t\ncopies\n\t:\t\n8',
+  body: [ 1366, 1366 ],
+  editor: 713
+}
+PASS Tree undo/redo
+search 2 results
+PASS collapsed jump
+DOWNLOAD output/flow2/code-bookmobile.json
+PASS Code latest raw only
+DOWNLOAD output/flow2/desk-bookmobile.work.json
+first phone view {
+  field: 'copies',
+  value: '7',
+  path: '$.branches[1].stops[1].books[1].copies',
+  note: '西區週三補 2 本\n櫃位 08',
+  count: '2',
+  context: '西區 › 活動中心 › 海邊的信',
+  selected: '\t\n\t\n\t\ncopies\n\t:\t\n7',
+  body: [ 320, 320 ],
+  editor: 323
+}
+visible [
+  [
+    '#field',   9,
+    96,         69.484375,
+    120.296875, 60.484375,
+    24.296875
+  ],
+  [
+    '#value',   81.484375,
+    96,         91.578125,
+    120.296875, 10.09375,
+    24.296875
+  ],
+  [ '#context', 9, 122.296875, 311, 143.296875, 302, 21 ],
+  [ '#path', 9, 145.296875, 311, 164.140625, 302, 18.84375 ],
+  [ '#note', 43, 172.140625, 311, 234.140625, 268, 62 ],
+  [
+    'tr[data-current] .jsoneditor-value',
+    198.890625,
+    442.140625,
+    236.890625,
+    464.140625,
+    38,
+    22
+  ]
+]
+phone edit {
+  field: 'copies',
+  value: '12',
+  path: '$.branches[1].stops[1].books[1].copies',
+  note: '西區週三補 2 本\n櫃位 08',
+  count: '2',
+  context: '西區 › 活動中心 › 海邊的信',
+  selected: '\t\n\t\n\t\ncopies\n\t:\t\n12',
+  body: [ 320, 320 ],
+  editor: 323
+}
+DOWNLOAD output/flow2/phone-bookmobile.json
+DOWNLOAD output/flow2/phone-bookmobile.work.json
+PASS phone value/note edits and both downloads
+DOWNLOAD output/flow2/reduced-bookmobile.work.json
+PASS desktop restore, remove, keep unbookmarked selected path
+PASS flow2
+browser/server stopped

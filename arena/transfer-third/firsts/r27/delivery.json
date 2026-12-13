@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-13T05:49:37Z",
+  "endedAt": "2026-12-13T06:04:19Z",
+  "observedWorkingSeconds": 882.608,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "原版與新版以同一份晚班檔實測。320 × 568 匯入後，儲存鍵上緣從 653.78 px 移到 512 px，房名、樓層、待檢、兩行備註和換房鍵全部在首屏。320 × 480 亦通過。",
+    "output/final.txt 與 output/final-log.json 實測 30 項記錄通過。從舊版下載 JSON，在手機匯入，離線修改，下載後回到舊版復原，再由新版桌機接手。核對 14 筆完整內容、未顯示房間、篩選、選房、復原、Unicode、空白與換行。另實測舊版 localStorage 直接開啟及 89 筆清冊往返。",
+    "桌機鍵盤選房、改狀態、兩層交誼廳、上一次復原、未改動時儲存、空結果、篩選外選房、捨棄或保留修改、寫入失敗重試全部通過。",
+    "Chromium 在 HTTP 子路徑 /hotel/inspection/site/ 運作。離線瀏覽器直接開啟 site/index.html，匯入、編輯、儲存、重開及原生下載通過。測試結束時已關閉伺服器和瀏覽器。",
+    "output/final-edges.json 共 13 組尺寸 52 個狀態，無頁面溢位或儲存鍵位移。縮小至 320 × 298 模擬鍵盤可視區，仍可儲存。已檢視桌機、手機及放大畫面。",
+    "初版 axe 名稱與可見文字有差異，放大時房格過窄。修正後 output/final-audit.json 共 13 次 rendered audit 零發現、7 次 axe 零違規，320 與 1366 px 兩種 200% 文字測試均完整且無水平溢位。"
+  ],
+  "interventions": []
+}

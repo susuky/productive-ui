@@ -9,6 +9,24 @@ public = Path(__file__).resolve().parent
 protocol = json.loads((public / "protocol.json").read_text())
 
 
+def portable_review_scripts(review):
+    """Adapt recorded machine paths only in a fresh replay copy."""
+    replacements = {
+        "require('/home/nvidia/ping/productive-ui/node_modules/playwright')": "require('playwright')",
+        "executablePath:'/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'": "executablePath:process.env.CHROMIUM_PATH||undefined",
+    }
+    adapted = []
+    for script in sorted(review.rglob("*.cjs")):
+        original = script.read_text()
+        updated = original
+        for before, after in replacements.items():
+            updated = updated.replace(before, after)
+        if updated != original:
+            script.write_text(updated)
+            adapted.append(str(script.relative_to(review)))
+    return adapted
+
+
 def stage(task, dest, mapping):
     source = public / "inputs" / task
     dest.mkdir(parents=True, exist_ok=True)
@@ -49,6 +67,8 @@ if __name__ == "__main__":
     observations = public / "reviews" / args.task
     if observations.is_dir():
         shutil.copytree(observations, args.output / "review")
+        for adapted in portable_review_scripts(args.output / "review"):
+            print("Replay path adapted:", adapted)
     stage(args.task, args.output, mapping)
     judging = public / "judging" / args.task
     if judging.is_dir():
