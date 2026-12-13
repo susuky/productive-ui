@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-13T10:17:40Z",
+  "endedAt": "2026-12-13T10:32:18Z",
+  "observedWorkingSeconds": 878,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "通過 node --check site/app.js。原有 Leaflet 1.9.4、兩個 SVG 底圖、相依資產及授權均放在 site/。",
+    "通過 output/round.cjs。以本機 HTTP 子路徑 /local/venue/ 實際操作。範例六筆匯入、儲存、重載、JSON 匯出與樣本逐欄相等，選取 stand-b，視角 [425.375,355.625]、1、平面圖。",
+    "通過相鄰 A-12 圖釘分別選取、刪除、復原。清單編輯兩個同名入口、精確小數、多行、引號、Unicode、完成切換。復原前後識別碼、順序及鄰點資料均一致。",
+    "通過切換分區圖、縮放、方向鍵、拖曳與全館操作。全新瀏覽器環境匯入實際下載的交接檔並重新載入，完整還原地圖狀態和記錄，接續新增第七點。重複識別碼匯入失敗、取消替換、越界輸入均保留原資料。",
+    "通過 output/check_csv.py。實際下載的 CSV 經標準 CSV 解析器讀取，六欄及所有行逐項比對交接 JSON，包含逗號、換行、雙引號和表情符號。",
+    "通過 output/touch.cjs。390 × 844 模擬觸控選址、移位、編輯長備註、刪除復原、交接與匯出。檢查 470 像素高度和 320、360、768、844 像素寬度。修正短視窗座標列及圖釘遮擋後重測通過。",
+    "通過 output/screens.cjs 與 output/check/report.json 的 1440 × 900、390 × 844 畫面檢查。無頁面或主控台錯誤、橫向溢出、圖片載入失敗或站外請求。已自行檢視截圖，依隔離要求未獨立評審。"
+  ],
+  "interventions": [],
+  "observedQueueSeconds": 0,
+  "queueNote": "一次 read_process 回報 queued 時觸控測試仍在執行，期間並行完成其他檢查，無單獨等待排隊的工作中斷。"
+}
