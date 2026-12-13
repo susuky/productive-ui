@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-13T17:02:02Z",
+  "endedAt": "2026-12-13T17:16:01Z",
+  "observedWorkingSeconds": 839,
+  "observedQueueSeconds": 0,
+  "timingNotes": "Two individual runner responses reported queued. No separate measured queue durations were provided, so all elapsed time is counted as working time.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS node --check site/log.js.",
+    "PASS Chromium via Playwright on a nested HTTP path with local assets. 11 scenario groups in output/check2.log, 4 in output/final.log, plus direct offline file use in output/offline-fixed.log. The test harness closed its browsers and loopback server.",
+    "PASS original data, unsorted saved log with same-name meters, empty meters and empty book, 0.001 kWh deltas, one-minute and multi-day gaps, property clock across DST, high and low rates, drops, flat totals and first readings.",
+    "PASS add, insert, move between meters, reorder, correct totals and notes, delete, cancel, undo, duplicate minute and ID rejection, invalid totals, new meter and reload. Neighboring differences update after changes.",
+    "PASS Save JSON of entire log, six-column CSV while filtered including quotes, commas, Unicode and line breaks, invalid import, confirmed and cancelled replacement, undo after replacement.",
+    "PASS keyboard chart navigation, filter, edit, Escape, focus after save and undo. Touch at 390 and 320 CSS pixels including file menus, picker, download, review, endpoints, edits, 25 readings within the same hour and chart navigation.",
+    "PASS screenshot review at 1376, 768, 390 and 320 CSS pixels. No page-wide horizontal overflow in tested views. Screenshots and scripts are in output/.",
+    "PASS Chromium offline file URL edit and reload using the original meter-log-v1 storage schema and a multiline Unicode note."
+  ],
+  "decisions": [
+    "The daily chart normalizes by property-clock minutes. The median uses positive rates on the selected meter. High and low flags use 2x and 0.5x the median from three positive intervals onward. Drops are flagged at any sample size. Flat readings remain valid.",
+    "The existing JSON and six CSV columns are preserved. Interval values are computed on display. Long meter names use up to two lines in the phone heading and are available in the selector."
+  ],
+  "failures": [
+    "An authoring call had a quoting syntax error, and a combined write was rejected as INVALID_ARGUMENT. Both were corrected with separate writes.",
+    "Initial visual checks exposed a clipped meter heading, a 0.6335 daily rate displayed as 0.633, and a shrinking Add reading button with a long name. Fixed and rechecked. Earlier captures include output/studio-320.png and output/initial-long-name-320.png.",
+    "The first direct-file assertion expected a space where Chromium returned a line break between 7.905 and kWh. The original failure remains in output/offline.log. The whitespace-normalized assertion and remaining checks passed in output/offline-fixed.log."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": []
+}
