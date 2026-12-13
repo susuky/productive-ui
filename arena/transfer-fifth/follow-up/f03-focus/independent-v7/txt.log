@@ -1,0 +1,23 @@
+locator.tap: Error: strict mode violation: locator('#label') resolved to 32 elements:
+    1) <text x="30" y="107" id="label" fill="#202645" font-size="20" font-family="sans-serif">茶 Oak</text> aka getByText('茶 Oak')
+    2) <label id="label" for="color" title="Pick a Fill Paint and Opacity"></label> aka getByTitle('Pick a Fill Paint and Opacity')
+    3) <label id="label" for="color" title="Pick a Stroke Paint and Opacity"></label> aka getByTitle('Pick a Stroke Paint and')
+    4) <span id="label"></span> aka getByTitle('Change stroke width by 1,').locator('#label')
+    5) <span id="label">id</span> aka getByText('id', { exact: true })
+    6) <span id="label">class</span> aka getByText('class')
+    7) <span id="label">x</span> aka getByTitle('properties.pos_x').locator('span')
+    8) <span id="label">y</span> aka locator('#selected_y').getByText('y')
+    9) <span id="label">w</span> aka locator('#rect_width').getByText('w')
+    10) <span id="label">h</span> aka locator('#rect_height').getByText('h')
+    ...
+
+Call log:
+[2m  - waiting for locator('#label')[22m
+
+    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:42:30)
+    at eval (<anonymous>:1:48)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v7/inspect.cjs:10:5 {
+  log: [ "  - waiting for locator('#label')" ]
+}
+error { undo: 1, redo: 0, nextUndo: 'Change Source' } [] [ '', undefined, [ '茶 Oak' ], '茶 Oak Palettes  jade.svg' ]
+errors []

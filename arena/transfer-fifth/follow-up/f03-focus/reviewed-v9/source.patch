@@ -1,0 +1,346 @@
+--- a/packages/svgcanvas/core/event.js
++++ b/packages/svgcanvas/core/event.js
+@@ -1355,6 +1355,12 @@
+       })
+       break
+     case 'text':
++      if (mouseTarget.localName === 'text') {
++        svgCanvas.selectOnly([mouseTarget])
++        svgCanvas.textActions.select(mouseTarget, pt.x, pt.y)
++        svgCanvas.setStarted(false)
++        break
++      }
+       svgCanvas.setStarted(true)
+       /* const newText = */ svgCanvas.addSVGElementsFromJson({
+         element: 'text',
+--- a/packages/svgcanvas/core/history.js
++++ b/packages/svgcanvas/core/history.js
+@@ -187,6 +187,10 @@
+  * @implements {module:history.HistoryCommand}
+ */
+ export class MoveElementCommand extends Command {
++  type () {
++    return 'MoveElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The DOM element that was moved
+   * @param {Element} oldNextSibling - The element's next sibling before it was moved
+@@ -241,6 +245,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class InsertElementCommand extends Command {
++  type () {
++    return 'InsertElementCommand'
++  }
++
+   /**
+    * @param {Element} elem - The newly added DOM element
+    * @param {string} text - An optional string visible to user related to this change
+@@ -288,6 +296,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class RemoveElementCommand extends Command {
++  type () {
++    return 'RemoveElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The removed DOM element
+   * @param {Node} oldNextSibling - The DOM element's nextSibling when it was in the DOM
+@@ -345,6 +357,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class ChangeElementCommand extends Command {
++  type () {
++    return 'ChangeElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The DOM element that was changed
+   * @param {module:history.CommandAttributes} attrs - Attributes to be changed with the values they had *before* the change
+@@ -448,6 +464,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class BatchCommand extends Command {
++  type () {
++    return 'BatchCommand'
++  }
++
+   /**
+   * @param {string} [text] - An optional string visible to user related to this change
+   */
+@@ -638,7 +658,7 @@
+       const elem = elems[i]
+       if (!elem) { continue }
+       elements[i] = elem
+-      oldValues[i] = elem.getAttribute(attrName)
++      oldValues[i] = attrName === '#text' ? elem.textContent : elem.getAttribute(attrName)
+     }
+     this.undoableChangeStack[p] = {
+       attrName,
+@@ -664,7 +684,8 @@
+       if (!elem) { continue }
+       const changes = {}
+       changes[attrName] = changeset.oldValues[i]
+-      if (changes[attrName] !== elem.getAttribute(attrName)) {
++      const value = attrName === '#text' ? elem.textContent : elem.getAttribute(attrName)
++      if (changes[attrName] !== value) {
+         batchCmd.addSubCommand(new ChangeElementCommand(elem, changes, attrName))
+       }
+     }
+--- a/packages/svgcanvas/core/selected-elem.js
++++ b/packages/svgcanvas/core/selected-elem.js
+@@ -1442,5 +1442,5 @@
+     }
+   }
+   svgCanvas.selectOnly([elem], true)
+-  svgCanvas.call('selected', selectedElements)
+-}
++  svgCanvas.call('selected', svgCanvas.getSelectedElements())
++}
+--- a/packages/svgcanvas/core/svg-exec.js
++++ b/packages/svgcanvas/core/svg-exec.js
+@@ -416,6 +416,14 @@
+     svgCanvas.prepareSvg(newDoc)
+ 
+     const batchCmd = new BatchCommand('Change Source')
++    batchCmd.documentStates = {
++      before: {
++        drawing: svgCanvas.getCurrentDrawing(),
++        width: svgCanvas.contentW,
++        height: svgCanvas.contentH,
++        zoom: svgCanvas.getZoom()
++      }
++    }
+ 
+     // remove old svg document
+     const { nextSibling } = svgCanvas.getSvgContent()
+@@ -628,6 +636,12 @@
+ 
+     // reset zoom
+     svgCanvas.setZoom(1)
++    batchCmd.documentStates.after = {
++      drawing: svgCanvas.getCurrentDrawing(),
++      width: svgCanvas.contentW,
++      height: svgCanvas.contentH,
++      zoom: svgCanvas.getZoom()
++    }
+ 
+     svgCanvas.clearSelection()
+     pathModule.clearData()
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -49,6 +49,16 @@
+       } else if (eventType === EventTypes.AFTER_APPLY || eventType === EventTypes.AFTER_UNAPPLY) {
+         const cmdType = cmd.type()
+         const isApply = (eventType === EventTypes.AFTER_APPLY)
++        if (cmdType === 'BatchCommand' && cmd.documentStates) {
++          const state = cmd.documentStates[isApply ? 'after' : 'before']
++          svgCanvas.current_drawing_ = state.drawing
++          svgCanvas.setSvgContent(state.drawing.getSvgElem())
++          svgCanvas.contentW = state.width
++          svgCanvas.contentH = state.height
++          svgCanvas.setZoom(state.zoom)
++          svgCanvas.setUseData(svgCanvas.getSvgContent())
++          svgCanvas.call('sourcechanged', [svgCanvas.getSvgContent()])
++        }
+         if (cmdType === 'ChangeElementCommand' && cmd.elem === svgCanvas.getSvgContent()) {
+           const values = isApply ? cmd.newValues : cmd.oldValues
+           if (values.width !== null && values.width !== undefined && values.width !== '') {
+@@ -101,21 +111,16 @@
+             svgCanvas.setBlurOffsets(cmd.elem.parentNode, values.stdDeviation)
+           }
+           if (cmd.elem.tagName === 'text') {
+-            const [dx, dy] = [cmd.newValues.x - cmd.oldValues.x,
+-              cmd.newValues.y - cmd.oldValues.y]
+-
+-            const tspans = cmd.elem.children
+-
+-            for (let i = 0; i < tspans.length; i++) {
+-              let x = Number(tspans[i].getAttribute('x'))
+-              let y = Number(tspans[i].getAttribute('y'))
+-
+-              const unapply = (eventType === EventTypes.AFTER_UNAPPLY)
+-              x = unapply ? x - dx : x + dx
+-              y = unapply ? y - dy : y + dy
+-
+-              tspans[i].setAttribute('x', x)
+-              tspans[i].setAttribute('y', y)
++            const dx = 'x' in cmd.newValues ? cmd.newValues.x - cmd.oldValues.x : 0
++            const dy = 'y' in cmd.newValues ? cmd.newValues.y - cmd.oldValues.y : 0
++            const direction = isApply ? 1 : -1
++            for (const tspan of cmd.elem.children) {
++              if (dx && tspan.hasAttribute('x')) {
++                tspan.setAttribute('x', Number(tspan.getAttribute('x')) + direction * dx)
++              }
++              if (dy && tspan.hasAttribute('y')) {
++                tspan.setAttribute('y', Number(tspan.getAttribute('y')) + direction * dy)
++              }
+             }
+           }
+         }
+@@ -161,7 +166,8 @@
+     const elem = elems[0]
+     const oldId = elem.id
+     if (oldId !== newValue) {
+-      svgCanvas.clearSelection()
++      // Only publish the reselected element. A transient empty selection collapses the property toolbar.
++      svgCanvas.clearSelection(true)
+       elem.id = newValue
+       svgCanvas.addToSelection([elem], true)
+       svgCanvas.call('elementRenamed', { elem, oldId, newId: newValue })
+--- a/packages/svgcanvas/core/utilities.js
++++ b/packages/svgcanvas/core/utilities.js
+@@ -1430,5 +1430,4 @@
+ export const $qa = sel => [...document.querySelectorAll(sel)]
+ export const $click = (element, handler) => {
+   element.addEventListener('click', handler)
+-  element.addEventListener('touchend', handler)
+-}
++}
+--- a/src/editor/components/seInput.js
++++ b/src/editor/components/seInput.js
+@@ -185,7 +185,7 @@
+       this.value = e.target.value
+       this.dispatchEvent(this.$event)
+     })
+-    this.$input.addEventListener('keyup', (e) => {
++    this.$input.addEventListener('input', (e) => {
+       e.preventDefault()
+       this.value = e.target.value
+       this.dispatchEvent(this.$event)
+--- a/src/editor/extensions/ext-opensave/ext-opensave.js
++++ b/src/editor/extensions/ext-opensave/ext-opensave.js
+@@ -39,6 +39,21 @@
+     const { svgCanvas } = svgEditor
+     const { $id, $click } = svgCanvas
+     await loadExtensionTranslation(svgEditor)
++    const documentFiles = new WeakMap()
++    const rememberFile = () => documentFiles.set(svgCanvas.getCurrentDrawing(), {
++      handle,
++      name: svgEditor.title
++    })
++    rememberFile()
++    svgCanvas.bind('sourcechanged', () => {
++      const file = documentFiles.get(svgCanvas.getCurrentDrawing())
++      if (file) {
++        handle = file.handle
++        svgEditor.topPanel.updateTitle(file.name)
++      } else {
++        rememberFile()
++      }
++    })
+     /**
+     * @param {Event} e
+     * @returns {void}
+@@ -149,7 +164,9 @@
+       svgEditor.zoomImage()
+       svgEditor.layersPanel.populateLayers()
+       svgEditor.topPanel.updateContextPanel()
++      handle = null
+       svgEditor.topPanel.updateTitle('untitled.svg')
++      rememberFile()
+     }
+ 
+     /**
+@@ -167,11 +184,12 @@
+           mimeTypes: ['image/*']
+         })
+         const svgContent = await blob.text()
+-        svgCanvas.clear()
++        rememberFile()
+         await svgEditor.loadSvgString(svgContent)
+         svgEditor.updateCanvas(true)
+         handle = blob.handle
+         svgEditor.topPanel.updateTitle(blob.name)
++        rememberFile()
+         svgEditor.svgCanvas.runExtensions('onOpenedDocument', {
+           name: blob.name,
+           lastModified: blob.lastModified,
+@@ -244,8 +262,9 @@
+               extensions: ['.svg']
+             })
+           }
++          if (handle) svgEditor.topPanel.updateTitle(handle.name)
++          rememberFile()
+           if (!handle) return // Download completed without a native file handle.
+-          svgEditor.topPanel.updateTitle(handle.name)
+           svgCanvas.runExtensions('onSavedDocument', {
+             name: handle.name,
+             kind: handle.kind
+--- a/src/editor/panels/TopPanel.html
++++ b/src/editor/panels/TopPanel.html
+@@ -188,7 +188,7 @@
+       values="spacing::spacingAndGlyphs"></se-select>
+   </div>
+   <!-- Not visible, but still used -->
+-  <input id="text" type="text" size="35" />
++  <input id="text" type="text" size="35" tabindex="-1" />
+   <div class="container_panel">
+     <div class="tool_sep"></div>
+     <se-input id="g_title" data-attr="title" size="8" label="properties.label"></se-input>
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -403,13 +403,6 @@
+           $id('tool_length_adjust').value =
+             elem.getAttribute('lengthAdjust') ?? 0
+           $id('text').value = elem.textContent
+-          if (this.editor.svgCanvas.addedNew) {
+-            // Timeout needed for IE9
+-            setTimeout(() => {
+-              $id('text').focus()
+-              $id('text').select()
+-            }, 100)
+-          }
+           // text
+         } else if (
+           tagName === 'image' &&
+@@ -993,8 +986,18 @@
+         }
+       }
+     }
+-    $id('tool_undo').addEventListener('click', this.clickUndo.bind(this))
+-    $id('tool_redo').addEventListener('click', this.clickRedo.bind(this))
++    $id('tool_undo').addEventListener('click', event => {
++      this.clickUndo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('tool_redo').addEventListener('click', event => {
++      this.clickRedo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('workarea').addEventListener('pointerdown', () => {
++      const focused = document.activeElement
++      if (focused === $id('tool_undo') || focused === $id('tool_redo')) focused.blur()
++    })
+     $click($id('tool_clone'), this.clickClone.bind(this))
+     $click($id('tool_clone_multi'), this.clickClone.bind(this))
+     $click($id('tool_delete'), this.deleteSelected.bind(this))
+@@ -1066,6 +1069,16 @@
+     $id('image_url').addEventListener('change', evt => {
+       this.setImageURL(evt.currentTarget.value)
+     })
++
++    // A swipe may move the active field away. Reveal it when editing resumes.
++    const toolbar = $id('tools_top')
++    for (const type of ['focusin', 'keydown', 'input']) {
++      toolbar.addEventListener(type, ({ target }) => {
++        if (target.matches('se-input, se-spin-input')) {
++          target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
++        }
++      })
++    }
+ 
+     // all top panel attributes
+     ;[
+--- a/src/editor/svgedit.css
++++ b/src/editor/svgedit.css
+@@ -634,6 +634,7 @@
+     grid-template-rows: 44px 15px minmax(0, 1fr) auto 44px;
+   }
+   #tools_top {
++    scroll-padding: 0 2px 0 84px; /* 82px sticky history panel plus focus outline */
+     flex-wrap: nowrap;
+     align-items: center;
+     overflow-x: auto;

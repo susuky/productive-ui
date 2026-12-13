@@ -1,0 +1,22 @@
+const {run,screens,flow}=require('./basics.cjs')
+run(async()=>{for(const s of [screens[0],screens[2]]){
+ await flow(s,'fields',async r=>{
+  await r.shape('block77');await r.pause(350)
+  console.log(r.name,await r.p.locator('#elem_id input').count(),await r.p.locator('#elem_class input').count())
+  await r.button('#elem_id input')
+  await r.report('read-id',true,true);await r.key('End');await r.key('k');await r.report('edit-id')
+  await r.key('Tab');await r.report('read-class',true,true);await r.key('End');await r.key('q');await r.report('edit-class')
+  await r.key('Tab');await r.report('after-fields')
+  await r.button('#tool_undo');await r.report('undo-class')
+  await r.button('#tool_undo');await r.report('undo-id')
+  await r.button('#tool_redo');await r.report('redo-id')
+  await r.button('#tool_redo');await r.report('redo-class')
+ })
+ await flow(s,'words',async r=>{
+  await r.button('#tool_text');await r.point(93,66);await r.p.keyboard.type('Lily')
+  await r.report('fast',true,true)
+  await r.button('#tool_select');await r.report('commit')
+  await r.point(91,131,true);await r.report('double',true,true)
+  await r.key('Home');await r.key('ArrowRight');await r.key('k');await r.report('amend',true,true)
+ })
+}})

@@ -1,0 +1,80 @@
+--- a/packages/svgcanvas/core/event.js
++++ b/packages/svgcanvas/core/event.js
+@@ -742,13 +742,12 @@
+           }
+           // no change in position/size, so maybe we should move to pathedit
+         } else {
+-          t = evt.target
+-          if (selectedElements[0].nodeName === 'path' && !selectedElements[1]) {
++          t = svgCanvas.getMouseTarget(evt)
++          if (t.tagName === 'a' && t.childNodes.length === 1) t = t.firstChild
++          if (evt.shiftKey || svgCanvas.additiveSelection) {
++            if (tempJustSelected !== t) svgCanvas.removeFromSelection([t])
++          } else if (selectedElements[0].nodeName === 'path' && !selectedElements[1]) {
+             svgCanvas.pathActions.select(selectedElements[0])
+-            // if it was a path
+-            // else, if it was selected and this is a shift-click, remove it from selection
+-          } else if ((evt.shiftKey || svgCanvas.additiveSelection) && tempJustSelected !== t) {
+-            svgCanvas.removeFromSelection([t])
+           }
+         } // no change in mouse position
+ 
+--- a/src/editor/EditorStartup.js
++++ b/src/editor/EditorStartup.js
+@@ -305,15 +305,16 @@
+       this.svgCanvas.textActions.init()
+       this.svgCanvas.textActions.setCursor()
+     })
+-    textInput.addEventListener('keydown', (evt) => {
+-      if (composition || evt.isComposing || !(evt.ctrlKey || evt.metaKey)) return
++    document.addEventListener('keydown', (evt) => {
++      if (evt.target !== textInput && evt.target !== document.body) return
++      if (composition || evt.isComposing || evt.altKey || !(evt.ctrlKey || evt.metaKey)) return
+       const key = evt.key.toLowerCase()
+       if (key !== 'z' && key !== 'y') return
+       evt.preventDefault()
+-      evt.stopPropagation()
++      evt.stopImmediatePropagation()
+       if (key === 'y' || evt.shiftKey) this.topPanel.clickRedo()
+       else this.topPanel.clickUndo()
+-    })
++    }, true)
+ 
+     $id('link_url').addEventListener('change', (evt) => {
+       if (evt.currentTarget.value.length) {
+--- a/src/editor/components/seInput.js
++++ b/src/editor/components/seInput.js
+@@ -185,10 +185,10 @@
+       this.value = e.target.value
+       this.dispatchEvent(this.$event)
+     })
+-    this.$input.addEventListener('input', (e) => {
++    this.$input.addEventListener('keydown', (e) => {
++      if (e.key !== 'Enter') return
+       e.preventDefault()
+-      this.value = e.target.value
+-      this.dispatchEvent(this.$event)
++      this.$input.blur()
+     })
+   }
+ }
+--- a/src/editor/components/seSpinInput.js
++++ b/src/editor/components/seSpinInput.js
+@@ -124,7 +124,7 @@
+     inputRoot.addEventListener('input', (e) => {
+       if (e.target?.id !== 'input') return
+       this.manualEdit = true
+-    })
++    }, true)
+     inputRoot.addEventListener('keydown', (e) => {
+       const input = e.target
+       if (input?.id !== 'input') return
+@@ -137,7 +137,7 @@
+       } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+         this.manualEdit = false
+       }
+-    })
++    }, true)
+     inputRoot.addEventListener('blur', (e) => {
+       const input = e.target
+       if (input?.id !== 'input') return

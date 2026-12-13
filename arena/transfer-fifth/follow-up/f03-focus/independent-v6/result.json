@@ -1,0 +1,37 @@
+{
+  "revision": "toolbar-gestures-v6",
+  "scope": "REVIEW-v6.md",
+  "status": "pass",
+  "blockingRegressions": [],
+  "initialAssessment": "preliminary.md",
+  "fullReview": "review.md",
+  "replay": "bash replay.sh all",
+  "comparison": "../reviewed-v5/site",
+  "candidate": "../app/dist/editor",
+  "views": [
+    {"viewport":[1440,900],"nativeSvg":15,"line":true,"keyboardHistory":true,"nativeText":true,"namedPaletteTransferTo":320,"continuation":true},
+    {"viewport":[390,640],"nativeSvg":37,"toolbarScroll":[0,174],"swipeStart":["tool_clone"],"renameScroll":438,"inputLeftAfter550ms":247.17,"inputLeftAfterEnd":209.17,"rename":"松灣5r","line":true,"keyboardHistory":true,"nativeText":true,"namedPaletteTransferTo":1440,"continuation":true},
+    {"viewport":[320,480],"nativeSvg":37,"toolbarScroll":[0,104,208],"swipeStart":["view_grid","tool_delete"],"renameScroll":473,"inputLeftAfter550ms":212.17,"inputLeftAfterEnd":209.17,"rename":"松灣5r","line":true,"keyboardHistory":true,"nativeText":true,"namedPaletteTransferTo":1440,"continuation":true}
+  ],
+  "singleSelectionAndBothFields":404,
+  "focusedIdOrClass":120,
+  "manuallyDisplacedSamples":12,
+  "activeInputInteriorHits":81,
+  "comparisonFindings":["390 起滑複製","320 第二滑刪除","Move to top 起滑置頂","手機單點 Clone 複製兩次","滑動後改到複本或物件順序改變"],
+  "findings":[
+    {"severity":"inherited","title":"既有文字編輯後的 Undo 退回開圖前","confirmed":["v5","v6"],"evidence":"records/exercises/v6-320-existing"},
+    {"severity":"inherited","title":"單獨 Open → Undo 後空畫布仍下載原圖層","confirmed":["v5","v6"],"evidence":"records/exercises/v6-390-pure"}
+  ],
+  "runs":{"v6":47,"v5":30,"v6Exploratory":1},
+  "interrupted":{"v6":0,"v5":4},
+  "browserErrors":{"v6":0,"v5":0},
+  "screenshots":615,
+  "nativeSvg":148,
+  "nativeSvgByVersion":{"v6":89,"v5":59},
+  "namedPaletteDownloads":3,
+  "xmlParsedAndRendered":148,
+  "v6EqualToExpectedArtwork":89,
+  "v6CanvasMismatchAfterOpenUndo":8,
+  "evidence":"xml/downloads.json",
+  "firstFailures":["probes/environment.txt","probes/xml-initial.log","records/touch/v5-320-swipes","records/touch/v5-320-move_top","records/equivalent/v5-320-clean_swipe","records/equivalent/v5-320-clean_move_top"]
+}

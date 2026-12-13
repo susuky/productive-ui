@@ -1,0 +1,1446 @@
+{
+  "id": "390-candidate-click-redo",
+  "size": [
+    390,
+    640
+  ],
+  "chrome": "159.0.8154.6",
+  "mobileTouch": true,
+  "checks": [
+    {
+      "what": "empty context",
+      "ok": true,
+      "observed": "Standard"
+    },
+    {
+      "what": "cross-size import",
+      "ok": true,
+      "observed": [
+        "墨水 1440",
+        [
+          "#2368CD",
+          "#F2A527",
+          "#D33377"
+        ]
+      ]
+    },
+    {
+      "what": "two selected",
+      "ok": true,
+      "observed": [
+        "seal",
+        "tag"
+      ]
+    },
+    {
+      "what": "only two fills changed",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "what": "single history entry",
+      "ok": true,
+      "observed": [
+        {
+          "undo": 1,
+          "redo": 0,
+          "nextUndo": "Change Source"
+        },
+        {
+          "undo": 2,
+          "redo": 0,
+          "nextUndo": "Change fill"
+        }
+      ]
+    },
+    {
+      "what": "one Undo restores original fills, geometry, strokes, alpha",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "what": "one Undo in history",
+      "ok": true,
+      "observed": {
+        "undo": 1,
+        "redo": 1,
+        "nextUndo": "Change Source"
+      }
+    },
+    {
+      "what": "one Redo restores changed fill only",
+      "ok": true,
+      "observed": []
+    },
+    {
+      "what": "one Redo in history",
+      "ok": true,
+      "observed": {
+        "undo": 2,
+        "redo": 0,
+        "nextUndo": "Change fill"
+      }
+    },
+    {
+      "what": "next target is ribbon",
+      "ok": true,
+      "observed": [
+        "ribbon"
+      ]
+    },
+    {
+      "what": "arrow moves ribbon only, by 1",
+      "ok": true,
+      "observed": [
+        [
+          "",
+          "BODY",
+          false
+        ],
+        [
+          "",
+          "BODY",
+          false
+        ],
+        [
+          17,
+          104,
+          170,
+          36
+        ],
+        [
+          17,
+          104,
+          170,
+          36
+        ]
+      ]
+    },
+    {
+      "what": "move creates one history entry",
+      "ok": true,
+      "observed": {
+        "undo": 3,
+        "redo": 0,
+        "nextUndo": "position"
+      }
+    }
+  ],
+  "errors": [],
+  "downloads": [
+    {
+      "file": "after-move.svg",
+      "suggested": "tags-implicit.svg",
+      "bytes": 597
+    }
+  ],
+  "steps": [
+    {
+      "op": "start",
+      "freshContext": 1,
+      "storagePrompt": true,
+      "dimensions": [
+        390,
+        640
+      ]
+    },
+    {
+      "op": "Open SVG",
+      "src": "../../../private/svg/fixtures/tags-implicit.svg"
+    },
+    {
+      "op": "activate",
+      "selector": "#palette-toggle",
+      "opts": {}
+    },
+    {
+      "op": "observe",
+      "label": "before-import",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            16,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            129,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 1,
+        "redo": 0,
+        "nextUndo": "Change Source"
+      },
+      "focus": [
+        "palette-list",
+        "SELECT",
+        true
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "Standard",
+      "swatches": [
+        "#000000",
+        "#3F3F3F",
+        "#7F7F7F",
+        "#BFBFBF",
+        "#FFFFFF",
+        "#FF0000",
+        "#FF7F00",
+        "#FFFF00",
+        "#7FFF00",
+        "#00FF00",
+        "#00FF7F",
+        "#00FFFF",
+        "#007FFF",
+        "#0000FF",
+        "#7F00FF",
+        "#FF00FF",
+        "#FF007F",
+        "#7F0000",
+        "#7F3F00",
+        "#7F7F00",
+        "#3F7F00",
+        "#007F00",
+        "#007F3F",
+        "#007F7F",
+        "#003F7F",
+        "#00007F",
+        "#3F007F",
+        "#7F007F",
+        "#7F003F",
+        "#FFAAAA",
+        "#FFD4AA",
+        "#FFFFAA",
+        "#D4FFAA",
+        "#AAFFAA",
+        "#AAFFD4",
+        "#AAFFFF",
+        "#AAD4FF",
+        "#AAAAFF",
+        "#D4AAFF",
+        "#FFAAFF",
+        "#FFAAD4"
+      ],
+      "multi": "false",
+      "scope": "Select a shape"
+    },
+    {
+      "op": "activate",
+      "selector": "#palette-import",
+      "opts": {}
+    },
+    {
+      "op": "observe",
+      "label": "imported",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            16,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            129,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 1,
+        "redo": 0,
+        "nextUndo": "Change Source"
+      },
+      "focus": [
+        "palette-list",
+        "SELECT",
+        true
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "墨水 1440",
+      "swatches": [
+        "#2368CD",
+        "#F2A527",
+        "#D33377"
+      ],
+      "multi": "false",
+      "scope": "Select a shape"
+    },
+    {
+      "op": "activate",
+      "selector": "#palette-multi",
+      "opts": {}
+    },
+    {
+      "op": "activate",
+      "selector": "#svgcontent #tag",
+      "opts": {}
+    },
+    {
+      "op": "activate",
+      "selector": "#svgcontent #seal",
+      "opts": {}
+    },
+    {
+      "op": "activate",
+      "selector": "#palette-multi",
+      "opts": {}
+    },
+    {
+      "op": "observe",
+      "label": "selected",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [
+        "seal",
+        "tag"
+      ],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            16,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            129,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 1,
+        "redo": 0,
+        "nextUndo": "Change Source"
+      },
+      "focus": [
+        "palette-multi",
+        "BUTTON",
+        false
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "墨水 1440",
+      "swatches": [
+        "#2368CD",
+        "#F2A527",
+        "#D33377"
+      ],
+      "multi": "false",
+      "scope": "Fill · 2 selected"
+    },
+    {
+      "op": "activate",
+      "selector": "#palette-swatches button[data-color=\"#2368CD\"]",
+      "opts": {}
+    },
+    {
+      "op": "observe",
+      "label": "filled",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [
+        "seal",
+        "tag"
+      ],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            16,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            129,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 2,
+        "redo": 0,
+        "nextUndo": "Change fill"
+      },
+      "focus": [
+        "",
+        "BUTTON",
+        false
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "墨水 1440",
+      "swatches": [
+        "#2368CD",
+        "#F2A527",
+        "#D33377"
+      ],
+      "multi": "false",
+      "scope": "Fill · 2 selected"
+    },
+    {
+      "op": "activate",
+      "selector": "#tool_undo",
+      "opts": {}
+    },
+    {
+      "op": "observe",
+      "label": "undo",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            16,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            129,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 1,
+        "redo": 1,
+        "nextUndo": "Change Source"
+      },
+      "focus": [
+        "",
+        "BODY",
+        false
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "墨水 1440",
+      "swatches": [
+        "#2368CD",
+        "#F2A527",
+        "#D33377"
+      ],
+      "multi": "false",
+      "scope": "Select a shape"
+    },
+    {
+      "op": "activate",
+      "selector": "#tool_redo",
+      "opts": {}
+    },
+    {
+      "op": "observe",
+      "label": "redo",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            16,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            129,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 2,
+        "redo": 0,
+        "nextUndo": "Change fill"
+      },
+      "focus": [
+        "",
+        "BODY",
+        false
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "墨水 1440",
+      "swatches": [
+        "#2368CD",
+        "#F2A527",
+        "#D33377"
+      ],
+      "multi": "false",
+      "scope": "Select a shape"
+    },
+    {
+      "op": "activate",
+      "selector": "#svgcontent #ribbon",
+      "opts": {}
+    },
+    {
+      "op": "observe",
+      "label": "canvas-selected",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [
+        "ribbon"
+      ],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            17,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            129,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 2,
+        "redo": 0,
+        "nextUndo": "Change fill"
+      },
+      "focus": [
+        "",
+        "BODY",
+        false
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "墨水 1440",
+      "swatches": [
+        "#2368CD",
+        "#F2A527",
+        "#D33377"
+      ],
+      "multi": "false",
+      "scope": "Fill · 1 selected"
+    },
+    {
+      "op": "key",
+      "k": "ArrowRight"
+    },
+    {
+      "op": "observe",
+      "label": "moved",
+      "viewport": [
+        390,
+        640
+      ],
+      "editor": [
+        0,
+        0,
+        390,
+        640
+      ],
+      "workarea": [
+        55,
+        59,
+        320,
+        386.609375
+      ],
+      "palette": [
+        554.1875,
+        606.5,
+        652,
+        23
+      ],
+      "selected": [
+        "ribbon"
+      ],
+      "shapes": {
+        "tag": {
+          "bbox": [
+            16,
+            16,
+            78,
+            66
+          ],
+          "screen": [
+            129,
+            192.5,
+            78,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "6px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "seal": {
+          "bbox": [
+            117,
+            16,
+            66,
+            66
+          ],
+          "screen": [
+            230,
+            192.5,
+            66,
+            66
+          ],
+          "fill": "rgb(35, 104, 205)",
+          "stroke": "rgb(102, 63, 113)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "ribbon": {
+          "bbox": [
+            17,
+            104,
+            170,
+            36
+          ],
+          "screen": [
+            130,
+            280.5,
+            170,
+            36
+          ],
+          "fill": "rgb(232, 116, 57)",
+          "stroke": "rgb(35, 59, 41)",
+          "strokeWidth": "4px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        },
+        "pin": {
+          "bbox": [
+            29,
+            114,
+            16,
+            16
+          ],
+          "screen": [
+            142,
+            290.5,
+            16,
+            16
+          ],
+          "fill": "rgb(68, 187, 164)",
+          "stroke": "rgb(20, 44, 72)",
+          "strokeWidth": "2px",
+          "fillOpacity": "1",
+          "strokeOpacity": "1",
+          "opacity": "1"
+        }
+      },
+      "history": {
+        "undo": 3,
+        "redo": 0,
+        "nextUndo": "position"
+      },
+      "focus": [
+        "",
+        "BODY",
+        false
+      ],
+      "controls": [
+        [
+          "tool_undo",
+          0,
+          null,
+          null
+        ],
+        [
+          "tool_redo",
+          0,
+          null,
+          null
+        ]
+      ],
+      "input": [
+        "",
+        0,
+        0
+      ],
+      "text": [],
+      "paletteName": "墨水 1440",
+      "swatches": [
+        "#2368CD",
+        "#F2A527",
+        "#D33377"
+      ],
+      "multi": "false",
+      "scope": "Fill · 1 selected"
+    },
+    {
+      "op": "download",
+      "file": "after-move.svg",
+      "button": "#tool_save_as"
+    },
+    {
+      "op": "activate",
+      "selector": "#main_button",
+      "opts": {}
+    },
+    {
+      "op": "activate",
+      "selector": "#tool_save_as",
+      "opts": {}
+    }
+  ],
+  "alerts": []
+}

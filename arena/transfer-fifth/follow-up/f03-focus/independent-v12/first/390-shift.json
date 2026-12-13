@@ -1,0 +1,120 @@
+{
+  "w": 390,
+  "h": 640,
+  "name": "shift",
+  "checks": [
+    {
+      "label": "CSS viewport",
+      "ok": true,
+      "actual": [
+        390,
+        640
+      ],
+      "expected": [
+        390,
+        640
+      ]
+    },
+    {
+      "label": "Shift group by rect",
+      "ok": false,
+      "actual": [
+        "duo"
+      ],
+      "expected": [
+        "duo",
+        "lark"
+      ]
+    },
+    {
+      "label": "Shift text by tspan",
+      "ok": false,
+      "actual": [],
+      "expected": [
+        "duo",
+        "lark",
+        "lines"
+      ]
+    },
+    {
+      "label": "Shift path",
+      "ok": false,
+      "actual": [
+        "heel"
+      ],
+      "expected": [
+        "duo",
+        "heel",
+        "lark",
+        "lines"
+      ]
+    },
+    {
+      "label": "Shift remove group by child",
+      "ok": false,
+      "actual": [],
+      "expected": [
+        "heel",
+        "lark",
+        "lines"
+      ]
+    },
+    {
+      "label": "Shift remove text",
+      "ok": false,
+      "actual": [
+        "lines"
+      ],
+      "expected": [
+        "heel",
+        "lark"
+      ]
+    },
+    {
+      "label": "Shift remove path",
+      "ok": false,
+      "actual": [],
+      "expected": [
+        "lark"
+      ]
+    }
+  ],
+  "errors": [],
+  "files": [
+    "390-shift-1-filtered.png",
+    "390-shift-2-exception.png"
+  ],
+  "events": [
+    {
+      "label": "at exception",
+      "data": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layer": "Layer 1",
+        "layers": [
+          "Layer 1"
+        ],
+        "selected": [],
+        "focus": "",
+        "mode": "select",
+        "caret": [
+          8,
+          8
+        ],
+        "entry": "FLOWWAVE",
+        "undo": 1,
+        "redo": 0,
+        "next": "Change Source",
+        "top": 0
+      }
+    }
+  ],
+  "exception": {
+    "step": "[data-color=\"#007FFF\"]",
+    "error": "locator.tap: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-color=\"#007FFF\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-color=\"#007FFF\" aria-disabled=\"true\" aria-pressed=\"false\" aria-label=\"Fill with #007FFF\" title=\"Fill with #007FFF · Shift for stroke\">#007FFF</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:42:30)\n    at click (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/initial.cjs:48:47)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/initial.cjs:169:8\n    at async flow (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/initial.cjs:107:2)\n    at async shiftFlow (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/initial.cjs:158:2)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/initial.cjs:242:26"
+  },
+  "ok": false
+}

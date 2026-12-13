@@ -1,0 +1,12 @@
+--- ../output/v6/before/src/editor/panels/TopPanel.js	2026-12-14 03:08:42.514301499 +0800
++++ src/editor/panels/TopPanel.js	2026-12-14 04:14:19.035990440 +0800
+@@ -215,7 +215,8 @@
+ 
+     const isNode = currentMode === 'pathedit'
+     const menuItems = document.getElementById('se-cmenu_canvas')
+-    this.hideTool('selected_panel')
++    // Keep the selected panel in layout while editing so the toolbar retains its scroll position.
++    if (!elem || isNode) this.hideTool('selected_panel')
+     this.hideTool('multiselected_panel')
+     this.hideTool('g_panel')
+     this.hideTool('rect_panel')

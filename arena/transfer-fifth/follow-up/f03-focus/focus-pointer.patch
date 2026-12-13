@@ -1,0 +1,21 @@
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -986,6 +986,7 @@
+       button.setAttribute('role', 'button')
+       button.setAttribute('aria-label', i18next.t(button.title))
+       button.tabIndex = 0
++      button.addEventListener('pointerdown', event => event.preventDefault())
+       button.onkeydown = event => {
+         if (event.key === 'Enter' || event.key === ' ') {
+           event.preventDefault()
+@@ -993,8 +994,8 @@
+         }
+       }
+     }
+-    $id('tool_undo').addEventListener('click', this.clickUndo.bind(this))
+-    $id('tool_redo').addEventListener('click', this.clickRedo.bind(this))
++    $click($id('tool_undo'), this.clickUndo.bind(this))
++    $click($id('tool_redo'), this.clickRedo.bind(this))
+     $click($id('tool_clone'), this.clickClone.bind(this))
+     $click($id('tool_clone_multi'), this.clickClone.bind(this))
+     $click($id('tool_delete'), this.deleteSelected.bind(this))

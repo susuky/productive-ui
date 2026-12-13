@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Prepare a recorded SVG correction version in a new replay directory."""
+from pathlib import Path
+import argparse,json,shutil,tarfile,tempfile
+HERE=Path(__file__).resolve().parent
+ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,14)])
+parser.add_argument("--output",required=True,type=Path)
+args=parser.parse_args()
+dest=args.output.resolve()
+if dest.exists():parser.error("Choose a new output directory.")
+review_name="output/v8/multiline" if args.version=="v8" else ("independent" if args.version=="v1" else "independent-"+args.version)
+site=HERE/("reviewed-"+args.version)/"site"
+if (not site.is_dir() and not (site.parent/"snapshot.tar.xz").is_file()) or not (HERE/review_name).is_dir():parser.error("This version and its recorded review or author reproduction must be preserved first.")
+dest.mkdir(parents=True)
+def copy_version(version,target,source_target=None):
+ version_dir=HERE/("reviewed-"+version)
+ def copy_from(folder):
+  shutil.copytree(folder/"site",target)
+  if source_target is not None:
+   shutil.copytree(ROOT/"arena/transfer-fifth/firsts/f03/source",source_target)
+   if (folder/"source").is_dir():shutil.copytree(folder/"source",source_target,dirs_exist_ok=True)
+ if (version_dir/"site").is_dir():
+  copy_from(version_dir)
+ else:
+  with tempfile.TemporaryDirectory(dir=dest) as temp:
+   with tarfile.open(version_dir/"snapshot.tar.xz","r:xz") as archive:
+    archive.extractall(temp,filter="data")
+   copy_from(Path(temp))
+copy_version(args.version,dest/"site",dest/"source")
+if int(args.version[1:])>=3:
+ previous=HERE/f"reviewed-v{int(args.version[1:])-1}"/"site"
+ copy_version("v"+str(int(args.version[1:])-1),dest/"control")
+shutil.copytree(ROOT/"arena/transfer-fifth/firsts/f03/site",dest/"first")
+shutil.copytree(ROOT/"arena/transfer-fifth/inputs/svg-palettes/app/dist/editor",dest/"original")
+shutil.copytree(HERE/"replay-support/fixtures",dest/"fixtures")
+if (HERE/"independent-v5/bay.svg").is_file():shutil.copy2(HERE/"independent-v5/bay.svg",dest/"fixtures/bay-v5.svg")
+(dest/"helpers").mkdir()
+shutil.copy2(HERE/"replay-support/editor.cjs",dest/"helpers/editor.cjs")
+for source in HERE.glob("*.svg"):shutil.copy2(source,dest/source.name)
+review=dest/"review";review.mkdir()
+if args.version=="v11":
+    shutil.copytree(HERE/review_name/"data",review/"data")
+    for folder in ["screens","checks","native"]:(review/folder).mkdir()
+    old_files=dest/"fixtures/old-v10";old_files.mkdir()
+    for label in ["tide","bell"]:
+        for width in [1440,390,320]:
+            folder=f"layout2-{label}-{width}"
+            (old_files/folder).mkdir()
+            shutil.copy2(HERE/"output/v11/native"/folder/"translated.svg",old_files/folder/"translated.svg")
+changed=[]
+replacements=[
+ ("../output/v11/native/","../fixtures/old-v10/"),
+ ("../../../replay-support/editor.cjs","../helpers/editor.cjs"),
+ ("../../../reviewed-v7/site","../control"),
+ ("../../../app/dist/editor","../site"),
+ (f"../reviewed-{args.version}/site","../site"),
+ (f"../reviewed-v{int(args.version[1:])-1}/site","../control"),
+ ("../replay-support/editor.cjs","../helpers/editor.cjs"),
+ ("../independent-v5/bay.svg","../fixtures/bay-v5.svg"),
+ ("../../../../../../arena/transfer-fifth/inputs/svg-palettes/app/dist/editor","../original"),
+ ("../../../private/svg/editor.cjs","../helpers/editor.cjs"),
+ ("../../../private/svg/fixtures","../fixtures"),
+ ("../app/dist/editor","../site"),
+ ("../reviewed-v2/site","../control"),
+ ("../reviewed-v3/site","../control"),
+ (str(ROOT/"arena/transfer-fifth/firsts/f03/site"),"../first"),
+ (str(ROOT/"arena/transfer-fifth/inputs/svg-palettes/app/dist/editor"),"../original"),
+ ("'arena/transfer-fifth/firsts/f03/site'","path.resolve(__dirname,'../first')"),
+ ("'arena/transfer-fifth/inputs/svg-palettes/app/dist/editor'","path.resolve(__dirname,'../original')")
+]
+for source in (HERE/review_name).iterdir():
+ if not source.is_file() or source.suffix not in {".cjs",".js",".mjs",".py",".sh",".svg"}:continue
+ target=review/source.name
+ if source.suffix==".svg":shutil.copy2(source,target);continue
+ original=source.read_text();text=original
+ for old,new in replacements:text=text.replace(old,new)
+ target.write_text(text);shutil.copymode(source,target)
+ if text!=original:changed.append(source.name)
+record={"version":args.version,"recordedReview":str((HERE/review_name).relative_to(ROOT)),
+ "recordedSite":str(site.relative_to(ROOT)),"recordedSnapshot":str((site.parent/"snapshot.tar.xz").relative_to(ROOT)) if (site.parent/"snapshot.tar.xz").is_file() else None,"preparedDirectory":str(dest),
+ "modifiedPreparedScriptPaths":changed,"sourceChange":"Only copied helper, fixture and version entry paths change. Original scripts, judgments, outputs and product files are retained."}
+(dest/"preparation.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
+if args.version=="v1":
+ command="cd review\nnode tab.cjs\n# Keyboard Undo followed by canvas input is retained as a v1 failure.\n"
+elif args.version=="v2":
+ command="cd review\nnode loss.cjs typing-replay candidate\n# Full recorded sequence:\nbash replay.sh full-replay"
+elif args.version=="v3":
+ command="cd review\nnode single-tab.cjs replay-id candidate 390,320 opened\n# The saved duplicate IDs are a retained v3 failure."
+elif args.version=="v4":
+ command="cd review\nnode reproduce.cjs\n# The saved stale-property edit is a retained v4 failure."
+elif args.version=="v5":
+ command="cd review\nbash replay.sh\n# The toolbar gesture failures are retained."
+elif args.version=="v6":
+ command="cd review\nnode replay.cjs replay swipes,rename,clone,delete,move_top v6 390,320\n# For every recorded condition: bash replay.sh all"
+elif args.version=="v7":
+ command="cd review\nnode replay.cjs replay\n# The native export after Undo is a retained v7 failure."
+elif args.version=="v8":
+ command="cd review\nmkdir native-fill\nnode replay-native-fill.cjs\n# Author reproduction: v8 writes invalid tspan coordinates on Undo; v7 remains the control."
+elif args.version=="v9":
+ command="cd review\nnode ime.cjs rerun-ime\n# The uncommitted composition text is a retained v9 failure. For every recorded sequence: bash replay.sh"
+elif args.version=="v10":
+ command="cd review\nnode confirm.cjs\n# Parent coordinate-list moves and native composition Undo are retained v10 failures.\n# Reopened multiline text: node layout2.cjs; node values.cjs; node again.cjs"
+elif args.version=="v11":
+ command="cd review\nnode isolated.cjs\nnode groupColor.cjs\n# Redo after leaving text focus and grouped palette deselection are retained v11 failures. Each preparation uses fresh checks/, screens/ and native/ folders."
+elif args.version=="v12":
+ command="cd review\nnode replay.cjs fresh-replay clipboard\n# The reviewed editor preserves its six unit-paste failures; the upstream value checks pass with its original Save errors retained.\n# Full original contract: node replay.cjs full-replay"
+elif args.version=="v13":
+ command="cd review\nnode check-12.cjs palDelete\nnode check-16.cjs angle,touchshift,step\n# The reviewed palette deletion and original upstream behavior failures remain visible.\n# Full contract: bash replay.sh"
+else:
+ command="cd review\n# Use the recorded review entry with a new output directory."
+(dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")
+print(json.dumps(record,ensure_ascii=False))

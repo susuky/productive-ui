@@ -1,0 +1,206 @@
+--- a/packages/svgcanvas/core/recalculate.js
++++ b/packages/svgcanvas/core/recalculate.js
+@@ -421,6 +421,22 @@
+       break
+   }
+ 
++  if (['text', 'tspan', 'use'].includes(selected.tagName)) {
++    const original = {
++      x: selected.getAttribute('x'),
++      y: selected.getAttribute('y'),
++      transform: svgCanvas.getStartTransform() || ''
++    }
++    const before = transformListSignature(tlist)
++    normalizeRetainedTransformList(selected, tlist, svgroot)
++    if (tlist.numberOfItems === 0) selected.removeAttribute('transform')
++    if (transformListSignature(tlist) !== before) {
++      batchCmd.addSubCommand(new ChangeElementCommand(selected, original))
++      return batchCmd
++    }
++    return null
++  }
++
+   // Collect initial attribute values
+   if (attrs.length) {
+     attrs.forEach(attr => {
+@@ -443,19 +459,6 @@
+   }
+   // Save the start transform value
+   initial.transform = svgCanvas.getStartTransform() || ''
+-
+-  if (['text', 'tspan', 'use'].includes(selected.tagName)) {
+-    const before = transformListSignature(tlist)
+-    normalizeRetainedTransformList(selected, tlist, svgroot)
+-    if (tlist.numberOfItems === 0) {
+-      selected.removeAttribute('transform')
+-    }
+-    if (transformListSignature(tlist) !== before) {
+-      batchCmd.addSubCommand(new ChangeElementCommand(selected, initial))
+-      return batchCmd
+-    }
+-    return null
+-  }
+ 
+   let oldcenter, newcenter
+ 
+--- a/packages/svgcanvas/core/svg-exec.js
++++ b/packages/svgcanvas/core/svg-exec.js
+@@ -333,19 +333,20 @@
+       out.push('>')
+       indent++
+       let bOneLine = false
++      const textFlow = elem.localName === 'text' || Boolean(elem.parentElement?.closest('text'))
+ 
+       for (let i = 0; i < childs.length; i++) {
+         const child = childs.item(i)
+         switch (child.nodeType) {
+           case 1: // element node
+-            out.push('\n')
+-            out.push(svgCanvas.svgToString(child, indent))
++            if (!textFlow) out.push('\n')
++            out.push(svgCanvas.svgToString(child, textFlow ? 0 : indent))
+             break
+           case 3: {
+             // text node
+             let str = child.nodeValue
+             // Do not trim values of <text> tags.
+-            if (child.parentElement?.nodeName !== 'text') {
++            if (!textFlow) {
+               str = child.nodeValue.replace(/^\s+|\s+$/g, '')
+             }
+             if (str !== '') {
+@@ -355,15 +356,19 @@
+             break
+           }
+           case 4: // cdata node
+-            out.push('\n')
+-            out.push(new Array(indent + 1).join(' '))
++            if (!textFlow) {
++              out.push('\n')
++              out.push(new Array(indent + 1).join(' '))
++            }
+             out.push('<![CDATA[')
+             out.push(child.nodeValue)
+             out.push(']]>')
+             break
+           case 8: // comment
+-            out.push('\n')
+-            out.push(new Array(indent + 1).join(' '))
++            if (!textFlow) {
++              out.push('\n')
++              out.push(new Array(indent + 1).join(' '))
++            }
+             out.push('<!--')
+             out.push(child.data)
+             out.push('-->')
+@@ -371,7 +376,7 @@
+         } // switch on node type
+       }
+       indent--
+-      if (!bOneLine) {
++      if (!bOneLine && !textFlow) {
+         out.push('\n')
+         for (let i = 0; i < indent; i++) {
+           out.push(' ')
+--- a/packages/svgcanvas/core/text-actions.js
++++ b/packages/svgcanvas/core/text-actions.js
+@@ -557,8 +557,7 @@
+       svgCanvas.selectorManager.requestSelector(this.#curtext).showGrips(false)
+     }
+ 
+-    const str = this.#curtext.textContent
+-    const len = str.length
++    const len = this.#curtext.getNumberOfChars()
+ 
+     this.#textbb = utilsGetBBox(this.#curtext)
+ 
+@@ -609,6 +608,27 @@
+       x: end.x,
+       width: 0
+     })
++    // Input offsets include whitespace that SVG collapses. Keep those offsets
++    // mapped to rendered glyphs without rewriting the text or its tspan nodes.
++    const rendered = this.#chardata
++    const input = this.#textinput.value
++    const collapse = ['normal', 'nowrap', 'pre-line'].includes(getComputedStyle(this.#curtext).whiteSpace)
++    const lastVisible = input.trimEnd().length
++    let position = 0
++    let started = false
++    let space = false
++    this.#chardata = []
++    for (let n = 0; n <= input.length; n++) {
++      this.#chardata.push(rendered[Math.min(position, len)])
++      const whitespace = /\s/.test(input[n] || '')
++      if (!collapse || !whitespace) {
++        position++
++        started = true
++      } else if (started && !space && n < lastVisible) {
++        position++
++      }
++      space = whitespace
++    }
+     this.#setSelection(this.#textinput.selectionStart, this.#textinput.selectionEnd, true)
+   }
+ }
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -186,7 +186,8 @@
+     }
+ 
+     const textPosition = elem.tagName === 'text' && (attr === 'x' || attr === 'y')
+-    const oldPosition = textPosition && elem[attr].baseVal.numberOfItems ? elem[attr].baseVal.getItem(0).value : 0
++    const oldPositionCount = textPosition ? elem[attr].baseVal.numberOfItems : 0
++    const oldPosition = oldPositionCount ? elem[attr].baseVal.getItem(0).value : 0
+     let oldval = attr === '#text' ? elem.textContent : elem.getAttribute(attr)
+     if (!oldval) { oldval = '' }
+     if (oldval !== String(newValue)) {
+@@ -216,6 +217,12 @@
+       if (textPosition) {
+         const positions = elem[attr].baseVal
+         const delta = (positions.numberOfItems ? positions.getItem(0).value : 0) - oldPosition
++        if (oldPositionCount > 1 && positions.numberOfItems) {
++          elem.setAttribute(attr, oldval)
++          for (let n = 0; n < positions.numberOfItems; n++) {
++            positions.getItem(n).value += delta
++          }
++        }
+         for (const span of elem.querySelectorAll('tspan')) {
+           if (!span.hasAttribute(attr)) continue
+           const values = span[attr].baseVal
+--- a/src/editor/EditorStartup.js
++++ b/src/editor/EditorStartup.js
+@@ -296,9 +296,23 @@
+       if (!command.isEmpty()) this.svgCanvas.addCommandToHistory(command)
+       composition = null
+     })
+-    addListenerMulti(textInput, 'keyup input', (evt) => {
++    textInput.addEventListener('input', (evt) => {
+       if (composition) previewComposition()
+       else this.svgCanvas.setTextContent(evt.currentTarget.value)
++    })
++    textInput.addEventListener('keyup', () => {
++      if (this.svgCanvas.getCurrentMode() !== 'textedit') return
++      this.svgCanvas.textActions.init()
++      this.svgCanvas.textActions.setCursor()
++    })
++    textInput.addEventListener('keydown', (evt) => {
++      if (composition || evt.isComposing || !(evt.ctrlKey || evt.metaKey)) return
++      const key = evt.key.toLowerCase()
++      if (key !== 'z' && key !== 'y') return
++      evt.preventDefault()
++      evt.stopPropagation()
++      if (key === 'y' || evt.shiftKey) this.topPanel.clickRedo()
++      else this.topPanel.clickUndo()
+     })
+ 
+     $id('link_url').addEventListener('change', (evt) => {
+--- a/src/editor/extensions/ext-opensave/ext-opensave.js
++++ b/src/editor/extensions/ext-opensave/ext-opensave.js
+@@ -181,6 +181,7 @@
+         const blob = await fileOpen({
+           mimeTypes: ['image/*']
+         })
++        if (!blob) return
+         const svgContent = await blob.text()
+         rememberFile()
+         await svgEditor.loadSvgString(svgContent)

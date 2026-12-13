@@ -6,6 +6,8 @@ from html import escape as e
 from pathlib import Path
 import json
 import shutil
+import subprocess
+import sys
 from PIL import Image
 from shared_runtime import share_runtime
 
@@ -52,6 +54,8 @@ for task in protocol["tasks"]:
             "folder": folder, "visual": load(folder / "visual.json"),
             "ranks": load(folder / "rankings.json"), "results": load(folder / "results.json")
         }
+
+subprocess.run([sys.executable, str(HERE / "publish-correction.py")], check=True)
 
 records, previews = [], []
 now = datetime.now(timezone.utc).isoformat()
@@ -160,6 +164,15 @@ for row in identity:
                          developmentFixturesInOriginal=[], sharedAssets=shared_assets))
     if task == "graph-notes":
         record["upstreamSource"] = TREE + f"arena/transfer-sixth/firsts/{rid}/site"
+    if rid in ["g03", "g06", "g09", "g12"]:
+        record["followUp"] = {
+            "summary": "Further native testing found toolbar Find could send typing into the DOT document. Original first outcomes are retained.",
+            "evidence": WEB + "arena/transfer-sixth/reviews/graph-notes/group-1/review.md"
+        }
+        if rid == "g12":
+            record["followUp"].update(
+                correctedSource="candidates/sixth-g12-corrected/index.html",
+                repairEvidence=WEB + "arena/transfer-sixth/follow-up/graph-search/README.md")
     if condition == "candidate":
         record["skillSource"] = WEB + "arena/transfer-sixth/guides/candidate/GUIDE.md"
     elif condition == "release":
@@ -222,6 +235,7 @@ for task in protocol["tasks"]:
     (DOCS / f"task-{PUBLIC_TASKS[task]}.html").write_text("\n".join(task_page) + "\n")
 
 page += [
+    '<section><h2>Search correction</h2><p>Additional native use found the toolbar Find field could send keystrokes into DOT. The <a href="candidates/sixth-g12-corrected/index.html">corrected Graph Review</a> preserves typing in the search field. Independent review exercised slow and fast typing, six native formats and fresh-browser handoff. <a href="https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/follow-up/graph-search/README.md">Original failures, repair and a fresh-directory replay</a> remain available; first-submission scores and judgments are unchanged.</p></section>',
     '<section><h2>Conditions and evidence</h2><p>This study revisits the second study’s swim-meet, label-sheet and Graphviz task families with fresh isolated builders. The meet input and upstream Graphviz source are retained. The sixth candidate researcher did not read these task inputs; the fixed sixth-study procedures and all first outcomes are preserved.</p><p>Original captures at 1440 × 900, 390 × 640 and 320 × 480 retain the actual product state. The preview states were selected before independent judgments. A blocked state remains a blocked view, with its observation record. All first submissions, actual exports, failures and recovery paths remain available.</p>',
     '<p>The frozen gates require at least 6/9 visual wins against Oil UI, at least 6/9 overall wins against the release and at least 2/3 overall wins within each task. Each core check must match or exceed the release across three attempts; task totals must retain quality. An independent review checks original features, the complete upstream editor and major data loss.</p>',
     '<p>Each development mode uses one of these repeated task families, so results are reported by task. The 900-second working target was soft. Elapsed time uses recorded UTC start and finish; work time uses the builder’s recorded duration. Original delivery notes preserve interruptions and any observed queue time. Actual token use and costs are null, and the 20% token-reduction gate remains unmet.</p>',

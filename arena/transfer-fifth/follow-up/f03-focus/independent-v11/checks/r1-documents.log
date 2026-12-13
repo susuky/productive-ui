@@ -1,0 +1,46 @@
+FAIL r1-cycle-1440 A 有改動 {"tag":"rect","id":"brick","x":"16","y":"15","width":"44","height":"28","fill":"#116855","stroke":"#af3388","stroke-width":"2","paint":"rgb(17, 104, 85)"}
+END r1-cycle-320 18/18 errors 0 files 7
+FAIL r1-cycle-1440 B 重開可編 [{"tag":"ellipse","id":"kite","cx":"72","cy":"58","ry":"25","rx":"35","fill":"#045bd3","paint":"rgb(4, 91, 211)"},{"tag":"ellipse","id":"kite","cx":"72","cy":"58","ry":"25","rx":"35","fill":"#045bd3","paint":"rgb(4, 91, 211)"}]
+END r1-cycle-390 18/18 errors 0 files 7
+END r1-cycle-1440 16/18 errors 0 files 7
+END r1-blank-320 4/4 errors 0 files 2
+END r1-blank-390 4/4 errors 0 files 2
+END r1-cancel-320 3/3 errors 0 files 1
+END r1-cancel-390 3/3 errors 0 files 1
+DRIVER r1-blank-1440 locator.click: Timeout 3500ms exceeded.
+Call log:
+[2m  - waiting for locator('#tool_clear')[22m
+[2m    - locator resolved to <se-menu-item shortcut="N" tabindex="0" src="new.svg" id="tool_clear" role="menuitem" label="opensave.new_doc"></se-menu-item>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    6 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retryin
+END r1-emptyChoice-320 3/3 errors 0 files 1
+END r1-emptyChoice-390 3/3 errors 0 files 1
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForEvent: Timeout 3500ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+    at save (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:67:27)
+    at async download (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/lab2.cjs:44:17)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/documents.cjs:65:53
+    at async start (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/lab2.cjs:73:5)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/lab2.cjs:80:115
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v11/lab2.cjs:79:5) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

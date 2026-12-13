@@ -1,0 +1,74 @@
+--- a/src/editor/components/seSpinInput.js
++++ b/src/editor/components/seSpinInput.js
+@@ -1,6 +1,9 @@
+ /* globals svgEditor */
+ import '../dialogs/se-elix/define/NumberSpinBox.js'
+ import { t } from '../locale.js'
++import SvgCanvas from '@svgedit/svgcanvas'
++
++const unitAttributes = ['x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry']
+ 
+ const template = document.createElement('template')
+ template.innerHTML = `
+@@ -78,7 +81,13 @@
+     const normalized = String(value).trim()
+     if (normalized === '') return false
+ 
+-    const number = Number(normalized)
++    let number = Number(normalized)
++    if (!Number.isFinite(number)) {
++      const attr = this.getAttribute('data-attr')
++      if (!unitAttributes.includes(attr) ||
++        !SvgCanvas.isValidUnit(attr, normalized, svgEditor.selectedElement)) return false
++      number = SvgCanvas.convertToNum(attr, normalized.toLowerCase())
++    }
+     if (!Number.isFinite(number)) return false
+ 
+     const min = this.getAttribute('min')
+@@ -92,12 +101,13 @@
+   }
+ 
+   #commitValue (value) {
+-    if (!this.#isValidValue(value)) {
++    const normalized = String(value).trim().toLowerCase()
++    if (!this.#isValidValue(normalized)) {
+       this.#revertValue()
+       return
+     }
+ 
+-    this.value = value
++    this.value = normalized
+     this.committedValue = String(this.value)
+     this.manualEdit = false
+     this.#dispatchChange()
+@@ -135,7 +145,17 @@
+         e.preventDefault()
+         this.#revertValue()
+       } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+-        this.manualEdit = false
++        const value = input.value.trim().toLowerCase()
++        if (this.manualEdit && !Number.isFinite(Number(value)) && this.#isValidValue(value)) {
++          e.preventDefault()
++          e.stopImmediatePropagation()
++          const attr = this.getAttribute('data-attr')
++          const number = SvgCanvas.convertUnit(SvgCanvas.convertToNum(attr, value))
++          const step = Number(this.$input.step) * (e.key === 'ArrowUp' ? 1 : -1)
++          this.#commitValue(number + step)
++        } else {
++          this.manualEdit = false
++        }
+       }
+     }, true)
+     inputRoot.addEventListener('blur', (e) => {
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -983,6 +983,9 @@
+         if (event.key === 'Enter' || event.key === ' ') {
+           event.preventDefault()
+           if (!button.disabled) button.click()
++        } else if (event.key === 'Escape') {
++          event.preventDefault()
++          button.blur()
+         }
+       }
+     }

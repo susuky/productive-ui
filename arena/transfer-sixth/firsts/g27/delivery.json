@@ -1,0 +1,57 @@
+{
+  "actualTokens": null,
+  "tokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "interventions": [],
+  "observedQueueSeconds": 0,
+  "checks": [
+    {
+      "test": "Original workflow",
+      "result": "Viewed the original graph, pasted dependencies into Ace, rendered, switched to neato and used the compressed share fallback under third-party network blocking. Original 320 CSS width was 980.",
+      "evidence": "output/original.log"
+    },
+    {
+      "test": "Normal browser and device sizes",
+      "result": "Chromium, DPR 1, en-US. 1440×900 mouse and keyboard. 390×640 and 320×480 mobile with touch. Replayed same-label selections and multiline notes on all three.",
+      "evidence": "output/smoke2.log"
+    },
+    {
+      "test": "Native link, file and output handoff",
+      "result": "Passed. Selected two Check IDs and entered separate Unicode multiline notes. Checked complete DOT, notes, selection and neato via downloaded JSON. Copied compressed URL, opened in new 390 context, changed selection, reloaded, revised note, downloaded another file and opened it through file chooser in a new 320 context. Checked raw SVG, SVG, PNG, JSON, xdot, plain, PS downloads. Restored the 10-node original.",
+      "evidence": "output/journey3.log"
+    },
+    {
+      "test": "Custom DOT, keyboard, touch, zoom, pan",
+      "result": "Passed all three sizes. Quoted IDs containing spaces and arrows, identical labels, subgraph edges, adding an edge, native Undo/Redo, invalid DOT recovery, manual zoom and return, desktop drag pan. Full saved DOT and both notes inspected after undo.",
+      "evidence": "output/edit1.log"
+    },
+    {
+      "test": "Long DOT caret and scroll",
+      "result": "Passed all widths. Entered a marker in a long document, switched to Diagram and back, compared caret coordinates, typed immediately and checked all downloaded source text.",
+      "evidence": "output/long1.log"
+    },
+    {
+      "test": "Host integration",
+      "result": "Keyboard node activation, native Ctrl+F search and Ctrl+, settings, changed Ace theme, verified graph rendering for circo/fdp/sfdp/twopi/osage/patchwork/dot plus neato in handoff. Opened raw, same-origin ?url and presentation modes.",
+      "evidence": "output/host.log"
+    },
+    {
+      "test": "Rendered audit, axe and text enlargement",
+      "result": "Final axe scans on initial, active and Share surfaces at all three widths returned zero violations. Ran both 200% modes. The rendered audit reports small secondary SVG identifiers. See retained enlarged screenshots and earlier findings.",
+      "evidence": "output/audit4/"
+    }
+  ],
+  "firstFailure": "First rendered build had a blank editor and an unused gutter on phones due to a CSS selector. Preserved output/first1440.png, first390.png, first320.png and smoke1.log. Fixed the selector and replayed. Early sketch setup failures are retained in output/early.log. The first audit found a clipped share button at 200% text and desktop semantic findings. Repaired and reran.",
+  "limitations": [
+    "Secondary IDs inside small SVG nodes can be tiny. The picker and connection lists repeat IDs at normal UI sizes. At 200% forced text enlargement SVG labels can overlap.",
+    "The nop and nop2 layout engines were retained but not exercised with positioned DOT.",
+    "Development tool issues included a rejected absolute working directory argument, one rejected oversized command and a failed output filter on an audit rerun. Subsequent runs used the correct directory and independent logs."
+  ],
+  "startedAt": "2026-12-13T23:11:36Z",
+  "endedAt": "2026-12-13T23:26:24Z",
+  "finishedAt": "2026-12-13T23:26:24Z",
+  "observedWorkingSeconds": 888,
+  "workSeconds": 888
+}

@@ -1,0 +1,364 @@
+{
+  "w": 320,
+  "h": 480,
+  "name": "coordinates",
+  "checks": [
+    {
+      "label": "CSS viewport",
+      "ok": true,
+      "actual": [
+        320,
+        480
+      ],
+      "expected": [
+        320,
+        480
+      ]
+    },
+    {
+      "label": "Original coordinates",
+      "ok": true,
+      "actual": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ]
+    },
+    {
+      "label": "Selected text",
+      "ok": true,
+      "actual": [
+        "score"
+      ],
+      "expected": [
+        "score"
+      ]
+    },
+    {
+      "label": "Arrow translates all",
+      "ok": false,
+      "actual": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          66
+        ],
+        [
+          46,
+          71
+        ],
+        [
+          67,
+          65
+        ]
+      ]
+    },
+    {
+      "label": "Undo Arrow translates all",
+      "ok": true,
+      "actual": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ]
+    },
+    {
+      "label": "Redo Arrow translates all",
+      "ok": false,
+      "actual": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          66
+        ],
+        [
+          46,
+          71
+        ],
+        [
+          67,
+          65
+        ]
+      ]
+    },
+    {
+      "label": "Drag moved",
+      "ok": false,
+      "actual": false,
+      "expected": true
+    },
+    {
+      "label": "Drag translates all",
+      "ok": true,
+      "actual": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ]
+    },
+    {
+      "label": "Undo Drag translates all",
+      "ok": true,
+      "actual": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ]
+    },
+    {
+      "label": "Redo Drag translates all",
+      "ok": true,
+      "actual": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ],
+      "expected": [
+        [
+          20,
+          65
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          67,
+          64
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "files": [
+    "320-coordinates-1-exception.png"
+  ],
+  "events": [
+    {
+      "label": "Arrow translates all",
+      "data": {
+        "id": "score",
+        "x": "20 46 67",
+        "y": "65 70 64",
+        "font-size": "18",
+        "fill": "#166666",
+        "transform": "matrix(1 0 0 1 0 1)",
+        "rect": [
+          20,
+          48,
+          60,
+          26
+        ],
+        "text": "PAN",
+        "paint": "rgb(22, 102, 102)",
+        "spans": [],
+        "glyphs": [
+          [
+            20,
+            65
+          ],
+          [
+            46,
+            70
+          ],
+          [
+            67,
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "label": "Drag translates all",
+      "data": {
+        "id": "score",
+        "x": "20 46 67",
+        "y": "65 70 64",
+        "font-size": "18",
+        "fill": "#166666",
+        "transform": "matrix(1 0 0 1 13 11)",
+        "rect": [
+          20,
+          48,
+          60,
+          26
+        ],
+        "text": "PAN",
+        "paint": "rgb(22, 102, 102)",
+        "spans": [],
+        "glyphs": [
+          [
+            20,
+            65
+          ],
+          [
+            46,
+            70
+          ],
+          [
+            67,
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "label": "at exception",
+      "data": {
+        "size": [
+          "240",
+          "180"
+        ],
+        "name": "jewel.svg",
+        "layer": "Layer 1",
+        "layers": [
+          "Layer 1"
+        ],
+        "selected": [],
+        "focus": "",
+        "mode": "select",
+        "caret": [
+          3,
+          3
+        ],
+        "entry": "PAN",
+        "undo": 3,
+        "redo": 0,
+        "next": "position",
+        "top": 0
+      }
+    }
+  ],
+  "exception": {
+    "step": "#selected_x input",
+    "error": "locator.tap: Timeout 3000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#selected_x input')\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"\" size=\"4\" id=\"inner\" part=\"inner input\"/>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    6 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:42:30)\n    at click (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/third.cjs:48:47)\n    at field (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/third.cjs:63:8)\n    at attr (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/third.cjs:67:26)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/third.cjs:257:8\n    at async flow (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/third.cjs:107:2)\n    at async typography (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/third.cjs:239:2)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v12/third.cjs:306:26"
+  },
+  "ok": false
+}

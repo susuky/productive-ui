@@ -1,0 +1,92 @@
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -111,21 +111,16 @@
+             svgCanvas.setBlurOffsets(cmd.elem.parentNode, values.stdDeviation)
+           }
+           if (cmd.elem.tagName === 'text') {
+-            const [dx, dy] = [cmd.newValues.x - cmd.oldValues.x,
+-              cmd.newValues.y - cmd.oldValues.y]
+-
+-            const tspans = cmd.elem.children
+-
+-            for (let i = 0; i < tspans.length; i++) {
+-              let x = Number(tspans[i].getAttribute('x'))
+-              let y = Number(tspans[i].getAttribute('y'))
+-
+-              const unapply = (eventType === EventTypes.AFTER_UNAPPLY)
+-              x = unapply ? x - dx : x + dx
+-              y = unapply ? y - dy : y + dy
+-
+-              tspans[i].setAttribute('x', x)
+-              tspans[i].setAttribute('y', y)
++            const dx = 'x' in cmd.newValues ? cmd.newValues.x - cmd.oldValues.x : 0
++            const dy = 'y' in cmd.newValues ? cmd.newValues.y - cmd.oldValues.y : 0
++            const direction = isApply ? 1 : -1
++            for (const tspan of cmd.elem.children) {
++              if (dx && tspan.hasAttribute('x')) {
++                tspan.setAttribute('x', Number(tspan.getAttribute('x')) + direction * dx)
++              }
++              if (dy && tspan.hasAttribute('y')) {
++                tspan.setAttribute('y', Number(tspan.getAttribute('y')) + direction * dy)
++              }
+             }
+           }
+         }
+--- a/src/editor/extensions/ext-opensave/ext-opensave.js
++++ b/src/editor/extensions/ext-opensave/ext-opensave.js
+@@ -39,6 +39,21 @@
+     const { svgCanvas } = svgEditor
+     const { $id, $click } = svgCanvas
+     await loadExtensionTranslation(svgEditor)
++    const documentFiles = new WeakMap()
++    const rememberFile = () => documentFiles.set(svgCanvas.getCurrentDrawing(), {
++      handle,
++      name: svgEditor.title
++    })
++    rememberFile()
++    svgCanvas.bind('sourcechanged', () => {
++      const file = documentFiles.get(svgCanvas.getCurrentDrawing())
++      if (file) {
++        handle = file.handle
++        svgEditor.topPanel.updateTitle(file.name)
++      } else {
++        rememberFile()
++      }
++    })
+     /**
+     * @param {Event} e
+     * @returns {void}
+@@ -149,7 +164,9 @@
+       svgEditor.zoomImage()
+       svgEditor.layersPanel.populateLayers()
+       svgEditor.topPanel.updateContextPanel()
++      handle = null
+       svgEditor.topPanel.updateTitle('untitled.svg')
++      rememberFile()
+     }
+ 
+     /**
+@@ -167,10 +184,12 @@
+           mimeTypes: ['image/*']
+         })
+         const svgContent = await blob.text()
++        rememberFile()
+         await svgEditor.loadSvgString(svgContent)
+         svgEditor.updateCanvas(true)
+         handle = blob.handle
+         svgEditor.topPanel.updateTitle(blob.name)
++        rememberFile()
+         svgEditor.svgCanvas.runExtensions('onOpenedDocument', {
+           name: blob.name,
+           lastModified: blob.lastModified,
+@@ -243,8 +262,9 @@
+               extensions: ['.svg']
+             })
+           }
++          if (handle) svgEditor.topPanel.updateTitle(handle.name)
++          rememberFile()
+           if (!handle) return // Download completed without a native file handle.
+-          svgEditor.topPanel.updateTitle(handle.name)
+           svgCanvas.runExtensions('onSavedDocument', {
+             name: handle.name,
+             kind: handle.kind

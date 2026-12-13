@@ -1,0 +1,60 @@
+{
+  "startedAt": "2026-12-13T17:09:51.194399+00:00",
+  "original": "arena/transfer-fifth/firsts/f03",
+  "purpose": "Restore canvas arrow movement after pointer-activated history actions, while keeping keyboard toolbar focus.",
+  "firstSubmissionChanged": false,
+  "frozenSkillChanged": false,
+  "reviewStatus": "passed independent-v6",
+  "localVerification": {
+    "observedAt": "2026-12-13T17:45:53.945Z",
+    "originalReproductions": 3,
+    "correctedViewportFlows": 3,
+    "nativeSvgDownloads": 5,
+    "keyboardToolbarFocusRetained": true,
+    "browserErrors": 0,
+    "textContinuation": "Original and corrected: Harbor 港灣 survives native SVG save and fresh editor reopen.",
+    "evidence": [
+      "output/check-final/results.json",
+      "output/native-text/results.json"
+    ],
+    "failedAttempts": [
+      "output/check-first/results.json",
+      "output/check-pointer/results.json"
+    ],
+    "independentReview": "pending"
+  },
+  "revision": "toolbar-gestures-v6",
+  "localValidation": {
+    "status": "author observations recorded",
+    "source": "output/v6/result.json",
+    "notes": "output/v6/observations.md",
+    "initial": "output/v6/checks-3",
+    "after": "output/v6/replay-LHbIX2",
+    "drawing": "output/v6/drawing-8WX4Ye",
+    "nativeFiles": 139,
+    "replayedMainDownloads": 130,
+    "firstAttempts": [
+      "output/v6/attempt-1",
+      "output/v6/attempt-2",
+      "output/v6/drawing-RUz0YT"
+    ]
+  },
+  "updatedAt": "2026-12-13T20:44:19.814413+00:00",
+  "independentReview": {
+    "status": "pass",
+    "directory": "independent-v6",
+    "brief": "REVIEW-v6.md",
+    "result": "independent-v6/result.json",
+    "nativeSvg": 89,
+    "allDownloadedSvgIncludingControl": 148
+  },
+  "previousVersion": "reviewed-v5",
+  "typingRepair": "Remove delayed automatic selection after new text creation; retain native textActions cursor.",
+  "patch": "toolbar-gestures-v6.patch",
+  "change": "Use native click for toolbar commands, suppress the temporary empty selection event during ID changes, and reveal the active toolbar field beyond the sticky history controls when editing resumes.",
+  "incrementalPatch": "output/v6/v5-to-v6.patch",
+  "remainingObservedProblems": [
+    "Existing text edit lacks its own Undo record.",
+    "Open → Undo leaves export linked to the detached prior drawing."
+  ]
+}

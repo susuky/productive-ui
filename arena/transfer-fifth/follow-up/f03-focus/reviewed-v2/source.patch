@@ -1,0 +1,49 @@
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -993,8 +993,18 @@
+         }
+       }
+     }
+-    $id('tool_undo').addEventListener('click', this.clickUndo.bind(this))
+-    $id('tool_redo').addEventListener('click', this.clickRedo.bind(this))
++    $id('tool_undo').addEventListener('click', event => {
++      this.clickUndo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('tool_redo').addEventListener('click', event => {
++      this.clickRedo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('workarea').addEventListener('pointerdown', () => {
++      const focused = document.activeElement
++      if (focused === $id('tool_undo') || focused === $id('tool_redo')) focused.blur()
++    })
+     $click($id('tool_clone'), this.clickClone.bind(this))
+     $click($id('tool_clone_multi'), this.clickClone.bind(this))
+     $click($id('tool_delete'), this.deleteSelected.bind(this))
+--- a/src/editor/panels/TopPanel.html
++++ b/src/editor/panels/TopPanel.html
+@@ -188,7 +188,7 @@
+       values="spacing::spacingAndGlyphs"></se-select>
+   </div>
+   <!-- Not visible, but still used -->
+-  <input id="text" type="text" size="35" />
++  <input id="text" type="text" size="35" tabindex="-1" />
+   <div class="container_panel">
+     <div class="tool_sep"></div>
+     <se-input id="g_title" data-attr="title" size="8" label="properties.label"></se-input>
+--- a/packages/svgcanvas/core/event.js
++++ b/packages/svgcanvas/core/event.js
+@@ -1355,6 +1355,12 @@
+       })
+       break
+     case 'text':
++      if (mouseTarget.localName === 'text') {
++        svgCanvas.selectOnly([mouseTarget])
++        svgCanvas.textActions.select(mouseTarget, pt.x, pt.y)
++        svgCanvas.setStarted(false)
++        break
++      }
+       svgCanvas.setStarted(true)
+       /* const newText = */ svgCanvas.addSVGElementsFromJson({
+         element: 'text',

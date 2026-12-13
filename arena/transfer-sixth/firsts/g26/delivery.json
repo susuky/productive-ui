@@ -1,0 +1,68 @@
+{
+  "startedAt": "2026-12-13T22:57:57.838Z",
+  "endedAt": "2026-12-13T23:12:19.150Z",
+  "observedWorkingSeconds": 861.312,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "cost": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Browser and layout",
+      "result": "pass",
+      "detail": "en-US DPR 1 at CSS 1440x900, 390x640 and 320x480. Phones have isMobile and hasTouch enabled. Both phone layouts fit the paper and geometry controls without page scrolling. No errors or off-origin runtime requests during the final flow.",
+      "evidence": [
+        "output/final-flow.txt",
+        "output/lint-final/report.json"
+      ]
+    },
+    {
+      "name": "Interaction and warnings",
+      "result": "pass",
+      "detail": "Desktop Tab, Enter, arrow keys and shortcuts. Mouse and native touch drag, covered duplicate selection and drag, one-step undo, exact edges and 0.01 mm crossings, varied size and rotation, quarter turns, text, date, overlap partner links, nearest free placement, no room and invalid height recovery.",
+      "evidence": [
+        "output/final-flow.txt",
+        "output/final-extra.txt",
+        "output/final/rotated-320.png",
+        "output/final-extra/covered-drag-390.png"
+      ]
+    },
+    {
+      "name": "Persistence and handoff",
+      "result": "pass",
+      "detail": "Restored a pre-existing browser wrapper at the same pathname, tested changing selection and reload, edited both pages, saved and reopened, downloaded version 1 JSON and imported after clearing browser storage, preserved Spare and desk IDs, undid import, imported plain original JSON, rejected malformed project data, exported edits under simulated storage failure.",
+      "evidence": [
+        "output/final/390.json",
+        "output/final/restored-390.png",
+        "output/final-extra/storage-320.json"
+      ]
+    },
+    {
+      "name": "A4 output",
+      "result": "pass",
+      "detail": "Download and print controls exercised on every viewport. SVG width 210mm, height 297mm, viewBox 0 0 210 297, five Spare transforms and colours in drawing order, escaped label and no editor guides. All three PDF outputs measured one A4 page, 594.96 x 841.92 pt.",
+      "evidence": [
+        "output/final/1440.svg",
+        "output/final/390.pdf",
+        "output/final/320.pdf",
+        "output/final-flow.txt"
+      ]
+    },
+    {
+      "name": "First attempts and self-review",
+      "result": "recovered",
+      "detail": "Absolute working directory was rejected before the first workspace read. Used relative project paths. Screenshot helper initially exited, then ran with a relative temporary directory. First print check raced a second print. Second read rotated words in spatial order. Separated print operations and read PDF in content order. A screenshot read during generation was repeated after completion. Early phone views showed a small paper and partial multi-warning buttons. Adjusted the layout and rechecked. Self-reviewed only.",
+      "evidence": [
+        "output/self-check.md",
+        "output/lint-first.txt",
+        "output/first-flow.txt",
+        "output/second-flow.txt",
+        "output/polished/rotated-320.png",
+        "output/final/rotated-320.png"
+      ]
+    }
+  ],
+  "interventions": []
+}

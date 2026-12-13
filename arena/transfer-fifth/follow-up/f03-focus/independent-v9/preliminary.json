@@ -1,0 +1,17 @@
+{
+  "stage":"獨立操作及原生 SVG 初判，尚未讀取產品 source",
+  "build":"../reviewed-v9/site",
+  "verdict":"需修正",
+  "sizes":[[1440,900],[390,640],[320,480]],
+  "failures":[
+    {"id":"ime","steps":"FJORD 中間 ㄊ → ㄊㄞ → ㄊㄞˊ → 臺 或取消，Undo","actual":"兩條路徑都還原為 FJOㄊㄞˊRD，原生下載相同，增加四筆歷史","expected":"完成一次組字只需 Undo 一次，取消組字不留歷史","proof":"ime1"},
+    {"id":"creation","steps":"文字工具點空白後立即 4ms 每字輸入 Pine，650ms 後 Undo","actual":"整個文字消失。先等 350ms 再輸入則保留 Pin","expected":"兩種速度 Undo 都保留 Pin","proof":"quick1"},
+    {"id":"tspan","steps":"兩行絕對座標 99/122 改父 y 99 到 106，Undo","actual":"初改兩行未移，Undo 變 92/115。x 同源且混用相對位置也受影響","expected":"修改時 106/129，Undo 原位 99/122，Redo 再改","proof":["position1","xpos1","ypos1","poem1"]},
+    {"id":"save","steps":"開 A、開 B 後分別直接 Save SVG","actual":"兩份均下載 untitled.svg，內容分別為 A/B。Undo/Redo 後與另存檔正常","expected":"建議檔名跟隨螢幕檔名","proof":"save2"},
+    {"id":"focus","steps":"box 填 class=bay，Enter，點 sun，右方向鍵，再按 q","actual":"焦點留在 class，sun 未移動，sun class 被寫成 q","expected":"畫布取得焦點，sun cx=121，不改寫 class","proof":["focus1","fields1"]},
+    {"id":"prompt","steps":"開第二份原稿","actual":"提示會清除歷史但 Undo 及 Redo 實際完整保留","expected":"提示符合實際行為","proof":["hist2","dirty1"]}
+  ],
+  "passed":["文件歷史空白及 A/B、未儲存取消和復原、另存建議名、跨 context 續編","一般文字新舊中插、局部 Undo/Redo","滑鼠和觸控歷史後換物件移動及 Tab 聚焦按鈕 Enter/Space","手機橫滑、單擊三項操作，ID/class 連打與停頓、Tab、下載重開","矩形、線段、尺寸、旋轉、群組、移動圖層及復原重做，tspan 改色和方向鍵移動，無絕對 y 的 dy 相對文字調整","建色票與重載、匯出、新 context 匯入、雙選套色、Undo/Redo、右移與另存"],
+  "observations":["三尺寸畫矩形時 console 有空 rx/ry 警告，完成後下載無此空屬性","第一次測具將普通群組視作圖層，其後改為 SVG-Edit 明示 class=layer，保留初稿","首輪 hist1 未處理開檔對話，type1 以手機雙觸未進字編，shapes1 分組 selector 及暫態等待，layers1 同名 selector，均各自保留","瀏覽器 http://editor.test 非安全 origin，實際下載由瀏覽器接手。原生開檔確認窗以 Ok/Cancel 實際操作，另存時未出現 OS 儲存對話。"],
+  "environment":"Chrome Linux headless，手機 Chromium touch 模擬，組字用原生 Chrome CDP，非實體裝置或作業系統 IME"
+}

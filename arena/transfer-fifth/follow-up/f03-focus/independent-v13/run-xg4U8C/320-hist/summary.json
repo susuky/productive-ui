@@ -1,0 +1,216 @@
+{
+  "tally": {
+    "dir": "run-xg4U8C/320-hist",
+    "passed": 7,
+    "total": 13,
+    "issues": [
+      {
+        "dir": "run-xg4U8C/320-hist",
+        "tag": "pointer then key movement",
+        "ok": false,
+        "actual": 8,
+        "expected": 9
+      },
+      {
+        "dir": "run-xg4U8C/320-hist",
+        "tag": "keyboard Undo Enter",
+        "ok": false,
+        "actual": [
+          "tool_undo",
+          3
+        ],
+        "expected": [
+          "tool_undo",
+          4
+        ]
+      },
+      {
+        "dir": "run-xg4U8C/320-hist",
+        "tag": "keyboard Undo Space",
+        "ok": false,
+        "actual": [
+          "tool_undo",
+          2
+        ],
+        "expected": [
+          "tool_undo",
+          3
+        ]
+      },
+      {
+        "dir": "run-xg4U8C/320-hist",
+        "tag": "keyboard Redo Space",
+        "ok": false,
+        "actual": [
+          "tool_redo",
+          3
+        ],
+        "expected": [
+          "tool_redo",
+          4
+        ]
+      },
+      {
+        "dir": "run-xg4U8C/320-hist",
+        "tag": "keyboard Redo Enter",
+        "ok": false,
+        "actual": [
+          "tool_redo",
+          4
+        ],
+        "expected": [
+          "tool_redo",
+          5
+        ]
+      },
+      {
+        "dir": "run-xg4U8C/320-hist",
+        "tag": "Escape plus movement",
+        "ok": false,
+        "actual": [
+          "BODY",
+          8
+        ],
+        "expected": [
+          "canvas",
+          10
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "tag": "viewport",
+      "ok": true,
+      "actual": [
+        320,
+        480
+      ],
+      "expected": [
+        320,
+        480
+      ]
+    },
+    {
+      "tag": "move 3",
+      "ok": true,
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "tag": "swipe from Undo",
+      "ok": true,
+      "actual": [
+        4,
+        94
+      ],
+      "expected": [
+        4,
+        "positive"
+      ]
+    },
+    {
+      "tag": "mouse/touch undo releases focus",
+      "ok": true,
+      "actual": [
+        "BODY",
+        3
+      ],
+      "expected": [
+        "canvas",
+        3
+      ]
+    },
+    {
+      "tag": "pointer redo releases focus",
+      "ok": true,
+      "actual": [
+        "BODY",
+        4
+      ],
+      "expected": [
+        "canvas",
+        4
+      ]
+    },
+    {
+      "tag": "pointer then key movement",
+      "ok": false,
+      "actual": 8,
+      "expected": 9
+    },
+    {
+      "tag": "tab to Undo",
+      "ok": true,
+      "actual": "tool_undo",
+      "expected": "tool_undo"
+    },
+    {
+      "tag": "keyboard Undo Enter",
+      "ok": false,
+      "actual": [
+        "tool_undo",
+        3
+      ],
+      "expected": [
+        "tool_undo",
+        4
+      ]
+    },
+    {
+      "tag": "keyboard Undo Space",
+      "ok": false,
+      "actual": [
+        "tool_undo",
+        2
+      ],
+      "expected": [
+        "tool_undo",
+        3
+      ]
+    },
+    {
+      "tag": "keyboard Redo Space",
+      "ok": false,
+      "actual": [
+        "tool_redo",
+        3
+      ],
+      "expected": [
+        "tool_redo",
+        4
+      ]
+    },
+    {
+      "tag": "keyboard Redo Enter",
+      "ok": false,
+      "actual": [
+        "tool_redo",
+        4
+      ],
+      "expected": [
+        "tool_redo",
+        5
+      ]
+    },
+    {
+      "tag": "Escape plus movement",
+      "ok": false,
+      "actual": [
+        "BODY",
+        8
+      ],
+      "expected": [
+        "canvas",
+        10
+      ]
+    },
+    {
+      "tag": "page / console / assets",
+      "ok": true,
+      "actual": [],
+      "expected": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,67 @@
+--- a/packages/svgcanvas/core/history.js
++++ b/packages/svgcanvas/core/history.js
+@@ -187,6 +187,10 @@
+  * @implements {module:history.HistoryCommand}
+ */
+ export class MoveElementCommand extends Command {
++  type () {
++    return 'MoveElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The DOM element that was moved
+   * @param {Element} oldNextSibling - The element's next sibling before it was moved
+@@ -241,6 +245,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class InsertElementCommand extends Command {
++  type () {
++    return 'InsertElementCommand'
++  }
++
+   /**
+    * @param {Element} elem - The newly added DOM element
+    * @param {string} text - An optional string visible to user related to this change
+@@ -288,6 +296,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class RemoveElementCommand extends Command {
++  type () {
++    return 'RemoveElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The removed DOM element
+   * @param {Node} oldNextSibling - The DOM element's nextSibling when it was in the DOM
+@@ -345,6 +357,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class ChangeElementCommand extends Command {
++  type () {
++    return 'ChangeElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The DOM element that was changed
+   * @param {module:history.CommandAttributes} attrs - Attributes to be changed with the values they had *before* the change
+@@ -448,6 +464,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class BatchCommand extends Command {
++  type () {
++    return 'BatchCommand'
++  }
++
+   /**
+   * @param {string} [text] - An optional string visible to user related to this change
+   */
+--- a/src/editor/extensions/ext-opensave/ext-opensave.js
++++ b/src/editor/extensions/ext-opensave/ext-opensave.js
+@@ -167,7 +167,6 @@
+           mimeTypes: ['image/*']
+         })
+         const svgContent = await blob.text()
+-        svgCanvas.clear()
+         await svgEditor.loadSvgString(svgContent)
+         svgEditor.updateCanvas(true)
+         handle = blob.handle

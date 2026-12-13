@@ -1,0 +1,119 @@
+{
+  "audit": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "observed": {
+      "textNodes": 121,
+      "controls": 29
+    },
+    "targets": {
+      "minTextPx": 12,
+      "targetPx": 24
+    },
+    "findings": [
+      {
+        "rule": "small-text",
+        "selector": "#node2 > text:nth-of-type(2)",
+        "kind": "svg-text",
+        "fontSizePx": 9.5,
+        "targetPx": 12,
+        "text": "check_east"
+      },
+      {
+        "rule": "small-text",
+        "selector": "#node3 > text:nth-of-type(2)",
+        "kind": "svg-text",
+        "fontSizePx": 9.5,
+        "targetPx": 12,
+        "text": "check_west"
+      }
+    ],
+    "manual": [
+      {
+        "rule": "painted-background",
+        "selector": "#node1 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Intake"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node2 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Check"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node2 > text:nth-of-type(2)",
+        "kind": "svg-text",
+        "text": "check_east"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node3 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Check"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node3 > text:nth-of-type(2)",
+        "kind": "svg-text",
+        "text": "check_west"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node4 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Records"
+      },
+      {
+        "rule": "painted-background",
+        "selector": "#node5 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "text": "Publish"
+      }
+    ]
+  },
+  "violations": [
+    {
+      "id": "heading-order",
+      "impact": "moderate",
+      "tags": [
+        "cat.semantics",
+        "best-practice"
+      ],
+      "description": "Ensure the order of headings is semantically correct",
+      "help": "Heading levels should only increase by one",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "heading-order",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<h1>",
+                  "target": [
+                    "h1"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Heading order invalid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "moderate",
+          "html": "<h3><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3 4v6a4 4 0 004 4h13m-5-5 5 5-5 5\"></path></svg>Incoming <span>2</span></h3>",
+          "target": [
+            "#incoming > h3"
+          ],
+          "failureSummary": "Fix any of the following:\n  Heading order invalid"
+        }
+      ]
+    }
+  ]
+}

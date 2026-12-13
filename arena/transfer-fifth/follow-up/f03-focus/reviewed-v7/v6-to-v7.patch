@@ -1,0 +1,70 @@
+--- a/packages/svgcanvas/core/history.js
++++ b/packages/svgcanvas/core/history.js
+@@ -638,7 +638,7 @@
+       const elem = elems[i]
+       if (!elem) { continue }
+       elements[i] = elem
+-      oldValues[i] = elem.getAttribute(attrName)
++      oldValues[i] = attrName === '#text' ? elem.textContent : elem.getAttribute(attrName)
+     }
+     this.undoableChangeStack[p] = {
+       attrName,
+@@ -664,7 +664,8 @@
+       if (!elem) { continue }
+       const changes = {}
+       changes[attrName] = changeset.oldValues[i]
+-      if (changes[attrName] !== elem.getAttribute(attrName)) {
++      const value = attrName === '#text' ? elem.textContent : elem.getAttribute(attrName)
++      if (changes[attrName] !== value) {
+         batchCmd.addSubCommand(new ChangeElementCommand(elem, changes, attrName))
+       }
+     }
+--- a/packages/svgcanvas/core/svg-exec.js
++++ b/packages/svgcanvas/core/svg-exec.js
+@@ -416,6 +416,14 @@
+     svgCanvas.prepareSvg(newDoc)
+ 
+     const batchCmd = new BatchCommand('Change Source')
++    batchCmd.documentStates = {
++      before: {
++        drawing: svgCanvas.getCurrentDrawing(),
++        width: svgCanvas.contentW,
++        height: svgCanvas.contentH,
++        zoom: svgCanvas.getZoom()
++      }
++    }
+ 
+     // remove old svg document
+     const { nextSibling } = svgCanvas.getSvgContent()
+@@ -628,6 +636,12 @@
+ 
+     // reset zoom
+     svgCanvas.setZoom(1)
++    batchCmd.documentStates.after = {
++      drawing: svgCanvas.getCurrentDrawing(),
++      width: svgCanvas.contentW,
++      height: svgCanvas.contentH,
++      zoom: svgCanvas.getZoom()
++    }
+ 
+     svgCanvas.clearSelection()
+     pathModule.clearData()
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -49,6 +49,16 @@
+       } else if (eventType === EventTypes.AFTER_APPLY || eventType === EventTypes.AFTER_UNAPPLY) {
+         const cmdType = cmd.type()
+         const isApply = (eventType === EventTypes.AFTER_APPLY)
++        if (cmdType === 'BatchCommand' && cmd.documentStates) {
++          const state = cmd.documentStates[isApply ? 'after' : 'before']
++          svgCanvas.current_drawing_ = state.drawing
++          svgCanvas.setSvgContent(state.drawing.getSvgElem())
++          svgCanvas.contentW = state.width
++          svgCanvas.contentH = state.height
++          svgCanvas.setZoom(state.zoom)
++          svgCanvas.setUseData(svgCanvas.getSvgContent())
++          svgCanvas.call('sourcechanged', [svgCanvas.getSvgContent()])
++        }
+         if (cmdType === 'ChangeElementCommand' && cmd.elem === svgCanvas.getSvgContent()) {
+           const values = isApply ? cmd.newValues : cmd.oldValues
+           if (values.width !== null && values.width !== undefined && values.width !== '') {
