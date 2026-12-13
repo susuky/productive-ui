@@ -1,0 +1,48 @@
+- banner:
+  - navigation "分析工具":
+    - text: Calibra
+    - button "未命名分析 檔案選單": 未命名分析
+    - status: 已儲存至本機
+    - button "復原「新增空白分析」 (Ctrl Z)"
+    - button "重做 (Ctrl Shift Z)" [disabled]
+    - button "匯入 CSV"
+    - button "儲存工作檔"
+    - button "匯出結果"
+- main:
+  - region "校正曲線":
+    - heading "校正曲線" [level=1]
+    - button "擬合詳情"
+    - text: 標準品 擬合線 未知樣本 從標準品開始建立曲線
+    - button "匯入量測 CSV"
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 0 / 0 納入
+    - button "新增標準品": 新增
+    - table "標準品":
+      - rowgroup:
+        - row "納入 名稱 / ID 濃度 mg/L 響應 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "名稱 / ID"
+          - columnheader "濃度 mg/L"
+          - columnheader "響應 AU"
+          - columnheader "殘差 AU"
+      - rowgroup:
+        - row "尚無標準品 匯入 CSV":
+          - cell "尚無標準品 匯入 CSV":
+            - text: 尚無標準品
+            - button "匯入 CSV"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 0 筆
+    - button "新增未知樣本": 新增
+    - table "未知樣本":
+      - rowgroup:
+        - row "名稱 / ID 響應 AU 濃度 mg/L":
+          - columnheader "名稱 / ID"
+          - columnheader "響應 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup:
+        - row "尚無未知樣本 匯入 CSV":
+          - cell "尚無未知樣本 匯入 CSV":
+            - text: 尚無未知樣本
+            - button "匯入 CSV"

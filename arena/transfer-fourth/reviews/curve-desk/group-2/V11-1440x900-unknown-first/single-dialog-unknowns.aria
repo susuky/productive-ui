@@ -1,0 +1,37 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - button "未命名分析"
+  - status: 已自動儲存
+  - button "復原 新增空白分析 (Ctrl+Z)"
+  - button "重做 (Ctrl+Shift+Z)" [disabled]
+  - button "工作檔"
+  - button "匯出 CSV"
+- main:
+  - region "校正曲線":
+    - heading "校正曲線" [level=2]
+    - heading "建立校正曲線" [level=3]
+    - paragraph: 匯入兩種以上濃度的標準品，開始擬合。
+    - button "匯入標準品 CSV"
+    - button "載入範例分析"
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 納入 0 / 0
+    - button "匯入 CSV 標準品": 匯入 CSV
+    - button "新增標準品": 新增
+    - text: 尚無標準品，請匯入 CSV 或新增一筆量測。
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 0 筆
+    - button "匯入 CSV 未知樣本": 匯入 CSV
+    - button "新增未知樣本": 新增
+    - text: 尚無未知樣本，請匯入 CSV 或新增一筆量測。
+- dialog "匯入未知樣本 CSV":
+  - heading "匯入未知樣本 CSV" [level=2]
+  - button "關閉"
+  - text: 選擇 UTF-8 CSV 檔案
+  - button "選擇 UTF-8 CSV 檔案"
+  - paragraph: 首列欄位順序
+  - code: id,label,response
+  - paragraph: 已讀取 3 筆未知樣本。
+  - button "取消"
+  - button "匯入"

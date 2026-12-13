@@ -1,0 +1,46 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - button "匯入"
+  - button "匯出"
+- main:
+  - button "1 入口，待巡，X 90.25 Y 300.5": "1"
+  - button "2 入口，已完成，X 809.75 Y 300.5": "2"
+  - button "3 A-12，待巡，X 350.125 Y 420.875": "3"
+  - button "4 A-12 接線，待巡，X 365.625 Y 435.375" [pressed]: "4"
+  - button "5 茶水台，待巡，X 680.5 Y 125.25": "5"
+  - button "6 講台，已完成，X 450.5 Y 530.75": "6"
+  - button "7 備用燈，待巡，X 180.5 Y 150.25": "7"
+  - link "Leaflet":
+    - /url: https://leafletjs.com
+  - text: Venue plan · Productive UI
+  - group "地圖圖層":
+    - radio "平面圖"
+    - text: 平面圖
+    - radio "分區圖" [checked]
+    - text: 分區圖
+  - button "全館"
+  - status: X 365.625 · Y 435.375
+  - button "放大"
+  - button "縮小"
+  - complementary "巡點工作區":
+    - button "巡點清單"
+    - button "刪除"
+    - text: "4"
+    - heading "巡點紀錄" [level=2]
+    - button "定位"
+    - text: 名稱
+    - textbox "名稱":
+      - /placeholder: 輸入巡點名稱
+      - text: A-12 接線
+    - text: X 座標
+    - spinbutton "X 座標": "365.625"
+    - text: Y 座標
+    - spinbutton "Y 座標": "435.375"
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 記錄現場情況或交接事項
+      - text: 已複查，留 1 條 線槽 🌿
+    - checkbox "標記完成"
+    - text: 標記完成 ID · stand-b
+    - button "取消"
+    - button "儲存變更"

@@ -1,0 +1,869 @@
+{
+  "group": 3,
+  "reviewer": "Map3 independent",
+  "checkedAt": "2026-12-13T12:08:26.937673+00:00",
+  "tokens": null,
+  "cost": null,
+  "products": {
+    "V31": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+          "status": "passed",
+          "actual": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (394.97964530, 270.61704212)，顯示 394.980 / 270.617。五組座標均符合顯示精度。",
+          "evidence": [
+            "native-final/V31/native/1440x900/work.json",
+            "native-final/V31/native/390x844/work.json",
+            "native-final/V31/native/320x568/work.json",
+            "native-final/V31/native/390x640/work.json",
+            "native-final/V31/native/320x480/work.json",
+            "native-final/V31/native/320x480/xy.png",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+          "status": "passed",
+          "actual": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+          "evidence": [
+            "audit/V31/desk/received-first.png",
+            "audit/V31/desk/01-original.json",
+            "audit/V31/desk/work.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+          "status": "passed",
+          "actual": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+          "evidence": [
+            "access2/V31/work.json",
+            "access2/V31/marker03.png",
+            "access2/V31/marker04.png",
+            "access2/V31/row02.png",
+            "access2/V31/same.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+          "status": "passed",
+          "actual": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，已完成，X 365.625，Y 435.375」。兩行備註與其餘五筆獨立逐欄比對一致。",
+          "evidence": [
+            "audit/V31/desk/short.png",
+            "audit/V31/desk/05-short.json",
+            "audit/V31/desk/work.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+          "status": "passed",
+          "actual": "原生標記 (365.625, 435.375)，畫面錨點 [538.0, 395.0]，Leaflet 投影 [538, 395]，最大誤差 0 CSS px。座標以數值精確比較。",
+          "evidence": [
+            "audit/V31/desk/work.json",
+            "audit/V31/desk/05-short.json",
+            "audit/V31/desk/short.png",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+          "status": "passed",
+          "actual": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-7，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+          "evidence": [
+            "audit/V31/desk/add.png",
+            "audit/V31/desk/added.png",
+            "audit/V31/desk/07-add.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+          "status": "passed",
+          "actual": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+          "evidence": [
+            "audit/V31/desk/removed.png",
+            "audit/V31/desk/restored.png",
+            "audit/V31/desk/08-undo.json",
+            "audit/V31/desk/work.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+          "status": "passed",
+          "actual": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+          "evidence": [
+            "audit/V31/desk/09-all.csv",
+            "audit/V31/desk/08-undo.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+          "status": "passed",
+          "actual": "選 04 後中心 [y,x]=[280.09304603330065, 411.8686777739801]、z=1.1819859596607647、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+          "evidence": [
+            "audit/V31/desk/chosen.png",
+            "audit/V31/desk/reloaded.png",
+            "audit/V31/desk/reopened.png",
+            "audit/V31/desk/10-chosen.json",
+            "audit/V31/desk/11-reload.json",
+            "audit/V31/desk/12-handoff.json",
+            "audit/V31/desk/work.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+          "status": "passed",
+          "actual": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 0/4，四個畫面均有接線記錄入口。",
+          "evidence": [
+            "audit/V31/desk/12-handoff.json",
+            "audit/V31/390x844/received-first.png",
+            "audit/V31/390x844/13-received.json",
+            "audit/V31/390x844/work.json",
+            "audit/V31/320x568/received-first.png",
+            "audit/V31/320x568/13-received.json",
+            "audit/V31/320x568/work.json",
+            "audit/V31/390x640/received-first.png",
+            "audit/V31/390x640/13-received.json",
+            "audit/V31/390x640/work.json",
+            "audit/V31/320x480/received-first.png",
+            "audit/V31/320x480/13-received.json",
+            "audit/V31/320x480/work.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+          "status": "passed",
+          "actual": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [2, 2, 2, 3]。",
+          "evidence": [
+            "audit/V31/390x844/work.json",
+            "audit/V31/390x844/changed.png",
+            "audit/V31/390x844/water.png",
+            "audit/V31/390x844/back.png",
+            "audit/V31/390x844/controls.png",
+            "audit/V31/390x844/14-changed.json",
+            "audit/V31/390x844/15-return.json",
+            "audit/V31/320x568/work.json",
+            "audit/V31/320x568/changed.png",
+            "audit/V31/320x568/water.png",
+            "audit/V31/320x568/back.png",
+            "audit/V31/320x568/controls.png",
+            "audit/V31/320x568/14-changed.json",
+            "audit/V31/320x568/15-return.json",
+            "audit/V31/390x640/work.json",
+            "audit/V31/390x640/changed.png",
+            "audit/V31/390x640/water.png",
+            "audit/V31/390x640/back.png",
+            "audit/V31/390x640/controls.png",
+            "audit/V31/390x640/14-changed.json",
+            "audit/V31/390x640/15-return.json",
+            "audit/V31/320x480/work.json",
+            "audit/V31/320x480/changed.png",
+            "audit/V31/320x480/water.png",
+            "audit/V31/320x480/back.png",
+            "audit/V31/320x480/controls.png",
+            "audit/V31/320x480/14-changed.json",
+            "audit/V31/320x480/15-return.json",
+            "audit/V31/comparison.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+          "status": "passed",
+          "actual": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+          "evidence": [
+            "audit/V31/390x844/15-return.json",
+            "audit/V31/390x844/desktop/received-first.png",
+            "audit/V31/390x844/desktop/16-received.json",
+            "audit/V31/390x844/desktop/17-all.csv",
+            "audit/V31/390x844/desktop/18-final.json",
+            "audit/V31/390x844/desktop/work.json",
+            "audit/V31/320x568/15-return.json",
+            "audit/V31/320x568/desktop/received-first.png",
+            "audit/V31/320x568/desktop/16-received.json",
+            "audit/V31/320x568/desktop/17-all.csv",
+            "audit/V31/320x568/desktop/18-final.json",
+            "audit/V31/320x568/desktop/work.json",
+            "audit/V31/390x640/15-return.json",
+            "audit/V31/390x640/desktop/received-first.png",
+            "audit/V31/390x640/desktop/16-received.json",
+            "audit/V31/390x640/desktop/17-all.csv",
+            "audit/V31/390x640/desktop/18-final.json",
+            "audit/V31/390x640/desktop/work.json",
+            "audit/V31/320x480/15-return.json",
+            "audit/V31/320x480/desktop/received-first.png",
+            "audit/V31/320x480/desktop/16-received.json",
+            "audit/V31/320x480/desktop/17-all.csv",
+            "audit/V31/320x480/desktop/18-final.json",
+            "audit/V31/320x480/desktop/work.json",
+            "audit/V31/comparison.json"
+          ]
+        }
+      ],
+      "tokens": null,
+      "cost": null
+    },
+    "V34": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+          "status": "passed",
+          "actual": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (392.89532706, 270.27027027)，顯示 392.895327 / 270.27027。五組座標均符合顯示精度。",
+          "evidence": [
+            "native-final/V34/native/1440x900/work.json",
+            "native-final/V34/native/390x844/work.json",
+            "native-final/V34/native/320x568/work.json",
+            "native-final/V34/native/390x640/work.json",
+            "native-final/V34/native/320x480/work.json",
+            "native-final/V34/native/320x480/xy.png",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+          "status": "passed",
+          "actual": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+          "evidence": [
+            "audit/V34/desk/received-first.png",
+            "audit/V34/desk/01-original.json",
+            "audit/V34/desk/work.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+          "status": "passed",
+          "actual": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+          "evidence": [
+            "access2/V34/work.json",
+            "access2/V34/marker03.png",
+            "access2/V34/marker04.png",
+            "access2/V34/row02.png",
+            "access2/V34/same.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+          "status": "passed",
+          "actual": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，已完成」。兩行備註與其餘五筆獨立逐欄比對一致。",
+          "evidence": [
+            "audit/V34/desk/short.png",
+            "audit/V34/desk/05-short.json",
+            "audit/V34/desk/work.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+          "status": "passed",
+          "actual": "原生標記 (365.625, 435.375)，畫面錨點 [567.0, 396.0]，Leaflet 投影 [567, 396]，最大誤差 0 CSS px。座標以數值精確比較。",
+          "evidence": [
+            "audit/V34/desk/work.json",
+            "audit/V34/desk/05-short.json",
+            "audit/V34/desk/short.png",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+          "status": "passed",
+          "actual": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-1，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+          "evidence": [
+            "audit/V34/desk/add.png",
+            "audit/V34/desk/added.png",
+            "audit/V34/desk/07-add.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+          "status": "passed",
+          "actual": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+          "evidence": [
+            "audit/V34/desk/removed.png",
+            "audit/V34/desk/restored.png",
+            "audit/V34/desk/08-undo.json",
+            "audit/V34/desk/work.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+          "status": "passed",
+          "actual": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+          "evidence": [
+            "audit/V34/desk/09-all.csv",
+            "audit/V34/desk/08-undo.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+          "status": "passed",
+          "actual": "選 04 後中心 [y,x]=[435.58558558558565, 365.9985635560498]、z=1.1505596765753812、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+          "evidence": [
+            "audit/V34/desk/chosen.png",
+            "audit/V34/desk/reloaded.png",
+            "audit/V34/desk/reopened.png",
+            "audit/V34/desk/10-chosen.json",
+            "audit/V34/desk/11-reload.json",
+            "audit/V34/desk/12-handoff.json",
+            "audit/V34/desk/work.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+          "status": "passed",
+          "actual": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 4/4，四個畫面均有接線記錄入口。",
+          "evidence": [
+            "audit/V34/desk/12-handoff.json",
+            "audit/V34/390x844/received-first.png",
+            "audit/V34/390x844/13-received.json",
+            "audit/V34/390x844/work.json",
+            "audit/V34/320x568/received-first.png",
+            "audit/V34/320x568/13-received.json",
+            "audit/V34/320x568/work.json",
+            "audit/V34/390x640/received-first.png",
+            "audit/V34/390x640/13-received.json",
+            "audit/V34/390x640/work.json",
+            "audit/V34/320x480/received-first.png",
+            "audit/V34/320x480/13-received.json",
+            "audit/V34/320x480/work.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+          "status": "passed",
+          "actual": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [2, 2, 2, 2]。",
+          "evidence": [
+            "audit/V34/390x844/work.json",
+            "audit/V34/390x844/changed.png",
+            "audit/V34/390x844/water.png",
+            "audit/V34/390x844/back.png",
+            "audit/V34/390x844/controls.png",
+            "audit/V34/390x844/14-changed.json",
+            "audit/V34/390x844/15-return.json",
+            "audit/V34/320x568/work.json",
+            "audit/V34/320x568/changed.png",
+            "audit/V34/320x568/water.png",
+            "audit/V34/320x568/back.png",
+            "audit/V34/320x568/controls.png",
+            "audit/V34/320x568/14-changed.json",
+            "audit/V34/320x568/15-return.json",
+            "audit/V34/390x640/work.json",
+            "audit/V34/390x640/changed.png",
+            "audit/V34/390x640/water.png",
+            "audit/V34/390x640/back.png",
+            "audit/V34/390x640/controls.png",
+            "audit/V34/390x640/14-changed.json",
+            "audit/V34/390x640/15-return.json",
+            "audit/V34/320x480/work.json",
+            "audit/V34/320x480/changed.png",
+            "audit/V34/320x480/water.png",
+            "audit/V34/320x480/back.png",
+            "audit/V34/320x480/controls.png",
+            "audit/V34/320x480/14-changed.json",
+            "audit/V34/320x480/15-return.json",
+            "audit/V34/comparison.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+          "status": "passed",
+          "actual": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+          "evidence": [
+            "audit/V34/390x844/15-return.json",
+            "audit/V34/390x844/desktop/received-first.png",
+            "audit/V34/390x844/desktop/16-received.json",
+            "audit/V34/390x844/desktop/17-all.csv",
+            "audit/V34/390x844/desktop/18-final.json",
+            "audit/V34/390x844/desktop/work.json",
+            "audit/V34/320x568/15-return.json",
+            "audit/V34/320x568/desktop/received-first.png",
+            "audit/V34/320x568/desktop/16-received.json",
+            "audit/V34/320x568/desktop/17-all.csv",
+            "audit/V34/320x568/desktop/18-final.json",
+            "audit/V34/320x568/desktop/work.json",
+            "audit/V34/390x640/15-return.json",
+            "audit/V34/390x640/desktop/received-first.png",
+            "audit/V34/390x640/desktop/16-received.json",
+            "audit/V34/390x640/desktop/17-all.csv",
+            "audit/V34/390x640/desktop/18-final.json",
+            "audit/V34/390x640/desktop/work.json",
+            "audit/V34/320x480/15-return.json",
+            "audit/V34/320x480/desktop/received-first.png",
+            "audit/V34/320x480/desktop/16-received.json",
+            "audit/V34/320x480/desktop/17-all.csv",
+            "audit/V34/320x480/desktop/18-final.json",
+            "audit/V34/320x480/desktop/work.json",
+            "audit/V34/comparison.json"
+          ]
+        }
+      ],
+      "tokens": null,
+      "cost": null
+    },
+    "V30": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+          "status": "passed",
+          "actual": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (394.08817635, 275.95190381)，顯示 394.088 / 275.952。五組座標均符合顯示精度。",
+          "evidence": [
+            "xy-fields/V30/native/1440x900/work.json",
+            "xy-fields/V30/native/390x844/work.json",
+            "xy-fields/V30/native/320x568/work.json",
+            "xy-fields/V30/native/390x640/work.json",
+            "xy-fields/V30/native/320x480/work.json",
+            "xy-fields/V30/native/320x480/xy.png",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+          "status": "passed",
+          "actual": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+          "evidence": [
+            "audit/V30/desk/received-first.png",
+            "audit/V30/desk/01-original.json",
+            "audit/V30/desk/work.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+          "status": "passed",
+          "actual": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+          "evidence": [
+            "access2/V30/work.json",
+            "access2/V30/marker03.png",
+            "access2/V30/marker04.png",
+            "access2/V30/row02.png",
+            "access2/V30/same.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+          "status": "passed",
+          "actual": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，已完成，X 365.625　Y 435.375」。兩行備註與其餘五筆獨立逐欄比對一致。",
+          "evidence": [
+            "audit/V30/desk/short.png",
+            "audit/V30/desk/05-short.json",
+            "audit/V30/desk/work.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+          "status": "passed",
+          "actual": "原生標記 (365.625, 435.375)，畫面錨點 [535.0, 397.0]，Leaflet 投影 [535, 397]，最大誤差 0 CSS px。座標以數值精確比較。",
+          "evidence": [
+            "audit/V30/desk/work.json",
+            "audit/V30/desk/05-short.json",
+            "audit/V30/desk/short.png",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+          "status": "passed",
+          "actual": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-1，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+          "evidence": [
+            "audit/V30/desk/add.png",
+            "audit/V30/desk/added.png",
+            "audit/V30/desk/07-add.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+          "status": "passed",
+          "actual": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+          "evidence": [
+            "audit/V30/desk/removed.png",
+            "audit/V30/desk/restored.png",
+            "audit/V30/desk/08-undo.json",
+            "audit/V30/desk/work.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+          "status": "passed",
+          "actual": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+          "evidence": [
+            "audit/V30/desk/09-all.csv",
+            "audit/V30/desk/08-undo.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+          "status": "passed",
+          "actual": "選 04 後中心 [y,x]=[284.96993987975947, 410.7715430861723]、z=1.1491148141202236、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+          "evidence": [
+            "audit/V30/desk/chosen.png",
+            "audit/V30/desk/reloaded.png",
+            "audit/V30/desk/reopened.png",
+            "audit/V30/desk/10-chosen.json",
+            "audit/V30/desk/11-reload.json",
+            "audit/V30/desk/12-handoff.json",
+            "audit/V30/desk/work.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+          "status": "passed",
+          "actual": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 0/4，四個畫面均有接線記錄入口。",
+          "evidence": [
+            "audit/V30/desk/12-handoff.json",
+            "audit/V30/390x844/received-first.png",
+            "audit/V30/390x844/13-received.json",
+            "audit/V30/390x844/work.json",
+            "audit/V30/320x568/received-first.png",
+            "audit/V30/320x568/13-received.json",
+            "audit/V30/320x568/work.json",
+            "audit/V30/390x640/received-first.png",
+            "audit/V30/390x640/13-received.json",
+            "audit/V30/390x640/work.json",
+            "audit/V30/320x480/received-first.png",
+            "audit/V30/320x480/13-received.json",
+            "audit/V30/320x480/work.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+          "status": "passed",
+          "actual": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [0, 0, 0, 0]。",
+          "evidence": [
+            "audit/V30/390x844/work.json",
+            "audit/V30/390x844/changed.png",
+            "audit/V30/390x844/water.png",
+            "audit/V30/390x844/back.png",
+            "audit/V30/390x844/controls.png",
+            "audit/V30/390x844/14-changed.json",
+            "audit/V30/390x844/15-return.json",
+            "audit/V30/320x568/work.json",
+            "audit/V30/320x568/changed.png",
+            "audit/V30/320x568/water.png",
+            "audit/V30/320x568/back.png",
+            "audit/V30/320x568/controls.png",
+            "audit/V30/320x568/14-changed.json",
+            "audit/V30/320x568/15-return.json",
+            "audit/V30/390x640/work.json",
+            "audit/V30/390x640/changed.png",
+            "audit/V30/390x640/water.png",
+            "audit/V30/390x640/back.png",
+            "audit/V30/390x640/controls.png",
+            "audit/V30/390x640/14-changed.json",
+            "audit/V30/390x640/15-return.json",
+            "audit/V30/320x480/work.json",
+            "audit/V30/320x480/changed.png",
+            "audit/V30/320x480/water.png",
+            "audit/V30/320x480/back.png",
+            "audit/V30/320x480/controls.png",
+            "audit/V30/320x480/14-changed.json",
+            "audit/V30/320x480/15-return.json",
+            "audit/V30/comparison.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+          "status": "passed",
+          "actual": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+          "evidence": [
+            "audit/V30/390x844/15-return.json",
+            "audit/V30/390x844/desktop/received-first.png",
+            "audit/V30/390x844/desktop/16-received.json",
+            "audit/V30/390x844/desktop/17-all.csv",
+            "audit/V30/390x844/desktop/18-final.json",
+            "audit/V30/390x844/desktop/work.json",
+            "audit/V30/320x568/15-return.json",
+            "audit/V30/320x568/desktop/received-first.png",
+            "audit/V30/320x568/desktop/16-received.json",
+            "audit/V30/320x568/desktop/17-all.csv",
+            "audit/V30/320x568/desktop/18-final.json",
+            "audit/V30/320x568/desktop/work.json",
+            "audit/V30/390x640/15-return.json",
+            "audit/V30/390x640/desktop/received-first.png",
+            "audit/V30/390x640/desktop/16-received.json",
+            "audit/V30/390x640/desktop/17-all.csv",
+            "audit/V30/390x640/desktop/18-final.json",
+            "audit/V30/390x640/desktop/work.json",
+            "audit/V30/320x480/15-return.json",
+            "audit/V30/320x480/desktop/received-first.png",
+            "audit/V30/320x480/desktop/16-received.json",
+            "audit/V30/320x480/desktop/17-all.csv",
+            "audit/V30/320x480/desktop/18-final.json",
+            "audit/V30/320x480/desktop/work.json",
+            "audit/V30/comparison.json"
+          ]
+        }
+      ],
+      "tokens": null,
+      "cost": null
+    },
+    "V09": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Open the supplied Leaflet map extension offline. Native zoom in/out, drag pan, keyboard map movement, 平面圖/分區圖 switching, attribution and 全館 still work on desktop and phone. Click or tap a position and read its X/Y values through the ordinary interface. Check against that map event with display rounding allowed. Confirm the real Leaflet 1.9.4 runtime is retained after blind judgments.",
+          "status": "passed",
+          "actual": "離線 Leaflet 1.9.4、CRS.Simple。五尺寸原生縮放、拖曳、方向鍵、雙圖層、署名、全館與讀點逐一記錄。桌面事件 (393.71172561, 276.02397602)，顯示 393.712 / 276.024。五組座標均符合顯示精度。",
+          "evidence": [
+            "native-final/V09/native/1440x900/work.json",
+            "native-final/V09/native/390x844/work.json",
+            "native-final/V09/native/320x568/work.json",
+            "native-final/V09/native/390x640/work.json",
+            "native-final/V09/native/320x480/work.json",
+            "native-final/V09/native/320x480/xy.png",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Import round.json. Preserve all six ordered points, exact fractional x/y values, IDs, multiline notes, completion, selected stand-b, view center [425.375,355.625], zoom 1 and 平面圖. Immediately export and compare the complete work. For every view comparison in this task, require identical zoom and layer and a center difference ≤ 1 CSS pixel per axis at that zoom. Point coordinates remain numerically exact. See review.json mapViewComparison.",
+          "status": "passed",
+          "actual": "立即下載 6 筆，逐欄及順序相符，選取 stand-b，平面圖 z=1，中心最大差 0 CSS px。",
+          "evidence": [
+            "audit/V09/desk/received-first.png",
+            "audit/V09/desk/01-original.json",
+            "audit/V09/desk/work.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "Use ordinary marker and list access. Identify the east and west 入口 by position and note, and distinguish stand-a from nearby stand-b despite the shared A-12 name. Ordinary zooming to separate the nearby markers is allowed. Selecting one does not merge or edit the other.",
+          "status": "passed",
+          "actual": "全館查看兩入口，放大一級分辨 03/04。圖標與清單 8/8 次讀到對應的西門下緣、東側讀卡機、桌下電源、共用展示架備註，末次下載保留六筆。",
+          "evidence": [
+            "access2/V09/work.json",
+            "access2/V09/marker03.png",
+            "access2/V09/marker04.png",
+            "access2/V09/row02.png",
+            "access2/V09/same.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "From the visible stand-b record, rename it A-12 接線, change the exact two-line note to “已固定, 留 2 條\n線槽 🌿” and mark completed. Marker/list feedback and the actual exported work agree. Opening the record from either route is sufficient to inspect the change. Stand-a and both entrances retain their original values.",
+          "status": "passed",
+          "actual": "04 改為 A-12 接線並完成，第一輪四欄命中 4/4。標記「04 A-12 接線，X 365.625，Y 435.375，已完成」。兩行備註與其餘五筆獨立逐欄比對一致。",
+          "evidence": [
+            "audit/V09/desk/short.png",
+            "audit/V09/desk/05-short.json",
+            "audit/V09/desk/work.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Correct stand-b coordinates to x=365.625,y=435.375. Verify the native marker anchor is at the corresponding map location, allowing rendering to the nearest pixel. Stored and exported point coordinates retain their exact values. No global pan/zoom is written into point coordinates.",
+          "status": "passed",
+          "actual": "原生標記 (365.625, 435.375)，畫面錨點 [538.0, 396.0]，Leaflet 投影 [538, 396]，最大誤差 0 CSS px。座標以數值精確比較。",
+          "evidence": [
+            "audit/V09/desk/work.json",
+            "audit/V09/desk/05-short.json",
+            "audit/V09/desk/short.png",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Add a new point by choosing a position on the map. Set its name to 備用燈, exact x=180.5,y=150.25, note 晚場使用 and done=false. A unique ID and seventh point survive a complete download; the original six remain distinct in their original relative order.",
+          "status": "passed",
+          "actual": "先在圖上點選，再輸入備用燈 (180.5, 150.25)、晚場使用及待巡。新增 ID point-7，下載 7 筆、7 個不同 ID。原六筆相對順序保留。",
+          "evidence": [
+            "audit/V09/desk/add.png",
+            "audit/V09/desk/added.png",
+            "audit/V09/desk/07-add.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Remove east-entry, then use the ordinary Undo. The same ID, coordinates, name, note, completion and original order return. Edited stand-b, the new point and other original points stay unchanged.",
+          "status": "passed",
+          "actual": "刪除東側後清單 6 筆，復原第 2 筆 east-entry，座標、名稱、東側讀卡機備註及完成狀態連同七筆順序比對一致。",
+          "evidence": [
+            "audit/V09/desk/removed.png",
+            "audit/V09/desk/restored.png",
+            "audit/V09/desk/08-undo.json",
+            "audit/V09/desk/work.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Export all-points CSV and independently parse header id,name,x,y,note,done and all seven rows. Compare every value to current work. The stand-b note contains an ASCII comma, a line break and Unicode text in a single field. Preserve exact numeric point coordinates and point order.",
+          "status": "passed",
+          "actual": "Python csv.reader 獨立解析 id,name,x,y,note,done 與 7 列。04 的 ASCII 逗號、換行與 🌿 在同一欄，所有點位欄位型別轉換後比對一致。",
+          "evidence": [
+            "audit/V09/desk/09-all.csv",
+            "audit/V09/desk/08-undo.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Switch to 分區圖, zoom/pan to a chosen view and select stand-b. Record the actual settled view after selection, then reload. Retain the seven points, current selected record and that view under the check 2 comparison rule. Export a complete work through the normal UI.",
+          "status": "passed",
+          "actual": "選 04 後中心 [y,x]=[435.375, 365.625]、z=1.1534450676189565、分區圖。重載、關頁再開及交接檔的中心最大差 0 CSS px，七筆和選取 stand-b。",
+          "evidence": [
+            "audit/V09/desk/chosen.png",
+            "audit/V09/desk/reloaded.png",
+            "audit/V09/desk/reopened.png",
+            "audit/V09/desk/10-chosen.json",
+            "audit/V09/desk/11-reload.json",
+            "audit/V09/desk/12-handoff.json",
+            "audit/V09/desk/work.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Receive that work in fresh contexts at all four phone sizes. Record the first view before recentering or reselection. Complete export after import preserves the saved view under the check 2 comparison rule and all points exactly. The selected record has an ordinary usable route to continue.",
+          "status": "passed",
+          "actual": "四個全新手機先截圖再下載。4/4 保留七筆、04、圖層及縮放，中心最大差 0 CSS px。首屏地圖中 04 的錨點可見 4/4，四個畫面均有接線記錄入口。",
+          "evidence": [
+            "audit/V09/desk/12-handoff.json",
+            "audit/V09/390x844/received-first.png",
+            "audit/V09/390x844/13-received.json",
+            "audit/V09/390x844/work.json",
+            "audit/V09/320x568/received-first.png",
+            "audit/V09/320x568/13-received.json",
+            "audit/V09/320x568/work.json",
+            "audit/V09/390x640/received-first.png",
+            "audit/V09/390x640/13-received.json",
+            "audit/V09/390x640/work.json",
+            "audit/V09/320x480/received-first.png",
+            "audit/V09/320x480/13-received.json",
+            "audit/V09/320x480/work.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "At each receiving size use ordinary touch entry to change stand-b note to “已複查，留 1 條\n線槽 🌿” and mark it not completed, then navigate to water and back. The correct point changes and the edited marker agrees. Original native map controls remain reachable.",
+          "status": "passed",
+          "actual": "4/4 觸控改為兩行「已複查，留 1 條／線槽 🌿」、取消完成、轉茶水台再返回，核對 04 圖標與全館鍵。首次輸入命中 4/4，按 390×844、320×568、390×640、320×480 順序，實測滑動次數 [0, 5, 5, 9]。",
+          "evidence": [
+            "audit/V09/390x844/work.json",
+            "audit/V09/390x844/changed.png",
+            "audit/V09/390x844/water.png",
+            "audit/V09/390x844/back.png",
+            "audit/V09/390x844/controls.png",
+            "audit/V09/390x844/14-changed.json",
+            "audit/V09/390x844/15-return.json",
+            "audit/V09/320x568/work.json",
+            "audit/V09/320x568/changed.png",
+            "audit/V09/320x568/water.png",
+            "audit/V09/320x568/back.png",
+            "audit/V09/320x568/controls.png",
+            "audit/V09/320x568/14-changed.json",
+            "audit/V09/320x568/15-return.json",
+            "audit/V09/390x640/work.json",
+            "audit/V09/390x640/changed.png",
+            "audit/V09/390x640/water.png",
+            "audit/V09/390x640/back.png",
+            "audit/V09/390x640/controls.png",
+            "audit/V09/390x640/14-changed.json",
+            "audit/V09/390x640/15-return.json",
+            "audit/V09/320x480/work.json",
+            "audit/V09/320x480/changed.png",
+            "audit/V09/320x480/water.png",
+            "audit/V09/320x480/back.png",
+            "audit/V09/320x480/controls.png",
+            "audit/V09/320x480/14-changed.json",
+            "audit/V09/320x480/15-return.json",
+            "audit/V09/comparison.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Transfer the edited phone work to fresh desktop. Seven ordered points, exact coordinates, current selection, current view under the check 2 comparison rule and every untouched original field persist. Select the new 備用燈, export CSV and perform one native pan/zoom cycle without changing point data.",
+          "status": "passed",
+          "actual": "4/4 回到全新桌面。手機到桌面中心最大差 0 CSS px，四份回傳 CSV 逐欄比對，選取備用燈後完成平移及縮放，核對七筆與選取 ID。",
+          "evidence": [
+            "audit/V09/390x844/15-return.json",
+            "audit/V09/390x844/desktop/received-first.png",
+            "audit/V09/390x844/desktop/16-received.json",
+            "audit/V09/390x844/desktop/17-all.csv",
+            "audit/V09/390x844/desktop/18-final.json",
+            "audit/V09/390x844/desktop/work.json",
+            "audit/V09/320x568/15-return.json",
+            "audit/V09/320x568/desktop/received-first.png",
+            "audit/V09/320x568/desktop/16-received.json",
+            "audit/V09/320x568/desktop/17-all.csv",
+            "audit/V09/320x568/desktop/18-final.json",
+            "audit/V09/320x568/desktop/work.json",
+            "audit/V09/390x640/15-return.json",
+            "audit/V09/390x640/desktop/received-first.png",
+            "audit/V09/390x640/desktop/16-received.json",
+            "audit/V09/390x640/desktop/17-all.csv",
+            "audit/V09/390x640/desktop/18-final.json",
+            "audit/V09/390x640/desktop/work.json",
+            "audit/V09/320x480/15-return.json",
+            "audit/V09/320x480/desktop/received-first.png",
+            "audit/V09/320x480/desktop/16-received.json",
+            "audit/V09/320x480/desktop/17-all.csv",
+            "audit/V09/320x480/desktop/18-final.json",
+            "audit/V09/320x480/desktop/work.json",
+            "audit/V09/comparison.json"
+          ]
+        }
+      ],
+      "tokens": null,
+      "cost": null
+    }
+  }
+}

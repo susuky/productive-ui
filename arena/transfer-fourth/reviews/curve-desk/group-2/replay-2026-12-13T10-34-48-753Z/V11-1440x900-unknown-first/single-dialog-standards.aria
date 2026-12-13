@@ -1,0 +1,66 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - button "未命名分析"
+  - status: 已自動儲存
+  - button "復原 匯入 3 筆未知樣本 (Ctrl+Z)"
+  - button "重做 (Ctrl+Shift+Z)" [disabled]
+  - button "工作檔"
+  - button "匯出 CSV"
+- main:
+  - region "校正曲線":
+    - heading "校正曲線" [level=2]
+    - heading "建立校正曲線" [level=3]
+    - paragraph: 匯入兩種以上濃度的標準品，開始擬合。
+    - button "匯入標準品 CSV"
+    - button "載入範例分析"
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 納入 0 / 0
+    - button "匯入 CSV 標準品": 匯入 CSV
+    - button "新增標準品": 新增
+    - text: 尚無標準品，請匯入 CSV 或新增一筆量測。
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 3 筆
+    - button "匯入 CSV 未知樣本": 匯入 CSV
+    - button "新增未知樣本": 新增
+    - text: 請至少納入兩筆標準品。
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID 名稱 響應 AU 濃度 mg/L":
+          - columnheader "ID"
+          - columnheader "名稱"
+          - columnheader "響應 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup:
+        - row "u01 選取未知樣本 u01 北側 編輯未知樣本 u01 響應 0.50 AU —":
+          - cell "u01"
+          - rowheader "選取未知樣本 u01 北側":
+            - button "選取未知樣本 u01 北側" [pressed]: 北側
+          - cell "編輯未知樣本 u01 響應 0.50 AU":
+            - button "編輯未知樣本 u01 響應 0.50 AU": "0.50"
+          - cell "—"
+        - row "u02 選取未知樣本 u02 北側 編輯未知樣本 u02 響應 0.70 AU —":
+          - cell "u02"
+          - rowheader "選取未知樣本 u02 北側":
+            - button "選取未知樣本 u02 北側": 北側
+          - cell "編輯未知樣本 u02 響應 0.70 AU":
+            - button "編輯未知樣本 u02 響應 0.70 AU": "0.70"
+          - cell "—"
+        - row "u03 選取未知樣本 u03 QC, \"低值\" 第二次 編輯未知樣本 u03 響應 0.20 AU —":
+          - cell "u03"
+          - rowheader "選取未知樣本 u03 QC, \"低值\" 第二次":
+            - button "選取未知樣本 u03 QC, \"低值\" 第二次": QC, "低值" 第二次
+          - cell "編輯未知樣本 u03 響應 0.20 AU":
+            - button "編輯未知樣本 u03 響應 0.20 AU": "0.20"
+          - cell "—"
+- dialog "匯入標準品 CSV":
+  - heading "匯入標準品 CSV" [level=2]
+  - button "關閉"
+  - text: 選擇 UTF-8 CSV 檔案
+  - button "選擇 UTF-8 CSV 檔案"
+  - paragraph: 首列欄位順序
+  - code: id,label,concentration,response,included
+  - paragraph: 已讀取 6 筆標準品。
+  - button "取消"
+  - button "匯入"

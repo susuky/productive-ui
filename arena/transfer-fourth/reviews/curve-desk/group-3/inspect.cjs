@@ -1,0 +1,1 @@
+const {play,products,viewports}=require('./common.cjs');play(async open=>{for(const {alias:a} of products)for(let i of [0,4]){const w=await open(a,viewports[i],'inspect/'+a+'/'+i);await w.snap('start');await w.ctx.close()}})

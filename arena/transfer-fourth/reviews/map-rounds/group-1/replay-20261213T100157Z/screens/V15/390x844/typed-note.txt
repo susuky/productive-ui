@@ -1,0 +1,65 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - navigation "巡點檔案":
+    - button "匯入":
+      - img
+      - text: 匯入
+    - button "匯出":
+      - img
+      - text: 匯出
+    - button "CSV":
+      - img
+      - text: CSV
+- main:
+  - region "場地地圖":
+    - img "展館東西分區"
+    - button "01 入口 · X 90.250 · Y 300.500 · 待巡": "01"
+    - button "02 入口 · X 809.750 · Y 300.500 · 已完成":
+      - text: "02"
+      - img
+    - button "03 A-12 · X 350.125 · Y 420.875 · 待巡": "03"
+    - button "04 A-12 接線 · X 365.625 · Y 435.375 · 已完成":
+      - text: "04"
+      - img
+    - button "05 茶水台 · X 680.500 · Y 125.250 · 待巡": "05"
+    - button "06 講台 · X 450.500 · Y 530.750 · 已完成":
+      - text: "06"
+      - img
+    - button "07 備用燈 · X 180.500 · Y 150.250 · 待巡": "07"
+    - button "放大"
+    - button "縮小"
+    - radio "平面圖"
+    - text: 平面圖
+    - radio "分區圖" [checked]
+    - text: 分區圖
+    - link "Leaflet":
+      - /url: https://leafletjs.com
+    - text: Venue plan · Productive UI
+    - button "全館":
+      - img
+      - text: 全館
+    - img
+    - status: X 365.625 · Y 435.375
+  - complementary "巡點紀錄":
+    - heading "編輯巡點 04" [level=2]
+    - button "關閉編輯":
+      - img
+    - text: 巡點名稱
+    - textbox "巡點名稱":
+      - /placeholder: 例如：西入口
+      - text: A-12 接線
+    - text: X 座標
+    - spinbutton "X 座標": "365.625"
+    - text: Y 座標
+    - spinbutton "Y 座標": "435.375"
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 輸入巡點備註
+      - text: 已複查，留 1 條 線槽 🌿
+    - checkbox "已完成" [checked]
+    - text: 已完成
+    - button "刪除":
+      - img
+      - text: 刪除
+    - button "取消"
+    - button "儲存"

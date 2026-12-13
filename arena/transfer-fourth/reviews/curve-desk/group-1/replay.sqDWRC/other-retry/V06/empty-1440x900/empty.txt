@@ -1,0 +1,42 @@
+- banner:
+  - img "Calibra 標誌"
+  - text: Calibra
+  - button "未命名分析"
+  - button "新增分析"
+  - button "開啟工作檔"
+  - button "復原"
+  - button "重做" [disabled]
+  - status: 已存至本機
+  - button "儲存工作檔"
+  - button "匯出未知樣本結果 CSV" [disabled]: 匯出結果
+- main:
+  - region "校正與殘差圖":
+    - heading "校正曲線" [level=1]
+    - button "計算方式與使用說明"
+    - button "已納入 0 / 0"
+    - button "放大圖表"
+    - strong: 等待校正資料
+    - paragraph: 至少需要兩筆納入擬合的標準品。
+    - img
+    - button "匯入標準品 CSV"
+  - region "量測資料":
+    - heading "標準品" [level=2]
+    - text: "0"
+    - button "匯入標準品 CSV": 匯入 CSV
+    - button "匯出標準品 CSV" [disabled]
+    - button "新增標準品"
+    - strong: 尚無標準品
+    - button "新增標準品"
+    - link "下載 CSV 範本":
+      - /url: ./samples/standards.csv
+    - heading "未知樣本" [level=2]
+    - text: "0"
+    - button "匯入未知樣本 CSV": 匯入 CSV
+    - button "新增未知樣本"
+    - strong: 尚無未知樣本
+    - button "新增未知樣本"
+    - link "下載 CSV 範本":
+      - /url: ./samples/unknowns.csv
+- status:
+  - text: 已建立空白分析
+  - button "復原"

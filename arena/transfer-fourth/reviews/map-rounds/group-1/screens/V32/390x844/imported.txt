@@ -1,0 +1,58 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - navigation "資料交接":
+    - button "匯入交接檔 JSON": 匯入
+    - button "匯出 CSV": CSV
+    - button "匯出交接檔 JSON": 交接檔
+- main:
+  - region "場地地圖":
+    - img "海風展館平面圖"
+    - button "1 · 入口 · 待巡 · X 90.25 Y 300.5"
+    - button "2 · 入口 · 已完成 · X 809.75 Y 300.5"
+    - button "3 · A-12 · 待巡 · X 350.125 Y 420.875":
+      - img
+    - button "4 · A-12 · 待巡 · X 355.625 Y 425.375":
+      - img
+    - button "5 · 茶水台 · 待巡 · X 680.5 Y 125.25"
+    - button "6 · 講台 · 已完成 · X 450.5 Y 530.75"
+    - button "Zoom in"
+    - button "Zoom out"
+    - button "全館"
+    - radio "平面圖" [checked]
+    - text: 平面圖
+    - radio "分區圖"
+    - text: 分區圖
+    - link "Leaflet":
+      - /url: https://leafletjs.com
+    - text: Venue plan · Productive UI
+    - status: X 355.625 · Y 425.375
+    - button "新增巡點"
+  - complementary "巡點清單":
+    - heading "巡點記錄" [level=2]
+    - text: 已完成
+    - strong: "2"
+    - text: / 6
+    - progressbar "巡點完成進度"
+    - group "依狀態篩選":
+      - button "全部 6" [pressed]
+      - button "待巡 4"
+      - button "已完成 2"
+    - article:
+      - button "開啟巡點 1 入口 X 90.25 Y 300.5": 01 入口 西側門片 先檢查下緣 X 90.25 Y 300.5
+      - button "標記完成 1 入口"
+    - article:
+      - button "開啟巡點 2 入口 X 809.75 Y 300.5": 02 入口 東側讀卡機 X 809.75 Y 300.5
+      - button "改為待巡 2 入口" [pressed]
+    - article:
+      - button "開啟巡點 3 A-12 X 350.125 Y 420.875": 03 A-12 電源在桌下 X 350.125 Y 420.875
+      - button "標記完成 3 A-12"
+    - article:
+      - button "開啟巡點 4 A-12 X 355.625 Y 425.375": 04 A-12 共用展示架，勿移動 X 355.625 Y 425.375
+      - button "標記完成 4 A-12"
+    - article:
+      - button "開啟巡點 5 茶水台 X 680.5 Y 125.25": 05 茶水台 補 3 個杯子 🌿 X 680.5 Y 125.25
+      - button "標記完成 5 茶水台"
+    - article:
+      - button "開啟巡點 6 講台 X 450.5 Y 530.75": 06 講台 字幕投影 X 450.5 Y 530.75
+      - button "改為待巡 6 講台" [pressed]
+- status: 已匯入 6 筆巡點

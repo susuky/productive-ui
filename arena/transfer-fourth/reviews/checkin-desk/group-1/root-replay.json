@@ -1,0 +1,40 @@
+{
+  "completedAt": "2026-12-13T09:53:36.515634+00:00",
+  "source": "replay.sh",
+  "originalScript": "replay-first.sh",
+  "output": "replays/20261213T094225Z",
+  "processId": "3bb082d5686c47b2ab541881dc8caf12",
+  "nativeDownloads": 296,
+  "nativeDifferences": 0,
+  "firstResult": {
+    "passed": 47,
+    "blocked": 1,
+    "reason": "The replay executed source confirm.cjs, but its output folder omitted the evidence copy required by check 6.",
+    "file": "replays/20261213T094225Z/functions-first.json"
+  },
+  "correction": "Copy the executed confirm.cjs alongside the other evidence scripts; add it to replay bootstrap; grade the unchanged observations with REVIEW_RUN set to the replay directory.",
+  "rootCorrectionAttempt": {
+    "processId": "d5e71e65a82e4908a49cd1b927cbf9d3",
+    "missingEnvironment": "REVIEW_RUN",
+    "effect": "The first correction command regraded the original observation folder. It regenerated functions.json and native-comparisons.json with the same 48 passed outcomes and 296 zero-difference native files; their checkedAt fields changed to the actual regrade time. The original checkedAt values were not separately preserved.",
+    "sourceRegradedAt": "2026-12-13T09:52:04+00:00",
+    "originalBlindJudgmentsChanged": false,
+    "rawActionsAndDownloadsChanged": false
+  },
+  "finalResult": {
+    "passed": 48,
+    "blocked": 0
+  },
+  "productsChanged": false,
+  "originalBlindJudgmentsChanged": false,
+  "timestampRecovery": {
+    "recoveredAt": "2026-12-13T10:10:36.275763+00:00",
+    "sourceAgent": "/root/fourth_review_checkin_1",
+    "source": "Existing tool output from the original reviewer; no current-file reread or time inference.",
+    "quotedOutput": "judgments 2026-12-13T09:29:11.375Z 2026-12-13T09:33:27.139Z 2026-12-13T09:39:08+00:00",
+    "confirmedField": "functions.json.checkedAt",
+    "restoredValue": "2026-12-13T09:39:08+00:00",
+    "nativeComparisonsOriginalCheckedAt": null,
+    "nativeComparisonsCurrentCheckedAt": "2026-12-13T09:52:04+00:00"
+  }
+}

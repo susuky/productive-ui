@@ -1,0 +1,85 @@
+[
+  {
+    "action": "received",
+    "roles": "- banner:\n  - heading \"海風展館\" [level=1]\n  - button \"匯入交接檔 JSON\": 匯入\n  - button \"匯出\"\n- main:\n  - region \"展館地圖\":\n    - button \"03 A-12，待巡，X 350.125 Y 420.875\": \"03\"\n    - button \"04 A-12，待巡，X 355.625 Y 425.375\": \"04\"\n    - radio \"平面圖\" [checked]\n    - text: 平面圖\n    - radio \"分區圖\"\n    - text: 分區圖\n    - button \"放大\"\n    - button \"縮小\"\n    - link \"Leaflet\":\n      - /url: https://leafletjs.com\n    - text: Venue plan · Productive UI\n    - button \"全館\"\n  - complementary \"巡點管理\":\n    - button \"返回清單\": 清單\n    - heading \"04 巡點紀錄\" [level=2]\n    - button \"上一個巡點\"\n    - button \"下一個巡點\"\n    - text: 名稱\n    - textbox \"名稱\":\n      - /placeholder: 輸入巡點名稱\n      - text: A-12\n    - checkbox \"標記完成\"\n    - text: 已完成 備註\n    - textbox \"備註\":\n      - /placeholder: 輸入巡點備註\n      - text: 共用展示架，勿移動\n    - text: X\n    - textbox \"X 座標\": \"355.625\"\n    - text: \"Y\"\n    - textbox \"Y 座標\": \"425.375\"\n    - button \"刪除\"\n    - button \"定位\""
+  },
+  {
+    "action": "first-input",
+    "name": "名稱",
+    "v": {
+      "x": 169,
+      "y": 447,
+      "ok": true
+    },
+    "method": "tap",
+    "focus": true,
+    "before": "A-12",
+    "expected": "A-12 接線",
+    "actual": "A-12 接線",
+    "retainedFocus": true
+  },
+  {
+    "action": "first-input",
+    "name": "備註",
+    "v": {
+      "x": 213,
+      "y": 506,
+      "ok": true
+    },
+    "method": "tap",
+    "focus": true,
+    "before": "共用展示架，勿移動",
+    "expected": "已固定, 留 2 條\n線槽 🌿",
+    "actual": "已固定, 留 2 條\n線槽 🌿",
+    "retainedFocus": true
+  },
+  {
+    "action": "first-input",
+    "name": "X 座標",
+    "v": {
+      "x": 110,
+      "y": 563,
+      "ok": true
+    },
+    "method": "tap",
+    "focus": true,
+    "before": "355.625",
+    "expected": "365.625",
+    "actual": "365.625",
+    "retainedFocus": true
+  },
+  {
+    "action": "first-input",
+    "name": "Y 座標",
+    "v": {
+      "x": 297,
+      "y": 563,
+      "ok": true
+    },
+    "method": "tap",
+    "focus": true,
+    "before": "425.375",
+    "expected": "435.375",
+    "actual": "435.375",
+    "retainedFocus": true
+  },
+  {
+    "action": "tap",
+    "label": "完成 ↔ 待巡",
+    "v": {
+      "x": 316,
+      "y": 447,
+      "ok": true
+    }
+  },
+  {
+    "action": "check",
+    "was": false,
+    "want": true,
+    "actual": true
+  },
+  {
+    "action": "settled",
+    "roles": "- banner:\n  - heading \"海風展館\" [level=1]\n  - button \"匯入交接檔 JSON\": 匯入\n  - button \"匯出\"\n- main:\n  - region \"展館地圖\":\n    - button \"03 A-12，待巡，X 350.125 Y 420.875\": \"03\"\n    - button \"04 A-12 接線，已完成，X 365.625 Y 435.375\": \"04\"\n    - radio \"平面圖\" [checked]\n    - text: 平面圖\n    - radio \"分區圖\"\n    - text: 分區圖\n    - button \"放大\"\n    - button \"縮小\"\n    - link \"Leaflet\":\n      - /url: https://leafletjs.com\n    - text: Venue plan · Productive UI\n    - button \"全館\"\n  - complementary \"巡點管理\":\n    - button \"返回清單\": 清單\n    - heading \"04 巡點紀錄\" [level=2]\n    - button \"上一個巡點\"\n    - button \"下一個巡點\"\n    - text: 名稱\n    - textbox \"名稱\":\n      - /placeholder: 輸入巡點名稱\n      - text: A-12 接線\n    - checkbox \"標記完成\" [checked]\n    - text: 已完成 備註\n    - textbox \"備註\":\n      - /placeholder: 輸入巡點備註\n      - text: 已固定, 留 2 條 線槽 🌿\n    - text: X\n    - textbox \"X 座標\": \"365.625\"\n    - text: \"Y\"\n    - textbox \"Y 座標\": \"435.375\"\n    - button \"刪除\"\n    - button \"定位\""
+  }
+]

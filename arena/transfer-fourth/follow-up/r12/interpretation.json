@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-12-13T09:11:56.691142+00:00",
+  "run": "r12",
+  "origin": "Builder-reported rapid touch selection observation. Extra coordinator investigation after the first submission was frozen.",
+  "productFilesChanged": false,
+  "probeTrials": 10,
+  "probeTrialsWithImmediateMiss": 7,
+  "causalControlTrials": 4,
+  "disabledDoubleClickZoomTrials": [
+    {
+      "trial": 2,
+      "selectedAllSix": true
+    },
+    {
+      "trial": 4,
+      "selectedAllSix": true
+    }
+  ],
+  "rawPointsUnchanged": true,
+  "finding": "Rapid taps on nearby markers trigger native double-tap zoom. During the 250 ms zoom transition, marker geometry moves; some sampled centers leave the 320 px viewport, or move between hit inspection and touch. The resulting selection remains on the last actually clicked marker. Pausing after the final missed tap does not select the offscreen target. With doubleClickZoom disabled only in browser memory, both controlled six-tap trials select all six points, with unchanged point records.",
+  "benchmarkDisposition": "Keep original first submission and author observations. No fixed score or anonymous judgment changed. Independent reviewers continue their frozen ordinary workflows without receiving this finding."
+}

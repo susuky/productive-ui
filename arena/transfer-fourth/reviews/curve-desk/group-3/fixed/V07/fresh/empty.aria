@@ -1,0 +1,59 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - button "未命名分析"
+  - status: 已存於本機
+  - navigation "工作檔":
+    - button "使用說明"
+    - button "復原" [disabled]
+    - button "重做" [disabled]
+    - button "新增分析"
+    - button "開啟工作檔"
+    - button "儲存工作檔"
+- main:
+  - article:
+    - heading "校正曲線" [level=2]
+    - text: 擬合線 標準品
+    - button "未知樣本" [disabled] [pressed]
+    - text: 線性擬合方程式
+    - strong: —
+    - text: 決定係數 R²
+    - strong: —
+    - text: 響應值 (AU)
+    - group "濃度與響應值擬合圖": 匯入標準品 CSV 開始分析
+    - heading "殘差圖" [level=2]
+    - text: 殘差 (AU)
+    - group "量測響應值減去擬合響應值": 擬合後顯示殘差
+  - article:
+    - heading "標準品 0 / 0 納入" [level=2]
+    - button "匯入標準品 CSV": 匯入 CSV
+    - button "匯出標準品 CSV" [disabled]: 匯出 CSV
+    - table "標準品":
+      - rowgroup:
+        - row "納入 ID 名稱 濃度 mg/L 響應值 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "ID"
+          - columnheader "名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "響應值 AU"
+          - columnheader "殘差 AU"
+      - rowgroup
+    - strong: 拖曳標準品 CSV 到這裡
+    - code: id,label,concentration,response,included
+    - link "下載範例":
+      - /url: ./samples/standards.csv
+  - article:
+    - heading "未知樣本 0" [level=2]
+    - button "匯入未知樣本 CSV": 匯入 CSV
+    - button "匯出未知樣本結果 CSV" [disabled]: 匯出結果
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID 名稱 響應值 AU 濃度 mg/L":
+          - columnheader "ID"
+          - columnheader "名稱"
+          - columnheader "響應值 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup
+    - strong: 拖曳未知樣本 CSV 到這裡
+    - code: id,label,response
+    - link "下載範例":
+      - /url: ./samples/unknowns.csv

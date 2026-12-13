@@ -1,0 +1,283 @@
+DOS V01
+  - heading "海風展館 巡點記錄" [level=1]
+  - status: 已儲存於本機
+  - button "匯入交接檔"
+  - button "匯出" [expanded]
+  - button "匯出交接檔 JSON"
+  - button "匯出全部巡點 CSV"
+  - button "新增巡點"
+    - region "海風展館地圖，方向鍵平移，加減鍵縮放，Enter 選取中心座標":
+      - button "第 2 點 入口，X 809.75，Y 300.5，已完成"
+      - button "第 6 點 講台，X 450.5，Y 530.75，已完成"
+    - heading "巡點清單" [level=2]
+    - button "復原" [disabled]
+        - checkbox "第 1 點 入口，標記完成": 待巡
+        - checkbox "第 2 點 入口，取消完成" [checked]: 完成
+        - checkbox "第 3 點 A-12，標記完成": 待巡
+        - checkbox "第 4 點 A-12，標記完成": 待巡
+        - button "刪除"
+        - checkbox "第 5 點 茶水台，標記完成": 待巡
+        - checkbox "第 6 點 講台，取消完成" [checked]: 完成
+ADD V01
+  - heading "海風展館 巡點記錄" [level=1]
+  - status: 已儲存於本機
+  - button "匯入交接檔"
+  - button "匯出"
+  - button "取消新增巡點" [pressed]: 取消
+    - region "海風展館地圖，方向鍵平移，加減鍵縮放，Enter 選取中心座標":
+      - button "第 2 點 入口，X 809.75，Y 300.5，已完成"
+      - button "第 6 點 講台，X 450.5，Y 530.75，已完成"
+    - status: 點選巡點位置
+    - heading "巡點清單" [level=2]
+    - button "復原" [disabled]
+        - checkbox "第 1 點 入口，標記完成": 待巡
+        - checkbox "第 2 點 入口，取消完成" [checked]: 完成
+        - checkbox "第 3 點 A-12，標記完成": 待巡
+        - checkbox "第 4 點 A-12，標記完成": 待巡
+        - button "刪除"
+        - checkbox "第 5 點 茶水台，標記完成": 待巡
+        - checkbox "第 6 點 講台，取消完成" [checked]: 完成
+ON V01
+  - heading "海風展館 巡點記錄" [level=1]
+  - status: 已儲存於本機
+  - button "匯入交接檔"
+  - button "匯出"
+  - button "新增巡點"
+    - region "海風展館地圖，方向鍵平移，加減鍵縮放，Enter 選取中心座標":
+      - button "第 2 點 入口，X 809.75，Y 300.5，已完成"
+      - button "第 6 點 講台，X 450.5，Y 530.75，已完成"
+    - button "在此新增"
+    - heading "巡點清單" [level=2]
+    - button "復原" [disabled]
+        - checkbox "第 1 點 入口，標記完成": 待巡
+        - checkbox "第 2 點 入口，取消完成" [checked]: 完成
+        - checkbox "第 3 點 A-12，標記完成": 待巡
+        - checkbox "第 4 點 A-12，標記完成": 待巡
+        - button "刪除"
+        - checkbox "第 5 點 茶水台，標記完成": 待巡
+        - checkbox "第 6 點 講台，取消完成" [checked]: 完成
+- dialog "新增巡點":
+  - heading "新增巡點" [level=2]
+  - button "取消編輯"
+  - textbox "名稱":
+  - spinbutton "X 座標": "248.571"
+  - spinbutton "Y 座標": "382.5"
+  - text: 備註
+  - textbox "備註":
+  - checkbox "已完成"
+    - button "取消"
+    - button "新增巡點"
+DEL V01
+  - heading "海風展館 巡點記錄" [level=1]
+  - status: 已儲存於本機
+  - button "匯入交接檔"
+  - button "匯出"
+  - button "新增巡點"
+    - region "海風展館地圖，方向鍵平移，加減鍵縮放，Enter 選取中心座標":
+      - button "第 5 點 講台，X 450.5，Y 530.75，已完成"
+    - heading "巡點清單" [level=2]
+    - button "復原刪除「入口」"
+        - checkbox "第 1 點 入口，標記完成": 待巡
+        - checkbox "第 2 點 A-12，標記完成": 待巡
+        - button "刪除"
+        - checkbox "第 3 點 A-12，標記完成": 待巡
+        - checkbox "第 4 點 茶水台，標記完成": 待巡
+        - checkbox "第 5 點 講台，取消完成" [checked]: 完成
+- status: 已刪除第 2 點「入口」
+- text: 已刪除第 2 點「入口」
+- button "復原"
+DOS V12
+  - heading "海風展館" [level=1]
+  - status: 已儲存於本機
+    - button "匯入":
+      - text: 匯入
+    - button "匯出":
+      - text: 匯出
+    - button "新增巡點":
+      - text: 新增巡點
+  - heading "巡點清單" [level=2]
+      - button "取消完成 · 02 入口" [pressed]:
+      - button "取消完成 · 06 講台" [pressed]:
+- dialog "匯出巡點":
+  - heading "匯出巡點" [level=2]
+  - paragraph: 2 / 6 已完成。交接檔包含全部巡點、選取位置與地圖視角。
+  - button "匯出交接檔 JSON"
+  - button "匯出全部巡點 CSV"
+- status: 已匯入 6 個巡點
+ADD V12
+  - heading "海風展館" [level=1]
+  - status: 已儲存於本機
+    - button "匯入":
+      - text: 匯入
+    - button "匯出":
+      - text: 匯出
+    - button "新增巡點":
+      - text: 新增巡點
+  - heading "巡點清單" [level=2]
+      - button "取消完成 · 02 入口" [pressed]:
+      - button "取消完成 · 06 講台" [pressed]:
+  - status: 點選巡點位置
+  - button "取消選取":
+- status: 已匯入 6 個巡點
+ON V12
+  - heading "海風展館" [level=1]
+  - status: 已儲存於本機
+    - button "匯入":
+      - text: 匯入
+    - button "匯出":
+      - text: 匯出
+    - button "新增巡點":
+      - text: 新增巡點
+  - heading "巡點清單" [level=2]
+  - heading "新增巡點" [level=2]
+  - checkbox "已完成"
+  - button "取消編輯":
+  - textbox "名稱":
+  - textbox "X": "244.933088"
+  - textbox "Y": "383"
+  - text: 備註
+  - textbox "備註":
+  - button "取消"
+  - button "儲存"
+      - button "取消完成 · 02 入口" [pressed]:
+      - button "取消完成 · 06 講台" [pressed]:
+    - button "新增巡點" [pressed]: +
+- status: 已匯入 6 個巡點
+DEL V12
+  - heading "海風展館" [level=1]
+  - status: 已儲存於本機
+    - button "匯入":
+      - text: 匯入
+    - button "匯出":
+      - text: 匯出
+    - button "新增巡點":
+      - text: 新增巡點
+  - heading "巡點清單" [level=2]
+  - text: 已刪除 02 入口
+  - button "復原":
+    - text: 復原
+      - button "取消完成 · 05 講台" [pressed]:
+- status: 入口 已刪除，可按復原
+DOS V13
+  - heading "海風展館" [level=1]
+  - button "匯入交接檔":
+    - text: 匯入交接檔
+  - button "匯出" [expanded]:
+    - text: 匯出
+  - button "匯出交接檔 JSON"
+  - button "匯出巡點清單 CSV"
+    - heading "巡點清單" [level=2]
+    - button "新增巡點"
+        - button "01 入口 標記完成"
+        - button "03 A-12 標記完成"
+        - button "04 A-12 標記完成"
+        - button "05 茶水台 標記完成"
+- status: 已匯入 6 個巡點
+ADD V13
+  - heading "海風展館" [level=1]
+  - button "匯入交接檔":
+    - text: 匯入交接檔
+  - button "匯出":
+    - text: 匯出
+    - status: 請在圖上點選巡點位置
+    - button "取消"
+    - heading "巡點清單" [level=2]
+    - button "取消選址" [pressed]
+        - button "01 入口 標記完成"
+        - button "03 A-12 標記完成"
+        - button "04 A-12 標記完成"
+        - button "05 茶水台 標記完成"
+- status: 已匯入 6 個巡點
+ON V13
+  - heading "海風展館" [level=1]
+  - button "匯入交接檔":
+    - text: 匯入交接檔
+  - button "匯出":
+    - text: 匯出
+    - heading "新增巡點 07" [level=2]
+    - button "取消編輯":
+    - textbox "名稱":
+    - spinbutton "X 座標": "260.468"
+    - spinbutton "Y 座標": "383"
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 輸入巡查事項或交接內容
+    - checkbox "標記完成"
+    - button "取消"
+    - button "儲存":
+      - text: 儲存
+DEL V13
+  - heading "海風展館" [level=1]
+  - button "匯入交接檔":
+    - text: 匯入交接檔
+  - button "匯出":
+    - text: 匯出
+    - heading "巡點清單" [level=2]
+    - button "新增巡點"
+        - button "01 入口 標記完成"
+        - button "02 A-12 標記完成"
+        - button "03 A-12 標記完成"
+        - button "04 茶水台 標記完成"
+    - text: 已刪除「入口」
+    - button "復原":
+      - text: 復原
+    - button "關閉復原提示":
+DOS V10
+  - heading "海風展館" [level=1]
+  - status: 已儲存在本機
+  - button "匯入"
+  - button "匯出" [expanded]
+  - region "匯出檔案":
+    - button "交接檔 JSON · 含地圖視角與所選巡點"
+    - button "巡點清單 CSV · 全部巡點紀錄"
+    - heading "巡點清單" [level=2]
+    - button "新增巡點"
+        - checkbox "1 入口，標記完成"
+        - checkbox "3 A-12，標記完成"
+        - checkbox "4 A-12，標記完成"
+        - checkbox "5 茶水台，標記完成"
+- status: 已匯入 6 筆巡點
+ADD V10
+  - heading "海風展館" [level=1]
+  - status: 已儲存在本機
+  - button "匯入"
+  - button "匯出"
+  - text: 點選地圖放置巡點
+  - button "取消"
+    - heading "巡點清單" [level=2]
+    - button "取消新增"
+        - checkbox "1 入口，標記完成"
+        - checkbox "3 A-12，標記完成"
+        - checkbox "4 A-12，標記完成"
+        - checkbox "5 茶水台，標記完成"
+- status: 已匯入 6 筆巡點
+ON V10
+  - heading "海風展館" [level=1]
+  - status: 變更尚未儲存
+  - button "匯入"
+  - button "匯出"
+  - button "7 新增巡點，待巡，X 264.030291 Y 384" [pressed]: "7"
+    - heading "新增巡點" [level=2]
+    - textbox "名稱":
+    - spinbutton "X 座標": "264.030291"
+    - spinbutton "Y 座標": "384"
+    - text: 備註
+    - textbox "備註":
+      - /placeholder: 記錄現場情況或交接事項
+    - checkbox "標記完成"
+    - button "取消"
+    - button "新增巡點"
+DEL V10
+  - heading "海風展館" [level=1]
+  - status: 已儲存在本機
+  - button "匯入"
+  - button "匯出"
+    - heading "巡點清單" [level=2]
+    - button "新增巡點"
+        - checkbox "1 入口，標記完成"
+        - checkbox "2 A-12，標記完成"
+        - checkbox "3 A-12，標記完成"
+        - checkbox "4 茶水台，標記完成"
+    - button "復原刪除"
+  - text: 已刪除「入口」
+  - button "復原"

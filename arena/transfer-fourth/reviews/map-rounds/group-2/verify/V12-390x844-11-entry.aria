@@ -1,0 +1,53 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - navigation "巡點工具":
+    - button "匯入"
+    - button "匯出"
+    - button "新增巡點":
+      - img
+      - text: 新增
+- complementary "巡點記錄":
+  - heading "04 編輯巡點" [level=2]
+  - checkbox "已完成" [checked]
+  - text: 已完成
+  - button "取消編輯":
+    - img
+  - text: 名稱
+  - textbox "名稱":
+    - /placeholder: 巡點名稱
+    - text: A-12 接線
+  - text: X
+  - textbox "X": "365.625"
+  - text: "Y"
+  - textbox "Y": "435.375"
+  - text: 備註
+  - textbox "備註":
+    - /placeholder: 可換行
+    - text: 已固定, 留 2 條 線槽 🌿
+  - button "刪除":
+    - img
+    - text: 刪除
+  - button "儲存"
+- main "海風展館地圖":
+  - region "展館平面圖":
+    - img "海風展館分區圖"
+    - button "01 入口 · 待巡 · X 90.25 · Y 300.5": "01"
+    - button "02 入口 · 已完成 · X 809.75 · Y 300.5": "02"
+    - button "03 A-12 · 待巡 · X 350.125 · Y 420.875": "03"
+    - button "04 A-12 接線 · 已完成 · X 365.625 · Y 435.375" [pressed]: "04"
+    - button "05 茶水台 · 待巡 · X 680.5 · Y 125.25": "05"
+    - button "06 講台 · 已完成 · X 450.5 · Y 530.75": "06"
+    - button "07 備用燈 · 待巡 · X 180.5 · Y 150.25": "07"
+    - button "放大"
+    - button "縮小"
+    - radio "平面圖"
+    - text: 平面圖
+    - radio "分區圖" [checked]
+    - text: 分區圖
+    - link "Leaflet":
+      - /url: https://leafletjs.com
+    - text: Venue plan · Productive UI
+  - button "全館"
+  - img
+  - status: 點選地圖查看座標
+- status: 已匯入 7 個巡點

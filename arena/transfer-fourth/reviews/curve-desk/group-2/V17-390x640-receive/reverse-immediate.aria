@@ -1,0 +1,120 @@
+- banner:
+  - heading "校正曲線工作台" [level=1]
+  - button "檔案"
+- navigation "前往區段":
+  - link "擬合圖":
+    - /url: "#curve"
+  - link "標準品":
+    - /url: "#standards"
+  - link "未知樣本":
+    - /url: "#unknowns"
+- main:
+  - region "線性擬合":
+    - heading "線性擬合" [level=2]
+    - text: 納入 排除 擬合線 選取 y = 0.02x + 0.1 R² = 1
+    - img "標準品校正曲線與殘差"
+    - text: s3 B, 30 濃度 30 mg/L 0.70 AU
+    - strong: 殘差 0 AU
+    - button "上一筆標準品"
+    - button "下一筆標準品"
+    - button "修正 s3 反應值": 修正
+    - button "排除標準品 s3": 排除
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 5 / 6 納入
+    - button "最大殘差"
+    - button "匯出 CSV（標準品）": 匯出 CSV
+    - table "標準品":
+      - rowgroup:
+        - row "納入 ID / 名稱 濃度 mg/L 反應值 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "ID / 名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "反應值 AU"
+          - columnheader "殘差 AU"
+      - rowgroup:
+        - row "納入標準品 s0 s0 Blank 0 修正標準品 s0 反應值 0.10 AU 0":
+          - cell "納入標準品 s0":
+            - checkbox "納入標準品 s0" [checked]
+          - cell "s0 Blank":
+            - button "s0 Blank"
+          - cell "0"
+          - cell "修正標準品 s0 反應值 0.10 AU":
+            - button "修正標準品 s0 反應值 0.10 AU": "0.10"
+          - cell "0"
+        - row "納入標準品 s1 s1 A1 10 修正標準品 s1 反應值 0.30 AU 0":
+          - cell "納入標準品 s1":
+            - checkbox "納入標準品 s1" [checked]
+          - cell "s1 A1":
+            - button "s1 A1"
+          - cell "10"
+          - cell "修正標準品 s1 反應值 0.30 AU":
+            - button "修正標準品 s1 反應值 0.30 AU": "0.30"
+          - cell "0"
+        - row "納入標準品 s2 s2 A1 20 修正標準品 s2 反應值 0.50 AU 0":
+          - cell "納入標準品 s2":
+            - checkbox "納入標準品 s2" [checked]
+          - cell "s2 A1":
+            - button "s2 A1"
+          - cell "20"
+          - cell "修正標準品 s2 反應值 0.50 AU":
+            - button "修正標準品 s2 反應值 0.50 AU": "0.50"
+          - cell "0"
+        - row "納入標準品 s3 s3 B, 30 30 修正標準品 s3 反應值 0.70 AU 復原 s3 至 0.76 AU 0":
+          - cell "納入標準品 s3":
+            - checkbox "納入標準品 s3" [checked]
+          - cell "s3 B, 30":
+            - button "s3 B, 30" [pressed]
+          - cell "30"
+          - cell "修正標準品 s3 反應值 0.70 AU 復原 s3 至 0.76 AU":
+            - button "修正標準品 s3 反應值 0.70 AU": "0.70"
+            - button "復原 s3 至 0.76 AU": 復原
+          - cell "0"
+        - row "納入標準品 s4 s4 C \"40\" 40 修正標準品 s4 反應值 0.90 AU 0":
+          - cell "納入標準品 s4":
+            - checkbox "納入標準品 s4" [checked]
+          - cell "s4 C \"40\"":
+            - button "s4 C \"40\""
+          - cell "40"
+          - cell "修正標準品 s4 反應值 0.90 AU":
+            - button "修正標準品 s4 反應值 0.90 AU": "0.90"
+          - cell "0"
+        - row "納入標準品 s5 s5 重測 50 mg/L 50 修正標準品 s5 反應值 1.45 AU 已排除":
+          - cell "納入標準品 s5":
+            - checkbox "納入標準品 s5"
+          - cell "s5 重測 50 mg/L":
+            - button "s5 重測 50 mg/L"
+          - cell "50"
+          - cell "修正標準品 s5 反應值 1.45 AU":
+            - button "修正標準品 s5 反應值 1.45 AU": "1.45"
+          - cell "已排除"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 3 筆
+    - button "匯出結果 CSV（未知樣本）": 匯出結果 CSV
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID / 名稱 反應值 AU 濃度 mg/L":
+          - columnheader "ID / 名稱"
+          - columnheader "反應值 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup:
+        - row "u01 北側 修正未知樣本 u01 反應值 0.50 AU 20":
+          - cell "u01 北側":
+            - button "u01 北側"
+          - cell "修正未知樣本 u01 反應值 0.50 AU":
+            - button "修正未知樣本 u01 反應值 0.50 AU": "0.50"
+          - cell "20"
+        - row "u02 北側 修正未知樣本 u02 反應值 0.70 AU 30":
+          - cell "u02 北側":
+            - button "u02 北側"
+          - cell "修正未知樣本 u02 反應值 0.70 AU":
+            - button "修正未知樣本 u02 反應值 0.70 AU": "0.70"
+          - cell "30"
+        - row "u03 QC, \"低值\" 第二次 修正未知樣本 u03 反應值 0.20 AU 5":
+          - cell "u03 QC, \"低值\" 第二次":
+            - button "u03 QC, \"低值\" 第二次"
+          - cell "修正未知樣本 u03 反應值 0.20 AU":
+            - button "修正未知樣本 u03 反應值 0.20 AU": "0.20"
+          - cell "5"
+- status: s3 反應值已更新為 0.70 AU

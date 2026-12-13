@@ -1,0 +1,52 @@
+- banner:
+  - img "Linia"
+  - button "unknowns"
+  - status: 已存於本機
+  - button "復原「匯入 CSV」"
+  - button "重做" [disabled]
+  - button "新分析"
+  - button "開啟工作檔"
+  - button "儲存工作檔"
+  - button "匯入 CSV"
+- main:
+  - region "校正曲線":
+    - heading "校正曲線" [level=1]
+    - text: 標準品 線性擬合 匯入標準品，開始線性擬合。
+    - button "匯入 CSV"
+    - text: u01 北側 0.50 AU 換算濃度
+    - button "查看樣本"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 3 筆
+    - button "匯出結果 CSV（未知樣本）" [disabled]: 匯出結果
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID ・ 名稱 反應值 AU 濃度 mg/L":
+          - columnheader "ID ・ 名稱"
+          - columnheader "反應值 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup:
+        - row "u01 北側 0.50 —":
+          - rowheader "u01 北側":
+            - button "u01 北側" [pressed]
+          - cell "0.50":
+            - textbox "未知樣本 u01 北側 反應值 AU": "0.50"
+          - cell "—"
+        - row "u02 北側 0.70 —":
+          - rowheader "u02 北側":
+            - button "u02 北側"
+          - cell "0.70":
+            - textbox "未知樣本 u02 北側 反應值 AU": "0.70"
+          - cell "—"
+        - row "u03 QC, \"低值\" 第二次 0.20 —":
+          - rowheader "u03 QC, \"低值\" 第二次":
+            - button "u03 QC, \"低值\" 第二次"
+          - cell "0.20":
+            - textbox "未知樣本 u03 QC, \"低值\" 第二次 反應值 AU": "0.20"
+          - cell "—"
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 納入 0 / 0
+    - button "匯出標準品 CSV" [disabled]: 匯出標準品
+    - button "匯入標準品 CSV"
+- status: 已匯入 CSV

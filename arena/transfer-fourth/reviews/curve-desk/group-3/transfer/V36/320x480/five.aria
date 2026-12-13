@@ -1,0 +1,132 @@
+- banner:
+  - heading "校正曲線" [level=1]
+  - button "standards"
+  - status: 已存於本機
+  - button "新分析"
+  - button "開啟／匯入"
+  - button "儲存工作檔"
+- main:
+  - region "線性擬合":
+    - heading "線性擬合" [level=2]
+    - button "擬合與計算方式"
+    - text: 標準品 擬合線 × 排除 y = 0.02x + 0.1 R² 1.000000
+    - img "響應與殘差對濃度，5 筆納入。可於標準品表逐筆選取量測值。"
+    - strong: s5
+    - text: 重測 50 mg/L
+    - button "量測 1.45 AU"
+    - text: 已排除 · 50 mg/L
+    - button "納入此點"
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 納入 5 / 6
+    - button "匯出標準品"
+    - table "標準品量測資料":
+      - rowgroup:
+        - row "納入 ID／名稱 濃度 mg/L 響應 AU 殘差 AU":
+          - columnheader "納入"
+          - columnheader "ID／名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "響應 AU"
+          - columnheader "殘差 AU"
+      - rowgroup:
+        - row "納入 s0 標準品 s0 Blank 濃度 mg/L 0 響應 AU 編輯 s0 響應 0.10 AU 殘差 AU 0.000000":
+          - cell "納入 s0 標準品":
+            - checkbox "納入 s0 標準品" [checked]
+          - rowheader "s0 Blank":
+            - button "s0 Blank"
+          - cell "濃度 mg/L 0"
+          - cell "響應 AU 編輯 s0 響應 0.10 AU":
+            - text: 響應 AU
+            - button "編輯 s0 響應 0.10 AU": "0.10"
+          - cell "殘差 AU 0.000000"
+        - row "納入 s1 標準品 s1 A1 濃度 mg/L 10 響應 AU 編輯 s1 響應 0.30 AU 殘差 AU 0.000000":
+          - cell "納入 s1 標準品":
+            - checkbox "納入 s1 標準品" [checked]
+          - rowheader "s1 A1":
+            - button "s1 A1"
+          - cell "濃度 mg/L 10"
+          - cell "響應 AU 編輯 s1 響應 0.30 AU":
+            - text: 響應 AU
+            - button "編輯 s1 響應 0.30 AU": "0.30"
+          - cell "殘差 AU 0.000000"
+        - row "納入 s2 標準品 s2 A1 濃度 mg/L 20 響應 AU 編輯 s2 響應 0.50 AU 重做 s2 的響應至 0.54 AU 殘差 AU 0.000000":
+          - cell "納入 s2 標準品":
+            - checkbox "納入 s2 標準品" [checked]
+          - rowheader "s2 A1":
+            - button "s2 A1"
+          - cell "濃度 mg/L 20"
+          - cell "響應 AU 編輯 s2 響應 0.50 AU 重做 s2 的響應至 0.54 AU":
+            - text: 響應 AU
+            - button "編輯 s2 響應 0.50 AU": "0.50"
+            - button "重做 s2 的響應至 0.54 AU"
+          - cell "殘差 AU 0.000000"
+        - row "納入 s3 標準品 s3 B, 30 濃度 mg/L 30 響應 AU 編輯 s3 響應 0.70 AU 復原 s3 的響應至 0.76 AU 殘差 AU 0.000000":
+          - cell "納入 s3 標準品":
+            - checkbox "納入 s3 標準品" [checked]
+          - rowheader "s3 B, 30":
+            - button "s3 B, 30"
+          - cell "濃度 mg/L 30"
+          - cell "響應 AU 編輯 s3 響應 0.70 AU 復原 s3 的響應至 0.76 AU":
+            - text: 響應 AU
+            - button "編輯 s3 響應 0.70 AU": "0.70"
+            - button "復原 s3 的響應至 0.76 AU"
+          - cell "殘差 AU 0.000000"
+        - row "納入 s4 標準品 s4 C \"40\" 濃度 mg/L 40 響應 AU 編輯 s4 響應 0.90 AU 殘差 AU 0.000000":
+          - cell "納入 s4 標準品":
+            - checkbox "納入 s4 標準品" [checked]
+          - rowheader "s4 C \"40\"":
+            - button "s4 C \"40\""
+          - cell "濃度 mg/L 40"
+          - cell "響應 AU 編輯 s4 響應 0.90 AU":
+            - text: 響應 AU
+            - button "編輯 s4 響應 0.90 AU": "0.90"
+          - cell "殘差 AU 0.000000"
+        - row "納入 s5 標準品 s5 重測 50 mg/L 濃度 mg/L 50 響應 AU 編輯 s5 響應 1.45 AU 殘差 AU 已排除":
+          - cell "納入 s5 標準品":
+            - checkbox "納入 s5 標準品"
+          - rowheader "s5 重測 50 mg/L":
+            - button "s5 重測 50 mg/L" [pressed]
+          - cell "濃度 mg/L 50"
+          - cell "響應 AU 編輯 s5 響應 1.45 AU":
+            - text: 響應 AU
+            - button "編輯 s5 響應 1.45 AU": "1.45"
+          - cell "殘差 AU 已排除"
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: 3 筆
+    - button "匯出結果"
+    - table "未知樣本量測資料":
+      - rowgroup:
+        - row "ID／名稱 響應 AU 濃度 mg/L":
+          - columnheader "ID／名稱"
+          - columnheader "響應 AU"
+          - columnheader "濃度 mg/L"
+      - rowgroup:
+        - row "u01 北側 響應 AU 編輯 u01 響應 0.50 AU 濃度 mg/L 20.000000":
+          - rowheader "u01 北側":
+            - button "u01 北側"
+          - cell "響應 AU 編輯 u01 響應 0.50 AU":
+            - text: 響應 AU
+            - button "編輯 u01 響應 0.50 AU": "0.50"
+          - cell "濃度 mg/L 20.000000":
+            - text: 濃度 mg/L
+            - strong: "20.000000"
+        - row "u02 北側 響應 AU 編輯 u02 響應 0.70 AU 濃度 mg/L 30.000000":
+          - rowheader "u02 北側":
+            - button "u02 北側"
+          - cell "響應 AU 編輯 u02 響應 0.70 AU":
+            - text: 響應 AU
+            - button "編輯 u02 響應 0.70 AU": "0.70"
+          - cell "濃度 mg/L 30.000000":
+            - text: 濃度 mg/L
+            - strong: "30.000000"
+        - row "u03 QC, \"低值\" 第二次 響應 AU 編輯 u03 響應 0.20 AU 濃度 mg/L 5.000000":
+          - rowheader "u03 QC, \"低值\" 第二次":
+            - button "u03 QC, \"低值\" 第二次"
+          - cell "響應 AU 編輯 u03 響應 0.20 AU":
+            - text: 響應 AU
+            - button "編輯 u03 響應 0.20 AU": "0.20"
+          - cell "濃度 mg/L 5.000000":
+            - text: 濃度 mg/L
+            - strong: "5.000000"
+- status

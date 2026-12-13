@@ -1,0 +1,831 @@
+[
+  {
+    "action": "received-first",
+    "roles": "- banner:\n  - heading \"海風展館 巡點紀錄\" [level=1]\n  - status: 已存於本機\n  - button \"匯入交接檔 JSON\": 匯入\n  - button \"匯出\"\n- main:\n  - region \"展館地圖\":\n    - button \"03 A-12，待巡，X 350.125 Y 420.875\": \"03\"\n    - button \"04 A-12 接線，待巡，X 365.625 Y 435.375\": \"04\"\n    - button \"06 講台，已完成，X 450.5 Y 530.75\": \"06\"\n    - radio \"平面圖\"\n    - text: 平面圖\n    - radio \"分區圖\" [checked]\n    - text: 分區圖\n    - button \"放大\"\n    - button \"縮小\"\n    - link \"Leaflet\":\n      - /url: https://leafletjs.com\n    - text: Venue plan · Productive UI\n    - button \"全館\"\n    - status: X 365.625 · Y 435.375\n  - complementary \"巡點管理\":\n    - heading \"巡點清單\" [level=2]\n    - button \"新增巡點\"\n    - text: 已完成 2 / 7\n    - progressbar \"巡點進度\"\n    - list \"所有巡點\":\n      - listitem:\n        - button \"01 入口 西側門片 · 先檢查下緣 X 90.25 Y 300.5\"\n        - button \"標記完成 01 入口\"\n      - listitem:\n        - button \"02 入口 東側讀卡機 X 809.75 Y 300.5\"\n        - button \"取消完成 02 入口\" [pressed]\n      - listitem:\n        - button \"03 A-12 電源在桌下 X 350.125 Y 420.875\"\n        - button \"標記完成 03 A-12\"\n      - listitem:\n        - button \"04 A-12 接線 已複查，留 1 條 · 線槽 🌿 X 365.625 Y 435.375\"\n        - button \"標記完成 04 A-12 接線\"\n      - listitem:\n        - button \"05 茶水台 補 3 個杯子 🌿 X 680.5 Y 125.25\"\n        - button \"標記完成 05 茶水台\"\n      - listitem:\n        - button \"06 講台 字幕投影 X 450.5 Y 530.75\"\n        - button \"取消完成 06 講台\" [pressed]\n      - listitem:\n        - button \"07 備用燈 晚場使用 X 180.5 Y 150.25\"\n        - button \"標記完成 07 備用燈\"\n    - button \"返回清單\": ×\n    - heading \"04 巡點紀錄\" [level=2]\n    - button \"上一個巡點\"\n    - button \"下一個巡點\"\n    - text: 名稱\n    - textbox \"名稱\":\n      - /placeholder: 輸入巡點名稱\n      - text: A-12 接線\n    - checkbox \"標記完成\"\n    - text: 已完成 備註\n    - textbox \"備註\":\n      - /placeholder: 輸入巡點備註\n      - text: 已複查，留 1 條 線槽 🌿\n    - text: X\n    - textbox \"X 座標\": \"365.625\"\n    - text: \"Y\"\n    - textbox \"Y 座標\": \"435.375\"\n    - button \"刪除\"\n    - button \"定位\""
+  },
+  {
+    "action": "measurement",
+    "what": "receive",
+    "leaflet": "1.9.4",
+    "real": true,
+    "simple": true,
+    "box": [
+      0,
+      66,
+      1030,
+      834
+    ],
+    "view": {
+      "center": [
+        435.375,
+        365.625
+      ],
+      "zoom": 1.1491148141202236,
+      "layer": "分區圖"
+    },
+    "ms": [
+      {
+        "label": "01 入口，待巡，X 90.25　Y 300.5",
+        "x": 90.25,
+        "y": 300.5,
+        "anchor": [
+          -96,
+          717
+        ],
+        "projected": [
+          -96,
+          717
+        ],
+        "expectedB": [
+          515,
+          417
+        ],
+        "deltaB": [
+          -611,
+          300
+        ],
+        "visible": false
+      },
+      {
+        "label": "02 入口，已完成，X 809.75　Y 300.5",
+        "x": 809.75,
+        "y": 300.5,
+        "anchor": [
+          1500,
+          717
+        ],
+        "projected": [
+          1500,
+          717
+        ],
+        "expectedB": [
+          515,
+          417
+        ],
+        "deltaB": [
+          985,
+          300
+        ],
+        "visible": false
+      },
+      {
+        "label": "03 A-12，待巡，X 350.125　Y 420.875",
+        "x": 350.125,
+        "y": 420.875,
+        "anchor": [
+          480,
+          450
+        ],
+        "projected": [
+          480,
+          450
+        ],
+        "expectedB": [
+          515,
+          417
+        ],
+        "deltaB": [
+          -35,
+          33
+        ],
+        "visible": true
+      },
+      {
+        "label": "04 A-12 接線，待巡，X 365.625　Y 435.375",
+        "x": 365.625,
+        "y": 435.375,
+        "anchor": [
+          515,
+          417
+        ],
+        "projected": [
+          515,
+          417
+        ],
+        "expectedB": [
+          515,
+          417
+        ],
+        "deltaB": [
+          0,
+          0
+        ],
+        "visible": true
+      },
+      {
+        "label": "05 茶水台，待巡，X 680.5　Y 125.25",
+        "x": 680.5,
+        "y": 125.25,
+        "anchor": [
+          1213,
+          1105
+        ],
+        "projected": [
+          1213,
+          1105
+        ],
+        "expectedB": [
+          515,
+          417
+        ],
+        "deltaB": [
+          698,
+          688
+        ],
+        "visible": false
+      },
+      {
+        "label": "06 講台，已完成，X 450.5　Y 530.75",
+        "x": 450.5,
+        "y": 530.75,
+        "anchor": [
+          703,
+          206
+        ],
+        "projected": [
+          703,
+          206
+        ],
+        "expectedB": [
+          515,
+          417
+        ],
+        "deltaB": [
+          188,
+          -211
+        ],
+        "visible": true
+      },
+      {
+        "label": "07 備用燈，待巡，X 180.5　Y 150.25",
+        "x": 180.5,
+        "y": 150.25,
+        "anchor": [
+          104,
+          1050
+        ],
+        "projected": [
+          104,
+          1050
+        ],
+        "expectedB": [
+          515,
+          417
+        ],
+        "deltaB": [
+          -411,
+          633
+        ],
+        "visible": false
+      }
+    ],
+    "attribution": " Leaflet | Venue plan · Productive UI"
+  },
+  {
+    "action": "keyboard",
+    "label": "匯出選單",
+    "v": {
+      "x": 1363,
+      "y": 33,
+      "ok": true
+    }
+  },
+  {
+    "action": "keyboard",
+    "label": "下載 16-received",
+    "v": {
+      "x": 1311,
+      "y": 90,
+      "ok": true
+    }
+  },
+  {
+    "action": "download",
+    "dest": "audit/V30/320x480/desktop/16-received.json",
+    "nativeName": "海風展館-巡點交接.json"
+  },
+  {
+    "action": "keyboard",
+    "label": "備用燈",
+    "v": {
+      "x": 1206,
+      "y": 615,
+      "ok": true
+    }
+  },
+  {
+    "action": "lamp",
+    "roles": "- banner:\n  - heading \"海風展館 巡點紀錄\" [level=1]\n  - status: 已存於本機\n  - button \"匯入交接檔 JSON\": 匯入\n  - button \"匯出\"\n- main:\n  - region \"展館地圖\":\n    - button \"01 入口，待巡，X 90.25 Y 300.5\": \"01\"\n    - button \"07 備用燈，待巡，X 180.5 Y 150.25\": \"07\"\n    - radio \"平面圖\"\n    - text: 平面圖\n    - radio \"分區圖\" [checked]\n    - text: 分區圖\n    - button \"放大\"\n    - button \"縮小\"\n    - link \"Leaflet\":\n      - /url: https://leafletjs.com\n    - text: Venue plan · Productive UI\n    - button \"全館\"\n    - status: X 180.500 · Y 150.250\n  - complementary \"巡點管理\":\n    - heading \"巡點清單\" [level=2]\n    - button \"新增巡點\"\n    - text: 已完成 2 / 7\n    - progressbar \"巡點進度\"\n    - list \"所有巡點\":\n      - listitem:\n        - button \"01 入口 西側門片 · 先檢查下緣 X 90.25 Y 300.5\"\n        - button \"標記完成 01 入口\"\n      - listitem:\n        - button \"02 入口 東側讀卡機 X 809.75 Y 300.5\"\n        - button \"取消完成 02 入口\" [pressed]\n      - listitem:\n        - button \"03 A-12 電源在桌下 X 350.125 Y 420.875\"\n        - button \"標記完成 03 A-12\"\n      - listitem:\n        - button \"04 A-12 接線 已複查，留 1 條 · 線槽 🌿 X 365.625 Y 435.375\"\n        - button \"標記完成 04 A-12 接線\"\n      - listitem:\n        - button \"05 茶水台 補 3 個杯子 🌿 X 680.5 Y 125.25\"\n        - button \"標記完成 05 茶水台\"\n      - listitem:\n        - button \"06 講台 字幕投影 X 450.5 Y 530.75\"\n        - button \"取消完成 06 講台\" [pressed]\n      - listitem:\n        - button \"07 備用燈 晚場使用 X 180.5 Y 150.25\"\n        - button \"標記完成 07 備用燈\"\n    - button \"返回清單\": ×\n    - heading \"07 巡點紀錄\" [level=2]\n    - button \"上一個巡點\"\n    - button \"下一個巡點\" [disabled]\n    - text: 名稱\n    - textbox \"名稱\":\n      - /placeholder: 輸入巡點名稱\n      - text: 備用燈\n    - checkbox \"標記完成\"\n    - text: 已完成 備註\n    - textbox \"備註\":\n      - /placeholder: 輸入巡點備註\n      - text: 晚場使用\n    - text: X\n    - textbox \"X 座標\": \"180.5\"\n    - text: \"Y\"\n    - textbox \"Y 座標\": \"150.25\"\n    - button \"刪除\"\n    - button \"定位\""
+  },
+  {
+    "action": "keyboard",
+    "label": "匯出選單",
+    "v": {
+      "x": 1363,
+      "y": 33,
+      "ok": true
+    }
+  },
+  {
+    "action": "keyboard",
+    "label": "下載 17-all",
+    "v": {
+      "x": 1311,
+      "y": 135,
+      "ok": true
+    }
+  },
+  {
+    "action": "download",
+    "dest": "audit/V30/320x480/desktop/17-all.csv",
+    "nativeName": "海風展館-巡點清單.csv"
+  },
+  {
+    "action": "measurement",
+    "what": "lamp",
+    "leaflet": "1.9.4",
+    "real": true,
+    "simple": true,
+    "box": [
+      0,
+      66,
+      1030,
+      834
+    ],
+    "view": {
+      "center": [
+        150.25,
+        180.5
+      ],
+      "zoom": 1.1491148141202236,
+      "layer": "分區圖"
+    },
+    "ms": [
+      {
+        "label": "01 入口，待巡，X 90.25　Y 300.5",
+        "x": 90.25,
+        "y": 300.5,
+        "anchor": [
+          315,
+          84
+        ],
+        "projected": [
+          315,
+          84
+        ],
+        "expectedB": [
+          926,
+          -216
+        ],
+        "deltaB": [
+          -611,
+          300
+        ],
+        "visible": true
+      },
+      {
+        "label": "02 入口，已完成，X 809.75　Y 300.5",
+        "x": 809.75,
+        "y": 300.5,
+        "anchor": [
+          1911,
+          84
+        ],
+        "projected": [
+          1911,
+          84
+        ],
+        "expectedB": [
+          926,
+          -216
+        ],
+        "deltaB": [
+          985,
+          300
+        ],
+        "visible": false
+      },
+      {
+        "label": "03 A-12，待巡，X 350.125　Y 420.875",
+        "x": 350.125,
+        "y": 420.875,
+        "anchor": [
+          891,
+          -183
+        ],
+        "projected": [
+          891,
+          -183
+        ],
+        "expectedB": [
+          926,
+          -216
+        ],
+        "deltaB": [
+          -35,
+          33
+        ],
+        "visible": false
+      },
+      {
+        "label": "04 A-12 接線，待巡，X 365.625　Y 435.375",
+        "x": 365.625,
+        "y": 435.375,
+        "anchor": [
+          926,
+          -216
+        ],
+        "projected": [
+          926,
+          -216
+        ],
+        "expectedB": [
+          926,
+          -216
+        ],
+        "deltaB": [
+          0,
+          0
+        ],
+        "visible": false
+      },
+      {
+        "label": "05 茶水台，待巡，X 680.5　Y 125.25",
+        "x": 680.5,
+        "y": 125.25,
+        "anchor": [
+          1624,
+          472
+        ],
+        "projected": [
+          1624,
+          472
+        ],
+        "expectedB": [
+          926,
+          -216
+        ],
+        "deltaB": [
+          698,
+          688
+        ],
+        "visible": false
+      },
+      {
+        "label": "06 講台，已完成，X 450.5　Y 530.75",
+        "x": 450.5,
+        "y": 530.75,
+        "anchor": [
+          1114,
+          -427
+        ],
+        "projected": [
+          1114,
+          -427
+        ],
+        "expectedB": [
+          926,
+          -216
+        ],
+        "deltaB": [
+          188,
+          -211
+        ],
+        "visible": false
+      },
+      {
+        "label": "07 備用燈，待巡，X 180.5　Y 150.25",
+        "x": 180.5,
+        "y": 150.25,
+        "anchor": [
+          515,
+          417
+        ],
+        "projected": [
+          515,
+          417
+        ],
+        "expectedB": [
+          926,
+          -216
+        ],
+        "deltaB": [
+          -411,
+          633
+        ],
+        "visible": true
+      }
+    ],
+    "attribution": " Leaflet | Venue plan · Productive UI"
+  },
+  {
+    "action": "map drag",
+    "x": 385,
+    "y": 510,
+    "to": [
+      472,
+      465
+    ]
+  },
+  {
+    "action": "keyboard",
+    "label": "放大",
+    "v": {
+      "x": 991,
+      "y": 105,
+      "ok": true
+    }
+  },
+  {
+    "action": "measurement",
+    "what": "zoom",
+    "leaflet": "1.9.4",
+    "real": true,
+    "simple": true,
+    "box": [
+      0,
+      66,
+      1030,
+      834
+    ],
+    "view": {
+      "center": [
+        129.85971943887773,
+        141.1322645290581
+      ],
+      "zoom": 2.1491148141202236,
+      "layer": "分區圖"
+    },
+    "ms": [
+      {
+        "label": "01 入口，待巡，X 90.25　Y 300.5",
+        "x": 90.25,
+        "y": 300.5,
+        "anchor": [
+          289,
+          -340
+        ],
+        "projected": [
+          289,
+          -340
+        ],
+        "expectedB": [
+          1511,
+          -938
+        ],
+        "deltaB": [
+          -1222,
+          598
+        ],
+        "visible": false
+      },
+      {
+        "label": "02 入口，已完成，X 809.75　Y 300.5",
+        "x": 809.75,
+        "y": 300.5,
+        "anchor": [
+          3481,
+          -340
+        ],
+        "projected": [
+          3481,
+          -340
+        ],
+        "expectedB": [
+          1511,
+          -938
+        ],
+        "deltaB": [
+          1970,
+          598
+        ],
+        "visible": false
+      },
+      {
+        "label": "03 A-12，待巡，X 350.125　Y 420.875",
+        "x": 350.125,
+        "y": 420.875,
+        "anchor": [
+          1442,
+          -874
+        ],
+        "projected": [
+          1442,
+          -874
+        ],
+        "expectedB": [
+          1511,
+          -938
+        ],
+        "deltaB": [
+          -69,
+          64
+        ],
+        "visible": false
+      },
+      {
+        "label": "04 A-12 接線，待巡，X 365.625　Y 435.375",
+        "x": 365.625,
+        "y": 435.375,
+        "anchor": [
+          1511,
+          -938
+        ],
+        "projected": [
+          1511,
+          -938
+        ],
+        "expectedB": [
+          1511,
+          -938
+        ],
+        "deltaB": [
+          0,
+          0
+        ],
+        "visible": false
+      },
+      {
+        "label": "05 茶水台，待巡，X 680.5　Y 125.25",
+        "x": 680.5,
+        "y": 125.25,
+        "anchor": [
+          2907,
+          437
+        ],
+        "projected": [
+          2907,
+          437
+        ],
+        "expectedB": [
+          1511,
+          -938
+        ],
+        "deltaB": [
+          1396,
+          1375
+        ],
+        "visible": false
+      },
+      {
+        "label": "06 講台，已完成，X 450.5　Y 530.75",
+        "x": 450.5,
+        "y": 530.75,
+        "anchor": [
+          1887,
+          -1361
+        ],
+        "projected": [
+          1887,
+          -1361
+        ],
+        "expectedB": [
+          1511,
+          -938
+        ],
+        "deltaB": [
+          376,
+          -423
+        ],
+        "visible": false
+      },
+      {
+        "label": "07 備用燈，待巡，X 180.5　Y 150.25",
+        "x": 180.5,
+        "y": 150.25,
+        "anchor": [
+          690,
+          327
+        ],
+        "projected": [
+          690,
+          327
+        ],
+        "expectedB": [
+          1511,
+          -938
+        ],
+        "deltaB": [
+          -821,
+          1265
+        ],
+        "visible": true
+      }
+    ],
+    "attribution": " Leaflet | Venue plan · Productive UI"
+  },
+  {
+    "action": "keyboard",
+    "label": "縮小",
+    "v": {
+      "x": 951,
+      "y": 105,
+      "ok": true
+    }
+  },
+  {
+    "action": "measurement",
+    "what": "zoomout",
+    "leaflet": "1.9.4",
+    "real": true,
+    "simple": true,
+    "box": [
+      0,
+      66,
+      1030,
+      834
+    ],
+    "view": {
+      "center": [
+        129.85971943887773,
+        141.1322645290581
+      ],
+      "zoom": 1.1491148141202236,
+      "layer": "分區圖"
+    },
+    "ms": [
+      {
+        "label": "01 入口，待巡，X 90.25　Y 300.5",
+        "x": 90.25,
+        "y": 300.5,
+        "anchor": [
+          402,
+          39
+        ],
+        "projected": [
+          402,
+          39
+        ],
+        "expectedB": [
+          1013,
+          -261
+        ],
+        "deltaB": [
+          -611,
+          300
+        ],
+        "visible": true
+      },
+      {
+        "label": "02 入口，已完成，X 809.75　Y 300.5",
+        "x": 809.75,
+        "y": 300.5,
+        "anchor": [
+          1998,
+          39
+        ],
+        "projected": [
+          1998,
+          39
+        ],
+        "expectedB": [
+          1013,
+          -261
+        ],
+        "deltaB": [
+          985,
+          300
+        ],
+        "visible": false
+      },
+      {
+        "label": "03 A-12，待巡，X 350.125　Y 420.875",
+        "x": 350.125,
+        "y": 420.875,
+        "anchor": [
+          978,
+          -228
+        ],
+        "projected": [
+          978,
+          -228
+        ],
+        "expectedB": [
+          1013,
+          -261
+        ],
+        "deltaB": [
+          -35,
+          33
+        ],
+        "visible": false
+      },
+      {
+        "label": "04 A-12 接線，待巡，X 365.625　Y 435.375",
+        "x": 365.625,
+        "y": 435.375,
+        "anchor": [
+          1013,
+          -261
+        ],
+        "projected": [
+          1013,
+          -261
+        ],
+        "expectedB": [
+          1013,
+          -261
+        ],
+        "deltaB": [
+          0,
+          0
+        ],
+        "visible": false
+      },
+      {
+        "label": "05 茶水台，待巡，X 680.5　Y 125.25",
+        "x": 680.5,
+        "y": 125.25,
+        "anchor": [
+          1711,
+          427
+        ],
+        "projected": [
+          1711,
+          427
+        ],
+        "expectedB": [
+          1013,
+          -261
+        ],
+        "deltaB": [
+          698,
+          688
+        ],
+        "visible": false
+      },
+      {
+        "label": "06 講台，已完成，X 450.5　Y 530.75",
+        "x": 450.5,
+        "y": 530.75,
+        "anchor": [
+          1201,
+          -472
+        ],
+        "projected": [
+          1201,
+          -472
+        ],
+        "expectedB": [
+          1013,
+          -261
+        ],
+        "deltaB": [
+          188,
+          -211
+        ],
+        "visible": false
+      },
+      {
+        "label": "07 備用燈，待巡，X 180.5　Y 150.25",
+        "x": 180.5,
+        "y": 150.25,
+        "anchor": [
+          602,
+          372
+        ],
+        "projected": [
+          602,
+          372
+        ],
+        "expectedB": [
+          1013,
+          -261
+        ],
+        "deltaB": [
+          -411,
+          633
+        ],
+        "visible": true
+      }
+    ],
+    "attribution": " Leaflet | Venue plan · Productive UI"
+  },
+  {
+    "action": "after-pan",
+    "roles": "- banner:\n  - heading \"海風展館 巡點紀錄\" [level=1]\n  - status: 已存於本機\n  - button \"匯入交接檔 JSON\": 匯入\n  - button \"匯出\"\n- main:\n  - region \"展館地圖\":\n    - button \"01 入口，待巡，X 90.25 Y 300.5\": \"01\"\n    - button \"07 備用燈，待巡，X 180.5 Y 150.25\": \"07\"\n    - radio \"平面圖\"\n    - text: 平面圖\n    - radio \"分區圖\" [checked]\n    - text: 分區圖\n    - button \"放大\"\n    - button \"縮小\"\n    - link \"Leaflet\":\n      - /url: https://leafletjs.com\n    - text: Venue plan · Productive UI\n    - button \"全館\"\n    - status: X 180.500 · Y 150.250\n  - complementary \"巡點管理\":\n    - heading \"巡點清單\" [level=2]\n    - button \"新增巡點\"\n    - text: 已完成 2 / 7\n    - progressbar \"巡點進度\"\n    - list \"所有巡點\":\n      - listitem:\n        - button \"01 入口 西側門片 · 先檢查下緣 X 90.25 Y 300.5\"\n        - button \"標記完成 01 入口\"\n      - listitem:\n        - button \"02 入口 東側讀卡機 X 809.75 Y 300.5\"\n        - button \"取消完成 02 入口\" [pressed]\n      - listitem:\n        - button \"03 A-12 電源在桌下 X 350.125 Y 420.875\"\n        - button \"標記完成 03 A-12\"\n      - listitem:\n        - button \"04 A-12 接線 已複查，留 1 條 · 線槽 🌿 X 365.625 Y 435.375\"\n        - button \"標記完成 04 A-12 接線\"\n      - listitem:\n        - button \"05 茶水台 補 3 個杯子 🌿 X 680.5 Y 125.25\"\n        - button \"標記完成 05 茶水台\"\n      - listitem:\n        - button \"06 講台 字幕投影 X 450.5 Y 530.75\"\n        - button \"取消完成 06 講台\" [pressed]\n      - listitem:\n        - button \"07 備用燈 晚場使用 X 180.5 Y 150.25\"\n        - button \"標記完成 07 備用燈\"\n    - button \"返回清單\": ×\n    - heading \"07 巡點紀錄\" [level=2]\n    - button \"上一個巡點\"\n    - button \"下一個巡點\" [disabled]\n    - text: 名稱\n    - textbox \"名稱\":\n      - /placeholder: 輸入巡點名稱\n      - text: 備用燈\n    - checkbox \"標記完成\"\n    - text: 已完成 備註\n    - textbox \"備註\":\n      - /placeholder: 輸入巡點備註\n      - text: 晚場使用\n    - text: X\n    - textbox \"X 座標\": \"180.5\"\n    - text: \"Y\"\n    - textbox \"Y 座標\": \"150.25\"\n    - button \"刪除\"\n    - button \"定位\""
+  },
+  {
+    "action": "keyboard",
+    "label": "匯出選單",
+    "v": {
+      "x": 1363,
+      "y": 33,
+      "ok": true
+    }
+  },
+  {
+    "action": "keyboard",
+    "label": "下載 18-final",
+    "v": {
+      "x": 1311,
+      "y": 90,
+      "ok": true
+    }
+  },
+  {
+    "action": "download",
+    "dest": "audit/V30/320x480/desktop/18-final.json",
+    "nativeName": "海風展館-巡點交接.json"
+  }
+]

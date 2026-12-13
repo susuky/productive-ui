@@ -1,0 +1,16 @@
+const flow=require("./flow.cjs"),{openProduct,entries,sizes}=require('./base.cjs')
+module.exports=async x=>{
+const {p,snap,record,wait,alias,b,ctx}=x,f=flow(x)
+await f.reverse("revert-s3")
+await f.edit("s2","0.54","second-A1");await snap('correctSecondA1')
+await f.reverse("revert-s2")
+await f.edit("s3","0.76","correct-s3");await snap("correctS3")
+await f.download("standards");await f.download("results")
+await p.reload();await wait(600);await snap('reloaded')
+const work=await f.download("work")
+if(alias==="V08")await f.download('chart')
+const url=p.url();await p.close()
+const page=await ctx.newPage();await page.goto(url);await page.waitForTimeout(800)
+const out=x.dir+'/reopened';require("./base.cjs").save(out+".txt",await page.locator('body').ariaSnapshot());await page.screenshot({path:out+".png"});await page.close()
+console.log("closed and reopened",alias,work)
+}

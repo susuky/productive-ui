@@ -1,0 +1,1 @@
+const {browserRun,openProduct,entries,sizes}=require("./direct-file.cjs");browserRun(async b=>{for(const e of entries){for(const sz of sizes.slice(0,2)){const x=await openProduct(b,e,sz,"intro/"+e.alias+"-"+sz[0]);console.log(e.alias,sz[0],(await x.snap("initial")).slice(0,sz[0]>500?3000:1200));await x.ctx.close()}}})

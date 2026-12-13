@@ -1,0 +1,34 @@
+{
+  "scope": "checkin-desk / group 1",
+  "firstAttempt": {
+    "alias": "V14",
+    "step": 6,
+    "visibleUI": "按下復原後浮出「復原上次修改」對話框，同時列出目前、復原後、取消、確認復原。",
+    "observed": "第一版腳本直接尋找背景 C111，桌面 Tab 在對話框中循環，手機滑動也觸不到背景名單。五次停止點都保留。",
+    "evidence": [
+      "visual.log",
+      "visual/V14/1440x900/failure.png",
+      "visual/V14/390x844/failure.png",
+      "visual/V14/320x568/failure.png",
+      "visual/V14/390x640/failure.png",
+      "visual/V14/320x480/failure.png",
+      "visual/V14/320x480/06-undo.txt",
+      "visual/V14/320x480/journey.json",
+      "workflow.cjs"
+    ]
+  },
+  "repair": {
+    "classification": "測試未完成既有確認步驟",
+    "action": "保留第一版路徑，另以 confirm.cjs 在畫面出現「確認復原」時用相同鍵盤或觸控點選。其餘操作和期望值維持原樣。",
+    "outcome": "五尺寸復原後均可重新開啟並儲存。第一輪畫面、失敗紀錄、重跑和固定驗收分別存放。",
+    "evidence": [
+      "confirm.cjs",
+      "retry1.log",
+      "retry1/V14/320x480/06-undo-pressed.png",
+      "retry1/V14/320x480/06-undo.png",
+      "retry1/V14/320x480/06-redone.png",
+      "numbers/V14/1440x900/native/06-undone/checkin.json"
+    ]
+  },
+  "observations": "四款首筆備註、接班更正及 C114 搜尋和備註皆在第一次取得焦點後完整輸入。重新匯入的覆蓋確認因產品不同，依 reimport/ 的可見對話框操作。"
+}

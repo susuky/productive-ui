@@ -1,0 +1,59 @@
+- banner:
+  - text: Calibra
+  - button "未命名分析"
+  - status "重新載入會自動接續目前的分析": 已儲存於本機
+  - button "復原" [disabled]
+  - button "重做" [disabled]
+  - button "新增分析"
+  - button "開啟工作檔"
+  - button "儲存工作檔"
+- main:
+  - region "標準品":
+    - heading "標準品" [level=2]
+    - text: 0 / 0 納入
+    - button "匯入標準品 CSV": 匯入 CSV
+    - button "匯出標準品 CSV" [disabled]: 匯出 CSV
+    - button "新增標準品"
+    - table "標準品":
+      - rowgroup:
+        - row "全部納入 ID 名稱 濃度 mg/L 響應值 AU 殘差 AU":
+          - columnheader "全部納入":
+            - checkbox "全部納入" [disabled]
+          - columnheader "ID"
+          - columnheader "名稱"
+          - columnheader "濃度 mg/L"
+          - columnheader "響應值 AU"
+          - columnheader "殘差 AU"
+          - columnheader
+      - rowgroup
+    - button "匯入標準品 CSV"
+    - code: id,label,concentration,response,included
+  - region "未知樣本":
+    - heading "未知樣本" [level=2]
+    - text: "0"
+    - button "匯入未知樣本 CSV": 匯入 CSV
+    - button "匯出結果 CSV" [disabled]: 匯出結果
+    - button "新增未知樣本"
+    - table "未知樣本":
+      - rowgroup:
+        - row "ID 名稱 響應值 AU 濃度 mg/L":
+          - columnheader "ID"
+          - columnheader "名稱"
+          - columnheader "響應值 AU"
+          - columnheader "濃度 mg/L"
+          - columnheader
+      - rowgroup
+    - button "匯入未知樣本 CSV"
+    - code: id,label,response
+  - region "校正曲線":
+    - heading "校正曲線" [level=2]
+    - button "匯出圖表" [disabled]
+    - button "放大圖表"
+    - text: 擬合方程式
+    - strong: —
+    - text: R²
+    - strong: —
+    - text: RMSE AU
+    - strong: —
+    - paragraph: 請納入至少兩筆標準品，以建立校正曲線。
+    - img "校正曲線及殘差圖": 響應值 (AU) 標準品 殘差 (AU) 濃度 (mg/L) 0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1 0 0.2 0.4 0.6 0.8 1 0

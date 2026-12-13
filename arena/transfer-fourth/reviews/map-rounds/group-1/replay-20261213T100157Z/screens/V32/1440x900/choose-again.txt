@@ -1,0 +1,50 @@
+- banner:
+  - heading "海風展館" [level=1]
+  - status "按下儲存即可保留修改": 尚未儲存
+  - navigation "資料交接":
+    - button "匯入交接檔 JSON": 匯入 JSON
+    - button "匯出 CSV"
+    - button "匯出交接檔 JSON": 匯出交接檔
+- main:
+  - region "場地地圖":
+    - img "海風展館平面圖"
+    - button "1 · 入口 · 待巡 · X 90.25 Y 300.5"
+    - button "2 · 入口 · 已完成 · X 809.75 Y 300.5"
+    - button "3 · A-12 · 待巡 · X 350.125 Y 420.875"
+    - button "4 · A-12 接線 · 已完成 · X 365.625 Y 435.375"
+    - button "5 · 茶水台 · 待巡 · X 680.5 Y 125.25"
+    - button "6 · 講台 · 已完成 · X 450.5 Y 530.75"
+    - button "7 · 新增巡點 · 待巡 · X 352.533 Y 249.5"
+    - button "Zoom in"
+    - button "Zoom out"
+    - button "全館"
+    - radio "平面圖" [checked]
+    - text: 平面圖
+    - radio "分區圖"
+    - text: 分區圖
+    - link "Leaflet":
+      - /url: https://leafletjs.com
+    - text: Venue plan · Productive UI
+    - status: X 352.533 · Y 249.500
+  - complementary "巡點清單":
+    - heading "巡點記錄" [level=2]
+    - text: 已完成
+    - strong: "3"
+    - text: / 6
+    - progressbar "巡點完成進度"
+    - article:
+      - heading "07 新增巡點 點地圖可調整位置" [level=3]
+      - text: 名稱
+      - textbox "名稱":
+        - /placeholder: 輸入巡點名稱
+      - text: X 座標
+      - spinbutton "X 座標": "352.533"
+      - text: Y 座標
+      - spinbutton "Y 座標": "249.5"
+      - text: 備註
+      - textbox "備註":
+        - /placeholder: 輸入巡查事項或交接內容
+      - checkbox "已完成"
+      - text: 已完成
+      - button "取消"
+      - button "儲存"
