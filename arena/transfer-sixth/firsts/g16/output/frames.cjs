@@ -1,0 +1,11 @@
+const { chromium }=require('playwright')
+;(async()=>{
+const browser=await chromium.launch({executablePath:'/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',args:['--no-sandbox','--disable-gpu']})
+const page=await browser.newPage({viewport:{width:320,height:480},isMobile:true,hasTouch:true})
+const rows=[['Lucas Kao','East','010','00:37.00'],['Ethan Lee','West','006','00:35.60'],['Mila Wong','East','003','00:34.20'],['Zoe Wang','West','011','00:34.75'],['Ava Chen','South','007','00:36.15'],['Leo Yang','South','012','Unseeded']]
+for(const design of ['a','b']) {
+await page.setContent('<meta name=viewport content="width=device-width,initial-scale=1.0"><style>body{margin:0;color:#062347;font:14px Arial;background:#edf5fa}h1{font-size:19px;letter-spacing:-.6px;margin:12px}section{margin:10px;background:white;border-radius:12px;overflow:hidden}header{font-size:18px;padding:10px 14px;font-weight:bold;background:#0b3258;color:white}header small{float:right;font:13px Arial;color:#d0eaff}article{display:flex;align-items:center;gap:9px;padding-right:9px;height:57px;position:relative}article+article{border-top:1px solid #d6e1ee}b{display:grid;place-items:center;color:white;background:#075cc7;width:32px;height:33px;font:bold italic 20px Arial;border-radius:6px;margin-left:11px}strong{display:block;font-size:15px;margin-bottom:2px}small{color:#415977;font-size:12px}time{margin-left:auto;font:bold 15px monospace}i{color:#536780;font:20px Arial} .b b{margin:0;background:#0c479b;border-radius:0;height:100%;width:40px;font-size:23px;border-right:4px solid #0bc3e7}.b article{background:#fafdff}.b article+article{border:none}.b article+article:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#cf4432 0 6px,white 6px 8px) left/44px 3px no-repeat,repeating-linear-gradient(90deg,#74b7df 0 6px,#c4e8fc 6px 8px)}</style><body class="'+design+'"><h1>50 m Freestyle</h1><section><header>Heat 1 <small>6 swimmers</small></header>'+rows.map(([name,team,id,time],i)=>'<article><b>'+(i+1)+'</b><div><strong>'+name+'</strong><small>'+team+' &nbsp;·&nbsp; S'+id+'</small></div><time>'+time+'</time><i>›</i></article>').join('')+'</section>')
+await page.screenshot({path:'output/composition-'+design+'.png'})
+}
+await browser.close()
+})()

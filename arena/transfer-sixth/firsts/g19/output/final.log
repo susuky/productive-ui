@@ -1,0 +1,21 @@
+PASS initial every entry and lane, originals, blank times, both events
+PASS keyboard correction, invalid seconds, independent names, stable lanes, reload
+PASS explicit reseed, no-op edit preserves redo, undo
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.evaluate: Error: strict mode violation: locator('.scratches button') resolved to 2 elements:
+    1) <button id="edit-E50-S007" data-edit="E50-S007" class="withdrawnEdit">…</button> aka getByRole('button', { name: 'Edit seed time for Ava Chen · South · S007 Formerly heat 2, lane 5 · 00:' })
+    2) <button class="secondary" data-restore="E50-S007">Restore</button> aka getByRole('button', { name: 'Restore' })
+
+Call log:
+[2m  - waiting for locator('.scratches button')[22m
+
+    at go (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g19/output/journey.cjs:22:13)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g19/output/journey.cjs:117:8
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g19/output/server.cjs:30:2) {
+  log: [ "  - waiting for locator('.scratches button')" ]
+}
+
+Node.js v24.15.0

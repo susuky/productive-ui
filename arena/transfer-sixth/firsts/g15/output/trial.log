@@ -1,0 +1,36 @@
+viewport [ 1440, 900 ]
+svg output/trial-svg-graphviz.svg 4081
+{
+  nodes: [ 'intake', 'check_east', 'check_west', 'records', 'publish' ],
+  edges: 5,
+  labels: 5
+}
+png output/trial-png-graphviz.png 18290
+PNG decoded [ 459, 131, 2473 ]
+json output/trial-json-graphviz.json 11375
+xdot output/trial-xdot-graphviz.xdot 3519
+plain output/trial-plain-graphviz.plain 874
+ps output/trial-ps-graphviz.ps 9738
+raw output/trial-raw-graphviz.svg 4081
+{
+  nodes: [ 'intake', 'check_east', 'check_west', 'records', 'publish' ],
+  edges: 5,
+  labels: 5
+}
+PASS all downloads and note after raw/return
+search selection publish
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForSelector: Timeout 3800ms exceeded.
+Call log:
+[2m  - waiting for locator('#ace_settingsmenu') to be visible[22m
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g15/output/exports.cjs:51:45
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g15/output/browser.cjs:24:2) {
+  log: [ "  - waiting for locator('#ace_settingsmenu') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

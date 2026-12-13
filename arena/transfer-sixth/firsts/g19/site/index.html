@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riverside Club Meet · Heat Sheet</title>
+<meta name="theme-color" content="#092444">
+<link rel="icon" href="ripple.svg" type="image/svg+xml">
+<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="logo"><img src="./ripple.svg" alt="" width="46" height="46"><strong>Heat Sheet</strong></div>
+    <div class="mobileTitle"><h1>Riverside Club Meet</h1><small id="savemini"></small></div>
+    <span id="save"></span>
+    <div class="files">
+      <button id="import" class="barbutton desk">Import</button>
+      <button id="export" class="barbutton" aria-label="Export or import meet"></button>
+      <button id="print" class="barbutton print" aria-label="Print sheets for both events"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="meet"><h1>Riverside Club Meet</h1><div id="date"></div></div>
+  <nav aria-label="Meet events" id="tools">
+    <div class="tabs" id="events"></div>
+    <div id="choose"><select aria-label="Event" id="event"></select></div>
+    <div class="controls">
+      <button id="undo"></button>
+      <button id="redo"></button>
+      <button id="seed"></button>
+    </div>
+  </nav>
+  <div id="warning" role="alert" hidden></div>
+  <div id="sheet"></div>
+</main>
+<div id="notice" role="status"></div>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<input id="load" type="file" accept=".json,application/json" hidden>
+<div id="paper"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

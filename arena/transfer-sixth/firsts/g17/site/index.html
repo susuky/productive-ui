@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paperform · A4 sticker editor</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" role="img" aria-label="Paperform">
+        <path fill="#253bd6" d="M3 1h26a2 2 0 0 1 2 2v16L19 31H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/>
+        <path fill="#b1e7bb" d="M19 31v-9a3 3 0 0 1 3-3h9Z"/>
+        <path stroke="white" stroke-width="2.5" d="M7 10h15M7 16h8"/>
+      </svg>
+      <h1>Paperform</h1><span id="project"></span>
+    </div>
+    <nav aria-label="Project tools">
+      <div class="history">
+        <button id="undo" aria-label="Undo" title="Undo (Ctrl or ⌘ + Z)" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></svg><span>Undo</span></button>
+        <button id="redo" aria-label="Redo" title="Redo (Ctrl or ⌘ + Shift + Z)" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M21 11H10q-7 0-7 8"/></svg></button>
+      </div>
+      <button id="save" title="Save in this browser (Ctrl or ⌘ + S)">Save</button>
+      <details>
+        <summary>Project<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="menu">
+          <span id="project-name"></span>
+          <button id="export">Export JSON</button>
+          <button id="import">Import JSON</button>
+        </div>
+      </details>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="download" aria-label="Download SVG" title="Download current page as SVG"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>SVG</span></button>
+      <button id="print" class="primary" aria-label="Print" title="Print this A4 sheet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3m-12-3h12v7H6zM17 11h1"/></svg><span>Print</span></button>
+    </nav>
+  </header>
+  <main>
+    <aside class="inventory" aria-label="Stickers on this page" id="inventory">
+      <div class="section-title"><h2>Stickers <span id="count"></span></h2>
+        <span class="column">Nearest gap</span>
+        <button id="close-list" class="mobile" aria-label="Close sticker list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div id="list"></div>
+    </aside>
+    <section class="workspace" aria-label="Page preview">
+      <div class="page-bar">
+        <div id="pages" role="group" aria-label="Pages"></div>
+        <span class="page-size">A4 · 210 × 297 mm</span>
+        <button id="status" aria-live="polite" title="Select the next flagged sticker"></button>
+      </div>
+      <div class="board">
+        <svg id="paper" role="group" aria-label="A4 sticker sheet" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="foot"><span class="key">5 mm safe area</span><span id="sheet-size">A4 · 210 × 297 mm</span></div>
+    </section>
+    <section class="properties" aria-label="Sticker properties">
+      <h2 class="section-title">Selected sticker</h2>
+      <div id="comparison" aria-label="Sticker spacing">
+        <div id="current" class="identity"></div>
+        <div id="distance" aria-live="polite"></div>
+        <button id="neighbor" class="identity" type="button"></button>
+      </div>
+      <form id="edit" autocomplete="off">
+        <div class="metrics">
+          <div class="pair">
+            <h3>Position <small>mm</small></h3>
+            <label>X<input type="number" name="x" step="any" required></label>
+            <label>Y<input type="number" name="y" step="any" required></label>
+          </div>
+          <div class="pair">
+            <h3>Size <small>mm</small></h3>
+            <label>Width<input type="number" name="width" min="0.1" step="any" required></label>
+            <label>Height<input type="number" name="height" min="0.1" step="any" required></label>
+          </div>
+          <div class="rotation">
+            <label>Rotation <small>°</small><input type="number" aria-label="Rotation in degrees" name="rotation" step="any" required></label>
+          </div>
+        </div>
+        <div id="labels">
+          <label>Text<input id="text" name="text" type="text"></label>
+          <label>Printed date<input id="date" name="date" type="text" placeholder="Optional"></label>
+        </div>
+        <div class="quick">
+          <button id="show-list" class="mobile" type="button" aria-label="List stickers" aria-controls="inventory" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>List</button>
+          <button id="show-text" class="mobile" type="button" aria-label="Edit text and printed date" aria-controls="labels" aria-expanded="false">Text</button>
+          <button id="left" type="button" title="Rotate left 90°" aria-label="Rotate left 90°"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v6h6M4 9a8.5 8.5 0 1 1 .4 7"/></svg></button>
+          <button id="right" type="button" title="Rotate right 90°" aria-label="Rotate right 90°"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 3v6h-6m6 0a8.5 8.5 0 1 0-.4 7"/></svg></button>
+          <button type="button" id="fix" class="primary">Space 3 mm</button>
+        </div>
+      </form>
+      <div id="warning" role="status"></div>
+    </section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <div id="output" aria-hidden="true"></div>
+</body>
+</html>

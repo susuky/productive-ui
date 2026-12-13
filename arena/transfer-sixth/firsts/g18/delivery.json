@@ -1,0 +1,79 @@
+{
+  "startedAt": "2026-12-13T22:00:20Z",
+  "endedAt": "2026-12-13T22:15:00Z",
+  "observedWorkingSeconds": 880,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Original product",
+      "outcome": "Operated before edits. Original mobile CSS width 980, stale download in text formats. Blocked AllOrigins and opened compressed fallback.",
+      "evidence": [
+        "output/original-01.log",
+        "output/baseline-01.log",
+        "output/baseline.png"
+      ]
+    },
+    {
+      "name": "Desktop and touch review",
+      "outcome": "Passed in en-US at actual CSS 1440x900, 390x640 and 320x480, scale 1. Mouse and touch selection, two Check IDs, direct neighbors, multiline Unicode notes, zoom and pan, Ace cursor and scroll through DOT, neato, reload, fresh contexts for both review JSON and compressed Share, invalid file recovery.",
+      "evidence": [
+        "output/accept-03.log",
+        "output/check-03/",
+        "output/accept.cjs"
+      ]
+    },
+    {
+      "name": "Native features",
+      "outcome": "Passed Ace editing, native undo, search, settings and theme change, malformed DOT recovery, splitter, keyboard selection, both examples, all ten engine selections, raw SVG, all six formats, local URL, hash, raw and presentation. Touch Ace and PNG downloads on both phone sizes.",
+      "evidence": [
+        "output/native-04.log",
+        "output/native-04/",
+        "output/native.cjs"
+      ]
+    },
+    {
+      "name": "Independent native file inspection",
+      "outcome": "Passed XML node and edge extraction, PNG pixel decoding for all sizes, Graphviz JSON parsing, plain, xdot and PostScript content inspection.",
+      "evidence": [
+        "output/decode-04.log",
+        "output/decode.py"
+      ]
+    },
+    {
+      "name": "Custom graph cross-device continuation",
+      "outcome": "Passed 320x480 to fresh desktop via link and clearing a note across reload.",
+      "evidence": [
+        "output/extra-01.log",
+        "output/extra-tap.png"
+      ]
+    },
+    {
+      "name": "Visual inspection and scan",
+      "outcome": "Reviewed desktop and phone captures, fixed clipped selection and low contrast. Last scan clean.",
+      "evidence": [
+        "output/scan-03.log",
+        "output/native-04/mobile320-quoted.png",
+        "output/check-03/"
+      ]
+    },
+    {
+      "name": "Retained early failures",
+      "outcome": "Initial cwd and browser-bundle Node import errors, first screenshot filename collision, initial capture tool launch failure, placeholder contrast, settings dismissal, shortcut focus, invalid input fixture and selection clipping. Resolved with records retained.",
+      "evidence": [
+        "output/observations.txt",
+        "output/scan-01.log",
+        "output/scan-02.log",
+        "output/native-01.log",
+        "output/native-02.log",
+        "output/native-03.log"
+      ]
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}
