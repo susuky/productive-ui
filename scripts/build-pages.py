@@ -157,6 +157,22 @@ for origin in all_files:
     elif candidate:
         retained_runtime.append(origin)
 
+# The AudioMass submissions include the same upstream samples and manual.
+# Keep one local media directory on Pages. A different set stays with its run.
+audio_prefixes, audio_targets = {}, {}
+audio_media = {}
+shared_audio = source / "arena/shared/audiomass"
+for folder in sorted(source.glob("arena/candidates/audio-regions-*/upstream/src")):
+    media = {p.relative_to(folder): p.read_bytes()
+             for pattern in ("piano-sample.mp3", "test.mp3", "mp3/multi/*.mp3", "about/*")
+             for p in folder.glob(pattern) if p.is_file()}
+    if not media or (audio_media and media != audio_media):
+        continue
+    audio_prefixes[folder] = posixpath.relpath(shared_audio, folder) + "/"
+    for name in media:
+        audio_targets[folder / name] = None if audio_media else shared_audio / name
+    audio_media = media
+
 rewritten = []
 evidence_rewritten = []
 
@@ -201,6 +217,11 @@ def public_evidence_url(value, origin, navigation=False):
     return result
 
 def published_url(value, origin, navigation=False):
+    if origin.name == "about.html" and origin.parent in audio_prefixes:
+        if value.startswith("/about/"):
+            return audio_prefixes[origin.parent] + value[1:]
+        if value == "/ico.ico":
+            return "ico.png"
     return public_evidence_url(archive_url(value, origin), origin, navigation)
 
 def rewrite_css(content, origin):
@@ -216,6 +237,20 @@ def rewrite_script(content, origin):
     candidates = source / "arena" / "candidates"
     if origin.is_relative_to(candidates):
         run = origin.relative_to(candidates).parts[0]
+        audio = candidates / run / "upstream/src"
+        if audio in audio_prefixes:
+            base = audio_prefixes[audio]
+            if origin == audio / "dist/wavesurfer.js":
+                # Change only the request URL. The editor keys saved regions
+                # and exported JSON by the original sample filename.
+                content = content.replace("return this.loadBuffer(url);",
+                    'return this.loadBuffer(url === "piano-sample.mp3" || url === "test.mp3"'
+                    f' ? "{base}" + url : url);')
+            elif origin == audio / "multitrack.js":
+                for value in ("mp3/multi/", "test.mp3"):
+                    content = content.replace("'" + value + "'", "'" + base + value + "'")
+            elif origin == audio / "ui.js":
+                content = content.replace("'/about.html'", "'about.html'")
         prefix = json.dumps("arena:" + run + ":")
         content = re.sub(r"\b(?:local|session)Storage\.(?:getItem|setItem|removeItem)\s*\(",
                          lambda match: match[0] + prefix + " + ", content)
@@ -427,9 +462,10 @@ def apply_indexing_policy(content, origin):
 files = 0
 published_bytes = 0
 for origin in all_files:
-    if origin in archives:
+    published = audio_targets.get(origin, origin)
+    if origin in archives or published is None:
         continue
-    target = destination / origin.relative_to(source)
+    target = destination / published.relative_to(source)
     target.parent.mkdir(parents=True, exist_ok=True)
     suffix = origin.suffix.lower()
     if suffix in {".html", ".md"}:

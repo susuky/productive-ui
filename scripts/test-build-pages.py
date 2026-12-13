@@ -84,6 +84,19 @@ const evidence='../../../evidence/sample/';</script>
     put("docs/cases/product-data.js", case_data)
     put("docs/cases/products/example/before.png", b"original product before")
     put("docs/cases/products/example/after.png", b"original product after")
+    samples = {"piano-sample.mp3": b"piano", "test.mp3": b"sample",
+               "mp3/multi/drums.mp3": b"drums", "about/demo.mp4": b"movie"}
+    audio_runs = [Path("arena/candidates") / ("audio-regions-" + name) / "upstream/src"
+                  for name in ("a", "b", "different")]
+    for run in audio_runs:
+        put(docs / run / "index.html", '<script src="dist/wavesurfer.js"></script><script src="multitrack.js"></script><script src="ui.js"></script>')
+        put(docs / run / "dist/wavesurfer.js", 'function load(url){return this.loadBuffer(url);}')
+        put(docs / run / "multitrack.js", "load('mp3/multi/' + name);addURL('test.mp3');")
+        put(docs / run / "ui.js", "window.open('/about.html');app.engine.LoadSample('test.mp3');")
+        put(docs / run / "about.html", '<video src="/about/demo.mp4"></video>')
+        for name, sample in samples.items():
+            put(docs / run / name, sample)
+    put(docs / audio_runs[-1] / "test.mp3", b"custom")
     out = root / "published"
     process = subprocess.run([sys.executable, str(root / "scripts/build-pages.py"), "--destination", str(out), "--revision", "fixture-revision-318"], text=True, capture_output=True)
     assert process.returncode == 0, process.stderr
@@ -164,6 +177,19 @@ const evidence='../../../evidence/sample/';</script>
     assert raw + "docs/assets/proof.css.map" in (out / "assets/proof.css").read_text()
     assert raw + "docs/assets/main.mjs.map" in (out / "assets/main.mjs").read_text()
     checks.append("generated JS and CSS maps stay in Git; browser debugging comments resolve to the exact revision")
+    for run in audio_runs[:2]:
+        base = "../../../../shared/audiomass/"
+        for name, sample in samples.items():
+            assert (docs / run / name).read_bytes() == (out / run / base / name).read_bytes() == sample
+            assert not (out / run / name).exists()
+        assert base in (out / run / "dist/wavesurfer.js").read_text()
+        multi = (out / run / "multitrack.js").read_text()
+        assert base + "mp3/multi/" in multi and base + "test.mp3" in multi
+        assert "window.open('about.html');app.engine.LoadSample('test.mp3');" in (out / run / "ui.js").read_text()
+        assert base + "about/demo.mp4" in (out / run / "about.html").read_text()
+    assert (out / audio_runs[-1] / "test.mp3").read_bytes() == b"custom"
+    assert base not in (out / audio_runs[-1] / "dist/wavesurfer.js").read_text()
+    checks.append("AudioMass previews share identical local media, preserve sample names and keep changed recordings separate")
     actual = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     assert actual == report["publishedBytes"]
     checks.append("reported publishedBytes equals actual emitted files")
