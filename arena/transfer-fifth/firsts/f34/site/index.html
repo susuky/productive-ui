@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#122d32">
+<title>Axial · Clearance calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <div class="brand">
+    <svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#067865" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 18 3l15 8-15 8z" fill="#067865"/><path d="m3 18 15 8 15-8M3 25l15 8 15-8"/></svg>
+    Axial
+  </div>
+  <div class="tagline">Clearance calculator</div>
+  <div class="spacer"></div>
+  <button data-act="new" class="quiet" data-icon="plus">New</button>
+  <button data-act="open" class="quiet" data-icon="open">Open</button>
+  <button data-act="import" class="quiet" data-icon="import">Import</button>
+  <button data-act="export" class="outline" data-icon="export" data-valid>Export</button>
+  <input id="pick" type="file" accept=".json,application/json" hidden>
+</div></header>
+<main class="wrap">
+  <div class="project">
+    <div class="identity">
+      <button class="title" data-act="edit" title="Edit assembly name and ID"><h1 id="name"></h1><span data-icon="edit"></span></button>
+      <div class="metadata"><code id="aid"></code><span id="saved"></span></div>
+    </div>
+    <div class="actions">
+      <div class="undo">
+        <button data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-icon="undo"></button>
+        <button data-act="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" data-icon="redo"></button>
+      </div>
+      <button data-act="compare" class="outline" data-icon="compare" data-valid>Compare</button>
+      <button data-act="save" class="primary" data-icon="save" data-valid>Save version</button>
+    </div>
+  </div>
+  <div class="summary">
+    <section class="gap">
+      <div class="line">
+        <h2>Gap range</h2>
+        <button class="info" data-icon="info" data-act="help" aria-label="How gap limits are calculated"></button>
+        <div class="spacer"></div>
+        <div class="switch" aria-label="Result unit" role="group"><button data-unit="mm" aria-label="Results in millimetres">mm</button><button data-unit="µm" aria-label="Results in micrometres">µm</button></div>
+      </div>
+      <div id="metrics" aria-live="polite"></div>
+      <div id="ruler" aria-hidden="true"></div>
+      <div id="condition" class="line"></div>
+    </section>
+    <section class="contrib card">
+      <div class="line"><h2>Range contributors</h2><span class="spacer"></span><span id="total"></span></div>
+      <div id="bars"></div>
+    </section>
+  </div>
+  <button id="floating" data-act="top" aria-label="Back to gap results" hidden></button>
+  <section class="card chain">
+    <div class="line"><h2>Dimensions</h2><span id="count"></span><span class="spacer"></span><button class="accent" data-act="add" data-icon="plus">Add dimension</button></div>
+    <div class="grid headings"><span>Part name / ID</span><span>Direction</span><span>Nominal</span><span>Lower</span><span>Upper</span><span>Unit</span><span id="spanHead">Span</span></div>
+    <div id="rows"></div>
+  </section>
+  <div class="foot"><span data-icon="info"></span><span>Enter signed deviations from nominal. Values use whole µm or their equivalent in mm.</span></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
