@@ -1,0 +1,27 @@
+select 1280 [ 'jib', 'mainsail', 'history', 1, 0, '#E55D4F', '#FFFEF5' ] {"body":[0,0,1280,760,1280,760],"#workarea":[55,95,1210,625,1208,623],"#mainsail":[592,354.5,52,64,0,0],"#jib":[662,359.5,38,59,0,0],"#tools_bottom":[40,720,1240,40,1240,40],"#tools_top":[105,0,1175,80,1175,80],"#paint_tools":[40,720,423,40,423,41],"#palette":[468,725,804,30,804,30],"#history_panel":[298.484375,0,67,40,67,40]}
+select 320 [ 'jib', 'mainsail', 'history', 1, 0, '#E55D4F', '#FFFEF5' ] {"body":[0,0,320,480,320,480],"#workarea":[55,61,250,371,630,480],"#mainsail":[112,193,52,64,0,0],"#jib":[182,198,38,59,0,0],"#tools_bottom":[40,432,280,48,280,48],"#tools_top":[105,0,215,46,897,46],"#paint_tools":[40,432,112,48,423,48],"#palette":[157,433.5,155,45,155,45],"#history_panel":[105,4,165.015625,38,164,38]}
+select 390 [ 'jib', 'mainsail', 'history', 1, 0, '#E55D4F', '#FFFEF5' ] {"body":[0,0,390,640,390,640],"#workarea":[55,61,320,531,630,529],"#mainsail":[147,273.5,52,64,0,0],"#jib":[217,278.5,38,59,0,0],"#tools_bottom":[40,592,350,48,350,48],"#tools_top":[105,0,285,46,912,46],"#paint_tools":[40,592,112,48,423,48],"#palette":[157,593.5,225,45,225,45],"#history_panel":[105,4,165.015625,38,164,38]}
+apply 1280 [ 'jib', 'mainsail', 'history', 2, 0, '#3294DB', '#3294DB' ]
+undo 1280 [ 'history', 1, 1, '#E55D4F', '#FFFEF5' ]
+redo 1280 [ 'history', 2, 0, '#3294DB', '#3294DB' ]
+apply 320 [ 'jib', 'mainsail', 'history', 2, 0, '#3294DB', '#3294DB' ]
+apply 390 [ 'jib', 'mainsail', 'history', 2, 0, '#3294DB', '#3294DB' ]
+undo 320 [ 'history', 1, 1, '#E55D4F', '#FFFEF5' ]
+undo 390 [ 'history', 1, 1, '#E55D4F', '#FFFEF5' ]
+redo 320 [ 'history', 2, 0, '#3294DB', '#3294DB' ]
+redo 390 [ 'history', 2, 0, '#3294DB', '#3294DB' ]
+export 1280 Night & Day.json { name: 'Night & Day', colors: [ '#B3319F', '#3294DB' ] }
+save 1280 harbor.svg 2
+export 320 Night & Day.json { name: 'Night & Day', colors: [ '#B3319F', '#3294DB' ] }
+export 390 Night & Day.json { name: 'Night & Day', colors: [ '#B3319F', '#3294DB' ] }
+reload 1280 ok
+save 320 harbor.svg 2
+save 390 harbor.svg 2
+reload 390 ok
+reload 320 ok
+fresh 1280 [ 'mainsail', 'history', 2, 0, '#B3319F', '#3294DB' ]
+PASS 1280
+fresh 320 [ 'mainsail', 'history', 2, 0, '#B3319F', '#3294DB' ]
+PASS 320
+fresh 390 [ 'mainsail', 'history', 2, 0, '#B3319F', '#3294DB' ]
+PASS 390

@@ -61,6 +61,17 @@ if __name__ == "__main__":
     judging = public / "judging" / args.task
     if judging.exists():
         shutil.copytree(judging, args.output / "judging")
+    if judging.exists():
+        for name in ("REVIEW.md", "review-format.json", "review-protocol.json"):
+            if (judging / name).exists():
+                shutil.copy2(judging / name, args.output / name)
+    visual = public / "visual" / args.task
+    if visual.exists():
+        for group in groups:
+            for entry in group["entries"]:
+                source = visual / entry["alias"]
+                if source.exists():
+                    shutil.copytree(source, args.output / "visual" / entry["alias"])
     reviews = public / "reviews" / args.task
     if reviews.exists():
         for group in groups:

@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Publish all frozen fifth-study firsts and anonymous judgments after review."""
+from collections import Counter
+from datetime import datetime, timezone
+from html import escape as e
+from pathlib import Path
+import json
+import shutil
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+STUDY = HERE.parent
+ROOT = STUDY.parents[1]
+DOCS = ROOT / "docs/arena"
+WEB = "https://github.com/susuky/productive-ui/blob/main/"
+TREE = "https://github.com/susuky/productive-ui/tree/main/"
+NAMES = {"clearance-stack": "Clearance Stack", "meter-intervals": "Meter Intervals", "svg-palettes": "SVG Palettes"}
+DESCRIPTIONS = {
+    "clearance-stack": "Build an offline tool for signed assembly clearances, revisions and editable file transfer.",
+    "meter-intervals": "Improve the original meter log with interval use, duration and correction while keeping existing readings.",
+    "svg-palettes": "Add named palettes to the complete SVG-Edit editor, with native Undo and real SVG output."
+}
+LABELS = {"no-skill": "No additional skill", "release": "Productive UI · release", "candidate": "Productive UI · candidate", "oil-ui": "Oil UI"}
+SIZES = {"desktop": [1440, 900], "mobile": [390, 640], "short": [320, 480]}
+load = lambda p: json.loads(p.read_text())
+def save(p, value):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+def pick(d, *keys):
+    return next((d[k] for k in keys if d.get(k) is not None), None)
+def duration(v):
+    return "Not recorded" if v is None else f"{v:.1f} s"
+def href(p, label, tree=False):
+    return '<a href="' + (TREE if tree else WEB) + e(str(p)) + '">' + e(label) + '</a>'
+
+protocol = load(STUDY / "protocol.json")
+identity = load(STUDY / "identity-reveal.json")
+results = load(STUDY / "results.json")
+decision = load(STUDY / "decision.json")
+selection = load(HERE / "preview-selection.json")
+assert len(identity) == results["firstSubmissions"] == 36
+assert results["observedCoreRecords"] == 432
+assert selection["plannedPreviewCount"] == 216
+assert decision.get("decision") and decision.get("publicSummary")
+reviews = {}
+for task in protocol["tasks"]:
+    for rep in range(1, 4):
+        folder = STUDY / "reviews" / task / f"group-{rep}"
+        reviews[task, rep] = {
+            "folder": folder, "visual": load(folder / "visual.json"),
+            "ranks": load(folder / "rankings.json"), "results": load(folder / "results.json")
+        }
+
+records, previews = [], []
+now = datetime.now(timezone.utc).isoformat()
+image_dir = DOCS / "images/transfer-fifth"
+image_dir.mkdir(parents=True, exist_ok=True)
+timing = {r["id"]: r for r in results["timing"]}
+for row in identity:
+    task, rep, alias, rid = row["task"], row["repetition"], row["alias"], row["id"]
+    review = reviews[task, rep]
+    product = next(p for p in review["results"]["products"] if p["alias"] == alias)
+    delivery = load(STUDY / "firsts" / rid / "delivery.json")
+    checks = [
+        {"key": c["id"], "name": c.get("name", c["id"]),
+         "status": {"pass": "passed", "fail": "failed"}.get(c["status"], c["status"]),
+         "detail": c.get("observation", ""), "evidence": c.get("evidence", [])}
+        for c in product["checks"]
+    ]
+    counts = Counter(c["status"] for c in checks)
+    shots = {"initial": {}, "active": {}}
+    for state in shots:
+        for slot, size in SIZES.items():
+            folder = STUDY / "visual" / task / alias / ("x".join(map(str, size)))
+            original = folder / selection["tasks"][task][state]
+            note = ""
+            if not original.is_file():
+                original = folder / "first-blocked.png"
+                assert original.is_file(), (rid, size, state, "Preserve the actual blocked view before publication.")
+                note = "The planned state was not reached; this is the preserved blocked view. See observed.json."
+            target = image_dir / f"{rid}-{size[0]}x{size[1]}-{state}.webp"
+            with Image.open(original) as im:
+                assert list(im.size) == size, original
+                im.save(target, "WEBP", lossless=True, method=6)
+            shots[state][slot] = str(target.relative_to(DOCS))
+            previews.append(dict(id="fifth-" + rid, alias=alias, task=task, repetition=rep,
+                state=state, viewport=size, original=str(original.relative_to(ROOT)),
+                published=str(target.relative_to(ROOT)), note=note,
+                conversion="Lossless WebP; original dimensions and pixels retained."))
+
+    source = DOCS / "candidates" / ("fifth-" + rid)
+    if source.exists():
+        shutil.rmtree(source)
+    # Maps remain in the first submission and public source; browser runtime is complete.
+    shutil.copytree(STUDY / "firsts" / rid / "site", source)
+    condition = row["condition"]
+    revision = protocol["release"] if condition == "release" else protocol["candidate"] if condition == "candidate" else protocol["competitor"]["revision"] if condition == "oil-ui" else None
+    folder = str(review["folder"].relative_to(ROOT))
+    observed = timing[rid]
+    record = dict(
+        kind="agent-evaluation", id="fifth-" + rid, task=task, entry="index.html",
+        prompt=f"arena/transfer-fifth/inputs/{task}/TASK.md", candidate=str(source.relative_to(ROOT)),
+        status="completed", cohort="skill-transfer-fifth-2026-12-13", split="unfamiliar-domain",
+        model=protocol["model"], modelSettings=protocol["reasoning"],
+        fixtureRevision="transfer-fifth-inputs-2026-12-13",
+        arm="productive-ui" if condition in ["release", "candidate"] else condition,
+        armName=LABELS[condition], condition=condition, skillRevision=revision,
+        budget=dict(seconds=900, enforced=False, tokens=None), serviceMode="local", services=[],
+        tools=["WebCodex ll1", "Node", "Playwright", "Chrome"], repetition=rep,
+        generation=dict(seconds=observed["workingSeconds"], inputTokens=None, outputTokens=None, totalTokens=None, costUSD=None),
+        timing=dict(**observed, method=pick(delivery, "timingBasis", "timeBasis") or "Builder-recorded UTC and observed working duration; original delivery retained."),
+        interruptions=delivery.get("interventions", []), formatVersion=1,
+        evaluatorRevision="transfer-fifth-" + task + "-v1",
+        generatedAt=pick(delivery, "endedAt", "completedAt") or now, published=True,
+        environment=review["results"].get("environment"),
+        method=dict(desktop=dict(width=1440, height=900), mobile=dict(width=390, height=640),
+                    short=dict(width=320, height=480), protocol="arena/transfer-fifth/protocol.json",
+                    states=protocol["review"]["states"][task], review=folder),
+        checks=checks,
+        summary=dict(passed=counts["passed"], failed=counts["failed"],
+                     unassessed=len(checks)-counts["passed"]-counts["failed"], total=len(checks)),
+        observations=dict(anonymousAlias=alias, firstFailures=product.get("firstFailures", []),
+                          recovery=product.get("recovery", []), browserErrors=product.get("browserErrors", []),
+                          majorDataLoss=product.get("majorDataLoss")),
+        screenshots=shots["initial"], activeScreenshots=shots["active"],
+        visualVotes=[dict(kind="independent-ai-review", model=protocol["model"],
+                         reviewedAt=review["ranks"].get("judgedAt"),
+                         evidence=WEB + folder + "/rankings.json", visualEvidence=WEB + folder + "/visual.json",
+                         alias=alias, visualOrder=review["visual"]["order"], easeOrder=review["ranks"]["ease"],
+                         overallOrder=review["ranks"]["overall"])],
+        sourceFiles=sorted(str(p.relative_to(source)) for p in source.rglob("*") if p.is_file()),
+        source="candidates/fifth-" + rid + "/index.html",
+        runNotes=WEB + f"arena/transfer-fifth/firsts/{rid}/delivery.json",
+        publication=dict(publishedAt=now, method="First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+                         storage="per-run", deploymentSource=WEB + "scripts/build-pages.py"))
+    if condition == "candidate":
+        record["skillSource"] = WEB + "arena/transfer-fifth/guides/candidate/GUIDE.md"
+    elif condition == "release":
+        record["skillSource"] = "https://github.com/susuky/productive-ui/blob/" + protocol["release"] + "/skills/productive-ui/SKILL.md"
+    elif condition == "oil-ui":
+        record["skillSource"] = "https://github.com/oil-oil/oil-ui/tree/" + protocol["competitor"]["revision"]
+    save(DOCS / "runs" / ("fifth-" + rid + ".json"), record)
+    records.append(record)
+
+save(STUDY / "preview-sources.json", previews)
+assert len(previews) == 216
+all_records = sorted([load(p) for p in (DOCS / "runs").glob("*.json") if load(p).get("published")], key=lambda r: r["id"])
+(DOCS / "data.js").write_text("window.ARENA_RESULTS = " + json.dumps(all_records, ensure_ascii=False, indent=2).replace("</script", "<\\/script") + ";\n")
+
+def head(title, description, file):
+    url = "https://susuky.github.io/productive-ui/arena/" + file
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            + '<title>' + e(title) + ' · Productive UI Arena</title><meta name="description" content="' + e(description) + '">'
+            + '<link rel="canonical" href="' + url + '"><meta property="og:title" content="' + e(title) + ' · Productive UI Arena">'
+            + '<meta property="og:description" content="' + e(description) + '"><meta property="og:url" content="' + url + '">'
+            + '<link rel="stylesheet" href="arena.css"><style>.study{max-width:1100px;margin:auto;padding:24px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1}.study>section{margin:2.5rem 0}.study p{max-width:78ch;line-height:1.6}.table-scroll{overflow-x:auto}.batch-table th,.batch-table td{word-break:normal;overflow-wrap:normal}.batch-table small{display:block;margin-top:.35rem;font-weight:400}.study a{text-underline-offset:.2em}.lead{font-size:1.15rem}.facts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}@media(max-width:480px){.study{padding:16px}.batch-table th,.batch-table td{padding:10px 8px}}</style></head>')
+
+page = [head("Clearance, meter intervals and the complete SVG-Edit", "36 first builds, nine anonymous comparisons, actual files and 432 fixed core checks.", "transfer-fifth-study.html"),
+    '<body><main class="study"><a href="./?view=results">← Arena</a><h1>Clearance, meter intervals and the complete SVG-Edit</h1>',
+    '<p class="lead">Build a new product, improve an existing workflow and extend a complete mature editor. Four conditions, three attempts per task.</p>',
+    '<dl class="facts"><div><dt>First builds</dt><dd>36 / 36</dd></div><div><dt>Anonymous comparisons</dt><dd>9 groups</dd></div><div><dt>Model</dt><dd>gpt-6.3-astra · max</dd></div><div><dt>Working target</dt><dd>900 seconds</dd></div></dl>',
+    '<section><h2>Release decision</h2><p>' + e(decision["publicSummary"]) + '</p><p>'
+    + href("arena/transfer-fifth/decision.json", "Recorded decision") + ' · '
+    + href("arena/transfer-fifth/adoption-review/review.md", "Independent adoption review") + ' · '
+    + href("arena/transfer-fifth/README.md", "Research and observed failures") + '</p></section>',
+    '<section><h2>Anonymous preference</h2><div class="table-scroll"><table class="batch-table"><thead><tr><th>Candidate vs</th><th>Visual</th><th>Ease</th><th>Overall</th></tr></thead><tbody>']
+for other in ["oil-ui", "release", "no-skill"]:
+    cells = []
+    for metric in ["visual", "ease", "overall"]:
+        r = results["preference"][metric][other]
+        cells.append(f'<td>{r["wins"]} / {r["ties"]} / {r["losses"]} / {r["unobserved"]}</td>')
+    page.append('<tr><th scope="row">' + e(LABELS[other]) + '</th>' + "".join(cells) + '</tr>')
+page += ['</tbody></table></div><p>Wins / ties / losses / unobserved. Every column retains all nine planned pairs. Each group has a fresh independent reviewer; the complete visual ordering is saved before functional use, then ease and the product to keep are judged through real work.</p>',
+    '<p>' + href("arena/transfer-fifth/results.json", "Results and every core observation") + ' · '
+    + href("arena/transfer-fifth/identity-reveal.json", "Identity reveal") + ' · '
+    + href("arena/transfer-fifth/recompute.py", "Recompute") + '</p></section>']
+
+for task in protocol["tasks"]:
+    page += [f'<section id="{task}"><div class="batch-heading"><h2>{e(NAMES[task])}</h2><a href="task-{task}.html">Original brief</a></div><p>{e(DESCRIPTIONS[task])}</p>',
+        '<div class="table-scroll"><table class="batch-table"><thead><tr><th>Condition and first builds</th><th>Fixed checks</th><th>Median elapsed / reported work</th></tr></thead><tbody>']
+    for condition in protocol["conditions"]:
+        f = results["functions"][task][condition]
+        trials = sorted([r for r in identity if r["task"] == task and r["condition"] == condition], key=lambda r: r["repetition"])
+        links = " · ".join(f'<a href="./?view=results&amp;run=fifth-{r["id"]}">Trial {r["repetition"]}</a>' for r in trials)
+        page.append(f'<tr><th scope="row">{e(LABELS[condition])}<small>{links}</small></th><td>{f["passed"]} / {f["total"]}<small>{f["failed"]} failed · {f["blocked"]} blocked · {f["unobserved"]} unobserved</small></td><td>{duration(f["medianElapsedSeconds"])} elapsed<small>{duration(f["medianWorkingSeconds"])} work · {f["observedTimeCount"]}/3 recorded</small></td></tr>')
+    task_pairs = results["preferenceByTask"][task]
+    page.append('</tbody></table></div><p>Candidate visual wins vs Oil UI: ' + str(task_pairs["visual"]["oil-ui"]["wins"]) + '/3. Candidate overall wins vs release: ' + str(task_pairs["overall"]["release"]["wins"]) + '/3.</p><p>'
+        + ' · '.join(href(f"arena/transfer-fifth/reviews/{task}/group-{rep}/review.md", f"Group {rep} review") for rep in range(1, 4)) + '</p></section>')
+    brief = (STUDY / "inputs" / task / "TASK.md").read_text()
+    task_page = [head(NAMES[task], DESCRIPTIONS[task], f"task-{task}.html"),
+        '<body><main class="task-brief"><a href="transfer-fifth-study.html">← Fifth study</a><h1>' + e(NAMES[task]) + '</h1><pre lang="en">' + e(brief) + '</pre><div class="links">',
+        href(f"arena/transfer-fifth/inputs/{task}/TASK.md", "Original prompt"),
+        href(f"arena/transfer-fifth/inputs/{task}", "Complete starting files", tree=True),
+        f'<a href="./?view=conditions&amp;task={task}">Run this task</a></div></main></body></html>']
+    (DOCS / f"task-{task}.html").write_text("\n".join(task_page) + "\n")
+
+page += [
+    '<section><h2>Conditions and evidence</h2><p>Original captures at 1440 × 900, 390 × 640 and 320 × 480 retain the actual product state. The preview states were selected before independent judgments. A blocked state remains a blocked view, with its observation record. All first submissions, actual exports, failures and recovery paths remain available.</p>',
+    '<p>The frozen gates require at least 6/9 visual wins against Oil UI, at least 6/9 overall wins against the release and at least 2/3 overall wins within each task. Each core check must match or exceed the release across three attempts; task totals must retain quality. An independent review checks original features, the complete upstream editor and major data loss.</p>',
+    '<p>Each development mode uses one unfamiliar domain, so results are reported by task. The 900-second working target was soft. Elapsed time uses recorded UTC start and finish; work time uses the builder’s recorded duration. Original delivery notes preserve interruptions and any observed queue time. Actual token use and costs are null, and the 20% token-reduction gate remains unmet.</p>',
+    '<p>The complete SVG-Edit 7.5.0 source at e608842 was supplied before building, with its working editor, native file operations and licenses. Preserved first sources and independent native SVG outputs can be replayed from the repository. Live Arena previews receive per-run browser storage and indexing metadata during the Pages build.</p>',
+    '<p>' + href("arena/transfer-fifth/protocol.json", "Frozen protocol") + ' · '
+    + href("arena/transfer-fifth/prepare-replay.py", "Prepare a replay") + ' · '
+    + href("arena/transfer-fifth/preview-sources.json", "Original preview sources") + ' · '
+    + href("arena/transfer-fifth/judging", "Fixed checks and independent readers", tree=True) + '</p></section>',
+    '<section><h2>Earlier studies</h2><p><a href="mature-extension-study.html">Named versions in the complete Markdown Editor</a>, <a href="transfer-fourth-study.html">calibration, check-in and map rounds</a>, <a href="transfer-third-study.html">continue across devices</a>, <a href="transfer-second-study.html">revision and handoff</a>, <a href="transfer-study.html">the first four-condition study</a> and <a href="fourth-study.html">the earlier Anthropic comparison</a> retain their first results.</p></section></main></body></html>']
+(DOCS / "transfer-fifth-study.html").write_text("\n".join(page) + "\n")
+print(json.dumps(dict(records=len(records), matchedPreviews=len(previews), decision=decision["decision"])))
