@@ -1,0 +1,24 @@
+const {fs,path,out,save,load,url,study,start,opts,shot,pause,snapshot}=require('./common.cjs');
+const ids=JSON.parse(fs.readFileSync('arena/transfer-fourth/identity-reveal.json'));const tasks=['curve-desk','checkin-desk','map-rounds'];let titles=['Calibration Desk','Event Check-in','Map Rounds'];
+(async()=>{let b=await start();try{let results={};
+async function test(w){let p=await b.newPage({...opts(w),viewport:{width:w,height:w===1440?900:w===390?844:568}});p.setDefaultTimeout(10500);let q={w,errors:[],search:[],run:[],blind:[],prepare:[]};results[w]=q;const l=id=>p.locator('#'+id);p.on('pageerror',e=>q.errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&r.url().includes('transfer-fourth'))q.errors.push([r.status(),r.url()])});
+let capture=async n=>{await shot(p,'navigation/'+w+'-'+n);save('navigation/'+w+'-'+n+'.json',await snapshot(p))};
+try{
+await p.goto(url,{timeout:30000});for(let name of [...titles,'Oil UI']){await l('skill-search').fill(name);let a=await p.locator('[data-skill]:visible').evaluateAll(rows=>rows.map(n=>[n.dataset.skill,Array.from(n.querySelectorAll('[data-run]')).map(a=>a.dataset.run).filter(r=>r.startsWith('transfer4-'))]));q.search.push([name,a,p.url()]);if(name==='Map Rounds')await capture('search')}
+await l('skill-search').fill('');await l('runs-tab').click();
+if(w===1440){let done=p.waitForEvent('download');await l('download').click();let file=await done;await file.saveAs(out('navigation/'+file.suggestedFilename()));q.data=file.suggestedFilename()}
+const options=await l('run-select').locator('option').evaluateAll(els=>els.filter(el=>el.textContent.startsWith('transfer4-')).map(el=>[el.value,el.textContent]));
+for(let [v,title] of options){
+await l('run-select').selectOption(v);let id=title.split(' ')[0];
+await p.waitForFunction(id=>document.querySelector('#run-content h2')&&document.querySelector('#run-content').innerText.includes(id),id);let r=await p.locator('#run-content').evaluate(n=>({id:n.querySelector('.meta span')?.innerText,text:n.innerText.slice(0,250),rows:n.querySelectorAll('tbody tr').length,links:[...n.querySelectorAll('a')].map(a=>[a.textContent,a.href]),images:[...n.querySelectorAll('img')].map(a=>a.src)}));
+q.run.push({...r,title,url:p.url(),width:await p.evaluate(()=>document.body.scrollWidth)});
+if(id==='transfer4-r07'||id==='transfer4-r12'){await l('run-select').scrollIntoViewIfNeeded();await pause(420);await capture('detail-'+id);let start=p.url(),open=p.getByRole('link',{name:'Open candidate',exact:true});let pop=await open.getAttribute('target');if(pop==='_blank'){let popup=p.waitForEvent('popup');await open.click();let tab=await popup;await tab.waitForLoadState();await tab.close()}else{await open.click();await p.waitForLoadState();await p.goBack();await l('run-select').waitFor()};q.run.at(-1).returned={sameURL:start===p.url(),sameOption:await l('run-select').inputValue()===v};}
+}
+await l('blind-tab').click();for(let task of tasks){await l('blind-task').selectOption(task);for(let state of ['entry','active'])for(let viewport of ['desktop','mobile','short']){
+await l('blind-state').selectOption(state);await l('blind-viewport').selectOption(viewport);await p.waitForFunction(()=>document.querySelectorAll('#pair img').length===2&&Array.from(document.querySelectorAll('#pair img')).every(i=>i.complete&&i.naturalWidth>0));let im=await p.locator('#pair img').evaluateAll(els=>els.map(e=>[e.src,e.naturalWidth,e.naturalHeight]));q.blind.push({task,state,viewport,im,url:p.url(),width:await p.evaluate(()=>document.body.scrollWidth)});if(viewport==='short'&&state==='active'){await l('blind-task').scrollIntoViewIfNeeded();await capture('pair-'+task)}
+}}
+for(let i=0;i<tasks.length;i++){let task=tasks[i];await p.goto(study);await p.getByRole('link',{name:'Original brief'}).nth(i).click();let prompt=await p.locator('pre').innerText();await capture('prompt-'+task);await p.getByRole('link',{name:'Run this task'}).click();await l('prepare-task').waitFor();let commands=[];
+for(let arm of ['no-skill','productive-ui','oil-ui']){if(await l('prepare-arm').locator('option[value="'+arm+'"]').count()){await l('prepare-arm').selectOption(arm);commands.push({arm,command:await l('prepare-command').innerText(),method:await l('evaluate-command').innerText(),link:await l('prepare-prompt').getAttribute('href'),url:p.url()})}}
+q.prepare.push({task,prompt,commands,selected:await l('prepare-task').inputValue()});await l('prepare-task').scrollIntoViewIfNeeded();await capture('prepare-'+task)}
+}catch(e){q.errors.push(e.stack);await capture('error').catch(()=>{})}finally{save('navigation/navigation-'+w+'.json',q);console.log(w,q.search.map(e=>[e[0],e[1].length]),q.run.length,q.blind.length,q.prepare.length,q.errors.slice(0,2));await p.close()}}
+await Promise.all([1440,390,320].map(test));save('navigation/observations.json',results)}finally{await b.close()}})();
