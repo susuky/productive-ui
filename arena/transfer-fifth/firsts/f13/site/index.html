@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6f6">
+<title>Stackline · Clearance calculator</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#07675e"/><path d="M7 13l11-6 11 6-11 6z" fill="#fff"/><path d="M7 18l11 6 11-6M7 23l11 6 11-6" stroke="#b3f7de" fill="none" stroke-width="2.3" stroke-linejoin="round"/></svg>Stackline</div>
+<span id="saved" role="status"></span>
+<button data-do="open" class="plain" title="Open, import or create an assembly"><i data-i="folder"></i>Open</button>
+<button data-do="import" class="plain desktop"><i data-i="up"></i>Import JSON</button>
+<button data-do="export" class="primary" id="export"><i data-i="down"></i>Export<i class="desktop" data-i="chevron"></i></button>
+</div></header>
+<aside id="live" hidden>
+<div class="wrap">
+<button class="plain" data-do="top" aria-label="Return to gap range"><i data-i="arrowup"></i></button>
+<div id="now" aria-live="polite"></div>
+<button id="quickUndo" class="plain" data-do="quickUndo" aria-label="Undo last change"><i data-i="undo"></i></button>
+</div>
+</aside>
+<main class="wrap">
+<div class="heading">
+<div class="identity"><button class="plain" data-do="rename" title="Edit assembly name and ID"><h1 id="name"></h1><i data-i="edit"></i></button><div class="sub"><span id="aid"></span><span class="smallSaved"></span></div></div>
+<div class="history"><button id="undo" data-do="undo" title="Undo (Ctrl + Z)" aria-label="Undo"><i data-i="undo"></i></button><button id="redo" data-do="redo" title="Redo (Ctrl + Shift + Z)" aria-label="Redo"><i data-i="redo"></i></button></div>
+<div class="versions"><button data-do="save" title="Save a named version"><i data-i="bookmark"></i>Save version</button><button data-do="compare" id="compare"><i data-i="compare"></i>Compare</button></div>
+</div>
+<div id="errors" role="alert"></div>
+<div class="overview">
+<section class="panel" id="gap" aria-label="Gap range"></section>
+<section class="panel" id="impact" aria-label="Tolerance contributors"></section>
+</div>
+<section class="panel" id="diff" hidden></section>
+<section class="panel" id="stack">
+<div class="panehead"><h2>Dimensions <span id="count"></span></h2><button class="primary" data-do="add"><i data-i="plus"></i>Add dimension</button></div>
+<div id="rows"></div>
+</section>
+<div class="foot"><button class="plain" data-do="help"><i data-i="info"></i>How clearance is calculated</button><button class="plain" data-do="new"><i data-i="plus"></i>New assembly</button></div>
+</main>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+</body></html>

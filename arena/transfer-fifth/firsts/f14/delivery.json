@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-13T16:09:31Z",
+  "endedAt": "2026-12-13T16:23:52Z",
+  "observedWorkingSeconds": 861,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS. Operated the original Garden studio reading on a 320px touch viewport, saved, undid and reloaded. Preserved baseline captures and exact sample in output/. Compared two rendered phone layouts for 18.000 kWh over two days versus 41.000 in one day.",
+    "PASS. Chromium from a nested HTTP path with local assets. House separates first reading, 18.000 kWh over two days at 9.000 per day, and 41.000 kWh at 4.6 times median. Corrected the middle total to 8489.420 and verified 11.000 and 38.900 on adjacent intervals, focus, undo, redo, unchanged Save and reload.",
+    "PASS. Unsorted 15-reading fixture with same-name meters, overlapping times, empty meter, 0.001 differences, flat, drop, unequal intervals across a daylight saving transition, high and low rates, long totals, multiline and Unicode notes. Verified review cycling, meter transfer, backdating, deletion, new meter, empty log and rollback. See output/final-flow.log.",
+    "PASS. Rejected duplicate times, duplicate meter ID, negative and overprecision totals and five invalid imports. Simulated storage write failures for save, deletion, undo and confirmed file replacement. Retained the draft, original data and usable retry.",
+    "PASS. Inspected native JSON and CSV downloads from a non-first meter, compared the complete book, parsed the six CSV fields and all 15 readings in original order. Imported the downloaded JSON into a fresh browser context and reloaded. No unexpected requests or uncaught page errors during the flow.",
+    "PASS. Touch walkthroughs at 320x480 and 390x720 exercised inner control edges, file picker, confirmation, flagged changes, Cancel, last record edit, Save, Undo, Redo, reload, meter creation, deletion and Undo. See output/touch2.log.",
+    "PASS. Inspected desktop and phone renders. Rendered audit and axe reported no findings on tested normal-size list and editor surfaces at 1200, 852, 390 and 320 CSS pixels, phone files, explanation, replacement, stress data and new-meter states. Rendered audit also passed for both 200% text settings. See output/final-audit.json and output/touch2.log.",
+    "PASS. At 320x568, enlarged text to 200% with and without enlarging the root before opening the editor, checked the whole focused total was visible, typed a correction, tapped Save and Undo. See output/zoom-flow.log."
+  ],
+  "failures": [
+    "Initial axe run flagged the empty table action header. Added text inside it and replayed. Initial long totals wrapped a digit on 320px, corrected by grouping long totals under read time. Enlarged native date originally clipped its time, corrected by letting the segments wrap. Output retains first screenshots, revisions and audits.",
+    "First keyboard Save test wrote the changed book to storage but rendered the old in-memory book. Fixed the state assignment before rendering and replayed the same edit. See output/flow1.log, output/flow2.log and output/first-log.js.",
+    "Initial retry test removed the mocked Storage.setItem instead of restoring the original implementation. Fixed the test and replayed. See output/flow3.log and output/final-flow.log.",
+    "One test launch request exceeded the allowed yield parameter. Reran it using a shorter yield."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}

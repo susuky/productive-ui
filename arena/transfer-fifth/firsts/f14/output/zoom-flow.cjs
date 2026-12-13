@@ -1,0 +1,21 @@
+require('./tools.cjs')(async(browser,root,check,fs)=>{
+ const {enlargeText,restoreText}=await import('../guide/scripts/text-enlargement.mjs')
+ for(const includeRoot of [true,false]) {
+  const p=await browser.newPage({viewport:{width:320,height:568},isMobile:true,hasTouch:true})
+  p.setDefaultTimeout(2500)
+  await p.goto(root+'site/')
+  await p.evaluate(enlargeText,includeRoot?2:{factor:2,includeRoot})
+  await p.locator('#entries button').nth(1).tap()
+  await p.waitForTimeout(200)
+  await p.screenshot({path:'active-zoom'+includeRoot+'.png'})
+  const rect=await p.locator('#total').boundingBox(), bottom=await p.locator('#entry .bottom').boundingBox()
+  check(rect.y+rect.height<=bottom.y)
+  await p.keyboard.type('8489.420')
+  await p.locator('#entry .primary').tap()
+  check.equal(await p.locator('#entries tr').nth(1).locator('.usage strong').textContent(),'11.000')
+  await p.locator('#undo').tap()
+  check.equal(await p.locator('#entries tr').nth(1).locator('.usage strong').textContent(),'41.000')
+  console.log('PASS 200% before opening editor, root included',includeRoot,'selected total entirely visible, keyboard correction, touch Save and Undo')
+  await p.close()
+ }
+})

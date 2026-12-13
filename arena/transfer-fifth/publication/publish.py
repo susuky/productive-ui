@@ -91,8 +91,12 @@ for row in identity:
     source = DOCS / "candidates" / ("fifth-" + rid)
     if source.exists():
         shutil.rmtree(source)
-    # Maps remain in the first submission and public source; browser runtime is complete.
-    shutil.copytree(STUDY / "firsts" / rid / "site", source)
+    original_site = STUDY / "firsts" / rid / "site"
+    # Keep upstream browser test fixtures with the complete first submission.
+    # Every editor runtime asset and license remains in the live preview.
+    def preview_files(directory, names):
+        return ["tests"] if task == "svg-palettes" and Path(directory) == original_site and "tests" in names else []
+    shutil.copytree(original_site, source, ignore=preview_files)
     condition = row["condition"]
     revision = protocol["release"] if condition == "release" else protocol["candidate"] if condition == "candidate" else protocol["competitor"]["revision"] if condition == "oil-ui" else None
     folder = str(review["folder"].relative_to(ROOT))
@@ -121,7 +125,10 @@ for row in identity:
                      unassessed=len(checks)-counts["passed"]-counts["failed"], total=len(checks)),
         observations=dict(anonymousAlias=alias, firstFailures=product.get("firstFailures", []),
                           recovery=product.get("recovery", []), browserErrors=product.get("browserErrors", []),
-                          majorDataLoss=product.get("majorDataLoss")),
+                          majorDataLoss=product.get("majorDataLoss"),
+                          additional=product.get("additional", product.get("supplementary", [])),
+                          additionalTransfer=product.get("additionalTransfer"),
+                          reviewNotes=WEB + folder + "/review.md"),
         screenshots=shots["initial"], activeScreenshots=shots["active"],
         visualVotes=[dict(kind="independent-ai-review", model=protocol["model"],
                          reviewedAt=review["ranks"].get("judgedAt"),
@@ -132,7 +139,9 @@ for row in identity:
         source="candidates/fifth-" + rid + "/index.html",
         runNotes=WEB + f"arena/transfer-fifth/firsts/{rid}/delivery.json",
         publication=dict(publishedAt=now, method="First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
-                         storage="per-run", deploymentSource=WEB + "scripts/build-pages.py"))
+                         storage="per-run", deploymentSource=WEB + "scripts/build-pages.py",
+                         preservedOriginal=TREE + f"arena/transfer-fifth/firsts/{rid}/site",
+                         developmentFixturesInOriginal=["tests/"] if task == "svg-palettes" else []))
     if condition == "candidate":
         record["skillSource"] = WEB + "arena/transfer-fifth/guides/candidate/GUIDE.md"
     elif condition == "release":
