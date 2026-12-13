@@ -1,0 +1,24 @@
+addresses [
+  { path: [ '0', 'a.b', 'key[1]' ], note: '字串層級含句號' },
+  { path: [ 'a', 'b', 'key[1]' ], note: '巢狀的布林欄位' }
+] [ '測試.資料', 0, '複本' ]
+[]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'"03"' !== 'false'
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/runs/r18/output/custom.cjs:64:9
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-third/runs/r18/output/run.cjs:26:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '"03"',
+  expected: 'false',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

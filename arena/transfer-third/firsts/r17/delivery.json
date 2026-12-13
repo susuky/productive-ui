@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-13T04:37:55Z",
+  "endedAt": "2026-12-13T04:52:21Z",
+  "observedWorkingSeconds": 866,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "原版手機基線見 output/baseline。首次改版在 320×568 的底部按鈕裁切，已調整備註欄及選單字級。初版見 output/first。",
+    "桌機及手機的 1440×900、1280×720、740×390、390×844、375×667、320×568 截圖均通過載入、橫向溢出、可讀性與主控台檢查。截圖自查見 output/final，依獨立作業要求未派外部評審。",
+    "output/flow3.log 通過。127.0.0.1 任意 HTTP 子目錄，原版既有 localStorage 讀回、修改、儲存、重整、複合篩選、同名空間、清單外及空結果、復原、錯誤檔案恢復。",
+    "原版與新版真實下載並相互匯入，14 間完整紀錄、隱藏房間、空白、多行 Unicode、篩選、選房及復原皆相符。下載檔見 output/flow3/old.json、desktop.json、mobile.json、empty.json。",
+    "320×568 匯入舊版後首屏直接顯示 3F 交誼廳、待檢及兩行備註，儲存並換房回到符合篩選的 301。見 output/flow3/small-first.png。",
+    "首次模擬鍵盤縮高時焦點切換使觸控儲存落空，見 output/flow1.log。改由縮放事件處理，390×415 儲存及 320×285 儲存並換房通過。此項使用視窗縮放模擬鍵盤。",
+    "首次橫向 740×390 點選未生效，見 output/rotate1.log。修正收合條件後 output/rotate3.log 通過。",
+    "output/offline2.log 通過。離線直接開啟檔案，360×640 連續觸控修改兩層樓共 14 間，換房按鈕高度位置固定且頁面捲動量為零，重整讀回全數修改，跨樓層復原後導覽正確。",
+    "測試瀏覽器與臨時伺服器均已關閉。"
+  ],
+  "interventions": []
+}
