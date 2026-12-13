@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-13T15:17:17Z",
+  "endedAt": "2026-12-13T15:32:12Z",
+  "observedWorkingSeconds": 895,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "PASS npm run build --offline from app, including workspaces and 12 extensions. Browser file runtime retained. See output/build-delivery.log.",
+    "PASS Standard lint on modified JS files. See output/lint-final.log.",
+    "PASS Chromium desktop 1360x810 and touch 390x640, 320x480. Open harbor.svg, select two sails, create, rename, edit, remove, add and save swatches, export UTF-8 palette JSON, apply #00AF84. Native undo depth 1 to 2, one Undo restored both different originals, one Redo restored both new fills. Inspected selected attributes, unaffected elements and computed fill. Browser reload, import in fresh context, SVG Save and reopen passed. See output/workflow-final.log and screenshots.",
+    "PASS 1280x800 and both phones. Draw rectangle using mouse or touch drag, fill sun with stock swatch, undo twice then redo twice, one Save As download. Desktop Shift-click stroke and Ctrl+Z. See output/tools-final.log.",
+    "PASS 1140x760 Tab, Enter and arrows to create palette and apply swatch, Ctrl+Z/Y, explicit fill-opacity 0.42 preserved. Tested invalid names, duplicate colors, short hex, switching, reorder, cancel, delete, bad import and reload. See output/keyboard-final.log.",
+    "PASS Final 320x480 storage preference dialog geometry after CSS-only adjustment. Select spans x=30 to 282. See output/firstuse-delivery.log."
+  ],
+  "failures": [
+    "Early baseline probes stopped at startup preferences, then missed the curved sail when tapping its bounding-box center. Follow-up checks dismissed preferences and used a point inside the sail.",
+    "Early tools tests caught Tab cycling the selection, touch targeting the rectangle flyout handle, and duplicate Save As downloads. Fixed and retested. See output/tools1.log and output/tools2.log.",
+    "Initial lint flagged a blank line. Initial narrow startup dialog sizing left its select too wide. Both fixed and rechecked."
+  ],
+  "notes": [
+    "All elapsed seconds included. Brief queued tool responses had no separately measured queue-only duration.",
+    "Checks used Chromium touch emulation and browser file inputs and downloads. Tab navigates controls, Shift+O and Shift+P cycle shapes. Palette files use a name and ordered hex colors."
+  ],
+  "interventions": []
+}
