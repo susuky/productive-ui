@@ -1,0 +1,268 @@
+/* Version history uses the same plain surfaces and type as the editor. */
+#versions, #transfer {
+    --paper: #fff;
+    --soft: #f6f6f6;
+    --ink: #202020;
+    --subtle: #595959;
+    --border: #ddd;
+    --hover: #eeeff1;
+    --focus: #1867a9;
+    --plus: #17623b;
+    --plus-bg: #e3f6ea;
+    --minus: #932c34;
+    --minus-bg: #ffebeb;
+    --gutter: 22px;
+    border: none;
+    border-radius: 9px;
+    padding: 0;
+    color: var(--ink);
+    background: var(--paper);
+    width: min(620px, 100% - 28px);
+    max-width: none;
+    max-height: calc(100dvh - 28px);
+    box-shadow: 0 12px 48px #0004;
+    font: 15px/1.45 system-ui, sans-serif;
+}
+
+.nightmode :is(#versions, #transfer) {
+    color-scheme: dark;
+    --paper: #1b1b1b;
+    --soft: #222;
+    --ink: #f2f2f2;
+    --subtle: #bbb;
+    --border: #464646;
+    --hover: #303030;
+    --focus: #83c4ff;
+    --plus: #8ee6ae;
+    --plus-bg: #143724;
+    --minus: #ffa8a8;
+    --minus-bg: #461f25;
+}
+
+dialog::backdrop { background: #1118; }
+dialog [hidden], #notice[hidden], #notice button[hidden] { display: none; }
+#versions[open], #historyView:not([hidden]), #compareView:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+#versions[open] { overflow: hidden; }
+#versions header, dialog footer, #saveVersion, #comparisonHeading, #changeSummary {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--gutter);
+    gap: 10px;
+    flex: none;
+}
+#versions header { padding-block: 12px; }
+#versions h2, #transfer h2 {
+    min-width: 0;
+    font-size: 21px;
+    line-height: 1.25;
+    margin: 0;
+}
+#versions h2 { flex: 1; }
+dialog button, #notice button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 13px;
+    gap: 6px;
+    cursor: pointer;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font: 600 14px/1.2 system-ui, sans-serif;
+}
+dialog button .material-icons { font-size: 20px; }
+dialog button:hover { background: var(--hover); }
+dialog :focus-visible, #notice button:focus-visible {
+    outline: 2px solid var(--focus, #a9d5ff);
+    outline-offset: -2px;
+}
+#closeVersions, #backVersions { width: 40px; padding: 0; }
+#closeVersions { margin-right: -10px; }
+#backVersions { margin-left: -10px; }
+#closeVersions i, #backVersions i { font-size: 23px; }
+dialog .primary {
+    color: var(--paper);
+    background: var(--ink);
+    flex: none;
+}
+dialog .primary:enabled:hover { background: var(--subtle); }
+dialog .primary:focus-visible { outline-offset: 2px; }
+dialog button:disabled {
+    background: var(--hover);
+    color: var(--subtle);
+    cursor: default;
+}
+#saveVersion { padding-bottom: 18px; }
+#versionName {
+    width: 0;
+    min-width: 0;
+    flex: 1;
+    box-sizing: border-box;
+    border: 1px solid #999;
+    border-radius: 5px;
+    padding: 0 12px;
+    height: 42px;
+    font: 16px system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+}
+#versionName::placeholder { color: var(--subtle); }
+#versionStatus { margin: -7px var(--gutter) 12px; font-size: 14px; }
+#versionStatus:empty, #changeSummary:empty { display: none; }
+#versionList, #comparison {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 1px solid var(--border);
+    max-height: 55dvh;
+}
+#versionList .versionRow {
+    display: flex;
+    width: 100%;
+    gap: 14px;
+    justify-content: flex-start;
+    padding: 15px var(--gutter);
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.4;
+    border-radius: 0;
+}
+.versionRow + .versionRow { border-top: 1px solid var(--border); }
+.versionNumber, .excerpt, #comparison, #changeSummary {
+    font: 14px/1.5 ui-monospace, Consolas, monospace;
+}
+.versionNumber, .excerpt, .emptyMessage { color: var(--subtle); }
+.versionDetails { min-width: 0; flex: 1; }
+.versionDetails strong, .excerpt {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.excerpt { margin-top: 3px; font-size: 13px; }
+.compareLink { font-size: 14px; color: var(--focus); }
+.versionRow:is(:hover,:focus-visible) .compareLink { text-decoration: underline; }
+.emptyMessage {
+    margin: 0;
+    padding: 36px var(--gutter);
+    text-align: center;
+    font: 15px/1.5 system-ui, sans-serif;
+    background: var(--soft);
+}
+
+dialog footer {
+    justify-content: space-between;
+    background: var(--soft);
+    padding-block: 10px;
+    border-top: 1px solid var(--border);
+}
+#historyView footer { padding-inline: calc(var(--gutter) - 10px); }
+#comparisonHeading {
+    padding-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+}
+#comparedVersion {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#comparisonHeading span { color: var(--subtle); }
+#changeSummary {
+    font-size: 13px;
+    font-weight: 600;
+    gap: 20px;
+    padding-bottom: 12px;
+}
+#comparison { max-height: 58dvh; }
+#comparison:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.changeRow {
+    display: grid;
+    grid-template-columns: 3.2em 3.2em 2em minmax(0, 1fr);
+    padding: 4px 12px 4px 4px;
+}
+.added { color: var(--plus); }
+.removed { color: var(--minus); }
+.changeRow.added { background: var(--plus-bg); }
+.changeRow.removed { background: var(--minus-bg); }
+.lineNumber { text-align: right; font-size: 13px; line-height: 21px; }
+.sign { text-align: center; font-weight: bold; }
+.changeRow code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 4;
+    font: inherit;
+}
+.changeRow em { font: italic 13px system-ui, sans-serif; }
+.whitespace { font-weight: bold; }
+.unchanged, .gap { color: var(--subtle); }
+.gap {
+    padding-block: 6px;
+    text-align: center;
+    background: var(--soft);
+    font: 13px/1.45 system-ui, sans-serif;
+}
+#transfer { width: min(440px, 100% - 28px); }
+#transfer h2 { margin: var(--gutter); }
+#transferMessage { margin: var(--gutter); overflow-wrap: anywhere; }
+#transfer footer { position: sticky; bottom: 0; }
+#notice {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 1001;
+    padding: 4px 14px;
+    background: #222;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px #0003;
+    color: white;
+    font: 14px/1.4 system-ui, sans-serif;
+    width: max-content;
+    max-width: calc(100% - 48px);
+}
+#notice span { padding-block: 8px; }
+#notice button { padding: 0 5px; color: #9dd0ff; }
+#notice button:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+    #versions, #transfer {
+        --gutter: 14px;
+        width: calc(100% - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+    #versions header { padding-block: 5px; }
+    #versions h2, #transfer h2 { font-size: 19px; }
+    #saveVersion { gap: 7px; padding-bottom: 12px; }
+    #versionName { padding-inline: 9px; }
+    dialog button { min-height: 42px; padding-inline: 9px; }
+    #versionList .versionRow { gap: 9px; padding-block: 12px; }
+    #historyView footer { gap: 0; }
+    #historyView footer button { padding-inline: 7px; gap: 4px; }
+    dialog footer { padding-block: 6px; }
+    .changeRow { grid-template-columns: 2.3em 2.3em 1.6em minmax(0, 1fr); padding-inline: 2px 8px; }
+    .lineNumber { font-size: 12px; }
+    #changeSummary { gap: 12px; }
+    #comparisonHeading, #changeSummary { padding-bottom: 8px; }
+}
+@media (max-height: 390px) {
+    #versions, #transfer { max-height: calc(100dvh - 8px); }
+    #versions header, dialog footer { padding-block: 2px; }
+    #comparisonHeading, #changeSummary, #saveVersion { padding-bottom: 5px; }
+    #versionStatus { margin-block: 0 6px; }
+    #versions[open] { overflow-y: auto; }
+}
+@media print {
+    #versions, #transfer, #notice, #menu { display: none !important; }
+}
