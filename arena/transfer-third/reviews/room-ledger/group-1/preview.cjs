@@ -1,0 +1,1 @@
+const {boot,open,order,sizes,snap}=require('./ui.cjs');boot(async b=>{for(let id of order)for(let dims of [sizes[0],sizes[4]]){let p=await open(b,id,dims);await snap(p,'preview','initial');console.log(id,dims,await p.locator('body').ariaSnapshot());await p.context().close()}})
