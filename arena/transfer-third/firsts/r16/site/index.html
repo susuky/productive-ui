@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ea">
+  <title>週末備餐</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="mast"><div class="wrap">
+    <div class="brand"><h1><span id="logo"></span>週末備餐</h1><span id="saved" role="status"></span></div>
+    <div id="tools" class="tools"></div>
+  </div></header>
+  <main class="wrap">
+    <div id="save-error" role="alert" hidden>無法儲存在本機，可匯出工作檔保留變更。<button data-do="retry">重試儲存</button></div>
+    <div id="alert" role="alert" hidden></div>
+    <div id="content"></div>
+    <p class="sr" role="status" id="notice"></p>
+  </main>
+  <input type="file" id="recipes" accept=".json,application/json" aria-label="匯入食譜 JSON" hidden multiple>
+  <input type="file" id="workspace" accept=".json,application/json" aria-label="開啟工作檔 JSON" hidden>
+  <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+  <script src="./art.js"></script>
+  <script src="./samples.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
