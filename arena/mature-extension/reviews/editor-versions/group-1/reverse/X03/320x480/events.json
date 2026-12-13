@@ -1,0 +1,336 @@
+[
+  {
+    "t": "2026-12-13T13:12:23.564Z",
+    "action": "fresh",
+    "alias": "X03",
+    "width": 320,
+    "height": 480,
+    "touch": true,
+    "engine": "159.0.8154.6"
+  },
+  {
+    "t": "2026-12-13T13:12:23.618Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Versions(?:\\s|$)/ })",
+    "point": {
+      "x": 184.25,
+      "y": 24,
+      "visible": true,
+      "hit": true,
+      "pointText": "Versions"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:23.742Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Import JSON/ })",
+    "point": {
+      "x": 225.421875,
+      "y": 157.15625,
+      "visible": true,
+      "hit": true,
+      "pointText": "Import"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:23.855Z",
+    "action": "file",
+    "f": "review-fixture.json"
+  },
+  {
+    "t": "2026-12-13T13:12:24.155Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/received-first-confirm.png",
+    "title": "New Document",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# New Document\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- dialog \"Versions\":\n  - banner:\n    - heading \"Versions\" [level=2]\n    - button \"Export JSON with draft and all versions\": Export\n    - button \"Import JSON with draft and versions\": Import\n    - button \"Close versions\"\n  - region \"Saved versions\":\n    - text: Version name\n    - textbox \"Version name\":\n      - /placeholder: e.g. Approved\n    - button \"Save version\": Save\n    - alert\n    - paragraph: Save a copy of the current draft in this browser. Browser Save controls what opens on reload.\n- dialog \"Replace draft and versions?\":\n  - heading \"Replace draft and versions?\" [level=2]\n  - paragraph: “review-fixture.json” contains a draft and 2 versions. Importing replaces your current draft and all saved versions in this browser (0). Browser Save stays unchanged.\n  - alert\n  - button \"Cancel\"\n  - button \"Replace\""
+  },
+  {
+    "t": "2026-12-13T13:12:24.168Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Replace/ })",
+    "point": {
+      "x": 241.7578125,
+      "y": 334.71875,
+      "visible": true,
+      "hit": true,
+      "pointText": "Replace"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:24.584Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/received-first.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- status: Imported draft and 2 versions"
+  },
+  {
+    "t": "2026-12-13T13:12:24.602Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Versions(?:\\s|$)/ })",
+    "point": {
+      "x": 184.25,
+      "y": 24,
+      "visible": true,
+      "hit": true,
+      "pointText": "Versions"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:24.745Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^(?:#|V|Compare v)1\\s/ })",
+    "point": {
+      "x": 160,
+      "y": 246.828125,
+      "visible": true,
+      "hit": true,
+      "pointText": "編輯確認稿・西港社區電子報\n# Harbor 港口"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:25.133Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/active.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- dialog \"Versions\":\n  - banner:\n    - button \"Back to versions\"\n    - heading \"Versions\" [level=2]\n    - button \"Close versions\"\n  - region \"Compare with current draft\":\n    - heading \"v1 · 編輯確認稿・西港社區電子報\" [level=3]\n    - button \"Restore version\": Restore\n    - status: −3 removed +4 added in draft\n    - button \"Previous change\"\n    - button \"Next change\"\n    - region \"Line comparison\":\n      - text: removed 1\n      - code:\n        - text: \"#\"\n        - mark: Harbor 港口\n      - text: added 1\n      - code:\n        - text: \"#\"\n        - mark: Boardwalk 週報\n      - text: 2 2\n      - code\n      - text: added 3\n      - code: 進度更新\n      - text: 3 4\n      - code: \"- Tide\"\n      - text: removed 4\n      - code:\n        - text: \"-\"\n        - mark: Rope\n      - text: added 5\n      - code:\n        - text: \"-\"\n        - mark: Light\n      - text: 5 6\n      - code: \"- Buoy\"\n      - text: 6 7\n      - code: \"- Tide\"\n      - text: 7 8\n      - code\n      - text: 8 9\n      - code: \"**給船長**\"\n      - text: removed 9\n      - code:\n        - text: \"17:\"\n        - mark: \"00\"\n        - text: 🚢\n      - text: added 10\n      - code:\n        - text: \"17:\"\n        - mark: \"45\"\n        - text: 🚢"
+  },
+  {
+    "t": "2026-12-13T13:12:25.142Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Restore/ })",
+    "point": {
+      "x": 267.6171875,
+      "y": 82,
+      "visible": true,
+      "hit": true,
+      "pointText": "Restore"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:25.528Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/restore-first.png",
+    "title": "Harbor 港口",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Harbor 港口 - Tide - Rope - Buoy - Tide **給船長** 17:00 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- status: Restored v1\n- button \"Undo\""
+  },
+  {
+    "t": "2026-12-13T13:12:25.534Z",
+    "action": "restored",
+    "s": "restore",
+    "title": "Harbor 港口",
+    "body": " \n# Harbor 港口\n​\n- Tide\n- Rope\n- Buoy\n- Tide\n​\n**給船長**  \n17:00 🚢\n​\nopen_in_browser\nfile_download\nsave\nVersions\nchrome_reader_mode\nmore_vert\nRestored v1\nUndo"
+  },
+  {
+    "t": "2026-12-13T13:12:25.542Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: 'Undo', exact: true })",
+    "point": {
+      "x": 206.578125,
+      "y": 434,
+      "visible": true,
+      "hit": true,
+      "pointText": "Undo"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:25.931Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/undo.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- status: Draft recovered\n- button \"Redo\""
+  },
+  {
+    "t": "2026-12-13T13:12:25.946Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: 'Redo', exact: true })",
+    "point": {
+      "x": 219.8671875,
+      "y": 434,
+      "visible": true,
+      "hit": true,
+      "pointText": "Redo"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:26.328Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/redo.png",
+    "title": "Harbor 港口",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Harbor 港口 - Tide - Rope - Buoy - Tide **給船長** 17:00 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- status: Restored v1\n- button \"Undo\""
+  },
+  {
+    "t": "2026-12-13T13:12:26.335Z",
+    "action": "ordinary editor tap for Undo",
+    "x": 105,
+    "y": 366
+  },
+  {
+    "t": "2026-12-13T13:12:27.079Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/undo-again.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\""
+  },
+  {
+    "t": "2026-12-13T13:12:27.084Z",
+    "action": "Undo",
+    "s": "undo-again",
+    "title": "Boardwalk 週報",
+    "body": "# Boardwalk 週報\n​\n進度更新\n- Tide\n- Light\n- Buoy\n- Tide\n​\n**給船長**  \n17:45 🚢\n​\nopen_in_browser\nfile_download\nsave\nVersions\nchrome_reader_mode\nmore_vert"
+  },
+  {
+    "t": "2026-12-13T13:12:27.095Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Versions(?:\\s|$)/ })",
+    "point": {
+      "x": 184.25,
+      "y": 24,
+      "visible": true,
+      "hit": true,
+      "pointText": "Versions"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:27.220Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^(?:#|V|Compare v)2\\s/ })",
+    "point": {
+      "x": 160,
+      "y": 178.140625,
+      "visible": true,
+      "hit": true,
+      "pointText": "編輯確認稿・西港社區電子報\n# Boardwalk 週報"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:27.623Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/compare-second.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- dialog \"Versions\":\n  - banner:\n    - button \"Back to versions\"\n    - heading \"Versions\" [level=2]\n    - button \"Close versions\"\n  - region \"Compare with current draft\":\n    - heading \"v2 · 編輯確認稿・西港社區電子報\" [level=3]\n    - button \"Restore version\": Restore\n    - status: −1 removed +2 added in draft\n    - button \"Previous change\"\n    - button \"Next change\"\n    - region \"Line comparison\":\n      - text: 1 1\n      - code: \"# Boardwalk 週報\"\n      - text: 2 2\n      - code\n      - text: added 3\n      - code: 進度更新\n      - text: 3 4\n      - code: \"- Tide\"\n      - text: 4 5\n      - code: \"- Light\"\n      - text: 5 6\n      - code: \"- Buoy\"\n      - text: 6 7\n      - code: \"- Tide\"\n      - text: 7 8\n      - code\n      - text: 8 9\n      - code: \"**給船長**\"\n      - text: removed 9\n      - code:\n        - text: 17:45 🚢\n        - mark\n        - text: No final newline\n      - text: added 10\n      - code:\n        - text: 17:45 🚢\n        - mark"
+  },
+  {
+    "t": "2026-12-13T13:12:28.018Z",
+    "action": "swipe up",
+    "x": 165,
+    "y": 404,
+    "to": 260
+  },
+  {
+    "t": "2026-12-13T13:12:28.664Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/compare-second-last.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- dialog \"Versions\":\n  - banner:\n    - button \"Back to versions\"\n    - heading \"Versions\" [level=2]\n    - button \"Close versions\"\n  - region \"Compare with current draft\":\n    - heading \"v2 · 編輯確認稿・西港社區電子報\" [level=3]\n    - button \"Restore version\": Restore\n    - status: −1 removed +2 added in draft\n    - button \"Previous change\"\n    - button \"Next change\"\n    - region \"Line comparison\":\n      - text: 1 1\n      - code: \"# Boardwalk 週報\"\n      - text: 2 2\n      - code\n      - text: added 3\n      - code: 進度更新\n      - text: 3 4\n      - code: \"- Tide\"\n      - text: 4 5\n      - code: \"- Light\"\n      - text: 5 6\n      - code: \"- Buoy\"\n      - text: 6 7\n      - code: \"- Tide\"\n      - text: 7 8\n      - code\n      - text: 8 9\n      - code: \"**給船長**\"\n      - text: removed 9\n      - code:\n        - text: 17:45 🚢\n        - mark\n        - text: No final newline\n      - text: added 10\n      - code:\n        - text: 17:45 🚢\n        - mark"
+  },
+  {
+    "t": "2026-12-13T13:12:28.676Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: 'Close versions', exact: true })",
+    "point": {
+      "x": 292,
+      "y": 26,
+      "visible": true,
+      "hit": true,
+      "pointText": "close"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:28.799Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: 'Download', exact: true })",
+    "point": {
+      "x": 72.5,
+      "y": 24,
+      "visible": true,
+      "hit": true,
+      "pointText": "file_download"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:29.112Z",
+    "action": "screen",
+    "f": "reverse/X03/320x480/after-second-comparison-menu.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- dialog \"Download\":\n  - heading \"Download\" [level=2]\n  - button \"Markdown\":\n    - img\n    - text: Markdown\n  - button \"HTML\":\n    - img\n    - text: HTML\n  - button \"Draft + versions (JSON)\"\n  - button \"Close\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\""
+  },
+  {
+    "t": "2026-12-13T13:12:29.120Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Markdown(?:\\s|$)/ })",
+    "point": {
+      "x": 160,
+      "y": 208.671875,
+      "visible": true,
+      "hit": true,
+      "pointText": "Markdown"
+    }
+  },
+  {
+    "t": "2026-12-13T13:12:29.244Z",
+    "action": "download",
+    "s": "after-second-comparison",
+    "f": "reverse/X03/320x480/downloads/after-second-comparison/Boardwalk週報.md",
+    "text": "# Boardwalk 週報\n\n進度更新\n- Tide\n- Light\n- Buoy\n- Tide\n\n**給船長**  \n17:45 🚢\n"
+  }
+]

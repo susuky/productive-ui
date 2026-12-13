@@ -1,0 +1,69 @@
+- navigation "Markdown editor":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+    - strong: "#"
+    - text: Markdown Editor
+  - button "Open from Disk": open_in_browser Open
+  - button "Download": file_download Download
+  - button "Browser Save": save Browser Save
+  - button "Versions"
+  - button "Reading Mode": chrome_reader_mode
+  - button "Generate Shareable Link": share
+  - button "Night Mode": invert_colors
+  - button "Spell Check" [pressed]: spellcheck
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions": close
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version"
+    - text: Compare with draft 2
+    - 'button "Compare #2 編輯確認稿・西港社區電子報 with current draft" [pressed]':
+      - text: "#2"
+      - strong: 編輯確認稿・西港社區電子報
+      - text: "- Tide chevron_right"
+    - 'button "Compare #1 編輯確認稿・西港社區電子報 with current draft"':
+      - text: "#1"
+      - strong: 編輯確認稿・西港社區電子報
+      - text: "- Tide chevron_right"
+    - button "Download JSON"
+    - button "Open JSON"
+  - region "Compare version with draft":
+    - text: "#2"
+    - strong: 編輯確認稿・西港社區電子報
+    - text: check Matches current draft
+    - region "Line differences":
+      - text: 1 1
+      - code: "# Boardwalk 週報"
+      - text: 2 2
+      - code
+      - text: 3 3
+      - code: "- Tide"
+      - text: 4 4
+      - code: "- Light"
+      - text: 5 5
+      - code: "- Buoy"
+      - text: 6 6
+      - code: "- Tide"
+      - text: 7 7
+      - code
+      - text: 8 8
+      - code: "**給船長**"
+      - text: 9 9
+      - code: 17:45 🚢
+    - button "Restore version" [disabled]
+  - status: "Saved version #2 編輯確認稿・西港社區電子報"
+- textbox "Markdown draft"
+- text: "# Boardwalk 週報 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢"
+- heading "Boardwalk 週報" [level=1]
+- list:
+  - listitem: Tide
+  - listitem: Light
+  - listitem: Buoy
+  - listitem: Tide
+- paragraph:
+  - strong: 給船長
+  - text: 17:45 🚢

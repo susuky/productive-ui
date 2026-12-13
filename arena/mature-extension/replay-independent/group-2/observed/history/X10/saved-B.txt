@@ -1,0 +1,61 @@
+- banner:
+  - navigation "Editor":
+    - link "Markdown Editor":
+      - /url: https://github.com/jbt/markdown-editor
+    - button "Open from Disk": Open
+    - button "Download"
+    - button "Browser Save"
+    - button "Reading Mode"
+    - button "Generate Shareable Link"
+    - button "Night Mode"
+    - button "Spell Check" [pressed]
+    - button "Versions"
+- textbox "Markdown editor"
+- text: "1 # Boardwalk 週報 2 3 - Tide 4 - Light 5 - Buoy 6 - Tide 7 8 **給船長** 9 17:45 🚢"
+- region "Live preview":
+  - heading "Boardwalk 週報" [level=1]
+  - list:
+    - listitem: Tide
+    - listitem: Light
+    - listitem: Buoy
+    - listitem: Tide
+  - paragraph:
+    - strong: 給船長
+    - text: 17:45 🚢
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Import JSON"
+    - button "Export JSON"
+    - button "Close versions"
+  - region "Saved versions":
+    - textbox "Version name"
+    - button "Save version"
+    - button "Compare version 2, 編輯確認稿・西港社區電子報" [pressed]: v2 編輯確認稿・西港社區電子報
+    - button "Compare version 1, 編輯確認稿・西港社區電子報": v1 編輯確認稿・西港社區電子報
+    - paragraph: Browser Save sets the draft that opens on reload.
+  - region "Compare with current draft":
+    - heading "v2 Current draft" [level=3]
+    - status: Matches current draft
+    - button "Restore version" [disabled]
+    - region "Line changes":
+      - text: 1 1
+      - code: "# Boardwalk 週報"
+      - text: 2 2
+      - code
+      - text: 3 3
+      - code: "- Tide"
+      - text: 4 4
+      - code: "- Light"
+      - text: 5 5
+      - code: "- Buoy"
+      - text: 6 6
+      - code: "- Tide"
+      - text: 7 7
+      - code
+      - text: 8 8
+      - code: "**給船長**"
+      - text: 9 9
+      - code: 17:45 🚢
+  - status: Saved version 2, 編輯確認稿・西港社區電子報
+- status

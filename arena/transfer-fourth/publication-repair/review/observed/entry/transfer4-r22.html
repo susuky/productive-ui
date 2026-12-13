@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,follow">
+<script>
+(() => {
+  const prefix = "arena:transfer4-r22:";
+  window.addEventListener('storage', event => {
+    if (!event.isTrusted || event.key === null) return;
+    if (!event.key.startsWith(prefix)) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    Object.defineProperty(event, 'key', {value: event.key.slice(prefix.length), configurable: true});
+  }, true);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校正曲線工作台</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="chart.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="app">
+<header>
+ <div class="frame bar">
+  <div class="brand"><img alt="" src="mark.svg" width="35" height="35"><h1>校正曲線工作台</h1></div>
+  <div id="saveStatus" class="status" role="status"></div>
+  <nav aria-label="分析檔案" id="commands">
+   <button data-icon="plus" data-action="new">新分析</button>
+   <button data-icon="in" data-action="import">匯入 CSV</button>
+   <button data-icon="open" data-action="open">開啟工作檔</button>
+   <button data-icon="save" data-action="save" class="primary">儲存工作檔</button>
+  </nav>
+  <button data-icon="open" data-action="menu" id="menuBtn" class="outline">檔案</button>
+ </div>
+</header>
+<div id="storageError" class="warning" role="alert" hidden>瀏覽器無法儲存這次變更。請下載工作檔。<button data-action="retry" class="outline">重試</button></div>
+<nav class="jump" aria-label="前往區段"><a href="#curve">擬合圖</a><a href="#standards">標準品</a><a href="#unknowns">未知樣本</a></nav>
+<main class="frame">
+ <section id="curve" aria-labelledby="curveTitle">
+  <div class="top">
+   <h2 id="curveTitle">線性擬合</h2>
+   <div class="legend"><span><i class="dot"></i>納入</span><span id="excludedKey"><i class="cross"></i>排除</span><span><i class="line"></i>擬合線</span><span><i class="ring"></i>選取</span></div>
+  </div>
+  <div id="metrics" aria-live="polite"></div>
+  <div id="plot" role="img" aria-label="標準品校正曲線與殘差"></div>
+  <div id="selected"></div>
+ </section>
+ <div class="tables">
+  <section id="standards" aria-labelledby="standardTitle">
+   <div class="top">
+    <h2 id="standardTitle">標準品</h2><span id="count" class="summary"></span>
+    <div class="tools">
+     <button id="largest" data-icon="peak" data-action="largest" class="small">最大殘差</button>
+     <button id="exportStd" data-action="exportStd" class="small" data-icon="out" aria-label="匯出 CSV（標準品）">匯出 CSV</button>
+    </div>
+   </div>
+   <div id="standardRows" class="rows"></div>
+  </section>
+  <section id="unknowns" aria-labelledby="unknownTitle">
+   <div class="top">
+    <h2 id="unknownTitle">未知樣本</h2><span id="unknownCount" class="summary"></span>
+    <div class="tools"><button id="exportResult" data-action="exportResult" class="small" data-icon="out" aria-label="匯出結果 CSV（未知樣本）">匯出結果 CSV</button></div>
+   </div>
+   <div id="problem" role="status" class="warning" hidden></div>
+   <div id="unknownRows" class="rows"></div>
+  </section>
+ </div>
+</main>
+<div id="notice" class="sr" role="status"></div>
+<dialog id="dialog" aria-labelledby="heading"></dialog>
+</body>
+</html>

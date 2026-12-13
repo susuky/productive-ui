@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,follow">
+<script>
+(() => {
+  const prefix = "arena:transfer4-r10:";
+  window.addEventListener('storage', event => {
+    if (!event.isTrusted || event.key === null) return;
+    if (!event.key.startsWith(prefix)) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    Object.defineProperty(event, 'key', {value: event.key.slice(prefix.length), configurable: true});
+  }, true);
+})();
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calibra · 校正曲線工作台</title>
+  <link rel="icon" href="calibra.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="top">
+    <div class="shell toolbar">
+      <div class="brand"><img src="calibra.svg" alt="" width="34" height="34">Calibra</div>
+      <i class="divider"></i>
+      <button id="rename" title="重新命名分析"><span id="docName"></span><span data-icon="pen"></span></button>
+      <span id="saved" role="status"></span>
+      <div class="spacer"></div>
+      <button id="undo" title="復原 (Ctrl+Z)" aria-label="復原" data-icon="undo"></button>
+      <button id="redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做" data-icon="redo"></button>
+      <i class="divider"></i>
+      <button id="create" title="新增分析" aria-label="新增分析"><span data-icon="plus"></span><span>新增分析</span></button>
+      <button id="open" title="開啟工作檔" aria-label="開啟工作檔"><span data-icon="folder"></span><span>開啟工作檔</span></button>
+      <button id="save" title="儲存工作檔" aria-label="儲存工作檔"><span data-icon="save"></span><span>儲存工作檔</span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="standards" class="card data" aria-labelledby="s-title"></section>
+    <section id="unknowns" class="card data" aria-labelledby="u-title"></section>
+    <section class="card chart" id="analysis" aria-labelledby="chart-title">
+      <div class="bar">
+        <h2 id="chart-title"><span data-icon="chart"></span>校正曲線</h2>
+        <div class="spacer"></div>
+        <button id="saveChart" title="下載 SVG 圖表"><span data-icon="down"></span>匯出圖表</button>
+        <button id="expand" aria-label="放大圖表" title="放大圖表" data-icon="expand"></button>
+      </div>
+      <div id="metrics" aria-live="polite"></div>
+      <div class="plot" id="plot">
+        <svg xmlns="http://www.w3.org/2000/svg" id="graph" aria-label="校正曲線及殘差圖"></svg>
+        <div id="tip" hidden></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor"></dialog>
+  <input hidden type="file" id="file">
+  <div id="notice" role="status" hidden></div>
+  <script src="demo.js"></script>
+  <script src="model.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

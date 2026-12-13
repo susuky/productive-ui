@@ -1,0 +1,23 @@
+- textbox "Markdown"
+- text: "# New Document"
+- navigation "Markdown editor":
+  - button "Open from Disk"
+  - button "Download"
+  - button "Browser Save"
+  - button "Versions"
+  - button "Reading Mode"
+  - button "More tools"
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Export JSON": Export
+    - button "Import JSON": Import
+    - button "Close versions"
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version"
+    - text: Saved in this browser
+    - status: "0"
+    - paragraph: Save the current draft to compare it with your next edit.

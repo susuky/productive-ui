@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta name="robots" content="noindex,follow">
+<script>
+(() => {
+  const prefix = "arena:transfer4-r19:";
+  window.addEventListener('storage', event => {
+    if (!event.isTrusted || event.key === null) return;
+    if (!event.key.startsWith(prefix)) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    Object.defineProperty(event, 'key', {value: event.key.slice(prefix.length), configurable: true});
+  }, true);
+})();
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103c38">
+  <title>校正曲線工作台</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="toolbar">
+    <div class="brand"><img alt="" src="mark.svg" width="35" height="35"><h1>校正曲線工作台</h1></div>
+    <button id="title" data-action="rename" title="重新命名"><span id="name"></span><i data-icon="pen"></i></button>
+    <span id="saved" role="status"></span>
+    <div class="history">
+      <button data-action="undo" id="undo" aria-label="復原" type="button" disabled><i data-icon="undo"></i></button>
+      <button data-action="redo" id="redo" aria-label="重做" type="button" disabled><i data-icon="redo"></i></button>
+    </div>
+    <div class="file-actions">
+      <button data-action="filemenu" id="filemenu" aria-expanded="false" aria-controls="files"><i data-icon="folder"></i><span>工作檔</span><i data-icon="down"></i></button>
+      <button data-action="exports" id="exports" aria-expanded="false" aria-controls="downloads"><i data-icon="download"></i><span>匯出<span class="desktop"> CSV</span></span><i data-icon="down"></i></button>
+      <div class="menu" id="files" hidden>
+        <button data-action="save"><i data-icon="save"></i>儲存完整工作檔 <small>JSON</small></button>
+        <button data-action="open"><i data-icon="folder"></i>開啟工作檔</button>
+        <button data-action="rename"><i data-icon="pen"></i>重新命名</button>
+        <hr>
+        <button data-action="new"><i data-icon="plus"></i>新增空白分析</button>
+        <button data-action="example"><i data-icon="sample"></i>載入範例分析</button>
+      </div>
+      <div class="menu" id="downloads" hidden>
+        <button data-action="results" id="results"><i data-icon="download"></i>未知樣本濃度 <small>CSV</small></button>
+        <button data-action="standardsCSV" id="standardsCSV"><i data-icon="download"></i>標準品資料 <small>CSV</small></button>
+        <p id="download-note" hidden></p>
+      </div>
+    </div>
+    <nav aria-label="工作區"><a href="#curve">校正曲線</a><a href="#unknowns">未知樣本</a><a href="#standards">標準品</a></nav>
+  </div>
+</header>
+<div id="save-error" role="alert" hidden>瀏覽器未儲存目前的變更。<button data-action="retry">重試</button><button data-action="save">儲存工作檔</button></div>
+<main>
+  <section id="curve" aria-labelledby="curve-heading">
+    <div class="heading">
+      <h2 id="curve-heading">校正曲線</h2>
+      <div id="legend"></div>
+    </div>
+    <div id="formula" aria-live="polite"></div>
+    <div id="plot"></div>
+    <div id="selected"></div>
+  </section>
+  <section id="standards" class="data" aria-labelledby="std-heading">
+    <div class="heading">
+      <h2 id="std-heading">標準品</h2>
+      <span class="count" id="count-standards"></span>
+      <div class="actions">
+        <button data-action="import" data-kind="standards" aria-label="匯入 CSV 標準品"><i data-icon="upload"></i>匯入<span class="csv"> CSV</span></button>
+        <button data-action="add" data-kind="standards" aria-label="新增標準品"><i data-icon="plus"></i>新增</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="table-standards"></div>
+  </section>
+  <section id="unknowns" class="data" aria-labelledby="u-heading">
+    <div class="heading">
+      <h2 id="u-heading">未知樣本</h2>
+      <span class="count" id="count-unknowns"></span>
+      <div class="actions">
+        <button data-action="import" data-kind="unknowns" aria-label="匯入 CSV 未知樣本"><i data-icon="upload"></i>匯入<span class="csv"> CSV</span></button>
+        <button data-action="add" data-kind="unknowns" aria-label="新增未知樣本"><i data-icon="plus"></i>新增</button>
+      </div>
+    </div>
+    <div id="result-note" hidden></div>
+    <div class="table-wrap" id="table-unknowns"></div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="modal-title">
+  <form id="form" novalidate>
+    <div class="dialog-head"><h2 id="modal-title"></h2><button type="button" aria-label="關閉" data-action="cancel"><i data-icon="close"></i></button></div>
+    <div id="fields"></div>
+    <div id="error" role="alert" hidden></div>
+    <div class="dialog-actions">
+      <button type="button" id="delete" data-action="delete">刪除</button>
+      <button type="button" data-action="cancel">取消</button>
+      <button type="submit" id="submit" class="primary">儲存</button>
+    </div>
+  </form>
+</dialog>
+<input type="file" id="open-file" accept=".json,application/json" hidden aria-label="選擇工作檔">
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

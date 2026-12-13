@@ -1,0 +1,29 @@
+- navigation "Editor tools":
+  - button "Open from Disk"
+  - button "Download"
+  - button "Browser Save"
+  - button "Versions"
+  - button "Reading Mode"
+  - button "More tools"
+- main:
+  - textbox "Markdown editor"
+  - text: "# New Document"
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Close versions": ×
+  - region "Saved versions":
+    - text: Version name
+    - textbox "Version name":
+      - /placeholder: e.g. Approved
+    - button "Save version"
+    - alert
+    - paragraph: Save a copy of your draft here before making changes.
+    - button "Open JSON"
+    - button "Download JSON"
+- dialog "Replace draft and versions?":
+  - heading "Replace draft and versions?" [level=2]
+  - paragraph: Your current draft and 0 versions in this browser will be replaced by the draft and 2 versions from “review-fixture.json”. Your Browser Save will stay unchanged.
+  - alert
+  - button "Cancel"
+  - button "Replace draft & versions"

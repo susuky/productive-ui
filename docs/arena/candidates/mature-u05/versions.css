@@ -1,0 +1,365 @@
+/* The existing editor and its two display modes stay mounted behind Versions. */
+:root {
+    --toolbar: 48px;
+    --paper: #fff;
+    --panel: #f5f6f7;
+    --ink: #1a242b;
+    --muted: #52626a;
+    --rule: #d6dde0;
+    --action: #006555;
+    --action-text: #fff;
+    --selection: #dff2eb;
+    --gain: #e6f8ee;
+    --gain-ink: #106244;
+    --gain-mark: #b2ead0;
+    --loss: #ffedeb;
+    --loss-ink: #9d3028;
+    --loss-mark: #ffc9c5;
+}
+.nightmode {
+    --paper:#171c20;
+    --panel:#20272c;
+    --ink:#f1f5f6;
+    --muted:#b4c3c9;
+    --rule:#404d52;
+    --action:#87e0c4;
+    --action-text:#132d27;
+    --selection:#153e38;
+    --gain:#12372c;
+    --gain-ink:#91edc4;
+    --gain-mark:#205e4a;
+    --loss:#442728;
+    --loss-ink:#ffb6ad;
+    --loss-mark:#713839;
+}
+.sheet [hidden], #editorNotice[hidden], #editorNotice [hidden] { display:none }
+#navbar, .sheet, #editorNotice { font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+#navbar *, .sheet *, #editorNotice * { box-sizing:border-box }
+#navbar button, .sheet button, #editorNotice button {
+    font:inherit;
+    background:none;
+    color:inherit;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+    display:inline-flex;
+    gap:6px;
+    border:0;
+    margin:0;
+    border-radius:6px;
+    padding:0;
+    min-width:0;
+    text-align:center;
+}
+.sheet button:focus-visible, #navbar :focus-visible, #editorNotice :focus-visible, #diff:focus-visible {
+    outline:3px solid #287be0;
+    outline-offset:-3px;
+}
+.sheet input:focus { outline:2px solid var(--action); outline-offset:1px }
+#navbar { height:auto; background:#141618; box-shadow:0 1px 4px #0003; z-index:1100 }
+#navcontent, #moreTools {display:flex; align-items:center; gap:4px}
+#navcontent {min-height:var(--toolbar); padding:0 14px; flex-wrap:wrap; color:#e0e4e6;}
+#logo {text-decoration:none; margin-right:24px}
+#title {font:bold 24px/1 monospace; letter-spacing:-.7px; padding:0; margin:0; color:#f1f4f5 !important;}
+#navbar button {width:auto; min-width:40px; min-height:38px}
+#navbar button:hover, #navbar button[aria-expanded=true] {background:#373e42; color:white}
+#navbar button.selected {color:#17191b; background:#dee4e6}
+#navbar #readbutton {margin-left:auto}
+#navbar #versionsButton {width:auto; flex-shrink:0; padding:0 11px; margin-left:8px; background:#2c3135; font-size:14px; font-weight:600}
+#navbar #versionsButton:hover {background:#41494d}
+#navbar #moreButton, #moreTools span {display:none}
+#versionCount:not(:empty) {font:600 12px/1 monospace; color:#b5f7e6}
+#in, #out {top:var(--bar-height, var(--toolbar))}
+#in {font-size:14px}
+#out {border-left:1px solid #d0d4d6; padding:22px 32px}
+.CodeMirror pre {line-height:1.55}
+#menu {z-index:1250}
+.sweet-overlay {z-index:1500}
+.sweet-alert {z-index:1550}
+
+.sheet {
+    box-sizing:border-box;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:12px;
+    padding:0;
+    max-width:calc(100vw - 48px);
+    max-height:calc(100dvh - 48px);
+    box-shadow:0 20px 76px #0004;
+    overflow:auto;
+}
+.sheet::backdrop { background:rgb(8 17 23 / .46) }
+.sheet h2 { margin:0; font-size:1.28em; line-height:1.28; letter-spacing:-.015em }
+#versions[open] { width:978px; height:646px; display:grid; grid-template-rows:auto minmax(0,1fr) }
+.sheetBar {
+    display:flex; flex-wrap:wrap;
+    align-items:center;
+    padding:10px 16px 10px 20px;
+    border-bottom:1px solid var(--rule);
+    gap:4px;
+}
+#versionsTitle {display:flex; align-items:center; gap:9px; margin-right:auto}
+.sheet button.quiet { font-size:14px; font-weight:600; padding:6px 10px; min-height:38px; color:var(--muted) }
+.sheet button.quiet i {font-size:20px}
+.sheet button.quiet:hover, .sheet button.secondary:hover {background:var(--panel); color:var(--ink)}
+#closeVersions {margin-left:8px; width:40px; color:var(--ink)}
+#backToList, #stepVersions, .compareLabel {display:none}
+#stepVersions button {min-width:40px; padding:0}
+#stepVersions i {font-size:24px}
+#stepVersions button:disabled {opacity:.45; background:transparent}
+#closeVersions {flex-shrink:0}
+.sheet button, #navbar button {-webkit-tap-highlight-color:transparent}
+.sheet button:active:not(:disabled), #navbar button:active {filter:brightness(.91)}
+#logo {overflow-wrap:anywhere}
+#moreTools {flex-wrap:wrap}
+.workbench {min-height:0; display:grid; grid-template-columns:minmax(310px,33.6%) minmax(0,1fr)}
+.versionIndex {min-height:0; min-width:0; background:var(--panel); border-right:1px solid var(--rule); overflow:auto}
+#saveVersion {padding:20px 18px 14px}
+#saveVersion label {display:block; font-weight:600; margin-bottom:7px; font-size:14px}
+.saveRow {display:flex; align-items:stretch; gap:9px; flex-wrap:wrap}
+#versionName {
+    min-width:0;
+    flex:1 1 118px;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid #77848b;
+    border-radius:6px;
+    padding:8px 10px;
+    font:inherit;
+    font-size:16px;
+}
+#versionName::placeholder {color:var(--muted)}
+.sheet button.primary, .sheet button.secondary {
+    font-size:14px;
+    line-height:1.25;
+    font-weight:600;
+    padding:10px 14px;
+    min-height:40px;
+    overflow-wrap:anywhere;
+}
+.sheet button.primary {background:var(--action); color:var(--action-text)}
+.saveRow .primary {flex:0 0 auto; max-width:100%}
+.sheet button.primary:hover {filter:brightness(1.12)}
+.sheet button.secondary {color:var(--ink); border:1px solid #7a858b; background:var(--paper)}
+.sheet button:disabled {border-color:var(--rule); color:var(--muted); background:var(--panel); cursor:default}
+#versionError, #transferError {margin:8px 0 0; font-size:14px; color:var(--loss-ink)}
+#versionError:empty, #transferError:empty {display:none}
+#listHeading {
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:7px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:600;
+    padding:8px 18px;
+}
+#savedCount {color:var(--action); font-variant-numeric:tabular-nums}
+#emptyList, .blank {color:var(--muted); font-size:14px; margin:4px 18px; line-height:1.65}
+#versionList {padding-bottom:12px}
+.sheet button.versionRow {
+    display:grid;
+    width:100%;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:baseline;
+    text-align:left;
+    padding:14px 12px 14px 18px;
+    border-radius:0;
+    gap:11px;
+    color:var(--ink);
+    border-top:1px solid var(--rule);
+}
+.versionRow .material-icons {align-self:center; color:var(--muted); font-size:21px}
+.versionRow .summary {min-width:0}
+.snapshotName {display:block; white-space:pre-wrap; overflow-wrap:anywhere; min-width:0}
+.ordinal {
+    display:inline-block;
+    font:600 13px/1.7 monospace;
+    font-variant-numeric:tabular-nums;
+    text-align:center;
+    padding:0 6px;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    color:var(--muted);
+    border-radius:4px;
+    white-space:nowrap;
+}
+.excerpt {display:block; font-size:13px; color:var(--muted); text-overflow:ellipsis; white-space:nowrap; overflow:hidden; margin-top:3px}
+.sheet button.versionRow[aria-pressed="false"]:hover {background:var(--paper)}
+.sheet .versionRow[aria-pressed=true] {background:var(--selection); box-shadow:inset 3px 0 0 var(--action)}
+.versionRow[aria-pressed=true] .ordinal, #comparedName .ordinal {
+    background:var(--action);
+    color:var(--action-text);
+    border-color:var(--action);
+}
+.versionRow[aria-pressed=true] .material-icons {color:var(--action)}
+
+#comparison {display:flex; flex-direction:column; min-width:0; min-height:0; overflow:auto}
+.comparisonBar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:20px 22px 15px;
+}
+.relationship {min-width:0; flex:1 1 160px}
+#comparedName {display:flex; align-items:baseline; gap:9px; font-weight:650; font-size:18px}
+#againstDraft {font-size:14px; color:var(--muted); margin-top:4px}
+#changes {
+    padding:0 22px 16px;
+    border-bottom:1px solid var(--rule);
+    font-size:14px;
+    font-weight:600;
+}
+#changes span {display:inline-block}
+.removedCount { color:var(--loss-ink); margin-right:18px }
+.addedCount, .match {color:var(--gain-ink)}
+#diff {flex:1 1 auto; min-height:min(165px,40dvh); position:relative; overflow:auto; padding:14px 0; overscroll-behavior:contain}
+.diffLine {
+    display:grid;
+    grid-template-columns:repeat(2,calc((var(--digits) + 1.7) * 1ch)) 2em minmax(0,1fr);
+    padding:3px 16px 3px 6px;
+    font:14px/1.65 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    min-height:1.65em;
+}
+.single .diffLine {grid-template-columns:calc((var(--digits) + 3) * 1ch) 1.1em minmax(0,1fr)}
+.single .num:first-child {display:none}
+.diffLine .num {color:var(--muted); text-align:right; user-select:none; font-size:.93em; line-height:1.8}
+.diffLine .symbol {font-weight:bold; text-align:center; user-select:none}
+.diffLine code {font:inherit; white-space:pre-wrap; tab-size:4; overflow-wrap:anywhere; min-width:0}
+.diffLine.add {background:var(--gain)}
+.diffLine.remove {background:var(--loss)}
+.diffLine.add .num, .diffLine.add .symbol {color:var(--gain-ink)}
+.diffLine.remove .num, .diffLine.remove .symbol {color:var(--loss-ink)}
+.diffLine mark {color:inherit; border-radius:2px}
+.diffLine.remove mark {background:var(--loss-mark)}
+.diffLine.add mark {background:var(--gain-mark)}
+.whitespace {color:var(--muted); font-size:1em; user-select:none}
+.eof {font:italic 13px/1.4 sans-serif; margin-left:8px; color:var(--muted)}
+
+#transfer {width:420px; padding:24px; overflow-wrap:anywhere}
+#transferDescription {color:var(--muted); line-height:1.45; margin:12px 0}
+#transferDescription strong {color:var(--ink)}
+.separate {display:block; margin-top:8px}
+.transferActions {position:sticky; bottom:-18px; background:var(--paper); padding-block:6px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:20px}
+#editorNotice {
+    position:fixed;
+    z-index:1140;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:calc(100% - 24px);
+    padding:6px 6px 6px 15px;
+    color:#fff;
+    background:#1f2c30;
+    border-radius:8px;
+    box-shadow:0 4px 18px #0003;
+    font-size:14px;
+}
+#editorNotice button {min-height:36px; min-width:36px; padding:0 6px; font-weight:bold}
+#editorNotice button:hover {background:#344347}
+#undoRestore {color:#97ebd4 !important}
+#dismissNotice i {font-size:18px}
+
+@media screen and (max-width:1024px) {
+    #in, #out, #out.focused {width:100%; box-sizing:border-box; margin:0; left:0}
+    #in:not(.hidden) + #out {visibility:hidden}
+    .view #out {visibility:visible}
+}
+@media (max-width:720px) {
+    .sheet {max-width:calc(100vw - 20px); max-height:calc(100dvh - 20px)}
+    #versions[open] {border:none; border-radius:0; max-width:none; max-height:none; width:100%; height:100dvh; margin:0}
+    .sheetBar {padding:5px 8px 5px 14px; gap:0; flex-wrap:wrap}
+    #versionsTitle {font-size:18px}
+    #versionsTitle i, #exportJSON i, #importJSON i {display:none}
+    .inspecting #stepVersions {display:flex}
+    .sheet .versionRow .material-icons {display:none}
+    .compareLabel {display:inline; color:var(--action); font-size:13px; font-weight:600; align-self:center}
+    #versions .quiet {padding:6px 7px; min-height:42px; gap:3px}
+    #closeVersions {margin-left:0; width:38px}
+    .workbench {grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+    #comparison, .inspecting .versionIndex, .inspecting #versionsTitle, .inspecting #exportJSON, .inspecting #importJSON {display:none}
+    .inspecting #comparison, .inspecting #backToList {display:flex}
+    .inspecting #backToList {margin-right:auto; color:var(--ink)}
+    .versionIndex {border:0}
+    #versionsTitle {margin-right:auto}
+    .sheetBar {align-content:flex-start}
+    #closeVersions {margin-left:auto}
+    #exportJSON {margin-left:auto}
+    #saveVersion {padding:15px 14px 12px}
+    .saveRow .primary {padding:10px 12px}
+    #versionName {min-height:44px}
+    #listHeading {padding:10px 14px}
+    .sheet button.versionRow {padding:13px 12px 13px 14px}
+    .comparisonBar {padding:14px 14px 10px; gap:10px}
+    .relationship {flex-basis:128px}
+    #againstDraft {font-size:13px}
+    #comparedName {font-size:16px; gap:7px}
+    #restoreVersion {padding:10px 11px; min-height:42px}
+    #changes {padding:0 14px 12px; font-size:13px}
+    .diffLine {padding:3px 10px 3px 0; grid-template-columns:repeat(2,calc((var(--digits) + 1) * 1ch)) 1.6em minmax(0,1fr)}
+    #transfer {padding:18px}
+    .CodeMirror-scroll {padding:15px 10px}
+    #out {padding:16px}
+}
+@media (max-width:530px) {
+    #navcontent {padding:0 4px; gap:1px; justify-content:space-around}
+    #navbar #versionsButton {margin:0; padding:0 7px; gap:4px}
+    #navbar #versionsButton i {font-size:20px}
+    #navbar #readbutton {margin:0}
+    #navbar #moreButton {display:inline-flex}
+    #moreTools {
+        display:none;
+        position:absolute;
+        top:100%;
+        right:4px;
+        max-width:calc(100vw - 12px);
+        max-height:calc(100dvh - var(--toolbar));
+        overflow:auto;
+        flex-direction:column;
+        background:#202529;
+        border-radius:0 0 8px 8px;
+        box-shadow:0 8px 15px #0003;
+        padding:8px;
+        gap:4px;
+    }
+    #moreButton[aria-expanded=true] + #moreTools {display:flex}
+    #moreTools span {display:inline; overflow-wrap:anywhere}
+    #moreTools button {width:100%; padding:8px 14px; min-height:43px; justify-content:flex-start; gap:12px}
+    #versionCount {display:none}
+    #navbar button {min-width:38px}
+}
+@media (max-width:355px) {
+    #versions .quiet i {font-size:18px}
+    #versions .quiet {font-size:13px; padding-inline:5px}
+    #versions .format {display:none}
+}
+@media (max-height:460px) and (min-width:721px) {
+    #versions[open] {max-width:100%; max-height:100dvh; border-radius:0}
+    .sheetBar {padding-block:4px}
+    .comparisonBar {padding-block:10px}
+    #changes {padding-bottom:8px}
+}
+@media print {
+    #versions, #transfer, #editorNotice {display:none !important}
+    #out {visibility:visible !important; top:0}
+}
+
+.cm-s-base16-light span.cm-variable-2, .cm-s-base16-light span.cm-link {color:#356987}
+.cm-s-base16-light span.cm-variable, .cm-s-base16-light span.cm-attribute {color:#526d25}
+.cm-s-base16-light span.cm-string {color:#895018}
+@media (max-width:720px) {
+    #versions #closeVersions {width:auto; min-width:38px}
+    .versionIndex {container-type:inline-size}
+    @container (width < 17em) {
+        .sheet button.versionRow {grid-template-columns:auto minmax(0,1fr)}
+        .compareLabel {grid-column:2}
+        .saveRow .primary {flex-grow:1}
+    }
+}

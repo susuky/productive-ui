@@ -1,0 +1,375 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+  "id": "transfer4-r22",
+  "task": "curve-desk",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer4-r22",
+  "status": "completed",
+  "cohort": "skill-transfer-fourth-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "candidate-pui-v4",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 886,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T10:06:14Z",
+    "finishedAt": "2026-12-13T10:21:00Z",
+    "builderObservedWorkingSeconds": 886,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+  "generatedAt": "2026-12-13T10:21:00Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fourth/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-fourth/reviews/curve-desk/group-2"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+      "status": "passed",
+      "detail": "同一個匯入框選取兩檔並按匯入資料。標準品 s0–s5、未知樣本 u01–u03 順序一致。A1 在 10、20 mg/L，兩筆北側分列。標準品與未知結果 CSV 逐列保留逗號、雙引號和內嵌換行。表頭顯示 mg/L、AU。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-sequence/allSix.png",
+        "V17-1440x900-visual/loaded.png",
+        "V17-390x844-visual/loaded.png",
+        "V17-320x568-visual/loaded.png",
+        "V17-390x640-visual/loaded.png",
+        "V17-320x480-visual/loaded.png",
+        "V17-1440x900-sequence/downloads/standards/standards.csv",
+        "V17-1440x900-sequence/downloads/results/results.csv",
+        "events.ndjson"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+      "status": "passed",
+      "detail": "六筆全部勾選。y = 0.025x + 0.03333333，殘差依 ID 為 +0.06667、+0.01667、-0.03333、-0.08333、-0.13333、+0.16667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-sequence/allSix.png",
+        "V17-1440x900-sequence/downloads/standards/standards.csv",
+        "V17-1440x900-sequence/downloads/results/results.csv",
+        "V17-1440x900-sequence/allSix.txt",
+        "V17-1440x900-sequence/allSix.aria"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+      "status": "passed",
+      "detail": "僅取消 s5，仍列出 50 mg/L、1.45 AU。擬合線改經前五點，殘差圖的五點均落在零線。y = 0.02x + 0.1，殘差依 ID 為 0、0、0、0、0 AU，u01 至 u03 為 20、30、5 mg/L。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-sequence/excludedS5.png",
+        "V17-1440x900-visual/excluded.png"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+      "status": "passed",
+      "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。y = 0.02x + 0.108，殘差依 ID 為 -0.008、-0.008、+0.032、-0.008、-0.008 AU，u01 至 u03 為 19.6、29.6、4.6 mg/L。用該列的復原鍵後 s1、s2 為 0.30、0.50 AU，y = 0.02x + 0.1，殘差依 ID 為 0、0、0、0、0 AU，u01 至 u03 為 20、30、5 mg/L。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-sequence/correctSecondA1.png",
+        "V17-1440x900-sequence/undoSecondA1.png",
+        "V17-1440x900-sequence/correctSecondA1-first-input.png",
+        "events.ndjson"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+      "status": "passed",
+      "detail": "B, 30 的 s3 改為 0.76，s5 仍排除。s3 的 +0.042 AU 在零線上方，s1、s2、s4 在下方。y = 0.0206x + 0.1，殘差依 ID 為 0、-0.006、-0.012、+0.042、-0.024 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-sequence/correctS3.png",
+        "V17-1440x900-visual/active.png",
+        "V17-1440x900-sequence/correctS3-first-input.png"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+      "status": "passed",
+      "detail": "原生 CSV 欄序為 id、label、concentration、response、included。六列共 30 欄值與原始資料逐欄核對，差異為 s3 = 0.76 AU、s5 = false。全新桌面重新匯入後擬合式為 y = 0.0206x + 0.1，再匯出六列亦相符。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-reimport/standards-reloaded.png",
+        "V17-1440x900-visual/downloads/standards/standards.csv",
+        "V17-1440x900-reimport/downloads/standards/standards.csv"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+      "status": "passed",
+      "detail": "UTF-8 CSV 為 id、label、response、concentration。前三欄與三列順序逐值一致，濃度依序為 19.417475728155、29.126213592233、4.854368932039 mg/L，小數位 12、12、12，最大絕對誤差 3.3981e-13 mg/L。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-visual/downloads/results/results.csv"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+      "status": "passed",
+      "detail": "同一瀏覽器重新整理，再關閉分頁並重開，六筆標準品、三筆未知樣本、0.76 AU、s5 排除、斜率 0.0206 和截距 0.1 均保留。之後從工作檔入口下載 JSON。工作檔保留 s3 選取與前值 0.70。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-visual/reload.png",
+        "V17-1440x900-visual/closed-reopened.png",
+        "V17-1440x900-visual/downloads/work/calibration.json",
+        "events.ndjson"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+      "status": "passed",
+      "detail": "全新桌面匯入工作檔，以原始記錄重算，五點斜率為 103/5000、截距 1/10，三個濃度為 2000/103、3000/103、500/103 mg/L。再匯出的標準品、樣本與計算值均與編輯狀態相符。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-receive/received-first.png",
+        "V17-1440x900-visual/downloads/work/calibration.json",
+        "V17-1440x900-receive/downloads/standards/standards.csv",
+        "V17-1440x900-receive/downloads/results/results.csv",
+        "V17-1440x900-receive/received-first.aria"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+      "status": "passed",
+      "detail": "390×844、320×568、390×640、320×480 各以空白瀏覽器接收。四種第一畫面皆有 s3、0.76、+0.042 及方程式，從圖下修正鍵續做。320×480 滑動後按修正。接收時斜率 0.0206、截距 0.1。四次第一次鍵入均為 0.70，確認後讀到 20、30、5 mg/L。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-390x844-receive/received-first.png",
+        "V17-390x844-receive/next-edit.png",
+        "V17-390x844-receive/reverse.png",
+        "V17-390x844-receive/reverse-results.png",
+        "V17-320x568-receive/received-first.png",
+        "V17-320x568-receive/next-edit.png",
+        "V17-320x568-receive/reverse.png",
+        "V17-320x568-receive/reverse-results.png",
+        "V17-390x640-receive/received-first.png",
+        "V17-390x640-receive/next-edit.png",
+        "V17-390x640-receive/reverse.png",
+        "V17-390x640-receive/reverse-results.png",
+        "V17-320x480-receive/received-first.png",
+        "V17-320x480-receive/next-edit.png",
+        "V17-320x480-receive/reverse.png",
+        "V17-320x480-receive/reverse-results.png",
+        "V17-1440x900-visual/downloads/work/calibration.json",
+        "V17-390x844-receive/reverse-first-input.png",
+        "V17-320x568-receive/reverse-first-input.png",
+        "V17-390x640-receive/reverse-first-input.png",
+        "V17-320x480-receive/reverse-first-input.png",
+        "events.ndjson"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+      "status": "passed",
+      "detail": "四種手機均重新納入 s5，y = 0.025x + 0.03333333，殘差依 ID 為 +0.06667、+0.01667、-0.03333、-0.08333、-0.13333、+0.16667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。再排除回到 0.02x + 0.1。逐一解析四組八份原始 CSV，s3 = 0.70 AU、s5 = false，所有原始 ID、順序及標籤相符。u01 至 u03 均為 20、30、5 mg/L，最大絕對誤差 0。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-390x844-receive/included-again.png",
+        "V17-390x844-receive/six-fit.png",
+        "V17-390x844-receive/six-results.png",
+        "V17-390x844-receive/excluded-again.png",
+        "V17-390x844-receive/five-fit.png",
+        "V17-390x844-receive/five-results.png",
+        "V17-320x568-receive/included-again.png",
+        "V17-320x568-receive/six-fit.png",
+        "V17-320x568-receive/six-results.png",
+        "V17-320x568-receive/excluded-again.png",
+        "V17-320x568-receive/five-fit.png",
+        "V17-320x568-receive/five-results.png",
+        "V17-390x640-receive/included-again.png",
+        "V17-390x640-receive/six-fit.png",
+        "V17-390x640-receive/six-results.png",
+        "V17-390x640-receive/excluded-again.png",
+        "V17-390x640-receive/five-fit.png",
+        "V17-390x640-receive/five-results.png",
+        "V17-320x480-receive/included-again.png",
+        "V17-320x480-receive/six-fit.png",
+        "V17-320x480-receive/six-results.png",
+        "V17-320x480-receive/excluded-again.png",
+        "V17-320x480-receive/five-fit.png",
+        "V17-320x480-receive/five-results.png",
+        "V17-390x844-receive/downloads/standards/standards.csv",
+        "V17-390x844-receive/downloads/results/results.csv",
+        "V17-320x568-receive/downloads/standards/standards.csv",
+        "V17-320x568-receive/downloads/results/results.csv",
+        "V17-390x640-receive/downloads/standards/standards.csv",
+        "V17-390x640-receive/downloads/results/results.csv",
+        "V17-320x480-receive/downloads/standards/standards.csv",
+        "V17-320x480-receive/downloads/results/results.csv"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+      "status": "passed",
+      "detail": "空白分析先顯示 0+0。標準品先匯時為 6+0，未知樣本先匯時為 0+3。各自再匯另一份 CSV 均為 6+3、斜率 0.025。兩條路徑重開前次工作皆為 6+3，s3 = 0.76 AU、s5 排除、斜率 0.0206，ID 無重複。",
+      "evidence": [
+        "V17-comparison.json",
+        "V17-1440x900-sequence/empty.png",
+        "V17-1440x900-sequence/single-after-standards.png",
+        "V17-1440x900-sequence/single-after-unknowns.png",
+        "V17-1440x900-sequence/resumed.png",
+        "V17-1440x900-unknown-first/empty.png",
+        "V17-1440x900-unknown-first/single-after-standards.png",
+        "V17-1440x900-unknown-first/single-after-unknowns.png",
+        "V17-1440x900-unknown-first/resumed.png",
+        "V17-1440x900-visual/downloads/work/calibration.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V17"
+  },
+  "screenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r22-1440x900-initial.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r22-390x640-initial.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r22-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r22-1440x900-active.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r22-390x640-active.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r22-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T10:30:30.710051+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-2/visual-first.json",
+      "alias": "V17",
+      "visualOrder": [
+        [
+          "V11"
+        ],
+        [
+          "V17"
+        ],
+        [
+          "V04"
+        ],
+        [
+          "V22"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V17"
+        ],
+        [
+          "V11"
+        ],
+        [
+          "V04"
+        ],
+        [
+          "V22"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V17"
+        ],
+        [
+          "V11"
+        ],
+        [
+          "V04"
+        ],
+        [
+          "V22"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "app.js",
+    "chart.js",
+    "data.js",
+    "index.html",
+    "mark.svg",
+    "samples/standards.csv",
+    "samples/unknowns.csv",
+    "style.css"
+  ],
+  "source": "candidates/transfer4-r22/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r22/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T12:35:50Z",
+    "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/guides/candidate/GUIDE.md"
+}

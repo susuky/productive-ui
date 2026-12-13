@@ -1,0 +1,26 @@
+--- before/index.js
++++ after/index.js
+@@ -153,11 +153,12 @@
+ });
+ 
+ document.addEventListener('drop', function(e) {
++    var file = e.dataTransfer.files[0];
++    if (!file) return;
+     e.preventDefault();
+     e.stopPropagation();
+ 
+-    var file = e.dataTransfer.files[0];
+-    if (!file || document.querySelector('dialog[open]')) return;
++    if (document.querySelector('dialog[open]')) return;
+     if (/\.json$/i.test(file.name)) return importVersions(file);
+     var reader = new FileReader();
+     reader.onload = function(e) {
+@@ -165,7 +166,7 @@
+     };
+ 
+     reader.readAsText(file);
+-}, false);
++}, true);
+ 
+ //Print the document named as the document title encoded to avoid strange chars and spaces
+ function saveAsMarkdown() {

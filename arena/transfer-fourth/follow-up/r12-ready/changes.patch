@@ -1,0 +1,81 @@
+--- a/index.html
++++ b/index.html
+@@ -24,17 +24,17 @@
+ <header>
+   <h1><svg class="brand" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 25q4-4 10 0t10 0 10 0M3 31q4-4 10 0t10 0 10 0"/><path class="gold" d="M26 11c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle class="gold" cx="18" cy="11" r="2.5"/></svg>海風展館</h1>
+   <span id="local"><svg aria-hidden="true"><use href="#tick"/></svg>已存於本機</span>
+-  <button id="import" aria-label="匯入交接檔"><svg aria-hidden="true"><use href="#in"/></svg>匯入</button>
++  <button id="import" disabled aria-label="匯入交接檔"><svg aria-hidden="true"><use href="#in"/></svg>匯入</button>
+   <input id="file" type="file" accept=".json,application/json" hidden aria-label="選擇交接檔">
+-  <button id="export" aria-label="匯出交接檔或 CSV" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#out"/></svg>匯出<span>交接檔</span></button>
+-  <button class="primary" id="add" aria-label="新增巡點"><svg aria-hidden="true"><use href="#plus"/></svg>新增<span>巡點</span></button>
++  <button id="export" disabled aria-label="匯出交接檔或 CSV" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#out"/></svg>匯出<span>交接檔</span></button>
++  <button class="primary" id="add" disabled aria-label="新增巡點"><svg aria-hidden="true"><use href="#plus"/></svg>新增<span>巡點</span></button>
+ </header>
+ <div class="warning" id="storageError" hidden role="alert">本機儲存失敗，請檢查儲存空間。<button id="retry">重試</button></div>
+ <main>
+   <section id="stage" aria-label="場地地圖">
+     <div id="map" aria-label="展館平面圖" aria-describedby="keyHelp"></div>
+     <span id="keyHelp" class="sr">方向鍵移動地圖，加減鍵縮放，Enter 在中心新增巡點</span>
+-    <button id="home"><svg aria-hidden="true"><use href="#fit"/></svg>全館</button>
++    <button id="home" disabled><svg aria-hidden="true"><use href="#fit"/></svg>全館</button>
+     <div class="mapbar" id="positionBar" hidden>
+       <output id="position"></output>
+       <button id="here" class="solid">在此新增</button>
+@@ -46,11 +46,11 @@
+     <div class="panel-heading">
+       <h2 id="listTitle">巡點清單</h2>
+       <span id="progress" aria-live="polite"></span>
+-      <button id="expand" aria-label="展開清單" aria-controls="list" aria-expanded="false"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
++      <button id="expand" hidden aria-label="展開清單" aria-controls="list" aria-expanded="false"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     </div>
+     <div class="meter" aria-hidden="true"><i></i></div>
+     <div id="undoBar" hidden><span id="deleted"></span><button id="undo">復原</button></div>
+-    <div id="empty">
++    <div id="empty" hidden>
+       <svg class="illustration" viewBox="0 0 168 110" aria-hidden="true">
+         <path fill="#e5f2ef" stroke="none" d="m16 38 45-13 45 14 41-13 7 53-47 14-46-14-48 15z"/>
+         <path stroke="#7b9f99" d="m16 38 45-13 45 14 41-13 7 53-47 14-46-14-48 15zM61 25v54m45-40 1 54"/>
+@@ -61,7 +61,7 @@
+       </svg>
+       <div><strong>新增第一個巡點</strong><p>點選地圖上的位置，或匯入交接檔。</p></div>
+     </div>
+-    <ol id="list"></ol>
++    <ol id="list" hidden></ol>
+   </section>
+ </main>
+ <dialog id="editor" aria-labelledby="editorTitle">
+--- a/app.css
++++ b/app.css
+@@ -50,11 +50,12 @@
+ #local svg {width:17px;height:17px;color:#99e9ce}
+ header button {color:white;padding-inline:14px;border:1px solid #ffffff55;gap:0}
+ header button svg {margin-right:7px}
+-header button:hover {background:#ffffff1c}
++header button:enabled:hover {background:#ffffff1c}
++header button:disabled,#home:disabled {cursor:progress;filter:grayscale(1)}
+ header button:focus-visible {outline-color:#9adffc}
+ header .primary {background:var(--amber);color:#13353a;border-color:transparent;margin-left:6px;font-weight:750}
+ header .primary svg {stroke-width:2.5}
+-header .primary:hover,header .primary[aria-pressed=true]{background:#ffda90}
++header .primary:enabled:hover,header .primary[aria-pressed=true]{background:#ffda90}
+ header .primary:focus-visible {outline-color:#00538b}
+ main {flex:1;display:grid;grid-template-columns:clamp(332px,27vw,400px) 1fr;min-height:0;overflow:hidden}
+ #stage {position:relative;grid-column:2;grid-row:1;min-width:0;isolation:isolate}
+@@ -84,7 +85,7 @@
+ #map .leaflet-bar a+a {border-left:1px solid var(--rule)}
+ #map .leaflet-bar .leaflet-disabled {color:#6b787b}
+ #home {position:absolute;left:116px;top:16px;min-height:46px}
+-#home:hover {background:#f3f8f6}
++#home:enabled:hover {background:#f3f8f6}
+ #map .leaflet-control-layers {padding:0}
+ #map .leaflet-control-layers-base {display:flex}
+ #map .leaflet-control-layers label {
+--- a/app.js
++++ b/app.js
+@@ -498,4 +498,5 @@
+ };
+ render();
+ reveal(work.selectedId);
++for(const id of ['import','export','add','home']) $(id).disabled=false;
+ 

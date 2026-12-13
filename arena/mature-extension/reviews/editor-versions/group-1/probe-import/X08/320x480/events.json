@@ -1,0 +1,78 @@
+[
+  {
+    "t": "2026-12-13T13:04:22.025Z",
+    "action": "fresh",
+    "alias": "X08",
+    "width": 320,
+    "height": 480,
+    "touch": true,
+    "engine": "159.0.8154.6"
+  },
+  {
+    "t": "2026-12-13T13:04:22.065Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: 'Versions', exact: true })",
+    "point": {
+      "x": 265.3984375,
+      "y": 24,
+      "visible": true,
+      "hit": true,
+      "pointText": "history\nVersions"
+    }
+  },
+  {
+    "t": "2026-12-13T13:04:22.186Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Import JSON/ })",
+    "point": {
+      "x": 84,
+      "y": 454,
+      "visible": true,
+      "hit": true,
+      "pointText": "file_upload\nImport JSON"
+    }
+  },
+  {
+    "t": "2026-12-13T13:04:22.307Z",
+    "action": "file",
+    "f": "review-fixture.json"
+  },
+  {
+    "t": "2026-12-13T13:04:22.769Z",
+    "action": "screen",
+    "f": "probe-import/X08/320x480/post-file.png",
+    "title": "New Document",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- navigation \"Document tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"More tools\"\n  - button \"Reading Mode\"\n  - button \"Versions\"\n- main:\n  - textbox \"Markdown\"\n  - text: \"1 # New Document\"\n- dialog \"Versions\":\n  - banner:\n    - heading \"Versions\" [level=2]\n    - textbox \"Version name\"\n    - button \"Save version\"\n    - button \"Close versions\"\n  - heading \"No versions yet\" [level=3]\n  - paragraph: Name the current draft to keep a copy in this browser.\n  - contentinfo:\n    - button \"Import JSON\"\n    - button \"Export JSON\"\n- dialog \"Replace draft and versions?\":\n  - heading \"Replace draft and versions?\" [level=2]\n  - paragraph: Replace your current draft in this browser with the draft and 2 versions from “review-fixture.json”? Browser Save stays unchanged.\n  - contentinfo:\n    - button \"Cancel\"\n    - button \"Replace\""
+  },
+  {
+    "t": "2026-12-13T13:04:22.782Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^replace|^confirm|^yes|^import(?! JSON)/i })",
+    "point": {
+      "x": 248.1484375,
+      "y": 327.453125,
+      "visible": true,
+      "hit": true,
+      "pointText": "Replace"
+    }
+  },
+  {
+    "t": "2026-12-13T13:04:23.162Z",
+    "action": "screen",
+    "f": "probe-import/X08/320x480/received-first.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- navigation \"Document tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"More tools\"\n  - button \"Reading Mode\"\n  - button \"Versions\"\n- main:\n  - textbox \"Markdown\"\n  - text: \"1 # Boardwalk 週報 2 3 進度更新 4 - Tide 5 - Light 6 - Buoy 7 - Tide 8 9 **給船長** 10 17:45 🚢 11\"\n- status: Imported the draft and 2 versions"
+  }
+]

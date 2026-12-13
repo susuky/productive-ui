@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,follow">
+<script>
+(() => {
+  const prefix = "arena:transfer4-r08:";
+  window.addEventListener('storage', event => {
+    if (!event.isTrusted || event.key === null) return;
+    if (!event.key.startsWith(prefix)) {
+      event.stopImmediatePropagation();
+      return;
+    }
+    Object.defineProperty(event, 'key', {value: event.key.slice(prefix.length), configurable: true});
+  }, true);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calibra · 校正曲線工作台</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+ <nav aria-label="分析工具">
+  <div class="brand"><img src="mark.svg" alt="" width="33" height="33"><span>Calibra</span></div>
+  <div class="pop">
+   <button id="project" aria-expanded="false" aria-controls="files" title="檔案選單"><span id="title">範例分析</span><i data-icon="down"></i></button>
+   <div id="files" class="menu" hidden>
+    <button id="create"><i data-icon="plus"></i>新增空白分析</button>
+    <button id="open"><i data-icon="folder"></i>開啟工作檔</button>
+    <button class="smallOnly" data-action="save"><i data-icon="save"></i>儲存工作檔</button>
+    <button id="rename"><i data-icon="pen"></i>重新命名</button>
+    <button id="demo"><i data-icon="sample"></i>載入範例資料</button>
+   </div>
+  </div>
+  <span id="saved" role="status"></span>
+  <div class="space"></div>
+  <div class="history">
+   <button id="undo" class="icon" aria-label="復原" title="復原 (Ctrl Z)"><i data-icon="undo"></i></button>
+   <button id="redo" class="icon" aria-label="重做" title="重做 (Ctrl Shift Z)"><i data-icon="redo"></i></button>
+  </div>
+  <button class="navAction" id="import"><i data-icon="import"></i><span>匯入<span class="full"> CSV</span></span></button>
+  <button class="navAction full" data-action="save"><i data-icon="save"></i>儲存工作檔</button>
+  <div class="pop right">
+   <button class="primary" aria-expanded="false" aria-controls="exports" id="export"><i data-icon="export"></i><span>匯出<span class="full">結果</span></span><i data-icon="down"></i></button>
+   <div id="exports" class="menu" hidden>
+    <button id="resultCsv"><i data-icon="table"></i>未知樣本結果 CSV</button>
+    <button id="stdCsv"><i data-icon="table"></i>標準品 CSV</button>
+    <button class="smallOnly" data-action="save"><i data-icon="save"></i>儲存工作檔 JSON</button>
+    <span id="exportMessage"></span>
+   </div>
+  </div>
+ </nav>
+</header>
+<main>
+ <div id="localError" role="alert" hidden>本機儲存失敗。請重試或下載工作檔。<button id="retry">重試</button><button data-action="save">儲存工作檔</button></div>
+ <section class="graph paper" aria-labelledby="curvetitle">
+  <div class="graphHead">
+   <div class="line"><h1 id="curvetitle">校正曲線</h1><button class="icon" id="info" title="擬合詳情" aria-label="擬合詳情"><i data-icon="info"></i></button>
+    <div class="legend"><span><b class="dot"></b>標準品</span><span><b class="fit"></b>擬合線</span><span><b class="gem"></b>未知樣本</span></div>
+   </div>
+   <div id="equation"></div>
+  </div>
+  <div class="plot" id="plot"></div>
+  <div id="reading">
+   <button id="prev" class="icon" aria-label="上一筆" title="上一筆"><i data-icon="left"></i></button>
+   <div id="detail" aria-live="polite"></div>
+   <button id="next" class="icon" aria-label="下一筆" title="下一筆"><i data-icon="right"></i></button>
+  </div>
+ </section>
+ <div class="data">
+  <section class="paper panel standards" aria-labelledby="stdTitle">
+   <div class="panelHead"><h2 id="stdTitle">標準品</h2><span class="count" id="stdCount"></span><button id="addS" class="add" aria-label="新增標準品"><i data-icon="plus"></i>新增</button></div>
+   <div class="scroller">
+    <table aria-label="標準品">
+     <thead><tr><th scope="col">納入</th><th scope="col">名稱 <span>/ ID</span></th><th scope="col">濃度 <span>mg/L</span></th><th scope="col">響應 <span>AU</span></th><th scope="col">殘差 <span>AU</span></th></tr></thead>
+     <tbody id="standards"></tbody>
+    </table>
+   </div>
+  </section>
+  <section class="paper panel unknowns" aria-labelledby="unkTitle">
+   <div class="panelHead"><h2 id="unkTitle">未知樣本</h2><span class="count" id="unkCount"></span><button id="addU" class="add" aria-label="新增未知樣本"><i data-icon="plus"></i>新增</button></div>
+   <div class="scroller">
+    <table aria-label="未知樣本">
+     <thead><tr><th scope="col">名稱 <span>/ ID</span></th><th scope="col">響應 <span>AU</span></th><th scope="col">濃度 <span>mg/L</span></th></tr></thead>
+     <tbody id="unknowns"></tbody>
+    </table>
+   </div>
+  </section>
+ </div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+ <form id="form" novalidate>
+  <div class="line"><h2 id="heading"></h2><button class="icon" id="close" type="button" aria-label="關閉"><i data-icon="x"></i></button></div>
+  <div id="fields"></div>
+  <p id="error" role="alert"></p>
+  <div class="buttons"><button type="button" id="cancel">取消</button><button id="submit" class="primary">確定</button></div>
+ </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

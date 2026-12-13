@@ -1,0 +1,1453 @@
+{
+  "reviewedAt": "2026-12-13T13:51:23.714Z",
+  "original/app": {
+    "alias": "original/app",
+    "total": 933,
+    "counts": {
+      "lib": 17,
+      "codemirror": 33,
+      "emoji": 875
+    },
+    "withoutUpstreamPath": [],
+    "extraPaths": [],
+    "license": [
+      "ISC License",
+      "",
+      "Copyright (c) 2018 James Taylor",
+      "",
+      "Permission to use, copy, modify, and/or distribute this software for any"
+    ],
+    "references": {
+      "index.html": [
+        {
+          "line": 17,
+          "source": "<div id=\"in\"><form><textarea id=\"code\"># New Document</textarea></form></div>"
+        },
+        {
+          "line": 18,
+          "source": "<div id=\"out\" class=\"markdown-body\"></div>"
+        },
+        {
+          "line": 21,
+          "source": "<div id=\"saveas-markdown\">"
+        },
+        {
+          "line": 29,
+          "source": "<div id=\"saveas-html\">"
+        },
+        {
+          "line": 44,
+          "source": "<p id=\"openbutton\" title=\"Open from Disk\" class=\"navbutton left\" onclick=\"document.getElementById('fileInput').click();\"><i class=\"material-icons\">open_in_browser</i"
+        },
+        {
+          "line": 46,
+          "source": "<p id=\"savebutton\" title=\"Download\" class=\"navbutton left\" onclick=\"showMenu()\"><i class=\"material-icons\">file_download</i></p>"
+        },
+        {
+          "line": 47,
+          "source": "<p id=\"browsersavebutton\" title=\"Browser Save (Experimental)\" class=\"navbutton left\" onclick=\"saveInBrowser()\"><i class=\"material-icons\">save</i></p>"
+        },
+        {
+          "line": 48,
+          "source": "<p id=\"sharebutton\" title=\"Generate Shareable Link\" class=\"navbutton left\" onclick=\"updateHash()\"><i class=\"material-icons\">share</i></p>"
+        },
+        {
+          "line": 49,
+          "source": "<p id=\"nightbutton\" title=\"Night Mode\" class=\"navbutton left\" onclick=\"toggleNightMode(this)\"><i class=\"material-icons\">invert_colors</i></p>"
+        },
+        {
+          "line": 50,
+          "source": "<p id=\"readbutton\" title=\"Reading Mode\" class=\"navbutton left\" onclick=\"toggleReadMode(this)\"><i class=\"material-icons\">chrome_reader_mode</i></p>"
+        },
+        {
+          "line": 51,
+          "source": "<p id=\"spellbutton\" title=\"Spell Check\" class=\"navbutton left selected\" onclick=\"toggleSpellCheck(this)\"><i class=\"material-icons\">spellcheck</i></p>"
+        },
+        {
+          "line": 53,
+          "source": "<p id=\"sharebutton\" class=\"navbutton left selected hidden\">Share</p>"
+        },
+        {
+          "line": 56,
+          "source": "<script src=\"lib/markdown-it.js\"></script>"
+        },
+        {
+          "line": 57,
+          "source": "<script src=\"lib/markdown-it-footnote.js\"></script>"
+        },
+        {
+          "line": 60,
+          "source": "<script src=\"codemirror/lib/codemirror.js\"></script>"
+        },
+        {
+          "line": 73,
+          "source": "<script src=\"index.js\"></script>"
+        }
+      ],
+      "index.js": [
+        {
+          "line": 17,
+          "source": "var md = markdownit({"
+        },
+        {
+          "line": 29,
+          "source": ".use(markdownitFootnote);"
+        },
+        {
+          "line": 33,
+          "source": "function update(e) {"
+        },
+        {
+          "line": 48,
+          "source": "document.title = title;"
+        },
+        {
+          "line": 60,
+          "source": "var render_tasklist = function(str){"
+        },
+        {
+          "line": 78,
+          "source": "function setOutput(val) {"
+        },
+        {
+          "line": 89,
+          "source": "out.innerHTML = render_tasklist(out.innerHTML);"
+        },
+        {
+          "line": 109,
+          "source": "var editor = CodeMirror.fromTextArea(document.getElementById('code'), {"
+        },
+        {
+          "line": 117,
+          "source": "\"Enter\": \"newlineAndIndentContinueMarkdownList\""
+        },
+        {
+          "line": 121,
+          "source": "editor.on('change', update);"
+        },
+        {
+          "line": 135,
+          "source": "editor.addKeyMap({"
+        },
+        {
+          "line": 160,
+          "source": "editor.setValue(e.target.result);"
+        },
+        {
+          "line": 167,
+          "source": "function saveAsMarkdown() {"
+        },
+        {
+          "line": 172,
+          "source": "function saveAsHtml() {"
+        },
+        {
+          "line": 218,
+          "source": "function openFile(evt) {"
+        },
+        {
+          "line": 225,
+          "source": "editor.setValue(file.target.result);"
+        },
+        {
+          "line": 241,
+          "source": "if ( localStorage.getItem('content') == editor.getValue() ) {"
+        },
+        {
+          "line": 260,
+          "source": "editor.setValue(\"\");"
+        },
+        {
+          "line": 263,
+          "source": "function saveInBrowser() {"
+        },
+        {
+          "line": 265,
+          "source": "if (localStorage.getItem('content')) {"
+        },
+        {
+          "line": 276,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 280,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 286,
+          "source": "function toggleNightMode(button) {"
+        },
+        {
+          "line": 291,
+          "source": "function toggleReadMode(button) {"
+        },
+        {
+          "line": 297,
+          "source": "function toggleSpellCheck(button) {"
+        },
+        {
+          "line": 303,
+          "source": "window.location.hash = btoa( // base64 so url-safe"
+        },
+        {
+          "line": 331,
+          "source": "function start() {"
+        },
+        {
+          "line": 339,
+          "source": "editor.setValue("
+        },
+        {
+          "line": 349,
+          "source": "} else if (localStorage.getItem('content')) {"
+        },
+        {
+          "line": 350,
+          "source": "editor.setValue(localStorage.getItem('content'));"
+        },
+        {
+          "line": 358,
+          "source": "if (!editor.getValue() || editor.getValue() == localStorage.getItem('content')) {"
+        }
+      ],
+      "index.css": [
+        {
+          "line": 10,
+          "source": "#in {"
+        },
+        {
+          "line": 50,
+          "source": "#menu {"
+        },
+        {
+          "line": 61,
+          "source": "z-index: 99;"
+        },
+        {
+          "line": 111,
+          "source": "@media screen and (max-width: 1024px) {"
+        },
+        {
+          "line": 118,
+          "source": "#in {"
+        },
+        {
+          "line": 119,
+          "source": "z-index: 1000;"
+        },
+        {
+          "line": 257,
+          "source": "@media screen and (max-width: 1024px) {"
+        },
+        {
+          "line": 296,
+          "source": "@media print {"
+        },
+        {
+          "line": 297,
+          "source": "#in {"
+        }
+      ]
+    }
+  },
+  "X12": {
+    "alias": "X12",
+    "total": 940,
+    "counts": {
+      "lib": 22,
+      "codemirror": 33,
+      "emoji": 875
+    },
+    "withoutUpstreamPath": [],
+    "extraPaths": [
+      "lib/dictionary/README_en_US.txt",
+      "lib/dictionary/SOURCE.txt",
+      "lib/dictionary/en_US.aff",
+      "lib/dictionary/en_US.dic",
+      "lib/spell-checker-LICENSE",
+      "versions.css",
+      "versions.js"
+    ],
+    "license": [
+      "ISC License",
+      "",
+      "Copyright (c) 2018 James Taylor",
+      "",
+      "Permission to use, copy, modify, and/or distribute this software for any"
+    ],
+    "references": {
+      "index.html": [
+        {
+          "line": 19,
+          "source": "<div id=\"in\"><form><textarea id=\"code\"># New Document</textarea></form></div>"
+        },
+        {
+          "line": 20,
+          "source": "<div id=\"out\" class=\"markdown-body\"></div>"
+        },
+        {
+          "line": 23,
+          "source": "<div id=\"saveas-markdown\">"
+        },
+        {
+          "line": 31,
+          "source": "<div id=\"saveas-html\">"
+        },
+        {
+          "line": 46,
+          "source": "<button id=\"openbutton\" title=\"Open from Disk\" aria-label=\"Open from Disk\" onclick=\"document.getElementById('fileInput').click()\"><i class=\"material-icons\" aria-hidd"
+        },
+        {
+          "line": 48,
+          "source": "<button id=\"savebutton\" title=\"Download\" aria-label=\"Download\" onclick=\"showMenu()\"><i class=\"material-icons\" aria-hidden=\"true\">file_download</i></button>"
+        },
+        {
+          "line": 49,
+          "source": "<button id=\"browsersavebutton\" title=\"Browser Save (Experimental)\" aria-label=\"Browser Save\" onclick=\"saveInBrowser()\"><i class=\"material-icons\" aria-hidden=\"true\">s"
+        },
+        {
+          "line": 51,
+          "source": "<button id=\"readbutton\" title=\"Reading Mode\" aria-label=\"Reading Mode\" aria-pressed=\"false\" onclick=\"toggleReadMode(this)\"><i class=\"material-icons\" aria-hidden=\"tru"
+        },
+        {
+          "line": 54,
+          "source": "<button id=\"sharebutton\" title=\"Generate Shareable Link\" aria-label=\"Share link\" onclick=\"updateHash()\"><i class=\"material-icons\" aria-hidden=\"true\">share</i><span>S"
+        },
+        {
+          "line": 55,
+          "source": "<button id=\"nightbutton\" title=\"Night Mode\" aria-label=\"Night Mode\" aria-pressed=\"false\" onclick=\"toggleNightMode(this)\"><i class=\"material-icons\" aria-hidden=\"true\""
+        },
+        {
+          "line": 56,
+          "source": "<button id=\"spellbutton\" title=\"Spell Check\" aria-label=\"Spell Check\" class=\"selected\" aria-pressed=\"true\" onclick=\"toggleSpellCheck(this)\"><i class=\"material-icons\""
+        },
+        {
+          "line": 112,
+          "source": "<script src=\"lib/markdown-it.js\"></script>"
+        },
+        {
+          "line": 113,
+          "source": "<script src=\"lib/markdown-it-footnote.js\"></script>"
+        },
+        {
+          "line": 116,
+          "source": "<script src=\"codemirror/lib/codemirror.js\"></script>"
+        },
+        {
+          "line": 129,
+          "source": "<script src=\"index.js\"></script>"
+        },
+        {
+          "line": 130,
+          "source": "<script src=\"versions.js\"></script>"
+        }
+      ],
+      "index.js": [
+        {
+          "line": 17,
+          "source": "var md = markdownit({"
+        },
+        {
+          "line": 29,
+          "source": ".use(markdownitFootnote);"
+        },
+        {
+          "line": 33,
+          "source": "function update(e) {"
+        },
+        {
+          "line": 48,
+          "source": "document.title = title;"
+        },
+        {
+          "line": 60,
+          "source": "var render_tasklist = function(str){"
+        },
+        {
+          "line": 78,
+          "source": "function setOutput(val) {"
+        },
+        {
+          "line": 89,
+          "source": "out.innerHTML = render_tasklist(out.innerHTML);"
+        },
+        {
+          "line": 109,
+          "source": "var editor = CodeMirror.fromTextArea(document.getElementById('code'), {"
+        },
+        {
+          "line": 117,
+          "source": "\"Enter\": \"newlineAndIndentContinueMarkdownList\""
+        },
+        {
+          "line": 122,
+          "source": "editor.on('change', update);"
+        },
+        {
+          "line": 136,
+          "source": "editor.addKeyMap({"
+        },
+        {
+          "line": 164,
+          "source": "editor.setValue(e.target.result);"
+        },
+        {
+          "line": 171,
+          "source": "function saveAsMarkdown() {"
+        },
+        {
+          "line": 176,
+          "source": "function saveAsHtml() {"
+        },
+        {
+          "line": 223,
+          "source": "function openFile(evt) {"
+        },
+        {
+          "line": 232,
+          "source": "editor.setValue(file.target.result);"
+        },
+        {
+          "line": 252,
+          "source": "if ( localStorage.getItem('content') == editor.getValue() ) {"
+        },
+        {
+          "line": 271,
+          "source": "editor.setValue(\"\");"
+        },
+        {
+          "line": 274,
+          "source": "function saveInBrowser() {"
+        },
+        {
+          "line": 276,
+          "source": "if (localStorage.getItem('content')) {"
+        },
+        {
+          "line": 287,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 291,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 297,
+          "source": "function toggleNightMode(button) {"
+        },
+        {
+          "line": 302,
+          "source": "function toggleReadMode(button) {"
+        },
+        {
+          "line": 311,
+          "source": "function toggleSpellCheck(button) {"
+        },
+        {
+          "line": 317,
+          "source": "window.location.hash = btoa( // base64 so url-safe"
+        },
+        {
+          "line": 345,
+          "source": "function start() {"
+        },
+        {
+          "line": 353,
+          "source": "editor.setValue("
+        },
+        {
+          "line": 363,
+          "source": "} else if (localStorage.getItem('content') !== null) {"
+        },
+        {
+          "line": 364,
+          "source": "editor.setValue(localStorage.getItem('content'));"
+        },
+        {
+          "line": 372,
+          "source": "if (!editor.getValue() || editor.getValue() == localStorage.getItem('content')) {"
+        }
+      ],
+      "index.css": [
+        {
+          "line": 10,
+          "source": "#in {"
+        },
+        {
+          "line": 50,
+          "source": "#menu {"
+        },
+        {
+          "line": 61,
+          "source": "z-index: 99;"
+        },
+        {
+          "line": 111,
+          "source": "@media screen and (max-width: 1024px) {"
+        },
+        {
+          "line": 118,
+          "source": "#in {"
+        },
+        {
+          "line": 119,
+          "source": "z-index: 1000;"
+        },
+        {
+          "line": 257,
+          "source": "@media screen and (max-width: 1024px) {"
+        },
+        {
+          "line": 296,
+          "source": "@media print {"
+        },
+        {
+          "line": 297,
+          "source": "#in {"
+        }
+      ],
+      "versions.js": [
+        {
+          "line": 10,
+          "source": "const key = 'markdown-editor.versions';"
+        },
+        {
+          "line": 45,
+          "source": "const raw = localStorage.getItem(key);"
+        },
+        {
+          "line": 57,
+          "source": "localStorage.setItem(key, JSON.stringify(items));"
+        },
+        {
+          "line": 81,
+          "source": "$('undoRestore').onclick = () => { editor.undo(); editor.focus(); };"
+        },
+        {
+          "line": 87,
+          "source": "const changed = editor.getValue() !== text;"
+        },
+        {
+          "line": 92,
+          "source": "editor.replaceRange(text.split('\\n'), {line:0, ch:0},"
+        },
+        {
+          "line": 221,
+          "source": "const draft = editor.getValue();"
+        },
+        {
+          "line": 233,
+          "source": "$('againstDraft').textContent = 'Compared with current draft';"
+        },
+        {
+          "line": 236,
+          "source": "restore.disabled = item.text === draft;"
+        },
+        {
+          "line": 237,
+          "source": "drawDiff(item.text, draft, true);"
+        },
+        {
+          "line": 239,
+          "source": "title.textContent = 'Current draft';"
+        },
+        {
+          "line": 317,
+          "source": "$('saveVersion').onsubmit = event => {"
+        },
+        {
+          "line": 328,
+          "source": "const version = {id:'v'+number, name:name.value, text:editor.getValue()};"
+        },
+        {
+          "line": 349,
+          "source": "const json = JSON.stringify({draft:editor.getValue(), versions}, null, 2);"
+        },
+        {
+          "line": 377,
+          "source": "title.textContent = 'Replace draft and versions?';"
+        }
+      ]
+    }
+  },
+  "X04": {
+    "alias": "X04",
+    "total": 937,
+    "counts": {
+      "lib": 20,
+      "codemirror": 33,
+      "emoji": 875
+    },
+    "withoutUpstreamPath": [],
+    "extraPaths": [
+      "lib/en_US.LICENSE",
+      "lib/en_US.aff",
+      "lib/en_US.dic",
+      "versions.js"
+    ],
+    "license": [
+      "ISC License",
+      "",
+      "Copyright (c) 2018 James Taylor",
+      "",
+      "Permission to use, copy, modify, and/or distribute this software for any"
+    ],
+    "references": {
+      "index.html": [
+        {
+          "line": 22,
+          "source": "<button id=\"openbutton\" title=\"Open from Disk\" aria-label=\"Open from Disk\" onclick=\"document.getElementById('fileInput').click()\">"
+        },
+        {
+          "line": 26,
+          "source": "<button id=\"savebutton\" title=\"Download\" aria-label=\"Download\" aria-haspopup=\"dialog\" onclick=\"showMenu()\">"
+        },
+        {
+          "line": 29,
+          "source": "<button id=\"browsersavebutton\" title=\"Browser Save\" aria-label=\"Browser Save\" onclick=\"saveInBrowser()\">"
+        },
+        {
+          "line": 35,
+          "source": "<button id=\"readbutton\" title=\"Reading Mode\" aria-label=\"Reading Mode\" aria-pressed=\"false\" onclick=\"toggleReadMode(this)\">"
+        },
+        {
+          "line": 42,
+          "source": "<button id=\"sharebutton\" title=\"Generate Shareable Link\" aria-label=\"Generate Shareable Link\" onclick=\"updateHash()\">"
+        },
+        {
+          "line": 45,
+          "source": "<button id=\"nightbutton\" title=\"Night Mode\" aria-label=\"Night Mode\" aria-pressed=\"false\" onclick=\"toggleNightMode(this)\">"
+        },
+        {
+          "line": 48,
+          "source": "<button id=\"spellbutton\" title=\"Spell Check\" aria-label=\"Spell Check\" aria-pressed=\"true\" class=\"selected\" onclick=\"toggleSpellCheck(this)\">"
+        },
+        {
+          "line": 55,
+          "source": "<button id=\"saveas-markdown\">"
+        },
+        {
+          "line": 63,
+          "source": "<button id=\"saveas-html\">"
+        },
+        {
+          "line": 125,
+          "source": "<div id=\"in\"><form><textarea id=\"code\"># New Document</textarea></form></div>"
+        },
+        {
+          "line": 126,
+          "source": "<div id=\"out\" class=\"markdown-body\"></div>"
+        },
+        {
+          "line": 127,
+          "source": "<script src=\"lib/markdown-it.js\"></script>"
+        },
+        {
+          "line": 128,
+          "source": "<script src=\"lib/markdown-it-footnote.js\"></script>"
+        },
+        {
+          "line": 131,
+          "source": "<script src=\"codemirror/lib/codemirror.js\"></script>"
+        },
+        {
+          "line": 144,
+          "source": "<script src=\"index.js\"></script>"
+        },
+        {
+          "line": 145,
+          "source": "<script src=\"versions.js\"></script>"
+        }
+      ],
+      "index.js": [
+        {
+          "line": 17,
+          "source": "var md = markdownit({"
+        },
+        {
+          "line": 29,
+          "source": ".use(markdownitFootnote);"
+        },
+        {
+          "line": 33,
+          "source": "function update(e) {"
+        },
+        {
+          "line": 48,
+          "source": "document.title = title;"
+        },
+        {
+          "line": 60,
+          "source": "var render_tasklist = function(str){"
+        },
+        {
+          "line": 78,
+          "source": "function setOutput(val) {"
+        },
+        {
+          "line": 88,
+          "source": "out.innerHTML = render_tasklist(out.innerHTML);"
+        },
+        {
+          "line": 108,
+          "source": "var editor = CodeMirror.fromTextArea(document.getElementById('code'), {"
+        },
+        {
+          "line": 116,
+          "source": "\"Enter\": \"newlineAndIndentContinueMarkdownList\""
+        },
+        {
+          "line": 120,
+          "source": "editor.on('change', update);"
+        },
+        {
+          "line": 134,
+          "source": "editor.addKeyMap({"
+        },
+        {
+          "line": 172,
+          "source": "function saveAsMarkdown() {"
+        },
+        {
+          "line": 177,
+          "source": "function saveAsHtml() {"
+        },
+        {
+          "line": 226,
+          "source": "editor.setValue(text);"
+        },
+        {
+          "line": 233,
+          "source": "function openFile(evt) {"
+        },
+        {
+          "line": 247,
+          "source": "else if (localStorage.getItem('content') !== editor.getValue()) saveInBrowser();"
+        },
+        {
+          "line": 252,
+          "source": "editor.setValue(\"\");"
+        },
+        {
+          "line": 255,
+          "source": "function saveInBrowser() {"
+        },
+        {
+          "line": 257,
+          "source": "if (localStorage.getItem('content') !== null) {"
+        },
+        {
+          "line": 269,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 273,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 279,
+          "source": "function toggleNightMode(button) {"
+        },
+        {
+          "line": 284,
+          "source": "function toggleReadMode(button) {"
+        },
+        {
+          "line": 341,
+          "source": "function toggleSpellCheck(button) {"
+        },
+        {
+          "line": 347,
+          "source": "window.location.hash = btoa( // base64 so url-safe"
+        },
+        {
+          "line": 376,
+          "source": "function start() {"
+        },
+        {
+          "line": 381,
+          "source": "editor.setValue(decodeURIComponent(escape(RawDeflate.inflate(atob(h.slice(5))))));"
+        },
+        {
+          "line": 383,
+          "source": "editor.setValue("
+        },
+        {
+          "line": 393,
+          "source": "} else if (localStorage.getItem('content') !== null) {"
+        },
+        {
+          "line": 394,
+          "source": "editor.setValue(localStorage.getItem('content'));"
+        },
+        {
+          "line": 402,
+          "source": "var saved = localStorage.getItem('content');"
+        }
+      ],
+      "index.css": [
+        {
+          "line": 112,
+          "source": "#in { left: 0; width: 50%; font-size: 15px; }"
+        },
+        {
+          "line": 160,
+          "source": "#menu { text-align: center; padding: 22px 12px; }"
+        },
+        {
+          "line": 341,
+          "source": "#in { width: 100%; font-size: 16px; }"
+        },
+        {
+          "line": 412,
+          "source": "@media print {"
+        }
+      ],
+      "versions.js": [
+        {
+          "line": 4,
+          "source": "const key = 'markdown-editor.versions';"
+        },
+        {
+          "line": 44,
+          "source": "versions = parseVersions(JSON.parse(localStorage.getItem(key) || '[]'));"
+        },
+        {
+          "line": 54,
+          "source": "localStorage.setItem(key, JSON.stringify(next));"
+        },
+        {
+          "line": 126,
+          "source": "function compare(index) {"
+        },
+        {
+          "line": 135,
+          "source": "const draft = editor.getValue();"
+        },
+        {
+          "line": 136,
+          "source": "const same = version.text === draft;"
+        },
+        {
+          "line": 137,
+          "source": "const rows = lineChanges(version.text, draft);"
+        },
+        {
+          "line": 191,
+          "source": "compare(i);"
+        },
+        {
+          "line": 196,
+          "source": "if (hasVersions) compare(index);"
+        },
+        {
+          "line": 235,
+          "source": "const version = {id: newId(), name, text: editor.getValue()};"
+        },
+        {
+          "line": 250,
+          "source": "editor.replaceRange(text.split('\\n'), {line: 0, ch: 0},"
+        },
+        {
+          "line": 266,
+          "source": "const data = JSON.stringify({draft: editor.getValue(), versions}, null, 2);"
+        },
+        {
+          "line": 291,
+          "source": "byId('replace-text').textContent = 'Replace your current draft and ' + count(versions.length) +"
+        }
+      ]
+    }
+  },
+  "X10": {
+    "alias": "X10",
+    "total": 937,
+    "counts": {
+      "lib": 20,
+      "codemirror": 33,
+      "emoji": 875
+    },
+    "withoutUpstreamPath": [],
+    "extraPaths": [
+      "lib/dictionary/LICENSE",
+      "lib/dictionary/en_US.aff",
+      "lib/dictionary/en_US.dic",
+      "versions.js"
+    ],
+    "license": [
+      "ISC License",
+      "",
+      "Copyright (c) 2018 James Taylor",
+      "",
+      "Permission to use, copy, modify, and/or distribute this software for any"
+    ],
+    "references": {
+      "index.html": [
+        {
+          "line": 23,
+          "source": "<button id=\"openbutton\" title=\"Open from Disk\" aria-label=\"Open from Disk\" onclick=\"document.getElementById('fileInput').click()\"><i class=\"material-icons\" aria-hidd"
+        },
+        {
+          "line": 25,
+          "source": "<button id=\"savebutton\" title=\"Download\" aria-label=\"Download\" aria-haspopup=\"dialog\" onclick=\"showMenu()\"><i class=\"material-icons\" aria-hidden=\"true\">file_download"
+        },
+        {
+          "line": 26,
+          "source": "<button id=\"browsersavebutton\" title=\"Browser Save\" aria-label=\"Browser Save\" onclick=\"saveInBrowser()\"><i class=\"material-icons\" aria-hidden=\"true\">save</i><span>Br"
+        },
+        {
+          "line": 27,
+          "source": "<button id=\"readbutton\" title=\"Reading Mode\" aria-label=\"Reading Mode\" aria-pressed=\"false\" onclick=\"toggleReadMode(this)\"><i class=\"material-icons\" aria-hidden=\"tru"
+        },
+        {
+          "line": 30,
+          "source": "<button id=\"sharebutton\" title=\"Generate Shareable Link\" aria-label=\"Generate Shareable Link\" onclick=\"updateHash()\"><i class=\"material-icons\" aria-hidden=\"true\">sha"
+        },
+        {
+          "line": 31,
+          "source": "<button id=\"nightbutton\" title=\"Night Mode\" aria-label=\"Night Mode\" aria-pressed=\"false\" onclick=\"toggleNightMode(this)\"><i class=\"material-icons\" aria-hidden=\"true\""
+        },
+        {
+          "line": 32,
+          "source": "<button id=\"spellbutton\" title=\"Spell Check\" aria-label=\"Spell Check\" class=\"selected\" aria-pressed=\"true\" onclick=\"toggleSpellCheck(this)\"><i class=\"material-icons\""
+        },
+        {
+          "line": 37,
+          "source": "<div id=\"in\"><form><textarea id=\"code\"># New Document</textarea></form></div>"
+        },
+        {
+          "line": 38,
+          "source": "<div id=\"out\" class=\"markdown-body\" role=\"region\" aria-label=\"Live preview\" tabindex=\"0\"></div>"
+        },
+        {
+          "line": 42,
+          "source": "<button id=\"saveas-markdown\">Markdown <small>.md</small></button>"
+        },
+        {
+          "line": 43,
+          "source": "<button id=\"saveas-html\">HTML <small>.html</small></button>"
+        },
+        {
+          "line": 100,
+          "source": "<script src=\"lib/markdown-it.js\"></script>"
+        },
+        {
+          "line": 101,
+          "source": "<script src=\"lib/markdown-it-footnote.js\"></script>"
+        },
+        {
+          "line": 104,
+          "source": "<script src=\"codemirror/lib/codemirror.js\"></script>"
+        },
+        {
+          "line": 117,
+          "source": "<script src=\"index.js\"></script>"
+        },
+        {
+          "line": 118,
+          "source": "<script src=\"versions.js\"></script>"
+        }
+      ],
+      "index.js": [
+        {
+          "line": 17,
+          "source": "var md = markdownit({"
+        },
+        {
+          "line": 29,
+          "source": ".use(markdownitFootnote);"
+        },
+        {
+          "line": 31,
+          "source": "function update(e) {"
+        },
+        {
+          "line": 34,
+          "source": "document.title = (heading && heading.textContent) || 'Markdown Editor';"
+        },
+        {
+          "line": 43,
+          "source": "var render_tasklist = function(str){"
+        },
+        {
+          "line": 61,
+          "source": "function setOutput(val) {"
+        },
+        {
+          "line": 71,
+          "source": "out.innerHTML = render_tasklist(out.innerHTML);"
+        },
+        {
+          "line": 91,
+          "source": "var editor = CodeMirror.fromTextArea(document.getElementById('code'), {"
+        },
+        {
+          "line": 106,
+          "source": "\"Enter\": \"newlineAndIndentContinueMarkdownList\""
+        },
+        {
+          "line": 111,
+          "source": "editor.on('change', update);"
+        },
+        {
+          "line": 128,
+          "source": "editor.addKeyMap({"
+        },
+        {
+          "line": 158,
+          "source": "function saveAsMarkdown() {"
+        },
+        {
+          "line": 163,
+          "source": "function saveAsHtml() {"
+        },
+        {
+          "line": 224,
+          "source": "function openFile(e) {"
+        },
+        {
+          "line": 230,
+          "source": "function loadDraft(text) {"
+        },
+        {
+          "line": 234,
+          "source": "editor.setValue(text);"
+        },
+        {
+          "line": 251,
+          "source": "else if (localStorage.getItem('content') !== editor.getValue()) saveInBrowser();"
+        },
+        {
+          "line": 256,
+          "source": "editor.setValue(\"\");"
+        },
+        {
+          "line": 259,
+          "source": "function saveInBrowser() {"
+        },
+        {
+          "line": 261,
+          "source": "if (localStorage.getItem('content') !== null) {"
+        },
+        {
+          "line": 272,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 276,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 281,
+          "source": "function toggleNightMode(button) {"
+        },
+        {
+          "line": 286,
+          "source": "function toggleReadMode(button) {"
+        },
+        {
+          "line": 294,
+          "source": "function toggleSpellCheck(button) {"
+        },
+        {
+          "line": 300,
+          "source": "window.location.hash = btoa( // base64 so url-safe"
+        },
+        {
+          "line": 340,
+          "source": "function toggleTools(open) {"
+        },
+        {
+          "line": 381,
+          "source": "function start() {"
+        },
+        {
+          "line": 386,
+          "source": "editor.setValue(decodeURIComponent(escape(RawDeflate.inflate(atob(h.slice(5))))));"
+        },
+        {
+          "line": 388,
+          "source": "editor.setValue("
+        },
+        {
+          "line": 398,
+          "source": "} else if (localStorage.getItem('content') !== null) {"
+        },
+        {
+          "line": 399,
+          "source": "editor.setValue(localStorage.getItem('content'));"
+        },
+        {
+          "line": 407,
+          "source": "if (!editor.getValue() || editor.getValue() == localStorage.getItem('content')) {"
+        }
+      ],
+      "index.css": [
+        {
+          "line": 201,
+          "source": "#menu { width: min(332px, 100% - 24px); padding: 0 8px 8px; }"
+        },
+        {
+          "line": 352,
+          "source": "#in { right: 0; }"
+        },
+        {
+          "line": 422,
+          "source": "@media print {"
+        }
+      ],
+      "versions.js": [
+        {
+          "line": 3,
+          "source": "function lineDiff(before, after) {"
+        },
+        {
+          "line": 40,
+          "source": "function compare(i, j, x, y) {"
+        },
+        {
+          "line": 60,
+          "source": "compare(i, mid, x, at);"
+        },
+        {
+          "line": 61,
+          "source": "compare(mid, j, at, y);"
+        },
+        {
+          "line": 65,
+          "source": "compare(0, a.length, 0, b.length);"
+        },
+        {
+          "line": 69,
+          "source": "const versionStore = 'markdown-editor.versions';"
+        },
+        {
+          "line": 80,
+          "source": "return JSON.parse(localStorage.getItem(versionStore) || '[]');"
+        },
+        {
+          "line": 85,
+          "source": "localStorage.setItem(versionStore, JSON.stringify(next));"
+        },
+        {
+          "line": 139,
+          "source": "const draft = editor.getValue();"
+        },
+        {
+          "line": 140,
+          "source": "const rows = lineDiff(selected.text, draft);"
+        },
+        {
+          "line": 230,
+          "source": "const version = {id: 'v' + n, name, text: editor.getValue()};"
+        },
+        {
+          "line": 241,
+          "source": "loadDraft(selected.text);"
+        },
+        {
+          "line": 246,
+          "source": "const data = {draft: editor.getValue(), versions: getVersions()};"
+        },
+        {
+          "line": 275,
+          "source": "byId('transfer-details').textContent = 'Your current draft and version list ('"
+        },
+        {
+          "line": 284,
+          "source": "loadDraft(data.draft);"
+        }
+      ]
+    }
+  },
+  "X01": {
+    "alias": "X01",
+    "total": 938,
+    "counts": {
+      "lib": 20,
+      "codemirror": 33,
+      "emoji": 875
+    },
+    "withoutUpstreamPath": [],
+    "extraPaths": [
+      "lib/en_US-LICENSE.txt",
+      "lib/en_US.aff",
+      "lib/en_US.dic",
+      "versions.css",
+      "versions.js"
+    ],
+    "license": [
+      "ISC License",
+      "",
+      "Copyright (c) 2018 James Taylor",
+      "",
+      "Permission to use, copy, modify, and/or distribute this software for any"
+    ],
+    "references": {
+      "index.html": [
+        {
+          "line": 21,
+          "source": "<button id=\"openbutton\" aria-label=\"Open from Disk\" title=\"Open from Disk\" onclick=\"document.getElementById('fileInput').click()\"><i aria-hidden=\"true\" class=\"materi"
+        },
+        {
+          "line": 23,
+          "source": "<button id=\"savebutton\" aria-label=\"Download\" title=\"Download\" onclick=\"showMenu()\"><i aria-hidden=\"true\" class=\"material-icons\">file_download</i></button>"
+        },
+        {
+          "line": 24,
+          "source": "<button id=\"browsersavebutton\" aria-label=\"Browser Save\" title=\"Browser Save (Ctrl+S)\" onclick=\"saveInBrowser()\"><i aria-hidden=\"true\" class=\"material-icons\">save</i"
+        },
+        {
+          "line": 26,
+          "source": "<button id=\"readbutton\" title=\"Reading Mode\" aria-label=\"Reading Mode\" aria-pressed=\"false\" onclick=\"toggleReadMode(this)\"><i aria-hidden=\"true\" class=\"material-icon"
+        },
+        {
+          "line": 31,
+          "source": "<button id=\"sharebutton\" title=\"Generate Shareable Link\" aria-label=\"Generate Shareable Link\" onclick=\"updateHash()\"><i aria-hidden=\"true\" class=\"material-icons\">sha"
+        },
+        {
+          "line": 32,
+          "source": "<button id=\"nightbutton\" title=\"Night Mode\" aria-label=\"Night Mode\" aria-pressed=\"false\" onclick=\"toggleNightMode(this)\"><i aria-hidden=\"true\" class=\"material-icons\""
+        },
+        {
+          "line": 33,
+          "source": "<button id=\"spellbutton\" title=\"Spell Check\" aria-label=\"Spell Check\" class=\"selected\" aria-pressed=\"true\" onclick=\"toggleSpellCheck(this)\"><i aria-hidden=\"true\" cla"
+        },
+        {
+          "line": 37,
+          "source": "<div id=\"in\"><form><textarea id=\"code\" aria-label=\"Markdown\"># New Document</textarea></form></div>"
+        },
+        {
+          "line": 38,
+          "source": "<div id=\"out\" class=\"markdown-body\" aria-label=\"Preview\" role=\"region\"></div>"
+        },
+        {
+          "line": 42,
+          "source": "<button id=\"saveas-markdown\">"
+        },
+        {
+          "line": 50,
+          "source": "<button id=\"saveas-html\">"
+        },
+        {
+          "line": 112,
+          "source": "<script src=\"lib/markdown-it.js\"></script>"
+        },
+        {
+          "line": 113,
+          "source": "<script src=\"lib/markdown-it-footnote.js\"></script>"
+        },
+        {
+          "line": 116,
+          "source": "<script src=\"codemirror/lib/codemirror.js\"></script>"
+        },
+        {
+          "line": 129,
+          "source": "<script src=\"index.js\"></script>"
+        },
+        {
+          "line": 130,
+          "source": "<script src=\"versions.js\"></script>"
+        }
+      ],
+      "index.js": [
+        {
+          "line": 17,
+          "source": "var md = markdownit({"
+        },
+        {
+          "line": 29,
+          "source": ".use(markdownitFootnote);"
+        },
+        {
+          "line": 33,
+          "source": "function update(e) {"
+        },
+        {
+          "line": 48,
+          "source": "document.title = title;"
+        },
+        {
+          "line": 60,
+          "source": "var render_tasklist = function(str){"
+        },
+        {
+          "line": 78,
+          "source": "function setOutput(val) {"
+        },
+        {
+          "line": 88,
+          "source": "out.innerHTML = render_tasklist(out.innerHTML);"
+        },
+        {
+          "line": 108,
+          "source": "var editor = CodeMirror.fromTextArea(document.getElementById('code'), {"
+        },
+        {
+          "line": 116,
+          "source": "\"Enter\": \"newlineAndIndentContinueMarkdownList\","
+        },
+        {
+          "line": 126,
+          "source": "editor.on('change', update);"
+        },
+        {
+          "line": 140,
+          "source": "editor.addKeyMap({"
+        },
+        {
+          "line": 167,
+          "source": "editor.setValue(reader.result);"
+        },
+        {
+          "line": 181,
+          "source": "function saveAsMarkdown() {"
+        },
+        {
+          "line": 186,
+          "source": "function saveAsHtml() {"
+        },
+        {
+          "line": 230,
+          "source": "function openFile(evt) {"
+        },
+        {
+          "line": 241,
+          "source": "else if (localStorage.getItem('content') !== editor.getValue()) saveInBrowser();"
+        },
+        {
+          "line": 246,
+          "source": "editor.setValue(\"\");"
+        },
+        {
+          "line": 249,
+          "source": "function saveInBrowser() {"
+        },
+        {
+          "line": 251,
+          "source": "if (localStorage.getItem('content') !== null) {"
+        },
+        {
+          "line": 263,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 267,
+          "source": "localStorage.setItem('content', text);"
+        },
+        {
+          "line": 272,
+          "source": "function toggleNightMode(button) {"
+        },
+        {
+          "line": 277,
+          "source": "function toggleReadMode(button) {"
+        },
+        {
+          "line": 287,
+          "source": "function toggleSpellCheck(button) {"
+        },
+        {
+          "line": 299,
+          "source": "window.location.hash = btoa( // base64 so url-safe"
+        },
+        {
+          "line": 327,
+          "source": "function start() {"
+        },
+        {
+          "line": 335,
+          "source": "editor.setValue("
+        },
+        {
+          "line": 345,
+          "source": "} else if (localStorage.getItem('content') !== null) {"
+        },
+        {
+          "line": 346,
+          "source": "editor.setValue(localStorage.getItem('content'));"
+        },
+        {
+          "line": 354,
+          "source": "if (!editor.getValue() || editor.getValue() == localStorage.getItem('content')) {"
+        }
+      ],
+      "index.css": [
+        {
+          "line": 90,
+          "source": "#in {"
+        },
+        {
+          "line": 147,
+          "source": "#menu { text-align: center; width: min(330px, 100% - 24px); padding-bottom: 16px; }"
+        },
+        {
+          "line": 154,
+          "source": "#in { width: 100%; font-size: 1rem; }"
+        },
+        {
+          "line": 192,
+          "source": "@media print {"
+        }
+      ],
+      "versions.js": [
+        {
+          "line": 5,
+          "source": "const storageKey = 'markdown-editor.versions';"
+        },
+        {
+          "line": 28,
+          "source": "return JSON.parse(localStorage.getItem(storageKey) || '[]');"
+        },
+        {
+          "line": 32,
+          "source": "localStorage.setItem(storageKey, JSON.stringify(records));"
+        },
+        {
+          "line": 49,
+          "source": "editor.undo();"
+        },
+        {
+          "line": 56,
+          "source": "function compare(before, after) {"
+        },
+        {
+          "line": 117,
+          "source": "const draft = editor.getValue();"
+        },
+        {
+          "line": 118,
+          "source": "const {rows, removed, added} = compare(item ? item.text : draft, draft);"
+        },
+        {
+          "line": 199,
+          "source": "byId('list-heading').textContent = versions.length ? 'Compare with draft' : 'No versions yet';"
+        },
+        {
+          "line": 260,
+          "source": "const item = {id: 'v' + serial, name: name.value.trim(), text: editor.getValue()};"
+        },
+        {
+          "line": 281,
+          "source": "if (editor.getValue() !== text) editor.setValue(text);"
+        },
+        {
+          "line": 291,
+          "source": "const transfer = {draft: editor.getValue(), versions: readVersions()};"
+        },
+        {
+          "line": 322,
+          "source": "byId('import-scope').textContent = 'Choose UTF-8 JSON with a draft and a versions list. Each version needs a unique ID, a name and Markdown text.';"
+        },
+        {
+          "line": 325,
+          "source": "byId('import-title').textContent = 'Replace draft and versions?';"
+        },
+        {
+          "line": 326,
+          "source": "byId('import-scope').textContent = 'Your current draft and ' + amount(readVersions().length)"
+        }
+      ]
+    }
+  }
+}

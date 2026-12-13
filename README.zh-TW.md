@@ -63,7 +63,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 [Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
 
-[第四輪 36 份首次成品研究](https://susuky.github.io/productive-ui/arena/transfer-fourth-study.html)涵蓋校正曲線、活動報到及 Leaflet 巡點。候選對 Oil UI 視覺 **8/9**、對正式版整體 **6/9**，四條件各通過 **108/108 核心功能**；對正式版的視覺偏好為 **2/9**。獨立審查建議在本輪範圍採用，正式 Skill 發布前另補做[完整外部編輯器擴充](arena/mature-extension/)比較。[原始判斷、失敗與獨立重播](arena/transfer-fourth/)。
+[第四輪 36 份首次成品研究](https://susuky.github.io/productive-ui/arena/transfer-fourth-study.html)涵蓋校正曲線、活動報到及 Leaflet 巡點。候選對 Oil UI 視覺 **8/9**、對正式版整體 **6/9**，四條件各通過 **108/108 核心功能**；對正式版的視覺偏好為 **2/9**。獨立審查在本輪範圍建議採用。另做的[完整外部編輯器擴充](https://susuky.github.io/productive-ui/arena/mature-extension-study.html)雖通過 144/144 核心檢查，對正式版整體續用只有 1/3，未達該研究 2/3 門檻；候選維持未發布，正進行新候選研究。[原始判斷、失敗與獨立重播](arena/transfer-fourth/)。
 
 [第二輪 36 份首次成品研究](https://susuky.github.io/productive-ui/arena/transfer-second-study.html)涵蓋泳賽編組、標籤修訂及 Graphviz 閱讀筆記。候選對 Oil UI 的視覺偏好 **7/9**、對正式版的整體選擇 **6/9**，功能 **98/108 對 94/108**。**本輪候選未採用**：圖形筆記的手機閱讀位置交接由 3/3 降至 1/3。[獨立決策與原始證據](arena/transfer-second/)。
 

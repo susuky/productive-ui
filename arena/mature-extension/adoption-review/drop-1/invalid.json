@@ -1,0 +1,3 @@
+{
+  "draft": "# Invalid transfer\n"
+}

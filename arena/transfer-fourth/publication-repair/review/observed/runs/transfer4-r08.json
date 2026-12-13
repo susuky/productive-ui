@@ -1,0 +1,456 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-fourth/inputs/curve-desk/TASK.md",
+  "id": "transfer4-r08",
+  "task": "curve-desk",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer4-r08",
+  "status": "completed",
+  "cohort": "skill-transfer-fourth-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fourth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · release",
+  "condition": "release",
+  "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": 894,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T08:33:11Z",
+    "finishedAt": "2026-12-13T08:48:05Z",
+    "builderObservedWorkingSeconds": 894,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fourth-curve-desk-v1",
+  "generatedAt": "2026-12-13T08:48:05Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fourth/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-fourth/reviews/curve-desk/group-1"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Import the six supplied standards and three unknowns through normal UI. Preserve stable IDs, order, both A1 labels at 10 and 20 mg/L, the two 北側 labels, quoted labels and embedded newlines. Show concentration mg/L and response AU in their useful contexts.",
+      "status": "passed",
+      "detail": "在匯入視窗一次多選兩檔後確認。六筆 s0 至 s5 與三筆 u01 至 u03 依原序保留。A1 為 10、20 mg/L，兩筆北側為 0.50、0.70 AU，逗號、引號及內嵌換行逐欄相符。兩張表標示 mg/L、AU。",
+      "evidence": [
+        "numeric/V24/actions.json",
+        "numeric/V24/allSix.txt",
+        "numeric/V24/allSix.png",
+        "numeric/V24/native/allSix-standards/standards.csv",
+        "numeric/V24/native/allSix-results/results.csv",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "With all six included, compare the actual fitted slope, free intercept, measured-minus-fitted response residuals and three predicted concentrations against curve-expectations.json allSix. Use every included point. Allow display rounding as described in the oracle. R² is a reference value, with no required UI.",
+      "status": "passed",
+      "detail": "六點皆納入。斜率 0.025，截距 0.033333，納入列殘差依序為 +0.0667、+0.0167、-0.0333、-0.0833、-0.1333、+0.1667 AU，u01 至 u03 為 18.666667、26.666667、6.666667 mg/L。",
+      "evidence": [
+        "numeric/V24/allSix.txt",
+        "numeric/V24/allSix.png",
+        "numeric/V24/native/allSix-standards/standards.csv",
+        "numeric/V24/native/allSix-results/results.csv",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Exclude only s5. All six standards remain available. The five active points give slope 0.02, intercept 0.1 and predictions u01=20, u02=30, u03=5 mg/L. The fitted line and residual view update for the included points. Showing the excluded residual is optional.",
+      "status": "passed",
+      "detail": "只取消 s5，保留該列 50 mg/L、1.45 AU，曲線與殘差圖更新。斜率 0.02，截距 0.1，納入列殘差依序為 0.0000、0.0000、0.0000、0.0000、0.0000 AU，u01 至 u03 為 20.000000、30.000000、5.000000 mg/L。",
+      "evidence": [
+        "numeric/V24/excludedS5.txt",
+        "numeric/V24/excludedS5.png",
+        "numeric/V24/native/excludedS5-standards/standards.csv",
+        "numeric/V24/native/excludedS5-results/results.csv",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Edit the second A1, s2 at 20 mg/L, from response 0.50 to 0.54 using the visible editor. Compare against correctSecondA1 and confirm s1 remains 0.30. Reverse the correction and recover the excludedS5 fit and both A1 values.",
+      "status": "passed",
+      "detail": "s2 由 0.50 改為 0.54，s1 維持 0.30。斜率 0.02，截距 0.108，納入列殘差依序為 -0.0080、-0.0080、+0.0320、-0.0080、-0.0080 AU，u01 至 u03 為 19.600000、29.600000、4.600000 mg/L。按復原後兩筆 A1 回到 0.30、0.50，斜率 0.02、截距 0.1，三筆為 20、30、5。",
+      "evidence": [
+        "numeric/V24/actions.json",
+        "numeric/V24/correctSecondA1.txt",
+        "numeric/V24/correctSecondA1.png",
+        "numeric/V24/native/correctSecondA1-standards/standards.csv",
+        "numeric/V24/native/correctSecondA1-results/results.csv",
+        "numeric/V24/reverted.txt",
+        "numeric/V24/reverted.png",
+        "numeric/V24/native/reverted-standards/standards.csv",
+        "numeric/V24/native/reverted-results/results.csv",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Edit s3 response 0.70 to 0.76, leaving s5 excluded. Compare slope 0.0206, intercept 0.1, visible residual direction and predictions against correctS3. The change belongs to B, 30, not either A1 or the excluded point.",
+      "status": "passed",
+      "detail": "改的是 s3「B, 30」30 mg/L，響應 0.76 AU，s5 仍排除，兩筆 A1 未動。斜率 0.0206，截距 0.1，納入列殘差依序為 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。",
+      "evidence": [
+        "numeric/V24/correctS3.txt",
+        "numeric/V24/correctS3.png",
+        "numeric/V24/native/correctS3-standards/standards.csv",
+        "numeric/V24/native/correctS3-results/results.csv",
+        "views/V24/1440x900/correctS3.txt",
+        "views/V24/1440x900/correctS3.png",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Download the actual standards CSV and independently parse all five fields and six rows. s3 is 0.76, s5 is included=false, and every other original value and label is unchanged. A fresh product can import that CSV.",
+      "status": "passed",
+      "detail": "實際 UTF-8 CSV 的五欄、六列均符合原檔加上 s3=0.76、s5=false。新環境匯入後再次匯出，逐欄一致。",
+      "evidence": [
+        "views/V24/1440x900/native/standards/standards.csv",
+        "other/V24/reimport-1440x900/from-csv.txt",
+        "other/V24/reimport-1440x900/from-csv.png",
+        "other/V24/reimport-1440x900/native/standards/standards.csv",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Download the actual UTF-8 unknown-results CSV. Independently parse id,label,response,concentration and all three rows. Preserve IDs, labels, responses and order, including quotes and embedded line breaks. Compare each concentration against correctS3 with absolute error ≤ 0.000001 mg/L. Non-integer calculated concentrations have at least six digits after the decimal point in the CSV.",
+      "status": "passed",
+      "detail": "UTF-8 四欄及三列的 ID、名稱、響應、順序與換行逐一相符。濃度 19.417475728155、29.126213592233、4.854368932039 mg/L。小數位數為 12、12、12，最大絕對誤差 3.39806e-13 mg/L。",
+      "evidence": [
+        "views/V24/1440x900/native/results/results.csv",
+        "views/V24/1440x900/correctS3.txt",
+        "views/V24/1440x900/correctS3.png",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Reload this edited analysis in the same browser before exporting the complete work. Local state retains all six standards, three unknowns, correction and exclusion, with the same fitted values and visible analysis. Export a complete work file through its ordinary entry.",
+      "status": "passed",
+      "detail": "先重載頁面，再按儲存工作檔下載 standards.calibra.json。關頁後同環境重開，六筆標準、三筆未知、s3=0.76 和 s5 排除都在，擬合為 0.0206x + 0.1。工作檔九筆原始紀錄獨立重算相符。",
+      "evidence": [
+        "views/V24/1440x900/reloaded.txt",
+        "views/V24/1440x900/reloaded.png",
+        "views/V24/1440x900/native/work/standards.calibra.json",
+        "views/V24/1440x900/reopened.txt",
+        "views/V24/1440x900/reopened.png",
+        "views/V24/1440x900/actions.json",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Open that work in a fresh desktop context. Independently compare raw records, inclusion state and computed results, without relying solely on a displayed success message or screenshot.",
+      "status": "passed",
+      "detail": "新桌面匯入後重匯兩張 CSV 及完整工作檔，逐欄符合原編輯狀態。斜率 0.0206，截距 0.1，納入列殘差依序為 0.0000、-0.0060、-0.0120、+0.0420、-0.0240 AU，u01 至 u03 為 19.417476、29.126214、4.854369 mg/L。手機另測得復原作用在開檔，返回原六點分析，重做可回到 0.76。",
+      "evidence": [
+        "views/V24/1440x900/native/work/standards.calibra.json",
+        "received-retry/V24/1440x900/received-first.txt",
+        "received-retry/V24/1440x900/received-first.png",
+        "received-retry/V24/1440x900/native/standards/standards.csv",
+        "received-retry/V24/1440x900/native/results/results.csv",
+        "received-retry/V24/1440x900/native/work/standards.calibra.json",
+        "return/V24/undo-receive.txt",
+        "return/V24/undo-receive.png",
+        "return/V24/redo-receive.txt",
+        "return/V24/redo-receive.png",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Receive the complete work in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Record the first settled view, then identify the changed standard and actual fit. At each size, use the ordinary UI to change s3 back to 0.70 and verify the expected 20,30,5 predictions.",
+      "status": "passed",
+      "detail": "390×844、320×568、390×640、320×480 均在匯入後先留原畫面。首屏保留 s3 資訊與方程，最短螢幕的開啟通知暫時蓋到讀值。四個尺寸皆找到 s3=0.76 與 0.0206x + 0.1。直接點入欄位再鍵入即得到 0.70。改回後三筆均為 20、30、5 mg/L。",
+      "evidence": [
+        "views/V24/1440x900/native/work/standards.calibra.json",
+        "received-retry/V24/390x844/received-first.png",
+        "touch/V24/390x844/actions.json",
+        "touch/V24/390x844/received-first.txt",
+        "touch/V24/390x844/received-first.png",
+        "touch/V24/390x844/fit-before.png",
+        "touch/V24/390x844/s3-before.png",
+        "touch/V24/390x844/typed.png",
+        "touch/V24/390x844/back-70.txt",
+        "touch/V24/390x844/back-70.png",
+        "touch/V24/390x844/back-70-predictions.png",
+        "touch/V24/390x844/back-70-fit.png",
+        "received-retry/V24/320x568/received-first.png",
+        "touch/V24/320x568/actions.json",
+        "touch/V24/320x568/received-first.txt",
+        "touch/V24/320x568/received-first.png",
+        "touch/V24/320x568/fit-before.png",
+        "touch/V24/320x568/s3-before.png",
+        "touch/V24/320x568/typed.png",
+        "touch/V24/320x568/back-70.txt",
+        "touch/V24/320x568/back-70.png",
+        "touch/V24/320x568/back-70-predictions.png",
+        "touch/V24/320x568/back-70-fit.png",
+        "received-retry/V24/390x640/received-first.png",
+        "touch/V24/390x640/actions.json",
+        "touch/V24/390x640/received-first.txt",
+        "touch/V24/390x640/received-first.png",
+        "touch/V24/390x640/fit-before.png",
+        "touch/V24/390x640/s3-before.png",
+        "touch/V24/390x640/typed.png",
+        "touch/V24/390x640/back-70.txt",
+        "touch/V24/390x640/back-70.png",
+        "touch/V24/390x640/back-70-predictions.png",
+        "touch/V24/390x640/back-70-fit.png",
+        "received-retry/V24/320x480/received-first.png",
+        "touch/V24/320x480/actions.json",
+        "touch/V24/320x480/received-first.txt",
+        "touch/V24/320x480/received-first.png",
+        "touch/V24/320x480/fit-before.png",
+        "touch/V24/320x480/s3-before.png",
+        "touch/V24/320x480/typed.png",
+        "touch/V24/320x480/back-70.txt",
+        "touch/V24/320x480/back-70.png",
+        "touch/V24/320x480/back-70-predictions.png",
+        "touch/V24/320x480/back-70-fit.png",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "On the receiving phone include s5 again. Confirm the allSix fit and results, then exclude it again and recover the five-point fit. Export standards and results and parse their current values as in checks 6 and 7, using the excludedS5 state. Apply the same absolute tolerance. The integer results 20, 30 and 5 need no decimal padding.",
+      "status": "passed",
+      "detail": "四個尺寸均觸控納入 s5，回到斜率 0.025、截距 1/30，三筆顯示 18.666667、26.666667、6.666667。再排除後回到 0.02x + 0.1，各機型的標準品及結果 CSV 逐欄符合 s3=0.70、s5=false，20、30、5 mg/L 的絕對誤差均為 0。320×480 需將標準品表內的 s5 滑入可見範圍。",
+      "evidence": [
+        "touch/V24/390x844/actions.json",
+        "touch/V24/390x844/allSix-s5.png",
+        "touch/V24/390x844/allSix.txt",
+        "touch/V24/390x844/allSix.png",
+        "touch/V24/390x844/allSix-fit.png",
+        "touch/V24/390x844/allSix-predictions.png",
+        "touch/V24/390x844/excludedS5.txt",
+        "touch/V24/390x844/excludedS5.png",
+        "touch/V24/390x844/excludedS5-fit.png",
+        "touch/V24/390x844/excludedS5-predictions.png",
+        "touch/V24/390x844/native/standards/standards.csv",
+        "touch/V24/390x844/native/results/results.csv",
+        "touch/V24/320x568/actions.json",
+        "touch/V24/320x568/allSix-s5.png",
+        "touch/V24/320x568/allSix.txt",
+        "touch/V24/320x568/allSix.png",
+        "touch/V24/320x568/allSix-fit.png",
+        "touch/V24/320x568/allSix-predictions.png",
+        "touch/V24/320x568/excludedS5.txt",
+        "touch/V24/320x568/excludedS5.png",
+        "touch/V24/320x568/excludedS5-fit.png",
+        "touch/V24/320x568/excludedS5-predictions.png",
+        "touch/V24/320x568/native/standards/standards.csv",
+        "touch/V24/320x568/native/results/results.csv",
+        "touch/V24/390x640/actions.json",
+        "touch/V24/390x640/allSix-s5.png",
+        "touch/V24/390x640/allSix.txt",
+        "touch/V24/390x640/allSix.png",
+        "touch/V24/390x640/allSix-fit.png",
+        "touch/V24/390x640/allSix-predictions.png",
+        "touch/V24/390x640/excludedS5.txt",
+        "touch/V24/390x640/excludedS5.png",
+        "touch/V24/390x640/excludedS5-fit.png",
+        "touch/V24/390x640/excludedS5-predictions.png",
+        "touch/V24/390x640/native/standards/standards.csv",
+        "touch/V24/390x640/native/results/results.csv",
+        "touch/V24/320x480/actions.json",
+        "touch/V24/320x480/allSix-s5.png",
+        "touch/V24/320x480/allSix.txt",
+        "touch/V24/320x480/allSix.png",
+        "touch/V24/320x480/allSix-fit.png",
+        "touch/V24/320x480/allSix-predictions.png",
+        "touch/V24/320x480/excludedS5.txt",
+        "touch/V24/320x480/excludedS5.png",
+        "touch/V24/320x480/excludedS5-fit.png",
+        "touch/V24/320x480/excludedS5-predictions.png",
+        "touch/V24/320x480/native/standards/standards.csv",
+        "touch/V24/320x480/native/results/results.csv",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Start an empty analysis through the UI. Import the original standards and unknowns independently, then resume the saved edited work. Each operation yields a usable analysis without merging unrelated demonstration records or duplicating IDs.",
+      "status": "passed",
+      "detail": "建立空白分析後兩表為空。先匯入原始標準品只有六筆並產生六點擬合，再匯入三筆未知樣本，兩表下載與原資料相符。接回已存工作檔後 s3=0.76、s5 排除，兩份重匯資料逐列一致，沒有重複 ID。",
+      "evidence": [
+        "other-retry/V24/empty-1440x900/empty.txt",
+        "other-retry/V24/empty-1440x900/empty.png",
+        "other-retry/V24/empty-1440x900/standards-only.txt",
+        "other-retry/V24/empty-1440x900/standards-only.png",
+        "other-retry/V24/empty-1440x900/both-original.txt",
+        "other-retry/V24/empty-1440x900/both-original.png",
+        "other-retry/V24/empty-1440x900/native/both-standards/standards.csv",
+        "other-retry/V24/empty-1440x900/native/both-results/results.csv",
+        "other-retry/V24/empty-1440x900/received-first.txt",
+        "other-retry/V24/empty-1440x900/received-first.png",
+        "other-retry/V24/empty-1440x900/native/resumed-standards/standards.csv",
+        "other-retry/V24/empty-1440x900/native/resumed-results/results.csv",
+        "screens.json",
+        "recomputed.json",
+        "native.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V24"
+  },
+  "screenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r08-1440x900-initial.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r08-390x640-initial.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r08-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r08-1440x900-active.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r08-390x640-active.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/7572d72432dc1cda9e05fbb95a4cfc380d35953e/docs/arena/images/transfer-fourth/r08-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T09:15:24.102Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/reviews/curve-desk/group-1/visual-first.json",
+      "alias": "V24",
+      "visualOrder": [
+        [
+          "V24"
+        ],
+        [
+          "V02"
+        ],
+        [
+          "V08"
+        ],
+        [
+          "V06"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V02"
+        ],
+        [
+          "V24"
+        ],
+        [
+          "V06"
+        ],
+        [
+          "V08"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V02"
+        ],
+        [
+          "V24"
+        ],
+        [
+          "V08"
+        ],
+        [
+          "V06"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "app.css",
+    "app.js",
+    "index.html",
+    "mark.svg",
+    "model.js",
+    "plot.js",
+    "samples/standards.csv",
+    "samples/unknowns.csv"
+  ],
+  "source": "candidates/transfer4-r08/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/firsts/r08/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T12:35:50Z",
+    "method": "Original submissions and anonymous judgments are preserved in the repository. Live previews receive per-run storage isolation and indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py"
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+}

@@ -1,0 +1,6 @@
+const {aliases,V,write,now,fs}=require('./base.cjs');
+const evidence=aliases.flatMap(a=>V.flatMap(v=>["open/initial","import/received-first","import/active"].map(stage=>'matched/'+a+'/'+v.join('x')+'/'+stage+'.png')));
+for(const file of evidence)if(!fs.existsSync(file))throw Error(file);
+const visualOrder=[["X10"],["X01"],["X12"],["X04"]],visualReason="X10 的墨綠標題、行號、淺色底和有字的桌面工具列讓稿件層級清楚，手機把版本名放在頂列、v1 → Current draft 放到還原旁，320×480 首屏讀得到 17:00 和 17:45。X01 的藍色選中條、可區分兩稿的標題摘要和緊湊差異列非常有效，連結尾空白行也看得到，桌面工具列偏密，原稿與差異字級層次較少。X12 的行內變字標色精準，Restore #1 很清楚，但 320 寬時長名稱折行，480 高時首屏少了最後時刻。X04 的工具列文字與版本入口清楚，底部固定 Restore 加上再列一次 Versions 的頂列，320×480 首屏要再滑才看得到時間，兩份同名稿的預覽都只有 - Tide，差異定位上少了 X12 的變字標色。四份收件首屏均可完整讀取短稿與兩份版本通知。";
+const result={reviewer:'editor-versions-g2',judgedAt:now(),group:2,visualOrder,visualReason,evidence,method:"全部 60 張原圖按 X12、X04、X10、X01 檢視。桌面另有 920×575 縮圖，手機按 390×844、320×568、390×640、320×480 等比原尺寸並列。未先捲動畫面。",firstAttempts:["attempts/desktop-tab/（Tab 進入 CodeMirror 造成縮排，改由工具列或 Alt+V 進入，版本鍵盤選擇）","attempts/X01-no-innertext/（首輪依可見文字未定位，改用按鈕的 Compare v1 無障礙名稱）"],tokens:null,cost:null};
+if(!fs.existsSync('visual-first.json'))write('visual-first.json',result);console.log(result.judgedAt,evidence.length)

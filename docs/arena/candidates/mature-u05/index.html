@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="versions.css">
+  </head>
+  <body id="toplevel">
+    <div id="in"><form><textarea id="code"># New Document</textarea></form></div>
+    <div id="out" class="markdown-body"></div>
+    <div id="menu">
+      <span>Save As</span>
+      <div id="saveas-markdown">
+        <svg height="64" width="64" xmlns="http://www.w3.org/2000/svg">
+          <g transform="scale(0.0625)">
+            <path d="M950.154 192H73.846C33.127 192 0 225.12699999999995 0 265.846v492.308C0 798.875 33.127 832 73.846 832h876.308c40.721 0 73.846-33.125 73.846-73.846V265.846C1024 225.12699999999995 990.875 192 950.154 192zM576 703.875L448 704V512l-96 123.077L256 512v192H128V320h128l96 128 96-128 128-0.125V703.875zM767.091 735.875L608 512h96V320h128v192h96L767.091 735.875z" />
+          </g>
+        </svg>
+        <span>Markdown</span>
+      </div>
+      <div id="saveas-html">
+        <svg height="64" width="64" xmlns="http://www.w3.org/2000/svg">
+          <g transform="scale(0.0625) translate(64,0)">
+            <path d="M608 192l-96 96 224 224L512 736l96 96 288-320L608 192zM288 192L0 512l288 320 96-96L160 512l224-224L288 192z" />
+          </g>
+        </svg>
+        <span>HTML</span>
+      </div>
+      <a id="close-menu">&times;</a>
+    </div>
+    <nav id="navbar" aria-label="Markdown editor">
+      <div id="navcontent">
+        <a id="logo" href="https://github.com/jbt/markdown-editor" title="Check out the code on GitHub!">
+          <span id="title"># Markdown Editor</span>
+        </a>
+        <button id="openbutton" title="Open from Disk" aria-label="Open from Disk" onclick="document.getElementById('fileInput').click()"><i class="material-icons" aria-hidden="true">open_in_browser</i></button>
+        <input id="fileInput" type="file" class="hidden" accept=".md,.mdown,.txt,.markdown,.json">
+        <button id="savebutton" title="Download" aria-label="Download" onclick="showMenu()"><i class="material-icons" aria-hidden="true">file_download</i></button>
+        <button id="browsersavebutton" title="Browser Save (Experimental)" aria-label="Browser Save" onclick="saveInBrowser()"><i class="material-icons" aria-hidden="true">save</i></button>
+        <button id="versionsButton" aria-haspopup="dialog" title="Save and compare versions"><i class="material-icons" aria-hidden="true">history</i><span>Versions</span><span id="versionCount"></span></button>
+        <button id="readbutton" title="Reading Mode" aria-label="Reading Mode" aria-pressed="false" onclick="toggleReadMode(this)"><i class="material-icons" aria-hidden="true">chrome_reader_mode</i></button>
+        <button id="moreButton" aria-controls="moreTools" aria-expanded="false" aria-label="More tools"><i class="material-icons" aria-hidden="true">more_vert</i></button>
+        <div id="moreTools">
+          <button id="sharebutton" title="Generate Shareable Link" aria-label="Share link" onclick="updateHash()"><i class="material-icons" aria-hidden="true">share</i><span>Share link</span></button>
+          <button id="nightbutton" title="Night Mode" aria-label="Night Mode" aria-pressed="false" onclick="toggleNightMode(this)"><i class="material-icons" aria-hidden="true">invert_colors</i><span>Night mode</span></button>
+          <button id="spellbutton" title="Spell Check" aria-label="Spell Check" class="selected" aria-pressed="true" onclick="toggleSpellCheck(this)"><i class="material-icons" aria-hidden="true">spellcheck</i><span>Spell check</span></button>
+        </div>
+        <button id="newbutton" class="hidden" onclick="clearEditor()">Clear</button>
+      </div>
+    </nav>
+    <dialog id="versions" class="sheet" aria-labelledby="versionsTitle">
+      <header class="sheetBar">
+        <h2 id="versionsTitle"><i class="material-icons" aria-hidden="true">history</i>Versions</h2>
+        <button id="backToList" class="quiet"><i class="material-icons" aria-hidden="true">arrow_back</i>Versions</button>
+        <div id="stepVersions">
+          <button id="olderVersion" class="quiet" aria-label="Older version"><i aria-hidden="true" class="material-icons">chevron_left</i></button>
+          <button id="newerVersion" class="quiet" aria-label="Newer version"><i aria-hidden="true" class="material-icons">chevron_right</i></button>
+        </div>
+        <button id="exportJSON" class="quiet" title="Download draft and all versions as JSON" aria-label="Export JSON"><i class="material-icons" aria-hidden="true">file_download</i><span>Export<span class="format"> JSON</span></span></button>
+        <button id="importJSON" class="quiet" title="Open draft and versions from JSON" aria-label="Import JSON"><i class="material-icons" aria-hidden="true">file_upload</i><span>Import<span class="format"> JSON</span></span></button>
+        <input type="file" hidden id="versionFile" accept=".json,application/json">
+        <button id="closeVersions" class="quiet" aria-label="Close versions" title="Close versions"><i class="material-icons" aria-hidden="true">close</i></button>
+      </header>
+      <div class="workbench">
+        <section class="versionIndex" aria-label="Saved versions">
+          <form id="saveVersion">
+            <label for="versionName">Version name</label>
+            <div class="saveRow">
+              <input type="text" id="versionName" placeholder="e.g. Approved" autocomplete="off" autofocus>
+              <button class="primary" type="submit">Save version</button>
+            </div>
+            <p id="versionError" role="alert"></p>
+          </form>
+          <div id="listHeading"><span>Saved in this browser</span><span id="savedCount" role="status"></span></div>
+          <div id="versionList" aria-labelledby="listHeading"></div>
+          <p id="emptyList">Save the current draft to compare it with your next edit.</p>
+        </section>
+        <section id="comparison" aria-label="Compare with current draft">
+          <div class="comparisonBar">
+            <div class="relationship"><div id="comparedName"></div><div id="againstDraft"></div></div>
+            <button id="restoreVersion" class="secondary">Restore</button>
+          </div>
+          <div id="changes" role="status"></div>
+          <div id="diff" tabindex="0" role="region" aria-label="Line comparison"></div>
+        </section>
+      </div>
+    </dialog>
+    <dialog id="transfer" class="sheet" aria-labelledby="transferTitle" aria-describedby="transferDescription">
+      <h2 id="transferTitle">Replace draft and versions?</h2>
+      <p id="transferDescription"></p>
+      <p id="transferError" role="alert"></p>
+      <div class="transferActions">
+        <button id="cancelTransfer" class="secondary" autofocus>Cancel</button>
+        <button id="replace" class="primary">Replace</button>
+      </div>
+    </dialog>
+    <div id="editorNotice" hidden>
+      <span role="status" id="noticeText"></span>
+      <button id="undoRestore">Undo</button>
+      <button id="dismissNotice" aria-label="Dismiss"><i class="material-icons" aria-hidden="true">close</i></button>
+    </div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+    <script src = "lib/sweetalert.min.js"></script>
+    <script src="index.js"></script>
+    <script src="versions.js"></script>
+  </body>
+</html>

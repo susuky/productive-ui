@@ -1,0 +1,78 @@
+[
+  {
+    "t": "2026-12-13T13:04:23.558Z",
+    "action": "fresh",
+    "alias": "X03",
+    "width": 320,
+    "height": 480,
+    "touch": true,
+    "engine": "159.0.8154.6"
+  },
+  {
+    "t": "2026-12-13T13:04:23.594Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: 'Versions', exact: true })",
+    "point": {
+      "x": 184.25,
+      "y": 24,
+      "visible": true,
+      "hit": true,
+      "pointText": "Versions"
+    }
+  },
+  {
+    "t": "2026-12-13T13:04:23.716Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^Import JSON/ })",
+    "point": {
+      "x": 225.421875,
+      "y": 157.15625,
+      "visible": true,
+      "hit": true,
+      "pointText": "Import"
+    }
+  },
+  {
+    "t": "2026-12-13T13:04:23.841Z",
+    "action": "file",
+    "f": "review-fixture.json"
+  },
+  {
+    "t": "2026-12-13T13:04:24.284Z",
+    "action": "screen",
+    "f": "probe-import/X03/320x480/post-file.png",
+    "title": "New Document",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# New Document\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- dialog \"Versions\":\n  - banner:\n    - heading \"Versions\" [level=2]\n    - button \"Export JSON with draft and all versions\": Export\n    - button \"Import JSON with draft and versions\": Import\n    - button \"Close versions\"\n  - region \"Saved versions\":\n    - text: Version name\n    - textbox \"Version name\":\n      - /placeholder: e.g. Approved\n    - button \"Save version\": Save\n    - alert\n    - paragraph: Save a copy of the current draft in this browser. Browser Save controls what opens on reload.\n- dialog \"Replace draft and versions?\":\n  - heading \"Replace draft and versions?\" [level=2]\n  - paragraph: “review-fixture.json” contains a draft and 2 versions. Importing replaces your current draft and all saved versions in this browser (0). Browser Save stays unchanged.\n  - alert\n  - button \"Cancel\"\n  - button \"Replace\""
+  },
+  {
+    "t": "2026-12-13T13:04:24.294Z",
+    "action": "tap",
+    "l": "getByRole('button', { name: /^replace|^confirm|^yes|^import(?! JSON)/i })",
+    "point": {
+      "x": 241.7578125,
+      "y": 334.71875,
+      "visible": true,
+      "hit": true,
+      "pointText": "Replace"
+    }
+  },
+  {
+    "t": "2026-12-13T13:04:24.678Z",
+    "action": "screen",
+    "f": "probe-import/X03/320x480/received-first.png",
+    "title": "Boardwalk 週報",
+    "view": [
+      320,
+      480,
+      0,
+      0
+    ],
+    "aria": "- main \"Markdown editor\":\n  - textbox \"Markdown draft\"\n  - text: \"# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢\"\n- navigation \"Editor tools\":\n  - button \"Open from Disk\"\n  - button \"Download\"\n  - button \"Browser Save\"\n  - button \"Versions\"\n  - button \"Reading Mode\"\n  - button \"More tools\"\n- status: Imported draft and 2 versions"
+  }
+]

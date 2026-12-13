@@ -1,0 +1,87 @@
+- main "Markdown editor":
+  - textbox "Markdown"
+  - text: "# Boardwalk 週報 進度更新 - Tide - Light - Buoy - Tide **給船長** 17:45 🚢"
+- region "Live preview":
+  - heading "Boardwalk 週報" [level=1]
+  - paragraph: 進度更新
+  - list:
+    - listitem: Tide
+    - listitem: Light
+    - listitem: Buoy
+    - listitem: Tide
+  - paragraph:
+    - strong: 給船長
+    - text: 17:45 🚢
+- navigation "Document":
+  - link "# Markdown Editor":
+    - /url: https://github.com/jbt/markdown-editor
+  - button "Open from Disk"
+  - button "Download"
+  - button "Browser Save"
+  - button "Versions"
+  - button "Reading Mode"
+  - button "Share"
+  - button "Night Mode"
+  - button "Spell Check" [pressed]
+- dialog "Versions":
+  - banner:
+    - heading "Versions" [level=2]
+    - button "Import JSON"
+    - button "Export JSON"
+    - button "Close versions"
+  - region "Saved versions":
+    - textbox "Version name"
+    - button "Save version"
+    - alert
+    - 'button "#2 編輯確認稿・西港社區電子報 # Boardwalk 週報"':
+      - text: "#2"
+      - strong: 編輯確認稿・西港社區電子報
+      - text: "# Boardwalk 週報"
+    - 'button "#1 編輯確認稿・西港社區電子報 # Harbor 港口"':
+      - text: "#1"
+      - strong: 編輯確認稿・西港社區電子報
+      - text: "# Harbor 港口"
+  - region "Compare with current draft":
+    - heading "#1 編輯確認稿・西港社區電子報 → Current draft" [level=3]
+    - button "Restore version"
+    - status: − 3 removed + 4 added
+    - button "Show all lines"
+    - region "Line comparison":
+      - text: 1 −
+      - code:
+        - text: "#"
+        - mark: Harbor 港口
+      - text: 1 +
+      - code:
+        - text: "#"
+        - mark: Boardwalk 週報
+      - text: 2 2
+      - code
+      - text: 3 +
+      - code: 進度更新
+      - text: 3 4
+      - code: "- Tide"
+      - text: 4 −
+      - code:
+        - text: "-"
+        - mark: Rope
+      - text: 5 +
+      - code:
+        - text: "-"
+        - mark: Light
+      - text: 5 6
+      - code: "- Buoy"
+      - text: ··· 8 9
+      - code: "**給船長**"
+      - text: 9 −
+      - code:
+        - text: "17:"
+        - mark: "00"
+        - text: 🚢
+      - text: 10 +
+      - code:
+        - text: "17:"
+        - mark: "45"
+        - text: 🚢
+      - text: 10 11
+      - code
