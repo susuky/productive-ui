@@ -102,8 +102,8 @@
       "plannedPerCondition": 108
     },
     "majorDataLoss": {
-      "passed": true,
-      "newMajorDataLossOrCorruptionObserved": false,
+      "passed": false,
+      "newMajorDataLossOrCorruptionObserved": true,
       "reviewedOriginalDownloads": 654,
       "evidence": [
         {
@@ -127,7 +127,9 @@
           "observation": "The desktop round trip preserved shelf strings 4 and 04, booleans, null and extraStops."
         }
       ],
-      "scope": "Original nine frozen evaluations and their 654 downloads only. Later retry evidence is reported separately in followUpRisk."
+      "scope": "Final adoption includes the original 654 frozen-review downloads and the separately recorded follow-up. The original fixed-check outcomes remain unchanged; rapid-retry corruption fails the overall no-new-data-corruption gate.",
+      "originalFrozenReviewPassed": true,
+      "followUpEvidence": "adoption-review/follow-up.json"
     }
   },
   "publicSummary": "Keep the current release. The candidate won six of nine visual comparisons against Oil UI and three of nine overall comparisons against the release, losing all three JSON notes comparisons overall. Both versions passed all 108 fixed core checks. A separate follow-up reproduced data corruption in two candidate builds when rapid retries changed a JSON field name instead of its value. Actual token and cost data were unavailable, leaving the 20% efficiency target unmet.",
@@ -186,5 +188,6 @@
     "evidence": "adoption-review/follow-up.json",
     "countedInFrozenStudy": false
   },
-  "independentOriginal": "adoption-review/decision.json"
+  "independentOriginal": "adoption-review/decision.json",
+  "followUpRiskAppliedAt": "2026-12-13T07:47:26.243278+00:00"
 }
