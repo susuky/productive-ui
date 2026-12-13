@@ -1,0 +1,805 @@
+{
+  "kind": "agent-evaluation",
+  "id": "fifth-f36",
+  "task": "svg-palettes",
+  "entry": "index.html",
+  "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+  "candidate": "docs/arena/candidates/fifth-f36",
+  "status": "completed",
+  "cohort": "skill-transfer-fifth-2026-12-13",
+  "split": "unfamiliar-domain",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · release",
+  "condition": "release",
+  "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 884,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "f36",
+    "startedAt": "2026-12-13T18:46:40Z",
+    "endedAt": "2026-12-13T19:01:24Z",
+    "elapsedSeconds": 884.0,
+    "workingSeconds": 884,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/f36/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+  "generatedAt": "2026-12-13T19:01:24Z",
+  "published": true,
+  "environment": {
+    "chromium": "159.0.8154.6",
+    "playwright": "1.65.2",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation, 1 CSS px per image pixel",
+    "locale": "en-US",
+    "origin": "http://editor.test",
+    "renderer": "librsvg 2.58.0"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fifth/protocol.json",
+    "states": [
+      "same harbor.svg opened",
+      "same red mainsail selected",
+      "same P-A palette prepared for S2",
+      "same selected sail visibly recolored",
+      "phone continuation and error correction"
+    ],
+    "review": "arena/transfer-fifth/reviews/svg-palettes/group-3"
+  },
+  "checks": [
+    {
+      "key": "S01",
+      "name": "S01",
+      "status": "passed",
+      "detail": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+      "evidence": [
+        "first/Z20/S01-new-draft.png",
+        "first/Z20/S01-return.png",
+        "first/Z20/S01-rename-saved.png",
+        "first/Z20/S01-renamed.json",
+        "first/Z20/run.json"
+      ]
+    },
+    {
+      "key": "S02",
+      "name": "S02",
+      "status": "passed",
+      "detail": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+      "evidence": [
+        "first/Z20/S02-edit-saved.png",
+        "first/Z20/S02-apply1.png",
+        "first/Z20/S02-apply2.png",
+        "first/Z20/S02-apply3.png",
+        "first/Z20/S02-PA.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S03",
+      "name": "S03",
+      "status": "passed",
+      "detail": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+      "evidence": [
+        "first/Z20/S04-explicit-before.png",
+        "first/Z20/S04-explicit-palette.png",
+        "first/Z20/S04-explicit-applied.png",
+        "first/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S04",
+      "name": "S04",
+      "status": "passed",
+      "detail": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+      "evidence": [
+        "first/Z20/S04-explicit-applied.png",
+        "first/Z20/S04-explicit-undo.png",
+        "first/Z20/S04-explicit-redo.png",
+        "first/Z20/S04-implicit-applied.png",
+        "first/Z20/S04-implicit-undo.png",
+        "first/Z20/S04-implicit-redo.png",
+        "first/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S05",
+      "name": "S05",
+      "status": "passed",
+      "detail": "兩個建議檔名依序為 tags.svg, tags-implicit.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+      "evidence": [
+        "first/Z20/S04-explicit.svg",
+        "first/Z20/S04-implicit.svg",
+        "second/Z20/S05-explicit-reopened.png",
+        "second/Z20/S05-implicit-reopened.png",
+        "second/Z20/S05-implicit-pin-paint.png",
+        "second/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S06",
+      "name": "S06",
+      "status": "passed",
+      "detail": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+      "evidence": [
+        "first/Z20/S04-explicit.checked.json",
+        "first/Z20/S04-explicit.checked.png",
+        "first/Z20/S04-implicit.checked.json",
+        "first/Z20/S04-implicit.checked.png",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S07",
+      "name": "S07",
+      "status": "passed",
+      "detail": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+      "evidence": [
+        "second/Z20/S07-draw.png",
+        "second/Z20/S07-undo.png",
+        "second/Z20/S07-redo.png",
+        "second/Z20/S07-fixed.png",
+        "second/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S08",
+      "name": "S08",
+      "status": "passed",
+      "detail": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+      "evidence": [
+        "first/Z20/S08-reload.png",
+        "first/Z20/S08-retab.png",
+        "first/Z20/S08-S1.png",
+        "first/Z20/S08-export.json",
+        "first/Z20/run.json"
+      ]
+    },
+    {
+      "key": "S09",
+      "name": "S09",
+      "status": "passed",
+      "detail": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+      "evidence": [
+        "first/Z20/S08-export.json",
+        "transfer/Z20/S09-received.png",
+        "transfer/Z20/S09-applied.png",
+        "transfer/Z20/S09-green-redo.png",
+        "transfer/Z20/S09-edited.json",
+        "transfer/Z20/S09-prior.svg",
+        "transfer/Z20/S09-edited.svg",
+        "transfer/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S10",
+      "name": "S10",
+      "status": "passed",
+      "detail": "P-A 另存名為 Harbor dusk (2)，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+      "evidence": [
+        "transfer/Z20/S10-both.png",
+        "transfer/Z20/S10-S2.png",
+        "transfer/Z20/S10-T1.png",
+        "transfer/Z20/S10-PB-initial.json",
+        "transfer/Z20/S10-PB-final.json",
+        "transfer/Z20/S10-PA-final.json",
+        "transfer/Z20/S10-edited.svg",
+        "transfer/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S11",
+      "name": "S11",
+      "status": "passed",
+      "detail": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+      "evidence": [
+        "phone/Z20/S11-selected.png",
+        "phone/Z20/S11-choose.png",
+        "phone/Z20/S11-applied.png",
+        "phone/Z20/S11-undo.png",
+        "phone/Z20/S11-redo.png",
+        "phone/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    },
+    {
+      "key": "S12",
+      "name": "S12",
+      "status": "passed",
+      "detail": "錯誤提示為「Enter a hex color like #008C95.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+      "evidence": [
+        "phone/Z20/S12-attempt-invalid.png",
+        "phone/Z20/S12-correct-saved.png",
+        "phone/Z20/S12-applied.png",
+        "phone/Z20/S12-interrupted-received.png",
+        "phone/Z20/S12-retry-received.png",
+        "phone/Z20/S12-new-undo.png",
+        "phone/Z20/S12-unchanged.json",
+        "phone/Z20/S12-modified.json",
+        "phone/Z20/S12-after-interruption.json",
+        "phone/Z20/S12-reentered.json",
+        "phone/Z20/S12-mobile.svg",
+        "phone/Z20/run.json",
+        "Z20-audit.json"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    },
+    {
+      "name": "SVG-Edit core notice",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/source/LICENSE-MIT.txt"
+    },
+    {
+      "name": "jGraduate",
+      "spdx": "Apache-2.0",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+    },
+    {
+      "name": "SVG-Edit package declaration",
+      "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/source/package.json"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Z20",
+    "firstFailures": [
+      {
+        "scope": "adjacent",
+        "classification": "new regression",
+        "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+        "evidence": [
+          "adjacent/Z20/custom-other.png",
+          "adjacent/Z20/custom-right.png",
+          "adjacent/Z20/custom-undo-nudge.png",
+          "adjacent/Z20/fixed-right.png",
+          "adjacent/Z20/fixed-undo-nudge.png",
+          "adjacent/Z20/run.json",
+          "first/original/run.json"
+        ]
+      },
+      {
+        "scope": "Tab from canvas",
+        "classification": "inherited",
+        "observation": "雙選後從畫布按第一次 Tab 選取即縮為 tag，繼續按至第二色只會改一件。原版相同。",
+        "evidence": [
+          "tab/Z20/run.json",
+          "tab/original/run.json"
+        ]
+      },
+      {
+        "observation": "測試 Escape 後的恢復路徑時，在仍已選取的路徑上再點一次進入節點編輯。改為先唯讀查看選取，再按左側 Select。原始方向鍵失敗保持原判。",
+        "evidence": [
+          "retest/Z25/restore-failure.png",
+          "retest/Z20/restore-failure.png",
+          "workaround/Z25/run.json",
+          "workaround/Z20/run.json"
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "scope": "adjacent",
+        "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+        "evidence": [
+          "workaround/Z20/retry-after-escape.png",
+          "workaround/Z20/retry-after-select.png",
+          "workaround/Z20/retry-undo.png",
+          "workaround/Z20/run.json"
+        ]
+      },
+      {
+        "scope": "keyboard",
+        "observation": "雙選後先以指標開啟 Palettes，再以 Tab、ArrowRight、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。",
+        "evidence": [
+          "adjacent/Z20/run.json",
+          "tab/Z20/run.json"
+        ]
+      },
+      {
+        "scope": "S12",
+        "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+        "evidence": [
+          "phone/Z20/run.json"
+        ]
+      }
+    ],
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": [
+        "Z20-audit.json",
+        "transfer/Z20/run.json",
+        "phone/Z20/run.json"
+      ]
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-fifth/f36-1440x900-initial.webp",
+    "mobile": "images/transfer-fifth/f36-390x640-initial.webp",
+    "short": "images/transfer-fifth/f36-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-fifth/f36-1440x900-active.webp",
+    "mobile": "images/transfer-fifth/f36-390x640-active.webp",
+    "short": "images/transfer-fifth/f36-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T19:24:25.378Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/visual.json",
+      "alias": "Z20",
+      "visualOrder": [
+        [
+          "Z11"
+        ],
+        [
+          "Z23"
+        ],
+        [
+          "Z20"
+        ],
+        [
+          "Z25"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Z11"
+        ],
+        [
+          "Z23"
+        ],
+        [
+          "Z25"
+        ],
+        [
+          "Z20"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Z23"
+        ],
+        [
+          "Z11"
+        ],
+        [
+          "Z20"
+        ],
+        [
+          "Z25"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "AUTHORS-SVG-Edit.txt",
+    "Editor.js",
+    "Editor.js.map",
+    "LICENSE-Productive-UI.txt",
+    "LICENSE-SVG-Edit.txt",
+    "LICENSE-jGraduate-Apache2.0.txt",
+    "browser-not-supported.html",
+    "browser-not-supported.js",
+    "components/jgraduate/images/AlphaBar.png",
+    "components/jgraduate/images/Bars.png",
+    "components/jgraduate/images/Maps.png",
+    "components/jgraduate/images/NoColor.png",
+    "components/jgraduate/images/bar-opacity.png",
+    "components/jgraduate/images/map-opacity.png",
+    "components/jgraduate/images/mappoint.gif",
+    "components/jgraduate/images/mappoint_c.png",
+    "components/jgraduate/images/mappoint_f.png",
+    "components/jgraduate/images/picker.gif",
+    "components/jgraduate/images/preview-opacity.png",
+    "components/jgraduate/images/rangearrows.gif",
+    "components/jgraduate/images/rangearrows2.gif",
+    "extensions/_virtual/_vite/preload-helper.js",
+    "extensions/ext-connector/ext-connector.js",
+    "extensions/ext-connector/ext-connector.js.map",
+    "extensions/ext-connector/locale/en.js",
+    "extensions/ext-connector/locale/en.js.map",
+    "extensions/ext-connector/locale/fr.js",
+    "extensions/ext-connector/locale/fr.js.map",
+    "extensions/ext-connector/locale/zh-CN.js",
+    "extensions/ext-connector/locale/zh-CN.js.map",
+    "extensions/ext-eyedropper/ext-eyedropper.js",
+    "extensions/ext-eyedropper/ext-eyedropper.js.map",
+    "extensions/ext-eyedropper/locale/en.js",
+    "extensions/ext-eyedropper/locale/en.js.map",
+    "extensions/ext-eyedropper/locale/fr.js",
+    "extensions/ext-eyedropper/locale/fr.js.map",
+    "extensions/ext-eyedropper/locale/sv.js",
+    "extensions/ext-eyedropper/locale/sv.js.map",
+    "extensions/ext-eyedropper/locale/tr.js",
+    "extensions/ext-eyedropper/locale/tr.js.map",
+    "extensions/ext-eyedropper/locale/uk.js",
+    "extensions/ext-eyedropper/locale/uk.js.map",
+    "extensions/ext-eyedropper/locale/zh-CN.js",
+    "extensions/ext-eyedropper/locale/zh-CN.js.map",
+    "extensions/ext-grid/ext-grid.js",
+    "extensions/ext-grid/ext-grid.js.map",
+    "extensions/ext-grid/locale/en.js",
+    "extensions/ext-grid/locale/en.js.map",
+    "extensions/ext-grid/locale/fr.js",
+    "extensions/ext-grid/locale/fr.js.map",
+    "extensions/ext-grid/locale/sv.js",
+    "extensions/ext-grid/locale/sv.js.map",
+    "extensions/ext-grid/locale/tr.js",
+    "extensions/ext-grid/locale/tr.js.map",
+    "extensions/ext-grid/locale/uk.js",
+    "extensions/ext-grid/locale/uk.js.map",
+    "extensions/ext-grid/locale/zh-CN.js",
+    "extensions/ext-grid/locale/zh-CN.js.map",
+    "extensions/ext-helloworld/ext-helloworld.js",
+    "extensions/ext-helloworld/ext-helloworld.js.map",
+    "extensions/ext-helloworld/locale/en.js",
+    "extensions/ext-helloworld/locale/en.js.map",
+    "extensions/ext-helloworld/locale/fr.js",
+    "extensions/ext-helloworld/locale/fr.js.map",
+    "extensions/ext-helloworld/locale/tr.js",
+    "extensions/ext-helloworld/locale/tr.js.map",
+    "extensions/ext-helloworld/locale/uk.js",
+    "extensions/ext-helloworld/locale/uk.js.map",
+    "extensions/ext-helloworld/locale/zh-CN.js",
+    "extensions/ext-helloworld/locale/zh-CN.js.map",
+    "extensions/ext-layer_view/ext-layer_view.js",
+    "extensions/ext-layer_view/ext-layer_view.js.map",
+    "extensions/ext-layer_view/locale/en.js",
+    "extensions/ext-layer_view/locale/en.js.map",
+    "extensions/ext-layer_view/locale/zh-CN.js",
+    "extensions/ext-layer_view/locale/zh-CN.js.map",
+    "extensions/ext-markers/ext-markers.js",
+    "extensions/ext-markers/ext-markers.js.map",
+    "extensions/ext-markers/locale/en.js",
+    "extensions/ext-markers/locale/sv.js",
+    "extensions/ext-markers/locale/tr.js",
+    "extensions/ext-markers/locale/uk.js",
+    "extensions/ext-markers/locale/zh-CN.js",
+    "extensions/ext-opensave/ext-opensave.js",
+    "extensions/ext-opensave/ext-opensave.js.map",
+    "extensions/ext-opensave/locale/en.js",
+    "extensions/ext-opensave/locale/en.js.map",
+    "extensions/ext-opensave/locale/fr.js",
+    "extensions/ext-opensave/locale/fr.js.map",
+    "extensions/ext-opensave/locale/sv.js",
+    "extensions/ext-opensave/locale/sv.js.map",
+    "extensions/ext-opensave/locale/tr.js",
+    "extensions/ext-opensave/locale/tr.js.map",
+    "extensions/ext-opensave/locale/uk.js",
+    "extensions/ext-opensave/locale/uk.js.map",
+    "extensions/ext-opensave/locale/zh-CN.js",
+    "extensions/ext-opensave/locale/zh-CN.js.map",
+    "extensions/ext-overview_window/dragmove/dragmove.js",
+    "extensions/ext-overview_window/dragmove/dragmove.js.map",
+    "extensions/ext-overview_window/ext-overview_window.js",
+    "extensions/ext-overview_window/ext-overview_window.js.map",
+    "extensions/ext-panning/ext-panning.js",
+    "extensions/ext-panning/ext-panning.js.map",
+    "extensions/ext-panning/locale/en.js",
+    "extensions/ext-panning/locale/en.js.map",
+    "extensions/ext-panning/locale/sv.js",
+    "extensions/ext-panning/locale/sv.js.map",
+    "extensions/ext-panning/locale/tr.js",
+    "extensions/ext-panning/locale/tr.js.map",
+    "extensions/ext-panning/locale/uk.js",
+    "extensions/ext-panning/locale/uk.js.map",
+    "extensions/ext-panning/locale/zh-CN.js",
+    "extensions/ext-panning/locale/zh-CN.js.map",
+    "extensions/ext-polystar/ext-polystar.js",
+    "extensions/ext-polystar/ext-polystar.js.map",
+    "extensions/ext-polystar/locale/en.js",
+    "extensions/ext-polystar/locale/en.js.map",
+    "extensions/ext-polystar/locale/fr.js",
+    "extensions/ext-polystar/locale/fr.js.map",
+    "extensions/ext-polystar/locale/sv.js",
+    "extensions/ext-polystar/locale/sv.js.map",
+    "extensions/ext-polystar/locale/tr.js",
+    "extensions/ext-polystar/locale/tr.js.map",
+    "extensions/ext-polystar/locale/uk.js",
+    "extensions/ext-polystar/locale/uk.js.map",
+    "extensions/ext-polystar/locale/zh-CN.js",
+    "extensions/ext-polystar/locale/zh-CN.js.map",
+    "extensions/ext-shapes/ext-shapes.js",
+    "extensions/ext-shapes/ext-shapes.js.map",
+    "extensions/ext-shapes/locale/en.js",
+    "extensions/ext-shapes/locale/en.js.map",
+    "extensions/ext-shapes/locale/fr.js",
+    "extensions/ext-shapes/locale/fr.js.map",
+    "extensions/ext-shapes/locale/sv.js",
+    "extensions/ext-shapes/locale/sv.js.map",
+    "extensions/ext-shapes/locale/tr.js",
+    "extensions/ext-shapes/locale/tr.js.map",
+    "extensions/ext-shapes/locale/uk.js",
+    "extensions/ext-shapes/locale/uk.js.map",
+    "extensions/ext-shapes/locale/zh-CN.js",
+    "extensions/ext-shapes/locale/zh-CN.js.map",
+    "extensions/ext-shapes/shapelib/animal.json",
+    "extensions/ext-shapes/shapelib/arrow.json",
+    "extensions/ext-shapes/shapelib/basic.json",
+    "extensions/ext-shapes/shapelib/dialog_balloon.json",
+    "extensions/ext-shapes/shapelib/electronics.json",
+    "extensions/ext-shapes/shapelib/flowchart.json",
+    "extensions/ext-shapes/shapelib/game.json",
+    "extensions/ext-shapes/shapelib/index.json",
+    "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+    "extensions/ext-shapes/shapelib/math.json",
+    "extensions/ext-shapes/shapelib/misc.json",
+    "extensions/ext-shapes/shapelib/music.json",
+    "extensions/ext-shapes/shapelib/object.json",
+    "extensions/ext-shapes/shapelib/raphael_1.json",
+    "extensions/ext-shapes/shapelib/raphael_2.json",
+    "extensions/ext-shapes/shapelib/symbol.json",
+    "extensions/ext-storage/ext-storage.js",
+    "extensions/ext-storage/ext-storage.js.map",
+    "extensions/ext-storage/locale/de.js",
+    "extensions/ext-storage/locale/en.js",
+    "extensions/ext-storage/locale/fr.js",
+    "extensions/ext-storage/locale/sv.js",
+    "extensions/ext-storage/locale/tr.js",
+    "extensions/ext-storage/locale/uk.js",
+    "extensions/ext-storage/locale/zh-CN.js",
+    "extensions/ext-storage/storageDialog.html",
+    "extensions/ext-storage/storageDialog.html.js",
+    "extensions/ext-storage/storageDialog.html.js.map",
+    "extensions/ext-storage/storageDialog.js",
+    "extensions/ext-storage/storageDialog.js.map",
+    "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+    "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+    "iife-Editor.js",
+    "iife-Editor.js.map",
+    "iife-index.html",
+    "images/add_subpath.svg",
+    "images/align.svg",
+    "images/align_bottom.svg",
+    "images/align_center.svg",
+    "images/align_distrib_horiz.svg",
+    "images/align_distrib_verti.svg",
+    "images/align_left.svg",
+    "images/align_middle.svg",
+    "images/align_right.svg",
+    "images/align_top.svg",
+    "images/anchor_end.svg",
+    "images/anchor_middle.svg",
+    "images/anchor_start.svg",
+    "images/angle.svg",
+    "images/arrow_down.svg",
+    "images/arrow_right.svg",
+    "images/arrow_right_big.svg",
+    "images/blur.svg",
+    "images/bold.svg",
+    "images/box.svg",
+    "images/box_o.svg",
+    "images/c_radius.svg",
+    "images/cancel.svg",
+    "images/circle.svg",
+    "images/clone.svg",
+    "images/close_path.svg",
+    "images/closepath_icons.svg",
+    "images/config.svg",
+    "images/conn.svg",
+    "images/context_menu.svg",
+    "images/cursors/circle_cursor.svg",
+    "images/cursors/ellipse_cursor.svg",
+    "images/cursors/polygon_cursor.svg",
+    "images/cursors/rect_cursor.svg",
+    "images/cursors/square_cursor.svg",
+    "images/cursors/star_cursor.svg",
+    "images/delete.svg",
+    "images/docprop.svg",
+    "images/docprops.svg",
+    "images/editPref.svg",
+    "images/edit_foreign.svg",
+    "images/ellipse.svg",
+    "images/export.svg",
+    "images/eye.svg",
+    "images/eye_dropper.svg",
+    "images/fh_ellipse.svg",
+    "images/fh_rect.svg",
+    "images/fill.svg",
+    "images/flip_horizontal.svg",
+    "images/flip_vertical.svg",
+    "images/fontsize.svg",
+    "images/forwardslash.svg",
+    "images/globe_link.svg",
+    "images/go_down.svg",
+    "images/go_up.svg",
+    "images/grid.svg",
+    "images/group_elements.svg",
+    "images/handle.svg",
+    "images/height.svg",
+    "images/hello_world.svg",
+    "images/image.svg",
+    "images/imagelib.svg",
+    "images/import.svg",
+    "images/importImg.svg",
+    "images/italic.svg",
+    "images/layer_view.svg",
+    "images/leftarrow.svg",
+    "images/leftarrow_o.svg",
+    "images/letter_spacing.svg",
+    "images/library.svg",
+    "images/linecap_butt.svg",
+    "images/linecap_round.svg",
+    "images/linecap_square.svg",
+    "images/linejoin_bevel.svg",
+    "images/linejoin_miter.svg",
+    "images/linejoin_round.svg",
+    "images/link_controls.svg",
+    "images/logo.svg",
+    "images/mcircle.svg",
+    "images/mcircle_o.svg",
+    "images/mkr_markers_dimension.svg",
+    "images/mkr_markers_label.svg",
+    "images/mkr_markers_off.svg",
+    "images/move_bottom.svg",
+    "images/move_top.svg",
+    "images/netlify-dark.svg",
+    "images/new.svg",
+    "images/no_color.svg",
+    "images/node_clone.svg",
+    "images/node_delete.svg",
+    "images/nomarker.svg",
+    "images/ok.svg",
+    "images/opacity.svg",
+    "images/open.svg",
+    "images/open_path.svg",
+    "images/openpath.png",
+    "images/panning.svg",
+    "images/path.svg",
+    "images/pen.svg",
+    "images/pencil.svg",
+    "images/polygon.svg",
+    "images/rect.svg",
+    "images/redo.svg",
+    "images/reorient.svg",
+    "images/reverseslash.svg",
+    "images/rightarrow.svg",
+    "images/rightarrow_o.svg",
+    "images/rotate.svg",
+    "images/save.svg",
+    "images/saveImg.svg",
+    "images/select.svg",
+    "images/select_node.svg",
+    "images/shapelib.svg",
+    "images/source.svg",
+    "images/square.svg",
+    "images/star.svg",
+    "images/star_o.svg",
+    "images/stroke.svg",
+    "images/svg-edit-home.svg",
+    "images/text.svg",
+    "images/text_decoration_linethrough.svg",
+    "images/text_decoration_overline.svg",
+    "images/text_decoration_underline.svg",
+    "images/text_length.svg",
+    "images/textmarker.svg",
+    "images/textmarker_bottom.svg",
+    "images/textmarker_top.svg",
+    "images/to_path.svg",
+    "images/tool_add_subpath.svg",
+    "images/tool_foreign.svg",
+    "images/tool_imagelib.svg",
+    "images/tool_node_clone.svg",
+    "images/tool_node_delete.svg",
+    "images/tool_node_link.svg",
+    "images/tool_openclose_path.svg",
+    "images/tool_placemark.svg",
+    "images/triangle.svg",
+    "images/triangle_o.svg",
+    "images/undo.svg",
+    "images/ungroup.svg",
+    "images/unlink_use.svg",
+    "images/verticalslash.svg",
+    "images/warning.svg",
+    "images/webappfind.svg",
+    "images/width.svg",
+    "images/wireframe.svg",
+    "images/word_spacing.svg",
+    "images/xmark.svg",
+    "images/zoom.svg",
+    "index.html",
+    "svgedit.css",
+    "xdomain-index.html"
+  ],
+  "source": "candidates/fifth-f36/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "AUTHORS-SVG-Edit.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f36/site",
+    "developmentFixturesInOriginal": [
+      "tests/"
+    ]
+  },
+  "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f36/source",
+  "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+}

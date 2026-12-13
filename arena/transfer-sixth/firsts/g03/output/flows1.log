@@ -1,0 +1,69 @@
+viewport {
+  width: 1440,
+  height: 900,
+  client: 1440,
+  scroll: 1440,
+  mode: 'split',
+  body: 1440
+}
+{
+  node: 'records',
+  note: '',
+  incoming: 'Check\ncheck_east\nCheck\ncheck_west',
+  outgoing: 'Publish\npublish',
+  engine: 'dot',
+  source: 'digraph review {\n' +
+    '  graph [rankdir=LR, bgcolor="#f7f8fb"];\n' +
+    '  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];\n' +
+    '  intake [label="Intake"];\n' +
+    '  check_east [label="Check"];\n' +
+    '  check_west [label="Check"];\n' +
+    '  records [label="Records"];\n' +
+    '  publish [label="Publish"];\n' +
+    '  intake -> check_east;\n' +
+    '  intake -> check_west;\n' +
+    '  check_east -> records;\n' +
+    '  check_west -> records;\n' +
+    '  records -> publish;\n' +
+    '}\n'
+}
+PASS duplicate nodes, multiline notes, incoming and outgoing, keyboard and neighbor navigation
+copy Copy link
+link length 617
+PASS compressed DOT, JSON file, reload
+viewport {
+  width: 390,
+  height: 640,
+  client: 390,
+  scroll: 390,
+  mode: 'diagram',
+  body: 390
+}
+viewport {
+  width: 1440,
+  height: 900,
+  client: 1440,
+  scroll: 1440,
+  mode: 'split',
+  body: 1440
+}
+PASS 390 touch, link/file reopen, note edit, DOT roundtrip, engine switch, share, original example, desktop reopen
+viewport {
+  width: 320,
+  height: 480,
+  client: 320,
+  scroll: 320,
+  mode: 'diagram',
+  body: 320
+}
+viewport {
+  width: 1440,
+  height: 900,
+  client: 1440,
+  scroll: 1440,
+  mode: 'split',
+  body: 1440
+}
+PASS 320 touch, link/file reopen, note edit, DOT roundtrip, engine switch, share, original example, desktop reopen
+PASS, no external requests and no uncaught browser errors.
+{ outside: [], errors: [] }

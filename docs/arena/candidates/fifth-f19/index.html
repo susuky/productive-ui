@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122642">
+<title>Gapline • Clearance calculator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23245ef6'/%3E%3Cpath stroke='white' stroke-width='3' d='M7 18V8h14M25 14v10H11M11 16h10'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<div class="container toolbar">
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path stroke="white" stroke-width="3" d="M7 18V8h14M25 14v10H11M11 16h10"/></svg>Gapline</div>
+<div class="group desktop">
+<button data-act="new" data-clean><i data-icon="new"></i>New</button>
+<button data-act="open" data-clean><i data-icon="open"></i>Open</button>
+<button data-act="import" data-clean><i data-icon="in"></i>Import JSON</button>
+</div>
+<div class="group mobile">
+<button data-act="files" aria-label="Files" title="Files"><i data-icon="open"></i><span>Files</span></button>
+</div>
+<div class="group end">
+<button data-act="export" class="outlined" data-valid aria-label="Export"><i data-icon="out"></i><span>Export</span></button>
+<button data-act="save" class="primary" data-valid><i data-icon="save"></i>Save<span class="wide"> version</span></button>
+</div>
+<input id="file" type="file" accept=".json,application/json" hidden>
+</div>
+</header>
+<main class="container">
+<section class="heading">
+<div class="project">
+<button id="title" data-act="rename" data-clean title="Edit assembly name and ID"><h1 id="name"></h1><i data-icon="pencil"></i></button>
+<div class="subhead"><span id="ident"></span><span id="saved"></span></div>
+</div>
+<button data-act="compare" class="outlined" data-valid><i data-icon="compare"></i>Compare</button>
+</section>
+<section id="result" class="gauge" aria-label="Gap analysis"></section>
+<div id="compact" hidden></div>
+<section class="workspace">
+<div class="paper editor">
+<div class="sectionHead"><h2>Dimensions</h2><span id="count"></span><div class="group end">
+<button class="icon" data-act="undo" aria-label="Undo" title="Undo (Ctrl Z)"><i data-icon="undo"></i></button>
+<button class="icon" data-act="redo" aria-label="Redo" title="Redo (Ctrl Shift Z)"><i data-icon="redo"></i></button>
+<button class="light add" data-act="add" data-clean aria-label="Add dimension"><i data-icon="plus"></i>Add<span class="wide"> dimension</span></button></div></div>
+<div id="notice" role="alert" hidden></div>
+<div class="cols labels" aria-hidden="true"><span>Sign</span><span>Part name</span><span>Nominal</span><span>Lower</span><span>Upper</span><span>Unit</span></div>
+<div id="rows"></div>
+</div>
+<aside class="paper">
+<div class="sectionHead"><h2>Range contributors</h2><button class="icon end" data-act="info" aria-label="How the gap is calculated" title="How the gap is calculated"><i data-icon="info"></i></button></div>
+<div id="drivers"></div>
+</aside>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

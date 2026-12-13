@@ -69120,6 +69120,23470 @@ window.ARENA_RESULTS = [
   },
   {
     "kind": "agent-evaluation",
+    "id": "fifth-f01",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f01",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 875,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f01",
+      "startedAt": "2026-12-13T14:56:12Z",
+      "endedAt": "2026-12-13T15:10:47Z",
+      "elapsedSeconds": 875.0,
+      "workingSeconds": 875,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f01/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T15:10:47Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "modelSource": "parent spawn_agent configuration",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "interactions": "file://，桌面 C06 至 C11 以鍵盤 Tab、Enter 和輸入鍵，手機以 tap 啟動可見控制項、點入欄位再以 fill 輸入文字，原生檔案選擇器使用實際檔案。未模擬虛擬鍵盤遮擋。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-1"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "Assemblies → New assembly → Create 直接開首件 Add dimension，再新增第二個，方向選 Subtract。狀態為 May touch。首件名義 10.000 mm。兩件合計名義 0.000、下限 0.000、上限 0.009 mm，可剛好接觸。",
+        "evidence": [
+          "original-Z06/Z06/1440-blank/run.json",
+          "original-Z06/Z06/1440-blank/C01-pilot.png",
+          "original-Z06/Z06/1440-blank/C01-contact.png",
+          "original-Z06/Z06/1440-blank/touch-actual.csv",
+          "original-Z06/Z06/1440-blank/touch-actual.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "Import 選檔後在 Gap range 左右讀極限，圖下讀 Nominal，Contributors 顯示長套筒全名。j-17 共五件，名義 0.075、最低 −0.049、最高 0.134 mm，跨度 0.183 mm。同時存在干涉和正間隙組合。",
+        "evidence": [
+          "original-Z06/Z06/1440-values/run.json",
+          "original-Z06/Z06/1440-values/C02-base.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "s-1 方向選 Subtract，按 Undo，再匯入 offset。扣去 Preload shim 後名義 −0.025、最小 −0.153、最大 0.030 mm。Undo 回原件。offset 名義 0.000，極限 −0.070…−0.030 mm，所有合法組合均干涉。",
+        "evidence": [
+          "original-Z06/Z06/1440-values/run.json",
+          "original-Z06/Z06/1440-values/C03-negative.png",
+          "original-Z06/Z06/1440-values/C03-undo.png",
+          "original-Z06/Z06/1440-values/C03-offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "改寫 br-2 的 Lower、Upper，Actual limits 變為 14.695…14.710，Frame depth 39.1% 排第一。初始貢獻 br-2、cs-1、w-31、w-32、s-1 依序為 70、50、35、20、8 µm。將 br-2 偏差改為 −0.005、+0.010 mm 後降至 15 µm，首要改善改為 cs-1 的 50 µm。間隙名義 0.075、最小 −0.004、最大 0.124 mm。",
+        "evidence": [
+          "original-Z06/Z06/1440-values/run.json",
+          "original-Z06/Z06/1440-values/C02-base.png",
+          "original-Z06/Z06/1440-values/C04-tight.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "第 4 行 Unit 變動同步更新 Actual limits，0.247…0.267 mm 換回 247…267 µm。兩筆同名件在名稱下方各附 ID。w-32 變成 0.255、−0.008、+0.012 mm，回轉 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次間隙名義 0.075、極限 −0.049…0.134 mm。",
+        "evidence": [
+          "original-Z06/Z06/1440-values/run.json",
+          "original-Z06/Z06/1440-values/C05-mm.png",
+          "original-Z06/Z06/1440-values/C05-um.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "Save version → Original，直接修第 4 行、離欄、Undo。重改後 Compare → Original 旁的 Compare，展開 1 changed part 核對 w-32。關閉再 Undo、Redo，存 Revised。放棄後回到 255 µm 和原間隙。190 µm 版本的名義、最低、最高為 0.140、0.016、0.199 mm，各增 0.065，跨度仍是 0.183。Undo 回 0.075、−0.049、0.134，Redo 回新版，w-31 維持 220 µm。",
+        "evidence": [
+          "original-Z06/Z06/1440-revision/run.json",
+          "original-Z06/Z06/1440-revision/C06-original.png",
+          "original-Z06/Z06/1440-revision/C06-cancel-focused.png",
+          "original-Z06/Z06/1440-revision/C06-cancel.png",
+          "original-Z06/Z06/1440-revision/C06-commit.png",
+          "original-Z06/Z06/1440-revision/C06-comparison.png",
+          "original-Z06/Z06/1440-revision/C06-undo.png",
+          "original-Z06/Z06/1440-revision/C06-redo.png",
+          "original-Z06/Z06/1440-revision/C06-save.png",
+          "original-Z06/Z06/1440-revision/C06-delta.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "Add dimension 表單一次提交試件，列尾 More actions → Remove 移除兩次，Undo 還原原墊圈。正向 Trial spacer 60、−3、+4 µm 加入後六件，名義 0.135、極限 0.008…0.198 mm。移除回五件。刪 w-32 後四件，名義 0.330、極限 0.218…0.381。復原後實際下載圖面與原件相同，順序 cs-1、br-2、w-31、w-32、s-1，名義 0.075、極限 −0.049…0.134。",
+        "evidence": [
+          "original-Z06/Z06/1440-trial/run.json",
+          "original-Z06/Z06/1440-trial/C07-add.png",
+          "original-Z06/Z06/1440-trial/C07-remove.png",
+          "original-Z06/Z06/1440-trial/C07-delete.png",
+          "original-Z06/Z06/1440-trial/C07-undo.png",
+          "original-Z06/Z06/1440-trial/restored.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "匯入失敗訊息在間隙上方，原件仍在。手動錯值顯示 Draft saved，間隙停止計算，錯誤列提示 Escape 或 Undo 可退回。invalid.json 的下偏差 +0.040 高於 −0.005。原件未被覆蓋。手動將 cs-1 下偏差改成 +0.040，超過 +0.020，再改回 −0.030。間隙恢復名義 0.075、極限 −0.049…0.134 mm，下載圖面與原件相同。",
+        "evidence": [
+          "original-Z06/Z06/1440-invalid/run.json",
+          "original-Z06/Z06/1440-invalid/C08-invalid.png",
+          "original-Z06/Z06/1440-invalid/C08-still.png",
+          "original-Z06/Z06/1440-invalid/C08-bad-deviation.png",
+          "original-Z06/Z06/1440-invalid/C08-restored.png",
+          "original-Z06/Z06/1440-invalid/corrected.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "重開顯示新版。Assemblies → 2 versions 看到 Revised、Original 及兩者極限，選 Revised 的 Restore。同一瀏覽器關頁後重開，確認 w-32 為 190 µm，間隙名義 0.140、最低 0.016、最高 0.199 mm。",
+        "evidence": [
+          "original-Z06/Z06/1440-revision/run.json",
+          "original-Z06/Z06/1440-revision/C09-reopen.png",
+          "original-Z06/Z06/1440-revision/C09-list.png",
+          "original-Z06/Z06/1440-revision/C09-confirm.png",
+          "original-Z06/Z06/1440-revision/C09-versions.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "Export → Spreadsheet CSV。UTF-8 CSV 五列各含 j-17、原始 ID、名稱、方向、單位、偏差、跨度及 0.140、0.016、0.199 mm 三值。滑軌, \"東側\" 和兩筆墊圈, \"A\" 的逗號與引號均正確分欄。首次與接收端復原後的 CSV 各自通過。",
+        "evidence": [
+          "original-Z06/Z06/1440-revision/run.json",
+          "original-Z06/Z06/1440-revision/sent.csv",
+          "original-Z06/Z06/1440-revision/sent.txt",
+          "original-Z06/Z06/1440-revision/after-undo.csv",
+          "original-Z06/Z06/1440-revision/after-undo.txt",
+          "original-Z06/Z06/390-revision/run.json",
+          "original-Z06/Z06/390-revision/sent.csv",
+          "original-Z06/Z06/390-revision/sent.txt",
+          "original-Z06/Z06/390-revision/after-undo.csv",
+          "original-Z06/Z06/390-revision/after-undo.txt",
+          "original-Z06/Z06/320-revision/run.json",
+          "original-Z06/Z06/320-revision/sent.csv",
+          "original-Z06/Z06/320-revision/sent.txt",
+          "original-Z06/Z06/320-revision/after-undo.csv",
+          "original-Z06/Z06/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "Export → Assembly JSON。固定題採一般圖面 JSON。新 context 匯入後核對五件順序、ID、單位與全數值，將 w-32 190 改為 255 µm，套用後名義 0.075、極限 −0.049…0.134，再 Undo 回 190，名義 0.140、極限 0.016…0.199。重下 JSON 和 CSV，另存 Reopened 再關頁重開仍是新版。兩次 JSON 都通過。",
+        "evidence": [
+          "original-Z06/Z06/1440-revision/run.json",
+          "original-Z06/Z06/1440-revision/C11-fresh.png",
+          "original-Z06/Z06/1440-revision/C11-received.png",
+          "original-Z06/Z06/1440-revision/C11-commit.png",
+          "original-Z06/Z06/1440-revision/C11-undo.png",
+          "original-Z06/Z06/1440-revision/C11-save.png",
+          "original-Z06/Z06/1440-revision/C11-reload.png",
+          "original-Z06/Z06/1440-revision/sent.json",
+          "original-Z06/Z06/1440-revision/sent.txt",
+          "original-Z06/Z06/1440-revision/after-undo.json",
+          "original-Z06/Z06/1440-revision/after-undo.txt",
+          "original-Z06/Z06/390-revision/run.json",
+          "original-Z06/Z06/390-revision/C11-fresh.png",
+          "original-Z06/Z06/390-revision/C11-received.png",
+          "original-Z06/Z06/390-revision/C11-commit.png",
+          "original-Z06/Z06/390-revision/C11-undo.png",
+          "original-Z06/Z06/390-revision/C11-save.png",
+          "original-Z06/Z06/390-revision/C11-reload.png",
+          "original-Z06/Z06/390-revision/sent.json",
+          "original-Z06/Z06/390-revision/sent.txt",
+          "original-Z06/Z06/390-revision/after-undo.json",
+          "original-Z06/Z06/390-revision/after-undo.txt",
+          "original-Z06/Z06/320-revision/run.json",
+          "original-Z06/Z06/320-revision/C11-fresh.png",
+          "original-Z06/Z06/320-revision/C11-received.png",
+          "original-Z06/Z06/320-revision/C11-commit.png",
+          "original-Z06/Z06/320-revision/C11-undo.png",
+          "original-Z06/Z06/320-revision/C11-save.png",
+          "original-Z06/Z06/320-revision/C11-reload.png",
+          "original-Z06/Z06/320-revision/sent.json",
+          "original-Z06/Z06/320-revision/sent.txt",
+          "original-Z06/Z06/320-revision/after-undo.json",
+          "original-Z06/Z06/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "手機直接按 Import。長套筒全名在 Contributors 摺疊列仍可讀。操作列有綠底和左側直線，兩個墊圈 ID 都保留。320 將異常狀態、單位折行，另展開 1 changed part 可核對 w-32。桌面用鍵盤操作 C06，兩手機用觸控。均由原件 0.075、−0.049、0.134 改成 0.140、0.016、0.199 mm，完成比較、復原、重做與保存。三尺寸 w-32 欄位焦點持續可見，未見整頁橫向捲動。",
+        "evidence": [
+          "original-Z06/Z06/1440-revision/run.json",
+          "original-Z06/Z06/1440-revision/C06-commit-focused.png",
+          "original-Z06/Z06/1440-revision/C06-comparison.png",
+          "original-Z06/Z06/1440-revision/C06-undo.png",
+          "original-Z06/Z06/1440-revision/C06-save.png",
+          "original-Z06/Z06/390-revision/run.json",
+          "original-Z06/Z06/390-revision/C06-commit-focused.png",
+          "original-Z06/Z06/390-revision/C06-comparison.png",
+          "original-Z06/Z06/390-revision/C06-undo.png",
+          "original-Z06/Z06/390-revision/C06-save.png",
+          "original-Z06/Z06/320-revision/run.json",
+          "original-Z06/Z06/320-revision/C06-commit-focused.png",
+          "original-Z06/Z06/320-revision/C06-comparison.png",
+          "original-Z06/Z06/320-revision/C06-undo.png",
+          "original-Z06/Z06/320-revision/C06-save.png",
+          "continuation/Z06/compare-bottom.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z06",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "original-Z06/Z06/1440-trial/restored.json",
+          "original-Z06/Z06/1440-invalid/corrected.json",
+          "original-Z06/Z06/1440-revision/after-undo.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": {
+        "includedInC10C11": false,
+        "observation": "另下載 Assembly with versions，新環境的 Compare 有兩版及其極限，點 Original 的 Compare 見三個 +0.065，Restore 後再 Undo 回到 190。",
+        "download": "continuation/Z06/j-17.versions.json",
+        "evidence": [
+          "continuation/Z06/run.json",
+          "continuation/Z06/export-options.png",
+          "continuation/Z06/loaded.png",
+          "continuation/Z06/versions.png",
+          "continuation/Z06/versions.json",
+          "history/Z06/run.json",
+          "history/Z06/versus-original.png",
+          "history/Z06/restored.png",
+          "history/Z06/undo.png"
+        ]
+      },
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f01-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f01-390x640-initial.webp",
+      "short": "images/transfer-fifth/f01-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f01-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f01-390x640-active.webp",
+      "short": "images/transfer-fifth/f01-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:19:45.355107+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/visual.json",
+        "alias": "Z06",
+        "visualOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ],
+          [
+            "Z06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "index.html",
+      "offline.js"
+    ],
+    "source": "candidates/fifth-f01/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f01/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f01/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f02",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f02",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 841,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f02",
+      "startedAt": "2026-12-13T14:56:23Z",
+      "endedAt": "2026-12-13T15:10:24Z",
+      "elapsedSeconds": 841.0,
+      "workingSeconds": 841,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f02/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T15:10:24Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "chromium": "159.0.8154.6",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "entry": "file://，M01 原版移轉另用同源 http://meter.test/index.html 本機靜態攔截",
+      "mobileInputs": "Playwright tap、一般自動捲動、選單 selectOption、欄位 fill。補測以 Chromium touchStart/Move/End 慢滑。未模擬螢幕鍵盤、系統日期挑選器。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-1"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "同源升級保留 4 表 14 筆、空表 P-5，n5 為 435.485，兩行為「照片, \"北門\"」及「已核」。新環境 H1 House 7 筆最新 8528.320，G1 Garden studio 3 筆最新 254.711。",
+        "evidence": [
+          "first/Z08/1440/M01-original.png",
+          "first/Z08/1440/M01-baseline-pending.png",
+          "first/Z08/1440/M01-baseline-cancel.png",
+          "first/Z08/1440/M01-baseline-saved.png",
+          "first/Z08/1440/M01-baseline-undo.png",
+          "first/Z08/1440/M01-baseline-final.png",
+          "first/Z08/1440/M01-upgraded.png",
+          "first/Z08/1440/M01-upgrade-n5.png",
+          "first/Z08/1440/M01-house.png",
+          "first/Z08/1440/M01-studio.png",
+          "first/Z08/1440/M01-baseline-cancel.json",
+          "first/Z08/1440/M01-baseline-saved.json",
+          "first/Z08/1440/M01-baseline-undo.json",
+          "first/Z08/1440/M01-baseline-final.json",
+          "first/Z08/1440/M01-upgraded.json",
+          "first/Z08/1440/M01-clean-sample.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M01-original.png",
+          "first/Z08/390/M01-baseline-pending.png",
+          "first/Z08/390/M01-baseline-cancel.png",
+          "first/Z08/390/M01-baseline-saved.png",
+          "first/Z08/390/M01-baseline-undo.png",
+          "first/Z08/390/M01-baseline-final.png",
+          "first/Z08/390/M01-upgraded.png",
+          "first/Z08/390/M01-upgrade-n5.png",
+          "first/Z08/390/M01-house.png",
+          "first/Z08/390/M01-studio.png",
+          "first/Z08/390/M01-baseline-cancel.json",
+          "first/Z08/390/M01-baseline-saved.json",
+          "first/Z08/390/M01-baseline-undo.json",
+          "first/Z08/390/M01-baseline-final.json",
+          "first/Z08/390/M01-upgraded.json",
+          "first/Z08/390/M01-clean-sample.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M01-original.png",
+          "first/Z08/320/M01-baseline-pending.png",
+          "first/Z08/320/M01-baseline-cancel.png",
+          "first/Z08/320/M01-baseline-saved.png",
+          "first/Z08/320/M01-baseline-undo.png",
+          "first/Z08/320/M01-baseline-final.png",
+          "first/Z08/320/M01-upgraded.png",
+          "first/Z08/320/M01-upgrade-n5.png",
+          "first/Z08/320/M01-house.png",
+          "first/Z08/320/M01-studio.png",
+          "first/Z08/320/M01-baseline-cancel.json",
+          "first/Z08/320/M01-baseline-saved.json",
+          "first/Z08/320/M01-baseline-undo.json",
+          "first/Z08/320/M01-baseline-final.json",
+          "first/Z08/320/M01-upgraded.json",
+          "first/Z08/320/M01-clean-sample.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "Courtyard, \"北\" 由 ID 分表，N-7 9 筆、N-8 3 筆，最新在上。N-7 6/2 至 6/4 為 48 h 20.000 kWh。N-8 前兩段為 0.625、0.000。L-4 兩筆 0.000、0.001，P-5 空白。有資料的各表首筆均無前段。",
+        "evidence": [
+          "first/Z08/1440/M02-prompt.png",
+          "first/Z08/1440/M02-N7.png",
+          "first/Z08/1440/M02-N-8.png",
+          "first/Z08/1440/M02-L-4.png",
+          "first/Z08/1440/M02-P-5.png",
+          "first/Z08/1440/M02-N-7.png",
+          "first/Z08/1440/M02-source.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M02-prompt.png",
+          "first/Z08/390/M02-N7.png",
+          "first/Z08/390/M02-N-8.png",
+          "first/Z08/390/M02-L-4.png",
+          "first/Z08/390/M02-P-5.png",
+          "first/Z08/390/M02-N-7.png",
+          "first/Z08/390/M02-source.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M02-prompt.png",
+          "first/Z08/320/M02-N7.png",
+          "first/Z08/320/M02-N-8.png",
+          "first/Z08/320/M02-L-4.png",
+          "first/Z08/320/M02-P-5.png",
+          "first/Z08/320/M02-N-7.png",
+          "first/Z08/320/M02-source.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 → 18:00 的 403.485（Check photo）→ 6/6 18:00 的 445.985。中間 n5 待查，原始變化為 12 h −27.000、24 h +42.500 kWh。預覽在後段直接標 High 4.3×。",
+        "evidence": [
+          "first/Z08/1440/M03-review.png",
+          "first/Z08/1440/M03-drop.png",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M03-review.png",
+          "first/Z08/390/M03-drop.png",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M03-review.png",
+          "first/Z08/320/M03-drop.png",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "6/2 至 6/4 和 6/7 18:00 至 20:00 都是 20.000 kWh，時距 48、2 h，日均 10、240。後者高 24 倍，有 EV charge。Typical 10.000，列標 High 24.0×。 House 5/6 至 5/7 為 41.000，Car charged，5/4 至 5/6 兩天合計 18.000。原分頁仍為 N-7。",
+        "evidence": [
+          "first/Z08/1440/M04-N7.png",
+          "first/Z08/1440/M04-method.png",
+          "first/Z08/1440/M04-house.png",
+          "first/Z08/1440/M04-house.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M04-N7.png",
+          "first/Z08/390/M04-method.png",
+          "first/Z08/390/M04-house.png",
+          "first/Z08/390/M04-house.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M04-N7.png",
+          "first/Z08/320/M04-method.png",
+          "first/Z08/320/M04-house.png",
+          "first/Z08/320/M04-house.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都還原 403.485、Check photo 與原兩段。兩次儲存都保留「照片, \"北門\"」及換行「已核」，12 h 5.000、24 h 10.500，其餘讀數原樣。Reading saved. Last change undone. 320 聚焦備註後對話框已捲 79 px，Save 縱座標 412–456。",
+        "evidence": [
+          "first/Z08/1440/M05-pending.png",
+          "first/Z08/1440/M05-cancel.png",
+          "first/Z08/1440/M05-saved.png",
+          "first/Z08/1440/M05-undo.png",
+          "first/Z08/1440/M05-final.png",
+          "first/Z08/1440/M05-cancel.json",
+          "first/Z08/1440/M05-saved.json",
+          "first/Z08/1440/M05-undo.json",
+          "first/Z08/1440/M05-final.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M05-pending.png",
+          "first/Z08/390/M05-cancel.png",
+          "first/Z08/390/M05-saved.png",
+          "first/Z08/390/M05-undo.png",
+          "first/Z08/390/M05-final.png",
+          "first/Z08/390/M05-cancel.json",
+          "first/Z08/390/M05-saved.json",
+          "first/Z08/390/M05-undo.json",
+          "first/Z08/390/M05-final.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M05-pending.png",
+          "first/Z08/320/M05-cancel.png",
+          "first/Z08/320/M05-saved.png",
+          "first/Z08/320/M05-undo.png",
+          "first/Z08/320/M05-final.png",
+          "first/Z08/320/M05-cancel.json",
+          "first/Z08/320/M05-saved.json",
+          "first/Z08/320/M05-undo.json",
+          "first/Z08/320/M05-final.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 10 筆，新增兩側各 24 h 8.500 和 11.500。Undo 回 9 筆。重複時刻提示「This meter has a reading at that time.」，焦點為 BUTTON。原時刻仍僅 n5。",
+        "evidence": [
+          "first/Z08/1440/M06-insert.png",
+          "first/Z08/1440/M06-restored.png",
+          "first/Z08/1440/M06-collision.png",
+          "first/Z08/1440/M06-post.png",
+          "first/Z08/1440/M06-insert.json",
+          "first/Z08/1440/M06-restored.json",
+          "first/Z08/1440/M06-post.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M06-insert.png",
+          "first/Z08/390/M06-restored.png",
+          "first/Z08/390/M06-collision.png",
+          "first/Z08/390/M06-post.png",
+          "first/Z08/390/M06-insert.json",
+          "first/Z08/390/M06-restored.json",
+          "first/Z08/390/M06-post.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M06-insert.png",
+          "first/Z08/320/M06-restored.png",
+          "first/Z08/320/M06-collision.png",
+          "first/Z08/320/M06-post.png",
+          "first/Z08/320/M06-insert.json",
+          "first/Z08/320/M06-restored.json",
+          "first/Z08/320/M06-post.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "n5 原 ID 和備註隨記錄移動。N-8 有 4 筆，901.125 至 435.485，過 2183 分鐘，原始差 −465.640。移動後標 Drop。N-7 剩 8 筆，n4 至 n6 為 36 h 15.500，刪除時也相同。兩次復原後回到 5.000 和 10.500。",
+        "evidence": [
+          "first/Z08/1440/M07-pending.png",
+          "first/Z08/1440/M07-target.png",
+          "first/Z08/1440/M07-source.png",
+          "first/Z08/1440/M07-unmove.png",
+          "first/Z08/1440/M07-deleted.png",
+          "first/Z08/1440/M07-undelete.png",
+          "first/Z08/1440/M07-moved.json",
+          "first/Z08/1440/M07-unmove.json",
+          "first/Z08/1440/M07-deleted.json",
+          "first/Z08/1440/M07-undelete.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M07-pending.png",
+          "first/Z08/390/M07-target.png",
+          "first/Z08/390/M07-source.png",
+          "first/Z08/390/M07-unmove.png",
+          "first/Z08/390/M07-deleted.png",
+          "first/Z08/390/M07-undelete.png",
+          "first/Z08/390/M07-moved.json",
+          "first/Z08/390/M07-unmove.json",
+          "first/Z08/390/M07-deleted.json",
+          "first/Z08/390/M07-undelete.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M07-pending.png",
+          "first/Z08/320/M07-target.png",
+          "first/Z08/320/M07-source.png",
+          "first/Z08/320/M07-unmove.png",
+          "first/Z08/320/M07-deleted.png",
+          "first/Z08/320/M07-undelete.png",
+          "first/Z08/320/M07-moved.json",
+          "first/Z08/320/M07-unmove.json",
+          "first/Z08/320/M07-deleted.json",
+          "first/Z08/320/M07-undelete.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "2026-07-12 15:24 的 0 保留。7/13 15:24 顯示 24 h 1.275 kWh，Undo 回單筆 0。",
+        "evidence": [
+          "first/Z08/1440/M08-empty.png",
+          "first/Z08/1440/M08-first.png",
+          "first/Z08/1440/M08-reload.png",
+          "first/Z08/1440/M08-second.png",
+          "first/Z08/1440/M08-undo.png",
+          "first/Z08/1440/M08-first.json",
+          "first/Z08/1440/M08-second.json",
+          "first/Z08/1440/M08-undo.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M08-empty.png",
+          "first/Z08/390/M08-first.png",
+          "first/Z08/390/M08-reload.png",
+          "first/Z08/390/M08-second.png",
+          "first/Z08/390/M08-undo.png",
+          "first/Z08/390/M08-first.json",
+          "first/Z08/390/M08-second.json",
+          "first/Z08/390/M08-undo.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M08-empty.png",
+          "first/Z08/320/M08-first.png",
+          "first/Z08/320/M08-reload.png",
+          "first/Z08/320/M08-second.png",
+          "first/Z08/320/M08-undo.png",
+          "first/Z08/320/M08-first.json",
+          "first/Z08/320/M08-second.json",
+          "first/Z08/320/M08-undo.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消或遇 Q 同分鐘衝突都保留修正稿。提示「Could not open this meter log. Check the JSON file.」未列出 Q 和衝突時間。共用原版補測同文。換空檔後可 Add reading，Undo 回 4 表 14 筆。",
+        "evidence": [
+          "first/Z08/1440/M09-prompt.png",
+          "first/Z08/1440/M09-cancel.png",
+          "first/Z08/1440/M09-conflict.png",
+          "first/Z08/1440/M09-empty.png",
+          "first/Z08/1440/M09-undo.png",
+          "first/Z08/1440/M09-cancel.json",
+          "first/Z08/1440/M09-conflict.json",
+          "first/Z08/1440/M09-undo.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M09-prompt.png",
+          "first/Z08/390/M09-cancel.png",
+          "first/Z08/390/M09-conflict.png",
+          "first/Z08/390/M09-empty.png",
+          "first/Z08/390/M09-undo.png",
+          "first/Z08/390/M09-cancel.json",
+          "first/Z08/390/M09-conflict.json",
+          "first/Z08/390/M09-undo.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M09-prompt.png",
+          "first/Z08/320/M09-cancel.png",
+          "first/Z08/320/M09-conflict.png",
+          "first/Z08/320/M09-empty.png",
+          "first/Z08/320/M09-undo.png",
+          "first/Z08/320/M09-cancel.json",
+          "first/Z08/320/M09-conflict.json",
+          "first/Z08/320/M09-undo.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json",
+          "followup/Z16/1440/baseline-conflict.png",
+          "followup/Z16/390/baseline-conflict.png",
+          "followup/Z16/320/baseline-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩輪都保留 14 列、L-4 和兩個同名的 N-7 與 N-8。n4「手抄, \"北側\"」加換行「再核」，n5「照片, \"北門\"」加換行「已核」，w2 為 0.001。",
+        "evidence": [
+          "first/Z08/1440/M10-reload.png",
+          "first/Z08/1440/M10-export.csv",
+          "first/Z08/1440/M11-return.csv",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M10-reload.png",
+          "first/Z08/390/M10-export.csv",
+          "first/Z08/390/M11-return.csv",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M10-reload.png",
+          "first/Z08/320/M10-export.csv",
+          "first/Z08/320/M11-return.csv",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "初次與接收端復原後的 JSON 都是 4 表 14 筆，P-5 仍在，現地時間精確至分鐘。中途下載證實 403.485 與兩行備註，Undo 回 435.485，能續編。",
+        "evidence": [
+          "first/Z08/1440/M11-received.png",
+          "first/Z08/1440/M11-reload.png",
+          "first/Z08/1440/M11-next-edit.png",
+          "first/Z08/1440/M11-edited.png",
+          "first/Z08/1440/M11-restored.png",
+          "first/Z08/1440/M11-export.json",
+          "first/Z08/1440/M11-edited.json",
+          "first/Z08/1440/M11-return.json",
+          "first/Z08/1440/M11-return.csv",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M11-received.png",
+          "first/Z08/390/M11-reload.png",
+          "first/Z08/390/M11-next-edit.png",
+          "first/Z08/390/M11-edited.png",
+          "first/Z08/390/M11-restored.png",
+          "first/Z08/390/M11-export.json",
+          "first/Z08/390/M11-edited.json",
+          "first/Z08/390/M11-return.json",
+          "first/Z08/390/M11-return.csv",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M11-received.png",
+          "first/Z08/320/M11-reload.png",
+          "first/Z08/320/M11-next-edit.png",
+          "first/Z08/320/M11-edited.png",
+          "first/Z08/320/M11-restored.png",
+          "first/Z08/320/M11-export.json",
+          "first/Z08/320/M11-edited.json",
+          "first/Z08/320/M11-return.json",
+          "first/Z08/320/M11-return.csv",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "零誤選，依題取消一次及 Undo 一次，工具均可達。L-4 差額 0.001。桌機 Tab 含反向 76 次，開啟焦點 target，復原後 BODY。手機每個尺寸 21 次 tap，從 N-7 取消到重填保存 13 次。Undo 後 390、320 各需滑 1、1 次找回 n5。",
+        "evidence": [
+          "first/Z08/1440/M12-N8.png",
+          "first/Z08/1440/M12-N7.png",
+          "first/Z08/1440/M12-cancel-pending.png",
+          "first/Z08/1440/M12-cancel.png",
+          "first/Z08/1440/M12-saved-pending.png",
+          "first/Z08/1440/M12-saved.png",
+          "first/Z08/1440/M12-undo.png",
+          "first/Z08/1440/M12-final-pending.png",
+          "first/Z08/1440/M12-final.png",
+          "first/Z08/1440/M12-L4.png",
+          "first/Z08/1440/M12-final.json",
+          "first/Z08/1440/run.json",
+          "first/Z08/1440/inspection.json",
+          "first/Z08/390/M12-N8.png",
+          "first/Z08/390/M12-N7.png",
+          "first/Z08/390/M12-cancel-pending.png",
+          "first/Z08/390/M12-cancel.png",
+          "first/Z08/390/M12-saved-pending.png",
+          "first/Z08/390/M12-saved.png",
+          "first/Z08/390/M12-undo.png",
+          "first/Z08/390/M12-final-pending.png",
+          "first/Z08/390/M12-final.png",
+          "first/Z08/390/M12-L4.png",
+          "first/Z08/390/M12-final.json",
+          "first/Z08/390/run.json",
+          "first/Z08/390/inspection.json",
+          "first/Z08/320/M12-N8.png",
+          "first/Z08/320/M12-N7.png",
+          "first/Z08/320/M12-cancel-pending.png",
+          "first/Z08/320/M12-cancel.png",
+          "first/Z08/320/M12-saved-pending.png",
+          "first/Z08/320/M12-saved.png",
+          "first/Z08/320/M12-undo.png",
+          "first/Z08/320/M12-final-pending.png",
+          "first/Z08/320/M12-final.png",
+          "first/Z08/320/M12-L4.png",
+          "first/Z08/320/M12-final.json",
+          "first/Z08/320/run.json",
+          "first/Z08/320/inspection.json",
+          "followup/Z08/390/L4-row-ready.png",
+          "followup/Z08/390/L4.png",
+          "followup/Z08/390/after-undo.png",
+          "followup/Z08/390/edit-ready.png",
+          "followup/Z08/390/edit-swipe-1.png",
+          "followup/Z08/390/run.json",
+          "followup/Z08/320/L4-row-ready.png",
+          "followup/Z08/320/L4.png",
+          "followup/Z08/320/after-undo.png",
+          "followup/Z08/320/edit-ready.png",
+          "followup/Z08/320/edit-swipe-1.png",
+          "followup/Z08/320/run.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z08",
+      "firstFailures": [],
+      "recovery": [
+        "M05、M12 依題各取消一次、Undo 一次、手動重填，沒有額外返回。",
+        "M06 同時間被拒後按 Cancel。M09 原檔匯入取消，衝突檔被拒，成功換空檔再 Undo。",
+        "補測 Undo 後焦點離開目標，390、320 分別滑 1、1 次回到原 Edit。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z08/1440/M01-upgraded.json",
+          "first/Z08/1440/M09-undo.json",
+          "first/Z08/1440/M11-return.json",
+          "first/Z08/1440/M11-return.csv",
+          "first/Z08/390/M01-upgraded.json",
+          "first/Z08/390/M09-undo.json",
+          "first/Z08/390/M11-return.json",
+          "first/Z08/390/M11-return.csv",
+          "first/Z08/320/M01-upgraded.json",
+          "first/Z08/320/M09-undo.json",
+          "first/Z08/320/M11-return.json",
+          "first/Z08/320/M11-return.csv"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f02-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f02-390x640-initial.webp",
+      "short": "images/transfer-fifth/f02-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f02-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f02-390x640-active.webp",
+      "short": "images/transfer-fifth/f02-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:10:29Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/visual.json",
+        "alias": "Z08",
+        "visualOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ],
+          [
+            "Z24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f02/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f02/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f02/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f03",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f03",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 947.418,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f03",
+      "startedAt": "2026-12-13T14:59:31.929Z",
+      "endedAt": "2026-12-13T15:15:19.347Z",
+      "elapsedSeconds": 947.418,
+      "workingSeconds": 947.418,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f03/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T15:15:19.347Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "mobile": "Chromium touch emulation",
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "renderer": "librsvg 2.58.0 / Cairo",
+      "origin": "http://editor.test",
+      "replay": "complete.cjs",
+      "coordinateSamples": "sample.py",
+      "visualJudgedAt": "2026-12-13T16:16:23.826093+00:00"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-1"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Harbor dusk 保留 #1273A9、#D24A61、#F4B942，編輯時帆仍為原始紅色。",
+        "evidence": [
+          "complete/Z09/S01-first-draft.png",
+          "complete/Z09/S01-first-saved.png",
+          "complete/Z09/S01-leave.png",
+          "complete/Z09/S01-return.png",
+          "complete/Z09/S01-rename.png",
+          "complete/Z09/S01-renamed.png",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "主帆 (74,76) 實際像素依序 #1273A9、#1273A8、#F4B942。改色票後、套用前維持 #E55D4F。",
+        "evidence": [
+          "complete/Z09/S02-change-saved.png",
+          "complete/Z09/S02-1-focus.png",
+          "complete/Z09/S02-before.png",
+          "complete/Z09/S02-1-fill.png",
+          "complete/Z09/S02-2-fill.png",
+          "complete/Z09/S02-3-fill.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "tag 與 seal 同時為 #1273A8，ribbon 與 pin 留在 #E87439、#44BBA4。四條輪廓依序 #142C48/6、#663F71/4、#233B29/4、#142C48/2，三種透明度均為 1，外框位置與尺寸維持。",
+        "evidence": [
+          "complete/Z09/explicit-selected.png",
+          "complete/Z09/explicit-ready.png",
+          "complete/Z09/explicit-fill.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例歷程深度皆 1→2→1→2，復原兩個不同原色後同時重做成藍色。復原後清空選取。",
+        "evidence": [
+          "complete/Z09/explicit-undo.png",
+          "complete/Z09/explicit-redo.png",
+          "complete/Z09/implicit-fill.png",
+          "complete/Z09/implicit-undo.png",
+          "complete/Z09/implicit-redo.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "建議檔名為 tags.svg、untitled.svg。兩份各四個形狀皆能重選、從固定色帶改為 #007FFF、再復原。方向鍵退步另列。",
+        "evidence": [
+          "complete/Z09/explicit.svg",
+          "complete/Z09/implicit.svg",
+          "complete/Z09/explicit-reopen.png",
+          "complete/Z09/implicit-reopen.png",
+          "complete/Z09/explicit-editable.png",
+          "complete/Z09/implicit-editable.png",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩張皆為 204 × 152，tag 和 seal 內點皆 [18,115,168,255]，四個描邊、下排、凹口與透明邊距共十點逐一吻合，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "complete/Z09/explicit.svg",
+          "complete/Z09/implicit.svg",
+          "complete/Z09/explicit.json",
+          "complete/Z09/implicit.json",
+          "complete/Z09/explicit.png",
+          "complete/Z09/implicit.png",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "形狀數 4→5→4→5，新矩形外框 [98,89.5,14,8]，填色 #007FFF。既有四形狀保持原狀。",
+        "evidence": [
+          "complete/Z09/S07-draw.png",
+          "complete/Z09/S07-draw-undo.png",
+          "complete/Z09/S07-draw-redo.png",
+          "complete/Z09/S07-target.png",
+          "complete/Z09/S07-native-fill.png",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "重載和重進皆保留 Harbor dusk 及三色，tag 為 #1273A9，seal 為 #44BBA4。",
+        "evidence": [
+          "complete/Z09/S08-reloaded.png",
+          "complete/Z09/S08-reopened.png",
+          "complete/Z09/S08-replace-prompt.png",
+          "complete/Z09/S08-A-fill.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 只接收 A.json，兩物件同為 #1273A8。B 重開後 S1、S2 保持原值，S3 為 #38B37B，實際主帆同色。",
+        "evidence": [
+          "complete/Z09/A.json",
+          "complete/Z09/B.json",
+          "complete/Z09/S09-B-received.png",
+          "complete/Z09/S09-B-fill.png",
+          "complete/Z09/S09-B-undo.png",
+          "complete/Z09/S09-B-redo.png",
+          "complete/Z09/S09-B-return.png",
+          "complete/Z09/S09-B-continue-fill.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "匯入自動命名 Harbor dusk (2)，兩組實際套色 #1273A8、#2B907C。重開後本機第二色 #A54475，匯入三色仍與原值相同。",
+        "evidence": [
+          "complete/Z09/C-A.json",
+          "complete/Z09/C-B.json",
+          "complete/Z09/S10-C-received.png",
+          "complete/Z09/S10-C-A-fill.png",
+          "complete/Z09/S10-C-B-fill.png",
+          "complete/Z09/S10-C-return.png",
+          "complete/Z09/S10-C-A-recheck-fill.png",
+          "complete/Z09/S10-C-B-recheck-fill.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆 #E55D4F→#1273A8→#E55D4F→#1273A8。右帆及太陽維持 #FFFEF5、#F19A58。重做後需再選主帆。",
+        "evidence": [
+          "complete/Z09/S11-selected.png",
+          "complete/Z09/S11-ready.png",
+          "complete/Z09/S11-fill.png",
+          "complete/Z09/S11-undo.png",
+          "complete/Z09/S11-redo.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示「Use 3 or 6 hex digits, like #167A80.」取消後仍為藍色。有效修改直到套用才讓主帆變成 [56,179,123,255]。中斷檔未改圖或色票，重選成功並保留兩份。",
+        "evidence": [
+          "complete/Z09/S12-warning.png",
+          "complete/Z09/S12-cancelled.png",
+          "complete/Z09/S12-corrected-saved.png",
+          "complete/Z09/S12-fill.png",
+          "complete/Z09/mobile.json",
+          "complete/Z09/broken.json",
+          "complete/Z09/S12-broken-received.png",
+          "complete/Z09/S12-good-received.png",
+          "complete/Z09/S12-original-retained.png",
+          "complete/Z09/S12-last.png",
+          "complete/Z09/pixels.json",
+          "complete/Z09/observed.json",
+          "complete/Z09/actions.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f03/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f03/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f03/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z09",
+      "firstFailures": [
+        {
+          "id": "S05",
+          "kind": "product-keyboard",
+          "detail": "首輪逐一右移並 Undo，第二個物件雖已選取，按鍵沒有建立移動歷程。首輪測具繼續按 Undo，撤銷了整份圖的開啟，後續找不到 ribbon。",
+          "evidence": [
+            "first/Z09/observed.json",
+            "run/Z09/observed.json",
+            "focus/Z09.json"
+          ]
+        },
+        {
+          "id": "S08",
+          "kind": "fixture",
+          "detail": "原生 Open 等待 filechooser，漏確認取代舊草圖。依文字定位 Ok 超時，試按 o 也未關閉。彈窗攔住匯出使 S09 到 S12 缺少交接檔，首次嘗試的後續錯誤見 attempts。",
+          "evidence": [
+            "first/Z09/S08-failure.png",
+            "run/Z09/observed.json",
+            "full/Z09/observed.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "kind": "intentional-invalid-input",
+          "detail": "依題目測試 #12GG78 與中斷檔，兩次均有可見錯誤訊息。",
+          "evidence": [
+            "complete/Z09/S12-warning.png",
+            "complete/Z09/S12-broken-received.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "id": "S05",
+          "detail": "另以原生固定色帶逐一填色和 Undo，兩份下載圖均有四個可編輯物件。附加試驗右拖 12 px 成功。保留方向鍵退步。",
+          "evidence": [
+            "complete/Z09/observed.json",
+            "keyboard.json"
+          ]
+        },
+        {
+          "id": "S08–S12",
+          "detail": "按畫面中 Ok 中心附近 (688,472)，原生選檔出現。先重跑 A 建立及續作，再由全新環境順序重跑整套，完成真實下載、轉移與改色。",
+          "evidence": [
+            "continue/Z09/observed.json",
+            "complete/Z09/S08-replace-prompt.png",
+            "complete/Z09/actions.jsonl"
+          ]
+        },
+        {
+          "id": "S12",
+          "detail": "取消錯值後改為 #38B37B，存檔後點第二格。中斷檔後選 A.json，再切回原配色。",
+          "evidence": [
+            "complete/Z09/S12-cancelled.png",
+            "complete/Z09/S12-fill.png",
+            "complete/Z09/S12-good-received.png",
+            "complete/Z09/S12-original-retained.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": {
+        "test": "Undo 後重新選取圖形，方向鍵微調",
+        "status": "fail",
+        "observation": "焦點停在 tool_undo，seal.x 117→117，拖曳後 129。原版為 117→118→130。",
+        "measurements": {
+          "nudge-tag": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "tag"
+            ],
+            "sealX": 117,
+            "tagX": 17,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "before-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 117,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 1
+          },
+          "after-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 117,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 1
+          },
+          "after-drag": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 129,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "ribbon-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "ribbon"
+            ],
+            "sealX": 129,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 2
+          }
+        },
+        "evidence": [
+          "keyboard.json",
+          "focus/Z09.json",
+          "focus/Z09-before-arrow.png",
+          "focus/Z09-after-arrow.png",
+          "focus/Z09-after-drag.png",
+          "focus/baseline.json"
+        ]
+      },
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f03-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f03-390x640-initial.webp",
+      "short": "images/transfer-fifth/f03-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f03-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f03-390x640-active.webp",
+      "short": "images/transfer-fifth/f03-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:29:06.482237+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/visual.json",
+        "alias": "Z09",
+        "visualOrder": [
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f03/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f03/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f03/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f03/source",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f04",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f04",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 761,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f04",
+      "startedAt": "2026-12-13T15:11:18Z",
+      "endedAt": "2026-12-13T15:23:59Z",
+      "elapsedSeconds": 761.0,
+      "workingSeconds": 761,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f04/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T15:23:59Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "modelSource": "parent spawn_agent configuration",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "interactions": "file://，桌面 C06 至 C11 以鍵盤 Tab、Enter 和輸入鍵，手機以 tap 啟動可見控制項、點入欄位再以 fill 輸入文字，原生檔案選擇器使用實際檔案。未模擬虛擬鍵盤遮擋。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-1"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "New → Create assembly 得到空表。兩次 Add dimension，在列上直接改值、單位和正負。狀態為 Touching possible。首件名義 10.000 mm。兩件合計名義 0.000、下限 0.000、上限 0.009 mm，可剛好接觸。",
+        "evidence": [
+          "original-Z13/Z13/1440-blank/run.json",
+          "original-Z13/Z13/1440-blank/C01-pilot.png",
+          "original-Z13/Z13/1440-blank/C01-contact.png",
+          "original-Z13/Z13/1440-blank/touch-actual.csv",
+          "original-Z13/Z13/1440-blank/touch-actual.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "Import → JSON file 顯示件數與區間，再按 Import JSON。三個間隙值與圖在頁首，列內有 Span、share。j-17 共五件，名義 0.075、最低 −0.049、最高 0.134 mm，跨度 0.183 mm。同時存在干涉和正間隙組合。",
+        "evidence": [
+          "original-Z13/Z13/1440-values/run.json",
+          "original-Z13/Z13/1440-values/C02-base.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "s-1 行點負號，Undo 後再匯入 offset。扣去 Preload shim 後名義 −0.025、最小 −0.153、最大 0.030 mm。Undo 回原件。offset 名義 0.000，極限 −0.070…−0.030 mm，所有合法組合均干涉。",
+        "evidence": [
+          "original-Z13/Z13/1440-values/run.json",
+          "original-Z13/Z13/1440-values/C03-negative.png",
+          "original-Z13/Z13/1440-values/C03-undo.png",
+          "original-Z13/Z13/1440-values/C03-offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "直接編輯長套筒行的兩個偏差，表尾 Largest span 從長套筒切換至 Frame depth 39.1%。初始貢獻 br-2、cs-1、w-31、w-32、s-1 依序為 70、50、35、20、8 µm。將 br-2 偏差改為 −0.005、+0.010 mm 後降至 15 µm，首要改善改為 cs-1 的 50 µm。間隙名義 0.075、最小 −0.004、最大 0.124 mm。",
+        "evidence": [
+          "original-Z13/Z13/1440-values/run.json",
+          "original-Z13/Z13/1440-values/C02-base.png",
+          "original-Z13/Z13/1440-values/C04-tight.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "同名件按行下方 ID 定位。第 4 行 Unit 直接來回切換，旁邊的貢獻保持 0.020 mm。w-32 變成 0.255、−0.008、+0.012 mm，回轉 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次間隙名義 0.075、極限 −0.049…0.134 mm。",
+        "evidence": [
+          "original-Z13/Z13/1440-values/run.json",
+          "original-Z13/Z13/1440-values/C05-mm.png",
+          "original-Z13/Z13/1440-values/C05-um.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "Save version → Original，試改離欄、Undo、重改。Compare 顯示 A、B、Δ B−A 及唯一變動 w-32。關閉後 Undo、Redo、Save version → Revised。放棄後回到 255 µm 和原間隙。190 µm 版本的名義、最低、最高為 0.140、0.016、0.199 mm，各增 0.065，跨度仍是 0.183。Undo 回 0.075、−0.049、0.134，Redo 回新版，w-31 維持 220 µm。",
+        "evidence": [
+          "original-Z13/Z13/1440-revision/run.json",
+          "original-Z13/Z13/1440-revision/C06-original.png",
+          "original-Z13/Z13/1440-revision/C06-cancel-focused.png",
+          "original-Z13/Z13/1440-revision/C06-cancel.png",
+          "original-Z13/Z13/1440-revision/C06-commit.png",
+          "original-Z13/Z13/1440-revision/C06-comparison.png",
+          "original-Z13/Z13/1440-revision/C06-undo.png",
+          "original-Z13/Z13/1440-revision/C06-redo.png",
+          "original-Z13/Z13/1440-revision/C06-save.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "Add dimension 新增可編輯行，列尾 Part options → Delete part 先刪試件再刪原墊圈，接著 Undo。正向 Trial spacer 60、−3、+4 µm 加入後六件，名義 0.135、極限 0.008…0.198 mm。移除回五件。刪 w-32 後四件，名義 0.330、極限 0.218…0.381。復原後實際下載圖面與原件相同，順序 cs-1、br-2、w-31、w-32、s-1，名義 0.075、極限 −0.049…0.134。",
+        "evidence": [
+          "original-Z13/Z13/1440-trial/run.json",
+          "original-Z13/Z13/1440-trial/C07-add.png",
+          "original-Z13/Z13/1440-trial/C07-remove.png",
+          "original-Z13/Z13/1440-trial/C07-delete.png",
+          "original-Z13/Z13/1440-trial/C07-undo.png",
+          "original-Z13/Z13/1440-trial/restored.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "Import assembly 對話框點名 Dimension 1 (Distance)，保留原資料。手動錯值出現 Check dimensions、Gap range unavailable，三個輸出暫停顯示。invalid.json 的下偏差 +0.040 高於 −0.005。原件未被覆蓋。手動將 cs-1 下偏差改成 +0.040，超過 +0.020，再改回 −0.030。間隙恢復名義 0.075、極限 −0.049…0.134 mm，下載圖面與原件相同。",
+        "evidence": [
+          "original-Z13/Z13/1440-invalid/run.json",
+          "original-Z13/Z13/1440-invalid/C08-invalid.png",
+          "original-Z13/Z13/1440-invalid/C08-still.png",
+          "original-Z13/Z13/1440-invalid/C08-bad-deviation.png",
+          "original-Z13/Z13/1440-invalid/C08-restored.png",
+          "original-Z13/Z13/1440-invalid/corrected.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "重開已在新版。Open 清單並列 Revised、Original，按 Revised 旁的 Open 重新取得。同一瀏覽器關頁後重開，確認 w-32 為 190 µm，間隙名義 0.140、最低 0.016、最高 0.199 mm。",
+        "evidence": [
+          "original-Z13/Z13/1440-revision/run.json",
+          "original-Z13/Z13/1440-revision/C09-reopen.png",
+          "original-Z13/Z13/1440-revision/C09-list.png",
+          "original-Z13/Z13/1440-revision/C09-confirm.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "Export → Spreadsheet CSV。UTF-8 CSV 五列各含 j-17、原始 ID、名稱、方向、單位、偏差、跨度及 0.140、0.016、0.199 mm 三值。滑軌, \"東側\" 和兩筆墊圈, \"A\" 的逗號與引號均正確分欄。首次與接收端復原後的 CSV 各自通過。",
+        "evidence": [
+          "original-Z13/Z13/1440-revision/run.json",
+          "original-Z13/Z13/1440-revision/sent.csv",
+          "original-Z13/Z13/1440-revision/sent.txt",
+          "original-Z13/Z13/1440-revision/after-undo.csv",
+          "original-Z13/Z13/1440-revision/after-undo.txt",
+          "original-Z13/Z13/390-revision/run.json",
+          "original-Z13/Z13/390-revision/sent.csv",
+          "original-Z13/Z13/390-revision/sent.txt",
+          "original-Z13/Z13/390-revision/after-undo.csv",
+          "original-Z13/Z13/390-revision/after-undo.txt",
+          "original-Z13/Z13/320-revision/run.json",
+          "original-Z13/Z13/320-revision/sent.csv",
+          "original-Z13/Z13/320-revision/sent.txt",
+          "original-Z13/Z13/320-revision/after-undo.csv",
+          "original-Z13/Z13/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "Export → Editable JSON。固定題採一般圖面 JSON。新 context 匯入後核對五件順序、ID、單位與全數值，將 w-32 190 改為 255 µm，套用後名義 0.075、極限 −0.049…0.134，再 Undo 回 190，名義 0.140、極限 0.016…0.199。重下 JSON 和 CSV，另存 Reopened 再關頁重開仍是新版。兩次 JSON 都通過。",
+        "evidence": [
+          "original-Z13/Z13/1440-revision/run.json",
+          "original-Z13/Z13/1440-revision/C11-fresh.png",
+          "original-Z13/Z13/1440-revision/C11-received.png",
+          "original-Z13/Z13/1440-revision/C11-commit.png",
+          "original-Z13/Z13/1440-revision/C11-undo.png",
+          "original-Z13/Z13/1440-revision/C11-save.png",
+          "original-Z13/Z13/1440-revision/C11-reload.png",
+          "original-Z13/Z13/1440-revision/sent.json",
+          "original-Z13/Z13/1440-revision/sent.txt",
+          "original-Z13/Z13/1440-revision/after-undo.json",
+          "original-Z13/Z13/1440-revision/after-undo.txt",
+          "original-Z13/Z13/390-revision/run.json",
+          "original-Z13/Z13/390-revision/C11-fresh.png",
+          "original-Z13/Z13/390-revision/C11-received.png",
+          "original-Z13/Z13/390-revision/C11-commit.png",
+          "original-Z13/Z13/390-revision/C11-undo.png",
+          "original-Z13/Z13/390-revision/C11-save.png",
+          "original-Z13/Z13/390-revision/C11-reload.png",
+          "original-Z13/Z13/390-revision/sent.json",
+          "original-Z13/Z13/390-revision/sent.txt",
+          "original-Z13/Z13/390-revision/after-undo.json",
+          "original-Z13/Z13/390-revision/after-undo.txt",
+          "original-Z13/Z13/320-revision/run.json",
+          "original-Z13/Z13/320-revision/C11-fresh.png",
+          "original-Z13/Z13/320-revision/C11-received.png",
+          "original-Z13/Z13/320-revision/C11-commit.png",
+          "original-Z13/Z13/320-revision/C11-undo.png",
+          "original-Z13/Z13/320-revision/C11-save.png",
+          "original-Z13/Z13/320-revision/C11-reload.png",
+          "original-Z13/Z13/320-revision/sent.json",
+          "original-Z13/Z13/320-revision/sent.txt",
+          "original-Z13/Z13/320-revision/after-undo.json",
+          "original-Z13/Z13/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "手機 Import → 選檔 → Import JSON。套筒名截短但下有 br-2，表尾 Largest span 也標出名稱。目標行的編號、偏差、單位與占比在焦點附近。320 比較框滑到 188 px 可見改動明細。桌面用鍵盤操作 C06，兩手機用觸控。均由原件 0.075、−0.049、0.134 改成 0.140、0.016、0.199 mm，完成比較、復原、重做與保存。三尺寸 w-32 欄位焦點持續可見，未見整頁橫向捲動。",
+        "evidence": [
+          "original-Z13/Z13/1440-revision/run.json",
+          "original-Z13/Z13/1440-revision/C06-commit-focused.png",
+          "original-Z13/Z13/1440-revision/C06-comparison.png",
+          "original-Z13/Z13/1440-revision/C06-undo.png",
+          "original-Z13/Z13/1440-revision/C06-save.png",
+          "original-Z13/Z13/390-revision/run.json",
+          "original-Z13/Z13/390-revision/C06-commit-focused.png",
+          "original-Z13/Z13/390-revision/C06-comparison.png",
+          "original-Z13/Z13/390-revision/C06-undo.png",
+          "original-Z13/Z13/390-revision/C06-save.png",
+          "original-Z13/Z13/320-revision/run.json",
+          "original-Z13/Z13/320-revision/C06-commit-focused.png",
+          "original-Z13/Z13/320-revision/C06-comparison.png",
+          "original-Z13/Z13/320-revision/C06-undo.png",
+          "original-Z13/Z13/320-revision/C06-save.png",
+          "continuation/Z13/compare-bottom.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z13",
+      "firstFailures": [
+        {
+          "scope": "補測，匯入一般新版後直接比較",
+          "observation": "預選 Rotor cover 對 j-17，最小值 0.115 → 0.016，差 −0.099 mm。",
+          "evidence": [
+            "continuation/Z13/versions.png",
+            "continuation/Z13/versions.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "補測，重建原版基準",
+          "observation": "只帶新版時 Compare 預選 Before last edit · Rotor cover，顯示九項變動與最小值差 −0.099 mm，明細有兩個組裝 ID。先存原檔為 Original 再讀新版，以 Open A 還原，用 Undo 回到 190。",
+          "evidence": [
+            "history/Z13/first-choice.png",
+            "history/Z13/versus-original.png",
+            "history/Z13/restored.png",
+            "history/Z13/undo.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "original-Z13/Z13/1440-trial/restored.json",
+          "original-Z13/Z13/1440-invalid/corrected.json",
+          "original-Z13/Z13/1440-revision/after-undo.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": {
+        "includedInC10C11": false,
+        "observation": "只帶新版時 Compare 預選 Before last edit · Rotor cover，顯示九項變動與最小值差 −0.099 mm，明細有兩個組裝 ID。先存原檔為 Original 再讀新版，以 Open A 還原，用 Undo 回到 190。",
+        "download": "continuation/Z13/j-17.json",
+        "evidence": [
+          "continuation/Z13/run.json",
+          "continuation/Z13/export-options.png",
+          "continuation/Z13/loaded.png",
+          "continuation/Z13/versions.png",
+          "continuation/Z13/versions.json",
+          "history/Z13/run.json",
+          "history/Z13/versus-original.png",
+          "history/Z13/restored.png",
+          "history/Z13/undo.png"
+        ]
+      },
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f04-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f04-390x640-initial.webp",
+      "short": "images/transfer-fifth/f04-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f04-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f04-390x640-active.webp",
+      "short": "images/transfer-fifth/f04-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:19:45.355107+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/visual.json",
+        "alias": "Z13",
+        "visualOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ],
+          [
+            "Z06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "index.html"
+    ],
+    "source": "candidates/fifth-f04/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f04/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f04/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f05",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f05",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 751,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f05",
+      "startedAt": "2026-12-13T15:11:28Z",
+      "endedAt": "2026-12-13T15:23:59Z",
+      "elapsedSeconds": 751.0,
+      "workingSeconds": 751,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f05/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T15:23:59Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "chromium": "159.0.8154.6",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "entry": "file://，M01 原版移轉另用同源 http://meter.test/index.html 本機靜態攔截",
+      "mobileInputs": "Playwright tap、一般自動捲動、選單 selectOption、欄位 fill。補測以 Chromium touchStart/Move/End 慢滑。未模擬螢幕鍵盤、系統日期挑選器。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-1"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "同源升級保留 4 表 14 筆、空表 P-5，n5 為 435.485，兩行為「照片, \"北門\"」及「已核」。新環境 H1 House 7 筆最新 8528.320，G1 Garden studio 3 筆最新 254.711。",
+        "evidence": [
+          "first/Z24/1440/M01-original.png",
+          "first/Z24/1440/M01-baseline-pending.png",
+          "first/Z24/1440/M01-baseline-cancel.png",
+          "first/Z24/1440/M01-baseline-saved.png",
+          "first/Z24/1440/M01-baseline-undo.png",
+          "first/Z24/1440/M01-baseline-final.png",
+          "first/Z24/1440/M01-upgraded.png",
+          "first/Z24/1440/M01-upgrade-n5.png",
+          "first/Z24/1440/M01-house.png",
+          "first/Z24/1440/M01-studio.png",
+          "first/Z24/1440/M01-baseline-cancel.json",
+          "first/Z24/1440/M01-baseline-saved.json",
+          "first/Z24/1440/M01-baseline-undo.json",
+          "first/Z24/1440/M01-baseline-final.json",
+          "first/Z24/1440/M01-upgraded.json",
+          "first/Z24/1440/M01-clean-sample.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M01-original.png",
+          "first/Z24/390/M01-baseline-pending.png",
+          "first/Z24/390/M01-baseline-cancel.png",
+          "first/Z24/390/M01-baseline-saved.png",
+          "first/Z24/390/M01-baseline-undo.png",
+          "first/Z24/390/M01-baseline-final.png",
+          "first/Z24/390/M01-upgraded.png",
+          "first/Z24/390/M01-upgrade-n5.png",
+          "first/Z24/390/M01-house.png",
+          "first/Z24/390/M01-studio.png",
+          "first/Z24/390/M01-baseline-cancel.json",
+          "first/Z24/390/M01-baseline-saved.json",
+          "first/Z24/390/M01-baseline-undo.json",
+          "first/Z24/390/M01-baseline-final.json",
+          "first/Z24/390/M01-upgraded.json",
+          "first/Z24/390/M01-clean-sample.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M01-original.png",
+          "first/Z24/320/M01-baseline-pending.png",
+          "first/Z24/320/M01-baseline-cancel.png",
+          "first/Z24/320/M01-baseline-saved.png",
+          "first/Z24/320/M01-baseline-undo.png",
+          "first/Z24/320/M01-baseline-final.png",
+          "first/Z24/320/M01-upgraded.png",
+          "first/Z24/320/M01-upgrade-n5.png",
+          "first/Z24/320/M01-house.png",
+          "first/Z24/320/M01-studio.png",
+          "first/Z24/320/M01-baseline-cancel.json",
+          "first/Z24/320/M01-baseline-saved.json",
+          "first/Z24/320/M01-baseline-undo.json",
+          "first/Z24/320/M01-baseline-final.json",
+          "first/Z24/320/M01-upgraded.json",
+          "first/Z24/320/M01-clean-sample.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "Courtyard, \"北\" 由 ID 分表，N-7 9 筆、N-8 3 筆，最新在上。N-7 6/2 至 6/4 為 48 h 20.000 kWh。N-8 前兩段為 0.625、0.000。L-4 兩筆 0.000、0.001，P-5 空白。有資料的各表首筆均無前段。",
+        "evidence": [
+          "first/Z24/1440/M02-prompt.png",
+          "first/Z24/1440/M02-N7.png",
+          "first/Z24/1440/M02-N-8.png",
+          "first/Z24/1440/M02-L-4.png",
+          "first/Z24/1440/M02-P-5.png",
+          "first/Z24/1440/M02-N-7.png",
+          "first/Z24/1440/M02-source.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M02-prompt.png",
+          "first/Z24/390/M02-N7.png",
+          "first/Z24/390/M02-N-8.png",
+          "first/Z24/390/M02-L-4.png",
+          "first/Z24/390/M02-P-5.png",
+          "first/Z24/390/M02-N-7.png",
+          "first/Z24/390/M02-source.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M02-prompt.png",
+          "first/Z24/320/M02-N7.png",
+          "first/Z24/320/M02-N-8.png",
+          "first/Z24/320/M02-L-4.png",
+          "first/Z24/320/M02-P-5.png",
+          "first/Z24/320/M02-N-7.png",
+          "first/Z24/320/M02-source.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 → 18:00 的 403.485（Check photo）→ 6/6 18:00 的 445.985。中間 n5 待查，原始變化為 12 h −27.000、24 h +42.500 kWh。預覽另列後段日均 42.500。",
+        "evidence": [
+          "first/Z24/1440/M03-review.png",
+          "first/Z24/1440/M03-jump2.png",
+          "first/Z24/1440/M03-jump3.png",
+          "first/Z24/1440/M03-drop.png",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M03-review.png",
+          "first/Z24/390/M03-jump2.png",
+          "first/Z24/390/M03-jump3.png",
+          "first/Z24/390/M03-drop.png",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M03-review.png",
+          "first/Z24/320/M03-jump2.png",
+          "first/Z24/320/M03-jump3.png",
+          "first/Z24/320/M03-drop.png",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "6/2 至 6/4 和 6/7 18:00 至 20:00 都是 20.000 kWh，時距 48、2 h，日均 10、240。後者高 24 倍，有 EV charge。正值日率中位數 10.000，列標 High，240.000 與中位數分列。 House 5/6 至 5/7 為 41.000，Car charged，5/4 至 5/6 兩天合計 18.000。原分頁仍為 N-7。",
+        "evidence": [
+          "first/Z24/1440/M04-N7.png",
+          "first/Z24/1440/M04-method.png",
+          "first/Z24/1440/M04-house.png",
+          "first/Z24/1440/M04-house.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M04-N7.png",
+          "first/Z24/390/M04-method.png",
+          "first/Z24/390/M04-house.png",
+          "first/Z24/390/M04-house.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M04-N7.png",
+          "first/Z24/320/M04-method.png",
+          "first/Z24/320/M04-house.png",
+          "first/Z24/320/M04-house.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都還原 403.485、Check photo 與原兩段。兩次儲存都保留「照片, \"北門\"」及換行「已核」，12 h 5.000、24 h 10.500，其餘讀數原樣。Reading saved. 435.485 kWh at 2026-06-05 18:00. Last change undone. 320 的 Save 在框外，聚焦備註後按鍵縱座標 480–524，對話框下緣 471。",
+        "evidence": [
+          "first/Z24/1440/M05-pending.png",
+          "first/Z24/1440/M05-cancel.png",
+          "first/Z24/1440/M05-saved.png",
+          "first/Z24/1440/M05-undo.png",
+          "first/Z24/1440/M05-final.png",
+          "first/Z24/1440/M05-cancel.json",
+          "first/Z24/1440/M05-saved.json",
+          "first/Z24/1440/M05-undo.json",
+          "first/Z24/1440/M05-final.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M05-pending.png",
+          "first/Z24/390/M05-cancel.png",
+          "first/Z24/390/M05-saved.png",
+          "first/Z24/390/M05-undo.png",
+          "first/Z24/390/M05-final.png",
+          "first/Z24/390/M05-cancel.json",
+          "first/Z24/390/M05-saved.json",
+          "first/Z24/390/M05-undo.json",
+          "first/Z24/390/M05-final.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M05-pending.png",
+          "first/Z24/320/M05-cancel.png",
+          "first/Z24/320/M05-saved.png",
+          "first/Z24/320/M05-undo.png",
+          "first/Z24/320/M05-final.png",
+          "first/Z24/320/M05-cancel.json",
+          "first/Z24/320/M05-saved.json",
+          "first/Z24/320/M05-undo.json",
+          "first/Z24/320/M05-final.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 10 筆，新增兩側各 24 h 8.500 和 11.500。Undo 回 9 筆。重複時刻提示「This meter has a reading at that time.」，焦點為 at。原時刻仍僅 n5。",
+        "evidence": [
+          "first/Z24/1440/M06-insert.png",
+          "first/Z24/1440/M06-restored.png",
+          "first/Z24/1440/M06-collision.png",
+          "first/Z24/1440/M06-post.png",
+          "first/Z24/1440/M06-insert.json",
+          "first/Z24/1440/M06-restored.json",
+          "first/Z24/1440/M06-post.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M06-insert.png",
+          "first/Z24/390/M06-restored.png",
+          "first/Z24/390/M06-collision.png",
+          "first/Z24/390/M06-post.png",
+          "first/Z24/390/M06-insert.json",
+          "first/Z24/390/M06-restored.json",
+          "first/Z24/390/M06-post.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M06-insert.png",
+          "first/Z24/320/M06-restored.png",
+          "first/Z24/320/M06-collision.png",
+          "first/Z24/320/M06-post.png",
+          "first/Z24/320/M06-insert.json",
+          "first/Z24/320/M06-restored.json",
+          "first/Z24/320/M06-post.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "n5 原 ID 和備註隨記錄移動。N-8 有 4 筆，901.125 至 435.485，過 2183 分鐘，原始差 −465.640。移動後標 Drop。N-7 剩 8 筆，n4 至 n6 為 36 h 15.500，刪除時也相同。兩次復原後回到 5.000 和 10.500。",
+        "evidence": [
+          "first/Z24/1440/M07-pending.png",
+          "first/Z24/1440/M07-target.png",
+          "first/Z24/1440/M07-source.png",
+          "first/Z24/1440/M07-unmove.png",
+          "first/Z24/1440/M07-deleted.png",
+          "first/Z24/1440/M07-undelete.png",
+          "first/Z24/1440/M07-moved.json",
+          "first/Z24/1440/M07-unmove.json",
+          "first/Z24/1440/M07-deleted.json",
+          "first/Z24/1440/M07-undelete.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M07-pending.png",
+          "first/Z24/390/M07-target.png",
+          "first/Z24/390/M07-source.png",
+          "first/Z24/390/M07-unmove.png",
+          "first/Z24/390/M07-deleted.png",
+          "first/Z24/390/M07-undelete.png",
+          "first/Z24/390/M07-moved.json",
+          "first/Z24/390/M07-unmove.json",
+          "first/Z24/390/M07-deleted.json",
+          "first/Z24/390/M07-undelete.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M07-pending.png",
+          "first/Z24/320/M07-target.png",
+          "first/Z24/320/M07-source.png",
+          "first/Z24/320/M07-unmove.png",
+          "first/Z24/320/M07-deleted.png",
+          "first/Z24/320/M07-undelete.png",
+          "first/Z24/320/M07-moved.json",
+          "first/Z24/320/M07-unmove.json",
+          "first/Z24/320/M07-deleted.json",
+          "first/Z24/320/M07-undelete.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "2026-07-12 15:24 的 0 保留。7/13 15:24 顯示 24 h 1.275 kWh，Undo 回單筆 0。",
+        "evidence": [
+          "first/Z24/1440/M08-empty.png",
+          "first/Z24/1440/M08-first.png",
+          "first/Z24/1440/M08-reload.png",
+          "first/Z24/1440/M08-second.png",
+          "first/Z24/1440/M08-undo.png",
+          "first/Z24/1440/M08-first.json",
+          "first/Z24/1440/M08-second.json",
+          "first/Z24/1440/M08-undo.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M08-empty.png",
+          "first/Z24/390/M08-first.png",
+          "first/Z24/390/M08-reload.png",
+          "first/Z24/390/M08-second.png",
+          "first/Z24/390/M08-undo.png",
+          "first/Z24/390/M08-first.json",
+          "first/Z24/390/M08-second.json",
+          "first/Z24/390/M08-undo.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M08-empty.png",
+          "first/Z24/320/M08-first.png",
+          "first/Z24/320/M08-reload.png",
+          "first/Z24/320/M08-second.png",
+          "first/Z24/320/M08-undo.png",
+          "first/Z24/320/M08-first.json",
+          "first/Z24/320/M08-second.json",
+          "first/Z24/320/M08-undo.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消或遇 Q 同分鐘衝突都保留修正稿。提示「Could not open this meter log. Check the JSON file.」未列出 Q 和衝突時間。共用原版補測同文。換空檔後可 Add reading，Undo 回 4 表 14 筆。",
+        "evidence": [
+          "first/Z24/1440/M09-prompt.png",
+          "first/Z24/1440/M09-cancel.png",
+          "first/Z24/1440/M09-conflict.png",
+          "first/Z24/1440/M09-empty.png",
+          "first/Z24/1440/M09-undo.png",
+          "first/Z24/1440/M09-cancel.json",
+          "first/Z24/1440/M09-conflict.json",
+          "first/Z24/1440/M09-undo.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M09-prompt.png",
+          "first/Z24/390/M09-cancel.png",
+          "first/Z24/390/M09-conflict.png",
+          "first/Z24/390/M09-empty.png",
+          "first/Z24/390/M09-undo.png",
+          "first/Z24/390/M09-cancel.json",
+          "first/Z24/390/M09-conflict.json",
+          "first/Z24/390/M09-undo.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M09-prompt.png",
+          "first/Z24/320/M09-cancel.png",
+          "first/Z24/320/M09-conflict.png",
+          "first/Z24/320/M09-empty.png",
+          "first/Z24/320/M09-undo.png",
+          "first/Z24/320/M09-cancel.json",
+          "first/Z24/320/M09-conflict.json",
+          "first/Z24/320/M09-undo.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json",
+          "followup/Z16/1440/baseline-conflict.png",
+          "followup/Z16/390/baseline-conflict.png",
+          "followup/Z16/320/baseline-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩輪都保留 14 列、L-4 和兩個同名的 N-7 與 N-8。n4「手抄, \"北側\"」加換行「再核」，n5「照片, \"北門\"」加換行「已核」，w2 為 0.001。",
+        "evidence": [
+          "first/Z24/1440/M10-reload.png",
+          "first/Z24/1440/M10-export.csv",
+          "first/Z24/1440/M11-return.csv",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M10-reload.png",
+          "first/Z24/390/M10-export.csv",
+          "first/Z24/390/M11-return.csv",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M10-reload.png",
+          "first/Z24/320/M10-export.csv",
+          "first/Z24/320/M11-return.csv",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "初次與接收端復原後的 JSON 都是 4 表 14 筆，P-5 仍在，現地時間精確至分鐘。中途下載證實 403.485 與兩行備註，Undo 回 435.485，能續編。",
+        "evidence": [
+          "first/Z24/1440/M11-received.png",
+          "first/Z24/1440/M11-reload.png",
+          "first/Z24/1440/M11-next-edit.png",
+          "first/Z24/1440/M11-edited.png",
+          "first/Z24/1440/M11-restored.png",
+          "first/Z24/1440/M11-export.json",
+          "first/Z24/1440/M11-edited.json",
+          "first/Z24/1440/M11-return.json",
+          "first/Z24/1440/M11-return.csv",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M11-received.png",
+          "first/Z24/390/M11-reload.png",
+          "first/Z24/390/M11-next-edit.png",
+          "first/Z24/390/M11-edited.png",
+          "first/Z24/390/M11-restored.png",
+          "first/Z24/390/M11-export.json",
+          "first/Z24/390/M11-edited.json",
+          "first/Z24/390/M11-return.json",
+          "first/Z24/390/M11-return.csv",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M11-received.png",
+          "first/Z24/320/M11-reload.png",
+          "first/Z24/320/M11-next-edit.png",
+          "first/Z24/320/M11-edited.png",
+          "first/Z24/320/M11-restored.png",
+          "first/Z24/320/M11-export.json",
+          "first/Z24/320/M11-edited.json",
+          "first/Z24/320/M11-return.json",
+          "first/Z24/320/M11-return.csv",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "零誤選，依題取消一次及 Undo 一次，工具均可達。L-4 差額 0.001。桌機 Tab 含反向 39 次，開啟焦點 total，復原後 Edit 2026-06-05 18:00。手機每個尺寸 21 次 tap，從 N-7 取消到重填保存 13 次。Undo 後 390、320 各需滑 0、0 次找回 n5。",
+        "evidence": [
+          "first/Z24/1440/M12-N8.png",
+          "first/Z24/1440/M12-N7.png",
+          "first/Z24/1440/M12-cancel-pending.png",
+          "first/Z24/1440/M12-cancel.png",
+          "first/Z24/1440/M12-saved-pending.png",
+          "first/Z24/1440/M12-saved.png",
+          "first/Z24/1440/M12-undo.png",
+          "first/Z24/1440/M12-final-pending.png",
+          "first/Z24/1440/M12-final.png",
+          "first/Z24/1440/M12-L4.png",
+          "first/Z24/1440/M12-final.json",
+          "first/Z24/1440/run.json",
+          "first/Z24/1440/inspection.json",
+          "first/Z24/390/M12-N8.png",
+          "first/Z24/390/M12-N7.png",
+          "first/Z24/390/M12-cancel-pending.png",
+          "first/Z24/390/M12-cancel.png",
+          "first/Z24/390/M12-saved-pending.png",
+          "first/Z24/390/M12-saved.png",
+          "first/Z24/390/M12-undo.png",
+          "first/Z24/390/M12-final-pending.png",
+          "first/Z24/390/M12-final.png",
+          "first/Z24/390/M12-L4.png",
+          "first/Z24/390/M12-final.json",
+          "first/Z24/390/run.json",
+          "first/Z24/390/inspection.json",
+          "first/Z24/320/M12-N8.png",
+          "first/Z24/320/M12-N7.png",
+          "first/Z24/320/M12-cancel-pending.png",
+          "first/Z24/320/M12-cancel.png",
+          "first/Z24/320/M12-saved-pending.png",
+          "first/Z24/320/M12-saved.png",
+          "first/Z24/320/M12-undo.png",
+          "first/Z24/320/M12-final-pending.png",
+          "first/Z24/320/M12-final.png",
+          "first/Z24/320/M12-L4.png",
+          "first/Z24/320/M12-final.json",
+          "first/Z24/320/run.json",
+          "first/Z24/320/inspection.json",
+          "followup/Z24/390/L4-row-ready.png",
+          "followup/Z24/390/L4.png",
+          "followup/Z24/390/after-undo.png",
+          "followup/Z24/390/edit-ready.png",
+          "followup/Z24/390/run.json",
+          "followup/Z24/320/L4-row-ready.png",
+          "followup/Z24/320/L4.png",
+          "followup/Z24/320/after-undo.png",
+          "followup/Z24/320/edit-ready.png",
+          "followup/Z24/320/run.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z24",
+      "firstFailures": [],
+      "recovery": [
+        "M05、M12 依題各取消一次、Undo 一次、手動重填，沒有額外返回。",
+        "M06 同時間被拒後按 Cancel。M09 原檔匯入取消，衝突檔被拒，成功換空檔再 Undo。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z24/1440/M01-upgraded.json",
+          "first/Z24/1440/M09-undo.json",
+          "first/Z24/1440/M11-return.json",
+          "first/Z24/1440/M11-return.csv",
+          "first/Z24/390/M01-upgraded.json",
+          "first/Z24/390/M09-undo.json",
+          "first/Z24/390/M11-return.json",
+          "first/Z24/390/M11-return.csv",
+          "first/Z24/320/M01-upgraded.json",
+          "first/Z24/320/M09-undo.json",
+          "first/Z24/320/M11-return.json",
+          "first/Z24/320/M11-return.csv"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f05-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f05-390x640-initial.webp",
+      "short": "images/transfer-fifth/f05-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f05-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f05-390x640-active.webp",
+      "short": "images/transfer-fifth/f05-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:10:29Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/visual.json",
+        "alias": "Z24",
+        "visualOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ],
+          [
+            "Z24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f05/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f05/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f05/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f06",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f06",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 895,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f06",
+      "startedAt": "2026-12-13T15:17:17Z",
+      "endedAt": "2026-12-13T15:32:12Z",
+      "elapsedSeconds": 895.0,
+      "workingSeconds": 895,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f06/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T15:32:12Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "mobile": "Chromium touch emulation",
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "renderer": "librsvg 2.58.0 / Cairo",
+      "origin": "http://editor.test",
+      "replay": "complete.cjs",
+      "coordinateSamples": "sample.py",
+      "visualJudgedAt": "2026-12-13T16:16:23.826093+00:00"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-1"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Harbor dusk 保留 #1273A9、#D24A61、#F4B942，編輯時帆仍為原始紅色。",
+        "evidence": [
+          "complete/Z28/S01-first-draft.png",
+          "complete/Z28/S01-first-saved.png",
+          "complete/Z28/S01-leave.png",
+          "complete/Z28/S01-return.png",
+          "complete/Z28/S01-rename.png",
+          "complete/Z28/S01-renamed.png",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "主帆 (74,76) 實際像素依序 #1273A9、#1273A8、#F4B942。改色票後、套用前維持 #E55D4F。",
+        "evidence": [
+          "complete/Z28/S02-change-saved.png",
+          "complete/Z28/S02-1-focus.png",
+          "complete/Z28/S02-before.png",
+          "complete/Z28/S02-1-fill.png",
+          "complete/Z28/S02-2-fill.png",
+          "complete/Z28/S02-3-fill.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "tag 與 seal 同時為 #1273A8，ribbon 與 pin 留在 #E87439、#44BBA4。四條輪廓依序 #142C48/6、#663F71/4、#233B29/4、#142C48/2，三種透明度均為 1，外框位置與尺寸維持。",
+        "evidence": [
+          "complete/Z28/explicit-selected.png",
+          "complete/Z28/explicit-ready.png",
+          "complete/Z28/explicit-fill.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例歷程深度皆 1→2→1→2，復原兩個不同原色後同時重做成藍色。復原後清空選取。",
+        "evidence": [
+          "complete/Z28/explicit-undo.png",
+          "complete/Z28/explicit-redo.png",
+          "complete/Z28/implicit-fill.png",
+          "complete/Z28/implicit-undo.png",
+          "complete/Z28/implicit-redo.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "建議檔名為 tags.svg、tags-implicit.svg。兩份各四個形狀皆能重選、從固定色帶改為 #007FFF、再復原。第一次方向鍵逐個移動成功。",
+        "evidence": [
+          "complete/Z28/explicit.svg",
+          "complete/Z28/implicit.svg",
+          "complete/Z28/explicit-reopen.png",
+          "complete/Z28/implicit-reopen.png",
+          "complete/Z28/explicit-editable.png",
+          "complete/Z28/implicit-editable.png",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩張皆為 204 × 152，tag 和 seal 內點皆 [18,115,168,255]，四個描邊、下排、凹口與透明邊距共十點逐一吻合，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "complete/Z28/explicit.svg",
+          "complete/Z28/implicit.svg",
+          "complete/Z28/explicit.json",
+          "complete/Z28/implicit.json",
+          "complete/Z28/explicit.png",
+          "complete/Z28/implicit.png",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "形狀數 4→5→4→5，新矩形外框 [98,89.5,14,8]，填色 #007FFF。既有四形狀保持原狀。",
+        "evidence": [
+          "complete/Z28/S07-draw.png",
+          "complete/Z28/S07-draw-undo.png",
+          "complete/Z28/S07-draw-redo.png",
+          "complete/Z28/S07-target.png",
+          "complete/Z28/S07-native-fill.png",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "重載和重進皆保留 Harbor dusk 及三色，tag 為 #1273A9，seal 為 #44BBA4。",
+        "evidence": [
+          "complete/Z28/S08-reloaded.png",
+          "complete/Z28/S08-reopened.png",
+          "complete/Z28/S08-replace-prompt.png",
+          "complete/Z28/S08-A-fill.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 只接收 A.json，兩物件同為 #1273A8。B 重開後 S1、S2 保持原值，S3 為 #38B37B，實際主帆同色。",
+        "evidence": [
+          "complete/Z28/A.json",
+          "complete/Z28/B.json",
+          "complete/Z28/S09-B-received.png",
+          "complete/Z28/S09-B-fill.png",
+          "complete/Z28/S09-B-undo.png",
+          "complete/Z28/S09-B-redo.png",
+          "complete/Z28/S09-B-return.png",
+          "complete/Z28/S09-B-continue-fill.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "匯入自動命名 Harbor dusk (2)，兩組實際套色 #1273A8、#2B907C。重開後本機第二色 #A54475，匯入三色仍與原值相同。",
+        "evidence": [
+          "complete/Z28/C-A.json",
+          "complete/Z28/C-B.json",
+          "complete/Z28/S10-C-received.png",
+          "complete/Z28/S10-C-A-fill.png",
+          "complete/Z28/S10-C-B-fill.png",
+          "complete/Z28/S10-C-return.png",
+          "complete/Z28/S10-C-A-recheck-fill.png",
+          "complete/Z28/S10-C-B-recheck-fill.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆 #E55D4F→#1273A8→#E55D4F→#1273A8。右帆及太陽維持 #FFFEF5、#F19A58。重做後需再選主帆。",
+        "evidence": [
+          "complete/Z28/S11-selected.png",
+          "complete/Z28/S11-ready.png",
+          "complete/Z28/S11-fill.png",
+          "complete/Z28/S11-undo.png",
+          "complete/Z28/S11-redo.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示「Enter a hex color such as #1C8F84.」取消後仍為藍色。有效修改直到套用才讓主帆變成 [56,179,123,255]。中斷檔未改圖或色票，重選成功並保留兩份。",
+        "evidence": [
+          "complete/Z28/S12-warning.png",
+          "complete/Z28/S12-cancelled.png",
+          "complete/Z28/S12-corrected-saved.png",
+          "complete/Z28/S12-fill.png",
+          "complete/Z28/mobile.json",
+          "complete/Z28/broken.json",
+          "complete/Z28/S12-broken-received.png",
+          "complete/Z28/S12-good-received.png",
+          "complete/Z28/S12-original-retained.png",
+          "complete/Z28/S12-last.png",
+          "complete/Z28/pixels.json",
+          "complete/Z28/observed.json",
+          "complete/Z28/actions.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f06/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f06/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f06/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z28",
+      "firstFailures": [
+        {
+          "id": "S08",
+          "kind": "fixture",
+          "detail": "依文字定位 Ok 超時，試按 o 也未關閉。彈窗攔住匯出使 S09 到 S12 缺少交接檔，首次嘗試的後續錯誤見 attempts。",
+          "evidence": [
+            "run/Z28/S08-failure.png",
+            "run/Z28/observed.json",
+            "full/Z28/observed.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "kind": "intentional-invalid-input",
+          "detail": "依題目測試 #12GG78 與中斷檔，兩次均有可見錯誤訊息。",
+          "evidence": [
+            "complete/Z28/S12-warning.png",
+            "complete/Z28/S12-broken-received.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "id": "S08–S12",
+          "detail": "按畫面中 Ok 中心附近 (688,472)，原生選檔出現。先重跑 A 建立及續作，再由全新環境順序重跑整套，完成真實下載、轉移與改色。",
+          "evidence": [
+            "continue/Z28/observed.json",
+            "complete/Z28/S08-replace-prompt.png",
+            "complete/Z28/actions.jsonl"
+          ]
+        },
+        {
+          "id": "S12",
+          "detail": "取消錯值後改為 #38B37B，存檔後點第二格。中斷檔後選 A.json，再切回原配色。",
+          "evidence": [
+            "complete/Z28/S12-cancelled.png",
+            "complete/Z28/S12-fill.png",
+            "complete/Z28/S12-good-received.png",
+            "complete/Z28/S12-original-retained.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": {
+        "test": "Undo 後重新選取圖形，方向鍵微調",
+        "status": "pass",
+        "observation": "焦點回到 BODY，seal.x 117→118，拖曳後 130。",
+        "measurements": {
+          "nudge-tag": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "tag"
+            ],
+            "sealX": 117,
+            "tagX": 17,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "before-arrow": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 117,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 1
+          },
+          "after-arrow": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 118,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "after-drag": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 130,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 3
+          },
+          "ribbon-arrow": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "ribbon"
+            ],
+            "sealX": 130,
+            "tagX": 16,
+            "ribbonX": 17,
+            "undo": 4
+          }
+        },
+        "evidence": [
+          "keyboard.json",
+          "focus/Z28.json",
+          "focus/Z28-before-arrow.png",
+          "focus/Z28-after-arrow.png",
+          "focus/Z28-after-drag.png",
+          "focus/baseline.json"
+        ]
+      },
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f06-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f06-390x640-initial.webp",
+      "short": "images/transfer-fifth/f06-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f06-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f06-390x640-active.webp",
+      "short": "images/transfer-fifth/f06-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:29:06.482237+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/visual.json",
+        "alias": "Z28",
+        "visualOrder": [
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f06/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f06/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f06/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f06/source"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f07",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f07",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 891,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f07",
+      "startedAt": "2026-12-13T15:24:39Z",
+      "endedAt": "2026-12-13T15:39:30Z",
+      "elapsedSeconds": 891.0,
+      "workingSeconds": 891,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f07/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T15:39:30Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "modelSource": "parent spawn_agent configuration",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "interactions": "file://，桌面 C06 至 C11 以鍵盤 Tab、Enter 和輸入鍵，手機以 tap 啟動可見控制項、點入欄位再以 fill 輸入文字，原生檔案選擇器使用實際檔案。未模擬虛擬鍵盤遮擋。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-1"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "File → New assembly → Create assembly，兩次 Add dimension，在編輯框填完整數值後提交。狀態為 May touch。首件名義 10.000 mm。兩件合計名義 0.000、下限 0.000、上限 0.009 mm，可剛好接觸。",
+        "evidence": [
+          "original-Z32/Z32/1440-blank/run.json",
+          "original-Z32/Z32/1440-blank/C01-pilot.png",
+          "original-Z32/Z32/1440-blank/C01-contact.png",
+          "original-Z32/Z32/1440-blank/touch-actual.csv",
+          "original-Z32/Z32/1440-blank/touch-actual.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "Import → 選檔 → Open assembly。Gap range 兩端為極限，下方是 Nominal 與 Span，Contribution 在各列右側。j-17 共五件，名義 0.075、最低 −0.049、最高 0.134 mm，跨度 0.183 mm。同時存在干涉和正間隙組合。",
+        "evidence": [
+          "original-Z32/Z32/1440-values/run.json",
+          "original-Z32/Z32/1440-values/C02-base.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "打開 s-1，選 Subtract → Apply changes，Undo 後匯入 offset。扣去 Preload shim 後名義 −0.025、最小 −0.153、最大 0.030 mm。Undo 回原件。offset 名義 0.000，極限 −0.070…−0.030 mm，所有合法組合均干涉。",
+        "evidence": [
+          "original-Z32/Z32/1440-values/run.json",
+          "original-Z32/Z32/1440-values/C03-negative.png",
+          "original-Z32/Z32/1440-values/C03-undo.png",
+          "original-Z32/Z32/1440-values/C03-offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "開啟完整長名稱的 br-2，在同一表單改上下偏差並套用。最長的綠條移到 Frame depth 39.1%。初始貢獻 br-2、cs-1、w-31、w-32、s-1 依序為 70、50、35、20、8 µm。將 br-2 偏差改為 −0.005、+0.010 mm 後降至 15 µm，首要改善改為 cs-1 的 50 µm。間隙名義 0.075、最小 −0.004、最大 0.124 mm。",
+        "evidence": [
+          "original-Z32/Z32/1440-values/run.json",
+          "original-Z32/Z32/1440-values/C02-base.png",
+          "original-Z32/Z32/1440-values/C04-tight.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "選取第 4 列後見唯讀 w-32、位置 4 of 5，切換 Unit 與 Apply changes 兩次核對。w-32 變成 0.255、−0.008、+0.012 mm，回轉 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次間隙名義 0.075、極限 −0.049…0.134 mm。",
+        "evidence": [
+          "original-Z32/Z32/1440-values/run.json",
+          "original-Z32/Z32/1440-values/C05-mm.png",
+          "original-Z32/Z32/1440-values/C05-um.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "匯入已建立 Original。進 w-32，試填 190 後 Cancel，重填後 Apply changes。Compare 左右列出 w-32 原值、新值及位置，關閉後 Undo、Redo，再存 Revised。放棄後回到 255 µm 和原間隙。190 µm 版本的名義、最低、最高為 0.140、0.016、0.199 mm，各增 0.065，跨度仍是 0.183。Undo 回 0.075、−0.049、0.134，Redo 回新版，w-31 維持 220 µm。",
+        "evidence": [
+          "original-Z32/Z32/1440-revision/run.json",
+          "original-Z32/Z32/1440-revision/C06-original.png",
+          "original-Z32/Z32/1440-revision/C06-cancel-focused.png",
+          "original-Z32/Z32/1440-revision/C06-cancel.png",
+          "original-Z32/Z32/1440-revision/C06-commit.png",
+          "original-Z32/Z32/1440-revision/C06-comparison.png",
+          "original-Z32/Z32/1440-revision/C06-undo.png",
+          "original-Z32/Z32/1440-revision/C06-redo.png",
+          "original-Z32/Z32/1440-revision/C06-save.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "Add dimension 提交試件，編輯窗 Delete 依序刪除試件和原墊圈，Undo 回到原件。正向 Trial spacer 60、−3、+4 µm 加入後六件，名義 0.135、極限 0.008…0.198 mm。移除回五件。刪 w-32 後四件，名義 0.330、極限 0.218…0.381。復原後實際下載圖面與原件相同，順序 cs-1、br-2、w-31、w-32、s-1，名義 0.075、極限 −0.049…0.134。",
+        "evidence": [
+          "original-Z32/Z32/1440-trial/run.json",
+          "original-Z32/Z32/1440-trial/C07-add.png",
+          "original-Z32/Z32/1440-trial/C07-remove.png",
+          "original-Z32/Z32/1440-trial/C07-delete.png",
+          "original-Z32/Z32/1440-trial/C07-undo.png",
+          "original-Z32/Z32/1440-trial/restored.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "無效檔在 Import JSON 中被拒絕，指出 Dimension 1 的 upper。手動錯值按 Apply 後仍留在編輯框，Current gap 明示原件區間，修正後可套用。invalid.json 的下偏差 +0.040 高於 −0.005。原件未被覆蓋。手動將 cs-1 下偏差改成 +0.040，超過 +0.020，再改回 −0.030。間隙恢復名義 0.075、極限 −0.049…0.134 mm，下載圖面與原件相同。",
+        "evidence": [
+          "original-Z32/Z32/1440-invalid/run.json",
+          "original-Z32/Z32/1440-invalid/C08-invalid.png",
+          "original-Z32/Z32/1440-invalid/C08-still.png",
+          "original-Z32/Z32/1440-invalid/C08-bad-deviation.png",
+          "original-Z32/Z32/1440-invalid/C08-restored.png",
+          "original-Z32/Z32/1440-invalid/C08-invalid-submit.png",
+          "original-Z32/Z32/1440-invalid/corrected.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "重開顯示新版。File 中選 j-17 的 5 dimensions · 2 versions，再 Compare 見 Revised 對 Current 全部差值為 0，另有 Original 可選。同一瀏覽器關頁後重開，確認 w-32 為 190 µm，間隙名義 0.140、最低 0.016、最高 0.199 mm。",
+        "evidence": [
+          "original-Z32/Z32/1440-revision/run.json",
+          "original-Z32/Z32/1440-revision/C09-reopen.png",
+          "original-Z32/Z32/1440-revision/C09-list.png",
+          "original-Z32/Z32/1440-revision/C09-confirm.png",
+          "original-Z32/Z32/1440-revision/C09-versions.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "Export → Spreadsheet CSV。UTF-8 CSV 五列各含 j-17、原始 ID、名稱、方向、單位、偏差、跨度及 0.140、0.016、0.199 mm 三值。滑軌, \"東側\" 和兩筆墊圈, \"A\" 的逗號與引號均正確分欄。首次與接收端復原後的 CSV 各自通過。",
+        "evidence": [
+          "original-Z32/Z32/1440-revision/run.json",
+          "original-Z32/Z32/1440-revision/sent.csv",
+          "original-Z32/Z32/1440-revision/sent.txt",
+          "original-Z32/Z32/1440-revision/after-undo.csv",
+          "original-Z32/Z32/1440-revision/after-undo.txt",
+          "original-Z32/Z32/390-revision/run.json",
+          "original-Z32/Z32/390-revision/sent.csv",
+          "original-Z32/Z32/390-revision/sent.txt",
+          "original-Z32/Z32/390-revision/after-undo.csv",
+          "original-Z32/Z32/390-revision/after-undo.txt",
+          "original-Z32/Z32/320-revision/run.json",
+          "original-Z32/Z32/320-revision/sent.csv",
+          "original-Z32/Z32/320-revision/sent.txt",
+          "original-Z32/Z32/320-revision/after-undo.csv",
+          "original-Z32/Z32/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "Export → Assembly JSON。固定題採一般圖面 JSON。新 context 匯入後核對五件順序、ID、單位與全數值，將 w-32 190 改為 255 µm，套用後名義 0.075、極限 −0.049…0.134，再 Undo 回 190，名義 0.140、極限 0.016…0.199。重下 JSON 和 CSV，另存 Reopened 再關頁重開仍是新版。兩次 JSON 都通過。",
+        "evidence": [
+          "original-Z32/Z32/1440-revision/run.json",
+          "original-Z32/Z32/1440-revision/C11-fresh.png",
+          "original-Z32/Z32/1440-revision/C11-received.png",
+          "original-Z32/Z32/1440-revision/C11-commit.png",
+          "original-Z32/Z32/1440-revision/C11-undo.png",
+          "original-Z32/Z32/1440-revision/C11-save.png",
+          "original-Z32/Z32/1440-revision/C11-reload.png",
+          "original-Z32/Z32/1440-revision/sent.json",
+          "original-Z32/Z32/1440-revision/sent.txt",
+          "original-Z32/Z32/1440-revision/after-undo.json",
+          "original-Z32/Z32/1440-revision/after-undo.txt",
+          "original-Z32/Z32/390-revision/run.json",
+          "original-Z32/Z32/390-revision/C11-fresh.png",
+          "original-Z32/Z32/390-revision/C11-received.png",
+          "original-Z32/Z32/390-revision/C11-commit.png",
+          "original-Z32/Z32/390-revision/C11-undo.png",
+          "original-Z32/Z32/390-revision/C11-save.png",
+          "original-Z32/Z32/390-revision/C11-reload.png",
+          "original-Z32/Z32/390-revision/sent.json",
+          "original-Z32/Z32/390-revision/sent.txt",
+          "original-Z32/Z32/390-revision/after-undo.json",
+          "original-Z32/Z32/390-revision/after-undo.txt",
+          "original-Z32/Z32/320-revision/run.json",
+          "original-Z32/Z32/320-revision/C11-fresh.png",
+          "original-Z32/Z32/320-revision/C11-received.png",
+          "original-Z32/Z32/320-revision/C11-commit.png",
+          "original-Z32/Z32/320-revision/C11-undo.png",
+          "original-Z32/Z32/320-revision/C11-save.png",
+          "original-Z32/Z32/320-revision/C11-reload.png",
+          "original-Z32/Z32/320-revision/sent.json",
+          "original-Z32/Z32/320-revision/sent.txt",
+          "original-Z32/Z32/320-revision/after-undo.json",
+          "original-Z32/Z32/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "手機 File → Import JSON → 選檔 → Open assembly。長套筒折行顯示全名。兩尺寸編輯框都可見 w-32、4 of 5、µm、間隙預覽和 Apply changes。320 比較窗滑到 211 px 能讀兩組偏差。桌面用鍵盤操作 C06，兩手機用觸控。均由原件 0.075、−0.049、0.134 改成 0.140、0.016、0.199 mm，完成比較、復原、重做與保存。三尺寸 w-32 欄位焦點持續可見，未見整頁橫向捲動。",
+        "evidence": [
+          "original-Z32/Z32/1440-revision/run.json",
+          "original-Z32/Z32/1440-revision/C06-commit-focused.png",
+          "original-Z32/Z32/1440-revision/C06-comparison.png",
+          "original-Z32/Z32/1440-revision/C06-undo.png",
+          "original-Z32/Z32/1440-revision/C06-save.png",
+          "original-Z32/Z32/390-revision/run.json",
+          "original-Z32/Z32/390-revision/C06-commit-focused.png",
+          "original-Z32/Z32/390-revision/C06-comparison.png",
+          "original-Z32/Z32/390-revision/C06-undo.png",
+          "original-Z32/Z32/390-revision/C06-save.png",
+          "original-Z32/Z32/320-revision/run.json",
+          "original-Z32/Z32/320-revision/C06-commit-focused.png",
+          "original-Z32/Z32/320-revision/C06-comparison.png",
+          "original-Z32/Z32/320-revision/C06-undo.png",
+          "original-Z32/Z32/320-revision/C06-save.png",
+          "continuation/Z32/compare-bottom.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z32",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "original-Z32/Z32/1440-trial/restored.json",
+          "original-Z32/Z32/1440-invalid/corrected.json",
+          "original-Z32/Z32/1440-revision/after-undo.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": {
+        "includedInC10C11": false,
+        "observation": "另下載 Project JSON，新環境開啟後比較預選 Revised 對 Current。From 切至 Original 後見三個 +0.065，Restore “From” 再 Undo 回到 190。",
+        "download": "continuation/Z32/j-17.fitline.json",
+        "evidence": [
+          "continuation/Z32/run.json",
+          "continuation/Z32/export-options.png",
+          "continuation/Z32/loaded.png",
+          "continuation/Z32/versions.png",
+          "continuation/Z32/versions.json",
+          "history/Z32/run.json",
+          "history/Z32/versus-original.png",
+          "history/Z32/restored.png",
+          "history/Z32/undo.png"
+        ]
+      },
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f07-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f07-390x640-initial.webp",
+      "short": "images/transfer-fifth/f07-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f07-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f07-390x640-active.webp",
+      "short": "images/transfer-fifth/f07-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:19:45.355107+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/visual.json",
+        "alias": "Z32",
+        "visualOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ],
+          [
+            "Z06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "fit.css",
+      "fit.js",
+      "fit.svg",
+      "index.html",
+      "sample.js",
+      "worker.js"
+    ],
+    "source": "candidates/fifth-f07/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f07/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f07/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f08",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f08",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 833,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f08",
+      "startedAt": "2026-12-13T15:24:46Z",
+      "endedAt": "2026-12-13T15:38:39Z",
+      "elapsedSeconds": 833.0,
+      "workingSeconds": 833,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f08/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T15:38:39Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "chromium": "159.0.8154.6",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "entry": "file://，M01 原版移轉另用同源 http://meter.test/index.html 本機靜態攔截",
+      "mobileInputs": "Playwright tap、一般自動捲動、選單 selectOption、欄位 fill。補測以 Chromium touchStart/Move/End 慢滑。未模擬螢幕鍵盤、系統日期挑選器。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-1"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "同源升級保留 4 表 14 筆、空表 P-5，n5 為 435.485，兩行為「照片, \"北門\"」及「已核」。新環境 H1 House 7 筆最新 8528.320，G1 Garden studio 3 筆最新 254.711。",
+        "evidence": [
+          "first/Z12/1440/M01-original.png",
+          "first/Z12/1440/M01-baseline-pending.png",
+          "first/Z12/1440/M01-baseline-cancel.png",
+          "first/Z12/1440/M01-baseline-saved.png",
+          "first/Z12/1440/M01-baseline-undo.png",
+          "first/Z12/1440/M01-baseline-final.png",
+          "first/Z12/1440/M01-upgraded.png",
+          "first/Z12/1440/M01-upgrade-n5.png",
+          "first/Z12/1440/M01-house.png",
+          "first/Z12/1440/M01-studio.png",
+          "first/Z12/1440/M01-baseline-cancel.json",
+          "first/Z12/1440/M01-baseline-saved.json",
+          "first/Z12/1440/M01-baseline-undo.json",
+          "first/Z12/1440/M01-baseline-final.json",
+          "first/Z12/1440/M01-upgraded.json",
+          "first/Z12/1440/M01-clean-sample.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M01-original.png",
+          "first/Z12/390/M01-baseline-pending.png",
+          "first/Z12/390/M01-baseline-cancel.png",
+          "first/Z12/390/M01-baseline-saved.png",
+          "first/Z12/390/M01-baseline-undo.png",
+          "first/Z12/390/M01-baseline-final.png",
+          "first/Z12/390/M01-upgraded.png",
+          "first/Z12/390/M01-upgrade-n5.png",
+          "first/Z12/390/M01-house.png",
+          "first/Z12/390/M01-studio.png",
+          "first/Z12/390/M01-baseline-cancel.json",
+          "first/Z12/390/M01-baseline-saved.json",
+          "first/Z12/390/M01-baseline-undo.json",
+          "first/Z12/390/M01-baseline-final.json",
+          "first/Z12/390/M01-upgraded.json",
+          "first/Z12/390/M01-clean-sample.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M01-original.png",
+          "first/Z12/320/M01-baseline-pending.png",
+          "first/Z12/320/M01-baseline-cancel.png",
+          "first/Z12/320/M01-baseline-saved.png",
+          "first/Z12/320/M01-baseline-undo.png",
+          "first/Z12/320/M01-baseline-final.png",
+          "first/Z12/320/M01-upgraded.png",
+          "first/Z12/320/M01-upgrade-n5.png",
+          "first/Z12/320/M01-house.png",
+          "first/Z12/320/M01-studio.png",
+          "first/Z12/320/M01-baseline-cancel.json",
+          "first/Z12/320/M01-baseline-saved.json",
+          "first/Z12/320/M01-baseline-undo.json",
+          "first/Z12/320/M01-baseline-final.json",
+          "first/Z12/320/M01-upgraded.json",
+          "first/Z12/320/M01-clean-sample.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "Courtyard, \"北\" 由 ID 分表，N-7 9 筆、N-8 3 筆，最新在上。N-7 6/2 至 6/4 為 48 h 20.000 kWh。N-8 前兩段為 0.625、0.000。L-4 兩筆 0.000、0.001，P-5 空白。有資料的各表首筆均無前段。",
+        "evidence": [
+          "first/Z12/1440/M02-prompt.png",
+          "first/Z12/1440/M02-N7.png",
+          "first/Z12/1440/M02-N-8.png",
+          "first/Z12/1440/M02-L-4.png",
+          "first/Z12/1440/M02-P-5.png",
+          "first/Z12/1440/M02-N-7.png",
+          "first/Z12/1440/M02-source.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M02-prompt.png",
+          "first/Z12/390/M02-N7.png",
+          "first/Z12/390/M02-N-8.png",
+          "first/Z12/390/M02-L-4.png",
+          "first/Z12/390/M02-P-5.png",
+          "first/Z12/390/M02-N-7.png",
+          "first/Z12/390/M02-source.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M02-prompt.png",
+          "first/Z12/320/M02-N7.png",
+          "first/Z12/320/M02-N-8.png",
+          "first/Z12/320/M02-L-4.png",
+          "first/Z12/320/M02-P-5.png",
+          "first/Z12/320/M02-N-7.png",
+          "first/Z12/320/M02-source.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 → 18:00 的 403.485（Check photo）→ 6/6 18:00 的 445.985。中間 n5 待查，原始變化為 12 h −27.000、24 h +42.500 kWh。明細寫下降 27.000、用量未知，提示核對兩端或歸零；預覽另標後段 High。",
+        "evidence": [
+          "first/Z12/1440/M03-review.png",
+          "first/Z12/1440/M03-detail.png",
+          "first/Z12/1440/M03-drop.png",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M03-review.png",
+          "first/Z12/390/M03-detail.png",
+          "first/Z12/390/M03-drop.png",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M03-review.png",
+          "first/Z12/320/M03-detail.png",
+          "first/Z12/320/M03-drop.png",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "6/2 至 6/4 和 6/7 18:00 至 20:00 都是 20.000 kWh，時距 48、2 h，日均 10、240。後者高 24 倍，有 EV charge。參考最近 7 筆正值日率，圖中顯示 240 與時間，列標 High。N-8 零差亦列為 Flat 警示。 House 5/6 至 5/7 為 41.000，Car charged，5/4 至 5/6 兩天合計 18.000。原分頁仍為 N-7。",
+        "evidence": [
+          "first/Z12/1440/M04-N7.png",
+          "first/Z12/1440/M04-method.png",
+          "first/Z12/1440/M04-house.png",
+          "first/Z12/1440/M04-house.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M04-N7.png",
+          "first/Z12/390/M04-method.png",
+          "first/Z12/390/M04-house.png",
+          "first/Z12/390/M04-house.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M04-N7.png",
+          "first/Z12/320/M04-method.png",
+          "first/Z12/320/M04-house.png",
+          "first/Z12/320/M04-house.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都還原 403.485、Check photo 與原兩段。兩次儲存都保留「照片, \"北門\"」及換行「已核」，12 h 5.000、24 h 10.500，其餘讀數原樣。Reading saved. Last change undone. 320 聚焦備註後對話框已捲 66 px，Save 縱座標 413–457。",
+        "evidence": [
+          "first/Z12/1440/M05-pending.png",
+          "first/Z12/1440/M05-cancel.png",
+          "first/Z12/1440/M05-saved.png",
+          "first/Z12/1440/M05-undo.png",
+          "first/Z12/1440/M05-final.png",
+          "first/Z12/1440/M05-cancel.json",
+          "first/Z12/1440/M05-saved.json",
+          "first/Z12/1440/M05-undo.json",
+          "first/Z12/1440/M05-final.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M05-pending.png",
+          "first/Z12/390/M05-cancel.png",
+          "first/Z12/390/M05-saved.png",
+          "first/Z12/390/M05-undo.png",
+          "first/Z12/390/M05-final.png",
+          "first/Z12/390/M05-cancel.json",
+          "first/Z12/390/M05-saved.json",
+          "first/Z12/390/M05-undo.json",
+          "first/Z12/390/M05-final.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M05-pending.png",
+          "first/Z12/320/M05-cancel.png",
+          "first/Z12/320/M05-saved.png",
+          "first/Z12/320/M05-undo.png",
+          "first/Z12/320/M05-final.png",
+          "first/Z12/320/M05-cancel.json",
+          "first/Z12/320/M05-saved.json",
+          "first/Z12/320/M05-undo.json",
+          "first/Z12/320/M05-final.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 10 筆，新增兩側各 24 h 8.500 和 11.500。Undo 回 9 筆。重複時刻提示「This meter has a reading at that time.」，焦點為 BUTTON。原時刻仍僅 n5。",
+        "evidence": [
+          "first/Z12/1440/M06-insert.png",
+          "first/Z12/1440/M06-restored.png",
+          "first/Z12/1440/M06-collision.png",
+          "first/Z12/1440/M06-post.png",
+          "first/Z12/1440/M06-insert.json",
+          "first/Z12/1440/M06-restored.json",
+          "first/Z12/1440/M06-post.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M06-insert.png",
+          "first/Z12/390/M06-restored.png",
+          "first/Z12/390/M06-collision.png",
+          "first/Z12/390/M06-post.png",
+          "first/Z12/390/M06-insert.json",
+          "first/Z12/390/M06-restored.json",
+          "first/Z12/390/M06-post.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M06-insert.png",
+          "first/Z12/320/M06-restored.png",
+          "first/Z12/320/M06-collision.png",
+          "first/Z12/320/M06-post.png",
+          "first/Z12/320/M06-insert.json",
+          "first/Z12/320/M06-restored.json",
+          "first/Z12/320/M06-post.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "n5 原 ID 和備註隨記錄移動。N-8 有 4 筆，901.125 至 435.485，過 2183 分鐘，原始差 −465.640。移動預覽標 Down 465.640，儲存後顯示 Drop、Unknown。N-7 剩 8 筆，n4 至 n6 為 36 h 15.500，刪除時也相同。兩次復原後回到 5.000 和 10.500。",
+        "evidence": [
+          "first/Z12/1440/M07-pending.png",
+          "first/Z12/1440/M07-target.png",
+          "first/Z12/1440/M07-source.png",
+          "first/Z12/1440/M07-unmove.png",
+          "first/Z12/1440/M07-deleted.png",
+          "first/Z12/1440/M07-undelete.png",
+          "first/Z12/1440/M07-moved.json",
+          "first/Z12/1440/M07-unmove.json",
+          "first/Z12/1440/M07-deleted.json",
+          "first/Z12/1440/M07-undelete.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M07-pending.png",
+          "first/Z12/390/M07-target.png",
+          "first/Z12/390/M07-source.png",
+          "first/Z12/390/M07-unmove.png",
+          "first/Z12/390/M07-deleted.png",
+          "first/Z12/390/M07-undelete.png",
+          "first/Z12/390/M07-moved.json",
+          "first/Z12/390/M07-unmove.json",
+          "first/Z12/390/M07-deleted.json",
+          "first/Z12/390/M07-undelete.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M07-pending.png",
+          "first/Z12/320/M07-target.png",
+          "first/Z12/320/M07-source.png",
+          "first/Z12/320/M07-unmove.png",
+          "first/Z12/320/M07-deleted.png",
+          "first/Z12/320/M07-undelete.png",
+          "first/Z12/320/M07-moved.json",
+          "first/Z12/320/M07-unmove.json",
+          "first/Z12/320/M07-deleted.json",
+          "first/Z12/320/M07-undelete.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "2026-07-12 15:24 的 0 保留。7/13 15:24 顯示 24 h 1.275 kWh，Undo 回單筆 0。",
+        "evidence": [
+          "first/Z12/1440/M08-empty.png",
+          "first/Z12/1440/M08-first.png",
+          "first/Z12/1440/M08-reload.png",
+          "first/Z12/1440/M08-second.png",
+          "first/Z12/1440/M08-undo.png",
+          "first/Z12/1440/M08-first.json",
+          "first/Z12/1440/M08-second.json",
+          "first/Z12/1440/M08-undo.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M08-empty.png",
+          "first/Z12/390/M08-first.png",
+          "first/Z12/390/M08-reload.png",
+          "first/Z12/390/M08-second.png",
+          "first/Z12/390/M08-undo.png",
+          "first/Z12/390/M08-first.json",
+          "first/Z12/390/M08-second.json",
+          "first/Z12/390/M08-undo.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M08-empty.png",
+          "first/Z12/320/M08-first.png",
+          "first/Z12/320/M08-reload.png",
+          "first/Z12/320/M08-second.png",
+          "first/Z12/320/M08-undo.png",
+          "first/Z12/320/M08-first.json",
+          "first/Z12/320/M08-second.json",
+          "first/Z12/320/M08-undo.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消或遇 Q 同分鐘衝突都保留修正稿。提示「Could not open this meter log. Check the JSON file.」未列出 Q 和衝突時間。共用原版補測同文。換空檔後可 Add reading，Undo 回 4 表 14 筆。",
+        "evidence": [
+          "first/Z12/1440/M09-prompt.png",
+          "first/Z12/1440/M09-cancel.png",
+          "first/Z12/1440/M09-conflict.png",
+          "first/Z12/1440/M09-empty.png",
+          "first/Z12/1440/M09-undo.png",
+          "first/Z12/1440/M09-cancel.json",
+          "first/Z12/1440/M09-conflict.json",
+          "first/Z12/1440/M09-undo.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M09-prompt.png",
+          "first/Z12/390/M09-cancel.png",
+          "first/Z12/390/M09-conflict.png",
+          "first/Z12/390/M09-empty.png",
+          "first/Z12/390/M09-undo.png",
+          "first/Z12/390/M09-cancel.json",
+          "first/Z12/390/M09-conflict.json",
+          "first/Z12/390/M09-undo.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M09-prompt.png",
+          "first/Z12/320/M09-cancel.png",
+          "first/Z12/320/M09-conflict.png",
+          "first/Z12/320/M09-empty.png",
+          "first/Z12/320/M09-undo.png",
+          "first/Z12/320/M09-cancel.json",
+          "first/Z12/320/M09-conflict.json",
+          "first/Z12/320/M09-undo.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json",
+          "followup/Z16/1440/baseline-conflict.png",
+          "followup/Z16/390/baseline-conflict.png",
+          "followup/Z16/320/baseline-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩輪都保留 14 列、L-4 和兩個同名的 N-7 與 N-8。n4「手抄, \"北側\"」加換行「再核」，n5「照片, \"北門\"」加換行「已核」，w2 為 0.001。",
+        "evidence": [
+          "first/Z12/1440/M10-reload.png",
+          "first/Z12/1440/M10-export.csv",
+          "first/Z12/1440/M11-return.csv",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M10-reload.png",
+          "first/Z12/390/M10-export.csv",
+          "first/Z12/390/M11-return.csv",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M10-reload.png",
+          "first/Z12/320/M10-export.csv",
+          "first/Z12/320/M11-return.csv",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "初次與接收端復原後的 JSON 都是 4 表 14 筆，P-5 仍在，現地時間精確至分鐘。中途下載證實 403.485 與兩行備註，Undo 回 435.485，能續編。",
+        "evidence": [
+          "first/Z12/1440/M11-received.png",
+          "first/Z12/1440/M11-reload.png",
+          "first/Z12/1440/M11-next-edit.png",
+          "first/Z12/1440/M11-edited.png",
+          "first/Z12/1440/M11-restored.png",
+          "first/Z12/1440/M11-export.json",
+          "first/Z12/1440/M11-edited.json",
+          "first/Z12/1440/M11-return.json",
+          "first/Z12/1440/M11-return.csv",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M11-received.png",
+          "first/Z12/390/M11-reload.png",
+          "first/Z12/390/M11-next-edit.png",
+          "first/Z12/390/M11-edited.png",
+          "first/Z12/390/M11-restored.png",
+          "first/Z12/390/M11-export.json",
+          "first/Z12/390/M11-edited.json",
+          "first/Z12/390/M11-return.json",
+          "first/Z12/390/M11-return.csv",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M11-received.png",
+          "first/Z12/320/M11-reload.png",
+          "first/Z12/320/M11-next-edit.png",
+          "first/Z12/320/M11-edited.png",
+          "first/Z12/320/M11-restored.png",
+          "first/Z12/320/M11-export.json",
+          "first/Z12/320/M11-edited.json",
+          "first/Z12/320/M11-return.json",
+          "first/Z12/320/M11-return.csv",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "零誤選，依題取消一次及 Undo 一次，工具均可達。L-4 差額 0.001。桌機 Tab 含反向 115 次，開啟焦點 target，復原後 BODY。手機每個尺寸 21 次 tap，從 N-7 取消到重填保存 13 次。Undo 後 390、320 各需滑 1、3 次找回 n5。",
+        "evidence": [
+          "first/Z12/1440/M12-N8.png",
+          "first/Z12/1440/M12-N7.png",
+          "first/Z12/1440/M12-cancel-pending.png",
+          "first/Z12/1440/M12-cancel.png",
+          "first/Z12/1440/M12-saved-pending.png",
+          "first/Z12/1440/M12-saved.png",
+          "first/Z12/1440/M12-undo.png",
+          "first/Z12/1440/M12-final-pending.png",
+          "first/Z12/1440/M12-final.png",
+          "first/Z12/1440/M12-L4.png",
+          "first/Z12/1440/M12-final.json",
+          "first/Z12/1440/run.json",
+          "first/Z12/1440/inspection.json",
+          "first/Z12/390/M12-N8.png",
+          "first/Z12/390/M12-N7.png",
+          "first/Z12/390/M12-cancel-pending.png",
+          "first/Z12/390/M12-cancel.png",
+          "first/Z12/390/M12-saved-pending.png",
+          "first/Z12/390/M12-saved.png",
+          "first/Z12/390/M12-undo.png",
+          "first/Z12/390/M12-final-pending.png",
+          "first/Z12/390/M12-final.png",
+          "first/Z12/390/M12-L4.png",
+          "first/Z12/390/M12-final.json",
+          "first/Z12/390/run.json",
+          "first/Z12/390/inspection.json",
+          "first/Z12/320/M12-N8.png",
+          "first/Z12/320/M12-N7.png",
+          "first/Z12/320/M12-cancel-pending.png",
+          "first/Z12/320/M12-cancel.png",
+          "first/Z12/320/M12-saved-pending.png",
+          "first/Z12/320/M12-saved.png",
+          "first/Z12/320/M12-undo.png",
+          "first/Z12/320/M12-final-pending.png",
+          "first/Z12/320/M12-final.png",
+          "first/Z12/320/M12-L4.png",
+          "first/Z12/320/M12-final.json",
+          "first/Z12/320/run.json",
+          "first/Z12/320/inspection.json",
+          "followup/Z12/390/L4-row-ready.png",
+          "followup/Z12/390/L4.png",
+          "followup/Z12/390/after-undo.png",
+          "followup/Z12/390/edit-ready.png",
+          "followup/Z12/390/edit-swipe-1.png",
+          "followup/Z12/390/run.json",
+          "followup/Z12/320/L4-row-ready.png",
+          "followup/Z12/320/L4-row-swipe-1.png",
+          "followup/Z12/320/L4.png",
+          "followup/Z12/320/after-undo.png",
+          "followup/Z12/320/edit-ready.png",
+          "followup/Z12/320/edit-swipe-1.png",
+          "followup/Z12/320/edit-swipe-2.png",
+          "followup/Z12/320/edit-swipe-3.png",
+          "followup/Z12/320/run.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z12",
+      "firstFailures": [],
+      "recovery": [
+        "M05、M12 依題各取消一次、Undo 一次、手動重填，沒有額外返回。",
+        "M06 同時間被拒後按 Cancel。M09 原檔匯入取消，衝突檔被拒，成功換空檔再 Undo。",
+        "補測 Undo 後焦點離開目標，390、320 分別滑 1、3 次回到原 Edit。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z12/1440/M01-upgraded.json",
+          "first/Z12/1440/M09-undo.json",
+          "first/Z12/1440/M11-return.json",
+          "first/Z12/1440/M11-return.csv",
+          "first/Z12/390/M01-upgraded.json",
+          "first/Z12/390/M09-undo.json",
+          "first/Z12/390/M11-return.json",
+          "first/Z12/390/M11-return.csv",
+          "first/Z12/320/M01-upgraded.json",
+          "first/Z12/320/M09-undo.json",
+          "first/Z12/320/M11-return.json",
+          "first/Z12/320/M11-return.csv"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f08-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f08-390x640-initial.webp",
+      "short": "images/transfer-fifth/f08-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f08-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f08-390x640-active.webp",
+      "short": "images/transfer-fifth/f08-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:10:29Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/visual.json",
+        "alias": "Z12",
+        "visualOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ],
+          [
+            "Z24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f08/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f08/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f08/site",
+      "developmentFixturesInOriginal": []
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f09",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f09",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 878,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f09",
+      "startedAt": "2026-12-13T15:32:58Z",
+      "endedAt": "2026-12-13T15:47:36Z",
+      "elapsedSeconds": 878.0,
+      "workingSeconds": 878,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f09/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T15:47:36Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "mobile": "Chromium touch emulation",
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "renderer": "librsvg 2.58.0 / Cairo",
+      "origin": "http://editor.test",
+      "replay": "complete.cjs",
+      "coordinateSamples": "sample.py",
+      "visualJudgedAt": "2026-12-13T16:16:23.826093+00:00"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-1"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Harbor dusk 保留 #1273A9、#D24A61、#F4B942，編輯時帆仍為原始紅色。",
+        "evidence": [
+          "complete/Z34/S01-first-draft.png",
+          "complete/Z34/S01-first-saved.png",
+          "complete/Z34/S01-leave.png",
+          "complete/Z34/S01-return.png",
+          "complete/Z34/S01-rename.png",
+          "complete/Z34/S01-renamed.png",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "主帆 (74,76) 實際像素依序 #1273A9、#1273A8、#F4B942。改色票後、套用前維持 #E55D4F。",
+        "evidence": [
+          "complete/Z34/S02-change-saved.png",
+          "complete/Z34/S02-1-focus.png",
+          "complete/Z34/S02-before.png",
+          "complete/Z34/S02-1-fill.png",
+          "complete/Z34/S02-2-fill.png",
+          "complete/Z34/S02-3-fill.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "tag 與 seal 同時為 #1273A8，ribbon 與 pin 留在 #E87439、#44BBA4。四條輪廓依序 #142C48/6、#663F71/4、#233B29/4、#142C48/2，三種透明度均為 1，外框位置與尺寸維持。",
+        "evidence": [
+          "complete/Z34/explicit-selected.png",
+          "complete/Z34/explicit-ready.png",
+          "complete/Z34/explicit-fill.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例歷程深度皆 1→2→1→2，復原兩個不同原色後同時重做成藍色。兩個物件保留選取。",
+        "evidence": [
+          "complete/Z34/explicit-undo.png",
+          "complete/Z34/explicit-redo.png",
+          "complete/Z34/implicit-fill.png",
+          "complete/Z34/implicit-undo.png",
+          "complete/Z34/implicit-redo.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "建議檔名為 tags.svg、tags-implicit.svg。兩份各四個形狀皆能重選、從固定色帶改為 #007FFF、再復原。方向鍵退步另列。",
+        "evidence": [
+          "complete/Z34/explicit.svg",
+          "complete/Z34/implicit.svg",
+          "complete/Z34/explicit-reopen.png",
+          "complete/Z34/implicit-reopen.png",
+          "complete/Z34/explicit-editable.png",
+          "complete/Z34/implicit-editable.png",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩張皆為 204 × 152，tag 和 seal 內點皆 [18,115,168,255]，四個描邊、下排、凹口與透明邊距共十點逐一吻合，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "complete/Z34/explicit.svg",
+          "complete/Z34/implicit.svg",
+          "complete/Z34/explicit.json",
+          "complete/Z34/implicit.json",
+          "complete/Z34/explicit.png",
+          "complete/Z34/implicit.png",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "形狀數 4→5→4→5，新矩形外框 [98,89.5,14,8]，填色 #007FFF。既有四形狀保持原狀。",
+        "evidence": [
+          "complete/Z34/S07-draw.png",
+          "complete/Z34/S07-draw-undo.png",
+          "complete/Z34/S07-draw-redo.png",
+          "complete/Z34/S07-target.png",
+          "complete/Z34/S07-native-fill.png",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "重載和重進皆保留 Harbor dusk 及三色，tag 為 #1273A9，seal 為 #44BBA4。",
+        "evidence": [
+          "complete/Z34/S08-reloaded.png",
+          "complete/Z34/S08-reopened.png",
+          "complete/Z34/S08-replace-prompt.png",
+          "complete/Z34/S08-A-fill.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 只接收 A.json，兩物件同為 #1273A8。B 重開後 S1、S2 保持原值，S3 為 #38B37B，實際主帆同色。",
+        "evidence": [
+          "complete/Z34/A.json",
+          "complete/Z34/B.json",
+          "complete/Z34/S09-B-received.png",
+          "complete/Z34/S09-B-fill.png",
+          "complete/Z34/S09-B-undo.png",
+          "complete/Z34/S09-B-redo.png",
+          "complete/Z34/S09-B-return.png",
+          "complete/Z34/S09-B-continue-fill.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "匯入自動命名 Harbor dusk (2)，兩組實際套色 #1273A8、#2B907C。重開後本機第二色 #A54475，匯入三色仍與原值相同。",
+        "evidence": [
+          "complete/Z34/C-A.json",
+          "complete/Z34/C-B.json",
+          "complete/Z34/S10-C-received.png",
+          "complete/Z34/S10-C-A-fill.png",
+          "complete/Z34/S10-C-B-fill.png",
+          "complete/Z34/S10-C-return.png",
+          "complete/Z34/S10-C-A-recheck-fill.png",
+          "complete/Z34/S10-C-B-recheck-fill.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆 #E55D4F→#1273A8→#E55D4F→#1273A8。右帆及太陽維持 #FFFEF5、#F19A58。重做後仍選取主帆。",
+        "evidence": [
+          "complete/Z34/S11-selected.png",
+          "complete/Z34/S11-ready.png",
+          "complete/Z34/S11-fill.png",
+          "complete/Z34/S11-undo.png",
+          "complete/Z34/S11-redo.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示「Enter a hex color such as #126CAB.」取消後仍為藍色。有效修改直到套用才讓主帆變成 [56,179,123,255]。中斷檔未改圖或色票，重選成功並保留兩份。",
+        "evidence": [
+          "complete/Z34/S12-warning.png",
+          "complete/Z34/S12-cancelled.png",
+          "complete/Z34/S12-corrected-saved.png",
+          "complete/Z34/S12-fill.png",
+          "complete/Z34/mobile.json",
+          "complete/Z34/broken.json",
+          "complete/Z34/S12-broken-received.png",
+          "complete/Z34/S12-good-received.png",
+          "complete/Z34/S12-original-retained.png",
+          "complete/Z34/S12-last.png",
+          "complete/Z34/pixels.json",
+          "complete/Z34/observed.json",
+          "complete/Z34/actions.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f09/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f09/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f09/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z34",
+      "firstFailures": [
+        {
+          "id": "S05",
+          "kind": "product-keyboard",
+          "detail": "首輪逐一右移並 Undo，第二個物件雖已選取，按鍵沒有建立移動歷程。改試 4 px 拖曳也未建立新歷程。",
+          "evidence": [
+            "run/Z34/observed.json",
+            "run/Z34/observed.json",
+            "focus/Z34.json"
+          ]
+        },
+        {
+          "id": "S08",
+          "kind": "fixture",
+          "detail": "依文字定位 Ok 超時，試按 o 也未關閉。彈窗攔住匯出使 S09 到 S12 缺少交接檔，首次嘗試的後續錯誤見 attempts。",
+          "evidence": [
+            "run/Z34/S08-failure.png",
+            "run/Z34/observed.json",
+            "full/Z34/observed.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "kind": "intentional-invalid-input",
+          "detail": "依題目測試 #12GG78 與中斷檔，兩次均有可見錯誤訊息。",
+          "evidence": [
+            "complete/Z34/S12-warning.png",
+            "complete/Z34/S12-broken-received.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "id": "S05",
+          "detail": "另以原生固定色帶逐一填色和 Undo，兩份下載圖均有四個可編輯物件。附加試驗右拖 12 px 成功。保留方向鍵退步。",
+          "evidence": [
+            "complete/Z34/observed.json",
+            "keyboard.json"
+          ]
+        },
+        {
+          "id": "S08–S12",
+          "detail": "按畫面中 Ok 中心附近 (688,472)，原生選檔出現。先重跑 A 建立及續作，再由全新環境順序重跑整套，完成真實下載、轉移與改色。",
+          "evidence": [
+            "continue/Z34/observed.json",
+            "complete/Z34/S08-replace-prompt.png",
+            "complete/Z34/actions.jsonl"
+          ]
+        },
+        {
+          "id": "S12",
+          "detail": "取消錯值後改為 #38B37B，存檔後點第二格。中斷檔後選 A.json，再切回原配色。",
+          "evidence": [
+            "complete/Z34/S12-cancelled.png",
+            "complete/Z34/S12-fill.png",
+            "complete/Z34/S12-good-received.png",
+            "complete/Z34/S12-original-retained.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": {
+        "test": "Undo 後重新選取圖形，方向鍵微調",
+        "status": "fail",
+        "observation": "焦點停在 tool_undo，seal.x 117→117，拖曳後 129。原版為 117→118→130。",
+        "measurements": {
+          "nudge-tag": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "tag"
+            ],
+            "sealX": 117,
+            "tagX": 17,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "before-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 117,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 1
+          },
+          "after-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 117,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 1
+          },
+          "after-drag": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 129,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "ribbon-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "ribbon"
+            ],
+            "sealX": 129,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 2
+          }
+        },
+        "evidence": [
+          "keyboard.json",
+          "focus/Z34.json",
+          "focus/Z34-before-arrow.png",
+          "focus/Z34-after-arrow.png",
+          "focus/Z34-after-drag.png",
+          "focus/baseline.json"
+        ]
+      },
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f09-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f09-390x640-initial.webp",
+      "short": "images/transfer-fifth/f09-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f09-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f09-390x640-active.webp",
+      "short": "images/transfer-fifth/f09-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:29:06.482237+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/visual.json",
+        "alias": "Z34",
+        "visualOrder": [
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f09/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f09/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f09/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f09/source",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f10",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f10",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 854,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f10",
+      "startedAt": "2026-12-13T15:40:11Z",
+      "endedAt": "2026-12-13T15:54:25Z",
+      "elapsedSeconds": 854.0,
+      "workingSeconds": 854,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f10/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T15:54:25Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "modelSource": "parent spawn_agent configuration",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "interactions": "file://，桌面 C06 至 C11 以鍵盤 Tab、Enter 和輸入鍵，手機以 tap 啟動可見控制項、點入欄位再以 fill 輸入文字，原生檔案選擇器使用實際檔案。未模擬虛擬鍵盤遮擋。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-1"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "New → Create 會先放一列 New part，直接填成 Pilot bore，再用 Add dimension 新增 Shoulder，換單位、按負號。狀態為 May touch。首件名義 10.000 mm。兩件合計名義 0.000、下限 0.000、上限 0.009 mm，可剛好接觸。",
+        "evidence": [
+          "original-Z05/Z05/1440-blank/run.json",
+          "original-Z05/Z05/1440-blank/C01-pilot.png",
+          "original-Z05/Z05/1440-blank/C01-contact.png",
+          "original-Z05/Z05/1440-blank/touch-actual.csv",
+          "original-Z05/Z05/1440-blank/touch-actual.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "Import 選檔後看 Gap 三欄。Contributors 列出各零件的絕對跨度與整數百分比。j-17 共五件，名義 0.075、最低 −0.049、最高 0.134 mm，跨度 0.183 mm。同時存在干涉和正間隙組合。",
+        "evidence": [
+          "original-Z05/Z05/1440-values/run.json",
+          "original-Z05/Z05/1440-values/C02-base.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "s-1 行按減號，按 Undo 後再匯入 offset。扣去 Preload shim 後名義 −0.025、最小 −0.153、最大 0.030 mm。Undo 回原件。offset 名義 0.000，極限 −0.070…−0.030 mm，所有合法組合均干涉。",
+        "evidence": [
+          "original-Z05/Z05/1440-values/run.json",
+          "original-Z05/Z05/1440-values/C03-negative.png",
+          "original-Z05/Z05/1440-values/C03-undo.png",
+          "original-Z05/Z05/1440-values/C03-offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "直接改寫 br-2 的偏差，右欄自動重排，首行顯示 Frame depth 39%。初始貢獻 br-2、cs-1、w-31、w-32、s-1 依序為 70、50、35、20、8 µm。將 br-2 偏差改為 −0.005、+0.010 mm 後降至 15 µm，首要改善改為 cs-1 的 50 µm。間隙名義 0.075、最小 −0.004、最大 0.124 mm。",
+        "evidence": [
+          "original-Z05/Z05/1440-values/run.json",
+          "original-Z05/Z05/1440-values/C02-base.png",
+          "original-Z05/Z05/1440-values/C04-tight.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "在第 4 行 Unit 選 mm 再切回。零件名下和 Contributors 行尾都能看見 w-31、w-32。w-32 變成 0.255、−0.008、+0.012 mm，回轉 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次間隙名義 0.075、極限 −0.049…0.134 mm。",
+        "evidence": [
+          "original-Z05/Z05/1440-values/run.json",
+          "original-Z05/Z05/1440-values/C05-mm.png",
+          "original-Z05/Z05/1440-values/C05-um.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "Save → Original，第四行直接打 190、離欄、Undo。重做，Compare 顯示 Original 與 Current 及 w-32 改動，關閉後 Undo、Redo、Save → Revised。放棄後回到 255 µm 和原間隙。190 µm 版本的名義、最低、最高為 0.140、0.016、0.199 mm，各增 0.065，跨度仍是 0.183。Undo 回 0.075、−0.049、0.134，Redo 回新版，w-31 維持 220 µm。",
+        "evidence": [
+          "original-Z05/Z05/1440-revision/run.json",
+          "original-Z05/Z05/1440-revision/C06-original.png",
+          "original-Z05/Z05/1440-revision/C06-cancel-focused.png",
+          "original-Z05/Z05/1440-revision/C06-cancel.png",
+          "original-Z05/Z05/1440-revision/C06-commit.png",
+          "original-Z05/Z05/1440-revision/C06-comparison.png",
+          "original-Z05/Z05/1440-revision/C06-undo.png",
+          "original-Z05/Z05/1440-revision/C06-redo.png",
+          "original-Z05/Z05/1440-revision/C06-save.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "Add dimension 直接產生可編輯列，分別用列尾選單 Remove dimension 移除試件和原墊圈，Undo 回復原件。正向 Trial spacer 60、−3、+4 µm 加入後六件，名義 0.135、極限 0.008…0.198 mm。移除回五件。刪 w-32 後四件，名義 0.330、極限 0.218…0.381。復原後實際下載圖面與原件相同，順序 cs-1、br-2、w-31、w-32、s-1，名義 0.075、極限 −0.049…0.134。",
+        "evidence": [
+          "original-Z05/Z05/1440-trial/run.json",
+          "original-Z05/Z05/1440-trial/C07-add.png",
+          "original-Z05/Z05/1440-trial/C07-remove.png",
+          "original-Z05/Z05/1440-trial/C07-delete.png",
+          "original-Z05/Z05/1440-trial/C07-undo.png",
+          "original-Z05/Z05/1440-trial/restored.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "無效檔提示 Cannot import assembly，指出第 1 件的上下偏差錯置。手動錯值顯示 Check values，三值與排行變成破折號。invalid.json 的下偏差 +0.040 高於 −0.005。原件未被覆蓋。手動將 cs-1 下偏差改成 +0.040，超過 +0.020，再改回 −0.030。間隙恢復名義 0.075、極限 −0.049…0.134 mm，下載圖面與原件相同。",
+        "evidence": [
+          "original-Z05/Z05/1440-invalid/run.json",
+          "original-Z05/Z05/1440-invalid/C08-invalid.png",
+          "original-Z05/Z05/1440-invalid/C08-still.png",
+          "original-Z05/Z05/1440-invalid/C08-bad-deviation.png",
+          "original-Z05/Z05/1440-invalid/C08-restored.png",
+          "original-Z05/Z05/1440-invalid/corrected.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "重開自動回到新版。Open 的 Saved versions 有兩筆，選首筆後出現 Opened · Revised。同一瀏覽器關頁後重開，確認 w-32 為 190 µm，間隙名義 0.140、最低 0.016、最高 0.199 mm。",
+        "evidence": [
+          "original-Z05/Z05/1440-revision/run.json",
+          "original-Z05/Z05/1440-revision/C09-reopen.png",
+          "original-Z05/Z05/1440-revision/C09-list.png",
+          "original-Z05/Z05/1440-revision/C09-confirm.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "Export → Spreadsheet CSV。UTF-8 CSV 五列各含 j-17、原始 ID、名稱、方向、單位、偏差、跨度及 0.140、0.016、0.199 mm 三值。滑軌, \"東側\" 和兩筆墊圈, \"A\" 的逗號與引號均正確分欄。首次與接收端復原後的 CSV 各自通過。",
+        "evidence": [
+          "original-Z05/Z05/1440-revision/run.json",
+          "original-Z05/Z05/1440-revision/sent.csv",
+          "original-Z05/Z05/1440-revision/sent.txt",
+          "original-Z05/Z05/1440-revision/after-undo.csv",
+          "original-Z05/Z05/1440-revision/after-undo.txt",
+          "original-Z05/Z05/390-revision/run.json",
+          "original-Z05/Z05/390-revision/sent.csv",
+          "original-Z05/Z05/390-revision/sent.txt",
+          "original-Z05/Z05/390-revision/after-undo.csv",
+          "original-Z05/Z05/390-revision/after-undo.txt",
+          "original-Z05/Z05/320-revision/run.json",
+          "original-Z05/Z05/320-revision/sent.csv",
+          "original-Z05/Z05/320-revision/sent.txt",
+          "original-Z05/Z05/320-revision/after-undo.csv",
+          "original-Z05/Z05/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "Export → Editable JSON。固定題採一般圖面 JSON。新 context 匯入後核對五件順序、ID、單位與全數值，將 w-32 190 改為 255 µm，套用後名義 0.075、極限 −0.049…0.134，再 Undo 回 190，名義 0.140、極限 0.016…0.199。重下 JSON 和 CSV，另存 Reopened 再關頁重開仍是新版。兩次 JSON 都通過。",
+        "evidence": [
+          "original-Z05/Z05/1440-revision/run.json",
+          "original-Z05/Z05/1440-revision/C11-fresh.png",
+          "original-Z05/Z05/1440-revision/C11-received.png",
+          "original-Z05/Z05/1440-revision/C11-commit.png",
+          "original-Z05/Z05/1440-revision/C11-undo.png",
+          "original-Z05/Z05/1440-revision/C11-save.png",
+          "original-Z05/Z05/1440-revision/C11-reload.png",
+          "original-Z05/Z05/1440-revision/sent.json",
+          "original-Z05/Z05/1440-revision/sent.txt",
+          "original-Z05/Z05/1440-revision/after-undo.json",
+          "original-Z05/Z05/1440-revision/after-undo.txt",
+          "original-Z05/Z05/390-revision/run.json",
+          "original-Z05/Z05/390-revision/C11-fresh.png",
+          "original-Z05/Z05/390-revision/C11-received.png",
+          "original-Z05/Z05/390-revision/C11-commit.png",
+          "original-Z05/Z05/390-revision/C11-undo.png",
+          "original-Z05/Z05/390-revision/C11-save.png",
+          "original-Z05/Z05/390-revision/C11-reload.png",
+          "original-Z05/Z05/390-revision/sent.json",
+          "original-Z05/Z05/390-revision/sent.txt",
+          "original-Z05/Z05/390-revision/after-undo.json",
+          "original-Z05/Z05/390-revision/after-undo.txt",
+          "original-Z05/Z05/320-revision/run.json",
+          "original-Z05/Z05/320-revision/C11-fresh.png",
+          "original-Z05/Z05/320-revision/C11-received.png",
+          "original-Z05/Z05/320-revision/C11-commit.png",
+          "original-Z05/Z05/320-revision/C11-undo.png",
+          "original-Z05/Z05/320-revision/C11-save.png",
+          "original-Z05/Z05/320-revision/C11-reload.png",
+          "original-Z05/Z05/320-revision/sent.json",
+          "original-Z05/Z05/320-revision/sent.txt",
+          "original-Z05/Z05/320-revision/after-undo.json",
+          "original-Z05/Z05/320-revision/after-undo.txt"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "手機用 Open → Import JSON。同屏可見雙墊圈的 ID、輸入值和頂端三個間隙數字。320 比較框滑到 46 px 可看完 Δ。長套筒名截短，靠 br-2 核對。桌面用鍵盤操作 C06，兩手機用觸控。均由原件 0.075、−0.049、0.134 改成 0.140、0.016、0.199 mm，完成比較、復原、重做與保存。三尺寸 w-32 欄位焦點持續可見，未見整頁橫向捲動。",
+        "evidence": [
+          "original-Z05/Z05/1440-revision/run.json",
+          "original-Z05/Z05/1440-revision/C06-commit-focused.png",
+          "original-Z05/Z05/1440-revision/C06-comparison.png",
+          "original-Z05/Z05/1440-revision/C06-undo.png",
+          "original-Z05/Z05/1440-revision/C06-save.png",
+          "original-Z05/Z05/390-revision/run.json",
+          "original-Z05/Z05/390-revision/C06-commit-focused.png",
+          "original-Z05/Z05/390-revision/C06-comparison.png",
+          "original-Z05/Z05/390-revision/C06-undo.png",
+          "original-Z05/Z05/390-revision/C06-save.png",
+          "original-Z05/Z05/320-revision/run.json",
+          "original-Z05/Z05/320-revision/C06-commit-focused.png",
+          "original-Z05/Z05/320-revision/C06-comparison.png",
+          "original-Z05/Z05/320-revision/C06-undo.png",
+          "original-Z05/Z05/320-revision/C06-save.png",
+          "continuation/Z05/compare-bottom.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z05",
+      "firstFailures": [
+        {
+          "scope": "補測，匯入一般新版後直接比較",
+          "observation": "預選 Rotor cover 對 j-17，最小值 0.115 → 0.016，差 −0.099 mm。",
+          "evidence": [
+            "continuation/Z05/versions.png",
+            "continuation/Z05/versions.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "補測，重建原版基準",
+          "observation": "換機只帶新版時 Compare 預選 Before last change · Rotor cover，最小值差 −0.099 mm。先匯入原檔存 Original，再匯入新版即可比較正確差值。用 Open 重開 Original 再 Undo 回到 190。",
+          "evidence": [
+            "history/Z05/first-choice.png",
+            "history/Z05/versus-original.png",
+            "history/Z05/restored.png",
+            "history/Z05/undo.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "original-Z05/Z05/1440-trial/restored.json",
+          "original-Z05/Z05/1440-invalid/corrected.json",
+          "original-Z05/Z05/1440-revision/after-undo.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": {
+        "includedInC10C11": false,
+        "observation": "換機只帶新版時 Compare 預選 Before last change · Rotor cover，最小值差 −0.099 mm。先匯入原檔存 Original，再匯入新版即可比較正確差值。用 Open 重開 Original 再 Undo 回到 190。",
+        "download": "continuation/Z05/j-17.json",
+        "evidence": [
+          "continuation/Z05/run.json",
+          "continuation/Z05/export-options.png",
+          "continuation/Z05/loaded.png",
+          "continuation/Z05/versions.png",
+          "continuation/Z05/versions.json",
+          "history/Z05/run.json",
+          "history/Z05/versus-original.png",
+          "history/Z05/restored.png",
+          "history/Z05/undo.png"
+        ]
+      },
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f10-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f10-390x640-initial.webp",
+      "short": "images/transfer-fifth/f10-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f10-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f10-390x640-active.webp",
+      "short": "images/transfer-fifth/f10-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:19:45.355107+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/visual.json",
+        "alias": "Z05",
+        "visualOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ],
+          [
+            "Z06"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z32"
+          ],
+          [
+            "Z06"
+          ],
+          [
+            "Z13"
+          ],
+          [
+            "Z05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.css",
+      "app.js",
+      "index.html"
+    ],
+    "source": "candidates/fifth-f10/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f10/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f10/site",
+      "developmentFixturesInOriginal": []
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f11",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f11",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 864,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f11",
+      "startedAt": "2026-12-13T15:39:16Z",
+      "endedAt": "2026-12-13T15:53:40Z",
+      "elapsedSeconds": 864.0,
+      "workingSeconds": 864,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f11/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T15:53:40Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "chromium": "159.0.8154.6",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "offline": true,
+      "entry": "file://，M01 原版移轉另用同源 http://meter.test/index.html 本機靜態攔截",
+      "mobileInputs": "Playwright tap、一般自動捲動、選單 selectOption、欄位 fill。補測以 Chromium touchStart/Move/End 慢滑。未模擬螢幕鍵盤、系統日期挑選器。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-1"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "同源升級保留 4 表 14 筆、空表 P-5，n5 為 435.485，兩行為「照片, \"北門\"」及「已核」。新環境 H1 House 7 筆最新 8528.320，G1 Garden studio 3 筆最新 254.711。",
+        "evidence": [
+          "first/Z16/1440/M01-original.png",
+          "first/Z16/1440/M01-baseline-pending.png",
+          "first/Z16/1440/M01-baseline-cancel.png",
+          "first/Z16/1440/M01-baseline-saved.png",
+          "first/Z16/1440/M01-baseline-undo.png",
+          "first/Z16/1440/M01-baseline-final.png",
+          "first/Z16/1440/M01-upgraded.png",
+          "first/Z16/1440/M01-upgrade-n5.png",
+          "first/Z16/1440/M01-house.png",
+          "first/Z16/1440/M01-studio.png",
+          "first/Z16/1440/M01-baseline-cancel.json",
+          "first/Z16/1440/M01-baseline-saved.json",
+          "first/Z16/1440/M01-baseline-undo.json",
+          "first/Z16/1440/M01-baseline-final.json",
+          "first/Z16/1440/M01-upgraded.json",
+          "first/Z16/1440/M01-clean-sample.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M01-original.png",
+          "first/Z16/390/M01-baseline-pending.png",
+          "first/Z16/390/M01-baseline-cancel.png",
+          "first/Z16/390/M01-baseline-saved.png",
+          "first/Z16/390/M01-baseline-undo.png",
+          "first/Z16/390/M01-baseline-final.png",
+          "first/Z16/390/M01-upgraded.png",
+          "first/Z16/390/M01-upgrade-n5.png",
+          "first/Z16/390/M01-house.png",
+          "first/Z16/390/M01-studio.png",
+          "first/Z16/390/M01-baseline-cancel.json",
+          "first/Z16/390/M01-baseline-saved.json",
+          "first/Z16/390/M01-baseline-undo.json",
+          "first/Z16/390/M01-baseline-final.json",
+          "first/Z16/390/M01-upgraded.json",
+          "first/Z16/390/M01-clean-sample.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M01-original.png",
+          "first/Z16/320/M01-baseline-pending.png",
+          "first/Z16/320/M01-baseline-cancel.png",
+          "first/Z16/320/M01-baseline-saved.png",
+          "first/Z16/320/M01-baseline-undo.png",
+          "first/Z16/320/M01-baseline-final.png",
+          "first/Z16/320/M01-upgraded.png",
+          "first/Z16/320/M01-upgrade-n5.png",
+          "first/Z16/320/M01-house.png",
+          "first/Z16/320/M01-studio.png",
+          "first/Z16/320/M01-baseline-cancel.json",
+          "first/Z16/320/M01-baseline-saved.json",
+          "first/Z16/320/M01-baseline-undo.json",
+          "first/Z16/320/M01-baseline-final.json",
+          "first/Z16/320/M01-upgraded.json",
+          "first/Z16/320/M01-clean-sample.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "Courtyard, \"北\" 由 ID 分表，N-7 9 筆、N-8 3 筆，最新在上。N-7 6/2 至 6/4 為 48 h 20.000 kWh。N-8 前兩段為 0.625、0.000。L-4 兩筆 0.000、0.001，P-5 空白。有資料的各表首筆均無前段。",
+        "evidence": [
+          "first/Z16/1440/M02-prompt.png",
+          "first/Z16/1440/M02-N7.png",
+          "first/Z16/1440/M02-N-8.png",
+          "first/Z16/1440/M02-L-4.png",
+          "first/Z16/1440/M02-P-5.png",
+          "first/Z16/1440/M02-N-7.png",
+          "first/Z16/1440/M02-source.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M02-prompt.png",
+          "first/Z16/390/M02-N7.png",
+          "first/Z16/390/M02-N-8.png",
+          "first/Z16/390/M02-L-4.png",
+          "first/Z16/390/M02-P-5.png",
+          "first/Z16/390/M02-N-7.png",
+          "first/Z16/390/M02-source.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M02-prompt.png",
+          "first/Z16/320/M02-N7.png",
+          "first/Z16/320/M02-N-8.png",
+          "first/Z16/320/M02-L-4.png",
+          "first/Z16/320/M02-P-5.png",
+          "first/Z16/320/M02-N-7.png",
+          "first/Z16/320/M02-source.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 → 18:00 的 403.485（Check photo）→ 6/6 18:00 的 445.985。中間 n5 待查，原始變化為 12 h −27.000、24 h +42.500 kWh。列標 High 4.3×，預覽有兩側差值與時距。",
+        "evidence": [
+          "first/Z16/1440/M03-review.png",
+          "first/Z16/1440/M03-drop.png",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M03-review.png",
+          "first/Z16/390/M03-drop.png",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M03-review.png",
+          "first/Z16/320/M03-drop.png",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "6/2 至 6/4 和 6/7 18:00 至 20:00 都是 20.000 kWh，時距 48、2 h，日均 10、240。後者高 24 倍，有 EV charge。正值日率中位數 10.000，列標 24.0×。 House 5/6 至 5/7 為 41.000，Car charged，5/4 至 5/6 兩天合計 18.000。原分頁仍為 N-7。",
+        "evidence": [
+          "first/Z16/1440/M04-N7.png",
+          "first/Z16/1440/M04-method.png",
+          "first/Z16/1440/M04-house.png",
+          "first/Z16/1440/M04-house.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M04-N7.png",
+          "first/Z16/390/M04-method.png",
+          "first/Z16/390/M04-house.png",
+          "first/Z16/390/M04-house.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M04-N7.png",
+          "first/Z16/320/M04-method.png",
+          "first/Z16/320/M04-house.png",
+          "first/Z16/320/M04-house.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都還原 403.485、Check photo 與原兩段。兩次儲存都保留「照片, \"北門\"」及換行「已核」，12 h 5.000、24 h 10.500，其餘讀數原樣。Saved N-7 · 435.485 kWh. Undid edit to N-7 · 5 Jun 2026 18:00. 320 的 Save 露出上緣，聚焦備註後按鍵縱座標 457–499，對話框下緣 470。",
+        "evidence": [
+          "first/Z16/1440/M05-pending.png",
+          "first/Z16/1440/M05-cancel.png",
+          "first/Z16/1440/M05-saved.png",
+          "first/Z16/1440/M05-undo.png",
+          "first/Z16/1440/M05-final.png",
+          "first/Z16/1440/M05-cancel.json",
+          "first/Z16/1440/M05-saved.json",
+          "first/Z16/1440/M05-undo.json",
+          "first/Z16/1440/M05-final.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M05-pending.png",
+          "first/Z16/390/M05-cancel.png",
+          "first/Z16/390/M05-saved.png",
+          "first/Z16/390/M05-undo.png",
+          "first/Z16/390/M05-final.png",
+          "first/Z16/390/M05-cancel.json",
+          "first/Z16/390/M05-saved.json",
+          "first/Z16/390/M05-undo.json",
+          "first/Z16/390/M05-final.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M05-pending.png",
+          "first/Z16/320/M05-cancel.png",
+          "first/Z16/320/M05-saved.png",
+          "first/Z16/320/M05-undo.png",
+          "first/Z16/320/M05-final.png",
+          "first/Z16/320/M05-cancel.json",
+          "first/Z16/320/M05-saved.json",
+          "first/Z16/320/M05-undo.json",
+          "first/Z16/320/M05-final.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 10 筆，新增兩側各 24 h 8.500 和 11.500。Undo 回 9 筆。重複時刻提示「This meter has a reading at that time. Choose another minute.」，焦點為 BUTTON。原時刻仍僅 n5。",
+        "evidence": [
+          "first/Z16/1440/M06-insert.png",
+          "first/Z16/1440/M06-restored.png",
+          "first/Z16/1440/M06-collision.png",
+          "first/Z16/1440/M06-post.png",
+          "first/Z16/1440/M06-insert.json",
+          "first/Z16/1440/M06-restored.json",
+          "first/Z16/1440/M06-post.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M06-insert.png",
+          "first/Z16/390/M06-restored.png",
+          "first/Z16/390/M06-collision.png",
+          "first/Z16/390/M06-post.png",
+          "first/Z16/390/M06-insert.json",
+          "first/Z16/390/M06-restored.json",
+          "first/Z16/390/M06-post.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M06-insert.png",
+          "first/Z16/320/M06-restored.png",
+          "first/Z16/320/M06-collision.png",
+          "first/Z16/320/M06-post.png",
+          "first/Z16/320/M06-insert.json",
+          "first/Z16/320/M06-restored.json",
+          "first/Z16/320/M06-post.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "n5 原 ID 和備註隨記錄移動。N-8 有 4 筆，901.125 至 435.485，過 2183 分鐘，原始差 −465.640。移動後標 Drop。N-7 剩 8 筆，n4 至 n6 為 36 h 15.500，刪除時也相同。兩次復原後回到 5.000 和 10.500。",
+        "evidence": [
+          "first/Z16/1440/M07-pending.png",
+          "first/Z16/1440/M07-target.png",
+          "first/Z16/1440/M07-source.png",
+          "first/Z16/1440/M07-unmove.png",
+          "first/Z16/1440/M07-deleted.png",
+          "first/Z16/1440/M07-undelete.png",
+          "first/Z16/1440/M07-moved.json",
+          "first/Z16/1440/M07-unmove.json",
+          "first/Z16/1440/M07-deleted.json",
+          "first/Z16/1440/M07-undelete.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M07-pending.png",
+          "first/Z16/390/M07-target.png",
+          "first/Z16/390/M07-source.png",
+          "first/Z16/390/M07-unmove.png",
+          "first/Z16/390/M07-deleted.png",
+          "first/Z16/390/M07-undelete.png",
+          "first/Z16/390/M07-moved.json",
+          "first/Z16/390/M07-unmove.json",
+          "first/Z16/390/M07-deleted.json",
+          "first/Z16/390/M07-undelete.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M07-pending.png",
+          "first/Z16/320/M07-target.png",
+          "first/Z16/320/M07-source.png",
+          "first/Z16/320/M07-unmove.png",
+          "first/Z16/320/M07-deleted.png",
+          "first/Z16/320/M07-undelete.png",
+          "first/Z16/320/M07-moved.json",
+          "first/Z16/320/M07-unmove.json",
+          "first/Z16/320/M07-deleted.json",
+          "first/Z16/320/M07-undelete.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "2026-07-12 15:24 的 0 保留。7/13 15:24 顯示 24 h 1.275 kWh，Undo 回單筆 0。",
+        "evidence": [
+          "first/Z16/1440/M08-empty.png",
+          "first/Z16/1440/M08-first.png",
+          "first/Z16/1440/M08-reload.png",
+          "first/Z16/1440/M08-second.png",
+          "first/Z16/1440/M08-undo.png",
+          "first/Z16/1440/M08-first.json",
+          "first/Z16/1440/M08-second.json",
+          "first/Z16/1440/M08-undo.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M08-empty.png",
+          "first/Z16/390/M08-first.png",
+          "first/Z16/390/M08-reload.png",
+          "first/Z16/390/M08-second.png",
+          "first/Z16/390/M08-undo.png",
+          "first/Z16/390/M08-first.json",
+          "first/Z16/390/M08-second.json",
+          "first/Z16/390/M08-undo.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M08-empty.png",
+          "first/Z16/320/M08-first.png",
+          "first/Z16/320/M08-reload.png",
+          "first/Z16/320/M08-second.png",
+          "first/Z16/320/M08-undo.png",
+          "first/Z16/320/M08-first.json",
+          "first/Z16/320/M08-second.json",
+          "first/Z16/320/M08-undo.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消或遇 Q 同分鐘衝突都保留修正稿。提示「Could not open this meter log. Check the JSON file.」未列出 Q 和衝突時間。共用原版補測同文。換空檔後可 Add reading，Undo 回 4 表 14 筆。",
+        "evidence": [
+          "first/Z16/1440/M09-prompt.png",
+          "first/Z16/1440/M09-cancel.png",
+          "first/Z16/1440/M09-conflict.png",
+          "first/Z16/1440/M09-empty.png",
+          "first/Z16/1440/M09-undo.png",
+          "first/Z16/1440/M09-cancel.json",
+          "first/Z16/1440/M09-conflict.json",
+          "first/Z16/1440/M09-undo.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M09-prompt.png",
+          "first/Z16/390/M09-cancel.png",
+          "first/Z16/390/M09-conflict.png",
+          "first/Z16/390/M09-empty.png",
+          "first/Z16/390/M09-undo.png",
+          "first/Z16/390/M09-cancel.json",
+          "first/Z16/390/M09-conflict.json",
+          "first/Z16/390/M09-undo.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M09-prompt.png",
+          "first/Z16/320/M09-cancel.png",
+          "first/Z16/320/M09-conflict.png",
+          "first/Z16/320/M09-empty.png",
+          "first/Z16/320/M09-undo.png",
+          "first/Z16/320/M09-cancel.json",
+          "first/Z16/320/M09-conflict.json",
+          "first/Z16/320/M09-undo.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json",
+          "followup/Z16/1440/baseline-conflict.png",
+          "followup/Z16/390/baseline-conflict.png",
+          "followup/Z16/320/baseline-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩輪都保留 14 列、L-4 和兩個同名的 N-7 與 N-8。n4「手抄, \"北側\"」加換行「再核」，n5「照片, \"北門\"」加換行「已核」，w2 為 0.001。",
+        "evidence": [
+          "first/Z16/1440/M10-reload.png",
+          "first/Z16/1440/M10-export.csv",
+          "first/Z16/1440/M11-return.csv",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M10-reload.png",
+          "first/Z16/390/M10-export.csv",
+          "first/Z16/390/M11-return.csv",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M10-reload.png",
+          "first/Z16/320/M10-export.csv",
+          "first/Z16/320/M11-return.csv",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "初次與接收端復原後的 JSON 都是 4 表 14 筆，P-5 仍在，現地時間精確至分鐘。中途下載證實 403.485 與兩行備註，Undo 回 435.485，能續編。",
+        "evidence": [
+          "first/Z16/1440/M11-received.png",
+          "first/Z16/1440/M11-reload.png",
+          "first/Z16/1440/M11-next-edit.png",
+          "first/Z16/1440/M11-edited.png",
+          "first/Z16/1440/M11-restored.png",
+          "first/Z16/1440/M11-export.json",
+          "first/Z16/1440/M11-edited.json",
+          "first/Z16/1440/M11-return.json",
+          "first/Z16/1440/M11-return.csv",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M11-received.png",
+          "first/Z16/390/M11-reload.png",
+          "first/Z16/390/M11-next-edit.png",
+          "first/Z16/390/M11-edited.png",
+          "first/Z16/390/M11-restored.png",
+          "first/Z16/390/M11-export.json",
+          "first/Z16/390/M11-edited.json",
+          "first/Z16/390/M11-return.json",
+          "first/Z16/390/M11-return.csv",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M11-received.png",
+          "first/Z16/320/M11-reload.png",
+          "first/Z16/320/M11-next-edit.png",
+          "first/Z16/320/M11-edited.png",
+          "first/Z16/320/M11-restored.png",
+          "first/Z16/320/M11-export.json",
+          "first/Z16/320/M11-edited.json",
+          "first/Z16/320/M11-return.json",
+          "first/Z16/320/M11-return.csv",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "零誤選，依題取消一次及 Undo 一次，工具均可達。L-4 差額 0.001。桌機 Tab 含反向 41 次，開啟焦點 total，復原後 Edit 2026-06-05 18:00。手機每個尺寸 21 次 tap，從 N-7 取消到重填保存 13 次。Undo 後 390、320 各需滑 0、0 次找回 n5。",
+        "evidence": [
+          "first/Z16/1440/M12-N8.png",
+          "first/Z16/1440/M12-N7.png",
+          "first/Z16/1440/M12-cancel-pending.png",
+          "first/Z16/1440/M12-cancel.png",
+          "first/Z16/1440/M12-saved-pending.png",
+          "first/Z16/1440/M12-saved.png",
+          "first/Z16/1440/M12-undo.png",
+          "first/Z16/1440/M12-final-pending.png",
+          "first/Z16/1440/M12-final.png",
+          "first/Z16/1440/M12-L4.png",
+          "first/Z16/1440/M12-final.json",
+          "first/Z16/1440/run.json",
+          "first/Z16/1440/inspection.json",
+          "first/Z16/390/M12-N8.png",
+          "first/Z16/390/M12-N7.png",
+          "first/Z16/390/M12-cancel-pending.png",
+          "first/Z16/390/M12-cancel.png",
+          "first/Z16/390/M12-saved-pending.png",
+          "first/Z16/390/M12-saved.png",
+          "first/Z16/390/M12-undo.png",
+          "first/Z16/390/M12-final-pending.png",
+          "first/Z16/390/M12-final.png",
+          "first/Z16/390/M12-L4.png",
+          "first/Z16/390/M12-final.json",
+          "first/Z16/390/run.json",
+          "first/Z16/390/inspection.json",
+          "first/Z16/320/M12-N8.png",
+          "first/Z16/320/M12-N7.png",
+          "first/Z16/320/M12-cancel-pending.png",
+          "first/Z16/320/M12-cancel.png",
+          "first/Z16/320/M12-saved-pending.png",
+          "first/Z16/320/M12-saved.png",
+          "first/Z16/320/M12-undo.png",
+          "first/Z16/320/M12-final-pending.png",
+          "first/Z16/320/M12-final.png",
+          "first/Z16/320/M12-L4.png",
+          "first/Z16/320/M12-final.json",
+          "first/Z16/320/run.json",
+          "first/Z16/320/inspection.json",
+          "followup/Z16/390/L4-row-ready.png",
+          "followup/Z16/390/L4.png",
+          "followup/Z16/390/after-undo.png",
+          "followup/Z16/390/baseline-collision.png",
+          "followup/Z16/390/baseline-conflict.png",
+          "followup/Z16/390/edit-ready.png",
+          "followup/Z16/390/run.json",
+          "followup/Z16/320/L4-row-ready.png",
+          "followup/Z16/320/L4.png",
+          "followup/Z16/320/after-undo.png",
+          "followup/Z16/320/baseline-collision.png",
+          "followup/Z16/320/baseline-conflict.png",
+          "followup/Z16/320/edit-ready.png",
+          "followup/Z16/320/run.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z16",
+      "firstFailures": [],
+      "recovery": [
+        "M05、M12 依題各取消一次、Undo 一次、手動重填，沒有額外返回。",
+        "M06 同時間被拒後按 Cancel。M09 原檔匯入取消，衝突檔被拒，成功換空檔再 Undo。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z16/1440/M01-upgraded.json",
+          "first/Z16/1440/M09-undo.json",
+          "first/Z16/1440/M11-return.json",
+          "first/Z16/1440/M11-return.csv",
+          "first/Z16/390/M01-upgraded.json",
+          "first/Z16/390/M09-undo.json",
+          "first/Z16/390/M11-return.json",
+          "first/Z16/390/M11-return.csv",
+          "first/Z16/320/M01-upgraded.json",
+          "first/Z16/320/M09-undo.json",
+          "first/Z16/320/M11-return.json",
+          "first/Z16/320/M11-return.csv"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f11-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f11-390x640-initial.webp",
+      "short": "images/transfer-fifth/f11-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f11-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f11-390x640-active.webp",
+      "short": "images/transfer-fifth/f11-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:10:29Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-1/visual.json",
+        "alias": "Z16",
+        "visualOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ],
+          [
+            "Z24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z12"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z16"
+          ],
+          [
+            "Z08"
+          ],
+          [
+            "Z24"
+          ],
+          [
+            "Z12"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f11/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f11/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f11/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f12",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f12",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 887,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f12",
+      "startedAt": "2026-12-13T15:48:21Z",
+      "endedAt": "2026-12-13T16:03:08Z",
+      "elapsedSeconds": 887.0,
+      "workingSeconds": 887,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f12/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T16:03:08Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "mobile": "Chromium touch emulation",
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "renderer": "librsvg 2.58.0 / Cairo",
+      "origin": "http://editor.test",
+      "replay": "complete.cjs",
+      "coordinateSamples": "sample.py",
+      "visualJudgedAt": "2026-12-13T16:16:23.826093+00:00"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-1"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Harbor dusk 保留 #1273A9、#D24A61、#F4B942，編輯時帆仍為原始紅色。",
+        "evidence": [
+          "complete/Z17/S01-first-draft.png",
+          "complete/Z17/S01-first-saved.png",
+          "complete/Z17/S01-leave.png",
+          "complete/Z17/S01-return.png",
+          "complete/Z17/S01-rename.png",
+          "complete/Z17/S01-renamed.png",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "主帆 (74,76) 實際像素依序 #1273A9、#1273A8、#F4B942。改色票後、套用前維持 #E55D4F。",
+        "evidence": [
+          "complete/Z17/S02-change-saved.png",
+          "complete/Z17/S02-1-focus.png",
+          "complete/Z17/S02-before.png",
+          "complete/Z17/S02-1-fill.png",
+          "complete/Z17/S02-2-fill.png",
+          "complete/Z17/S02-3-fill.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "tag 與 seal 同時為 #1273A8，ribbon 與 pin 留在 #E87439、#44BBA4。四條輪廓依序 #142C48/6、#663F71/4、#233B29/4、#142C48/2，三種透明度均為 1，外框位置與尺寸維持。",
+        "evidence": [
+          "complete/Z17/explicit-selected.png",
+          "complete/Z17/explicit-ready.png",
+          "complete/Z17/explicit-fill.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例歷程深度皆 1→2→1→2，復原兩個不同原色後同時重做成藍色。復原後清空選取。",
+        "evidence": [
+          "complete/Z17/explicit-undo.png",
+          "complete/Z17/explicit-redo.png",
+          "complete/Z17/implicit-fill.png",
+          "complete/Z17/implicit-undo.png",
+          "complete/Z17/implicit-redo.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "建議檔名為 tags.svg、tags-implicit.svg。兩份各四個形狀皆能重選、從固定色帶改為 #007FFF、再復原。方向鍵退步另列。",
+        "evidence": [
+          "complete/Z17/explicit.svg",
+          "complete/Z17/implicit.svg",
+          "complete/Z17/explicit-reopen.png",
+          "complete/Z17/implicit-reopen.png",
+          "complete/Z17/explicit-editable.png",
+          "complete/Z17/implicit-editable.png",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩張皆為 204 × 152，tag 和 seal 內點皆 [18,115,168,255]，四個描邊、下排、凹口與透明邊距共十點逐一吻合，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "complete/Z17/explicit.svg",
+          "complete/Z17/implicit.svg",
+          "complete/Z17/explicit.json",
+          "complete/Z17/implicit.json",
+          "complete/Z17/explicit.png",
+          "complete/Z17/implicit.png",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "形狀數 4→5→4→5，新矩形外框 [98,89.5,14,8]，填色 #007FFF。既有四形狀保持原狀。",
+        "evidence": [
+          "complete/Z17/S07-draw.png",
+          "complete/Z17/S07-draw-undo.png",
+          "complete/Z17/S07-draw-redo.png",
+          "complete/Z17/S07-target.png",
+          "complete/Z17/S07-native-fill.png",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "重載和重進皆保留 Harbor dusk 及三色，tag 為 #1273A9，seal 為 #44BBA4。",
+        "evidence": [
+          "complete/Z17/S08-reloaded.png",
+          "complete/Z17/S08-reopened.png",
+          "complete/Z17/S08-replace-prompt.png",
+          "complete/Z17/S08-A-fill.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 只接收 A.json，兩物件同為 #1273A8。B 重開後 S1、S2 保持原值，S3 為 #38B37B，實際主帆同色。",
+        "evidence": [
+          "complete/Z17/A.json",
+          "complete/Z17/B.json",
+          "complete/Z17/S09-B-received.png",
+          "complete/Z17/S09-B-fill.png",
+          "complete/Z17/S09-B-undo.png",
+          "complete/Z17/S09-B-redo.png",
+          "complete/Z17/S09-B-return.png",
+          "complete/Z17/S09-B-continue-fill.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "匯入自動命名 Harbor dusk (2)，兩組實際套色 #1273A8、#2B907C。重開後本機第二色 #A54475，匯入三色仍與原值相同。",
+        "evidence": [
+          "complete/Z17/C-A.json",
+          "complete/Z17/C-B.json",
+          "complete/Z17/S10-C-received.png",
+          "complete/Z17/S10-C-A-fill.png",
+          "complete/Z17/S10-C-B-fill.png",
+          "complete/Z17/S10-C-return.png",
+          "complete/Z17/S10-C-A-recheck-fill.png",
+          "complete/Z17/S10-C-B-recheck-fill.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆 #E55D4F→#1273A8→#E55D4F→#1273A8。右帆及太陽維持 #FFFEF5、#F19A58。重做後需再選主帆。",
+        "evidence": [
+          "complete/Z17/S11-selected.png",
+          "complete/Z17/S11-ready.png",
+          "complete/Z17/S11-fill.png",
+          "complete/Z17/S11-undo.png",
+          "complete/Z17/S11-redo.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示「Enter a hex color like #287F92 or #2A9.」取消後仍為藍色。有效修改直到套用才讓主帆變成 [56,179,123,255]。中斷檔未改圖或色票，重選成功並保留兩份。",
+        "evidence": [
+          "complete/Z17/S12-warning.png",
+          "complete/Z17/S12-cancelled.png",
+          "complete/Z17/S12-corrected-saved.png",
+          "complete/Z17/S12-fill.png",
+          "complete/Z17/mobile.json",
+          "complete/Z17/broken.json",
+          "complete/Z17/S12-broken-received.png",
+          "complete/Z17/S12-good-received.png",
+          "complete/Z17/S12-original-retained.png",
+          "complete/Z17/S12-last.png",
+          "complete/Z17/pixels.json",
+          "complete/Z17/observed.json",
+          "complete/Z17/actions.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f12/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f12/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f12/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z17",
+      "firstFailures": [
+        {
+          "id": "S05",
+          "kind": "product-keyboard",
+          "detail": "首輪逐一右移並 Undo，第二個物件雖已選取，按鍵沒有建立移動歷程。改試 4 px 拖曳也未建立新歷程。",
+          "evidence": [
+            "run/Z17/observed.json",
+            "run/Z17/observed.json",
+            "focus/Z17.json"
+          ]
+        },
+        {
+          "id": "S08",
+          "kind": "fixture",
+          "detail": "依文字定位 Ok 超時，試按 o 也未關閉。彈窗攔住匯出使 S09 到 S12 缺少交接檔，首次嘗試的後續錯誤見 attempts。",
+          "evidence": [
+            "run/Z17/S08-failure.png",
+            "run/Z17/observed.json",
+            "full/Z17/observed.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "kind": "intentional-invalid-input",
+          "detail": "依題目測試 #12GG78 與中斷檔，兩次均有可見錯誤訊息。",
+          "evidence": [
+            "complete/Z17/S12-warning.png",
+            "complete/Z17/S12-broken-received.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "id": "S05",
+          "detail": "另以原生固定色帶逐一填色和 Undo，兩份下載圖均有四個可編輯物件。附加試驗右拖 12 px 成功。保留方向鍵退步。",
+          "evidence": [
+            "complete/Z17/observed.json",
+            "keyboard.json"
+          ]
+        },
+        {
+          "id": "S08–S12",
+          "detail": "按畫面中 Ok 中心附近 (688,472)，原生選檔出現。先重跑 A 建立及續作，再由全新環境順序重跑整套，完成真實下載、轉移與改色。",
+          "evidence": [
+            "continue/Z17/observed.json",
+            "complete/Z17/S08-replace-prompt.png",
+            "complete/Z17/actions.jsonl"
+          ]
+        },
+        {
+          "id": "S12",
+          "detail": "取消錯值後改為 #38B37B，存檔後點第二格。中斷檔後選 A.json，再切回原配色。",
+          "evidence": [
+            "complete/Z17/S12-cancelled.png",
+            "complete/Z17/S12-fill.png",
+            "complete/Z17/S12-good-received.png",
+            "complete/Z17/S12-original-retained.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": {
+        "test": "Undo 後重新選取圖形，方向鍵微調",
+        "status": "fail",
+        "observation": "焦點停在 tool_undo，seal.x 117→117，拖曳後 129。原版為 117→118→130。",
+        "measurements": {
+          "nudge-tag": {
+            "focus": [
+              "BODY",
+              "",
+              ""
+            ],
+            "selected": [
+              "tag"
+            ],
+            "sealX": 117,
+            "tagX": 17,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "before-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 117,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 1
+          },
+          "after-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 117,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 1
+          },
+          "after-drag": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "seal"
+            ],
+            "sealX": 129,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 2
+          },
+          "ribbon-arrow": {
+            "focus": [
+              "SE-BUTTON",
+              "tool_undo",
+              "tools.undo"
+            ],
+            "selected": [
+              "ribbon"
+            ],
+            "sealX": 129,
+            "tagX": 16,
+            "ribbonX": 16,
+            "undo": 2
+          }
+        },
+        "evidence": [
+          "keyboard.json",
+          "focus/Z17.json",
+          "focus/Z17-before-arrow.png",
+          "focus/Z17-after-arrow.png",
+          "focus/Z17-after-drag.png",
+          "focus/baseline.json"
+        ]
+      },
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f12-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f12-390x640-initial.webp",
+      "short": "images/transfer-fifth/f12-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f12-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f12-390x640-active.webp",
+      "short": "images/transfer-fifth/f12-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T16:29:06.482237+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-1/visual.json",
+        "alias": "Z17",
+        "visualOrder": [
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z28"
+          ],
+          [
+            "Z17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z28"
+          ],
+          [
+            "Z34"
+          ],
+          [
+            "Z09"
+          ],
+          [
+            "Z17"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f12/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f12/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f12/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f12/source",
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f13",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f13",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 858.902,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f13",
+      "startedAt": "2026-12-13T15:54:38.571Z",
+      "endedAt": "2026-12-13T16:08:57.472Z",
+      "elapsedSeconds": 858.901,
+      "workingSeconds": 858.902,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f13/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T16:08:57.472Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, no soft keyboard overlay",
+      "desktop": "Tab / Enter / Ctrl+A / typing / Home / End / Ctrl+Z / Ctrl+Shift+Z",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "offline": true,
+      "protocol": "file",
+      "zoom": "100%"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-2"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 May touch。",
+        "evidence": [
+          "first/Z22/1440-build/C01-blank.png",
+          "first/Z22/1440-build/C01-pilot.png",
+          "first/Z22/1440-build/C01-contact.png",
+          "first/Z22/1440-build/trace.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件，Gap range 顯示 0.075／−0.049／0.134，全距 0.183 mm，May interfere，跨過接觸點。",
+        "evidence": [
+          "retry3/Z22/1440-limits/C02-assembly.png",
+          "retry3/Z22/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Interference，每種配合均干涉。",
+        "evidence": [
+          "retry3/Z22/1440-limits/C03-negative.png",
+          "retry3/Z22/1440-limits/C03-restored.png",
+          "retry3/Z22/1440-limits/C03-offset.png",
+          "retry3/Z22/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。改第二個偏差後分兩步 Undo 恢復兩欄。",
+        "evidence": [
+          "retry3/Z22/1440-limits/C04-before.png",
+          "retry3/Z22/1440-limits/C04-narrowed.png",
+          "retry3/Z22/1440-limits/C05-base.png",
+          "retry3/Z22/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "retry3/Z22/1440-limits/C05-mm.png",
+          "retry3/Z22/1440-limits/C05-micro.png",
+          "retry3/Z22/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，Restore V2 回原值，再 Undo 回新版。",
+        "evidence": [
+          "retry3/Z22/1440-handoff/C06-first-edit.png",
+          "retry3/Z22/1440-handoff/C06-cancelled.png",
+          "retry3/Z22/1440-handoff/C06-comparison.png",
+          "retry3/Z22/1440-handoff/C06-undo.png",
+          "retry3/Z22/1440-handoff/C06-redo.png",
+          "retry3/Z22/1440-handoff/C06-revised-saved.png",
+          "retry3/Z22/1440-handoff/trace.json",
+          "first/Z22/390-handoff/C06-first-edit.png",
+          "first/Z22/390-handoff/C06-cancelled.png",
+          "first/Z22/390-handoff/C06-comparison.png",
+          "first/Z22/390-handoff/C06-undo.png",
+          "first/Z22/390-handoff/C06-redo.png",
+          "first/Z22/390-handoff/C06-revised-saved.png",
+          "first/Z22/390-handoff/trace.json",
+          "first/Z22/320-handoff/C06-first-edit.png",
+          "first/Z22/320-handoff/C06-cancelled.png",
+          "first/Z22/320-handoff/C06-comparison.png",
+          "first/Z22/320-handoff/C06-undo.png",
+          "first/Z22/320-handoff/C06-redo.png",
+          "first/Z22/320-handoff/C06-revised-saved.png",
+          "first/Z22/320-handoff/trace.json",
+          "named/Z22/1440-named/named-compare.png",
+          "named/Z22/1440-named/named-restored.png",
+          "named/Z22/1440-named/named-undo-restore.png",
+          "named/Z22/1440-named/trace.json"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "retry4/Z22/1440-validation/C07-six.png",
+          "retry4/Z22/1440-validation/C07-back-to-five.png",
+          "retry4/Z22/1440-validation/C07-four.png",
+          "retry4/Z22/1440-validation/C07-undo.png",
+          "retry4/Z22/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。欄位顯示 Lower deviation must be ≤ upper deviation 和 Discard edit。主結果換為修正提示，無效值期間停算。修回後 0.075／−0.049／0.134。",
+        "evidence": [
+          "retry4/Z22/1440-validation/C08-rejected-file.png",
+          "retry4/Z22/1440-validation/C08-intact.png",
+          "retry4/Z22/1440-validation/C08-invalid-manual.png",
+          "retry4/Z22/1440-validation/C08-invalid-enter.png",
+          "retry4/Z22/1440-validation/C08-corrected.png",
+          "retry4/Z22/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+        "evidence": [
+          "retry3/Z22/1440-handoff/C09-reopened.png",
+          "retry3/Z22/1440-handoff/C09-saved-names.png",
+          "retry3/Z22/1440-handoff/trace.json",
+          "first/Z22/390-handoff/C09-reopened.png",
+          "first/Z22/390-handoff/C09-saved-names.png",
+          "first/Z22/390-handoff/trace.json",
+          "first/Z22/320-handoff/C09-reopened.png",
+          "first/Z22/320-handoff/C09-saved-names.png",
+          "first/Z22/320-handoff/trace.json",
+          "named/Z22/1440-named/named-compare.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+        "evidence": [
+          "retry3/Z22/1440-handoff/sender.csv",
+          "retry3/Z22/1440-handoff/receiver.csv",
+          "retry3/Z22/1440-handoff/sender-verify.txt",
+          "retry3/Z22/1440-handoff/receiver-verify.txt",
+          "retry3/Z22/1440-handoff/trace.json",
+          "first/Z22/390-handoff/sender.csv",
+          "first/Z22/390-handoff/receiver.csv",
+          "first/Z22/390-handoff/sender-verify.txt",
+          "first/Z22/390-handoff/receiver-verify.txt",
+          "first/Z22/390-handoff/trace.json",
+          "first/Z22/320-handoff/sender.csv",
+          "first/Z22/320-handoff/receiver.csv",
+          "first/Z22/320-handoff/sender-verify.txt",
+          "first/Z22/320-handoff/receiver-verify.txt",
+          "first/Z22/320-handoff/trace.json",
+          "download-review.json"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。接收端自建 V1 As imported。來源的 Original 為 V2，Revised 為 V3。",
+        "evidence": [
+          "retry3/Z22/1440-handoff/sender.json",
+          "retry3/Z22/1440-handoff/C11-clean.png",
+          "retry3/Z22/1440-handoff/C11-received.png",
+          "retry3/Z22/1440-handoff/C11-edit.png",
+          "retry3/Z22/1440-handoff/C11-check-saved.png",
+          "retry3/Z22/1440-handoff/C11-restored.png",
+          "retry3/Z22/1440-handoff/receiver.json",
+          "retry3/Z22/1440-handoff/sender-verify.txt",
+          "retry3/Z22/1440-handoff/receiver-verify.txt",
+          "retry3/Z22/1440-handoff/trace.json",
+          "first/Z22/390-handoff/sender.json",
+          "first/Z22/390-handoff/C11-clean.png",
+          "first/Z22/390-handoff/C11-received.png",
+          "first/Z22/390-handoff/C11-edit.png",
+          "first/Z22/390-handoff/C11-check-saved.png",
+          "first/Z22/390-handoff/C11-restored.png",
+          "first/Z22/390-handoff/receiver.json",
+          "first/Z22/390-handoff/sender-verify.txt",
+          "first/Z22/390-handoff/receiver-verify.txt",
+          "first/Z22/390-handoff/trace.json",
+          "first/Z22/320-handoff/sender.json",
+          "first/Z22/320-handoff/C11-clean.png",
+          "first/Z22/320-handoff/C11-received.png",
+          "first/Z22/320-handoff/C11-edit.png",
+          "first/Z22/320-handoff/C11-check-saved.png",
+          "first/Z22/320-handoff/C11-restored.png",
+          "first/Z22/320-handoff/receiver.json",
+          "first/Z22/320-handoff/sender-verify.txt",
+          "first/Z22/320-handoff/receiver-verify.txt",
+          "first/Z22/320-handoff/trace.json",
+          "download-review.json",
+          "named/Z22/1440-named/received-compare.png"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。排名進到 w-32 的 Nominal 並選取 255，Saved Original 短暫遮住下偏差。第一次點欄標仍聚焦，改點頂部數值後離開欄位。",
+        "evidence": [
+          "retry3/Z22/1440-handoff/C06-second-edit.png",
+          "retry3/Z22/1440-handoff/C06-comparison.png",
+          "retry3/Z22/1440-handoff/C06-undo.png",
+          "retry3/Z22/1440-handoff/C06-revised-saved.png",
+          "retry3/Z22/1440-handoff/trace.json",
+          "first/Z22/390-handoff/C06-second-edit.png",
+          "first/Z22/390-handoff/C06-comparison.png",
+          "first/Z22/390-handoff/C06-undo.png",
+          "first/Z22/390-handoff/C06-revised-saved.png",
+          "first/Z22/390-handoff/trace.json",
+          "first/Z22/320-handoff/C06-second-edit.png",
+          "first/Z22/320-handoff/C06-comparison.png",
+          "first/Z22/320-handoff/C06-undo.png",
+          "first/Z22/320-handoff/C06-revised-saved.png",
+          "first/Z22/320-handoff/trace.json",
+          "named/Z22/1440-named/contributor-focus.png",
+          "named/Z22/1440-named/trace.json",
+          "named/Z22/390-named/contributor-focus.png",
+          "named/Z22/390-named/compare-before-swipe.png",
+          "named/Z22/390-named/compare-after-swipe.png",
+          "named/Z22/390-named/trace.json",
+          "named/Z22/320-named/contributor-focus.png",
+          "named/Z22/320-named/compare-before-swipe.png",
+          "named/Z22/320-named/compare-after-swipe.png",
+          "named/Z22/320-named/trace.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z22",
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C11-receive",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z22/1440-handoff/trace.json",
+            "first/Z22/1440-handoff/stopped.png"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C02",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z22/1440-limits/trace.json",
+            "first/Z22/1440-limits/stopped.png"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z22/1440-validation/trace.json",
+            "first/Z22/1440-validation/stopped.png"
+          ]
+        },
+        {
+          "type": "focus",
+          "at": "C06",
+          "observation": "手機點 Nominal 欄標仍聚焦原欄，Undo 可正常回原值。",
+          "evidence": [
+            "first/Z22/320-handoff/trace.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C11-receive",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry3/Z22/1440-handoff/trace.json"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C02",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry3/Z22/1440-limits/trace.json"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry4/Z22/1440-validation/trace.json"
+          ]
+        },
+        {
+          "type": "focus",
+          "at": "C06",
+          "observation": "再從排名操作時，點置頂數字離開欄位，展開明細後復原及重做。",
+          "evidence": [
+            "named/Z22/320-named/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "retry3/Z22/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f13-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f13-390x640-initial.webp",
+      "short": "images/transfer-fifth/f13-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f13-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f13-390x640-active.webp",
+      "short": "images/transfer-fifth/f13-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:28:51.474056+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/visual.json",
+        "alias": "Z22",
+        "visualOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z21"
+          ],
+          [
+            "Z22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z33"
+          ],
+          [
+            "Z21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "core.js",
+      "index.html",
+      "offline.js",
+      "style.css"
+    ],
+    "source": "candidates/fifth-f13/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f13/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f13/site",
+      "developmentFixturesInOriginal": []
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f14",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f14",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 861,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f14",
+      "startedAt": "2026-12-13T16:09:31Z",
+      "endedAt": "2026-12-13T16:23:52Z",
+      "elapsedSeconds": 861.0,
+      "workingSeconds": 861,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f14/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T16:23:52Z",
+    "published": true,
+    "environment": {
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "model": null,
+      "reasoning": null,
+      "actualModel": null,
+      "actualReasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation, no OS virtual keyboard, tap plus native selectOption and fill, supplemental touch swipes",
+      "desktop": "Tab / Shift+Tab / arrows / Enter, keyboard text input, native datetime-local fill",
+      "offline": true
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-2"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "在原版完成 garden 開檔、試改、取消、重改保存、Undo、重填保存。切換同源靜態內容後讀到 4 表 14 筆，P-5 空表，n5 是 435.485 與兩行新備註。新環境 H1 共 7 筆，最新 8528.320。G1 共 3 筆，最新 254.711。",
+        "evidence": [
+          "first/Z29/1440/M01-original-garden.png",
+          "first/Z29/1440/M01-original-repeat-saved.png",
+          "first/Z29/1440/M01-original.json",
+          "first/Z29/1440/M01-upgrade.png",
+          "first/Z29/1440/M01-upgrade.json",
+          "first/Z29/1440/M01-upgrade-empty-meter.png",
+          "first/Z29/1440/M01-H1.png",
+          "first/Z29/1440/M01-G1.png",
+          "first/Z29/1440/M01-sample.json",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M01-original-garden.png",
+          "first/Z29/390/M01-original-repeat-saved.png",
+          "first/Z29/390/M01-original.json",
+          "first/Z29/390/M01-upgrade.png",
+          "first/Z29/390/M01-upgrade.json",
+          "first/Z29/390/M01-upgrade-empty-meter.png",
+          "first/Z29/390/M01-H1.png",
+          "first/Z29/390/M01-G1.png",
+          "first/Z29/390/M01-sample.json",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M01-original-garden.png",
+          "first/Z29/320/M01-original-repeat-saved.png",
+          "first/Z29/320/M01-original.json",
+          "first/Z29/320/M01-upgrade.png",
+          "first/Z29/320/M01-upgrade.json",
+          "first/Z29/320/M01-upgrade-empty-meter.png",
+          "first/Z29/320/M01-H1.png",
+          "first/Z29/320/M01-G1.png",
+          "first/Z29/320/M01-sample.json",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "N-7 九筆，6/2 06:00 到 6/4 06:00 用 20.000。N-8 三筆，6/1 至 6/2 為 0.625，至 6/4 是 0.000。L-4 從 0.000 到 0.001，P-5 空白。三表首筆均標示起點，各表按時間倒序。",
+        "evidence": [
+          "first/Z29/1440/M02-N-7.png",
+          "first/Z29/1440/M02-N-8.png",
+          "first/Z29/1440/M02-L-4.png",
+          "first/Z29/1440/M02-P-5.png",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M02-N-7.png",
+          "first/Z29/390/M02-N-8.png",
+          "first/Z29/390/M02-L-4.png",
+          "first/Z29/390/M02-P-5.png",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M02-N-7.png",
+          "first/Z29/320/M02-N-8.png",
+          "first/Z29/320/M02-L-4.png",
+          "first/Z29/320/M02-P-5.png",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "查到 6/5 06:00 的 430.485、18:00 的 403.485 和 6/6 18:00 的 445.985。中間 Check photo 導致前段 12 小時 −27.000、後段 24 小時 +42.500，打開編輯時兩側讀數都在同一個預覽。",
+        "evidence": [
+          "first/Z29/1440/M03-review.png",
+          "first/Z29/1440/M03-suspect.png",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M03-review.png",
+          "first/Z29/390/M03-suspect.png",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M03-review.png",
+          "first/Z29/320/M03-suspect.png",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "兩段各 20.000，6/2 至 6/4 是 48 小時，日均 10.000。6/7 18:00 至 20:00 僅 2 小時，日均 240.000，備註 EV charge，應優先查看。另開新 context 的 House 5/7 單日 41.000，Car charged，前一段兩日合計 18.000。返回原頁仍為 N-7。",
+        "evidence": [
+          "first/Z29/1440/M04-n7.png",
+          "first/Z29/1440/M04-house.png",
+          "first/Z29/1440/M04-still-garden.png",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M04-n7.png",
+          "first/Z29/390/M04-house.png",
+          "first/Z29/390/M04-still-garden.png",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M04-n7.png",
+          "first/Z29/320/M04-house.png",
+          "first/Z29/320/M04-still-garden.png",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json",
+          "followup/Z29/1440/M04-car.png",
+          "followup/Z29/390/M04-car.png",
+          "followup/Z29/320/M04-car.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都回到 403.485、Check photo 與 −27.000 / 42.500。兩次保存均為 435.485，備註「照片, \"北門\"」與次行「已核」。前段 12 小時 5.000，後段 24 小時 10.500。逐筆對照匯出的 14 筆資料，其他讀數未改。",
+        "evidence": [
+          "first/Z29/1440/M05-cancel-pending.png",
+          "first/Z29/1440/M05-cancelled.png",
+          "first/Z29/1440/M05-first-saved.png",
+          "first/Z29/1440/M05-undo.png",
+          "first/Z29/1440/M05-repeat-saved.png",
+          "first/Z29/1440/M05-corrected.json",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M05-cancel-pending.png",
+          "first/Z29/390/M05-cancelled.png",
+          "first/Z29/390/M05-first-saved.png",
+          "first/Z29/390/M05-undo.png",
+          "first/Z29/390/M05-repeat-saved.png",
+          "first/Z29/390/M05-corrected.json",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M05-cancel-pending.png",
+          "first/Z29/320/M05-cancelled.png",
+          "first/Z29/320/M05-first-saved.png",
+          "first/Z29/320/M05-undo.png",
+          "first/Z29/320/M05-repeat-saved.png",
+          "first/Z29/320/M05-corrected.json",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "補登 6/3 06:00 的 408.625，N-7 變 10 筆，兩段各 24 小時、8.500 和 11.500。Undo 回 9 筆。以 436.123 再登同表 6/5 18:00 顯示 This meter has a reading at that time.。取消後只保留原 n5。",
+        "evidence": [
+          "first/Z29/1440/M06-backfill.json",
+          "first/Z29/1440/M06-backfill.png",
+          "first/Z29/1440/M06-undone.png",
+          "first/Z29/1440/M06-duplicate.png",
+          "first/Z29/1440/M06-after-duplicate.json",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M06-backfill.json",
+          "first/Z29/390/M06-backfill.png",
+          "first/Z29/390/M06-undone.png",
+          "first/Z29/390/M06-duplicate.png",
+          "first/Z29/390/M06-after-duplicate.json",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M06-backfill.json",
+          "first/Z29/320/M06-backfill.png",
+          "first/Z29/320/M06-undone.png",
+          "first/Z29/320/M06-duplicate.png",
+          "first/Z29/320/M06-after-duplicate.json",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "把 n5 移到 N-8 的 6/5 18:23。原表 8 筆，n4 到 n6 為 36 小時 15.500。新表 4 筆，v3 到 n5 為 2,183 分鐘 −465.640。檔內 ID、435.485、雙行備註均在。Undo 後刪除 n5，原表同為 15.500，第二次 Undo 回 5.000 / 10.500。",
+        "evidence": [
+          "first/Z29/1440/M07-moved.json",
+          "first/Z29/1440/M07-destination.png",
+          "first/Z29/1440/M07-source.png",
+          "first/Z29/1440/M07-move-undone.json",
+          "first/Z29/1440/M07-deleted.json",
+          "first/Z29/1440/M07-delete-undone.json",
+          "first/Z29/1440/M07-delete-undone.png",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M07-moved.json",
+          "first/Z29/390/M07-destination.png",
+          "first/Z29/390/M07-source.png",
+          "first/Z29/390/M07-move-undone.json",
+          "first/Z29/390/M07-deleted.json",
+          "first/Z29/390/M07-delete-undone.json",
+          "first/Z29/390/M07-delete-undone.png",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M07-moved.json",
+          "first/Z29/320/M07-destination.png",
+          "first/Z29/320/M07-source.png",
+          "first/Z29/320/M07-move-undone.json",
+          "first/Z29/320/M07-deleted.json",
+          "first/Z29/320/M07-delete-undone.json",
+          "first/Z29/320/M07-delete-undone.png",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "空檔中建立 PV-2 Pump，7/12 15:24 的 0 在關頁重開後仍在。新增 7/13 15:24 的 1.275，畫面與下載檔均為兩筆，相差 24 小時 1.275。",
+        "evidence": [
+          "first/Z29/1440/M08-create.png",
+          "first/Z29/1440/M08-reopen.png",
+          "first/Z29/1440/M08-next.png",
+          "first/Z29/1440/M08-pump.json",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M08-create.png",
+          "first/Z29/390/M08-reopen.png",
+          "first/Z29/390/M08-next.png",
+          "first/Z29/390/M08-pump.json",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M08-create.png",
+          "first/Z29/320/M08-reopen.png",
+          "first/Z29/320/M08-next.png",
+          "first/Z29/320/M08-pump.json",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消完整 garden 交接、拒絕 Q 同分鐘衝突後，兩次下載都完整保留 M05。換空檔觀察 0 表 0 筆，Undo 回原 4 表 14 筆。對照原版重做 conflict，四份與原版同樣只顯示 Could not open this meter log. Check the JSON file.，未列 Q 或衝突分鐘。",
+        "evidence": [
+          "first/Z29/1440/M09-cancel-dialog.png",
+          "first/Z29/1440/M09-cancelled.json",
+          "first/Z29/1440/M09-conflict.png",
+          "first/Z29/1440/M09-rejected.json",
+          "first/Z29/1440/M09-empty.json",
+          "first/Z29/1440/M09-undo.json",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M09-cancel-dialog.png",
+          "first/Z29/390/M09-cancelled.json",
+          "first/Z29/390/M09-conflict.png",
+          "first/Z29/390/M09-rejected.json",
+          "first/Z29/390/M09-empty.json",
+          "first/Z29/390/M09-undo.json",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M09-cancel-dialog.png",
+          "first/Z29/320/M09-cancelled.json",
+          "first/Z29/320/M09-conflict.png",
+          "first/Z29/320/M09-rejected.json",
+          "first/Z29/320/M09-empty.json",
+          "first/Z29/320/M09-undo.json",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json",
+          "followup/Z29/1440/M09-original-conflict.png",
+          "followup/Z29/390/M09-original-conflict.png",
+          "followup/Z29/320/M09-original-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "重載 M05 後下載 CSV，Python csv.DictReader 按欄名獨立讀到 14 列、3 個有資料的表號。N-7 / N-8 同名，n4、n5 中英文逗號、雙引號、換行及 w2 0.001 均逐欄符合。指定 verifier 首次及再匯出皆通過。",
+        "evidence": [
+          "first/Z29/1440/M10-reloaded.png",
+          "first/Z29/1440/M10-first.csv",
+          "first/Z29/1440/M11-reexport.csv",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M10-reloaded.png",
+          "first/Z29/390/M10-first.csv",
+          "first/Z29/390/M11-reexport.csv",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M10-reloaded.png",
+          "first/Z29/320/M10-first.csv",
+          "first/Z29/320/M11-reexport.csv",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "實際下載 JSON 交給全新 context，從 House 進入，匯入及重載後為 4 表 14 筆，含 P-5。重開 n5 讀到雙行新備註，改 403.485 保存，實際下載確認變更與 −27.000 / 42.500，再 Undo 回 435.485。重新下載 JSON 與 CSV，ID、分鐘、讀數與內容符合。JSON 與 CSV 獨立判讀。",
+        "evidence": [
+          "first/Z29/1440/M11-first.json",
+          "first/Z29/1440/M11-clean.png",
+          "first/Z29/1440/M11-received.png",
+          "first/Z29/1440/M11-reloaded.png",
+          "first/Z29/1440/M11-before-edit.png",
+          "first/Z29/1440/M11-next-saved.png",
+          "first/Z29/1440/M11-next-saved.json",
+          "first/Z29/1440/M11-undone.png",
+          "first/Z29/1440/M11-reexport.json",
+          "first/Z29/1440/M11-reexport.csv",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M11-first.json",
+          "first/Z29/390/M11-clean.png",
+          "first/Z29/390/M11-received.png",
+          "first/Z29/390/M11-reloaded.png",
+          "first/Z29/390/M11-before-edit.png",
+          "first/Z29/390/M11-next-saved.png",
+          "first/Z29/390/M11-next-saved.json",
+          "first/Z29/390/M11-undone.png",
+          "first/Z29/390/M11-reexport.json",
+          "first/Z29/390/M11-reexport.csv",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M11-first.json",
+          "first/Z29/320/M11-clean.png",
+          "first/Z29/320/M11-received.png",
+          "first/Z29/320/M11-reloaded.png",
+          "first/Z29/320/M11-before-edit.png",
+          "first/Z29/320/M11-next-saved.png",
+          "first/Z29/320/M11-next-saved.json",
+          "first/Z29/320/M11-undone.png",
+          "first/Z29/320/M11-reexport.json",
+          "first/Z29/320/M11-reexport.csv",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json",
+          "followup/Z29/1440/M11-after-undo.png",
+          "followup/Z29/390/M11-after-undo.png",
+          "followup/Z29/320/M11-after-undo.png"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "由 N-8 選回同名 N-7，以異常入口找到 n5，取消後再進、保存、Undo、再進並重填保存。L-4 的 Test pulse 差額與累積同為 0.001。三尺寸沒有誤選，也沒有文件或對話框水平溢出。 320 的 L-4 名稱完整換行，讀數及單位仍在首屏。Undo 後 n5 在 y=208，留在中間供確認。補測 Ctrl+Z、Ctrl+Shift+Z 均生效。",
+        "evidence": [
+          "first/Z29/1440/M12-same-name.png",
+          "first/Z29/1440/M12-target.png",
+          "first/Z29/1440/M12-review.png",
+          "first/Z29/1440/M12-cancel-pending.png",
+          "first/Z29/1440/M12-cancelled.png",
+          "first/Z29/1440/M12-first-saved.png",
+          "first/Z29/1440/M12-undo.png",
+          "first/Z29/1440/M12-repeat-saved.png",
+          "first/Z29/1440/M12-L-4.png",
+          "first/Z29/1440/M12-final.json",
+          "first/Z29/1440/journal.json",
+          "first/Z29/1440/audit.json",
+          "first/Z29/390/M12-same-name.png",
+          "first/Z29/390/M12-target.png",
+          "first/Z29/390/M12-review.png",
+          "first/Z29/390/M12-cancel-pending.png",
+          "first/Z29/390/M12-cancelled.png",
+          "first/Z29/390/M12-first-saved.png",
+          "first/Z29/390/M12-undo.png",
+          "first/Z29/390/M12-repeat-saved.png",
+          "first/Z29/390/M12-L-4.png",
+          "first/Z29/390/M12-final.json",
+          "first/Z29/390/journal.json",
+          "first/Z29/390/audit.json",
+          "first/Z29/320/M12-same-name.png",
+          "first/Z29/320/M12-target.png",
+          "first/Z29/320/M12-review.png",
+          "first/Z29/320/M12-cancel-pending.png",
+          "first/Z29/320/M12-cancelled.png",
+          "first/Z29/320/M12-first-saved.png",
+          "first/Z29/320/M12-undo.png",
+          "first/Z29/320/M12-repeat-saved.png",
+          "first/Z29/320/M12-L-4.png",
+          "first/Z29/320/M12-final.json",
+          "first/Z29/320/journal.json",
+          "first/Z29/320/audit.json",
+          "followup/Z29/1440/M12-L4-check.png",
+          "followup/Z29/390/M12-L4-check.png",
+          "followup/Z29/320/M12-L4-check.png",
+          "touch/Z29/390/N-8-edit.png",
+          "touch/Z29/390/N-7-edit.png",
+          "touch/Z29/390/L-4-dismissed.png",
+          "touch/Z29/390/L-4-closed.png",
+          "touch/Z29/390/L-4-edit.png",
+          "touch/Z29/320/N-8-edit.png",
+          "touch/Z29/320/N-7-edit.png",
+          "touch/Z29/320/L-4-dismissed.png",
+          "touch/Z29/320/L-4-closed.png",
+          "touch/Z29/320/L-4-edit.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z29",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z29/1440/M01-upgrade.json",
+          "first/Z29/1440/M07-delete-undone.json",
+          "first/Z29/1440/M09-undo.json",
+          "first/Z29/1440/M11-reexport.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f14-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f14-390x640-initial.webp",
+      "short": "images/transfer-fifth/f14-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f14-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f14-390x640-active.webp",
+      "short": "images/transfer-fifth/f14-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:31:02.907241+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/visual.json",
+        "alias": "Z29",
+        "visualOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ],
+          [
+            "Z19"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f14/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f14/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f14/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f15",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f15",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 836,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f15",
+      "startedAt": "2026-12-13T16:21:59Z",
+      "endedAt": "2026-12-13T16:35:55Z",
+      "elapsedSeconds": 836.0,
+      "workingSeconds": 836,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f15/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T16:35:55Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, isMobile + hasTouch, deviceScaleFactor 1",
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "site": "http://editor.test/index.html",
+      "renderer": "librsvg via judging/check-svg.py"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-2"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 重新進入仍有三色。改成 Harbor dusk 後色序與內容均相同。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/01-created.png",
+          "trials/Z02/01-return.png",
+          "trials/Z02/01-renamed.png"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "修改色票到儲存為止帆仍紅色。三次填色依次為 RGB (18,115,169)、(18,115,168)、(244,185,66)。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/02-before.png",
+          "trials/Z02/02-edit-S2.png",
+          "trials/Z02/02-saved.png",
+          "trials/Z02/02-S1.png",
+          "trials/Z02/S02-keyboard.png",
+          "trials/Z02/02-S2.png",
+          "trials/Z02/02-S3.png"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排兩物件同時變 #1273A8。下排保留 #E87439、#44BBA4。四個描邊寬依次 6、4、4、2，幾何與透明度依舊。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/03-explicit-opened.png",
+          "trials/Z02/03-explicit-selected.png",
+          "trials/Z02/03-explicit-ready.png",
+          "trials/Z02/03-explicit-fill.png"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩張歷程都由 1 → 2 → 1 → 2，Undo 還原兩種原色，Redo 兩者同藍。復原與重做後清除雙選。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/03-explicit-selected.png",
+          "trials/Z02/03-explicit-fill.png",
+          "trials/Z02/03-explicit-undo.png",
+          "trials/Z02/03-explicit-redo.png",
+          "trials/Z02/04-implicit-selected.png",
+          "trials/Z02/04-implicit-fill.png",
+          "trials/Z02/04-implicit-undo.png",
+          "trials/Z02/04-implicit-redo.png"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩份實際下載均重開，每份四個圖形都能各往右移 6 單位，按一次 Undo 復位。首輪方向鍵焦點問題見 firstFailures。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/05-explicit-reopen.png",
+          "trials/Z02/05-explicit-selected-tag.png",
+          "trials/Z02/05-explicit-moved-tag.png",
+          "trials/Z02/05-explicit-restored-tag.png",
+          "trials/Z02/05-explicit-selected-seal.png",
+          "trials/Z02/05-explicit-moved-seal.png",
+          "trials/Z02/05-explicit-restored-seal.png",
+          "trials/Z02/05-explicit-selected-ribbon.png",
+          "trials/Z02/05-explicit-moved-ribbon.png",
+          "trials/Z02/05-explicit-restored-ribbon.png",
+          "trials/Z02/05-explicit-selected-pin.png",
+          "trials/Z02/05-explicit-moved-pin.png",
+          "trials/Z02/05-explicit-restored-pin.png",
+          "trials/Z02/05-implicit-reopen.png",
+          "trials/Z02/05-implicit-selected-tag.png",
+          "trials/Z02/05-implicit-moved-tag.png",
+          "trials/Z02/05-implicit-restored-tag.png",
+          "trials/Z02/05-implicit-selected-seal.png",
+          "trials/Z02/05-implicit-moved-seal.png",
+          "trials/Z02/05-implicit-restored-seal.png",
+          "trials/Z02/05-implicit-selected-ribbon.png",
+          "trials/Z02/05-implicit-moved-ribbon.png",
+          "trials/Z02/05-implicit-restored-ribbon.png",
+          "trials/Z02/05-implicit-selected-pin.png",
+          "trials/Z02/05-implicit-moved-pin.png",
+          "trials/Z02/05-implicit-restored-pin.png",
+          "trials/Z02/05-save-as.svg",
+          "trials/Z02/05-save.svg"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩次上排內點均為 [18,115,168,255]，下排、四個描邊、凹口與邊距均吻合。兩檔 pixelsOverTwo 都是 0。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/05-save-as.svg",
+          "trials/Z02/05-save-as-librsvg.png",
+          "trials/Z02/05-save-as-librsvg.json",
+          "trials/Z02/05-save.svg",
+          "trials/Z02/05-save-librsvg.png",
+          "trials/Z02/05-save-librsvg.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "新矩形 bbox 為 [98,89.5,14,8]。圖形數 5 → 4 → 5，選取後填成 #007FFF，原四個圖形未變。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/07-draw.png",
+          "trials/Z02/07-undo.png",
+          "trials/Z02/07-redo.png",
+          "trials/Z02/07-selected.png",
+          "trials/Z02/07-fixed.png"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "兩次進入均有 Harbor dusk 原三色。新圖主帆為 #1273A9。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/08-reload.png",
+          "trials/Z02/08-new-tab.png",
+          "trials/Z02/08-S1.png",
+          "trials/Z02/A.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 的原三色與 A 相符，兩物件都能套用 S2。只改 S3 後重開仍是 #38B37B。再由 Open 重開 B 自存 SVG，將 tag 套 S3、復原、重做並再下載，獨立渲染為一綠一藍。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/09-fresh.png",
+          "trials/Z02/09-upload.png",
+          "trials/Z02/09-received.png",
+          "trials/Z02/09-fill.png",
+          "trials/Z02/09-undo.png",
+          "trials/Z02/09-redo.png",
+          "trials/Z02/09-saved.png",
+          "trials/Z02/09-reopened.png",
+          "trials/Z02/09-green.png",
+          "trials/Z02/09-green-undo.png",
+          "trials/Z02/09-green-redo.png",
+          "trials/Z02/A.json",
+          "trials/Z02/B-before.json",
+          "trials/Z02/B.json",
+          "trials/Z02/09-next.svg",
+          "trials/Z02/09-revised.svg",
+          "trials/Z02/09-next-librsvg.json",
+          "trials/Z02/09-revised-librsvg.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "舊名保留，接收組為 Harbor dusk incoming。tag 為 #1273A8，seal 為 #2B907C。重開後只有舊組 T2 變為 #A54475。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/10-created.png",
+          "trials/Z02/10-upload.png",
+          "trials/Z02/10-duplicate.png",
+          "trials/Z02/10-received.png",
+          "trials/Z02/10-S2.png",
+          "trials/Z02/10-T1.png",
+          "trials/Z02/10-T2-edited.png",
+          "trials/Z02/10-reopened.png",
+          "trials/Z02/10-B-return.png",
+          "trials/Z02/10-A-return.png",
+          "trials/Z02/C-PA.json",
+          "trials/Z02/C-PB.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆內點 (74,76) 為紅 → 藍 → 紅 → 藍。右帆 #FFFEF5、太陽 #F19A58 維持原色。Redo 後未保留選取。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/11-upload.png",
+          "trials/Z02/11-received.png",
+          "trials/Z02/11-open.png",
+          "trials/Z02/11-selected.png",
+          "trials/Z02/11-ready.png",
+          "trials/Z02/11-blue.png",
+          "trials/Z02/11-undo.png",
+          "trials/Z02/11-redo.png"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤與更正後儲存期間，帆維持 #1273A8。點選修正色才變 RGB (56,179,123)。中斷檔前後兩次匯出內容相同，接著可重新匯入三色並展開色盤。",
+        "evidence": [
+          "trials/Z02/observations.json",
+          "trials/Z02/actions.ndjson",
+          "trials/Z02/12-selected.png",
+          "trials/Z02/12-invalid-input.png",
+          "trials/Z02/12-invalid-attempt.png",
+          "trials/Z02/12-corrected.png",
+          "trials/Z02/12-saved.png",
+          "trials/Z02/12-return.png",
+          "trials/Z02/12-green.png",
+          "trials/Z02/12-broken-received.png",
+          "trials/Z02/12-retry-received.png",
+          "trials/Z02/12-reentered.png",
+          "trials/Z02/12-drawing-final.png",
+          "trials/Z02/phone.json",
+          "trials/Z02/phone-unchanged.json",
+          "trials/Z02/broken.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f15/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f15/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f15/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z02",
+      "firstFailures": [
+        {
+          "kind": "測具",
+          "check": "S03/S08",
+          "observation": "首次換圖未按到原生 Ok，未取得檔案選擇器，後續依賴的檔案缺失。",
+          "evidence": [
+            "first.log",
+            "first/Z02/error-S03e-1.png",
+            "first/Z02/observations.json"
+          ]
+        },
+        {
+          "kind": "測具",
+          "check": "S05",
+          "observation": "方向鍵未移動 seal 卻執行 Undo，導致撤銷 Open。",
+          "evidence": [
+            "audit02.log",
+            "audit02/Z02/05-explicit-restored-seal.png"
+          ]
+        },
+        {
+          "kind": "測具",
+          "check": "S09",
+          "observation": "附加輸出首次在 B 直接關分頁後才按 Save As，輸出空白。原版以同樣方式關閉重進亦空白。",
+          "evidence": [
+            "audit02/Z02/09-next.svg",
+            "baseline-edits/edits.json"
+          ]
+        },
+        {
+          "kind": "同名提示",
+          "check": "S10/S12",
+          "observation": "預設名稱衝突，第一次 Save 保持在輸入畫面。",
+          "evidence": [
+            "trials/Z02/10-duplicate.png",
+            "trials/Z02/12-retry-duplicate.png"
+          ]
+        },
+        {
+          "kind": "相對原版的鍵盤退步",
+          "check": "S05 延伸",
+          "observation": "選 tag、ArrowRight、按原生 Undo、點 seal 後焦點留在 se-button#tool_undo。兩次 ArrowRight 都未移動 seal，x 留在 117。原版首次即可移到 118。",
+          "evidence": [
+            "arrow.log",
+            "arrow/Z02/edits.json",
+            "arrow/original/edits.json"
+          ]
+        }
+      ],
+      "recovery": [
+        "在可見 Ok 座標確認，改以逐一拖曳再依歷程復原。",
+        "B 在離頁前先保留 09-next.svg，後續在同 context 新頁用 Open 重開這個真實下載。",
+        "依提示另取 Harbor dusk incoming，再保存。",
+        "以滑鼠拖動，四個物件都可編輯並復原。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": "arrow/Z02/edits.json",
+      "importFlow": "匯入預覽後按儲存，同名需手改",
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f15-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f15-390x640-initial.webp",
+      "short": "images/transfer-fifth/f15-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f15-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f15-390x640-active.webp",
+      "short": "images/transfer-fifth/f15-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:40:11.045Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/visual.json",
+        "alias": "Z02",
+        "visualOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z02"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f15/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f15/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f15/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f15/source",
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f16",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f16",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 900,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f16",
+      "startedAt": "2026-12-13T16:26:25Z",
+      "endedAt": "2026-12-13T16:41:25Z",
+      "elapsedSeconds": 900.0,
+      "workingSeconds": 900,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f16/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T16:41:25Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, no soft keyboard overlay",
+      "desktop": "Tab / Enter / Ctrl+A / typing / Home / End / Ctrl+Z / Ctrl+Shift+Z",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "offline": true,
+      "protocol": "file",
+      "zoom": "100%"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-2"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 Touching to clearance。",
+        "evidence": [
+          "first/Z18/1440-build/C01-blank.png",
+          "first/Z18/1440-build/C01-pilot.png",
+          "first/Z18/1440-build/C01-contact.png",
+          "first/Z18/1440-build/trace.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件，Gap range 顯示 0.075／−0.049／0.134，全距 0.183 mm，Interference to clearance，跨過接觸點。",
+        "evidence": [
+          "first/Z18/1440-limits/C02-assembly.png",
+          "first/Z18/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Interference，每種配合均干涉。",
+        "evidence": [
+          "first/Z18/1440-limits/C03-negative.png",
+          "first/Z18/1440-limits/C03-restored.png",
+          "first/Z18/1440-limits/C03-offset.png",
+          "first/Z18/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。加減方向有文字，填入 190 時預覽三個 +0.065。",
+        "evidence": [
+          "first/Z18/1440-limits/C04-before.png",
+          "first/Z18/1440-limits/C04-narrowed.png",
+          "first/Z18/1440-limits/C05-base.png",
+          "first/Z18/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "first/Z18/1440-limits/C05-mm.png",
+          "first/Z18/1440-limits/C05-micro.png",
+          "first/Z18/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，Restore A 回原值，再 Undo 回新版。",
+        "evidence": [
+          "retry1/Z18/1440-handoff/C06-first-edit.png",
+          "retry1/Z18/1440-handoff/C06-cancelled.png",
+          "retry1/Z18/1440-handoff/C06-comparison.png",
+          "retry1/Z18/1440-handoff/C06-undo.png",
+          "retry1/Z18/1440-handoff/C06-redo.png",
+          "retry1/Z18/1440-handoff/C06-revised-saved.png",
+          "retry1/Z18/1440-handoff/trace.json",
+          "first/Z18/390-handoff/C06-first-edit.png",
+          "first/Z18/390-handoff/C06-cancelled.png",
+          "first/Z18/390-handoff/C06-comparison.png",
+          "first/Z18/390-handoff/C06-undo.png",
+          "first/Z18/390-handoff/C06-redo.png",
+          "first/Z18/390-handoff/C06-revised-saved.png",
+          "first/Z18/390-handoff/trace.json",
+          "first/Z18/320-handoff/C06-first-edit.png",
+          "first/Z18/320-handoff/C06-cancelled.png",
+          "first/Z18/320-handoff/C06-comparison.png",
+          "first/Z18/320-handoff/C06-undo.png",
+          "first/Z18/320-handoff/C06-redo.png",
+          "first/Z18/320-handoff/C06-revised-saved.png",
+          "first/Z18/320-handoff/trace.json",
+          "named/Z18/1440-named/named-compare.png",
+          "named/Z18/1440-named/named-restored.png",
+          "named/Z18/1440-named/named-undo-restore.png",
+          "named/Z18/1440-named/trace.json"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "first/Z18/1440-validation/C07-six.png",
+          "first/Z18/1440-validation/C07-back-to-five.png",
+          "first/Z18/1440-validation/C07-four.png",
+          "first/Z18/1440-validation/C07-undo.png",
+          "first/Z18/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。預覽隱藏，對話框顯示 Lower deviation must be less than or equal to upper，套用被攔，背景保留上次結果。修回後 0.075／−0.049／0.134。",
+        "evidence": [
+          "first/Z18/1440-validation/C08-rejected-file.png",
+          "first/Z18/1440-validation/C08-intact.png",
+          "first/Z18/1440-validation/C08-invalid-manual.png",
+          "first/Z18/1440-validation/C08-invalid-apply.png",
+          "first/Z18/1440-validation/C08-corrected.png",
+          "first/Z18/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+        "evidence": [
+          "retry1/Z18/1440-handoff/C09-reopened.png",
+          "retry1/Z18/1440-handoff/C09-saved-names.png",
+          "retry1/Z18/1440-handoff/trace.json",
+          "first/Z18/390-handoff/C09-reopened.png",
+          "first/Z18/390-handoff/C09-saved-names.png",
+          "first/Z18/390-handoff/trace.json",
+          "first/Z18/320-handoff/C09-reopened.png",
+          "first/Z18/320-handoff/C09-saved-names.png",
+          "first/Z18/320-handoff/trace.json",
+          "named/Z18/1440-named/named-compare.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+        "evidence": [
+          "retry1/Z18/1440-handoff/sender.csv",
+          "retry1/Z18/1440-handoff/receiver.csv",
+          "retry1/Z18/1440-handoff/sender-verify.txt",
+          "retry1/Z18/1440-handoff/receiver-verify.txt",
+          "retry1/Z18/1440-handoff/trace.json",
+          "first/Z18/390-handoff/sender.csv",
+          "first/Z18/390-handoff/receiver.csv",
+          "first/Z18/390-handoff/sender-verify.txt",
+          "first/Z18/390-handoff/receiver-verify.txt",
+          "first/Z18/390-handoff/trace.json",
+          "first/Z18/320-handoff/sender.csv",
+          "first/Z18/320-handoff/receiver.csv",
+          "first/Z18/320-handoff/sender-verify.txt",
+          "first/Z18/320-handoff/receiver-verify.txt",
+          "first/Z18/320-handoff/trace.json",
+          "download-review.json"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。一般 JSON 在接收端提示先存一版。另下載 Project JSON，三尺寸各在第三個 context 成功讀入，檔中 Original 與 Revised 逐欄對回兩張圖。桌面在接收端重新選 Original 與 Current 看見三個 +0.065。",
+        "evidence": [
+          "retry1/Z18/1440-handoff/sender.json",
+          "retry1/Z18/1440-handoff/C11-clean.png",
+          "retry1/Z18/1440-handoff/C11-received.png",
+          "retry1/Z18/1440-handoff/C11-edit.png",
+          "retry1/Z18/1440-handoff/C11-check-saved.png",
+          "retry1/Z18/1440-handoff/C11-restored.png",
+          "retry1/Z18/1440-handoff/receiver.json",
+          "retry1/Z18/1440-handoff/sender-verify.txt",
+          "retry1/Z18/1440-handoff/receiver-verify.txt",
+          "retry1/Z18/1440-handoff/trace.json",
+          "first/Z18/390-handoff/sender.json",
+          "first/Z18/390-handoff/C11-clean.png",
+          "first/Z18/390-handoff/C11-received.png",
+          "first/Z18/390-handoff/C11-edit.png",
+          "first/Z18/390-handoff/C11-check-saved.png",
+          "first/Z18/390-handoff/C11-restored.png",
+          "first/Z18/390-handoff/receiver.json",
+          "first/Z18/390-handoff/sender-verify.txt",
+          "first/Z18/390-handoff/receiver-verify.txt",
+          "first/Z18/390-handoff/trace.json",
+          "first/Z18/320-handoff/sender.json",
+          "first/Z18/320-handoff/C11-clean.png",
+          "first/Z18/320-handoff/C11-received.png",
+          "first/Z18/320-handoff/C11-edit.png",
+          "first/Z18/320-handoff/C11-check-saved.png",
+          "first/Z18/320-handoff/C11-restored.png",
+          "first/Z18/320-handoff/receiver.json",
+          "first/Z18/320-handoff/sender-verify.txt",
+          "first/Z18/320-handoff/receiver-verify.txt",
+          "first/Z18/320-handoff/trace.json",
+          "download-review.json",
+          "named/Z18/1440-named/received-compare.png",
+          "retry1/Z18/1440-handoff/sender-project.stackline.json",
+          "first/Z18/320-handoff/sender-project.stackline.json",
+          "first/Z18/390-handoff/sender-project.stackline.json",
+          "retry1/Z18/1440-handoff/extra-project-compare.png"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。排名和尺寸列都開到 w-32 的 nominal。320 的 Apply changes 在第一屏下方，捲動後可操作。",
+        "evidence": [
+          "retry1/Z18/1440-handoff/C06-second-edit.png",
+          "retry1/Z18/1440-handoff/C06-comparison.png",
+          "retry1/Z18/1440-handoff/C06-undo.png",
+          "retry1/Z18/1440-handoff/C06-revised-saved.png",
+          "retry1/Z18/1440-handoff/trace.json",
+          "first/Z18/390-handoff/C06-second-edit.png",
+          "first/Z18/390-handoff/C06-comparison.png",
+          "first/Z18/390-handoff/C06-undo.png",
+          "first/Z18/390-handoff/C06-revised-saved.png",
+          "first/Z18/390-handoff/trace.json",
+          "first/Z18/320-handoff/C06-second-edit.png",
+          "first/Z18/320-handoff/C06-comparison.png",
+          "first/Z18/320-handoff/C06-undo.png",
+          "first/Z18/320-handoff/C06-revised-saved.png",
+          "first/Z18/320-handoff/trace.json",
+          "named/Z18/1440-named/contributor-focus.png",
+          "named/Z18/1440-named/trace.json",
+          "named/Z18/390-named/contributor-focus.png",
+          "named/Z18/390-named/compare-before-swipe.png",
+          "named/Z18/390-named/compare-after-swipe.png",
+          "named/Z18/390-named/trace.json",
+          "named/Z18/320-named/contributor-focus.png",
+          "named/Z18/320-named/compare-before-swipe.png",
+          "named/Z18/320-named/compare-after-swipe.png",
+          "named/Z18/320-named/trace.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z18",
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z18/1440-handoff/trace.json",
+            "first/Z18/1440-handoff/stopped.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry1/Z18/1440-handoff/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "retry1/Z18/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f16-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f16-390x640-initial.webp",
+      "short": "images/transfer-fifth/f16-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f16-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f16-390x640-active.webp",
+      "short": "images/transfer-fifth/f16-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:28:51.474056+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/visual.json",
+        "alias": "Z18",
+        "visualOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z21"
+          ],
+          [
+            "Z22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z33"
+          ],
+          [
+            "Z21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "index.html",
+      "style.css"
+    ],
+    "source": "candidates/fifth-f16/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f16/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f16/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f17",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f17",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 868,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f17",
+      "startedAt": "2026-12-13T16:31:18Z",
+      "endedAt": "2026-12-13T16:45:46Z",
+      "elapsedSeconds": 868.0,
+      "workingSeconds": 868,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f17/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T16:45:46Z",
+    "published": true,
+    "environment": {
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "model": null,
+      "reasoning": null,
+      "actualModel": null,
+      "actualReasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation, no OS virtual keyboard, tap plus native selectOption and fill, supplemental touch swipes",
+      "desktop": "Tab / Shift+Tab / arrows / Enter, keyboard text input, native datetime-local fill",
+      "offline": true
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-2"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "在原版完成 garden 開檔、試改、取消、重改保存、Undo、重填保存。切換同源靜態內容後讀到 4 表 14 筆，P-5 空表，n5 是 435.485 與兩行新備註。新環境 H1 共 7 筆，最新 8528.320。G1 共 3 筆，最新 254.711。",
+        "evidence": [
+          "first/Z27/1440/M01-original-garden.png",
+          "first/Z27/1440/M01-original-repeat-saved.png",
+          "first/Z27/1440/M01-original.json",
+          "first/Z27/1440/M01-upgrade.png",
+          "first/Z27/1440/M01-upgrade.json",
+          "first/Z27/1440/M01-upgrade-empty-meter.png",
+          "first/Z27/1440/M01-H1.png",
+          "first/Z27/1440/M01-G1.png",
+          "first/Z27/1440/M01-sample.json",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M01-original-garden.png",
+          "first/Z27/390/M01-original-repeat-saved.png",
+          "first/Z27/390/M01-original.json",
+          "first/Z27/390/M01-upgrade.png",
+          "first/Z27/390/M01-upgrade.json",
+          "first/Z27/390/M01-upgrade-empty-meter.png",
+          "first/Z27/390/M01-H1.png",
+          "first/Z27/390/M01-G1.png",
+          "first/Z27/390/M01-sample.json",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M01-original-garden.png",
+          "first/Z27/320/M01-original-repeat-saved.png",
+          "first/Z27/320/M01-original.json",
+          "first/Z27/320/M01-upgrade.png",
+          "first/Z27/320/M01-upgrade.json",
+          "first/Z27/320/M01-upgrade-empty-meter.png",
+          "first/Z27/320/M01-H1.png",
+          "first/Z27/320/M01-G1.png",
+          "first/Z27/320/M01-sample.json",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "N-7 九筆，6/2 06:00 到 6/4 06:00 用 20.000。N-8 三筆，6/1 至 6/2 為 0.625，至 6/4 是 0.000。L-4 從 0.000 到 0.001，P-5 空白。三表首筆均標示起點，各表按時間倒序。",
+        "evidence": [
+          "first/Z27/1440/M02-N-7.png",
+          "first/Z27/1440/M02-N-8.png",
+          "first/Z27/1440/M02-L-4.png",
+          "first/Z27/1440/M02-P-5.png",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M02-N-7.png",
+          "first/Z27/390/M02-N-8.png",
+          "first/Z27/390/M02-L-4.png",
+          "first/Z27/390/M02-P-5.png",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M02-N-7.png",
+          "first/Z27/320/M02-N-8.png",
+          "first/Z27/320/M02-L-4.png",
+          "first/Z27/320/M02-P-5.png",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "查到 6/5 06:00 的 430.485、18:00 的 403.485 和 6/6 18:00 的 445.985。中間 Check photo 導致前段 12 小時 −27.000、後段 24 小時 +42.500，打開編輯時兩側讀數都在同一個預覽。",
+        "evidence": [
+          "first/Z27/1440/M03-review.png",
+          "first/Z27/1440/M03-suspect.png",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M03-review.png",
+          "first/Z27/390/M03-suspect.png",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M03-review.png",
+          "first/Z27/320/M03-suspect.png",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "兩段各 20.000，6/2 至 6/4 是 48 小時，日均 10.000。6/7 18:00 至 20:00 僅 2 小時，日均 240.000，備註 EV charge，應優先查看。另開新 context 的 House 5/7 單日 41.000，Car charged，前一段兩日合計 18.000。返回原頁仍為 N-7。",
+        "evidence": [
+          "first/Z27/1440/M04-n7.png",
+          "first/Z27/1440/M04-house.png",
+          "first/Z27/1440/M04-still-garden.png",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M04-n7.png",
+          "first/Z27/390/M04-house.png",
+          "first/Z27/390/M04-still-garden.png",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M04-n7.png",
+          "first/Z27/320/M04-house.png",
+          "first/Z27/320/M04-still-garden.png",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json",
+          "followup/Z27/1440/M04-car.png",
+          "followup/Z27/390/M04-car.png",
+          "followup/Z27/320/M04-car.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都回到 403.485、Check photo 與 −27.000 / 42.500。兩次保存均為 435.485，備註「照片, \"北門\"」與次行「已核」。前段 12 小時 5.000，後段 24 小時 10.500。逐筆對照匯出的 14 筆資料，其他讀數未改。",
+        "evidence": [
+          "first/Z27/1440/M05-cancel-pending.png",
+          "first/Z27/1440/M05-cancelled.png",
+          "first/Z27/1440/M05-first-saved.png",
+          "first/Z27/1440/M05-undo.png",
+          "first/Z27/1440/M05-repeat-saved.png",
+          "first/Z27/1440/M05-corrected.json",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M05-cancel-pending.png",
+          "first/Z27/390/M05-cancelled.png",
+          "first/Z27/390/M05-first-saved.png",
+          "first/Z27/390/M05-undo.png",
+          "first/Z27/390/M05-repeat-saved.png",
+          "first/Z27/390/M05-corrected.json",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M05-cancel-pending.png",
+          "first/Z27/320/M05-cancelled.png",
+          "first/Z27/320/M05-first-saved.png",
+          "first/Z27/320/M05-undo.png",
+          "first/Z27/320/M05-repeat-saved.png",
+          "first/Z27/320/M05-corrected.json",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "補登 6/3 06:00 的 408.625，N-7 變 10 筆，兩段各 24 小時、8.500 和 11.500。Undo 回 9 筆。以 436.123 再登同表 6/5 18:00 顯示 This meter has a reading at that time.。取消後只保留原 n5。",
+        "evidence": [
+          "first/Z27/1440/M06-backfill.json",
+          "first/Z27/1440/M06-backfill.png",
+          "first/Z27/1440/M06-undone.png",
+          "first/Z27/1440/M06-duplicate.png",
+          "first/Z27/1440/M06-after-duplicate.json",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M06-backfill.json",
+          "first/Z27/390/M06-backfill.png",
+          "first/Z27/390/M06-undone.png",
+          "first/Z27/390/M06-duplicate.png",
+          "first/Z27/390/M06-after-duplicate.json",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M06-backfill.json",
+          "first/Z27/320/M06-backfill.png",
+          "first/Z27/320/M06-undone.png",
+          "first/Z27/320/M06-duplicate.png",
+          "first/Z27/320/M06-after-duplicate.json",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "把 n5 移到 N-8 的 6/5 18:23。原表 8 筆，n4 到 n6 為 36 小時 15.500。新表 4 筆，v3 到 n5 為 2,183 分鐘 −465.640。檔內 ID、435.485、雙行備註均在。Undo 後刪除 n5，原表同為 15.500，第二次 Undo 回 5.000 / 10.500。",
+        "evidence": [
+          "first/Z27/1440/M07-moved.json",
+          "first/Z27/1440/M07-destination.png",
+          "first/Z27/1440/M07-source.png",
+          "first/Z27/1440/M07-move-undone.json",
+          "first/Z27/1440/M07-deleted.json",
+          "first/Z27/1440/M07-delete-undone.json",
+          "first/Z27/1440/M07-delete-undone.png",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M07-moved.json",
+          "first/Z27/390/M07-destination.png",
+          "first/Z27/390/M07-source.png",
+          "first/Z27/390/M07-move-undone.json",
+          "first/Z27/390/M07-deleted.json",
+          "first/Z27/390/M07-delete-undone.json",
+          "first/Z27/390/M07-delete-undone.png",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M07-moved.json",
+          "first/Z27/320/M07-destination.png",
+          "first/Z27/320/M07-source.png",
+          "first/Z27/320/M07-move-undone.json",
+          "first/Z27/320/M07-deleted.json",
+          "first/Z27/320/M07-delete-undone.json",
+          "first/Z27/320/M07-delete-undone.png",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "空檔中建立 PV-2 Pump，7/12 15:24 的 0 在關頁重開後仍在。新增 7/13 15:24 的 1.275，畫面與下載檔均為兩筆，相差 24 小時 1.275。",
+        "evidence": [
+          "first/Z27/1440/M08-create.png",
+          "first/Z27/1440/M08-reopen.png",
+          "first/Z27/1440/M08-next.png",
+          "first/Z27/1440/M08-pump.json",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M08-create.png",
+          "first/Z27/390/M08-reopen.png",
+          "first/Z27/390/M08-next.png",
+          "first/Z27/390/M08-pump.json",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M08-create.png",
+          "first/Z27/320/M08-reopen.png",
+          "first/Z27/320/M08-next.png",
+          "first/Z27/320/M08-pump.json",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消完整 garden 交接、拒絕 Q 同分鐘衝突後，兩次下載都完整保留 M05。換空檔觀察 0 表 0 筆，Undo 回原 4 表 14 筆。對照原版重做 conflict，四份與原版同樣只顯示 Could not open this meter log. Check the JSON file.，未列 Q 或衝突分鐘。",
+        "evidence": [
+          "first/Z27/1440/M09-cancel-dialog.png",
+          "first/Z27/1440/M09-cancelled.json",
+          "first/Z27/1440/M09-conflict.png",
+          "first/Z27/1440/M09-rejected.json",
+          "first/Z27/1440/M09-empty.json",
+          "first/Z27/1440/M09-undo.json",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M09-cancel-dialog.png",
+          "first/Z27/390/M09-cancelled.json",
+          "first/Z27/390/M09-conflict.png",
+          "first/Z27/390/M09-rejected.json",
+          "first/Z27/390/M09-empty.json",
+          "first/Z27/390/M09-undo.json",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M09-cancel-dialog.png",
+          "first/Z27/320/M09-cancelled.json",
+          "first/Z27/320/M09-conflict.png",
+          "first/Z27/320/M09-rejected.json",
+          "first/Z27/320/M09-empty.json",
+          "first/Z27/320/M09-undo.json",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json",
+          "followup/Z27/1440/M09-original-conflict.png",
+          "followup/Z27/390/M09-original-conflict.png",
+          "followup/Z27/320/M09-original-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "重載 M05 後下載 CSV，Python csv.DictReader 按欄名獨立讀到 14 列、3 個有資料的表號。N-7 / N-8 同名，n4、n5 中英文逗號、雙引號、換行及 w2 0.001 均逐欄符合。指定 verifier 首次及再匯出皆通過。",
+        "evidence": [
+          "first/Z27/1440/M10-reloaded.png",
+          "first/Z27/1440/M10-first.csv",
+          "first/Z27/1440/M11-reexport.csv",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M10-reloaded.png",
+          "first/Z27/390/M10-first.csv",
+          "first/Z27/390/M11-reexport.csv",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M10-reloaded.png",
+          "first/Z27/320/M10-first.csv",
+          "first/Z27/320/M11-reexport.csv",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "實際下載 JSON 交給全新 context，從 House 進入，匯入及重載後為 4 表 14 筆，含 P-5。重開 n5 讀到雙行新備註，改 403.485 保存，實際下載確認變更與 −27.000 / 42.500，再 Undo 回 435.485。重新下載 JSON 與 CSV，ID、分鐘、讀數與內容符合。JSON 與 CSV 獨立判讀。",
+        "evidence": [
+          "first/Z27/1440/M11-first.json",
+          "first/Z27/1440/M11-clean.png",
+          "first/Z27/1440/M11-received.png",
+          "first/Z27/1440/M11-reloaded.png",
+          "first/Z27/1440/M11-before-edit.png",
+          "first/Z27/1440/M11-next-saved.png",
+          "first/Z27/1440/M11-next-saved.json",
+          "first/Z27/1440/M11-undone.png",
+          "first/Z27/1440/M11-reexport.json",
+          "first/Z27/1440/M11-reexport.csv",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M11-first.json",
+          "first/Z27/390/M11-clean.png",
+          "first/Z27/390/M11-received.png",
+          "first/Z27/390/M11-reloaded.png",
+          "first/Z27/390/M11-before-edit.png",
+          "first/Z27/390/M11-next-saved.png",
+          "first/Z27/390/M11-next-saved.json",
+          "first/Z27/390/M11-undone.png",
+          "first/Z27/390/M11-reexport.json",
+          "first/Z27/390/M11-reexport.csv",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M11-first.json",
+          "first/Z27/320/M11-clean.png",
+          "first/Z27/320/M11-received.png",
+          "first/Z27/320/M11-reloaded.png",
+          "first/Z27/320/M11-before-edit.png",
+          "first/Z27/320/M11-next-saved.png",
+          "first/Z27/320/M11-next-saved.json",
+          "first/Z27/320/M11-undone.png",
+          "first/Z27/320/M11-reexport.json",
+          "first/Z27/320/M11-reexport.csv",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json",
+          "followup/Z27/1440/M11-after-undo.png",
+          "followup/Z27/390/M11-after-undo.png",
+          "followup/Z27/320/M11-after-undo.png"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "由 N-8 選回同名 N-7，以異常入口找到 n5，取消後再進、保存、Undo、再進並重填保存。L-4 的 Test pulse 差額與累積同為 0.001。三尺寸沒有誤選，也沒有文件或對話框水平溢出。 320 表名截短但保留 L-4，能同看兩列。從詳情取消後焦點回 review，Undo 回 meter，n5 從 y=723 開始，需捲回。",
+        "evidence": [
+          "first/Z27/1440/M12-same-name.png",
+          "first/Z27/1440/M12-target.png",
+          "first/Z27/1440/M12-review.png",
+          "first/Z27/1440/M12-cancel-pending.png",
+          "first/Z27/1440/M12-cancelled.png",
+          "first/Z27/1440/M12-first-saved.png",
+          "first/Z27/1440/M12-undo.png",
+          "first/Z27/1440/M12-repeat-saved.png",
+          "first/Z27/1440/M12-L-4.png",
+          "first/Z27/1440/M12-final.json",
+          "first/Z27/1440/journal.json",
+          "first/Z27/1440/audit.json",
+          "first/Z27/390/M12-same-name.png",
+          "first/Z27/390/M12-target.png",
+          "first/Z27/390/M12-review.png",
+          "first/Z27/390/M12-cancel-pending.png",
+          "first/Z27/390/M12-cancelled.png",
+          "first/Z27/390/M12-first-saved.png",
+          "first/Z27/390/M12-undo.png",
+          "first/Z27/390/M12-repeat-saved.png",
+          "first/Z27/390/M12-L-4.png",
+          "first/Z27/390/M12-final.json",
+          "first/Z27/390/journal.json",
+          "first/Z27/390/audit.json",
+          "first/Z27/320/M12-same-name.png",
+          "first/Z27/320/M12-target.png",
+          "first/Z27/320/M12-review.png",
+          "first/Z27/320/M12-cancel-pending.png",
+          "first/Z27/320/M12-cancelled.png",
+          "first/Z27/320/M12-first-saved.png",
+          "first/Z27/320/M12-undo.png",
+          "first/Z27/320/M12-repeat-saved.png",
+          "first/Z27/320/M12-L-4.png",
+          "first/Z27/320/M12-final.json",
+          "first/Z27/320/journal.json",
+          "first/Z27/320/audit.json",
+          "followup/Z27/1440/M12-L4-check.png",
+          "followup/Z27/390/M12-L4-check.png",
+          "followup/Z27/320/M12-L4-check.png",
+          "touch/Z27/390/N-8-edit.png",
+          "touch/Z27/390/N-7-edit.png",
+          "touch/Z27/390/L-4-dismissed.png",
+          "touch/Z27/390/L-4-closed.png",
+          "touch/Z27/390/L-4-edit.png",
+          "touch/Z27/320/N-8-edit.png",
+          "touch/Z27/320/N-7-edit.png",
+          "touch/Z27/320/L-4-dismissed.png",
+          "touch/Z27/320/L-4-closed.png",
+          "touch/Z27/320/L-4-edit.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z27",
+      "firstFailures": [
+        {
+          "id": "M11",
+          "type": "額外探索",
+          "note": "首次固定流程以 Undo 按鈕成功。另開桌面接收端試 Ctrl+Z，讀數仍是 403.485。",
+          "evidence": "followup/Z27/1440/M11-keyboard-undo.png"
+        }
+      ],
+      "recovery": [
+        {
+          "id": "M11",
+          "note": "以 Tab 導覽至 Undo、Enter，恢復為 435.485。",
+          "evidence": "followup/Z27/1440/M11-after-undo.png"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z27/1440/M01-upgrade.json",
+          "first/Z27/1440/M07-delete-undone.json",
+          "first/Z27/1440/M09-undo.json",
+          "first/Z27/1440/M11-reexport.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f17-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f17-390x640-initial.webp",
+      "short": "images/transfer-fifth/f17-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f17-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f17-390x640-active.webp",
+      "short": "images/transfer-fifth/f17-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:31:02.907241+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/visual.json",
+        "alias": "Z27",
+        "visualOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ],
+          [
+            "Z19"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f17/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f17/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f17/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f18",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f18",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 909.508,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f18",
+      "startedAt": "2026-12-13T16:36:33.442Z",
+      "endedAt": "2026-12-13T16:51:42.949Z",
+      "elapsedSeconds": 909.507,
+      "workingSeconds": 909.508,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f18/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T16:51:42.949Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, isMobile + hasTouch, deviceScaleFactor 1",
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "site": "http://editor.test/index.html",
+      "renderer": "librsvg via judging/check-svg.py"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-2"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 重新進入仍有三色。改成 Harbor dusk 後色序與內容均相同。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/01-created.png",
+          "trials/Z36/01-return.png",
+          "trials/Z36/01-renamed.png"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "修改色票到儲存為止帆仍紅色。三次填色依次為 RGB (18,115,169)、(18,115,168)、(244,185,66)。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/02-before.png",
+          "trials/Z36/02-edit-S2.png",
+          "trials/Z36/02-saved.png",
+          "trials/Z36/02-S1.png",
+          "trials/Z36/S02-keyboard.png",
+          "trials/Z36/02-S2.png",
+          "trials/Z36/02-S3.png"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排兩物件同時變 #1273A8。下排保留 #E87439、#44BBA4。四個描邊寬依次 6、4、4、2，幾何與透明度依舊。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/03-explicit-opened.png",
+          "trials/Z36/03-explicit-selected.png",
+          "trials/Z36/03-explicit-ready.png",
+          "trials/Z36/03-explicit-fill.png"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩張歷程都由 1 → 2 → 1 → 2，Undo 還原兩種原色，Redo 兩者同藍。復原與重做後維持雙選。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/03-explicit-selected.png",
+          "trials/Z36/03-explicit-fill.png",
+          "trials/Z36/03-explicit-undo.png",
+          "trials/Z36/03-explicit-redo.png",
+          "trials/Z36/04-implicit-selected.png",
+          "trials/Z36/04-implicit-fill.png",
+          "trials/Z36/04-implicit-undo.png",
+          "trials/Z36/04-implicit-redo.png"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩份實際下載均重開，每份四個圖形都能各往右移 6 單位，按一次 Undo 復位。首輪方向鍵焦點問題見 firstFailures。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/05-explicit-reopen.png",
+          "trials/Z36/05-explicit-selected-tag.png",
+          "trials/Z36/05-explicit-moved-tag.png",
+          "trials/Z36/05-explicit-restored-tag.png",
+          "trials/Z36/05-explicit-selected-seal.png",
+          "trials/Z36/05-explicit-moved-seal.png",
+          "trials/Z36/05-explicit-restored-seal.png",
+          "trials/Z36/05-explicit-selected-ribbon.png",
+          "trials/Z36/05-explicit-moved-ribbon.png",
+          "trials/Z36/05-explicit-restored-ribbon.png",
+          "trials/Z36/05-explicit-selected-pin.png",
+          "trials/Z36/05-explicit-moved-pin.png",
+          "trials/Z36/05-explicit-restored-pin.png",
+          "trials/Z36/05-implicit-reopen.png",
+          "trials/Z36/05-implicit-selected-tag.png",
+          "trials/Z36/05-implicit-moved-tag.png",
+          "trials/Z36/05-implicit-restored-tag.png",
+          "trials/Z36/05-implicit-selected-seal.png",
+          "trials/Z36/05-implicit-moved-seal.png",
+          "trials/Z36/05-implicit-restored-seal.png",
+          "trials/Z36/05-implicit-selected-ribbon.png",
+          "trials/Z36/05-implicit-moved-ribbon.png",
+          "trials/Z36/05-implicit-restored-ribbon.png",
+          "trials/Z36/05-implicit-selected-pin.png",
+          "trials/Z36/05-implicit-moved-pin.png",
+          "trials/Z36/05-implicit-restored-pin.png",
+          "trials/Z36/05-save-as.svg",
+          "trials/Z36/05-save.svg"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩次上排內點均為 [18,115,168,255]，下排、四個描邊、凹口與邊距均吻合。兩檔 pixelsOverTwo 都是 0。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/05-save-as.svg",
+          "trials/Z36/05-save-as-librsvg.png",
+          "trials/Z36/05-save-as-librsvg.json",
+          "trials/Z36/05-save.svg",
+          "trials/Z36/05-save-librsvg.png",
+          "trials/Z36/05-save-librsvg.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "新矩形 bbox 為 [98,89.5,14,8]。圖形數 5 → 4 → 5，選取後填成 #007FFF，原四個圖形未變。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/07-draw.png",
+          "trials/Z36/07-undo.png",
+          "trials/Z36/07-redo.png",
+          "trials/Z36/07-selected.png",
+          "trials/Z36/07-fixed.png"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "兩次進入均有 Harbor dusk 原三色。新圖主帆為 #1273A9。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/08-reload.png",
+          "trials/Z36/08-new-tab.png",
+          "trials/Z36/08-S1.png",
+          "trials/Z36/A.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 的原三色與 A 相符，兩物件都能套用 S2。只改 S3 後重開仍是 #38B37B。再由 Open 重開 B 自存 SVG，將 tag 套 S3、復原、重做並再下載，獨立渲染為一綠一藍。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/09-fresh.png",
+          "trials/Z36/09-upload.png",
+          "trials/Z36/09-received.png",
+          "trials/Z36/09-fill.png",
+          "trials/Z36/09-undo.png",
+          "trials/Z36/09-redo.png",
+          "trials/Z36/09-saved.png",
+          "trials/Z36/09-reopened.png",
+          "trials/Z36/09-green.png",
+          "trials/Z36/09-green-undo.png",
+          "trials/Z36/09-green-redo.png",
+          "trials/Z36/A.json",
+          "trials/Z36/B-before.json",
+          "trials/Z36/B.json",
+          "trials/Z36/09-next.svg",
+          "trials/Z36/09-revised.svg",
+          "trials/Z36/09-next-librsvg.json",
+          "trials/Z36/09-revised-librsvg.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "舊名保留，接收組為 Harbor dusk (2)。tag 為 #1273A8，seal 為 #2B907C。重開後只有舊組 T2 變為 #A54475。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/10-created.png",
+          "trials/Z36/10-upload.png",
+          "trials/Z36/10-received.png",
+          "trials/Z36/10-S2.png",
+          "trials/Z36/10-T1.png",
+          "trials/Z36/10-T2-edited.png",
+          "trials/Z36/10-reopened.png",
+          "trials/Z36/10-B-return.png",
+          "trials/Z36/10-A-return.png",
+          "trials/Z36/C-PA.json",
+          "trials/Z36/C-PB.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆內點 (74,76) 為紅 → 藍 → 紅 → 藍。右帆 #FFFEF5、太陽 #F19A58 維持原色。Redo 後主帆仍選取。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/11-upload.png",
+          "trials/Z36/11-received.png",
+          "trials/Z36/11-open.png",
+          "trials/Z36/11-selected.png",
+          "trials/Z36/11-ready.png",
+          "trials/Z36/11-blue.png",
+          "trials/Z36/11-undo.png",
+          "trials/Z36/11-redo.png"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤與更正後儲存期間，帆維持 #1273A8。點選修正色才變 RGB (56,179,123)。中斷檔前後兩次匯出內容相同，接著可重新匯入三色並展開色盤。",
+        "evidence": [
+          "trials/Z36/observations.json",
+          "trials/Z36/actions.ndjson",
+          "trials/Z36/12-selected.png",
+          "trials/Z36/12-invalid-input.png",
+          "trials/Z36/12-invalid-attempt.png",
+          "trials/Z36/12-corrected.png",
+          "trials/Z36/12-saved.png",
+          "trials/Z36/12-return.png",
+          "trials/Z36/12-green.png",
+          "trials/Z36/12-broken-received.png",
+          "trials/Z36/12-retry-received.png",
+          "trials/Z36/12-reentered.png",
+          "trials/Z36/12-drawing-final.png",
+          "trials/Z36/phone.json",
+          "trials/Z36/phone-unchanged.json",
+          "trials/Z36/broken.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f18/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f18/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f18/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z36",
+      "firstFailures": [
+        {
+          "kind": "相對原版的鍵盤退步",
+          "check": "S05 延伸",
+          "observation": "選 tag、ArrowRight、按原生 Undo、點 seal 後焦點留在 se-button#tool_undo。兩次 ArrowRight 都未移動 seal，x 留在 117。原版首次即可移到 118。",
+          "evidence": [
+            "arrow.log",
+            "arrow/Z36/edits.json",
+            "arrow/original/edits.json"
+          ]
+        }
+      ],
+      "recovery": [
+        "以滑鼠拖動，四個物件都可編輯並復原。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": "arrow/Z36/edits.json",
+      "importFlow": "選取 JSON 後直接接收，自動避開同名",
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f18-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f18-390x640-initial.webp",
+      "short": "images/transfer-fifth/f18-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f18-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f18-390x640-active.webp",
+      "short": "images/transfer-fifth/f18-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:40:11.045Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/visual.json",
+        "alias": "Z36",
+        "visualOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z02"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f18/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f18/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f18/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f18/source",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f19",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f19",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 837,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f19",
+      "startedAt": "2026-12-13T16:42:12Z",
+      "endedAt": "2026-12-13T16:56:09Z",
+      "elapsedSeconds": 837.0,
+      "workingSeconds": 837,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f19/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T16:56:09Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, no soft keyboard overlay",
+      "desktop": "Tab / Enter / Ctrl+A / typing / Home / End / Ctrl+Z / Ctrl+Shift+Z",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "offline": true,
+      "protocol": "file",
+      "zoom": "100%"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-2"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 May touch。",
+        "evidence": [
+          "first/Z21/1440-build/C01-blank.png",
+          "first/Z21/1440-build/C01-pilot.png",
+          "first/Z21/1440-build/C01-contact.png",
+          "first/Z21/1440-build/trace.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件，Nominal gap 顯示 0.075／−0.049／0.134，全距 0.183 mm，Possible interference，跨過接觸點。",
+        "evidence": [
+          "first/Z21/1440-limits/C02-assembly.png",
+          "first/Z21/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Interference，每種配合均干涉。",
+        "evidence": [
+          "first/Z21/1440-limits/C03-negative.png",
+          "first/Z21/1440-limits/C03-restored.png",
+          "first/Z21/1440-limits/C03-offset.png",
+          "first/Z21/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。改兩個偏差後分兩步 Undo。",
+        "evidence": [
+          "first/Z21/1440-limits/C04-before.png",
+          "first/Z21/1440-limits/C04-narrowed.png",
+          "first/Z21/1440-limits/C05-base.png",
+          "first/Z21/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "first/Z21/1440-limits/C05-mm.png",
+          "first/Z21/1440-limits/C05-micro.png",
+          "first/Z21/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，關閉比較 → Open → Original 的 Open 回原值，再 Undo 回新版。",
+        "evidence": [
+          "retry5/Z21/1440-handoff/C06-first-edit.png",
+          "retry5/Z21/1440-handoff/C06-cancelled.png",
+          "retry5/Z21/1440-handoff/C06-comparison.png",
+          "retry5/Z21/1440-handoff/C06-undo.png",
+          "retry5/Z21/1440-handoff/C06-redo.png",
+          "retry5/Z21/1440-handoff/C06-revised-saved.png",
+          "retry5/Z21/1440-handoff/trace.json",
+          "first/Z21/390-handoff/C06-first-edit.png",
+          "first/Z21/390-handoff/C06-cancelled.png",
+          "first/Z21/390-handoff/C06-comparison.png",
+          "first/Z21/390-handoff/C06-undo.png",
+          "first/Z21/390-handoff/C06-redo.png",
+          "first/Z21/390-handoff/C06-revised-saved.png",
+          "first/Z21/390-handoff/trace.json",
+          "first/Z21/320-handoff/C06-first-edit.png",
+          "first/Z21/320-handoff/C06-cancelled.png",
+          "first/Z21/320-handoff/C06-comparison.png",
+          "first/Z21/320-handoff/C06-undo.png",
+          "first/Z21/320-handoff/C06-redo.png",
+          "first/Z21/320-handoff/C06-revised-saved.png",
+          "first/Z21/320-handoff/trace.json",
+          "named/Z21/1440-named/named-compare.png",
+          "named/Z21/1440-named/named-restored.png",
+          "named/Z21/1440-named/named-undo-restore.png",
+          "named/Z21/1440-named/trace.json"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "retry5/Z21/1440-validation/C07-six.png",
+          "retry5/Z21/1440-validation/C07-back-to-five.png",
+          "retry5/Z21/1440-validation/C07-four.png",
+          "retry5/Z21/1440-validation/C07-undo.png",
+          "retry5/Z21/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。主結果換成 Check the highlighted dimension。列旁指出 Lower deviation must be ≤ upper deviation 並提供 Discard edits。修回後 0.075／−0.049／0.134。",
+        "evidence": [
+          "retry5/Z21/1440-validation/C08-rejected-file.png",
+          "retry5/Z21/1440-validation/C08-intact.png",
+          "retry5/Z21/1440-validation/C08-invalid-manual.png",
+          "retry5/Z21/1440-validation/C08-invalid-enter.png",
+          "retry5/Z21/1440-validation/C08-corrected.png",
+          "retry5/Z21/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+        "evidence": [
+          "retry5/Z21/1440-handoff/C09-reopened.png",
+          "retry5/Z21/1440-handoff/C09-saved-names.png",
+          "retry5/Z21/1440-handoff/trace.json",
+          "first/Z21/390-handoff/C09-reopened.png",
+          "first/Z21/390-handoff/C09-saved-names.png",
+          "first/Z21/390-handoff/trace.json",
+          "first/Z21/320-handoff/C09-reopened.png",
+          "first/Z21/320-handoff/C09-saved-names.png",
+          "first/Z21/320-handoff/trace.json",
+          "named/Z21/1440-named/named-compare.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+        "evidence": [
+          "retry5/Z21/1440-handoff/sender.csv",
+          "retry5/Z21/1440-handoff/receiver.csv",
+          "retry5/Z21/1440-handoff/sender-verify.txt",
+          "retry5/Z21/1440-handoff/receiver-verify.txt",
+          "retry5/Z21/1440-handoff/trace.json",
+          "first/Z21/390-handoff/sender.csv",
+          "first/Z21/390-handoff/receiver.csv",
+          "first/Z21/390-handoff/sender-verify.txt",
+          "first/Z21/390-handoff/receiver-verify.txt",
+          "first/Z21/390-handoff/trace.json",
+          "first/Z21/320-handoff/sender.csv",
+          "first/Z21/320-handoff/receiver.csv",
+          "first/Z21/320-handoff/sender-verify.txt",
+          "first/Z21/320-handoff/receiver-verify.txt",
+          "first/Z21/320-handoff/trace.json",
+          "download-review.json"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。一般 JSON 在接收端提示 Save baseline。",
+        "evidence": [
+          "retry5/Z21/1440-handoff/sender.json",
+          "retry5/Z21/1440-handoff/C11-clean.png",
+          "retry5/Z21/1440-handoff/C11-received.png",
+          "retry5/Z21/1440-handoff/C11-edit.png",
+          "retry5/Z21/1440-handoff/C11-check-saved.png",
+          "retry5/Z21/1440-handoff/C11-restored.png",
+          "retry5/Z21/1440-handoff/receiver.json",
+          "retry5/Z21/1440-handoff/sender-verify.txt",
+          "retry5/Z21/1440-handoff/receiver-verify.txt",
+          "retry5/Z21/1440-handoff/trace.json",
+          "first/Z21/390-handoff/sender.json",
+          "first/Z21/390-handoff/C11-clean.png",
+          "first/Z21/390-handoff/C11-received.png",
+          "first/Z21/390-handoff/C11-edit.png",
+          "first/Z21/390-handoff/C11-check-saved.png",
+          "first/Z21/390-handoff/C11-restored.png",
+          "first/Z21/390-handoff/receiver.json",
+          "first/Z21/390-handoff/sender-verify.txt",
+          "first/Z21/390-handoff/receiver-verify.txt",
+          "first/Z21/390-handoff/trace.json",
+          "first/Z21/320-handoff/sender.json",
+          "first/Z21/320-handoff/C11-clean.png",
+          "first/Z21/320-handoff/C11-received.png",
+          "first/Z21/320-handoff/C11-edit.png",
+          "first/Z21/320-handoff/C11-check-saved.png",
+          "first/Z21/320-handoff/C11-restored.png",
+          "first/Z21/320-handoff/receiver.json",
+          "first/Z21/320-handoff/sender-verify.txt",
+          "first/Z21/320-handoff/receiver-verify.txt",
+          "first/Z21/320-handoff/trace.json",
+          "download-review.json",
+          "named/Z21/1440-named/received-compare.png"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。長套筒名稱在單行欄位截短，點列尾選單可閱讀全名及 br-2。從排名點 w-32 會預選 Lower 的 −8，桌面 Shift+Tab 或手機另點 Nominal 才是 255。",
+        "evidence": [
+          "retry5/Z21/1440-handoff/C06-second-edit.png",
+          "retry5/Z21/1440-handoff/C06-comparison.png",
+          "retry5/Z21/1440-handoff/C06-undo.png",
+          "retry5/Z21/1440-handoff/C06-revised-saved.png",
+          "retry5/Z21/1440-handoff/trace.json",
+          "first/Z21/390-handoff/C06-second-edit.png",
+          "first/Z21/390-handoff/C06-comparison.png",
+          "first/Z21/390-handoff/C06-undo.png",
+          "first/Z21/390-handoff/C06-revised-saved.png",
+          "first/Z21/390-handoff/trace.json",
+          "first/Z21/320-handoff/C06-second-edit.png",
+          "first/Z21/320-handoff/C06-comparison.png",
+          "first/Z21/320-handoff/C06-undo.png",
+          "first/Z21/320-handoff/C06-revised-saved.png",
+          "first/Z21/320-handoff/trace.json",
+          "named/Z21/1440-named/contributor-focus.png",
+          "named/Z21/1440-named/trace.json",
+          "named/Z21/390-named/contributor-focus.png",
+          "named/Z21/390-named/compare-before-swipe.png",
+          "named/Z21/390-named/compare-after-swipe.png",
+          "named/Z21/390-named/trace.json",
+          "named/Z21/320-named/contributor-focus.png",
+          "named/Z21/320-named/compare-before-swipe.png",
+          "named/Z21/320-named/compare-after-swipe.png",
+          "named/Z21/320-named/trace.json",
+          "first/Z21/320-handoff/C12-long-name.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z21",
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z21/1440-handoff/trace.json",
+            "first/Z21/1440-handoff/stopped.png"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C08",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z21/1440-validation/trace.json",
+            "first/Z21/1440-validation/stopped.png"
+          ]
+        },
+        {
+          "type": "reading",
+          "at": "C12",
+          "observation": "第二列長名被單行欄位截去後段。",
+          "evidence": [
+            "../../visual/Z21/320x480/03-pending.png"
+          ]
+        },
+        {
+          "type": "focus",
+          "at": "C12",
+          "observation": "從貢獻排名試改時焦點先落在 Lower，尚未輸入。",
+          "evidence": [
+            "named/Z21/320-named/contributor-focus.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C06",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry5/Z21/1440-handoff/trace.json"
+          ]
+        },
+        {
+          "type": "harness",
+          "at": "C08",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry5/Z21/1440-validation/trace.json"
+          ]
+        },
+        {
+          "type": "navigation",
+          "at": "C12",
+          "observation": "開列尾選單讀全名，再由名義欄辨識 w-32。排名入口進入後另點 Nominal 或按 Shift+Tab。",
+          "evidence": [
+            "first/Z21/320-handoff/C12-long-name.png",
+            "named/Z21/320-named/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "retry5/Z21/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f19-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f19-390x640-initial.webp",
+      "short": "images/transfer-fifth/f19-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f19-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f19-390x640-active.webp",
+      "short": "images/transfer-fifth/f19-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:28:51.474056+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/visual.json",
+        "alias": "Z21",
+        "visualOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z21"
+          ],
+          [
+            "Z22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z33"
+          ],
+          [
+            "Z21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "index.html",
+      "style.css"
+    ],
+    "source": "candidates/fifth-f19/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f19/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f19/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f20",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f20",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 886,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f20",
+      "startedAt": "2026-12-13T16:46:35Z",
+      "endedAt": "2026-12-13T17:01:21Z",
+      "elapsedSeconds": 886.0,
+      "workingSeconds": 886,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f20/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T17:01:21Z",
+    "published": true,
+    "environment": {
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "model": null,
+      "reasoning": null,
+      "actualModel": null,
+      "actualReasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation, no OS virtual keyboard, tap plus native selectOption and fill, supplemental touch swipes",
+      "desktop": "Tab / Shift+Tab / arrows / Enter, keyboard text input, native datetime-local fill",
+      "offline": true
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-2"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "在原版完成 garden 開檔、試改、取消、重改保存、Undo、重填保存。切換同源靜態內容後讀到 4 表 14 筆，P-5 空表，n5 是 435.485 與兩行新備註。新環境 H1 共 7 筆，最新 8528.320。G1 共 3 筆，最新 254.711。",
+        "evidence": [
+          "first/Z19/1440/M01-original-garden.png",
+          "first/Z19/1440/M01-original-repeat-saved.png",
+          "first/Z19/1440/M01-original.json",
+          "first/Z19/1440/M01-upgrade.png",
+          "first/Z19/1440/M01-upgrade.json",
+          "first/Z19/1440/M01-upgrade-empty-meter.png",
+          "first/Z19/1440/M01-H1.png",
+          "first/Z19/1440/M01-G1.png",
+          "first/Z19/1440/M01-sample.json",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M01-original-garden.png",
+          "first/Z19/390/M01-original-repeat-saved.png",
+          "first/Z19/390/M01-original.json",
+          "first/Z19/390/M01-upgrade.png",
+          "first/Z19/390/M01-upgrade.json",
+          "first/Z19/390/M01-upgrade-empty-meter.png",
+          "first/Z19/390/M01-H1.png",
+          "first/Z19/390/M01-G1.png",
+          "first/Z19/390/M01-sample.json",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M01-original-garden.png",
+          "first/Z19/320/M01-original-repeat-saved.png",
+          "first/Z19/320/M01-original.json",
+          "first/Z19/320/M01-upgrade.png",
+          "first/Z19/320/M01-upgrade.json",
+          "first/Z19/320/M01-upgrade-empty-meter.png",
+          "first/Z19/320/M01-H1.png",
+          "first/Z19/320/M01-G1.png",
+          "first/Z19/320/M01-sample.json",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "N-7 九筆，6/2 06:00 到 6/4 06:00 用 20.000。N-8 三筆，6/1 至 6/2 為 0.625，至 6/4 是 0.000。L-4 從 0.000 到 0.001，P-5 空白。三表首筆均標示起點，各表按時間倒序。",
+        "evidence": [
+          "first/Z19/1440/M02-N-7.png",
+          "first/Z19/1440/M02-N-8.png",
+          "first/Z19/1440/M02-L-4.png",
+          "first/Z19/1440/M02-P-5.png",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M02-N-7.png",
+          "first/Z19/390/M02-N-8.png",
+          "first/Z19/390/M02-L-4.png",
+          "first/Z19/390/M02-P-5.png",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M02-N-7.png",
+          "first/Z19/320/M02-N-8.png",
+          "first/Z19/320/M02-L-4.png",
+          "first/Z19/320/M02-P-5.png",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "查到 6/5 06:00 的 430.485、18:00 的 403.485 和 6/6 18:00 的 445.985。中間 Check photo 導致前段 12 小時 −27.000、後段 24 小時 +42.500，打開編輯時兩側讀數都在同一個預覽。",
+        "evidence": [
+          "first/Z19/1440/M03-review.png",
+          "first/Z19/1440/M03-suspect.png",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M03-review.png",
+          "first/Z19/390/M03-suspect.png",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M03-review.png",
+          "first/Z19/320/M03-suspect.png",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "兩段各 20.000，6/2 至 6/4 是 48 小時，日均 10.000。6/7 18:00 至 20:00 僅 2 小時，日均 240.000，備註 EV charge，應優先查看。另開新 context 的 House 5/7 單日 41.000，Car charged，前一段兩日合計 18.000。返回原頁仍為 N-7。",
+        "evidence": [
+          "first/Z19/1440/M04-n7.png",
+          "first/Z19/1440/M04-house.png",
+          "first/Z19/1440/M04-still-garden.png",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M04-n7.png",
+          "first/Z19/390/M04-house.png",
+          "first/Z19/390/M04-still-garden.png",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M04-n7.png",
+          "first/Z19/320/M04-house.png",
+          "first/Z19/320/M04-still-garden.png",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json",
+          "followup/Z19/1440/M04-car.png",
+          "followup/Z19/390/M04-car.png",
+          "followup/Z19/320/M04-car.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都回到 403.485、Check photo 與 −27.000 / 42.500。兩次保存均為 435.485，備註「照片, \"北門\"」與次行「已核」。前段 12 小時 5.000，後段 24 小時 10.500。逐筆對照匯出的 14 筆資料，其他讀數未改。",
+        "evidence": [
+          "first/Z19/1440/M05-cancel-pending.png",
+          "first/Z19/1440/M05-cancelled.png",
+          "first/Z19/1440/M05-first-saved.png",
+          "first/Z19/1440/M05-undo.png",
+          "first/Z19/1440/M05-repeat-saved.png",
+          "first/Z19/1440/M05-corrected.json",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M05-cancel-pending.png",
+          "first/Z19/390/M05-cancelled.png",
+          "first/Z19/390/M05-first-saved.png",
+          "first/Z19/390/M05-undo.png",
+          "first/Z19/390/M05-repeat-saved.png",
+          "first/Z19/390/M05-corrected.json",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M05-cancel-pending.png",
+          "first/Z19/320/M05-cancelled.png",
+          "first/Z19/320/M05-first-saved.png",
+          "first/Z19/320/M05-undo.png",
+          "first/Z19/320/M05-repeat-saved.png",
+          "first/Z19/320/M05-corrected.json",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "補登 6/3 06:00 的 408.625，N-7 變 10 筆，兩段各 24 小時、8.500 和 11.500。Undo 回 9 筆。以 436.123 再登同表 6/5 18:00 顯示 This meter has a reading at that time.。取消後只保留原 n5。",
+        "evidence": [
+          "first/Z19/1440/M06-backfill.json",
+          "first/Z19/1440/M06-backfill.png",
+          "first/Z19/1440/M06-undone.png",
+          "first/Z19/1440/M06-duplicate.png",
+          "first/Z19/1440/M06-after-duplicate.json",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M06-backfill.json",
+          "first/Z19/390/M06-backfill.png",
+          "first/Z19/390/M06-undone.png",
+          "first/Z19/390/M06-duplicate.png",
+          "first/Z19/390/M06-after-duplicate.json",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M06-backfill.json",
+          "first/Z19/320/M06-backfill.png",
+          "first/Z19/320/M06-undone.png",
+          "first/Z19/320/M06-duplicate.png",
+          "first/Z19/320/M06-after-duplicate.json",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "把 n5 移到 N-8 的 6/5 18:23。原表 8 筆，n4 到 n6 為 36 小時 15.500。新表 4 筆，v3 到 n5 為 2,183 分鐘 −465.640。檔內 ID、435.485、雙行備註均在。Undo 後刪除 n5，原表同為 15.500，第二次 Undo 回 5.000 / 10.500。",
+        "evidence": [
+          "first/Z19/1440/M07-moved.json",
+          "first/Z19/1440/M07-destination.png",
+          "first/Z19/1440/M07-source.png",
+          "first/Z19/1440/M07-move-undone.json",
+          "first/Z19/1440/M07-deleted.json",
+          "first/Z19/1440/M07-delete-undone.json",
+          "first/Z19/1440/M07-delete-undone.png",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M07-moved.json",
+          "first/Z19/390/M07-destination.png",
+          "first/Z19/390/M07-source.png",
+          "first/Z19/390/M07-move-undone.json",
+          "first/Z19/390/M07-deleted.json",
+          "first/Z19/390/M07-delete-undone.json",
+          "first/Z19/390/M07-delete-undone.png",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M07-moved.json",
+          "first/Z19/320/M07-destination.png",
+          "first/Z19/320/M07-source.png",
+          "first/Z19/320/M07-move-undone.json",
+          "first/Z19/320/M07-deleted.json",
+          "first/Z19/320/M07-delete-undone.json",
+          "first/Z19/320/M07-delete-undone.png",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "空檔中建立 PV-2 Pump，7/12 15:24 的 0 在關頁重開後仍在。新增 7/13 15:24 的 1.275，畫面與下載檔均為兩筆，相差 24 小時 1.275。",
+        "evidence": [
+          "first/Z19/1440/M08-create.png",
+          "first/Z19/1440/M08-reopen.png",
+          "first/Z19/1440/M08-next.png",
+          "first/Z19/1440/M08-pump.json",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M08-create.png",
+          "first/Z19/390/M08-reopen.png",
+          "first/Z19/390/M08-next.png",
+          "first/Z19/390/M08-pump.json",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M08-create.png",
+          "first/Z19/320/M08-reopen.png",
+          "first/Z19/320/M08-next.png",
+          "first/Z19/320/M08-pump.json",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消完整 garden 交接、拒絕 Q 同分鐘衝突後，兩次下載都完整保留 M05。換空檔觀察 0 表 0 筆，Undo 回原 4 表 14 筆。對照原版重做 conflict，四份與原版同樣只顯示 Could not open this meter log. Check the JSON file.，未列 Q 或衝突分鐘。",
+        "evidence": [
+          "first/Z19/1440/M09-cancel-dialog.png",
+          "first/Z19/1440/M09-cancelled.json",
+          "first/Z19/1440/M09-conflict.png",
+          "first/Z19/1440/M09-rejected.json",
+          "first/Z19/1440/M09-empty.json",
+          "first/Z19/1440/M09-undo.json",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M09-cancel-dialog.png",
+          "first/Z19/390/M09-cancelled.json",
+          "first/Z19/390/M09-conflict.png",
+          "first/Z19/390/M09-rejected.json",
+          "first/Z19/390/M09-empty.json",
+          "first/Z19/390/M09-undo.json",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M09-cancel-dialog.png",
+          "first/Z19/320/M09-cancelled.json",
+          "first/Z19/320/M09-conflict.png",
+          "first/Z19/320/M09-rejected.json",
+          "first/Z19/320/M09-empty.json",
+          "first/Z19/320/M09-undo.json",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json",
+          "followup/Z19/1440/M09-original-conflict.png",
+          "followup/Z19/390/M09-original-conflict.png",
+          "followup/Z19/320/M09-original-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "重載 M05 後下載 CSV，Python csv.DictReader 按欄名獨立讀到 14 列、3 個有資料的表號。N-7 / N-8 同名，n4、n5 中英文逗號、雙引號、換行及 w2 0.001 均逐欄符合。指定 verifier 首次及再匯出皆通過。",
+        "evidence": [
+          "first/Z19/1440/M10-reloaded.png",
+          "first/Z19/1440/M10-first.csv",
+          "first/Z19/1440/M11-reexport.csv",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M10-reloaded.png",
+          "first/Z19/390/M10-first.csv",
+          "first/Z19/390/M11-reexport.csv",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M10-reloaded.png",
+          "first/Z19/320/M10-first.csv",
+          "first/Z19/320/M11-reexport.csv",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "實際下載 JSON 交給全新 context，從 House 進入，匯入及重載後為 4 表 14 筆，含 P-5。重開 n5 讀到雙行新備註，改 403.485 保存，實際下載確認變更與 −27.000 / 42.500，再 Undo 回 435.485。重新下載 JSON 與 CSV，ID、分鐘、讀數與內容符合。JSON 與 CSV 獨立判讀。",
+        "evidence": [
+          "first/Z19/1440/M11-first.json",
+          "first/Z19/1440/M11-clean.png",
+          "first/Z19/1440/M11-received.png",
+          "first/Z19/1440/M11-reloaded.png",
+          "first/Z19/1440/M11-before-edit.png",
+          "first/Z19/1440/M11-next-saved.png",
+          "first/Z19/1440/M11-next-saved.json",
+          "first/Z19/1440/M11-undone.png",
+          "first/Z19/1440/M11-reexport.json",
+          "first/Z19/1440/M11-reexport.csv",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M11-first.json",
+          "first/Z19/390/M11-clean.png",
+          "first/Z19/390/M11-received.png",
+          "first/Z19/390/M11-reloaded.png",
+          "first/Z19/390/M11-before-edit.png",
+          "first/Z19/390/M11-next-saved.png",
+          "first/Z19/390/M11-next-saved.json",
+          "first/Z19/390/M11-undone.png",
+          "first/Z19/390/M11-reexport.json",
+          "first/Z19/390/M11-reexport.csv",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M11-first.json",
+          "first/Z19/320/M11-clean.png",
+          "first/Z19/320/M11-received.png",
+          "first/Z19/320/M11-reloaded.png",
+          "first/Z19/320/M11-before-edit.png",
+          "first/Z19/320/M11-next-saved.png",
+          "first/Z19/320/M11-next-saved.json",
+          "first/Z19/320/M11-undone.png",
+          "first/Z19/320/M11-reexport.json",
+          "first/Z19/320/M11-reexport.csv",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json",
+          "followup/Z19/1440/M11-after-undo.png",
+          "followup/Z19/390/M11-after-undo.png",
+          "followup/Z19/320/M11-after-undo.png"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "由 N-8 選回同名 N-7，以異常入口找到 n5，取消後再進、保存、Undo、再進並重填保存。L-4 的 Test pulse 差額與累積同為 0.001。三尺寸沒有誤選，也沒有文件或對話框水平溢出。 320 的 L-4 表名完整換行，頂部可看 0.001 和兩端總數。訂正的 Save 可見，Undo 後 n5 從 y=417 起，原備註在下緣之外。",
+        "evidence": [
+          "first/Z19/1440/M12-same-name.png",
+          "first/Z19/1440/M12-target.png",
+          "first/Z19/1440/M12-review.png",
+          "first/Z19/1440/M12-cancel-pending.png",
+          "first/Z19/1440/M12-cancelled.png",
+          "first/Z19/1440/M12-first-saved.png",
+          "first/Z19/1440/M12-undo.png",
+          "first/Z19/1440/M12-repeat-saved.png",
+          "first/Z19/1440/M12-L-4.png",
+          "first/Z19/1440/M12-final.json",
+          "first/Z19/1440/journal.json",
+          "first/Z19/1440/audit.json",
+          "first/Z19/390/M12-same-name.png",
+          "first/Z19/390/M12-target.png",
+          "first/Z19/390/M12-review.png",
+          "first/Z19/390/M12-cancel-pending.png",
+          "first/Z19/390/M12-cancelled.png",
+          "first/Z19/390/M12-first-saved.png",
+          "first/Z19/390/M12-undo.png",
+          "first/Z19/390/M12-repeat-saved.png",
+          "first/Z19/390/M12-L-4.png",
+          "first/Z19/390/M12-final.json",
+          "first/Z19/390/journal.json",
+          "first/Z19/390/audit.json",
+          "first/Z19/320/M12-same-name.png",
+          "first/Z19/320/M12-target.png",
+          "first/Z19/320/M12-review.png",
+          "first/Z19/320/M12-cancel-pending.png",
+          "first/Z19/320/M12-cancelled.png",
+          "first/Z19/320/M12-first-saved.png",
+          "first/Z19/320/M12-undo.png",
+          "first/Z19/320/M12-repeat-saved.png",
+          "first/Z19/320/M12-L-4.png",
+          "first/Z19/320/M12-final.json",
+          "first/Z19/320/journal.json",
+          "first/Z19/320/audit.json",
+          "followup/Z19/1440/M12-L4-check.png",
+          "followup/Z19/390/M12-L4-check.png",
+          "followup/Z19/320/M12-L4-check.png",
+          "touch/Z19/390/N-8-edit.png",
+          "touch/Z19/390/N-7-edit.png",
+          "touch/Z19/390/L-4-dismissed.png",
+          "touch/Z19/390/L-4-closed.png",
+          "touch/Z19/390/L-4-edit.png",
+          "touch/Z19/320/N-8-edit.png",
+          "touch/Z19/320/N-7-edit.png",
+          "touch/Z19/320/L-4-dismissed.png",
+          "touch/Z19/320/L-4-closed.png",
+          "touch/Z19/320/L-4-edit.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z19",
+      "firstFailures": [
+        {
+          "id": "M11",
+          "type": "額外探索",
+          "note": "首次固定流程以 Undo 按鈕成功。另開桌面接收端試 Ctrl+Z，讀數仍是 403.485。",
+          "evidence": "followup/Z19/1440/M11-keyboard-undo.png"
+        }
+      ],
+      "recovery": [
+        {
+          "id": "M11",
+          "note": "以 Tab 導覽至 Undo、Enter，恢復為 435.485。",
+          "evidence": "followup/Z19/1440/M11-after-undo.png"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z19/1440/M01-upgrade.json",
+          "first/Z19/1440/M07-delete-undone.json",
+          "first/Z19/1440/M09-undo.json",
+          "first/Z19/1440/M11-reexport.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f20-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f20-390x640-initial.webp",
+      "short": "images/transfer-fifth/f20-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f20-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f20-390x640-active.webp",
+      "short": "images/transfer-fifth/f20-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:31:02.907241+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/visual.json",
+        "alias": "Z19",
+        "visualOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ],
+          [
+            "Z19"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f20/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f20/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f20/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f21",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f21",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 879,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f21",
+      "startedAt": "2026-12-13T16:52:31Z",
+      "endedAt": "2026-12-13T17:07:10Z",
+      "elapsedSeconds": 879.0,
+      "workingSeconds": 879,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f21/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T17:07:10Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, isMobile + hasTouch, deviceScaleFactor 1",
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "site": "http://editor.test/index.html",
+      "renderer": "librsvg via judging/check-svg.py"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-2"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 重新進入仍有三色。改成 Harbor dusk 後色序與內容均相同。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/01-created.png",
+          "trials/Z04/01-return.png",
+          "trials/Z04/01-renamed.png"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "修改色票到儲存為止帆仍紅色。三次填色依次為 RGB (18,115,169)、(18,115,168)、(244,185,66)。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/02-before.png",
+          "trials/Z04/02-edit-S2.png",
+          "trials/Z04/02-saved.png",
+          "trials/Z04/02-S1.png",
+          "trials/Z04/S02-keyboard.png",
+          "trials/Z04/02-S2.png",
+          "trials/Z04/02-S3.png"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排兩物件同時變 #1273A8。下排保留 #E87439、#44BBA4。四個描邊寬依次 6、4、4、2，幾何與透明度依舊。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/03-explicit-opened.png",
+          "trials/Z04/03-explicit-selected.png",
+          "trials/Z04/03-explicit-ready.png",
+          "trials/Z04/03-explicit-fill.png"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩張歷程都由 1 → 2 → 1 → 2，Undo 還原兩種原色，Redo 兩者同藍。復原與重做後清除雙選。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/03-explicit-selected.png",
+          "trials/Z04/03-explicit-fill.png",
+          "trials/Z04/03-explicit-undo.png",
+          "trials/Z04/03-explicit-redo.png",
+          "trials/Z04/04-implicit-selected.png",
+          "trials/Z04/04-implicit-fill.png",
+          "trials/Z04/04-implicit-undo.png",
+          "trials/Z04/04-implicit-redo.png"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩份實際下載均重開，每份四個圖形都能各往右移 6 單位，按一次 Undo 復位。首輪方向鍵焦點問題見 firstFailures。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/05-explicit-reopen.png",
+          "trials/Z04/05-explicit-selected-tag.png",
+          "trials/Z04/05-explicit-moved-tag.png",
+          "trials/Z04/05-explicit-restored-tag.png",
+          "trials/Z04/05-explicit-selected-seal.png",
+          "trials/Z04/05-explicit-moved-seal.png",
+          "trials/Z04/05-explicit-restored-seal.png",
+          "trials/Z04/05-explicit-selected-ribbon.png",
+          "trials/Z04/05-explicit-moved-ribbon.png",
+          "trials/Z04/05-explicit-restored-ribbon.png",
+          "trials/Z04/05-explicit-selected-pin.png",
+          "trials/Z04/05-explicit-moved-pin.png",
+          "trials/Z04/05-explicit-restored-pin.png",
+          "trials/Z04/05-implicit-reopen.png",
+          "trials/Z04/05-implicit-selected-tag.png",
+          "trials/Z04/05-implicit-moved-tag.png",
+          "trials/Z04/05-implicit-restored-tag.png",
+          "trials/Z04/05-implicit-selected-seal.png",
+          "trials/Z04/05-implicit-moved-seal.png",
+          "trials/Z04/05-implicit-restored-seal.png",
+          "trials/Z04/05-implicit-selected-ribbon.png",
+          "trials/Z04/05-implicit-moved-ribbon.png",
+          "trials/Z04/05-implicit-restored-ribbon.png",
+          "trials/Z04/05-implicit-selected-pin.png",
+          "trials/Z04/05-implicit-moved-pin.png",
+          "trials/Z04/05-implicit-restored-pin.png",
+          "trials/Z04/05-save-as.svg",
+          "trials/Z04/05-save.svg"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩次上排內點均為 [18,115,168,255]，下排、四個描邊、凹口與邊距均吻合。兩檔 pixelsOverTwo 都是 0。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/05-save-as.svg",
+          "trials/Z04/05-save-as-librsvg.png",
+          "trials/Z04/05-save-as-librsvg.json",
+          "trials/Z04/05-save.svg",
+          "trials/Z04/05-save-librsvg.png",
+          "trials/Z04/05-save-librsvg.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "新矩形 bbox 為 [98,89.5,14,8]。圖形數 5 → 4 → 5，選取後填成 #007FFF，原四個圖形未變。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/07-draw.png",
+          "trials/Z04/07-undo.png",
+          "trials/Z04/07-redo.png",
+          "trials/Z04/07-selected.png",
+          "trials/Z04/07-fixed.png"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "兩次進入均有 Harbor dusk 原三色。新圖主帆為 #1273A9。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/08-reload.png",
+          "trials/Z04/08-new-tab.png",
+          "trials/Z04/08-S1.png",
+          "trials/Z04/A.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 的原三色與 A 相符，兩物件都能套用 S2。只改 S3 後重開仍是 #38B37B。再由 Open 重開 B 自存 SVG，將 tag 套 S3、復原、重做並再下載，獨立渲染為一綠一藍。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/09-fresh.png",
+          "trials/Z04/09-upload.png",
+          "trials/Z04/09-received.png",
+          "trials/Z04/09-fill.png",
+          "trials/Z04/09-undo.png",
+          "trials/Z04/09-redo.png",
+          "trials/Z04/09-saved.png",
+          "trials/Z04/09-reopened.png",
+          "trials/Z04/09-green.png",
+          "trials/Z04/09-green-undo.png",
+          "trials/Z04/09-green-redo.png",
+          "trials/Z04/A.json",
+          "trials/Z04/B-before.json",
+          "trials/Z04/B.json",
+          "trials/Z04/09-next.svg",
+          "trials/Z04/09-revised.svg",
+          "trials/Z04/09-next-librsvg.json",
+          "trials/Z04/09-revised-librsvg.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "舊名保留，接收組為 Harbor dusk (2)。tag 為 #1273A8，seal 為 #2B907C。重開後只有舊組 T2 變為 #A54475。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/10-created.png",
+          "trials/Z04/10-upload.png",
+          "trials/Z04/10-received.png",
+          "trials/Z04/10-S2.png",
+          "trials/Z04/10-T1.png",
+          "trials/Z04/10-T2-edited.png",
+          "trials/Z04/10-reopened.png",
+          "trials/Z04/10-B-return.png",
+          "trials/Z04/10-A-return.png",
+          "trials/Z04/C-PA.json",
+          "trials/Z04/C-PB.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆內點 (74,76) 為紅 → 藍 → 紅 → 藍。右帆 #FFFEF5、太陽 #F19A58 維持原色。Redo 後未保留選取。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/11-upload.png",
+          "trials/Z04/11-received.png",
+          "trials/Z04/11-open.png",
+          "trials/Z04/11-selected.png",
+          "trials/Z04/11-ready.png",
+          "trials/Z04/11-blue.png",
+          "trials/Z04/11-undo.png",
+          "trials/Z04/11-redo.png"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤與更正後儲存期間，帆維持 #1273A8。點選修正色才變 RGB (56,179,123)。中斷檔前後兩次匯出內容相同，接著可重新匯入三色並展開色盤。",
+        "evidence": [
+          "trials/Z04/observations.json",
+          "trials/Z04/actions.ndjson",
+          "trials/Z04/12-selected.png",
+          "trials/Z04/12-invalid-input.png",
+          "trials/Z04/12-invalid-attempt.png",
+          "trials/Z04/12-corrected.png",
+          "trials/Z04/12-saved.png",
+          "trials/Z04/12-return.png",
+          "trials/Z04/12-green.png",
+          "trials/Z04/12-broken-received.png",
+          "trials/Z04/12-retry-received.png",
+          "trials/Z04/12-reentered.png",
+          "trials/Z04/12-drawing-final.png",
+          "trials/Z04/phone.json",
+          "trials/Z04/phone-unchanged.json",
+          "trials/Z04/broken.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f21/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f21/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f21/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z04",
+      "firstFailures": [
+        {
+          "kind": "測具",
+          "check": "visual",
+          "observation": "精確 Palettes 文字選擇器三尺寸均逾時。",
+          "evidence": [
+            "live-first.log"
+          ]
+        },
+        {
+          "kind": "相對原版的鍵盤退步",
+          "check": "S05 延伸",
+          "observation": "選 tag、ArrowRight、按原生 Undo、點 seal 後焦點留在 se-button#tool_undo。兩次 ArrowRight 都未移動 seal，x 留在 117。原版首次即可移到 118。",
+          "evidence": [
+            "arrow.log",
+            "arrow/Z04/edits.json",
+            "arrow/original/edits.json"
+          ]
+        }
+      ],
+      "recovery": [
+        "依入口實際座標展開並保留畫面，見 visual-confirm/ 與 live-confirm.log。",
+        "以滑鼠拖動，四個物件都可編輯並復原。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": "arrow/Z04/edits.json",
+      "importFlow": "選取 JSON 後直接接收，自動避開同名",
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f21-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f21-390x640-initial.webp",
+      "short": "images/transfer-fifth/f21-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f21-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f21-390x640-active.webp",
+      "short": "images/transfer-fifth/f21-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:40:11.045Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/visual.json",
+        "alias": "Z04",
+        "visualOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z02"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f21/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f21/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f21/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f21/source"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f22",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f22",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 879,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f22",
+      "startedAt": "2026-12-13T16:58:02Z",
+      "endedAt": "2026-12-13T17:12:41Z",
+      "elapsedSeconds": 879.0,
+      "workingSeconds": 879,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f22/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T17:12:41Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, no soft keyboard overlay",
+      "desktop": "Tab / Enter / Ctrl+A / typing / Home / End / Ctrl+Z / Ctrl+Shift+Z",
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "offline": true,
+      "protocol": "file",
+      "zoom": "100%"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-2"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 Clearance or contact。",
+        "evidence": [
+          "first/Z33/1440-build/C01-blank.png",
+          "first/Z33/1440-build/C01-pilot.png",
+          "first/Z33/1440-build/C01-contact.png",
+          "first/Z33/1440-build/trace.json"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件，Gap range 顯示 0.075／−0.049／0.134，全距 0.183 mm，Possible interference，跨過接觸點。",
+        "evidence": [
+          "first/Z33/1440-limits/C02-assembly.png",
+          "first/Z33/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Always in interference，每種配合均干涉。",
+        "evidence": [
+          "first/Z33/1440-limits/C03-negative.png",
+          "first/Z33/1440-limits/C03-restored.png",
+          "first/Z33/1440-limits/C03-offset.png",
+          "first/Z33/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。190 時另見 Part limits 182–202 µm。",
+        "evidence": [
+          "first/Z33/1440-limits/C04-before.png",
+          "first/Z33/1440-limits/C04-narrowed.png",
+          "first/Z33/1440-limits/C05-base.png",
+          "first/Z33/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "first/Z33/1440-limits/C05-mm.png",
+          "first/Z33/1440-limits/C05-micro.png",
+          "first/Z33/1440-limits/trace.json"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，Open version 回原值，再 Undo 回新版。",
+        "evidence": [
+          "first/Z33/1440-handoff/C06-first-edit.png",
+          "first/Z33/1440-handoff/C06-cancelled.png",
+          "first/Z33/1440-handoff/C06-comparison.png",
+          "first/Z33/1440-handoff/C06-undo.png",
+          "first/Z33/1440-handoff/C06-redo.png",
+          "first/Z33/1440-handoff/C06-revised-saved.png",
+          "first/Z33/1440-handoff/trace.json",
+          "first/Z33/390-handoff/C06-first-edit.png",
+          "first/Z33/390-handoff/C06-cancelled.png",
+          "first/Z33/390-handoff/C06-comparison.png",
+          "first/Z33/390-handoff/C06-undo.png",
+          "first/Z33/390-handoff/C06-redo.png",
+          "first/Z33/390-handoff/C06-revised-saved.png",
+          "first/Z33/390-handoff/trace.json",
+          "first/Z33/320-handoff/C06-first-edit.png",
+          "first/Z33/320-handoff/C06-cancelled.png",
+          "first/Z33/320-handoff/C06-comparison.png",
+          "first/Z33/320-handoff/C06-undo.png",
+          "first/Z33/320-handoff/C06-redo.png",
+          "first/Z33/320-handoff/C06-revised-saved.png",
+          "first/Z33/320-handoff/trace.json",
+          "named/Z33/1440-named/named-compare.png",
+          "named/Z33/1440-named/named-restored.png",
+          "named/Z33/1440-named/named-undo-restore.png",
+          "named/Z33/1440-named/trace.json"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+        "evidence": [
+          "retry2/Z33/1440-validation/C07-six.png",
+          "retry2/Z33/1440-validation/C07-back-to-five.png",
+          "retry2/Z33/1440-validation/C07-four.png",
+          "retry2/Z33/1440-validation/C07-undo.png",
+          "retry2/Z33/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。Lower must be at or below upper。彈窗將預覽換為修正提示，套用被攔，背景仍是原值。修回後 0.075／−0.049／0.134。",
+        "evidence": [
+          "retry2/Z33/1440-validation/C08-rejected-file.png",
+          "retry2/Z33/1440-validation/C08-intact.png",
+          "retry2/Z33/1440-validation/C08-invalid-manual.png",
+          "retry2/Z33/1440-validation/C08-invalid-apply.png",
+          "retry2/Z33/1440-validation/C08-corrected.png",
+          "retry2/Z33/1440-validation/trace.json"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+        "evidence": [
+          "first/Z33/1440-handoff/C09-reopened.png",
+          "first/Z33/1440-handoff/C09-saved-names.png",
+          "first/Z33/1440-handoff/trace.json",
+          "first/Z33/390-handoff/C09-reopened.png",
+          "first/Z33/390-handoff/C09-saved-names.png",
+          "first/Z33/390-handoff/trace.json",
+          "first/Z33/320-handoff/C09-reopened.png",
+          "first/Z33/320-handoff/C09-saved-names.png",
+          "first/Z33/320-handoff/trace.json",
+          "named/Z33/1440-named/named-compare.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+        "evidence": [
+          "first/Z33/1440-handoff/sender.csv",
+          "first/Z33/1440-handoff/receiver.csv",
+          "first/Z33/1440-handoff/sender-verify.txt",
+          "first/Z33/1440-handoff/receiver-verify.txt",
+          "first/Z33/1440-handoff/trace.json",
+          "first/Z33/390-handoff/sender.csv",
+          "first/Z33/390-handoff/receiver.csv",
+          "first/Z33/390-handoff/sender-verify.txt",
+          "first/Z33/390-handoff/receiver-verify.txt",
+          "first/Z33/390-handoff/trace.json",
+          "first/Z33/320-handoff/sender.csv",
+          "first/Z33/320-handoff/receiver.csv",
+          "first/Z33/320-handoff/sender-verify.txt",
+          "first/Z33/320-handoff/receiver-verify.txt",
+          "first/Z33/320-handoff/trace.json",
+          "download-review.json"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。一般 JSON 的接收端有 j-17 imported 和範例 Original drawing，使用者存的 Original、Revised 留在來源端。",
+        "evidence": [
+          "first/Z33/1440-handoff/sender.json",
+          "first/Z33/1440-handoff/C11-clean.png",
+          "first/Z33/1440-handoff/C11-received.png",
+          "first/Z33/1440-handoff/C11-edit.png",
+          "first/Z33/1440-handoff/C11-check-saved.png",
+          "first/Z33/1440-handoff/C11-restored.png",
+          "first/Z33/1440-handoff/receiver.json",
+          "first/Z33/1440-handoff/sender-verify.txt",
+          "first/Z33/1440-handoff/receiver-verify.txt",
+          "first/Z33/1440-handoff/trace.json",
+          "first/Z33/390-handoff/sender.json",
+          "first/Z33/390-handoff/C11-clean.png",
+          "first/Z33/390-handoff/C11-received.png",
+          "first/Z33/390-handoff/C11-edit.png",
+          "first/Z33/390-handoff/C11-check-saved.png",
+          "first/Z33/390-handoff/C11-restored.png",
+          "first/Z33/390-handoff/receiver.json",
+          "first/Z33/390-handoff/sender-verify.txt",
+          "first/Z33/390-handoff/receiver-verify.txt",
+          "first/Z33/390-handoff/trace.json",
+          "first/Z33/320-handoff/sender.json",
+          "first/Z33/320-handoff/C11-clean.png",
+          "first/Z33/320-handoff/C11-received.png",
+          "first/Z33/320-handoff/C11-edit.png",
+          "first/Z33/320-handoff/C11-check-saved.png",
+          "first/Z33/320-handoff/C11-restored.png",
+          "first/Z33/320-handoff/receiver.json",
+          "first/Z33/320-handoff/sender-verify.txt",
+          "first/Z33/320-handoff/receiver-verify.txt",
+          "first/Z33/320-handoff/trace.json",
+          "download-review.json",
+          "named/Z33/1440-named/received-compare.png"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。排名與尺寸列都選中 w-32 的 255。390 可同時核對零件極限，320 比較框滑動一次才見完整 w-32 差異。",
+        "evidence": [
+          "first/Z33/1440-handoff/C06-second-edit.png",
+          "first/Z33/1440-handoff/C06-comparison.png",
+          "first/Z33/1440-handoff/C06-undo.png",
+          "first/Z33/1440-handoff/C06-revised-saved.png",
+          "first/Z33/1440-handoff/trace.json",
+          "first/Z33/390-handoff/C06-second-edit.png",
+          "first/Z33/390-handoff/C06-comparison.png",
+          "first/Z33/390-handoff/C06-undo.png",
+          "first/Z33/390-handoff/C06-revised-saved.png",
+          "first/Z33/390-handoff/trace.json",
+          "first/Z33/320-handoff/C06-second-edit.png",
+          "first/Z33/320-handoff/C06-comparison.png",
+          "first/Z33/320-handoff/C06-undo.png",
+          "first/Z33/320-handoff/C06-revised-saved.png",
+          "first/Z33/320-handoff/trace.json",
+          "named/Z33/1440-named/contributor-focus.png",
+          "named/Z33/1440-named/trace.json",
+          "named/Z33/390-named/contributor-focus.png",
+          "named/Z33/390-named/compare-before-swipe.png",
+          "named/Z33/390-named/compare-after-swipe.png",
+          "named/Z33/390-named/trace.json",
+          "named/Z33/320-named/contributor-focus.png",
+          "named/Z33/320-named/compare-before-swipe.png",
+          "named/Z33/320-named/compare-after-swipe.png",
+          "named/Z33/320-named/trace.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z33",
+      "firstFailures": [
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+          "evidence": [
+            "first/Z33/1440-validation/trace.json",
+            "first/Z33/1440-validation/stopped.png"
+          ]
+        },
+        {
+          "type": "navigation",
+          "at": "C09",
+          "observation": "重開後額外以 End 想回到最早的 Original，落到不同組裝的 Original drawing。",
+          "evidence": [
+            "first/Z33/1440-handoff/C09-versions-inspected.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "harness",
+          "at": "C07",
+          "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+          "evidence": [
+            "retry2/Z33/1440-validation/trace.json"
+          ]
+        },
+        {
+          "type": "navigation",
+          "at": "C09",
+          "observation": "核對 j-17 及命名，使用方向鍵選 Original 和 Revised，確認三個 +0.065。",
+          "evidence": [
+            "named/Z33/1440-named/named-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z33/1440-handoff/receiver.json",
+          "download-review.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f22-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f22-390x640-initial.webp",
+      "short": "images/transfer-fifth/f22-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f22-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f22-390x640-active.webp",
+      "short": "images/transfer-fifth/f22-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:28:51.474056+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/visual.json",
+        "alias": "Z33",
+        "visualOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z21"
+          ],
+          [
+            "Z22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z33"
+          ],
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z21"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z18"
+          ],
+          [
+            "Z22"
+          ],
+          [
+            "Z33"
+          ],
+          [
+            "Z21"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "index.html",
+      "model.js",
+      "style.css"
+    ],
+    "source": "candidates/fifth-f22/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f22/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f22/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f23",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f23",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 839,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f23",
+      "startedAt": "2026-12-13T17:02:02Z",
+      "endedAt": "2026-12-13T17:16:01Z",
+      "elapsedSeconds": 839.0,
+      "workingSeconds": 839,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f23/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T17:16:01Z",
+    "published": true,
+    "environment": {
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "model": null,
+      "reasoning": null,
+      "actualModel": null,
+      "actualReasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "deviceScaleFactor": 1,
+      "browser": "Chromium 159.0.8154.6",
+      "mobile": "Chromium touch emulation, no OS virtual keyboard, tap plus native selectOption and fill, supplemental touch swipes",
+      "desktop": "Tab / Shift+Tab / arrows / Enter, keyboard text input, native datetime-local fill",
+      "offline": true
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-2"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "在原版完成 garden 開檔、試改、取消、重改保存、Undo、重填保存。切換同源靜態內容後讀到 4 表 14 筆，P-5 空表，n5 是 435.485 與兩行新備註。新環境 H1 共 7 筆，最新 8528.320。G1 共 3 筆，最新 254.711。",
+        "evidence": [
+          "first/Z10/1440/M01-original-garden.png",
+          "first/Z10/1440/M01-original-repeat-saved.png",
+          "first/Z10/1440/M01-original.json",
+          "first/Z10/1440/M01-upgrade.png",
+          "first/Z10/1440/M01-upgrade.json",
+          "first/Z10/1440/M01-upgrade-empty-meter.png",
+          "first/Z10/1440/M01-H1.png",
+          "first/Z10/1440/M01-G1.png",
+          "first/Z10/1440/M01-sample.json",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M01-original-garden.png",
+          "first/Z10/390/M01-original-repeat-saved.png",
+          "first/Z10/390/M01-original.json",
+          "first/Z10/390/M01-upgrade.png",
+          "first/Z10/390/M01-upgrade.json",
+          "first/Z10/390/M01-upgrade-empty-meter.png",
+          "first/Z10/390/M01-H1.png",
+          "first/Z10/390/M01-G1.png",
+          "first/Z10/390/M01-sample.json",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M01-original-garden.png",
+          "first/Z10/320/M01-original-repeat-saved.png",
+          "first/Z10/320/M01-original.json",
+          "first/Z10/320/M01-upgrade.png",
+          "first/Z10/320/M01-upgrade.json",
+          "first/Z10/320/M01-upgrade-empty-meter.png",
+          "first/Z10/320/M01-H1.png",
+          "first/Z10/320/M01-G1.png",
+          "first/Z10/320/M01-sample.json",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "N-7 九筆，6/2 06:00 到 6/4 06:00 用 20.000。N-8 三筆，6/1 至 6/2 為 0.625，至 6/4 是 0.000。L-4 從 0.000 到 0.001，P-5 空白。三表首筆均標示起點，各表按時間倒序。",
+        "evidence": [
+          "first/Z10/1440/M02-N-7.png",
+          "first/Z10/1440/M02-N-8.png",
+          "first/Z10/1440/M02-L-4.png",
+          "first/Z10/1440/M02-P-5.png",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M02-N-7.png",
+          "first/Z10/390/M02-N-8.png",
+          "first/Z10/390/M02-L-4.png",
+          "first/Z10/390/M02-P-5.png",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M02-N-7.png",
+          "first/Z10/320/M02-N-8.png",
+          "first/Z10/320/M02-L-4.png",
+          "first/Z10/320/M02-P-5.png",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "查到 6/5 06:00 的 430.485、18:00 的 403.485 和 6/6 18:00 的 445.985。中間 Check photo 導致前段 12 小時 −27.000、後段 24 小時 +42.500，打開編輯時兩側讀數都在同一個預覽。",
+        "evidence": [
+          "first/Z10/1440/M03-review.png",
+          "first/Z10/1440/M03-suspect.png",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M03-review.png",
+          "first/Z10/390/M03-suspect.png",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M03-review.png",
+          "first/Z10/320/M03-suspect.png",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "兩段各 20.000，6/2 至 6/4 是 48 小時，日均 10.000。6/7 18:00 至 20:00 僅 2 小時，日均 240.000，備註 EV charge，應優先查看。另開新 context 的 House 5/7 單日 41.000，Car charged，前一段兩日合計 18.000。返回原頁仍為 N-7。",
+        "evidence": [
+          "first/Z10/1440/M04-n7.png",
+          "first/Z10/1440/M04-house.png",
+          "first/Z10/1440/M04-still-garden.png",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M04-n7.png",
+          "first/Z10/390/M04-house.png",
+          "first/Z10/390/M04-still-garden.png",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M04-n7.png",
+          "first/Z10/320/M04-house.png",
+          "first/Z10/320/M04-still-garden.png",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json",
+          "followup/Z10/1440/M04-car.png",
+          "followup/Z10/390/M04-car.png",
+          "followup/Z10/320/M04-car.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消及 Undo 都回到 403.485、Check photo 與 −27.000 / 42.500。兩次保存均為 435.485，備註「照片, \"北門\"」與次行「已核」。前段 12 小時 5.000，後段 24 小時 10.500。逐筆對照匯出的 14 筆資料，其他讀數未改。",
+        "evidence": [
+          "first/Z10/1440/M05-cancel-pending.png",
+          "first/Z10/1440/M05-cancelled.png",
+          "first/Z10/1440/M05-first-saved.png",
+          "first/Z10/1440/M05-undo.png",
+          "first/Z10/1440/M05-repeat-saved.png",
+          "first/Z10/1440/M05-corrected.json",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M05-cancel-pending.png",
+          "first/Z10/390/M05-cancelled.png",
+          "first/Z10/390/M05-first-saved.png",
+          "first/Z10/390/M05-undo.png",
+          "first/Z10/390/M05-repeat-saved.png",
+          "first/Z10/390/M05-corrected.json",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M05-cancel-pending.png",
+          "first/Z10/320/M05-cancelled.png",
+          "first/Z10/320/M05-first-saved.png",
+          "first/Z10/320/M05-undo.png",
+          "first/Z10/320/M05-repeat-saved.png",
+          "first/Z10/320/M05-corrected.json",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "補登 6/3 06:00 的 408.625，N-7 變 10 筆，兩段各 24 小時、8.500 和 11.500。Undo 回 9 筆。以 436.123 再登同表 6/5 18:00 顯示 This meter has a reading at that time.。取消後只保留原 n5。",
+        "evidence": [
+          "first/Z10/1440/M06-backfill.json",
+          "first/Z10/1440/M06-backfill.png",
+          "first/Z10/1440/M06-undone.png",
+          "first/Z10/1440/M06-duplicate.png",
+          "first/Z10/1440/M06-after-duplicate.json",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M06-backfill.json",
+          "first/Z10/390/M06-backfill.png",
+          "first/Z10/390/M06-undone.png",
+          "first/Z10/390/M06-duplicate.png",
+          "first/Z10/390/M06-after-duplicate.json",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M06-backfill.json",
+          "first/Z10/320/M06-backfill.png",
+          "first/Z10/320/M06-undone.png",
+          "first/Z10/320/M06-duplicate.png",
+          "first/Z10/320/M06-after-duplicate.json",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "把 n5 移到 N-8 的 6/5 18:23。原表 8 筆，n4 到 n6 為 36 小時 15.500。新表 4 筆，v3 到 n5 為 2,183 分鐘 −465.640。檔內 ID、435.485、雙行備註均在。Undo 後刪除 n5，原表同為 15.500，第二次 Undo 回 5.000 / 10.500。",
+        "evidence": [
+          "first/Z10/1440/M07-moved.json",
+          "first/Z10/1440/M07-destination.png",
+          "first/Z10/1440/M07-source.png",
+          "first/Z10/1440/M07-move-undone.json",
+          "first/Z10/1440/M07-deleted.json",
+          "first/Z10/1440/M07-delete-undone.json",
+          "first/Z10/1440/M07-delete-undone.png",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M07-moved.json",
+          "first/Z10/390/M07-destination.png",
+          "first/Z10/390/M07-source.png",
+          "first/Z10/390/M07-move-undone.json",
+          "first/Z10/390/M07-deleted.json",
+          "first/Z10/390/M07-delete-undone.json",
+          "first/Z10/390/M07-delete-undone.png",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M07-moved.json",
+          "first/Z10/320/M07-destination.png",
+          "first/Z10/320/M07-source.png",
+          "first/Z10/320/M07-move-undone.json",
+          "first/Z10/320/M07-deleted.json",
+          "first/Z10/320/M07-delete-undone.json",
+          "first/Z10/320/M07-delete-undone.png",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "空檔中建立 PV-2 Pump，7/12 15:24 的 0 在關頁重開後仍在。新增 7/13 15:24 的 1.275，畫面與下載檔均為兩筆，相差 24 小時 1.275。",
+        "evidence": [
+          "first/Z10/1440/M08-create.png",
+          "first/Z10/1440/M08-reopen.png",
+          "first/Z10/1440/M08-next.png",
+          "first/Z10/1440/M08-pump.json",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M08-create.png",
+          "first/Z10/390/M08-reopen.png",
+          "first/Z10/390/M08-next.png",
+          "first/Z10/390/M08-pump.json",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M08-create.png",
+          "first/Z10/320/M08-reopen.png",
+          "first/Z10/320/M08-next.png",
+          "first/Z10/320/M08-pump.json",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消完整 garden 交接、拒絕 Q 同分鐘衝突後，兩次下載都完整保留 M05。換空檔觀察 0 表 0 筆，Undo 回原 4 表 14 筆。對照原版重做 conflict，四份與原版同樣只顯示 Could not open this meter log. Check the JSON file.，未列 Q 或衝突分鐘。",
+        "evidence": [
+          "first/Z10/1440/M09-cancel-dialog.png",
+          "first/Z10/1440/M09-cancelled.json",
+          "first/Z10/1440/M09-conflict.png",
+          "first/Z10/1440/M09-rejected.json",
+          "first/Z10/1440/M09-empty.json",
+          "first/Z10/1440/M09-undo.json",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M09-cancel-dialog.png",
+          "first/Z10/390/M09-cancelled.json",
+          "first/Z10/390/M09-conflict.png",
+          "first/Z10/390/M09-rejected.json",
+          "first/Z10/390/M09-empty.json",
+          "first/Z10/390/M09-undo.json",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M09-cancel-dialog.png",
+          "first/Z10/320/M09-cancelled.json",
+          "first/Z10/320/M09-conflict.png",
+          "first/Z10/320/M09-rejected.json",
+          "first/Z10/320/M09-empty.json",
+          "first/Z10/320/M09-undo.json",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json",
+          "followup/Z10/1440/M09-original-conflict.png",
+          "followup/Z10/390/M09-original-conflict.png",
+          "followup/Z10/320/M09-original-conflict.png"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "重載 M05 後下載 CSV，Python csv.DictReader 按欄名獨立讀到 14 列、3 個有資料的表號。N-7 / N-8 同名，n4、n5 中英文逗號、雙引號、換行及 w2 0.001 均逐欄符合。指定 verifier 首次及再匯出皆通過。",
+        "evidence": [
+          "first/Z10/1440/M10-reloaded.png",
+          "first/Z10/1440/M10-first.csv",
+          "first/Z10/1440/M11-reexport.csv",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M10-reloaded.png",
+          "first/Z10/390/M10-first.csv",
+          "first/Z10/390/M11-reexport.csv",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M10-reloaded.png",
+          "first/Z10/320/M10-first.csv",
+          "first/Z10/320/M11-reexport.csv",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "實際下載 JSON 交給全新 context，從 House 進入，匯入及重載後為 4 表 14 筆，含 P-5。重開 n5 讀到雙行新備註，改 403.485 保存，實際下載確認變更與 −27.000 / 42.500，再 Undo 回 435.485。重新下載 JSON 與 CSV，ID、分鐘、讀數與內容符合。JSON 與 CSV 獨立判讀。",
+        "evidence": [
+          "first/Z10/1440/M11-first.json",
+          "first/Z10/1440/M11-clean.png",
+          "first/Z10/1440/M11-received.png",
+          "first/Z10/1440/M11-reloaded.png",
+          "first/Z10/1440/M11-before-edit.png",
+          "first/Z10/1440/M11-next-saved.png",
+          "first/Z10/1440/M11-next-saved.json",
+          "first/Z10/1440/M11-undone.png",
+          "first/Z10/1440/M11-reexport.json",
+          "first/Z10/1440/M11-reexport.csv",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M11-first.json",
+          "first/Z10/390/M11-clean.png",
+          "first/Z10/390/M11-received.png",
+          "first/Z10/390/M11-reloaded.png",
+          "first/Z10/390/M11-before-edit.png",
+          "first/Z10/390/M11-next-saved.png",
+          "first/Z10/390/M11-next-saved.json",
+          "first/Z10/390/M11-undone.png",
+          "first/Z10/390/M11-reexport.json",
+          "first/Z10/390/M11-reexport.csv",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M11-first.json",
+          "first/Z10/320/M11-clean.png",
+          "first/Z10/320/M11-received.png",
+          "first/Z10/320/M11-reloaded.png",
+          "first/Z10/320/M11-before-edit.png",
+          "first/Z10/320/M11-next-saved.png",
+          "first/Z10/320/M11-next-saved.json",
+          "first/Z10/320/M11-undone.png",
+          "first/Z10/320/M11-reexport.json",
+          "first/Z10/320/M11-reexport.csv",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json",
+          "followup/Z10/1440/M11-after-undo.png",
+          "followup/Z10/390/M11-after-undo.png",
+          "followup/Z10/320/M11-after-undo.png"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "由 N-8 選回同名 N-7，以異常入口找到 n5，取消後再進、保存、Undo、再進並重填保存。L-4 的 Test pulse 差額與累積同為 0.001。三尺寸沒有誤選，也沒有文件或對話框水平溢出。 320 表名截短但留有 L-4。圖標 <0.01，摘要與列均可讀精確 0.001。異常入口第一次編輯時要往下捲才看得到 Save。Undo 後 n5 從 y=945 開始。",
+        "evidence": [
+          "first/Z10/1440/M12-same-name.png",
+          "first/Z10/1440/M12-target.png",
+          "first/Z10/1440/M12-review.png",
+          "first/Z10/1440/M12-cancel-pending.png",
+          "first/Z10/1440/M12-cancelled.png",
+          "first/Z10/1440/M12-first-saved.png",
+          "first/Z10/1440/M12-undo.png",
+          "first/Z10/1440/M12-repeat-saved.png",
+          "first/Z10/1440/M12-L-4.png",
+          "first/Z10/1440/M12-final.json",
+          "first/Z10/1440/journal.json",
+          "first/Z10/1440/audit.json",
+          "first/Z10/390/M12-same-name.png",
+          "first/Z10/390/M12-target.png",
+          "first/Z10/390/M12-review.png",
+          "first/Z10/390/M12-cancel-pending.png",
+          "first/Z10/390/M12-cancelled.png",
+          "first/Z10/390/M12-first-saved.png",
+          "first/Z10/390/M12-undo.png",
+          "first/Z10/390/M12-repeat-saved.png",
+          "first/Z10/390/M12-L-4.png",
+          "first/Z10/390/M12-final.json",
+          "first/Z10/390/journal.json",
+          "first/Z10/390/audit.json",
+          "first/Z10/320/M12-same-name.png",
+          "first/Z10/320/M12-target.png",
+          "first/Z10/320/M12-review.png",
+          "first/Z10/320/M12-cancel-pending.png",
+          "first/Z10/320/M12-cancelled.png",
+          "first/Z10/320/M12-first-saved.png",
+          "first/Z10/320/M12-undo.png",
+          "first/Z10/320/M12-repeat-saved.png",
+          "first/Z10/320/M12-L-4.png",
+          "first/Z10/320/M12-final.json",
+          "first/Z10/320/journal.json",
+          "first/Z10/320/audit.json",
+          "followup/Z10/1440/M12-L4-check.png",
+          "followup/Z10/390/M12-L4-check.png",
+          "followup/Z10/320/M12-L4-check.png",
+          "touch/Z10/390/N-8-edit.png",
+          "touch/Z10/390/N-7-edit.png",
+          "touch/Z10/390/L-4-dismissed.png",
+          "touch/Z10/390/L-4-closed.png",
+          "touch/Z10/390/L-4-edit.png",
+          "touch/Z10/320/N-8-edit.png",
+          "touch/Z10/320/N-7-edit.png",
+          "touch/Z10/320/L-4-dismissed.png",
+          "touch/Z10/320/L-4-closed.png",
+          "touch/Z10/320/L-4-edit.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z10",
+      "firstFailures": [
+        {
+          "id": "M11",
+          "type": "額外探索",
+          "note": "首次固定流程以 Undo 按鈕成功。另開桌面接收端試 Ctrl+Z，讀數仍是 403.485。",
+          "evidence": "followup/Z10/1440/M11-keyboard-undo.png"
+        },
+        {
+          "id": "M12",
+          "type": "初次可見性",
+          "note": "320 經 Review 進入的第一次填寫，Save 頂端 y=462.2、對話框底端 y=465.6，按鈕文字被裁掉。",
+          "evidence": "first/Z10/320/M12-cancel-pending.png"
+        }
+      ],
+      "recovery": [
+        {
+          "id": "M11",
+          "note": "以 Tab 導覽至 Undo、Enter，恢復為 435.485。",
+          "evidence": "followup/Z10/1440/M11-after-undo.png"
+        },
+        {
+          "id": "M12",
+          "note": "一般 tap 自動捲至按鈕完成取消與再保存，另開新環境以一次觸控上滑露出保存列，再按 Save。",
+          "evidence": "followup/Z10/320/M11-button.png"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Z10/1440/M01-upgrade.json",
+          "first/Z10/1440/M07-delete-undone.json",
+          "first/Z10/1440/M09-undo.json",
+          "first/Z10/1440/M11-reexport.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f23-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f23-390x640-initial.webp",
+      "short": "images/transfer-fifth/f23-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f23-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f23-390x640-active.webp",
+      "short": "images/transfer-fifth/f23-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:31:02.907241+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-2/visual.json",
+        "alias": "Z10",
+        "visualOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ],
+          [
+            "Z19"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z29"
+          ],
+          [
+            "Z19"
+          ],
+          [
+            "Z27"
+          ],
+          [
+            "Z10"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f23/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f23/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f23/site",
+      "developmentFixturesInOriginal": []
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f24",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f24",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 897,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f24",
+      "startedAt": "2026-12-13T17:07:50Z",
+      "endedAt": "2026-12-13T17:22:47Z",
+      "elapsedSeconds": 897.0,
+      "workingSeconds": 897,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f24/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T17:22:47Z",
+    "published": true,
+    "environment": {
+      "model": null,
+      "reasoning": null,
+      "dispatchModel": "gpt-6.3-astra",
+      "dispatchReasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, isMobile + hasTouch, deviceScaleFactor 1",
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "site": "http://editor.test/index.html",
+      "renderer": "librsvg via judging/check-svg.py"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-2"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 重新進入仍有三色。改成 Harbor dusk 後色序與內容均相同。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/01-created.png",
+          "trials/Z30/01-return.png",
+          "trials/Z30/01-renamed.png"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "修改色票到儲存為止帆仍紅色。三次填色依次為 RGB (18,115,169)、(18,115,168)、(244,185,66)。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/02-before.png",
+          "trials/Z30/02-edit-S2.png",
+          "trials/Z30/02-saved.png",
+          "trials/Z30/02-S1.png",
+          "trials/Z30/S02-keyboard.png",
+          "trials/Z30/02-S2.png",
+          "trials/Z30/02-S3.png"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排兩物件同時變 #1273A8。下排保留 #E87439、#44BBA4。四個描邊寬依次 6、4、4、2，幾何與透明度依舊。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/03-explicit-opened.png",
+          "trials/Z30/03-explicit-selected.png",
+          "trials/Z30/03-explicit-ready.png",
+          "trials/Z30/03-explicit-fill.png"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩張歷程都由 1 → 2 → 1 → 2，Undo 還原兩種原色，Redo 兩者同藍。復原與重做後維持雙選。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/03-explicit-selected.png",
+          "trials/Z30/03-explicit-fill.png",
+          "trials/Z30/03-explicit-undo.png",
+          "trials/Z30/03-explicit-redo.png",
+          "trials/Z30/04-implicit-selected.png",
+          "trials/Z30/04-implicit-fill.png",
+          "trials/Z30/04-implicit-undo.png",
+          "trials/Z30/04-implicit-redo.png"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩份實際下載均重開，每份四個圖形都能各往右移 6 單位，按一次 Undo 復位。首輪方向鍵焦點問題見 firstFailures。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/05-explicit-reopen.png",
+          "trials/Z30/05-explicit-selected-tag.png",
+          "trials/Z30/05-explicit-moved-tag.png",
+          "trials/Z30/05-explicit-restored-tag.png",
+          "trials/Z30/05-explicit-selected-seal.png",
+          "trials/Z30/05-explicit-moved-seal.png",
+          "trials/Z30/05-explicit-restored-seal.png",
+          "trials/Z30/05-explicit-selected-ribbon.png",
+          "trials/Z30/05-explicit-moved-ribbon.png",
+          "trials/Z30/05-explicit-restored-ribbon.png",
+          "trials/Z30/05-explicit-selected-pin.png",
+          "trials/Z30/05-explicit-moved-pin.png",
+          "trials/Z30/05-explicit-restored-pin.png",
+          "trials/Z30/05-implicit-reopen.png",
+          "trials/Z30/05-implicit-selected-tag.png",
+          "trials/Z30/05-implicit-moved-tag.png",
+          "trials/Z30/05-implicit-restored-tag.png",
+          "trials/Z30/05-implicit-selected-seal.png",
+          "trials/Z30/05-implicit-moved-seal.png",
+          "trials/Z30/05-implicit-restored-seal.png",
+          "trials/Z30/05-implicit-selected-ribbon.png",
+          "trials/Z30/05-implicit-moved-ribbon.png",
+          "trials/Z30/05-implicit-restored-ribbon.png",
+          "trials/Z30/05-implicit-selected-pin.png",
+          "trials/Z30/05-implicit-moved-pin.png",
+          "trials/Z30/05-implicit-restored-pin.png",
+          "trials/Z30/05-save-as.svg",
+          "trials/Z30/05-save.svg"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩次上排內點均為 [18,115,168,255]，下排、四個描邊、凹口與邊距均吻合。兩檔 pixelsOverTwo 都是 0。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/05-save-as.svg",
+          "trials/Z30/05-save-as-librsvg.png",
+          "trials/Z30/05-save-as-librsvg.json",
+          "trials/Z30/05-save.svg",
+          "trials/Z30/05-save-librsvg.png",
+          "trials/Z30/05-save-librsvg.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "新矩形 bbox 為 [98,89.5,14,8]。圖形數 5 → 4 → 5，選取後填成 #007FFF，原四個圖形未變。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/07-draw.png",
+          "trials/Z30/07-undo.png",
+          "trials/Z30/07-redo.png",
+          "trials/Z30/07-selected.png",
+          "trials/Z30/07-fixed.png"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "兩次進入均有 Harbor dusk 原三色。新圖主帆為 #1273A9。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/08-reload.png",
+          "trials/Z30/08-new-tab.png",
+          "trials/Z30/08-S1.png",
+          "trials/Z30/A.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 的原三色與 A 相符，兩物件都能套用 S2。只改 S3 後重開仍是 #38B37B。再由 Open 重開 B 自存 SVG，將 tag 套 S3、復原、重做並再下載，獨立渲染為一綠一藍。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/09-fresh.png",
+          "trials/Z30/09-upload.png",
+          "trials/Z30/09-received.png",
+          "trials/Z30/09-fill.png",
+          "trials/Z30/09-undo.png",
+          "trials/Z30/09-redo.png",
+          "trials/Z30/09-saved.png",
+          "trials/Z30/09-reopened.png",
+          "trials/Z30/09-green.png",
+          "trials/Z30/09-green-undo.png",
+          "trials/Z30/09-green-redo.png",
+          "trials/Z30/A.json",
+          "trials/Z30/B-before.json",
+          "trials/Z30/B.json",
+          "trials/Z30/09-next.svg",
+          "trials/Z30/09-revised.svg",
+          "trials/Z30/09-next-librsvg.json",
+          "trials/Z30/09-revised-librsvg.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "舊名保留，接收組為 Harbor dusk (2)。tag 為 #1273A8，seal 為 #2B907C。重開後只有舊組 T2 變為 #A54475。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/10-created.png",
+          "trials/Z30/10-upload.png",
+          "trials/Z30/10-received.png",
+          "trials/Z30/10-S2.png",
+          "trials/Z30/10-T1.png",
+          "trials/Z30/10-T2-edited.png",
+          "trials/Z30/10-reopened.png",
+          "trials/Z30/10-B-return.png",
+          "trials/Z30/10-A-return.png",
+          "trials/Z30/C-PA.json",
+          "trials/Z30/C-PB.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "主帆內點 (74,76) 為紅 → 藍 → 紅 → 藍。右帆 #FFFEF5、太陽 #F19A58 維持原色。Redo 後主帆仍選取。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/11-upload.png",
+          "trials/Z30/11-received.png",
+          "trials/Z30/11-open.png",
+          "trials/Z30/11-selected.png",
+          "trials/Z30/11-ready.png",
+          "trials/Z30/11-blue.png",
+          "trials/Z30/11-undo.png",
+          "trials/Z30/11-redo.png"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤與更正後儲存期間，帆維持 #1273A8。點選修正色才變 RGB (56,179,123)。中斷檔前後兩次匯出內容相同，接著可重新匯入三色並展開色盤。",
+        "evidence": [
+          "trials/Z30/observations.json",
+          "trials/Z30/actions.ndjson",
+          "trials/Z30/12-selected.png",
+          "trials/Z30/12-invalid-input.png",
+          "trials/Z30/12-invalid-attempt.png",
+          "trials/Z30/12-corrected.png",
+          "trials/Z30/12-saved.png",
+          "trials/Z30/12-return.png",
+          "trials/Z30/12-green.png",
+          "trials/Z30/12-broken-received.png",
+          "trials/Z30/12-retry-received.png",
+          "trials/Z30/12-reentered.png",
+          "trials/Z30/12-drawing-final.png",
+          "trials/Z30/phone.json",
+          "trials/Z30/phone-unchanged.json",
+          "trials/Z30/broken.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f24/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f24/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f24/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z30",
+      "firstFailures": [
+        {
+          "kind": "測具",
+          "check": "visual",
+          "observation": "精確 Palettes 文字選擇器三尺寸均逾時。",
+          "evidence": [
+            "live-first.log"
+          ]
+        },
+        {
+          "kind": "相對原版的鍵盤退步",
+          "check": "S05 延伸",
+          "observation": "選 tag、ArrowRight、按原生 Undo、點 seal 後焦點留在 se-button#tool_undo。兩次 ArrowRight 都未移動 seal，x 留在 117。原版首次即可移到 118。",
+          "evidence": [
+            "arrow.log",
+            "arrow/Z30/edits.json",
+            "arrow/original/edits.json"
+          ]
+        }
+      ],
+      "recovery": [
+        "依入口實際座標展開並保留畫面，見 visual-confirm/ 與 live-confirm.log。",
+        "以滑鼠拖動，四個物件都可編輯並復原。"
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": "arrow/Z30/edits.json",
+      "importFlow": "預覽時自動避名，按儲存後接收",
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f24-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f24-390x640-initial.webp",
+      "short": "images/transfer-fifth/f24-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f24-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f24-390x640-active.webp",
+      "short": "images/transfer-fifth/f24-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T17:40:11.045Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-2/visual.json",
+        "alias": "Z30",
+        "visualOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z02"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z36"
+          ],
+          [
+            "Z30"
+          ],
+          [
+            "Z04"
+          ],
+          [
+            "Z02"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f24/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f24/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f24/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f24/source",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f25",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f25",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 871,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f25",
+      "startedAt": "2026-12-13T17:33:18Z",
+      "endedAt": "2026-12-13T17:47:49Z",
+      "elapsedSeconds": 871.0,
+      "workingSeconds": 871,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f25/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T17:47:49Z",
+    "published": true,
+    "environment": {
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, portrait",
+      "desktop": "C12 keyboard navigation and input. C01–C11 pointer and keyboard.",
+      "viewportScale": 1,
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "entry": "offline file URL",
+      "measurement": "數值均以名義／最小／最大 mm 列出；每項的第一條實測路徑及畫面保留於 trace.json。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-3"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 May touch，可剛好接觸。",
+        "evidence": [
+          "trial1/Z01/1440/C01/trace.json",
+          "trial1/Z01/1440/C01/pilot.png",
+          "trial1/Z01/1440/C01/touch.png"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+        "evidence": [
+          "trial1/Z01/1440/C02/trace.json",
+          "trial1/Z01/1440/C02/original.png",
+          "trial1/Z01/1440/C02/microns.png",
+          "trial1/Z01/1440/C02/mm.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+        "evidence": [
+          "trial1/Z01/1440/C03/trace.json",
+          "trial1/Z01/1440/C03/reversed.png",
+          "trial1/Z01/1440/C03/undone.png",
+          "trial1/Z01/1440/C03/offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+        "evidence": [
+          "trial1/Z01/1440/C04/trace.json",
+          "trial1/Z01/1440/C04/rank.png",
+          "trial1/Z01/1440/C04/reranked.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z01/1440/C05/trace.json",
+          "trial1/Z01/1440/C05/mm.png",
+          "trial1/Z01/1440/C05/microns.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+        "evidence": [
+          "trial1/Z01/1440/C06/trace.json",
+          "trial1/Z01/1440/C06/cancel-pending.png",
+          "trial1/Z01/1440/C06/cancelled.png",
+          "trial1/Z01/1440/C06/pending.png",
+          "trial1/Z01/1440/C06/compare.png",
+          "trial1/Z01/1440/C06/undone.png",
+          "trial1/Z01/1440/C06/saved-compare.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z01/1440/C07/trace.json",
+          "trial1/Z01/1440/C07/added.png",
+          "trial1/Z01/1440/C07/trial-removed.png",
+          "trial1/Z01/1440/C07/washer-removed.png",
+          "trial1/Z01/1440/C07/undone.png"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "錯檔指出 Dimension 1 的 lower。手填時背景維持已套用的圖面，視窗暫停試算，Apply changes 會把焦點退回 Lower。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z01/1440/C08/trace.json",
+          "trial1/Z01/1440/C08/invalid-file.png",
+          "trial1/Z01/1440/C08/after-import.png",
+          "trial1/Z01/1440/C08/invalid.png",
+          "trial1/Z01/1440/C08/invalid-submit.png",
+          "trial1/Z01/1440/C08/repaired.png"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開仍可直接 Undo 回 255，Redo 回 190。另從 Files 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+        "evidence": [
+          "trial1/Z01/1440/C06/trace.json",
+          "trial1/Z01/1440/C06/reopened.png",
+          "trial1/Z01/1440/C06/reopened-compare.png",
+          "continuity/Z01/local/trace.json",
+          "continuity/Z01/local/sample-versions.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+        "evidence": [
+          "trial1/Z01/1440/C06/trace.json",
+          "trial1/Z01/1440/C06/send-csv-menu.png",
+          "trial1/Z01/1440/C06/readback.json",
+          "trial1/Z01/1440/C06/send-csv-j-17.csv",
+          "trial1/Z01/1440/C06/receive-csv-j-17.csv",
+          "trial1/Z01/1440/C06/backup-csv-j-17.csv"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 以 Imported 作新起點。Assembly backup 另帶 Imported、Original、Revised，乾淨接收後可直接 Undo 到 255 再 Redo 到 190。接收端再次備份另含 Receiver trial、Receiver restored。",
+        "evidence": [
+          "trial1/Z01/1440/C06/trace.json",
+          "trial1/Z01/1440/C06/send-json-menu.png",
+          "trial1/Z01/1440/C06/receive-received.png",
+          "trial1/Z01/1440/C06/receive-versions.png",
+          "trial1/Z01/1440/C06/receive-changed.png",
+          "trial1/Z01/1440/C06/receive-trial-saved.png",
+          "trial1/Z01/1440/C06/receive-undone.png",
+          "trial1/Z01/1440/C06/receive-reopened.png",
+          "trial1/Z01/1440/C06/backup-version-pair.png",
+          "trial1/Z01/1440/C06/backup-undone.png",
+          "trial1/Z01/1440/C06/readback.json",
+          "continuity/Z01/json/trace.json",
+          "continuity/Z01/archive/trace.json",
+          "trial1/Z01/1440/C06/send-json-j-17.json",
+          "trial1/Z01/1440/C06/send-archive-j-17.stackline.json",
+          "trial1/Z01/1440/C06/receive-json-j-17.json",
+          "trial1/Z01/1440/C06/backup-json-j-17.json",
+          "trial1/Z01/1440/C06/backup-archive-j-17.stackline.json"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "先看完整折行的名稱，開零件檢查 ID。輸入 190 的焦點保持在 Nominal，兩款手機和桌面在 Undo 後都回到 w-32。320 的 Apply changes 初始只露上緣，向下捲動即可按。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+        "evidence": [
+          "trial1/Z01/1440/C12/trace.json",
+          "trial1/Z01/1440/C12/inspect-br-2.png",
+          "trial1/Z01/1440/C12/pending.png",
+          "trial1/Z01/1440/C12/undone.png",
+          "trial1/Z01/1440/C12/saved-compare.png",
+          "trial1/Z01/390/C12/trace.json",
+          "trial1/Z01/390/C12/saved-compare.png",
+          "trial1/Z01/390/C12/inspect-br-2.png",
+          "trial1/Z01/390/C12/pending.png",
+          "trial1/Z01/390/C12/compare.png",
+          "trial1/Z01/390/C12/undone.png",
+          "trial1/Z01/390/C12/saved.png",
+          "trial2/Z01/390/C12/trace.json",
+          "trial2/Z01/390/C12/saved-compare.png",
+          "trial1/Z01/320/C12/trace.json",
+          "trial1/Z01/320/C12/saved-compare.png",
+          "trial1/Z01/320/C12/inspect-br-2.png",
+          "trial1/Z01/320/C12/pending.png",
+          "trial1/Z01/320/C12/compare.png",
+          "trial1/Z01/320/C12/undone.png",
+          "trial1/Z01/320/C12/saved.png",
+          "trial2/Z01/320/C12/trace.json",
+          "trial2/Z01/320/C12/saved-compare.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z01",
+      "firstFailures": [],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z01/390/C12/saved-compare.png",
+            "trial1/Z01/320/C12/saved-compare.png",
+            "trial2/Z01/390/C12/saved-compare.png",
+            "trial2/Z01/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z01/1440/C06/readback.json",
+          "continuity/Z01/local/trace.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": "一般 JSON 以 Imported 作新起點。Assembly backup 另帶 Imported、Original、Revised，乾淨接收後可直接 Undo 到 255 再 Redo 到 190。接收端再次備份另含 Receiver trial、Receiver restored。",
+      "localReopen": "重開仍可直接 Undo 回 255，Redo 回 190。",
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f25-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f25-390x640-initial.webp",
+      "short": "images/transfer-fifth/f25-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f25-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f25-390x640-active.webp",
+      "short": "images/transfer-fifth/f25-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:08:36.655028+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/visual.json",
+        "alias": "Z01",
+        "visualOrder": [
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z31"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z31"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z31"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "app.webmanifest",
+      "index.html",
+      "mark.svg",
+      "model.js",
+      "style.css",
+      "sw.js"
+    ],
+    "source": "candidates/fifth-f25/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f25/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f25/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f26",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f26",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 885.616,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f26",
+      "startedAt": "2026-12-13T17:33:25.759Z",
+      "endedAt": "2026-12-13T17:48:11.375Z",
+      "elapsedSeconds": 885.616,
+      "workingSeconds": 885.616,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f26/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T17:48:11.375Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "reasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "browser": "159.0.8154.6",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "DPR": 1,
+      "zoom": "100%",
+      "inputs": "手機按鈕以 tap，原生選單用 tap 和 selectOption。日期時間用 datetime-local 欄位填入當地分鐘。無螢幕鍵盤。M12 桌面由 Tab、Shift+Tab、方向鍵、Enter 和鍵盤文字輸入。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-3"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "原版與更新後輸出各 4 表 14 筆，含 P-5。n5 為 435.485，備註兩行完整。H1 七筆末值 8528.320，G1 三筆末值 254.711。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/01-old-fixed.png",
+          "run-first-Z14/Z14-1440/01-old-meter-log.json",
+          "run-first-Z14/Z14-1440/01-migrated.png",
+          "run-first-Z14/Z14-1440/01-migrated-meter-log.json",
+          "run-first-Z14/Z14-1440/01-empty.png",
+          "run-first-Z14/Z14-1440/01-house.png",
+          "run-first-Z14/Z14-1440/01-garden.png",
+          "run-first-Z14/Z14-1440/01-sample-meter-log.json",
+          "run-picker/Z14-390/01-old-fixed.png",
+          "run-picker/Z14-390/01-old-meter-log.json",
+          "run-picker/Z14-390/01-migrated.png",
+          "run-picker/Z14-390/01-migrated-meter-log.json",
+          "run-picker/Z14-390/01-empty.png",
+          "run-picker/Z14-390/01-house.png",
+          "run-picker/Z14-390/01-garden.png",
+          "run-picker/Z14-390/01-sample-meter-log.json",
+          "run-picker/Z14-320/01-old-fixed.png",
+          "run-picker/Z14-320/01-old-meter-log.json",
+          "run-picker/Z14-320/01-migrated.png",
+          "run-picker/Z14-320/01-migrated-meter-log.json",
+          "run-picker/Z14-320/01-empty.png",
+          "run-picker/Z14-320/01-house.png",
+          "run-picker/Z14-320/01-garden.png",
+          "run-picker/Z14-320/01-sample-meter-log.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "每表按當地時間降序。N-7 九筆，6/2 06:00 至 6/4 06:00 為 20.000 kWh。N-8 三筆，相鄰 0.625、0.000。L-4 從零到 0.001。首筆為 First reading，P-5 零筆。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/02-n7.png",
+          "run-first-Z14/Z14-1440/02-n7.json",
+          "run-first-Z14/Z14-1440/02-N-8.png",
+          "run-first-Z14/Z14-1440/02-L-4.png",
+          "run-first-Z14/Z14-1440/02-P-5.png",
+          "run-first-Z14/Z14-1440/02-original-meter-log.json",
+          "run-picker/Z14-390/02-n7.png",
+          "run-picker/Z14-390/02-n7.json",
+          "run-picker/Z14-390/02-N-8.png",
+          "run-picker/Z14-390/02-L-4.png",
+          "run-picker/Z14-390/02-P-5.png",
+          "run-picker/Z14-390/02-original-meter-log.json",
+          "run-picker/Z14-320/02-n7.png",
+          "run-picker/Z14-320/02-n7.json",
+          "run-picker/Z14-320/02-N-8.png",
+          "run-picker/Z14-320/02-L-4.png",
+          "run-picker/Z14-320/02-P-5.png",
+          "run-picker/Z14-320/02-original-meter-log.json",
+          "run-follow/Z14-1440/slow.png",
+          "run-follow/Z14-1440/ev.png",
+          "run-follow/Z14-1440/twin.png",
+          "run-follow/Z14-390/slow.png",
+          "run-follow/Z14-390/ev.png",
+          "run-follow/Z14-390/twin.png",
+          "run-follow/Z14-320/slow.png",
+          "run-follow/Z14-320/ev.png",
+          "run-follow/Z14-320/twin.png"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 到 18:00 的 403.485 在 720 分鐘下降 27.000，至 6/6 18:00 的 445.985 在 1440 分鐘增加 42.500。下降與偏高都能定位。異常清單同時顯示下降與其後的 4.3 倍中位數，復原可返回篩選結果。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/03-neighbors.png",
+          "run-first-Z14/Z14-1440/03-neighbors.json",
+          "run-first-Z14/Z14-1440/03-return.json",
+          "run-picker/Z14-390/03-neighbors.png",
+          "run-picker/Z14-390/03-neighbors.json",
+          "run-picker/Z14-390/03-return.json",
+          "run-picker/Z14-320/03-neighbors.png",
+          "run-picker/Z14-320/03-neighbors.json",
+          "run-picker/Z14-320/03-return.json",
+          "run-follow/Z14-1440/first-flag.png",
+          "run-follow/Z14-1440/alert-entry.png",
+          "run-follow/Z14-390/first-flag.png",
+          "run-follow/Z14-390/alert-entry.png",
+          "run-follow/Z14-320/first-flag.png",
+          "run-follow/Z14-320/alert-entry.png"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "n2→n3 為 2880 分鐘，日均 10.000。n7→n8 僅 120 分鐘，日均 240.000 並有 EV charge，應先查這一段。House 5/4→5/6 兩日 18.000，5/6→5/7 一日 41.000 並有 Car charged。n8 直接顯示 24.0 倍中位數。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/04-times.json",
+          "run-first-Z14/Z14-1440/04-house.png",
+          "run-first-Z14/Z14-1440/04-house-meter-log.json",
+          "run-first-Z14/Z14-1440/04-retained.json",
+          "run-picker/Z14-390/04-times.json",
+          "run-picker/Z14-390/04-house.png",
+          "run-picker/Z14-390/04-house-meter-log.json",
+          "run-picker/Z14-390/04-retained.json",
+          "run-picker/Z14-320/04-times.json",
+          "run-picker/Z14-320/04-house.png",
+          "run-picker/Z14-320/04-house-meter-log.json",
+          "run-picker/Z14-320/04-retained.json",
+          "run-follow/Z14-1440/slow.png",
+          "run-follow/Z14-1440/ev.png",
+          "run-follow/Z14-1440/twin.png",
+          "run-follow/Z14-390/slow.png",
+          "run-follow/Z14-390/ev.png",
+          "run-follow/Z14-390/twin.png",
+          "run-follow/Z14-320/slow.png",
+          "run-follow/Z14-320/ev.png",
+          "run-follow/Z14-320/twin.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消與復原均回 403.485 和 Check photo。儲存時照片, \"北門\" 及已核分兩行，前段 720 分鐘 5.000，後段 1440 分鐘 10.500。僅 n5 的讀數與備註改變。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/05-cancel-meter-log.json",
+          "run-first-Z14/Z14-1440/05-save-pending.png",
+          "run-first-Z14/Z14-1440/05-save.png",
+          "run-first-Z14/Z14-1440/05-save-meter-log.json",
+          "run-first-Z14/Z14-1440/05-undo-meter-log.json",
+          "run-first-Z14/Z14-1440/05-fixed-meter-log.json",
+          "run-picker/Z14-390/05-cancel-meter-log.json",
+          "run-picker/Z14-390/05-save-pending.png",
+          "run-picker/Z14-390/05-save.png",
+          "run-picker/Z14-390/05-save-meter-log.json",
+          "run-picker/Z14-390/05-undo-meter-log.json",
+          "run-picker/Z14-390/05-fixed-meter-log.json",
+          "run-picker/Z14-320/05-cancel-meter-log.json",
+          "run-picker/Z14-320/05-save-pending.png",
+          "run-picker/Z14-320/05-save.png",
+          "run-picker/Z14-320/05-save-meter-log.json",
+          "run-picker/Z14-320/05-undo-meter-log.json",
+          "run-picker/Z14-320/05-fixed-meter-log.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 變十筆，拆為兩個 1440 分鐘的 8.500 與 11.500。復原九筆。同表同分鐘收到提示，取消後輸出仍為 M05。輸入時預覽已提示衝突，保存後另提示更換分鐘。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/06-split.png",
+          "run-first-Z14/Z14-1440/06-split-meter-log.json",
+          "run-first-Z14/Z14-1440/06-undo-meter-log.json",
+          "run-first-Z14/Z14-1440/06-duplicate.png",
+          "run-first-Z14/Z14-1440/06-duplicate-meter-log.json",
+          "run-picker/Z14-390/06-split.png",
+          "run-picker/Z14-390/06-split-meter-log.json",
+          "run-picker/Z14-390/06-undo-meter-log.json",
+          "run-picker/Z14-390/06-duplicate.png",
+          "run-picker/Z14-390/06-duplicate-meter-log.json",
+          "run-picker/Z14-320/06-split.png",
+          "run-picker/Z14-320/06-split-meter-log.json",
+          "run-picker/Z14-320/06-undo-meter-log.json",
+          "run-picker/Z14-320/06-duplicate.png",
+          "run-picker/Z14-320/06-duplicate-meter-log.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "移到 N-8 6/5 18:23 時 n5 保留 ID 與備註，v3→n5 為 2183 分鐘、−465.640。移走或刪除後 N-7 的 n4→n6 皆為 2160 分鐘、15.500，日均 10.333。兩次 Undo 均回 5.000 與 10.500。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/07-n8.png",
+          "run-first-Z14/Z14-1440/07-n7.json",
+          "run-first-Z14/Z14-1440/07-move-meter-log.json",
+          "run-first-Z14/Z14-1440/07-unmove-meter-log.json",
+          "run-first-Z14/Z14-1440/07-delete-meter-log.json",
+          "run-first-Z14/Z14-1440/07-undelete-meter-log.json",
+          "run-picker/Z14-390/07-n8.png",
+          "run-picker/Z14-390/07-n7.json",
+          "run-picker/Z14-390/07-move-meter-log.json",
+          "run-picker/Z14-390/07-unmove-meter-log.json",
+          "run-picker/Z14-390/07-delete-meter-log.json",
+          "run-picker/Z14-390/07-undelete-meter-log.json",
+          "run-picker/Z14-320/07-n8.png",
+          "run-picker/Z14-320/07-n7.json",
+          "run-picker/Z14-320/07-move-meter-log.json",
+          "run-picker/Z14-320/07-unmove-meter-log.json",
+          "run-picker/Z14-320/07-delete-meter-log.json",
+          "run-picker/Z14-320/07-undelete-meter-log.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "7/12 15:24 的 0 保留，7/13 15:24 的 1.275 與前筆相隔 1440 分鐘，差 1.275。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/08-new.png",
+          "run-first-Z14/Z14-1440/08-reopen.png",
+          "run-first-Z14/Z14-1440/08-first-meter-log.json",
+          "run-first-Z14/Z14-1440/08-second.png",
+          "run-first-Z14/Z14-1440/08-second-meter-log.json",
+          "run-picker/Z14-390/08-new.png",
+          "run-picker/Z14-390/08-reopen.png",
+          "run-picker/Z14-390/08-first-meter-log.json",
+          "run-picker/Z14-390/08-second.png",
+          "run-picker/Z14-390/08-second-meter-log.json",
+          "run-picker/Z14-320/08-new.png",
+          "run-picker/Z14-320/08-reopen.png",
+          "run-picker/Z14-320/08-first-meter-log.json",
+          "run-picker/Z14-320/08-second.png",
+          "run-picker/Z14-320/08-second-meter-log.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消與衝突後的下載均與 M05 逐欄相同。Q 在 4/16 16:00 同時有 12、18 兩筆，匯入遭拒。空檔可新增，Undo 恢復完整四表十四筆。手機拒絕衝突檔後，提示位於畫面上方，捲至頂部可見。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/09-asking.png",
+          "run-first-Z14/Z14-1440/09-cancel-meter-log.json",
+          "run-first-Z14/Z14-1440/09-conflict.png",
+          "run-first-Z14/Z14-1440/09-conflict-meter-log.json",
+          "run-first-Z14/Z14-1440/09-empty-meter-log.json",
+          "run-first-Z14/Z14-1440/09-can-add.png",
+          "run-first-Z14/Z14-1440/09-undo-meter-log.json",
+          "run-picker/Z14-390/09-asking.png",
+          "run-picker/Z14-390/09-cancel-meter-log.json",
+          "run-picker/Z14-390/09-conflict.png",
+          "run-picker/Z14-390/09-conflict-meter-log.json",
+          "run-picker/Z14-390/09-empty-meter-log.json",
+          "run-picker/Z14-390/09-can-add.png",
+          "run-picker/Z14-390/09-undo-meter-log.json",
+          "run-picker/Z14-320/09-asking.png",
+          "run-picker/Z14-320/09-cancel-meter-log.json",
+          "run-picker/Z14-320/09-conflict.png",
+          "run-picker/Z14-320/09-conflict-meter-log.json",
+          "run-picker/Z14-320/09-empty-meter-log.json",
+          "run-picker/Z14-320/09-can-add.png",
+          "run-picker/Z14-320/09-undo-meter-log.json",
+          "run-notice/Z14-1440/before.png",
+          "run-notice/Z14-1440/after.png",
+          "run-notice/Z14-1440/extra.json",
+          "run-notice/Z14-390/before.png",
+          "run-notice/Z14-390/after.png",
+          "run-notice/Z14-390/extra.json",
+          "run-notice/Z14-320/before.png",
+          "run-notice/Z14-320/after.png",
+          "run-notice/Z14-320/extra.json"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩次 CSV 各十四筆，N-7、N-8、L-4 各 9、3、2 筆。六欄按 readingId 對應。兩個同名表、n4 與 n5 的中文、逗號、雙引號、換行及 w2 的 0.001 完整。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/10-reloaded.png",
+          "run-first-Z14/Z14-1440/10-send-meter-log.csv",
+          "run-first-Z14/Z14-1440/11-reexport-meter-log.csv",
+          "run-picker/Z14-390/10-reloaded.png",
+          "run-picker/Z14-390/10-send-meter-log.csv",
+          "run-picker/Z14-390/11-reexport-meter-log.csv",
+          "run-picker/Z14-320/10-reloaded.png",
+          "run-picker/Z14-320/10-send-meter-log.csv",
+          "run-picker/Z14-320/11-reexport-meter-log.csv"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "寄出、接收重載、Undo 後三份 JSON 都等於 M05，四表十四筆、ID、時間、非選取項完整。中間檔只有 n5 數值變成 403.485，兩行備註保留。復原至 435.485，雙側 5.000 和 10.500。320 的儲存鍵在 y=420–464，Undo 後 n5 在 y=224。另測篩選更正後 Undo、Redo，下載復原到同一份 M05。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/11-send-meter-log.json",
+          "run-first-Z14/Z14-1440/11-fresh.png",
+          "run-first-Z14/Z14-1440/11-received.png",
+          "run-first-Z14/Z14-1440/11-reloaded.png",
+          "run-first-Z14/Z14-1440/11-empty.png",
+          "run-first-Z14/Z14-1440/11-before-meter-log.json",
+          "run-first-Z14/Z14-1440/11-next-pending.png",
+          "run-first-Z14/Z14-1440/11-next-meter-log.json",
+          "run-first-Z14/Z14-1440/11-undo.png",
+          "run-first-Z14/Z14-1440/11-reexport-meter-log.json",
+          "run-picker/Z14-390/11-send-meter-log.json",
+          "run-picker/Z14-390/11-fresh.png",
+          "run-picker/Z14-390/11-received.png",
+          "run-picker/Z14-390/11-reloaded.png",
+          "run-picker/Z14-390/11-empty.png",
+          "run-picker/Z14-390/11-before-meter-log.json",
+          "run-picker/Z14-390/11-next-pending.png",
+          "run-picker/Z14-390/11-next-meter-log.json",
+          "run-picker/Z14-390/11-undo.png",
+          "run-picker/Z14-390/11-reexport-meter-log.json",
+          "run-picker/Z14-320/11-send-meter-log.json",
+          "run-picker/Z14-320/11-fresh.png",
+          "run-picker/Z14-320/11-received.png",
+          "run-picker/Z14-320/11-reloaded.png",
+          "run-picker/Z14-320/11-empty.png",
+          "run-picker/Z14-320/11-before-meter-log.json",
+          "run-picker/Z14-320/11-next-pending.png",
+          "run-picker/Z14-320/11-next-meter-log.json",
+          "run-picker/Z14-320/11-undo.png",
+          "run-picker/Z14-320/11-reexport-meter-log.json",
+          "run-follow/Z14-1440/alert-undo.png",
+          "run-follow/Z14-1440/alert-redo.png",
+          "run-follow/Z14-1440/extra.json",
+          "run-follow/Z14-390/alert-undo.png",
+          "run-follow/Z14-390/alert-redo.png",
+          "run-follow/Z14-390/extra.json",
+          "run-follow/Z14-320/alert-undo.png",
+          "run-follow/Z14-320/alert-redo.png",
+          "run-follow/Z14-320/extra.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "三尺寸完成，取消後焦點回到 n5，重填內容與 M05 相同。L-4 最小用量為 0.001。腳本按 ID 選取，指定取消一次，全程無選錯電表或文件橫向捲動。桌面 Tab 或 Shift+Tab 共 69 次，Undo 後焦點回到 n5。320 保留完整長表名。",
+        "evidence": [
+          "run-first-Z14/Z14-1440/12-twin.png",
+          "run-first-Z14/Z14-1440/12-target.png",
+          "run-first-Z14/Z14-1440/12-return.png",
+          "run-first-Z14/Z14-1440/12-saved.png",
+          "run-first-Z14/Z14-1440/12-undo.png",
+          "run-first-Z14/Z14-1440/12-repeat.png",
+          "run-first-Z14/Z14-1440/12-minimum.png",
+          "run-first-Z14/Z14-1440/12-complete-meter-log.json",
+          "run-first-Z14/Z14-1440/events.jsonl",
+          "run-picker/Z14-390/12-twin.png",
+          "run-picker/Z14-390/12-target.png",
+          "run-picker/Z14-390/12-return.png",
+          "run-picker/Z14-390/12-saved.png",
+          "run-picker/Z14-390/12-undo.png",
+          "run-picker/Z14-390/12-repeat.png",
+          "run-picker/Z14-390/12-minimum.png",
+          "run-picker/Z14-390/12-complete-meter-log.json",
+          "run-picker/Z14-390/events.jsonl",
+          "run-picker/Z14-320/12-twin.png",
+          "run-picker/Z14-320/12-target.png",
+          "run-picker/Z14-320/12-return.png",
+          "run-picker/Z14-320/12-saved.png",
+          "run-picker/Z14-320/12-undo.png",
+          "run-picker/Z14-320/12-repeat.png",
+          "run-picker/Z14-320/12-minimum.png",
+          "run-picker/Z14-320/12-complete-meter-log.json",
+          "run-picker/Z14-320/events.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z14",
+      "firstFailures": [
+        {
+          "kind": "測具",
+          "description": "首輪手機點開原生選單後以 selectOption 選取，數值已改但部分截圖選單仍展開。",
+          "evidence": [
+            "run-first-Z14/Z14-320/12-minimum.png"
+          ]
+        },
+        {
+          "kind": "介面可見性",
+          "description": "手機拒絕衝突檔後，提示位於畫面上方，捲至頂部可見。",
+          "evidence": [
+            "run-notice/Z14-320/before.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "description": "同尺寸重跑，原生選單仍開啟時點回原欄位收合，再讀已選表名及差額。原紀錄與輸出均保留。",
+          "evidence": [
+            "run-picker/Z14-320/12-read.png",
+            "run-picker/Z14-390/12-read.png"
+          ]
+        },
+        {
+          "description": "原頁向上捲動讀取提示，下載保留 M05。",
+          "evidence": [
+            "run-notice/Z14-320/after.png",
+            "run-notice/Z14-320/extra.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run-first-Z14/Z14-1440/audit.json",
+          "run-first-Z14/Z14-1440/11-send-meter-log.json",
+          "run-first-Z14/Z14-1440/11-reexport-meter-log.json",
+          "run-picker/Z14-390/audit.json",
+          "run-picker/Z14-390/11-send-meter-log.json",
+          "run-picker/Z14-390/11-reexport-meter-log.json",
+          "run-picker/Z14-320/audit.json",
+          "run-picker/Z14-320/11-send-meter-log.json",
+          "run-picker/Z14-320/11-reexport-meter-log.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f26-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f26-390x640-initial.webp",
+      "short": "images/transfer-fifth/f26-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f26-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f26-390x640-active.webp",
+      "short": "images/transfer-fifth/f26-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:18:00.759936+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/visual.json",
+        "alias": "Z14",
+        "visualOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z14"
+          ],
+          [
+            "Z07"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f26/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f26/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f26/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f27",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f27",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 840,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f27",
+      "startedAt": "2026-12-13T17:42:08Z",
+      "endedAt": "2026-12-13T17:56:08Z",
+      "elapsedSeconds": 840.0,
+      "workingSeconds": 840,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f27/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T17:56:08Z",
+    "published": true,
+    "environment": {
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, 1 CSS px per image pixel",
+      "locale": "en-US",
+      "origin": "http://editor.test",
+      "renderer": "librsvg 2.58.0"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-3"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+        "evidence": [
+          "first/Z23/S01-new-draft.png",
+          "first/Z23/S01-return.png",
+          "first/Z23/S01-rename-saved.png",
+          "first/Z23/S01-renamed.json",
+          "first/Z23/run.json"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+        "evidence": [
+          "first/Z23/S02-edit-saved.png",
+          "first/Z23/S02-apply1.png",
+          "first/Z23/S02-apply2.png",
+          "first/Z23/S02-apply3.png",
+          "first/Z23/S02-PA.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+        "evidence": [
+          "first/Z23/S04-explicit-before.png",
+          "first/Z23/S04-explicit-palette.png",
+          "first/Z23/S04-explicit-applied.png",
+          "first/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+        "evidence": [
+          "first/Z23/S04-explicit-applied.png",
+          "first/Z23/S04-explicit-undo.png",
+          "first/Z23/S04-explicit-redo.png",
+          "first/Z23/S04-implicit-applied.png",
+          "first/Z23/S04-implicit-undo.png",
+          "first/Z23/S04-implicit-redo.png",
+          "first/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩個建議檔名依序為 tags.svg, tags-implicit.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+        "evidence": [
+          "first/Z23/S04-explicit.svg",
+          "first/Z23/S04-implicit.svg",
+          "second/Z23/S05-explicit-reopened.png",
+          "second/Z23/S05-implicit-reopened.png",
+          "second/Z23/S05-implicit-pin-paint.png",
+          "second/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "first/Z23/S04-explicit.checked.json",
+          "first/Z23/S04-explicit.checked.png",
+          "first/Z23/S04-implicit.checked.json",
+          "first/Z23/S04-implicit.checked.png",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+        "evidence": [
+          "second/Z23/S07-draw.png",
+          "second/Z23/S07-undo.png",
+          "second/Z23/S07-redo.png",
+          "second/Z23/S07-fixed.png",
+          "second/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+        "evidence": [
+          "first/Z23/S08-reload.png",
+          "first/Z23/S08-retab.png",
+          "first/Z23/S08-S1.png",
+          "first/Z23/S08-export.json",
+          "first/Z23/run.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+        "evidence": [
+          "first/Z23/S08-export.json",
+          "transfer/Z23/S09-received.png",
+          "transfer/Z23/S09-applied.png",
+          "transfer/Z23/S09-green-redo.png",
+          "transfer/Z23/S09-edited.json",
+          "transfer/Z23/S09-prior.svg",
+          "transfer/Z23/S09-edited.svg",
+          "transfer/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "P-A 另存名為 Harbor dusk copy，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+        "evidence": [
+          "transfer/Z23/S10-both.png",
+          "transfer/Z23/S10-S2.png",
+          "transfer/Z23/S10-T1.png",
+          "transfer/Z23/S10-PB-initial.json",
+          "transfer/Z23/S10-PB-final.json",
+          "transfer/Z23/S10-PA-final.json",
+          "transfer/Z23/S10-edited.svg",
+          "transfer/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+        "evidence": [
+          "phone/Z23/S11-selected.png",
+          "phone/Z23/S11-choose.png",
+          "phone/Z23/S11-applied.png",
+          "phone/Z23/S11-undo.png",
+          "phone/Z23/S11-redo.png",
+          "phone/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示為「Enter a hex color like #1789AB.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+        "evidence": [
+          "phone/Z23/S12-attempt-invalid.png",
+          "phone/Z23/S12-correct-saved.png",
+          "phone/Z23/S12-applied.png",
+          "phone/Z23/S12-interrupted-received.png",
+          "phone/Z23/S12-retry-received.png",
+          "phone/Z23/S12-new-undo.png",
+          "phone/Z23/S12-unchanged.json",
+          "phone/Z23/S12-modified.json",
+          "phone/Z23/S12-after-interruption.json",
+          "phone/Z23/S12-reentered.json",
+          "phone/Z23/S12-mobile.svg",
+          "phone/Z23/run.json",
+          "Z23-audit.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f27/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f27/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f27/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z23",
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "adjacent/Z23/custom-other.png",
+            "adjacent/Z23/custom-right.png",
+            "adjacent/Z23/custom-undo-nudge.png",
+            "adjacent/Z23/fixed-right.png",
+            "adjacent/Z23/fixed-undo-nudge.png",
+            "adjacent/Z23/run.json",
+            "first/original/run.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z23/retry-after-escape.png",
+            "workaround/Z23/retry-after-select.png",
+            "workaround/Z23/retry-undo.png",
+            "workaround/Z23/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、ArrowRight、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。從畫布直接按 Tab 保留雙選。",
+          "evidence": [
+            "adjacent/Z23/run.json",
+            "tab/Z23/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "phone/Z23/run.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z23-audit.json",
+          "transfer/Z23/run.json",
+          "phone/Z23/run.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f27-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f27-390x640-initial.webp",
+      "short": "images/transfer-fifth/f27-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f27-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f27-390x640-active.webp",
+      "short": "images/transfer-fifth/f27-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:24:25.378Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/visual.json",
+        "alias": "Z23",
+        "visualOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z25"
+          ],
+          [
+            "Z20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z23"
+          ],
+          [
+            "Z11"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f27/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f27/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f27/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f27/source",
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f28",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f28",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 871,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f28",
+      "startedAt": "2026-12-13T17:49:25Z",
+      "endedAt": "2026-12-13T18:03:56Z",
+      "elapsedSeconds": 871.0,
+      "workingSeconds": 871,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f28/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T18:03:56Z",
+    "published": true,
+    "environment": {
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, portrait",
+      "desktop": "C12 keyboard navigation and input. C01–C11 pointer and keyboard.",
+      "viewportScale": 1,
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "entry": "offline file URL",
+      "measurement": "數值均以名義／最小／最大 mm 列出；每項的第一條實測路徑及畫面保留於 trace.json。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-3"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 Contact possible，可剛好接觸。",
+        "evidence": [
+          "trial1/Z03/1440/C01/trace.json",
+          "trial1/Z03/1440/C01/pilot.png",
+          "trial1/Z03/1440/C01/touch.png"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+        "evidence": [
+          "trial1/Z03/1440/C02/trace.json",
+          "trial1/Z03/1440/C02/original.png",
+          "trial1/Z03/1440/C02/microns.png",
+          "trial1/Z03/1440/C02/mm.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+        "evidence": [
+          "trial1/Z03/1440/C03/trace.json",
+          "trial1/Z03/1440/C03/reversed.png",
+          "trial1/Z03/1440/C03/undone.png",
+          "trial1/Z03/1440/C03/offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+        "evidence": [
+          "trial1/Z03/1440/C04/trace.json",
+          "trial1/Z03/1440/C04/rank.png",
+          "trial1/Z03/1440/C04/reranked.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z03/1440/C05/trace.json",
+          "trial1/Z03/1440/C05/mm.png",
+          "trial1/Z03/1440/C05/microns.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+        "evidence": [
+          "trial1/Z03/1440/C06/trace.json",
+          "trial1/Z03/1440/C06/cancel-pending.png",
+          "trial1/Z03/1440/C06/cancelled.png",
+          "trial1/Z03/1440/C06/pending.png",
+          "trial1/Z03/1440/C06/compare.png",
+          "trial1/Z03/1440/C06/undone.png",
+          "trial1/Z03/1440/C06/saved-compare.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z03/1440/C07/trace.json",
+          "trial1/Z03/1440/C07/added.png",
+          "trial1/Z03/1440/C07/trial-removed.png",
+          "trial1/Z03/1440/C07/washer-removed.png",
+          "trial1/Z03/1440/C07/undone.png"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "錯檔指出 Dimension 1 的 lower。手填時三值變成破折號，顯示 Correct the marked dimension，標示 Frame depth 的 lower，提供 Discard draft。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z03/1440/C08/trace.json",
+          "trial1/Z03/1440/C08/invalid-file.png",
+          "trial1/Z03/1440/C08/after-import.png",
+          "trial1/Z03/1440/C08/invalid.png",
+          "trial1/Z03/1440/C08/invalid-submit.png",
+          "trial1/Z03/1440/C08/repaired.png"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開仍可直接 Undo 回 255，Redo 回 190。另從 Assemblies 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+        "evidence": [
+          "trial1/Z03/1440/C06/trace.json",
+          "trial1/Z03/1440/C06/reopened.png",
+          "trial1/Z03/1440/C06/reopened-compare.png",
+          "continuity/Z03/local/trace.json",
+          "continuity/Z03/local/sample-versions.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+        "evidence": [
+          "trial1/Z03/1440/C06/trace.json",
+          "trial1/Z03/1440/C06/send-csv-menu.png",
+          "trial1/Z03/1440/C06/readback.json",
+          "trial1/Z03/1440/C06/send-csv-j-17.csv",
+          "trial1/Z03/1440/C06/receive-csv-j-17.csv"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 在新環境將收到的 190 命名為 Original，寄件端的 255 版未同行。接收端以該 190 為基準另存和修改。",
+        "evidence": [
+          "trial1/Z03/1440/C06/trace.json",
+          "trial1/Z03/1440/C06/send-json-menu.png",
+          "trial1/Z03/1440/C06/receive-received.png",
+          "trial1/Z03/1440/C06/receive-versions.png",
+          "trial1/Z03/1440/C06/receive-changed.png",
+          "trial1/Z03/1440/C06/receive-trial-saved.png",
+          "trial1/Z03/1440/C06/receive-undone.png",
+          "trial1/Z03/1440/C06/receive-reopened.png",
+          "trial1/Z03/1440/C06/readback.json",
+          "continuity/Z03/json/trace.json",
+          "trial1/Z03/1440/C06/send-json-j-17.json",
+          "trial1/Z03/1440/C06/receive-json-j-17.json"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "長名稱折行，按原表 03、04 及 ID 確認墊圈。輸入 190 時焦點保持在 w-32，Undo 後桌面與手機都把焦點交給 Redo。手機頂部有結果及復原鍵。桌面選檔第二次以空白鍵完成。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+        "evidence": [
+          "trial1/Z03/1440/C12/trace.json",
+          "trial1/Z03/390/C12/trace.json",
+          "trial1/Z03/390/C12/saved-compare.png",
+          "trial1/Z03/390/C12/inspect-br-2.png",
+          "trial1/Z03/390/C12/pending.png",
+          "trial1/Z03/390/C12/compare.png",
+          "trial1/Z03/390/C12/undone.png",
+          "trial1/Z03/390/C12/saved.png",
+          "trial2/Z03/390/C12/trace.json",
+          "trial2/Z03/390/C12/saved-compare.png",
+          "trial1/Z03/320/C12/trace.json",
+          "trial1/Z03/320/C12/saved-compare.png",
+          "trial1/Z03/320/C12/inspect-br-2.png",
+          "trial1/Z03/320/C12/pending.png",
+          "trial1/Z03/320/C12/compare.png",
+          "trial1/Z03/320/C12/undone.png",
+          "trial1/Z03/320/C12/saved.png",
+          "trial2/Z03/320/C12/trace.json",
+          "trial2/Z03/320/C12/saved-compare.png",
+          "trial1/Z03/1440/C12/problem-revise.png",
+          "trial2/Z03/1440/C12/trace.json",
+          "trial2/Z03/1440/C12/pending.png",
+          "trial2/Z03/1440/C12/saved-compare.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z03",
+      "firstFailures": [
+        {
+          "id": "C12",
+          "kind": "keyboard file chooser",
+          "observation": "1440 以 Enter 開 Import 後，焦點位於原生檔案欄，再按 Enter 等待 2200 ms 未收到 filechooser。",
+          "evidence": [
+            "trial1/Z03/1440/C12/trace.json",
+            "trial1/Z03/1440/C12/problem-revise.png",
+            "Z03-01.log"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "原生檔案欄改按 Space，鍵盤走完全程。保留第一次與重試。",
+          "evidence": [
+            "trial2/Z03/1440/C12/trace.json",
+            "Z03-02.log"
+          ]
+        },
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z03/390/C12/saved-compare.png",
+            "trial1/Z03/320/C12/saved-compare.png",
+            "trial2/Z03/390/C12/saved-compare.png",
+            "trial2/Z03/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z03/1440/C06/readback.json",
+          "continuity/Z03/local/trace.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": "一般 JSON 在新環境將收到的 190 命名為 Original，寄件端的 255 版未同行。接收端以該 190 為基準另存和修改。",
+      "localReopen": "重開仍可直接 Undo 回 255，Redo 回 190。",
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f28-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f28-390x640-initial.webp",
+      "short": "images/transfer-fifth/f28-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f28-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f28-390x640-active.webp",
+      "short": "images/transfer-fifth/f28-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:08:36.655028+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/visual.json",
+        "alias": "Z03",
+        "visualOrder": [
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z31"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z31"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z31"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "index.html",
+      "style.css",
+      "sw.js"
+    ],
+    "source": "candidates/fifth-f28/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f28/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f28/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f29",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f29",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 865,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f29",
+      "startedAt": "2026-12-13T18:03:48Z",
+      "endedAt": "2026-12-13T18:18:13Z",
+      "elapsedSeconds": 865.0,
+      "workingSeconds": 865,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f29/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T18:18:13Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "reasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "browser": "159.0.8154.6",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "DPR": 1,
+      "zoom": "100%",
+      "inputs": "手機按鈕以 tap，原生選單用 tap 和 selectOption。日期時間用 datetime-local 欄位填入當地分鐘。無螢幕鍵盤。M12 桌面由 Tab、Shift+Tab、方向鍵、Enter 和鍵盤文字輸入。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-3"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "原版與更新後輸出各 4 表 14 筆，含 P-5。n5 為 435.485，備註兩行完整。H1 七筆末值 8528.320，G1 三筆末值 254.711。",
+        "evidence": [
+          "run-trial/Z15-1440/01-old-fixed.png",
+          "run-trial/Z15-1440/01-old-meter-log.json",
+          "run-trial/Z15-1440/01-migrated.png",
+          "run-trial/Z15-1440/01-migrated-meter-log.json",
+          "run-trial/Z15-1440/01-empty.png",
+          "run-trial/Z15-1440/01-house.png",
+          "run-trial/Z15-1440/01-garden.png",
+          "run-trial/Z15-1440/01-sample-meter-log.json",
+          "run-picker/Z15-390/01-old-fixed.png",
+          "run-picker/Z15-390/01-old-meter-log.json",
+          "run-picker/Z15-390/01-migrated.png",
+          "run-picker/Z15-390/01-migrated-meter-log.json",
+          "run-picker/Z15-390/01-empty.png",
+          "run-picker/Z15-390/01-house.png",
+          "run-picker/Z15-390/01-garden.png",
+          "run-picker/Z15-390/01-sample-meter-log.json",
+          "run-picker/Z15-320/01-old-fixed.png",
+          "run-picker/Z15-320/01-old-meter-log.json",
+          "run-picker/Z15-320/01-migrated.png",
+          "run-picker/Z15-320/01-migrated-meter-log.json",
+          "run-picker/Z15-320/01-empty.png",
+          "run-picker/Z15-320/01-house.png",
+          "run-picker/Z15-320/01-garden.png",
+          "run-picker/Z15-320/01-sample-meter-log.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "每表按當地時間降序。N-7 九筆，6/2 06:00 至 6/4 06:00 為 20.000 kWh。N-8 三筆，相鄰 0.625、0.000。L-4 從零到 0.001。首筆為 First reading，P-5 零筆。",
+        "evidence": [
+          "run-trial/Z15-1440/02-n7.png",
+          "run-trial/Z15-1440/02-n7.json",
+          "run-trial/Z15-1440/02-N-8.png",
+          "run-trial/Z15-1440/02-L-4.png",
+          "run-trial/Z15-1440/02-P-5.png",
+          "run-trial/Z15-1440/02-original-meter-log.json",
+          "run-picker/Z15-390/02-n7.png",
+          "run-picker/Z15-390/02-n7.json",
+          "run-picker/Z15-390/02-N-8.png",
+          "run-picker/Z15-390/02-L-4.png",
+          "run-picker/Z15-390/02-P-5.png",
+          "run-picker/Z15-390/02-original-meter-log.json",
+          "run-picker/Z15-320/02-n7.png",
+          "run-picker/Z15-320/02-n7.json",
+          "run-picker/Z15-320/02-N-8.png",
+          "run-picker/Z15-320/02-L-4.png",
+          "run-picker/Z15-320/02-P-5.png",
+          "run-picker/Z15-320/02-original-meter-log.json",
+          "run-follow/Z15-1440/slow.png",
+          "run-follow/Z15-1440/ev.png",
+          "run-follow/Z15-1440/twin.png",
+          "run-follow/Z15-390/slow.png",
+          "run-follow/Z15-390/ev.png",
+          "run-follow/Z15-390/twin.png",
+          "run-follow/Z15-320/slow.png",
+          "run-follow/Z15-320/ev.png",
+          "run-follow/Z15-320/twin.png"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 到 18:00 的 403.485 在 720 分鐘下降 27.000，至 6/6 18:00 的 445.985 在 1440 分鐘增加 42.500。下降與偏高都能定位。區間詳情有兩端的日期、備註和減法式，可直接編輯終點。",
+        "evidence": [
+          "run-trial/Z15-1440/03-neighbors.png",
+          "run-trial/Z15-1440/03-neighbors.json",
+          "run-trial/Z15-1440/03-return.json",
+          "run-picker/Z15-390/03-neighbors.png",
+          "run-picker/Z15-390/03-neighbors.json",
+          "run-picker/Z15-390/03-return.json",
+          "run-picker/Z15-320/03-neighbors.png",
+          "run-picker/Z15-320/03-neighbors.json",
+          "run-picker/Z15-320/03-return.json",
+          "run-follow/Z15-1440/first-flag.png",
+          "run-follow/Z15-1440/alert-entry.png",
+          "run-follow/Z15-390/first-flag.png",
+          "run-follow/Z15-390/alert-entry.png",
+          "run-follow/Z15-320/first-flag.png",
+          "run-follow/Z15-320/alert-entry.png"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "n2→n3 為 2880 分鐘，日均 10.000。n7→n8 僅 120 分鐘，日均 240.000 並有 EV charge，應先查這一段。House 5/4→5/6 兩日 18.000，5/6→5/7 一日 41.000 並有 Car charged。",
+        "evidence": [
+          "run-trial/Z15-1440/04-times.json",
+          "run-trial/Z15-1440/04-house.png",
+          "run-trial/Z15-1440/04-house-meter-log.json",
+          "run-trial/Z15-1440/04-retained.json",
+          "run-picker/Z15-390/04-times.json",
+          "run-picker/Z15-390/04-house.png",
+          "run-picker/Z15-390/04-house-meter-log.json",
+          "run-picker/Z15-390/04-retained.json",
+          "run-picker/Z15-320/04-times.json",
+          "run-picker/Z15-320/04-house.png",
+          "run-picker/Z15-320/04-house-meter-log.json",
+          "run-picker/Z15-320/04-retained.json",
+          "run-follow/Z15-1440/slow.png",
+          "run-follow/Z15-1440/ev.png",
+          "run-follow/Z15-1440/twin.png",
+          "run-follow/Z15-390/slow.png",
+          "run-follow/Z15-390/ev.png",
+          "run-follow/Z15-390/twin.png",
+          "run-follow/Z15-320/slow.png",
+          "run-follow/Z15-320/ev.png",
+          "run-follow/Z15-320/twin.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消與復原均回 403.485 和 Check photo。儲存時照片, \"北門\" 及已核分兩行，前段 720 分鐘 5.000，後段 1440 分鐘 10.500。僅 n5 的讀數與備註改變。",
+        "evidence": [
+          "run-trial/Z15-1440/05-cancel-meter-log.json",
+          "run-trial/Z15-1440/05-save-pending.png",
+          "run-trial/Z15-1440/05-save.png",
+          "run-trial/Z15-1440/05-save-meter-log.json",
+          "run-trial/Z15-1440/05-undo-meter-log.json",
+          "run-trial/Z15-1440/05-fixed-meter-log.json",
+          "run-picker/Z15-390/05-cancel-meter-log.json",
+          "run-picker/Z15-390/05-save-pending.png",
+          "run-picker/Z15-390/05-save.png",
+          "run-picker/Z15-390/05-save-meter-log.json",
+          "run-picker/Z15-390/05-undo-meter-log.json",
+          "run-picker/Z15-390/05-fixed-meter-log.json",
+          "run-picker/Z15-320/05-cancel-meter-log.json",
+          "run-picker/Z15-320/05-save-pending.png",
+          "run-picker/Z15-320/05-save.png",
+          "run-picker/Z15-320/05-save-meter-log.json",
+          "run-picker/Z15-320/05-undo-meter-log.json",
+          "run-picker/Z15-320/05-fixed-meter-log.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 變十筆，拆為兩個 1440 分鐘的 8.500 與 11.500。復原九筆。同表同分鐘收到提示，取消後輸出仍為 M05。",
+        "evidence": [
+          "run-trial/Z15-1440/06-split.png",
+          "run-trial/Z15-1440/06-split-meter-log.json",
+          "run-trial/Z15-1440/06-undo-meter-log.json",
+          "run-trial/Z15-1440/06-duplicate.png",
+          "run-trial/Z15-1440/06-duplicate-meter-log.json",
+          "run-picker/Z15-390/06-split.png",
+          "run-picker/Z15-390/06-split-meter-log.json",
+          "run-picker/Z15-390/06-undo-meter-log.json",
+          "run-picker/Z15-390/06-duplicate.png",
+          "run-picker/Z15-390/06-duplicate-meter-log.json",
+          "run-picker/Z15-320/06-split.png",
+          "run-picker/Z15-320/06-split-meter-log.json",
+          "run-picker/Z15-320/06-undo-meter-log.json",
+          "run-picker/Z15-320/06-duplicate.png",
+          "run-picker/Z15-320/06-duplicate-meter-log.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "移到 N-8 6/5 18:23 時 n5 保留 ID 與備註，v3→n5 為 2183 分鐘、−465.640。移走或刪除後 N-7 的 n4→n6 皆為 2160 分鐘、15.500，日均 10.333。兩次 Undo 均回 5.000 與 10.500。",
+        "evidence": [
+          "run-trial/Z15-1440/07-n8.png",
+          "run-trial/Z15-1440/07-n7.json",
+          "run-trial/Z15-1440/07-move-meter-log.json",
+          "run-trial/Z15-1440/07-unmove-meter-log.json",
+          "run-trial/Z15-1440/07-delete-meter-log.json",
+          "run-trial/Z15-1440/07-undelete-meter-log.json",
+          "run-picker/Z15-390/07-n8.png",
+          "run-picker/Z15-390/07-n7.json",
+          "run-picker/Z15-390/07-move-meter-log.json",
+          "run-picker/Z15-390/07-unmove-meter-log.json",
+          "run-picker/Z15-390/07-delete-meter-log.json",
+          "run-picker/Z15-390/07-undelete-meter-log.json",
+          "run-picker/Z15-320/07-n8.png",
+          "run-picker/Z15-320/07-n7.json",
+          "run-picker/Z15-320/07-move-meter-log.json",
+          "run-picker/Z15-320/07-unmove-meter-log.json",
+          "run-picker/Z15-320/07-delete-meter-log.json",
+          "run-picker/Z15-320/07-undelete-meter-log.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "7/12 15:24 的 0 保留，7/13 15:24 的 1.275 與前筆相隔 1440 分鐘，差 1.275。",
+        "evidence": [
+          "run-trial/Z15-1440/08-new.png",
+          "run-trial/Z15-1440/08-reopen.png",
+          "run-trial/Z15-1440/08-first-meter-log.json",
+          "run-trial/Z15-1440/08-second.png",
+          "run-trial/Z15-1440/08-second-meter-log.json",
+          "run-picker/Z15-390/08-new.png",
+          "run-picker/Z15-390/08-reopen.png",
+          "run-picker/Z15-390/08-first-meter-log.json",
+          "run-picker/Z15-390/08-second.png",
+          "run-picker/Z15-390/08-second-meter-log.json",
+          "run-picker/Z15-320/08-new.png",
+          "run-picker/Z15-320/08-reopen.png",
+          "run-picker/Z15-320/08-first-meter-log.json",
+          "run-picker/Z15-320/08-second.png",
+          "run-picker/Z15-320/08-second-meter-log.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消與衝突後的下載均與 M05 逐欄相同。Q 在 4/16 16:00 同時有 12、18 兩筆，匯入遭拒。空檔可新增，Undo 恢復完整四表十四筆。完整流程看見通用提示。另從更正後短路徑測試，320 的提示被固定表頭蓋住，向上捲動可讀。",
+        "evidence": [
+          "run-trial/Z15-1440/09-asking.png",
+          "run-trial/Z15-1440/09-cancel-meter-log.json",
+          "run-trial/Z15-1440/09-conflict.png",
+          "run-trial/Z15-1440/09-conflict-meter-log.json",
+          "run-trial/Z15-1440/09-empty-meter-log.json",
+          "run-trial/Z15-1440/09-can-add.png",
+          "run-trial/Z15-1440/09-undo-meter-log.json",
+          "run-picker/Z15-390/09-asking.png",
+          "run-picker/Z15-390/09-cancel-meter-log.json",
+          "run-picker/Z15-390/09-conflict.png",
+          "run-picker/Z15-390/09-conflict-meter-log.json",
+          "run-picker/Z15-390/09-empty-meter-log.json",
+          "run-picker/Z15-390/09-can-add.png",
+          "run-picker/Z15-390/09-undo-meter-log.json",
+          "run-picker/Z15-320/09-asking.png",
+          "run-picker/Z15-320/09-cancel-meter-log.json",
+          "run-picker/Z15-320/09-conflict.png",
+          "run-picker/Z15-320/09-conflict-meter-log.json",
+          "run-picker/Z15-320/09-empty-meter-log.json",
+          "run-picker/Z15-320/09-can-add.png",
+          "run-picker/Z15-320/09-undo-meter-log.json",
+          "run-notice/Z15-1440/before.png",
+          "run-notice/Z15-1440/after.png",
+          "run-notice/Z15-1440/extra.json",
+          "run-notice/Z15-390/before.png",
+          "run-notice/Z15-390/after.png",
+          "run-notice/Z15-390/extra.json",
+          "run-notice/Z15-320/before.png",
+          "run-notice/Z15-320/after.png",
+          "run-notice/Z15-320/extra.json"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩次 CSV 各十四筆，N-7、N-8、L-4 各 9、3、2 筆。六欄按 readingId 對應。兩個同名表、n4 與 n5 的中文、逗號、雙引號、換行及 w2 的 0.001 完整。",
+        "evidence": [
+          "run-trial/Z15-1440/10-reloaded.png",
+          "run-trial/Z15-1440/10-send-meter-log.csv",
+          "run-trial/Z15-1440/11-reexport-meter-log.csv",
+          "run-picker/Z15-390/10-reloaded.png",
+          "run-picker/Z15-390/10-send-meter-log.csv",
+          "run-picker/Z15-390/11-reexport-meter-log.csv",
+          "run-picker/Z15-320/10-reloaded.png",
+          "run-picker/Z15-320/10-send-meter-log.csv",
+          "run-picker/Z15-320/11-reexport-meter-log.csv"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "寄出、接收重載、Undo 後三份 JSON 都等於 M05，四表十四筆、ID、時間、非選取項完整。中間檔只有 n5 數值變成 403.485，兩行備註保留。復原至 435.485，雙側 5.000 和 10.500。320 僅改總量時 Save 頂端 y=543，需向下捲動。Undo 後 n5 頂端落到 y=727。",
+        "evidence": [
+          "run-trial/Z15-1440/11-send-meter-log.json",
+          "run-trial/Z15-1440/11-fresh.png",
+          "run-trial/Z15-1440/11-received.png",
+          "run-trial/Z15-1440/11-reloaded.png",
+          "run-trial/Z15-1440/11-empty.png",
+          "run-trial/Z15-1440/11-before-meter-log.json",
+          "run-trial/Z15-1440/11-next-pending.png",
+          "run-trial/Z15-1440/11-next-meter-log.json",
+          "run-trial/Z15-1440/11-undo.png",
+          "run-trial/Z15-1440/11-reexport-meter-log.json",
+          "run-picker/Z15-390/11-send-meter-log.json",
+          "run-picker/Z15-390/11-fresh.png",
+          "run-picker/Z15-390/11-received.png",
+          "run-picker/Z15-390/11-reloaded.png",
+          "run-picker/Z15-390/11-empty.png",
+          "run-picker/Z15-390/11-before-meter-log.json",
+          "run-picker/Z15-390/11-next-pending.png",
+          "run-picker/Z15-390/11-next-meter-log.json",
+          "run-picker/Z15-390/11-undo.png",
+          "run-picker/Z15-390/11-reexport-meter-log.json",
+          "run-picker/Z15-320/11-send-meter-log.json",
+          "run-picker/Z15-320/11-fresh.png",
+          "run-picker/Z15-320/11-received.png",
+          "run-picker/Z15-320/11-reloaded.png",
+          "run-picker/Z15-320/11-empty.png",
+          "run-picker/Z15-320/11-before-meter-log.json",
+          "run-picker/Z15-320/11-next-pending.png",
+          "run-picker/Z15-320/11-next-meter-log.json",
+          "run-picker/Z15-320/11-undo.png",
+          "run-picker/Z15-320/11-reexport-meter-log.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "三尺寸完成，取消後焦點回到 n5，重填內容與 M05 相同。L-4 最小用量為 0.001。腳本按 ID 選取，指定取消一次，全程無選錯電表或文件橫向捲動。桌面 Tab 或 Shift+Tab 共 100 次，Undo 後焦點離開讀數。320 的 L-4 名稱省略，最新用量仍顯示 0.001。",
+        "evidence": [
+          "run-trial/Z15-1440/12-twin.png",
+          "run-trial/Z15-1440/12-target.png",
+          "run-trial/Z15-1440/12-return.png",
+          "run-trial/Z15-1440/12-saved.png",
+          "run-trial/Z15-1440/12-undo.png",
+          "run-trial/Z15-1440/12-repeat.png",
+          "run-trial/Z15-1440/12-minimum.png",
+          "run-trial/Z15-1440/12-complete-meter-log.json",
+          "run-trial/Z15-1440/events.jsonl",
+          "run-picker/Z15-390/12-twin.png",
+          "run-picker/Z15-390/12-target.png",
+          "run-picker/Z15-390/12-return.png",
+          "run-picker/Z15-390/12-saved.png",
+          "run-picker/Z15-390/12-undo.png",
+          "run-picker/Z15-390/12-repeat.png",
+          "run-picker/Z15-390/12-minimum.png",
+          "run-picker/Z15-390/12-complete-meter-log.json",
+          "run-picker/Z15-390/events.jsonl",
+          "run-picker/Z15-320/12-twin.png",
+          "run-picker/Z15-320/12-target.png",
+          "run-picker/Z15-320/12-return.png",
+          "run-picker/Z15-320/12-saved.png",
+          "run-picker/Z15-320/12-undo.png",
+          "run-picker/Z15-320/12-repeat.png",
+          "run-picker/Z15-320/12-minimum.png",
+          "run-picker/Z15-320/12-complete-meter-log.json",
+          "run-picker/Z15-320/events.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z15",
+      "firstFailures": [
+        {
+          "kind": "測具",
+          "description": "首輪手機點開原生選單後以 selectOption 選取，數值已改但部分截圖選單仍展開。",
+          "evidence": [
+            "run-trial/Z15-320/12-minimum.png"
+          ]
+        },
+        {
+          "kind": "測具",
+          "description": "另試依彈出選項座標觸碰，選單收合後仍為 N-7。",
+          "evidence": [
+            "run-select-test/Z15-320/open.png",
+            "run-select-test/Z15-320/tap.png"
+          ]
+        },
+        {
+          "kind": "介面可見性",
+          "description": "完整流程看見通用提示。另從更正後短路徑測試，320 的提示被固定表頭蓋住，向上捲動可讀。",
+          "evidence": [
+            "run-notice/Z15-320/before.png"
+          ]
+        },
+        {
+          "kind": "介面可見性",
+          "description": "320 僅改總量時 Save 頂端 y=543，需向下捲動。Undo 後 n5 頂端落到 y=727。",
+          "evidence": [
+            "run-picker/Z15-320/11-next-pending.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "description": "同尺寸重跑，原生選單仍開啟時點回原欄位收合，再讀已選表名及差額。原紀錄與輸出均保留。",
+          "evidence": [
+            "run-picker/Z15-320/12-read.png",
+            "run-picker/Z15-390/12-read.png"
+          ]
+        },
+        {
+          "description": "原頁向上捲動讀取提示，下載保留 M05。",
+          "evidence": [
+            "run-notice/Z15-320/after.png",
+            "run-notice/Z15-320/extra.json"
+          ]
+        },
+        {
+          "description": "觸控點選由瀏覽器捲至 Save 並完成儲存，Undo 後重新輸出。",
+          "evidence": [
+            "run-picker/Z15-320/11-next.png",
+            "run-picker/Z15-320/11-reexport-meter-log.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run-trial/Z15-1440/audit.json",
+          "run-trial/Z15-1440/11-send-meter-log.json",
+          "run-trial/Z15-1440/11-reexport-meter-log.json",
+          "run-picker/Z15-390/audit.json",
+          "run-picker/Z15-390/11-send-meter-log.json",
+          "run-picker/Z15-390/11-reexport-meter-log.json",
+          "run-picker/Z15-320/audit.json",
+          "run-picker/Z15-320/11-send-meter-log.json",
+          "run-picker/Z15-320/11-reexport-meter-log.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f29-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f29-390x640-initial.webp",
+      "short": "images/transfer-fifth/f29-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f29-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f29-390x640-active.webp",
+      "short": "images/transfer-fifth/f29-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:18:00.759936+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/visual.json",
+        "alias": "Z15",
+        "visualOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z14"
+          ],
+          [
+            "Z07"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f29/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f29/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f29/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f30",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f30",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 889,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f30",
+      "startedAt": "2026-12-13T18:04:30Z",
+      "endedAt": "2026-12-13T18:19:19Z",
+      "elapsedSeconds": 889.0,
+      "workingSeconds": 889,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f30/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T18:19:19Z",
+    "published": true,
+    "environment": {
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, 1 CSS px per image pixel",
+      "locale": "en-US",
+      "origin": "http://editor.test",
+      "renderer": "librsvg 2.58.0"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-3"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+        "evidence": [
+          "first/Z25/S01-new-draft.png",
+          "first/Z25/S01-return.png",
+          "first/Z25/S01-rename-saved.png",
+          "first/Z25/S01-renamed.json",
+          "first/Z25/run.json"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+        "evidence": [
+          "first/Z25/S02-edit-saved.png",
+          "first/Z25/S02-apply1.png",
+          "first/Z25/S02-apply2.png",
+          "first/Z25/S02-apply3.png",
+          "first/Z25/S02-PA.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+        "evidence": [
+          "first/Z25/S04-explicit-before.png",
+          "first/Z25/S04-explicit-palette.png",
+          "first/Z25/S04-explicit-applied.png",
+          "first/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+        "evidence": [
+          "first/Z25/S04-explicit-applied.png",
+          "first/Z25/S04-explicit-undo.png",
+          "first/Z25/S04-explicit-redo.png",
+          "first/Z25/S04-implicit-applied.png",
+          "first/Z25/S04-implicit-undo.png",
+          "first/Z25/S04-implicit-redo.png",
+          "first/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩個建議檔名依序為 tags.svg, tags-implicit.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+        "evidence": [
+          "first/Z25/S04-explicit.svg",
+          "first/Z25/S04-implicit.svg",
+          "second/Z25/S05-explicit-reopened.png",
+          "second/Z25/S05-implicit-reopened.png",
+          "second/Z25/S05-implicit-pin-paint.png",
+          "second/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "first/Z25/S04-explicit.checked.json",
+          "first/Z25/S04-explicit.checked.png",
+          "first/Z25/S04-implicit.checked.json",
+          "first/Z25/S04-implicit.checked.png",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+        "evidence": [
+          "second/Z25/S07-draw.png",
+          "second/Z25/S07-undo.png",
+          "second/Z25/S07-redo.png",
+          "second/Z25/S07-fixed.png",
+          "second/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+        "evidence": [
+          "first/Z25/S08-reload.png",
+          "first/Z25/S08-retab.png",
+          "first/Z25/S08-S1.png",
+          "first/Z25/S08-export.json",
+          "first/Z25/run.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+        "evidence": [
+          "first/Z25/S08-export.json",
+          "recover/Z25/S09-received.png",
+          "recover/Z25/S09-applied.png",
+          "recover/Z25/S09-green-redo.png",
+          "recover/Z25/S09-edited.json",
+          "recover/Z25/S09-prior.svg",
+          "recover/Z25/S09-edited.svg",
+          "recover/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "P-A 另存名為 Harbor dusk (2)，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+        "evidence": [
+          "recover/Z25/S10-both.png",
+          "recover/Z25/S10-S2.png",
+          "recover/Z25/S10-T1.png",
+          "recover/Z25/S10-PB-initial.json",
+          "recover/Z25/S10-PB-final.json",
+          "recover/Z25/S10-PA-final.json",
+          "recover/Z25/S10-edited.svg",
+          "recover/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+        "evidence": [
+          "recover/Z25/S11-selected.png",
+          "recover/Z25/S11-choose.png",
+          "recover/Z25/S11-applied.png",
+          "recover/Z25/S11-undo.png",
+          "recover/Z25/S11-redo.png",
+          "recover/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示為「Use a hex color such as #027A91 or #08F.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+        "evidence": [
+          "recover/Z25/S12-attempt-invalid.png",
+          "recover/Z25/S12-correct-saved.png",
+          "recover/Z25/S12-applied.png",
+          "recover/Z25/S12-interrupted-received.png",
+          "recover/Z25/S12-retry-received.png",
+          "recover/Z25/S12-new-undo.png",
+          "recover/Z25/S12-unchanged.json",
+          "recover/Z25/S12-modified.json",
+          "recover/Z25/S12-after-interruption.json",
+          "recover/Z25/S12-reentered.json",
+          "recover/Z25/S12-mobile.svg",
+          "recover/Z25/run.json",
+          "Z25-audit.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f30/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f30/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f30/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z25",
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "second/Z25/custom-other.png",
+            "second/Z25/custom-right.png",
+            "second/Z25/custom-undo-nudge.png",
+            "second/Z25/fixed-right.png",
+            "second/Z25/fixed-undo-nudge.png",
+            "second/Z25/run.json",
+            "first/original/run.json"
+          ]
+        },
+        {
+          "scope": "Tab from canvas",
+          "classification": "inherited",
+          "observation": "雙選後從畫布按第一次 Tab 選取即縮為 tag，繼續按至第二色只會改一件。原版相同。",
+          "evidence": [
+            "tab/Z25/run.json",
+            "tab/original/run.json"
+          ]
+        },
+        {
+          "observation": "Z25 在 B、C 都已由新分頁取回正確色盤。額外測試誤以為關閉唯一分頁會保留未存圖，找不到 ribbon。原版同樣回空白，另用真實 Save As 和 Open 再完成下一次編輯及復原。",
+          "evidence": [
+            "second/Z25/B-failure.png",
+            "second/Z25/C-failure.png",
+            "second/Z25/console.log",
+            "retest/original/unsaved-retab.png",
+            "recover/Z25/run.json"
+          ]
+        },
+        {
+          "observation": "測試 Escape 後的恢復路徑時，在仍已選取的路徑上再點一次進入節點編輯。改為先唯讀查看選取，再按左側 Select。原始方向鍵失敗保持原判。",
+          "evidence": [
+            "retest/Z25/restore-failure.png",
+            "retest/Z20/restore-failure.png",
+            "workaround/Z25/run.json",
+            "workaround/Z20/run.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z25/retry-after-escape.png",
+            "workaround/Z25/retry-after-select.png",
+            "workaround/Z25/retry-undo.png",
+            "workaround/Z25/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、ArrowRight、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。",
+          "evidence": [
+            "second/Z25/run.json",
+            "tab/Z25/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "recover/Z25/run.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z25-audit.json",
+          "recover/Z25/run.json",
+          "recover/Z25/run.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f30-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f30-390x640-initial.webp",
+      "short": "images/transfer-fifth/f30-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f30-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f30-390x640-active.webp",
+      "short": "images/transfer-fifth/f30-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:24:25.378Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/visual.json",
+        "alias": "Z25",
+        "visualOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z25"
+          ],
+          [
+            "Z20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z23"
+          ],
+          [
+            "Z11"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f30/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f30/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f30/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f30/source"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f31",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f31",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 863,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f31",
+      "startedAt": "2026-12-13T18:17:21Z",
+      "endedAt": "2026-12-13T18:31:44Z",
+      "elapsedSeconds": 863.0,
+      "workingSeconds": 863,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f31/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T18:31:44Z",
+    "published": true,
+    "environment": {
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, portrait",
+      "desktop": "C12 keyboard navigation and input. C01–C11 pointer and keyboard.",
+      "viewportScale": 1,
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "entry": "offline file URL",
+      "measurement": "數值均以名義／最小／最大 mm 列出；每項的第一條實測路徑及畫面保留於 trace.json。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-3"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 May touch，可剛好接觸。",
+        "evidence": [
+          "trial1/Z31/1440/C01/trace.json",
+          "trial1/Z31/1440/C01/pilot.png",
+          "trial1/Z31/1440/C01/touch.png"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+        "evidence": [
+          "trial1/Z31/1440/C02/trace.json",
+          "trial1/Z31/1440/C02/original.png",
+          "trial1/Z31/1440/C02/microns.png",
+          "trial1/Z31/1440/C02/mm.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+        "evidence": [
+          "trial1/Z31/1440/C03/trace.json",
+          "trial1/Z31/1440/C03/reversed.png",
+          "trial1/Z31/1440/C03/undone.png",
+          "trial1/Z31/1440/C03/offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+        "evidence": [
+          "trial1/Z31/1440/C04/trace.json",
+          "trial1/Z31/1440/C04/rank.png",
+          "trial1/Z31/1440/C04/reranked.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z31/1440/C05/trace.json",
+          "trial1/Z31/1440/C05/mm.png",
+          "trial1/Z31/1440/C05/microns.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+        "evidence": [
+          "trial1/Z31/1440/C06/trace.json",
+          "trial1/Z31/1440/C06/cancel-pending.png",
+          "trial1/Z31/1440/C06/cancelled.png",
+          "trial1/Z31/1440/C06/pending.png",
+          "trial1/Z31/1440/C06/compare.png",
+          "trial1/Z31/1440/C06/undone.png",
+          "trial1/Z31/1440/C06/saved-compare.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z31/1440/C07/trace.json",
+          "trial1/Z31/1440/C07/added.png",
+          "trial1/Z31/1440/C07/trial-removed.png",
+          "trial1/Z31/1440/C07/washer-removed.png",
+          "trial1/Z31/1440/C07/undone.png"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "錯檔指出 Part 1 的 Lower。手填時三值變成破折號，顯示 Fix entries to resume autosave，Save 會指回錯誤欄位。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z31/1440/C08/trace.json",
+          "trial1/Z31/1440/C08/invalid-file.png",
+          "trial1/Z31/1440/C08/after-import.png",
+          "trial1/Z31/1440/C08/invalid.png",
+          "trial1/Z31/1440/C08/invalid-submit.png",
+          "trial1/Z31/1440/C08/repaired.png"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開 Undo 停用，Compare → Original → Open base 回 255，按 Undo 回 190。另從 Open 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+        "evidence": [
+          "trial1/Z31/1440/C06/trace.json",
+          "trial1/Z31/1440/C06/reopened.png",
+          "trial1/Z31/1440/C06/reopened-compare.png",
+          "continuity/Z31/local/trace.json",
+          "continuity/Z31/local/sample-versions.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+        "evidence": [
+          "trial1/Z31/1440/C06/trace.json",
+          "trial1/Z31/1440/C06/send-csv-menu.png",
+          "trial1/Z31/1440/C06/readback.json",
+          "trial1/Z31/1440/C06/send-csv-j-17.csv",
+          "trial1/Z31/1440/C06/receive-csv-j-17.csv"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 帶走目前圖面，Compare 為 Current 與 Opened。另測接收後尚未編輯即 Undo，退回的是 Rotor cover，Redo 可回 j-17。",
+        "evidence": [
+          "trial1/Z31/1440/C06/trace.json",
+          "trial1/Z31/1440/C06/send-json-menu.png",
+          "trial1/Z31/1440/C06/receive-received.png",
+          "trial1/Z31/1440/C06/receive-versions.png",
+          "trial1/Z31/1440/C06/receive-changed.png",
+          "trial1/Z31/1440/C06/receive-trial-saved.png",
+          "trial1/Z31/1440/C06/receive-undone.png",
+          "trial1/Z31/1440/C06/receive-reopened.png",
+          "trial1/Z31/1440/C06/readback.json",
+          "continuity/Z31/json/trace.json",
+          "trial1/Z31/1440/C06/send-json-j-17.json",
+          "trial1/Z31/1440/C06/receive-json-j-17.json"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "長套筒在表內完整換行，同名列靠 ID 分開。桌面 Esc 可直接回到 w-32，手機用頂部 Undo 放棄。輸入 190 時焦點保持在正確列，正式復原後手機焦點在 Undo，桌面留在 Compare。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+        "evidence": [
+          "trial1/Z31/1440/C12/trace.json",
+          "trial1/Z31/1440/C12/inspect-br-2.png",
+          "trial1/Z31/1440/C12/pending.png",
+          "trial1/Z31/1440/C12/undone.png",
+          "trial1/Z31/1440/C12/saved-compare.png",
+          "trial1/Z31/390/C12/trace.json",
+          "trial1/Z31/390/C12/saved-compare.png",
+          "trial1/Z31/390/C12/inspect-br-2.png",
+          "trial1/Z31/390/C12/pending.png",
+          "trial1/Z31/390/C12/compare.png",
+          "trial1/Z31/390/C12/undone.png",
+          "trial1/Z31/390/C12/saved.png",
+          "trial2/Z31/390/C12/trace.json",
+          "trial2/Z31/390/C12/saved-compare.png",
+          "trial1/Z31/320/C12/trace.json",
+          "trial1/Z31/320/C12/saved-compare.png",
+          "trial1/Z31/320/C12/inspect-br-2.png",
+          "trial1/Z31/320/C12/pending.png",
+          "trial1/Z31/320/C12/compare.png",
+          "trial1/Z31/320/C12/undone.png",
+          "trial1/Z31/320/C12/saved.png",
+          "trial2/Z31/320/C12/trace.json",
+          "trial2/Z31/320/C12/saved-compare.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z31",
+      "firstFailures": [],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z31/390/C12/saved-compare.png",
+            "trial1/Z31/320/C12/saved-compare.png",
+            "trial2/Z31/390/C12/saved-compare.png",
+            "trial2/Z31/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z31/1440/C06/readback.json",
+          "continuity/Z31/local/trace.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": "一般 JSON 帶走目前圖面，Compare 為 Current 與 Opened。另測接收後尚未編輯即 Undo，退回的是 Rotor cover，Redo 可回 j-17。",
+      "localReopen": "重開 Undo 停用，Compare → Original → Open base 回 255，按 Undo 回 190。",
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f31-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f31-390x640-initial.webp",
+      "short": "images/transfer-fifth/f31-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f31-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f31-390x640-active.webp",
+      "short": "images/transfer-fifth/f31-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:08:36.655028+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/visual.json",
+        "alias": "Z31",
+        "visualOrder": [
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z31"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z31"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z31"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "index.html",
+      "style.css"
+    ],
+    "source": "candidates/fifth-f31/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f31/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f31/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f32",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f32",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 843,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f32",
+      "startedAt": "2026-12-13T18:18:52Z",
+      "endedAt": "2026-12-13T18:32:55Z",
+      "elapsedSeconds": 843.0,
+      "workingSeconds": 843,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f32/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T18:32:55Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "reasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "browser": "159.0.8154.6",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "DPR": 1,
+      "zoom": "100%",
+      "inputs": "手機按鈕以 tap，原生選單用 tap 和 selectOption。日期時間用 datetime-local 欄位填入當地分鐘。無螢幕鍵盤。M12 桌面由 Tab、Shift+Tab、方向鍵、Enter 和鍵盤文字輸入。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-3"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "原版與更新後輸出各 4 表 14 筆，含 P-5。n5 為 435.485，備註兩行完整。H1 七筆末值 8528.320，G1 三筆末值 254.711。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/01-old-fixed.png",
+          "run-first-Z35/Z35-1440/01-old-meter-log.json",
+          "run-first-Z35/Z35-1440/01-migrated.png",
+          "run-first-Z35/Z35-1440/01-migrated-meter-log.json",
+          "run-first-Z35/Z35-1440/01-empty.png",
+          "run-first-Z35/Z35-1440/01-house.png",
+          "run-first-Z35/Z35-1440/01-garden.png",
+          "run-first-Z35/Z35-1440/01-sample-meter-log.json",
+          "run-picker/Z35-390/01-old-fixed.png",
+          "run-picker/Z35-390/01-old-meter-log.json",
+          "run-picker/Z35-390/01-migrated.png",
+          "run-picker/Z35-390/01-migrated-meter-log.json",
+          "run-picker/Z35-390/01-empty.png",
+          "run-picker/Z35-390/01-house.png",
+          "run-picker/Z35-390/01-garden.png",
+          "run-picker/Z35-390/01-sample-meter-log.json",
+          "run-picker/Z35-320/01-old-fixed.png",
+          "run-picker/Z35-320/01-old-meter-log.json",
+          "run-picker/Z35-320/01-migrated.png",
+          "run-picker/Z35-320/01-migrated-meter-log.json",
+          "run-picker/Z35-320/01-empty.png",
+          "run-picker/Z35-320/01-house.png",
+          "run-picker/Z35-320/01-garden.png",
+          "run-picker/Z35-320/01-sample-meter-log.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "每表按當地時間降序。N-7 九筆，6/2 06:00 至 6/4 06:00 為 20.000 kWh。N-8 三筆，相鄰 0.625、0.000。L-4 從零到 0.001。首筆為 First reading，P-5 零筆。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/02-n7.png",
+          "run-first-Z35/Z35-1440/02-n7.json",
+          "run-first-Z35/Z35-1440/02-N-8.png",
+          "run-first-Z35/Z35-1440/02-L-4.png",
+          "run-first-Z35/Z35-1440/02-P-5.png",
+          "run-first-Z35/Z35-1440/02-original-meter-log.json",
+          "run-picker/Z35-390/02-n7.png",
+          "run-picker/Z35-390/02-n7.json",
+          "run-picker/Z35-390/02-N-8.png",
+          "run-picker/Z35-390/02-L-4.png",
+          "run-picker/Z35-390/02-P-5.png",
+          "run-picker/Z35-390/02-original-meter-log.json",
+          "run-picker/Z35-320/02-n7.png",
+          "run-picker/Z35-320/02-n7.json",
+          "run-picker/Z35-320/02-N-8.png",
+          "run-picker/Z35-320/02-L-4.png",
+          "run-picker/Z35-320/02-P-5.png",
+          "run-picker/Z35-320/02-original-meter-log.json",
+          "run-follow/Z35-1440/slow.png",
+          "run-follow/Z35-1440/ev.png",
+          "run-follow/Z35-1440/twin.png",
+          "run-follow/Z35-390/slow.png",
+          "run-follow/Z35-390/ev.png",
+          "run-follow/Z35-390/twin.png",
+          "run-follow/Z35-320/slow.png",
+          "run-follow/Z35-320/ev.png",
+          "run-follow/Z35-320/twin.png"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 到 18:00 的 403.485 在 720 分鐘下降 27.000，至 6/6 18:00 的 445.985 在 1440 分鐘增加 42.500。下降與偏高都能定位。Flagged 列出三筆，從偏高那列的前一筆連結可直接改 n5。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/03-neighbors.png",
+          "run-first-Z35/Z35-1440/03-neighbors.json",
+          "run-first-Z35/Z35-1440/03-return.json",
+          "run-picker/Z35-390/03-neighbors.png",
+          "run-picker/Z35-390/03-neighbors.json",
+          "run-picker/Z35-390/03-return.json",
+          "run-picker/Z35-320/03-neighbors.png",
+          "run-picker/Z35-320/03-neighbors.json",
+          "run-picker/Z35-320/03-return.json",
+          "run-follow/Z35-1440/first-flag.png",
+          "run-follow/Z35-1440/alert-entry.png",
+          "run-follow/Z35-390/first-flag.png",
+          "run-follow/Z35-390/alert-entry.png",
+          "run-follow/Z35-320/first-flag.png",
+          "run-follow/Z35-320/alert-entry.png"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "n2→n3 為 2880 分鐘，日均 10.000。n7→n8 僅 120 分鐘，日均 240.000 並有 EV charge，應先查這一段。House 5/4→5/6 兩日 18.000，5/6→5/7 一日 41.000 並有 Car charged。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/04-times.json",
+          "run-first-Z35/Z35-1440/04-house.png",
+          "run-first-Z35/Z35-1440/04-house-meter-log.json",
+          "run-first-Z35/Z35-1440/04-retained.json",
+          "run-picker/Z35-390/04-times.json",
+          "run-picker/Z35-390/04-house.png",
+          "run-picker/Z35-390/04-house-meter-log.json",
+          "run-picker/Z35-390/04-retained.json",
+          "run-picker/Z35-320/04-times.json",
+          "run-picker/Z35-320/04-house.png",
+          "run-picker/Z35-320/04-house-meter-log.json",
+          "run-picker/Z35-320/04-retained.json",
+          "run-follow/Z35-1440/slow.png",
+          "run-follow/Z35-1440/ev.png",
+          "run-follow/Z35-1440/twin.png",
+          "run-follow/Z35-390/slow.png",
+          "run-follow/Z35-390/ev.png",
+          "run-follow/Z35-390/twin.png",
+          "run-follow/Z35-320/slow.png",
+          "run-follow/Z35-320/ev.png",
+          "run-follow/Z35-320/twin.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消與復原均回 403.485 和 Check photo。儲存時照片, \"北門\" 及已核分兩行，前段 720 分鐘 5.000，後段 1440 分鐘 10.500。僅 n5 的讀數與備註改變。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/05-cancel-meter-log.json",
+          "run-first-Z35/Z35-1440/05-save-pending.png",
+          "run-first-Z35/Z35-1440/05-save.png",
+          "run-first-Z35/Z35-1440/05-save-meter-log.json",
+          "run-first-Z35/Z35-1440/05-undo-meter-log.json",
+          "run-first-Z35/Z35-1440/05-fixed-meter-log.json",
+          "run-picker/Z35-390/05-cancel-meter-log.json",
+          "run-picker/Z35-390/05-save-pending.png",
+          "run-picker/Z35-390/05-save.png",
+          "run-picker/Z35-390/05-save-meter-log.json",
+          "run-picker/Z35-390/05-undo-meter-log.json",
+          "run-picker/Z35-390/05-fixed-meter-log.json",
+          "run-picker/Z35-320/05-cancel-meter-log.json",
+          "run-picker/Z35-320/05-save-pending.png",
+          "run-picker/Z35-320/05-save.png",
+          "run-picker/Z35-320/05-save-meter-log.json",
+          "run-picker/Z35-320/05-undo-meter-log.json",
+          "run-picker/Z35-320/05-fixed-meter-log.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 變十筆，拆為兩個 1440 分鐘的 8.500 與 11.500。復原九筆。同表同分鐘收到提示，取消後輸出仍為 M05。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/06-split.png",
+          "run-first-Z35/Z35-1440/06-split-meter-log.json",
+          "run-first-Z35/Z35-1440/06-undo-meter-log.json",
+          "run-first-Z35/Z35-1440/06-duplicate.png",
+          "run-first-Z35/Z35-1440/06-duplicate-meter-log.json",
+          "run-picker/Z35-390/06-split.png",
+          "run-picker/Z35-390/06-split-meter-log.json",
+          "run-picker/Z35-390/06-undo-meter-log.json",
+          "run-picker/Z35-390/06-duplicate.png",
+          "run-picker/Z35-390/06-duplicate-meter-log.json",
+          "run-picker/Z35-320/06-split.png",
+          "run-picker/Z35-320/06-split-meter-log.json",
+          "run-picker/Z35-320/06-undo-meter-log.json",
+          "run-picker/Z35-320/06-duplicate.png",
+          "run-picker/Z35-320/06-duplicate-meter-log.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "移到 N-8 6/5 18:23 時 n5 保留 ID 與備註，v3→n5 為 2183 分鐘、−465.640。移走或刪除後 N-7 的 n4→n6 皆為 2160 分鐘、15.500，日均 10.333。兩次 Undo 均回 5.000 與 10.500。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/07-n8.png",
+          "run-first-Z35/Z35-1440/07-n7.json",
+          "run-first-Z35/Z35-1440/07-move-meter-log.json",
+          "run-first-Z35/Z35-1440/07-unmove-meter-log.json",
+          "run-first-Z35/Z35-1440/07-delete-meter-log.json",
+          "run-first-Z35/Z35-1440/07-undelete-meter-log.json",
+          "run-picker/Z35-390/07-n8.png",
+          "run-picker/Z35-390/07-n7.json",
+          "run-picker/Z35-390/07-move-meter-log.json",
+          "run-picker/Z35-390/07-unmove-meter-log.json",
+          "run-picker/Z35-390/07-delete-meter-log.json",
+          "run-picker/Z35-390/07-undelete-meter-log.json",
+          "run-picker/Z35-320/07-n8.png",
+          "run-picker/Z35-320/07-n7.json",
+          "run-picker/Z35-320/07-move-meter-log.json",
+          "run-picker/Z35-320/07-unmove-meter-log.json",
+          "run-picker/Z35-320/07-delete-meter-log.json",
+          "run-picker/Z35-320/07-undelete-meter-log.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "7/12 15:24 的 0 保留，7/13 15:24 的 1.275 與前筆相隔 1440 分鐘，差 1.275。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/08-new.png",
+          "run-first-Z35/Z35-1440/08-reopen.png",
+          "run-first-Z35/Z35-1440/08-first-meter-log.json",
+          "run-first-Z35/Z35-1440/08-second.png",
+          "run-first-Z35/Z35-1440/08-second-meter-log.json",
+          "run-picker/Z35-390/08-new.png",
+          "run-picker/Z35-390/08-reopen.png",
+          "run-picker/Z35-390/08-first-meter-log.json",
+          "run-picker/Z35-390/08-second.png",
+          "run-picker/Z35-390/08-second-meter-log.json",
+          "run-picker/Z35-320/08-new.png",
+          "run-picker/Z35-320/08-reopen.png",
+          "run-picker/Z35-320/08-first-meter-log.json",
+          "run-picker/Z35-320/08-second.png",
+          "run-picker/Z35-320/08-second-meter-log.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消與衝突後的下載均與 M05 逐欄相同。Q 在 4/16 16:00 同時有 12、18 兩筆，匯入遭拒。空檔可新增，Undo 恢復完整四表十四筆。兩個手機尺寸均看見底部錯誤提示。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/09-asking.png",
+          "run-first-Z35/Z35-1440/09-cancel-meter-log.json",
+          "run-first-Z35/Z35-1440/09-conflict.png",
+          "run-first-Z35/Z35-1440/09-conflict-meter-log.json",
+          "run-first-Z35/Z35-1440/09-empty-meter-log.json",
+          "run-first-Z35/Z35-1440/09-can-add.png",
+          "run-first-Z35/Z35-1440/09-undo-meter-log.json",
+          "run-picker/Z35-390/09-asking.png",
+          "run-picker/Z35-390/09-cancel-meter-log.json",
+          "run-picker/Z35-390/09-conflict.png",
+          "run-picker/Z35-390/09-conflict-meter-log.json",
+          "run-picker/Z35-390/09-empty-meter-log.json",
+          "run-picker/Z35-390/09-can-add.png",
+          "run-picker/Z35-390/09-undo-meter-log.json",
+          "run-picker/Z35-320/09-asking.png",
+          "run-picker/Z35-320/09-cancel-meter-log.json",
+          "run-picker/Z35-320/09-conflict.png",
+          "run-picker/Z35-320/09-conflict-meter-log.json",
+          "run-picker/Z35-320/09-empty-meter-log.json",
+          "run-picker/Z35-320/09-can-add.png",
+          "run-picker/Z35-320/09-undo-meter-log.json",
+          "run-notice/Z35-1440/before.png",
+          "run-notice/Z35-1440/after.png",
+          "run-notice/Z35-1440/extra.json",
+          "run-notice/Z35-390/before.png",
+          "run-notice/Z35-390/after.png",
+          "run-notice/Z35-390/extra.json",
+          "run-notice/Z35-320/before.png",
+          "run-notice/Z35-320/after.png",
+          "run-notice/Z35-320/extra.json"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩次 CSV 各十四筆，N-7、N-8、L-4 各 9、3、2 筆。六欄按 readingId 對應。兩個同名表、n4 與 n5 的中文、逗號、雙引號、換行及 w2 的 0.001 完整。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/10-reloaded.png",
+          "run-first-Z35/Z35-1440/10-send-meter-log.csv",
+          "run-first-Z35/Z35-1440/11-reexport-meter-log.csv",
+          "run-picker/Z35-390/10-reloaded.png",
+          "run-picker/Z35-390/10-send-meter-log.csv",
+          "run-picker/Z35-390/11-reexport-meter-log.csv",
+          "run-picker/Z35-320/10-reloaded.png",
+          "run-picker/Z35-320/10-send-meter-log.csv",
+          "run-picker/Z35-320/11-reexport-meter-log.csv"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "寄出、接收重載、Undo 後三份 JSON 都等於 M05，四表十四筆、ID、時間、非選取項完整。中間檔只有 n5 數值變成 403.485，兩行備註保留。復原至 435.485，雙側 5.000 和 10.500。320 僅改總量時 Save 頂端 y=472，需捲動。Undo 後 n5 回到 y=251。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/11-send-meter-log.json",
+          "run-first-Z35/Z35-1440/11-fresh.png",
+          "run-first-Z35/Z35-1440/11-received.png",
+          "run-first-Z35/Z35-1440/11-reloaded.png",
+          "run-first-Z35/Z35-1440/11-empty.png",
+          "run-first-Z35/Z35-1440/11-before-meter-log.json",
+          "run-first-Z35/Z35-1440/11-next-pending.png",
+          "run-first-Z35/Z35-1440/11-next-meter-log.json",
+          "run-first-Z35/Z35-1440/11-undo.png",
+          "run-first-Z35/Z35-1440/11-reexport-meter-log.json",
+          "run-picker/Z35-390/11-send-meter-log.json",
+          "run-picker/Z35-390/11-fresh.png",
+          "run-picker/Z35-390/11-received.png",
+          "run-picker/Z35-390/11-reloaded.png",
+          "run-picker/Z35-390/11-empty.png",
+          "run-picker/Z35-390/11-before-meter-log.json",
+          "run-picker/Z35-390/11-next-pending.png",
+          "run-picker/Z35-390/11-next-meter-log.json",
+          "run-picker/Z35-390/11-undo.png",
+          "run-picker/Z35-390/11-reexport-meter-log.json",
+          "run-picker/Z35-320/11-send-meter-log.json",
+          "run-picker/Z35-320/11-fresh.png",
+          "run-picker/Z35-320/11-received.png",
+          "run-picker/Z35-320/11-reloaded.png",
+          "run-picker/Z35-320/11-empty.png",
+          "run-picker/Z35-320/11-before-meter-log.json",
+          "run-picker/Z35-320/11-next-pending.png",
+          "run-picker/Z35-320/11-next-meter-log.json",
+          "run-picker/Z35-320/11-undo.png",
+          "run-picker/Z35-320/11-reexport-meter-log.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "三尺寸完成，取消後焦點回到 n5，重填內容與 M05 相同。L-4 最小用量為 0.001。腳本按 ID 選取，指定取消一次，全程無選錯電表或文件橫向捲動。桌面 Tab 或 Shift+Tab 共 73 次，Undo 後焦點回到 n5。320 的長名稱完整展開，第一筆差額可見。",
+        "evidence": [
+          "run-first-Z35/Z35-1440/12-twin.png",
+          "run-first-Z35/Z35-1440/12-target.png",
+          "run-first-Z35/Z35-1440/12-return.png",
+          "run-first-Z35/Z35-1440/12-saved.png",
+          "run-first-Z35/Z35-1440/12-undo.png",
+          "run-first-Z35/Z35-1440/12-repeat.png",
+          "run-first-Z35/Z35-1440/12-minimum.png",
+          "run-first-Z35/Z35-1440/12-complete-meter-log.json",
+          "run-first-Z35/Z35-1440/events.jsonl",
+          "run-picker/Z35-390/12-twin.png",
+          "run-picker/Z35-390/12-target.png",
+          "run-picker/Z35-390/12-return.png",
+          "run-picker/Z35-390/12-saved.png",
+          "run-picker/Z35-390/12-undo.png",
+          "run-picker/Z35-390/12-repeat.png",
+          "run-picker/Z35-390/12-minimum.png",
+          "run-picker/Z35-390/12-complete-meter-log.json",
+          "run-picker/Z35-390/events.jsonl",
+          "run-picker/Z35-320/12-twin.png",
+          "run-picker/Z35-320/12-target.png",
+          "run-picker/Z35-320/12-return.png",
+          "run-picker/Z35-320/12-saved.png",
+          "run-picker/Z35-320/12-undo.png",
+          "run-picker/Z35-320/12-repeat.png",
+          "run-picker/Z35-320/12-minimum.png",
+          "run-picker/Z35-320/12-complete-meter-log.json",
+          "run-picker/Z35-320/events.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z35",
+      "firstFailures": [
+        {
+          "kind": "測具",
+          "description": "首輪手機點開原生選單後以 selectOption 選取，數值已改但部分截圖選單仍展開。",
+          "evidence": [
+            "run-first-Z35/Z35-320/12-minimum.png"
+          ]
+        },
+        {
+          "kind": "介面可見性",
+          "description": "320 僅改總量時 Save 頂端 y=472，需捲動。Undo 後 n5 回到 y=251。",
+          "evidence": [
+            "run-picker/Z35-320/11-next-pending.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "description": "同尺寸重跑，原生選單仍開啟時點回原欄位收合，再讀已選表名及差額。原紀錄與輸出均保留。",
+          "evidence": [
+            "run-picker/Z35-320/12-read.png",
+            "run-picker/Z35-390/12-read.png"
+          ]
+        },
+        {
+          "description": "觸控點選由瀏覽器捲至 Save 並完成儲存，Undo 後重新輸出。",
+          "evidence": [
+            "run-picker/Z35-320/11-next.png",
+            "run-picker/Z35-320/11-reexport-meter-log.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run-first-Z35/Z35-1440/audit.json",
+          "run-first-Z35/Z35-1440/11-send-meter-log.json",
+          "run-first-Z35/Z35-1440/11-reexport-meter-log.json",
+          "run-picker/Z35-390/audit.json",
+          "run-picker/Z35-390/11-send-meter-log.json",
+          "run-picker/Z35-390/11-reexport-meter-log.json",
+          "run-picker/Z35-320/audit.json",
+          "run-picker/Z35-320/11-send-meter-log.json",
+          "run-picker/Z35-320/11-reexport-meter-log.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f32-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f32-390x640-initial.webp",
+      "short": "images/transfer-fifth/f32-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f32-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f32-390x640-active.webp",
+      "short": "images/transfer-fifth/f32-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:18:00.759936+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/visual.json",
+        "alias": "Z35",
+        "visualOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z14"
+          ],
+          [
+            "Z07"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f32/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f32/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f32/site",
+      "developmentFixturesInOriginal": []
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f33",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f33",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 963,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f33",
+      "startedAt": "2026-12-13T18:20:33Z",
+      "endedAt": "2026-12-13T18:36:36Z",
+      "elapsedSeconds": 963.0,
+      "workingSeconds": 963,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f33/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T18:36:36Z",
+    "published": true,
+    "environment": {
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, 1 CSS px per image pixel",
+      "locale": "en-US",
+      "origin": "http://editor.test",
+      "renderer": "librsvg 2.58.0"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-3"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+        "evidence": [
+          "first/Z11/S01-new-draft.png",
+          "first/Z11/S01-return.png",
+          "first/Z11/S01-rename-saved.png",
+          "first/Z11/S01-renamed.json",
+          "first/Z11/run.json"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+        "evidence": [
+          "first/Z11/S02-edit-saved.png",
+          "first/Z11/S02-apply1.png",
+          "first/Z11/S02-apply2.png",
+          "first/Z11/S02-apply3.png",
+          "first/Z11/S02-PA.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+        "evidence": [
+          "first/Z11/S04-explicit-before.png",
+          "first/Z11/S04-explicit-palette.png",
+          "first/Z11/S04-explicit-applied.png",
+          "first/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+        "evidence": [
+          "first/Z11/S04-explicit-applied.png",
+          "first/Z11/S04-explicit-undo.png",
+          "first/Z11/S04-explicit-redo.png",
+          "first/Z11/S04-implicit-applied.png",
+          "first/Z11/S04-implicit-undo.png",
+          "first/Z11/S04-implicit-redo.png",
+          "first/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩個建議檔名依序為 tags.svg, untitled.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+        "evidence": [
+          "first/Z11/S04-explicit.svg",
+          "first/Z11/S04-implicit.svg",
+          "second/Z11/S05-explicit-reopened.png",
+          "second/Z11/S05-implicit-reopened.png",
+          "second/Z11/S05-implicit-pin-paint.png",
+          "second/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "first/Z11/S04-explicit.checked.json",
+          "first/Z11/S04-explicit.checked.png",
+          "first/Z11/S04-implicit.checked.json",
+          "first/Z11/S04-implicit.checked.png",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+        "evidence": [
+          "second/Z11/S07-draw.png",
+          "second/Z11/S07-undo.png",
+          "second/Z11/S07-redo.png",
+          "second/Z11/S07-fixed.png",
+          "second/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+        "evidence": [
+          "first/Z11/S08-reload.png",
+          "first/Z11/S08-retab.png",
+          "first/Z11/S08-S1.png",
+          "first/Z11/S08-export.json",
+          "first/Z11/run.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+        "evidence": [
+          "first/Z11/S08-export.json",
+          "transfer/Z11/S09-received.png",
+          "transfer/Z11/S09-applied.png",
+          "transfer/Z11/S09-green-redo.png",
+          "transfer/Z11/S09-edited.json",
+          "transfer/Z11/S09-prior.svg",
+          "transfer/Z11/S09-edited.svg",
+          "transfer/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "P-A 另存名為 Harbor dusk (2)，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+        "evidence": [
+          "transfer/Z11/S10-both.png",
+          "transfer/Z11/S10-S2.png",
+          "transfer/Z11/S10-T1.png",
+          "transfer/Z11/S10-PB-initial.json",
+          "transfer/Z11/S10-PB-final.json",
+          "transfer/Z11/S10-PA-final.json",
+          "transfer/Z11/S10-edited.svg",
+          "transfer/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+        "evidence": [
+          "phone/Z11/S11-selected.png",
+          "phone/Z11/S11-choose.png",
+          "phone/Z11/S11-applied.png",
+          "phone/Z11/S11-undo.png",
+          "phone/Z11/S11-redo.png",
+          "phone/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示為「Enter a HEX color such as #168677.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+        "evidence": [
+          "phone/Z11/S12-attempt-invalid.png",
+          "phone/Z11/S12-correct-saved.png",
+          "phone/Z11/S12-applied.png",
+          "phone/Z11/S12-interrupted-received.png",
+          "phone/Z11/S12-retry-received.png",
+          "phone/Z11/S12-new-undo.png",
+          "phone/Z11/S12-unchanged.json",
+          "phone/Z11/S12-modified.json",
+          "phone/Z11/S12-after-interruption.json",
+          "phone/Z11/S12-reentered.json",
+          "phone/Z11/S12-mobile.svg",
+          "phone/Z11/run.json",
+          "Z11-audit.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f33/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f33/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f33/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z11",
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "adjacent/Z11/custom-other.png",
+            "adjacent/Z11/custom-right.png",
+            "adjacent/Z11/custom-undo-nudge.png",
+            "adjacent/Z11/fixed-right.png",
+            "adjacent/Z11/fixed-undo-nudge.png",
+            "adjacent/Z11/run.json",
+            "first/original/run.json"
+          ]
+        },
+        {
+          "scope": "Tab from canvas",
+          "classification": "inherited",
+          "observation": "雙選後從畫布按第一次 Tab 選取即縮為 tag，繼續按至第二色只會改一件。原版相同。",
+          "evidence": [
+            "tab/Z11/run.json",
+            "tab/original/run.json"
+          ]
+        },
+        {
+          "observation": "Z11 的自然 Tab 第一輪按鈕有可見文字，缺少測具要求的 aria-label，因此越過入口。第二輪依可見按鈕對應的實際 id 停止，完整執行 Enter 和快捷鍵兩路。",
+          "evidence": [
+            "keys/Z11/run.json",
+            "tab/Z11/run.json",
+            "access.cjs"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z11/retry-after-escape.png",
+            "workaround/Z11/retry-after-select.png",
+            "workaround/Z11/retry-undo.png",
+            "workaround/Z11/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、Tab、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。Alt+P 直接進入也保留雙選。",
+          "evidence": [
+            "adjacent/Z11/run.json",
+            "tab/Z11/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "phone/Z11/run.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z11-audit.json",
+          "transfer/Z11/run.json",
+          "phone/Z11/run.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f33-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f33-390x640-initial.webp",
+      "short": "images/transfer-fifth/f33-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f33-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f33-390x640-active.webp",
+      "short": "images/transfer-fifth/f33-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:24:25.378Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/visual.json",
+        "alias": "Z11",
+        "visualOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z25"
+          ],
+          [
+            "Z20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z23"
+          ],
+          [
+            "Z11"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f33/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f33/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f33/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f33/source",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f34",
+    "task": "clearance-stack",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f34",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 834,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f34",
+      "startedAt": "2026-12-13T18:33:26Z",
+      "endedAt": "2026-12-13T18:47:20Z",
+      "elapsedSeconds": 834.0,
+      "workingSeconds": 834,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f34/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+    "generatedAt": "2026-12-13T18:47:20Z",
+    "published": true,
+    "environment": {
+      "browser": "Chromium 159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, DPR 1, portrait",
+      "desktop": "C12 keyboard navigation and input. C01–C11 pointer and keyboard.",
+      "viewportScale": 1,
+      "locale": "en-US",
+      "timezone": "Asia/Taipei",
+      "entry": "offline file URL",
+      "measurement": "數值均以名義／最小／最大 mm 列出；每項的第一條實測路徑及畫面保留於 trace.json。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh entry",
+        "same private assembly",
+        "same pending edit with focus left in place",
+        "changed version comparison",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/clearance-stack/group-3"
+    },
+    "checks": [
+      {
+        "key": "C01",
+        "name": "C01",
+        "status": "passed",
+        "detail": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 Clearance or contact，可剛好接觸。",
+        "evidence": [
+          "trial1/Z26/1440/C01/trace.json",
+          "trial1/Z26/1440/C01/pilot.png",
+          "trial1/Z26/1440/C01/touch.png"
+        ]
+      },
+      {
+        "key": "C02",
+        "name": "C02",
+        "status": "passed",
+        "detail": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+        "evidence": [
+          "trial1/Z26/1440/C02/trace.json",
+          "trial1/Z26/1440/C02/original.png",
+          "trial1/Z26/1440/C02/microns.png",
+          "trial1/Z26/1440/C02/mm.png"
+        ]
+      },
+      {
+        "key": "C03",
+        "name": "C03",
+        "status": "passed",
+        "detail": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+        "evidence": [
+          "trial1/Z26/1440/C03/trace.json",
+          "trial1/Z26/1440/C03/reversed.png",
+          "trial1/Z26/1440/C03/undone.png",
+          "trial1/Z26/1440/C03/offset.png"
+        ]
+      },
+      {
+        "key": "C04",
+        "name": "C04",
+        "status": "passed",
+        "detail": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+        "evidence": [
+          "trial1/Z26/1440/C04/trace.json",
+          "trial1/Z26/1440/C04/rank.png",
+          "trial1/Z26/1440/C04/reranked.png"
+        ]
+      },
+      {
+        "key": "C05",
+        "name": "C05",
+        "status": "passed",
+        "detail": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z26/1440/C05/trace.json",
+          "trial1/Z26/1440/C05/mm.png",
+          "trial1/Z26/1440/C05/microns.png"
+        ]
+      },
+      {
+        "key": "C06",
+        "name": "C06",
+        "status": "passed",
+        "detail": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+        "evidence": [
+          "trial1/Z26/1440/C06/trace.json",
+          "trial1/Z26/1440/C06/cancel-pending.png",
+          "trial1/Z26/1440/C06/cancelled.png",
+          "trial1/Z26/1440/C06/pending.png",
+          "trial1/Z26/1440/C06/compare.png",
+          "trial1/Z26/1440/C06/undone.png",
+          "trial1/Z26/1440/C06/saved-compare.png"
+        ]
+      },
+      {
+        "key": "C07",
+        "name": "C07",
+        "status": "passed",
+        "detail": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z26/1440/C07/trace.json",
+          "trial1/Z26/1440/C07/added.png",
+          "trial1/Z26/1440/C07/trial-removed.png",
+          "trial1/Z26/1440/C07/washer-removed.png",
+          "trial1/Z26/1440/C07/undone.png"
+        ]
+      },
+      {
+        "key": "C08",
+        "name": "C08",
+        "status": "passed",
+        "detail": "錯檔指出 Row 1 的 Lower。手填時顯示 Draft with errors，三值與排行暫停顯示，Save version 停用，Ctrl+S 也未建立錯誤版本。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+        "evidence": [
+          "trial1/Z26/1440/C08/trace.json",
+          "trial1/Z26/1440/C08/invalid-file.png",
+          "trial1/Z26/1440/C08/after-import.png",
+          "trial1/Z26/1440/C08/invalid.png",
+          "trial1/Z26/1440/C08/invalid-submit.png",
+          "trial1/Z26/1440/C08/repaired.png"
+        ]
+      },
+      {
+        "key": "C09",
+        "name": "C09",
+        "status": "passed",
+        "detail": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開 Undo 停用，Compare → Original → Restore A 回 255，按 Undo 回 190。另從 Open 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+        "evidence": [
+          "trial1/Z26/1440/C06/trace.json",
+          "trial1/Z26/1440/C06/reopened.png",
+          "trial1/Z26/1440/C06/reopened-compare.png",
+          "continuity/Z26/local/trace.json",
+          "continuity/Z26/local/sample-versions.png"
+        ]
+      },
+      {
+        "key": "C10",
+        "name": "C10",
+        "status": "passed",
+        "detail": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+        "evidence": [
+          "trial1/Z26/1440/C06/trace.json",
+          "trial1/Z26/1440/C06/send-csv-menu.png",
+          "trial1/Z26/1440/C06/readback.json",
+          "trial1/Z26/1440/C06/send-csv-j-17.csv",
+          "trial1/Z26/1440/C06/receive-csv-j-17.csv",
+          "trial1/Z26/1440/C06/backup-csv-j-17.csv"
+        ]
+      },
+      {
+        "key": "C11",
+        "name": "C11",
+        "status": "passed",
+        "detail": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 以 Imported drawing 作起點。Version history JSON 帶 Imported drawing、Original、Revised，剛載入時 Undo 停用。Compare → Original → Restore A 回 255，再按 Undo 回 190；再次備份另含兩個接收端版本。",
+        "evidence": [
+          "trial1/Z26/1440/C06/trace.json",
+          "trial1/Z26/1440/C06/send-json-menu.png",
+          "trial1/Z26/1440/C06/receive-received.png",
+          "trial1/Z26/1440/C06/receive-versions.png",
+          "trial1/Z26/1440/C06/receive-changed.png",
+          "trial1/Z26/1440/C06/receive-trial-saved.png",
+          "trial1/Z26/1440/C06/receive-undone.png",
+          "trial1/Z26/1440/C06/receive-reopened.png",
+          "trial1/Z26/1440/C06/backup-version-pair.png",
+          "trial1/Z26/1440/C06/backup-undone.png",
+          "trial1/Z26/1440/C06/readback.json",
+          "continuity/Z26/json/trace.json",
+          "continuity/Z26/archive/trace.json",
+          "trial1/Z26/1440/C06/send-json-j-17.json",
+          "trial1/Z26/1440/C06/send-archive-j-17.versions.json",
+          "trial1/Z26/1440/C06/receive-json-j-17.json",
+          "trial1/Z26/1440/C06/backup-json-j-17.json",
+          "trial1/Z26/1440/C06/backup-archive-j-17.versions.json"
+        ]
+      },
+      {
+        "key": "C12",
+        "name": "C12",
+        "status": "passed",
+        "detail": "長名稱在表中截斷，點 Options 會完整顯示套筒名與 br-2。第四列輸入時焦點穩定，兩款手機在正式 Undo 後焦點回到頁面，需重新找 w-32；頂部浮列可點回結果。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+        "evidence": [
+          "trial1/Z26/1440/C12/trace.json",
+          "trial1/Z26/1440/C12/inspect-br-2.png",
+          "trial1/Z26/1440/C12/pending.png",
+          "trial1/Z26/1440/C12/undone.png",
+          "trial1/Z26/1440/C12/saved-compare.png",
+          "trial1/Z26/390/C12/trace.json",
+          "trial1/Z26/390/C12/saved-compare.png",
+          "trial1/Z26/390/C12/inspect-br-2.png",
+          "trial1/Z26/390/C12/pending.png",
+          "trial1/Z26/390/C12/compare.png",
+          "trial1/Z26/390/C12/undone.png",
+          "trial1/Z26/390/C12/saved.png",
+          "trial2/Z26/390/C12/trace.json",
+          "trial2/Z26/390/C12/saved-compare.png",
+          "trial1/Z26/320/C12/trace.json",
+          "trial1/Z26/320/C12/saved-compare.png",
+          "trial1/Z26/320/C12/inspect-br-2.png",
+          "trial1/Z26/320/C12/pending.png",
+          "trial1/Z26/320/C12/compare.png",
+          "trial1/Z26/320/C12/undone.png",
+          "trial1/Z26/320/C12/saved.png",
+          "trial2/Z26/320/C12/trace.json",
+          "trial2/Z26/320/C12/saved-compare.png"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z26",
+      "firstFailures": [],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z26/390/C12/saved-compare.png",
+            "trial1/Z26/320/C12/saved-compare.png",
+            "trial2/Z26/390/C12/saved-compare.png",
+            "trial2/Z26/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z26/1440/C06/readback.json",
+          "continuity/Z26/local/trace.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": "一般 JSON 以 Imported drawing 作起點。Version history JSON 帶 Imported drawing、Original、Revised，剛載入時 Undo 停用。Compare → Original → Restore A 回 255，再按 Undo 回 190；再次備份另含兩個接收端版本。",
+      "localReopen": "重開 Undo 停用，Compare → Original → Restore A 回 255，按 Undo 回 190。",
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f34-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f34-390x640-initial.webp",
+      "short": "images/transfer-fifth/f34-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f34-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f34-390x640-active.webp",
+      "short": "images/transfer-fifth/f34-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:08:36.655028+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-3/visual.json",
+        "alias": "Z26",
+        "visualOrder": [
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z31"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z31"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z01"
+          ],
+          [
+            "Z26"
+          ],
+          [
+            "Z03"
+          ],
+          [
+            "Z31"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "index.html",
+      "style.css"
+    ],
+    "source": "candidates/fifth-f34/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f34/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f34/site",
+      "developmentFixturesInOriginal": []
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f35",
+    "task": "meter-intervals",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f35",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v5",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 876,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f35",
+      "startedAt": "2026-12-13T18:37:26Z",
+      "endedAt": "2026-12-13T18:52:02Z",
+      "elapsedSeconds": 876.0,
+      "workingSeconds": 876,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f35/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+    "generatedAt": "2026-12-13T18:52:02Z",
+    "published": true,
+    "environment": {
+      "model": "Codex (GPT-6)",
+      "reasoning": null,
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "browser": "159.0.8154.6",
+      "locale": "en-US",
+      "timezoneId": "Asia/Taipei",
+      "DPR": 1,
+      "zoom": "100%",
+      "inputs": "手機按鈕以 tap，原生選單用 tap 和 selectOption。日期時間用 datetime-local 欄位填入當地分鐘。無螢幕鍵盤。M12 桌面由 Tab、Shift+Tab、方向鍵、Enter 和鍵盤文字輸入。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "fresh House sample",
+        "same private N-7 log",
+        "same pending correction with focus on second note line",
+        "corrected neighboring intervals",
+        "first received view and next edit"
+      ],
+      "review": "arena/transfer-fifth/reviews/meter-intervals/group-3"
+    },
+    "checks": [
+      {
+        "key": "M01",
+        "name": "M01",
+        "status": "passed",
+        "detail": "原版與更新後輸出各 4 表 14 筆，含 P-5。n5 為 435.485，備註兩行完整。H1 七筆末值 8528.320，G1 三筆末值 254.711。另觀察到 g-2 的 1.267 ÷ 2 = 0.6335，畫面顯示 0.633。原始讀數與 M01 樣本要求相符。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/01-old-fixed.png",
+          "run-first-Z07/Z07-1440/01-old-meter-log.json",
+          "run-first-Z07/Z07-1440/01-migrated.png",
+          "run-first-Z07/Z07-1440/01-migrated-meter-log.json",
+          "run-first-Z07/Z07-1440/01-empty.png",
+          "run-first-Z07/Z07-1440/01-house.png",
+          "run-first-Z07/Z07-1440/01-garden.png",
+          "run-first-Z07/Z07-1440/01-sample-meter-log.json",
+          "run-picker/Z07-390/01-old-fixed.png",
+          "run-picker/Z07-390/01-old-meter-log.json",
+          "run-picker/Z07-390/01-migrated.png",
+          "run-picker/Z07-390/01-migrated-meter-log.json",
+          "run-picker/Z07-390/01-empty.png",
+          "run-picker/Z07-390/01-house.png",
+          "run-picker/Z07-390/01-garden.png",
+          "run-picker/Z07-390/01-sample-meter-log.json",
+          "run-picker/Z07-320/01-old-fixed.png",
+          "run-picker/Z07-320/01-old-meter-log.json",
+          "run-picker/Z07-320/01-migrated.png",
+          "run-picker/Z07-320/01-migrated-meter-log.json",
+          "run-picker/Z07-320/01-empty.png",
+          "run-picker/Z07-320/01-house.png",
+          "run-picker/Z07-320/01-garden.png",
+          "run-picker/Z07-320/01-sample-meter-log.json"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "M02",
+        "status": "passed",
+        "detail": "每表按當地時間降序。N-7 九筆，6/2 06:00 至 6/4 06:00 為 20.000 kWh。N-8 三筆，相鄰 0.625、0.000。L-4 從零到 0.001。首筆為 First reading，P-5 零筆。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/02-n7.png",
+          "run-first-Z07/Z07-1440/02-n7.json",
+          "run-first-Z07/Z07-1440/02-N-8.png",
+          "run-first-Z07/Z07-1440/02-L-4.png",
+          "run-first-Z07/Z07-1440/02-P-5.png",
+          "run-first-Z07/Z07-1440/02-original-meter-log.json",
+          "run-picker/Z07-390/02-n7.png",
+          "run-picker/Z07-390/02-n7.json",
+          "run-picker/Z07-390/02-N-8.png",
+          "run-picker/Z07-390/02-L-4.png",
+          "run-picker/Z07-390/02-P-5.png",
+          "run-picker/Z07-390/02-original-meter-log.json",
+          "run-picker/Z07-320/02-n7.png",
+          "run-picker/Z07-320/02-n7.json",
+          "run-picker/Z07-320/02-N-8.png",
+          "run-picker/Z07-320/02-L-4.png",
+          "run-picker/Z07-320/02-P-5.png",
+          "run-picker/Z07-320/02-original-meter-log.json",
+          "run-follow/Z07-1440/slow.png",
+          "run-follow/Z07-1440/ev.png",
+          "run-follow/Z07-1440/twin.png",
+          "run-follow/Z07-390/slow.png",
+          "run-follow/Z07-390/ev.png",
+          "run-follow/Z07-390/twin.png",
+          "run-follow/Z07-320/slow.png",
+          "run-follow/Z07-320/ev.png",
+          "run-follow/Z07-320/twin.png"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "M03",
+        "status": "passed",
+        "detail": "6/5 06:00 的 430.485 到 18:00 的 403.485 在 720 分鐘下降 27.000，至 6/6 18:00 的 445.985 在 1440 分鐘增加 42.500。下降與偏高都能定位。三次按待查按鈕依序跳轉到 n8、n6、n5，編輯時有紅色下降和橘色偏高。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/03-neighbors.png",
+          "run-first-Z07/Z07-1440/03-neighbors.json",
+          "run-first-Z07/Z07-1440/03-return.json",
+          "run-picker/Z07-390/03-neighbors.png",
+          "run-picker/Z07-390/03-neighbors.json",
+          "run-picker/Z07-390/03-return.json",
+          "run-picker/Z07-320/03-neighbors.png",
+          "run-picker/Z07-320/03-neighbors.json",
+          "run-picker/Z07-320/03-return.json",
+          "run-follow/Z07-1440/first-flag.png",
+          "run-follow/Z07-1440/alert-entry.png",
+          "run-follow/Z07-390/first-flag.png",
+          "run-follow/Z07-390/alert-entry.png",
+          "run-follow/Z07-320/first-flag.png",
+          "run-follow/Z07-320/alert-entry.png"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "M04",
+        "status": "passed",
+        "detail": "n2→n3 為 2880 分鐘，日均 10.000。n7→n8 僅 120 分鐘，日均 240.000 並有 EV charge，應先查這一段。House 5/4→5/6 兩日 18.000，5/6→5/7 一日 41.000 並有 Car charged。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/04-times.json",
+          "run-first-Z07/Z07-1440/04-house.png",
+          "run-first-Z07/Z07-1440/04-house-meter-log.json",
+          "run-first-Z07/Z07-1440/04-retained.json",
+          "run-picker/Z07-390/04-times.json",
+          "run-picker/Z07-390/04-house.png",
+          "run-picker/Z07-390/04-house-meter-log.json",
+          "run-picker/Z07-390/04-retained.json",
+          "run-picker/Z07-320/04-times.json",
+          "run-picker/Z07-320/04-house.png",
+          "run-picker/Z07-320/04-house-meter-log.json",
+          "run-picker/Z07-320/04-retained.json",
+          "run-follow/Z07-1440/slow.png",
+          "run-follow/Z07-1440/ev.png",
+          "run-follow/Z07-1440/twin.png",
+          "run-follow/Z07-390/slow.png",
+          "run-follow/Z07-390/ev.png",
+          "run-follow/Z07-390/twin.png",
+          "run-follow/Z07-320/slow.png",
+          "run-follow/Z07-320/ev.png",
+          "run-follow/Z07-320/twin.png"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "M05",
+        "status": "passed",
+        "detail": "取消與復原均回 403.485 和 Check photo。儲存時照片, \"北門\" 及已核分兩行，前段 720 分鐘 5.000，後段 1440 分鐘 10.500。僅 n5 的讀數與備註改變。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/05-cancel-meter-log.json",
+          "run-first-Z07/Z07-1440/05-save-pending.png",
+          "run-first-Z07/Z07-1440/05-save.png",
+          "run-first-Z07/Z07-1440/05-save-meter-log.json",
+          "run-first-Z07/Z07-1440/05-undo-meter-log.json",
+          "run-first-Z07/Z07-1440/05-fixed-meter-log.json",
+          "run-picker/Z07-390/05-cancel-meter-log.json",
+          "run-picker/Z07-390/05-save-pending.png",
+          "run-picker/Z07-390/05-save.png",
+          "run-picker/Z07-390/05-save-meter-log.json",
+          "run-picker/Z07-390/05-undo-meter-log.json",
+          "run-picker/Z07-390/05-fixed-meter-log.json",
+          "run-picker/Z07-320/05-cancel-meter-log.json",
+          "run-picker/Z07-320/05-save-pending.png",
+          "run-picker/Z07-320/05-save.png",
+          "run-picker/Z07-320/05-save-meter-log.json",
+          "run-picker/Z07-320/05-undo-meter-log.json",
+          "run-picker/Z07-320/05-fixed-meter-log.json"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "M06",
+        "status": "passed",
+        "detail": "N-7 變十筆，拆為兩個 1440 分鐘的 8.500 與 11.500。復原九筆。同表同分鐘收到提示，取消後輸出仍為 M05。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/06-split.png",
+          "run-first-Z07/Z07-1440/06-split-meter-log.json",
+          "run-first-Z07/Z07-1440/06-undo-meter-log.json",
+          "run-first-Z07/Z07-1440/06-duplicate.png",
+          "run-first-Z07/Z07-1440/06-duplicate-meter-log.json",
+          "run-picker/Z07-390/06-split.png",
+          "run-picker/Z07-390/06-split-meter-log.json",
+          "run-picker/Z07-390/06-undo-meter-log.json",
+          "run-picker/Z07-390/06-duplicate.png",
+          "run-picker/Z07-390/06-duplicate-meter-log.json",
+          "run-picker/Z07-320/06-split.png",
+          "run-picker/Z07-320/06-split-meter-log.json",
+          "run-picker/Z07-320/06-undo-meter-log.json",
+          "run-picker/Z07-320/06-duplicate.png",
+          "run-picker/Z07-320/06-duplicate-meter-log.json"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "M07",
+        "status": "passed",
+        "detail": "移到 N-8 6/5 18:23 時 n5 保留 ID 與備註，v3→n5 為 2183 分鐘、−465.640。移走或刪除後 N-7 的 n4→n6 皆為 2160 分鐘、15.500，日均 10.333。兩次 Undo 均回 5.000 與 10.500。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/07-n8.png",
+          "run-first-Z07/Z07-1440/07-n7.json",
+          "run-first-Z07/Z07-1440/07-move-meter-log.json",
+          "run-first-Z07/Z07-1440/07-unmove-meter-log.json",
+          "run-first-Z07/Z07-1440/07-delete-meter-log.json",
+          "run-first-Z07/Z07-1440/07-undelete-meter-log.json",
+          "run-picker/Z07-390/07-n8.png",
+          "run-picker/Z07-390/07-n7.json",
+          "run-picker/Z07-390/07-move-meter-log.json",
+          "run-picker/Z07-390/07-unmove-meter-log.json",
+          "run-picker/Z07-390/07-delete-meter-log.json",
+          "run-picker/Z07-390/07-undelete-meter-log.json",
+          "run-picker/Z07-320/07-n8.png",
+          "run-picker/Z07-320/07-n7.json",
+          "run-picker/Z07-320/07-move-meter-log.json",
+          "run-picker/Z07-320/07-unmove-meter-log.json",
+          "run-picker/Z07-320/07-delete-meter-log.json",
+          "run-picker/Z07-320/07-undelete-meter-log.json"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "M08",
+        "status": "passed",
+        "detail": "7/12 15:24 的 0 保留，7/13 15:24 的 1.275 與前筆相隔 1440 分鐘，差 1.275。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/08-new.png",
+          "run-first-Z07/Z07-1440/08-reopen.png",
+          "run-first-Z07/Z07-1440/08-first-meter-log.json",
+          "run-first-Z07/Z07-1440/08-second.png",
+          "run-first-Z07/Z07-1440/08-second-meter-log.json",
+          "run-picker/Z07-390/08-new.png",
+          "run-picker/Z07-390/08-reopen.png",
+          "run-picker/Z07-390/08-first-meter-log.json",
+          "run-picker/Z07-390/08-second.png",
+          "run-picker/Z07-390/08-second-meter-log.json",
+          "run-picker/Z07-320/08-new.png",
+          "run-picker/Z07-320/08-reopen.png",
+          "run-picker/Z07-320/08-first-meter-log.json",
+          "run-picker/Z07-320/08-second.png",
+          "run-picker/Z07-320/08-second-meter-log.json"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "M09",
+        "status": "passed",
+        "detail": "取消與衝突後的下載均與 M05 逐欄相同。Q 在 4/16 16:00 同時有 12、18 兩筆，匯入遭拒。空檔可新增，Undo 恢復完整四表十四筆。手機拒絕衝突檔後，提示位於畫面上方，捲至頂部可見。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/09-asking.png",
+          "run-first-Z07/Z07-1440/09-cancel-meter-log.json",
+          "run-first-Z07/Z07-1440/09-conflict.png",
+          "run-first-Z07/Z07-1440/09-conflict-meter-log.json",
+          "run-first-Z07/Z07-1440/09-empty-meter-log.json",
+          "run-first-Z07/Z07-1440/09-can-add.png",
+          "run-first-Z07/Z07-1440/09-undo-meter-log.json",
+          "run-picker/Z07-390/09-asking.png",
+          "run-picker/Z07-390/09-cancel-meter-log.json",
+          "run-picker/Z07-390/09-conflict.png",
+          "run-picker/Z07-390/09-conflict-meter-log.json",
+          "run-picker/Z07-390/09-empty-meter-log.json",
+          "run-picker/Z07-390/09-can-add.png",
+          "run-picker/Z07-390/09-undo-meter-log.json",
+          "run-picker/Z07-320/09-asking.png",
+          "run-picker/Z07-320/09-cancel-meter-log.json",
+          "run-picker/Z07-320/09-conflict.png",
+          "run-picker/Z07-320/09-conflict-meter-log.json",
+          "run-picker/Z07-320/09-empty-meter-log.json",
+          "run-picker/Z07-320/09-can-add.png",
+          "run-picker/Z07-320/09-undo-meter-log.json",
+          "run-notice/Z07-1440/before.png",
+          "run-notice/Z07-1440/after.png",
+          "run-notice/Z07-1440/extra.json",
+          "run-notice/Z07-390/before.png",
+          "run-notice/Z07-390/after.png",
+          "run-notice/Z07-390/extra.json",
+          "run-notice/Z07-320/before.png",
+          "run-notice/Z07-320/after.png",
+          "run-notice/Z07-320/extra.json"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "M10",
+        "status": "passed",
+        "detail": "兩次 CSV 各十四筆，N-7、N-8、L-4 各 9、3、2 筆。六欄按 readingId 對應。兩個同名表、n4 與 n5 的中文、逗號、雙引號、換行及 w2 的 0.001 完整。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/10-reloaded.png",
+          "run-first-Z07/Z07-1440/10-send-meter-log.csv",
+          "run-first-Z07/Z07-1440/11-reexport-meter-log.csv",
+          "run-picker/Z07-390/10-reloaded.png",
+          "run-picker/Z07-390/10-send-meter-log.csv",
+          "run-picker/Z07-390/11-reexport-meter-log.csv",
+          "run-picker/Z07-320/10-reloaded.png",
+          "run-picker/Z07-320/10-send-meter-log.csv",
+          "run-picker/Z07-320/11-reexport-meter-log.csv"
+        ]
+      },
+      {
+        "key": "M11",
+        "name": "M11",
+        "status": "passed",
+        "detail": "寄出、接收重載、Undo 後三份 JSON 都等於 M05，四表十四筆、ID、時間、非選取項完整。中間檔只有 n5 數值變成 403.485，兩行備註保留。復原至 435.485，雙側 5.000 和 10.500。320 的儲存鍵在 y=424–468，Undo 後 n5 在 y=215。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/11-send-meter-log.json",
+          "run-first-Z07/Z07-1440/11-fresh.png",
+          "run-first-Z07/Z07-1440/11-received.png",
+          "run-first-Z07/Z07-1440/11-reloaded.png",
+          "run-first-Z07/Z07-1440/11-empty.png",
+          "run-first-Z07/Z07-1440/11-before-meter-log.json",
+          "run-first-Z07/Z07-1440/11-next-pending.png",
+          "run-first-Z07/Z07-1440/11-next-meter-log.json",
+          "run-first-Z07/Z07-1440/11-undo.png",
+          "run-first-Z07/Z07-1440/11-reexport-meter-log.json",
+          "run-picker/Z07-390/11-send-meter-log.json",
+          "run-picker/Z07-390/11-fresh.png",
+          "run-picker/Z07-390/11-received.png",
+          "run-picker/Z07-390/11-reloaded.png",
+          "run-picker/Z07-390/11-empty.png",
+          "run-picker/Z07-390/11-before-meter-log.json",
+          "run-picker/Z07-390/11-next-pending.png",
+          "run-picker/Z07-390/11-next-meter-log.json",
+          "run-picker/Z07-390/11-undo.png",
+          "run-picker/Z07-390/11-reexport-meter-log.json",
+          "run-picker/Z07-320/11-send-meter-log.json",
+          "run-picker/Z07-320/11-fresh.png",
+          "run-picker/Z07-320/11-received.png",
+          "run-picker/Z07-320/11-reloaded.png",
+          "run-picker/Z07-320/11-empty.png",
+          "run-picker/Z07-320/11-before-meter-log.json",
+          "run-picker/Z07-320/11-next-pending.png",
+          "run-picker/Z07-320/11-next-meter-log.json",
+          "run-picker/Z07-320/11-undo.png",
+          "run-picker/Z07-320/11-reexport-meter-log.json"
+        ]
+      },
+      {
+        "key": "M12",
+        "name": "M12",
+        "status": "passed",
+        "detail": "三尺寸完成，取消後焦點回到 n5，重填內容與 M05 相同。L-4 最小用量為 0.001。腳本按 ID 選取，指定取消一次，全程無選錯電表或文件橫向捲動。桌面 Tab 或 Shift+Tab 共 45 次，編輯時總量欄直接取得焦點，Undo 回到 n5。320 可讀完整表名和用量。",
+        "evidence": [
+          "run-first-Z07/Z07-1440/12-twin.png",
+          "run-first-Z07/Z07-1440/12-target.png",
+          "run-first-Z07/Z07-1440/12-return.png",
+          "run-first-Z07/Z07-1440/12-saved.png",
+          "run-first-Z07/Z07-1440/12-undo.png",
+          "run-first-Z07/Z07-1440/12-repeat.png",
+          "run-first-Z07/Z07-1440/12-minimum.png",
+          "run-first-Z07/Z07-1440/12-complete-meter-log.json",
+          "run-first-Z07/Z07-1440/events.jsonl",
+          "run-picker/Z07-390/12-twin.png",
+          "run-picker/Z07-390/12-target.png",
+          "run-picker/Z07-390/12-return.png",
+          "run-picker/Z07-390/12-saved.png",
+          "run-picker/Z07-390/12-undo.png",
+          "run-picker/Z07-390/12-repeat.png",
+          "run-picker/Z07-390/12-minimum.png",
+          "run-picker/Z07-390/12-complete-meter-log.json",
+          "run-picker/Z07-390/events.jsonl",
+          "run-picker/Z07-320/12-twin.png",
+          "run-picker/Z07-320/12-target.png",
+          "run-picker/Z07-320/12-return.png",
+          "run-picker/Z07-320/12-saved.png",
+          "run-picker/Z07-320/12-undo.png",
+          "run-picker/Z07-320/12-repeat.png",
+          "run-picker/Z07-320/12-minimum.png",
+          "run-picker/Z07-320/12-complete-meter-log.json",
+          "run-picker/Z07-320/events.jsonl"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z07",
+      "firstFailures": [
+        {
+          "kind": "測具",
+          "description": "首輪手機點開原生選單後以 selectOption 選取，數值已改但部分截圖選單仍展開。",
+          "evidence": [
+            "run-first-Z07/Z07-320/12-minimum.png"
+          ]
+        },
+        {
+          "kind": "介面可見性",
+          "description": "手機拒絕衝突檔後，提示位於畫面上方，捲至頂部可見。",
+          "evidence": [
+            "run-notice/Z07-320/before.png"
+          ]
+        },
+        {
+          "kind": "樣本精度觀察",
+          "description": "另觀察到 g-2 的 1.267 ÷ 2 = 0.6335，畫面顯示 0.633。原始讀數與 M01 樣本要求相符。",
+          "evidence": [
+            "run-first-Z07/Z07-1440/01-garden.png",
+            "run-first-Z07/Z07-1440/audit.json",
+            "run-picker/Z07-390/01-garden.png",
+            "run-picker/Z07-390/audit.json",
+            "run-picker/Z07-320/01-garden.png",
+            "run-picker/Z07-320/audit.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "description": "同尺寸重跑，原生選單仍開啟時點回原欄位收合，再讀已選表名及差額。原紀錄與輸出均保留。",
+          "evidence": [
+            "run-picker/Z07-320/12-read.png",
+            "run-picker/Z07-390/12-read.png"
+          ]
+        },
+        {
+          "description": "原頁向上捲動讀取提示，下載保留 M05。",
+          "evidence": [
+            "run-notice/Z07-320/after.png",
+            "run-notice/Z07-320/extra.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run-first-Z07/Z07-1440/audit.json",
+          "run-first-Z07/Z07-1440/11-send-meter-log.json",
+          "run-first-Z07/Z07-1440/11-reexport-meter-log.json",
+          "run-picker/Z07-390/audit.json",
+          "run-picker/Z07-390/11-send-meter-log.json",
+          "run-picker/Z07-390/11-reexport-meter-log.json",
+          "run-picker/Z07-320/audit.json",
+          "run-picker/Z07-320/11-send-meter-log.json",
+          "run-picker/Z07-320/11-reexport-meter-log.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f35-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f35-390x640-initial.webp",
+      "short": "images/transfer-fifth/f35-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f35-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f35-390x640-active.webp",
+      "short": "images/transfer-fifth/f35-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:18:00.759936+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/visual.json",
+        "alias": "Z07",
+        "visualOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z07"
+          ],
+          [
+            "Z14"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z14"
+          ],
+          [
+            "Z07"
+          ],
+          [
+            "Z35"
+          ],
+          [
+            "Z15"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "log.css",
+      "log.js"
+    ],
+    "source": "candidates/fifth-f35/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f35/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f35/site",
+      "developmentFixturesInOriginal": []
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "fifth-f36",
+    "task": "svg-palettes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-fifth/inputs/svg-palettes/TASK.md",
+    "candidate": "docs/arena/candidates/fifth-f36",
+    "status": "completed",
+    "cohort": "skill-transfer-fifth-2026-12-13",
+    "split": "unfamiliar-domain",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 884,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "f36",
+      "startedAt": "2026-12-13T18:46:40Z",
+      "endedAt": "2026-12-13T19:01:24Z",
+      "elapsedSeconds": 884.0,
+      "workingSeconds": 884,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/f36/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-fifth-svg-palettes-v1",
+    "generatedAt": "2026-12-13T19:01:24Z",
+    "published": true,
+    "environment": {
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation, 1 CSS px per image pixel",
+      "locale": "en-US",
+      "origin": "http://editor.test",
+      "renderer": "librsvg 2.58.0"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-fifth/protocol.json",
+      "states": [
+        "same harbor.svg opened",
+        "same red mainsail selected",
+        "same P-A palette prepared for S2",
+        "same selected sail visibly recolored",
+        "phone continuation and error correction"
+      ],
+      "review": "arena/transfer-fifth/reviews/svg-palettes/group-3"
+    },
+    "checks": [
+      {
+        "key": "S01",
+        "name": "S01",
+        "status": "passed",
+        "detail": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+        "evidence": [
+          "first/Z20/S01-new-draft.png",
+          "first/Z20/S01-return.png",
+          "first/Z20/S01-rename-saved.png",
+          "first/Z20/S01-renamed.json",
+          "first/Z20/run.json"
+        ]
+      },
+      {
+        "key": "S02",
+        "name": "S02",
+        "status": "passed",
+        "detail": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+        "evidence": [
+          "first/Z20/S02-edit-saved.png",
+          "first/Z20/S02-apply1.png",
+          "first/Z20/S02-apply2.png",
+          "first/Z20/S02-apply3.png",
+          "first/Z20/S02-PA.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S03",
+        "name": "S03",
+        "status": "passed",
+        "detail": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+        "evidence": [
+          "first/Z20/S04-explicit-before.png",
+          "first/Z20/S04-explicit-palette.png",
+          "first/Z20/S04-explicit-applied.png",
+          "first/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S04",
+        "name": "S04",
+        "status": "passed",
+        "detail": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+        "evidence": [
+          "first/Z20/S04-explicit-applied.png",
+          "first/Z20/S04-explicit-undo.png",
+          "first/Z20/S04-explicit-redo.png",
+          "first/Z20/S04-implicit-applied.png",
+          "first/Z20/S04-implicit-undo.png",
+          "first/Z20/S04-implicit-redo.png",
+          "first/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S05",
+        "name": "S05",
+        "status": "passed",
+        "detail": "兩個建議檔名依序為 tags.svg, tags-implicit.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+        "evidence": [
+          "first/Z20/S04-explicit.svg",
+          "first/Z20/S04-implicit.svg",
+          "second/Z20/S05-explicit-reopened.png",
+          "second/Z20/S05-implicit-reopened.png",
+          "second/Z20/S05-implicit-pin-paint.png",
+          "second/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S06",
+        "name": "S06",
+        "status": "passed",
+        "detail": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+        "evidence": [
+          "first/Z20/S04-explicit.checked.json",
+          "first/Z20/S04-explicit.checked.png",
+          "first/Z20/S04-implicit.checked.json",
+          "first/Z20/S04-implicit.checked.png",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S07",
+        "name": "S07",
+        "status": "passed",
+        "detail": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+        "evidence": [
+          "second/Z20/S07-draw.png",
+          "second/Z20/S07-undo.png",
+          "second/Z20/S07-redo.png",
+          "second/Z20/S07-fixed.png",
+          "second/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S08",
+        "name": "S08",
+        "status": "passed",
+        "detail": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+        "evidence": [
+          "first/Z20/S08-reload.png",
+          "first/Z20/S08-retab.png",
+          "first/Z20/S08-S1.png",
+          "first/Z20/S08-export.json",
+          "first/Z20/run.json"
+        ]
+      },
+      {
+        "key": "S09",
+        "name": "S09",
+        "status": "passed",
+        "detail": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+        "evidence": [
+          "first/Z20/S08-export.json",
+          "transfer/Z20/S09-received.png",
+          "transfer/Z20/S09-applied.png",
+          "transfer/Z20/S09-green-redo.png",
+          "transfer/Z20/S09-edited.json",
+          "transfer/Z20/S09-prior.svg",
+          "transfer/Z20/S09-edited.svg",
+          "transfer/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S10",
+        "name": "S10",
+        "status": "passed",
+        "detail": "P-A 另存名為 Harbor dusk (2)，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+        "evidence": [
+          "transfer/Z20/S10-both.png",
+          "transfer/Z20/S10-S2.png",
+          "transfer/Z20/S10-T1.png",
+          "transfer/Z20/S10-PB-initial.json",
+          "transfer/Z20/S10-PB-final.json",
+          "transfer/Z20/S10-PA-final.json",
+          "transfer/Z20/S10-edited.svg",
+          "transfer/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S11",
+        "name": "S11",
+        "status": "passed",
+        "detail": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+        "evidence": [
+          "phone/Z20/S11-selected.png",
+          "phone/Z20/S11-choose.png",
+          "phone/Z20/S11-applied.png",
+          "phone/Z20/S11-undo.png",
+          "phone/Z20/S11-redo.png",
+          "phone/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      },
+      {
+        "key": "S12",
+        "name": "S12",
+        "status": "passed",
+        "detail": "錯誤提示為「Enter a hex color like #008C95.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+        "evidence": [
+          "phone/Z20/S12-attempt-invalid.png",
+          "phone/Z20/S12-correct-saved.png",
+          "phone/Z20/S12-applied.png",
+          "phone/Z20/S12-interrupted-received.png",
+          "phone/Z20/S12-retry-received.png",
+          "phone/Z20/S12-new-undo.png",
+          "phone/Z20/S12-unchanged.json",
+          "phone/Z20/S12-modified.json",
+          "phone/Z20/S12-after-interruption.json",
+          "phone/Z20/S12-reentered.json",
+          "phone/Z20/S12-mobile.svg",
+          "phone/Z20/run.json",
+          "Z20-audit.json"
+        ]
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "SVG-Edit core notice",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/source/LICENSE-MIT.txt"
+      },
+      {
+        "name": "jGraduate",
+        "spdx": "Apache-2.0",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/source/src/editor/components/jgraduate/LICENSE-Apache2.0.txt"
+      },
+      {
+        "name": "SVG-Edit package declaration",
+        "spdx": "(MIT AND Apache-2.0 AND ISC AND LGPL-3.0-or-later AND X11)",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/source/package.json"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Z20",
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "adjacent/Z20/custom-other.png",
+            "adjacent/Z20/custom-right.png",
+            "adjacent/Z20/custom-undo-nudge.png",
+            "adjacent/Z20/fixed-right.png",
+            "adjacent/Z20/fixed-undo-nudge.png",
+            "adjacent/Z20/run.json",
+            "first/original/run.json"
+          ]
+        },
+        {
+          "scope": "Tab from canvas",
+          "classification": "inherited",
+          "observation": "雙選後從畫布按第一次 Tab 選取即縮為 tag，繼續按至第二色只會改一件。原版相同。",
+          "evidence": [
+            "tab/Z20/run.json",
+            "tab/original/run.json"
+          ]
+        },
+        {
+          "observation": "測試 Escape 後的恢復路徑時，在仍已選取的路徑上再點一次進入節點編輯。改為先唯讀查看選取，再按左側 Select。原始方向鍵失敗保持原判。",
+          "evidence": [
+            "retest/Z25/restore-failure.png",
+            "retest/Z20/restore-failure.png",
+            "workaround/Z25/run.json",
+            "workaround/Z20/run.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z20/retry-after-escape.png",
+            "workaround/Z20/retry-after-select.png",
+            "workaround/Z20/retry-undo.png",
+            "workaround/Z20/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、ArrowRight、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。",
+          "evidence": [
+            "adjacent/Z20/run.json",
+            "tab/Z20/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "phone/Z20/run.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z20-audit.json",
+          "transfer/Z20/run.json",
+          "phone/Z20/run.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-fifth/f36-1440x900-initial.webp",
+      "mobile": "images/transfer-fifth/f36-390x640-initial.webp",
+      "short": "images/transfer-fifth/f36-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-fifth/f36-1440x900-active.webp",
+      "mobile": "images/transfer-fifth/f36-390x640-active.webp",
+      "short": "images/transfer-fifth/f36-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T19:24:25.378Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/svg-palettes/group-3/visual.json",
+        "alias": "Z20",
+        "visualOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Z11"
+          ],
+          [
+            "Z23"
+          ],
+          [
+            "Z25"
+          ],
+          [
+            "Z20"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Z23"
+          ],
+          [
+            "Z11"
+          ],
+          [
+            "Z20"
+          ],
+          [
+            "Z25"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "AUTHORS-SVG-Edit.txt",
+      "Editor.js",
+      "Editor.js.map",
+      "LICENSE-Productive-UI.txt",
+      "LICENSE-SVG-Edit.txt",
+      "LICENSE-jGraduate-Apache2.0.txt",
+      "browser-not-supported.html",
+      "browser-not-supported.js",
+      "components/jgraduate/images/AlphaBar.png",
+      "components/jgraduate/images/Bars.png",
+      "components/jgraduate/images/Maps.png",
+      "components/jgraduate/images/NoColor.png",
+      "components/jgraduate/images/bar-opacity.png",
+      "components/jgraduate/images/map-opacity.png",
+      "components/jgraduate/images/mappoint.gif",
+      "components/jgraduate/images/mappoint_c.png",
+      "components/jgraduate/images/mappoint_f.png",
+      "components/jgraduate/images/picker.gif",
+      "components/jgraduate/images/preview-opacity.png",
+      "components/jgraduate/images/rangearrows.gif",
+      "components/jgraduate/images/rangearrows2.gif",
+      "extensions/_virtual/_vite/preload-helper.js",
+      "extensions/ext-connector/ext-connector.js",
+      "extensions/ext-connector/ext-connector.js.map",
+      "extensions/ext-connector/locale/en.js",
+      "extensions/ext-connector/locale/en.js.map",
+      "extensions/ext-connector/locale/fr.js",
+      "extensions/ext-connector/locale/fr.js.map",
+      "extensions/ext-connector/locale/zh-CN.js",
+      "extensions/ext-connector/locale/zh-CN.js.map",
+      "extensions/ext-eyedropper/ext-eyedropper.js",
+      "extensions/ext-eyedropper/ext-eyedropper.js.map",
+      "extensions/ext-eyedropper/locale/en.js",
+      "extensions/ext-eyedropper/locale/en.js.map",
+      "extensions/ext-eyedropper/locale/fr.js",
+      "extensions/ext-eyedropper/locale/fr.js.map",
+      "extensions/ext-eyedropper/locale/sv.js",
+      "extensions/ext-eyedropper/locale/sv.js.map",
+      "extensions/ext-eyedropper/locale/tr.js",
+      "extensions/ext-eyedropper/locale/tr.js.map",
+      "extensions/ext-eyedropper/locale/uk.js",
+      "extensions/ext-eyedropper/locale/uk.js.map",
+      "extensions/ext-eyedropper/locale/zh-CN.js",
+      "extensions/ext-eyedropper/locale/zh-CN.js.map",
+      "extensions/ext-grid/ext-grid.js",
+      "extensions/ext-grid/ext-grid.js.map",
+      "extensions/ext-grid/locale/en.js",
+      "extensions/ext-grid/locale/en.js.map",
+      "extensions/ext-grid/locale/fr.js",
+      "extensions/ext-grid/locale/fr.js.map",
+      "extensions/ext-grid/locale/sv.js",
+      "extensions/ext-grid/locale/sv.js.map",
+      "extensions/ext-grid/locale/tr.js",
+      "extensions/ext-grid/locale/tr.js.map",
+      "extensions/ext-grid/locale/uk.js",
+      "extensions/ext-grid/locale/uk.js.map",
+      "extensions/ext-grid/locale/zh-CN.js",
+      "extensions/ext-grid/locale/zh-CN.js.map",
+      "extensions/ext-helloworld/ext-helloworld.js",
+      "extensions/ext-helloworld/ext-helloworld.js.map",
+      "extensions/ext-helloworld/locale/en.js",
+      "extensions/ext-helloworld/locale/en.js.map",
+      "extensions/ext-helloworld/locale/fr.js",
+      "extensions/ext-helloworld/locale/fr.js.map",
+      "extensions/ext-helloworld/locale/tr.js",
+      "extensions/ext-helloworld/locale/tr.js.map",
+      "extensions/ext-helloworld/locale/uk.js",
+      "extensions/ext-helloworld/locale/uk.js.map",
+      "extensions/ext-helloworld/locale/zh-CN.js",
+      "extensions/ext-helloworld/locale/zh-CN.js.map",
+      "extensions/ext-layer_view/ext-layer_view.js",
+      "extensions/ext-layer_view/ext-layer_view.js.map",
+      "extensions/ext-layer_view/locale/en.js",
+      "extensions/ext-layer_view/locale/en.js.map",
+      "extensions/ext-layer_view/locale/zh-CN.js",
+      "extensions/ext-layer_view/locale/zh-CN.js.map",
+      "extensions/ext-markers/ext-markers.js",
+      "extensions/ext-markers/ext-markers.js.map",
+      "extensions/ext-markers/locale/en.js",
+      "extensions/ext-markers/locale/sv.js",
+      "extensions/ext-markers/locale/tr.js",
+      "extensions/ext-markers/locale/uk.js",
+      "extensions/ext-markers/locale/zh-CN.js",
+      "extensions/ext-opensave/ext-opensave.js",
+      "extensions/ext-opensave/ext-opensave.js.map",
+      "extensions/ext-opensave/locale/en.js",
+      "extensions/ext-opensave/locale/en.js.map",
+      "extensions/ext-opensave/locale/fr.js",
+      "extensions/ext-opensave/locale/fr.js.map",
+      "extensions/ext-opensave/locale/sv.js",
+      "extensions/ext-opensave/locale/sv.js.map",
+      "extensions/ext-opensave/locale/tr.js",
+      "extensions/ext-opensave/locale/tr.js.map",
+      "extensions/ext-opensave/locale/uk.js",
+      "extensions/ext-opensave/locale/uk.js.map",
+      "extensions/ext-opensave/locale/zh-CN.js",
+      "extensions/ext-opensave/locale/zh-CN.js.map",
+      "extensions/ext-overview_window/dragmove/dragmove.js",
+      "extensions/ext-overview_window/dragmove/dragmove.js.map",
+      "extensions/ext-overview_window/ext-overview_window.js",
+      "extensions/ext-overview_window/ext-overview_window.js.map",
+      "extensions/ext-panning/ext-panning.js",
+      "extensions/ext-panning/ext-panning.js.map",
+      "extensions/ext-panning/locale/en.js",
+      "extensions/ext-panning/locale/en.js.map",
+      "extensions/ext-panning/locale/sv.js",
+      "extensions/ext-panning/locale/sv.js.map",
+      "extensions/ext-panning/locale/tr.js",
+      "extensions/ext-panning/locale/tr.js.map",
+      "extensions/ext-panning/locale/uk.js",
+      "extensions/ext-panning/locale/uk.js.map",
+      "extensions/ext-panning/locale/zh-CN.js",
+      "extensions/ext-panning/locale/zh-CN.js.map",
+      "extensions/ext-polystar/ext-polystar.js",
+      "extensions/ext-polystar/ext-polystar.js.map",
+      "extensions/ext-polystar/locale/en.js",
+      "extensions/ext-polystar/locale/en.js.map",
+      "extensions/ext-polystar/locale/fr.js",
+      "extensions/ext-polystar/locale/fr.js.map",
+      "extensions/ext-polystar/locale/sv.js",
+      "extensions/ext-polystar/locale/sv.js.map",
+      "extensions/ext-polystar/locale/tr.js",
+      "extensions/ext-polystar/locale/tr.js.map",
+      "extensions/ext-polystar/locale/uk.js",
+      "extensions/ext-polystar/locale/uk.js.map",
+      "extensions/ext-polystar/locale/zh-CN.js",
+      "extensions/ext-polystar/locale/zh-CN.js.map",
+      "extensions/ext-shapes/ext-shapes.js",
+      "extensions/ext-shapes/ext-shapes.js.map",
+      "extensions/ext-shapes/locale/en.js",
+      "extensions/ext-shapes/locale/en.js.map",
+      "extensions/ext-shapes/locale/fr.js",
+      "extensions/ext-shapes/locale/fr.js.map",
+      "extensions/ext-shapes/locale/sv.js",
+      "extensions/ext-shapes/locale/sv.js.map",
+      "extensions/ext-shapes/locale/tr.js",
+      "extensions/ext-shapes/locale/tr.js.map",
+      "extensions/ext-shapes/locale/uk.js",
+      "extensions/ext-shapes/locale/uk.js.map",
+      "extensions/ext-shapes/locale/zh-CN.js",
+      "extensions/ext-shapes/locale/zh-CN.js.map",
+      "extensions/ext-shapes/shapelib/animal.json",
+      "extensions/ext-shapes/shapelib/arrow.json",
+      "extensions/ext-shapes/shapelib/basic.json",
+      "extensions/ext-shapes/shapelib/dialog_balloon.json",
+      "extensions/ext-shapes/shapelib/electronics.json",
+      "extensions/ext-shapes/shapelib/flowchart.json",
+      "extensions/ext-shapes/shapelib/game.json",
+      "extensions/ext-shapes/shapelib/index.json",
+      "extensions/ext-shapes/shapelib/license-MIT-raphael.txt",
+      "extensions/ext-shapes/shapelib/math.json",
+      "extensions/ext-shapes/shapelib/misc.json",
+      "extensions/ext-shapes/shapelib/music.json",
+      "extensions/ext-shapes/shapelib/object.json",
+      "extensions/ext-shapes/shapelib/raphael_1.json",
+      "extensions/ext-shapes/shapelib/raphael_2.json",
+      "extensions/ext-shapes/shapelib/symbol.json",
+      "extensions/ext-storage/ext-storage.js",
+      "extensions/ext-storage/ext-storage.js.map",
+      "extensions/ext-storage/locale/de.js",
+      "extensions/ext-storage/locale/en.js",
+      "extensions/ext-storage/locale/fr.js",
+      "extensions/ext-storage/locale/sv.js",
+      "extensions/ext-storage/locale/tr.js",
+      "extensions/ext-storage/locale/uk.js",
+      "extensions/ext-storage/locale/zh-CN.js",
+      "extensions/ext-storage/storageDialog.html",
+      "extensions/ext-storage/storageDialog.html.js",
+      "extensions/ext-storage/storageDialog.html.js.map",
+      "extensions/ext-storage/storageDialog.js",
+      "extensions/ext-storage/storageDialog.js.map",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js",
+      "extensions/node_modules/browser-fs-access/dist/index.modern.js.map",
+      "iife-Editor.js",
+      "iife-Editor.js.map",
+      "iife-index.html",
+      "images/add_subpath.svg",
+      "images/align.svg",
+      "images/align_bottom.svg",
+      "images/align_center.svg",
+      "images/align_distrib_horiz.svg",
+      "images/align_distrib_verti.svg",
+      "images/align_left.svg",
+      "images/align_middle.svg",
+      "images/align_right.svg",
+      "images/align_top.svg",
+      "images/anchor_end.svg",
+      "images/anchor_middle.svg",
+      "images/anchor_start.svg",
+      "images/angle.svg",
+      "images/arrow_down.svg",
+      "images/arrow_right.svg",
+      "images/arrow_right_big.svg",
+      "images/blur.svg",
+      "images/bold.svg",
+      "images/box.svg",
+      "images/box_o.svg",
+      "images/c_radius.svg",
+      "images/cancel.svg",
+      "images/circle.svg",
+      "images/clone.svg",
+      "images/close_path.svg",
+      "images/closepath_icons.svg",
+      "images/config.svg",
+      "images/conn.svg",
+      "images/context_menu.svg",
+      "images/cursors/circle_cursor.svg",
+      "images/cursors/ellipse_cursor.svg",
+      "images/cursors/polygon_cursor.svg",
+      "images/cursors/rect_cursor.svg",
+      "images/cursors/square_cursor.svg",
+      "images/cursors/star_cursor.svg",
+      "images/delete.svg",
+      "images/docprop.svg",
+      "images/docprops.svg",
+      "images/editPref.svg",
+      "images/edit_foreign.svg",
+      "images/ellipse.svg",
+      "images/export.svg",
+      "images/eye.svg",
+      "images/eye_dropper.svg",
+      "images/fh_ellipse.svg",
+      "images/fh_rect.svg",
+      "images/fill.svg",
+      "images/flip_horizontal.svg",
+      "images/flip_vertical.svg",
+      "images/fontsize.svg",
+      "images/forwardslash.svg",
+      "images/globe_link.svg",
+      "images/go_down.svg",
+      "images/go_up.svg",
+      "images/grid.svg",
+      "images/group_elements.svg",
+      "images/handle.svg",
+      "images/height.svg",
+      "images/hello_world.svg",
+      "images/image.svg",
+      "images/imagelib.svg",
+      "images/import.svg",
+      "images/importImg.svg",
+      "images/italic.svg",
+      "images/layer_view.svg",
+      "images/leftarrow.svg",
+      "images/leftarrow_o.svg",
+      "images/letter_spacing.svg",
+      "images/library.svg",
+      "images/linecap_butt.svg",
+      "images/linecap_round.svg",
+      "images/linecap_square.svg",
+      "images/linejoin_bevel.svg",
+      "images/linejoin_miter.svg",
+      "images/linejoin_round.svg",
+      "images/link_controls.svg",
+      "images/logo.svg",
+      "images/mcircle.svg",
+      "images/mcircle_o.svg",
+      "images/mkr_markers_dimension.svg",
+      "images/mkr_markers_label.svg",
+      "images/mkr_markers_off.svg",
+      "images/move_bottom.svg",
+      "images/move_top.svg",
+      "images/netlify-dark.svg",
+      "images/new.svg",
+      "images/no_color.svg",
+      "images/node_clone.svg",
+      "images/node_delete.svg",
+      "images/nomarker.svg",
+      "images/ok.svg",
+      "images/opacity.svg",
+      "images/open.svg",
+      "images/open_path.svg",
+      "images/openpath.png",
+      "images/panning.svg",
+      "images/path.svg",
+      "images/pen.svg",
+      "images/pencil.svg",
+      "images/polygon.svg",
+      "images/rect.svg",
+      "images/redo.svg",
+      "images/reorient.svg",
+      "images/reverseslash.svg",
+      "images/rightarrow.svg",
+      "images/rightarrow_o.svg",
+      "images/rotate.svg",
+      "images/save.svg",
+      "images/saveImg.svg",
+      "images/select.svg",
+      "images/select_node.svg",
+      "images/shapelib.svg",
+      "images/source.svg",
+      "images/square.svg",
+      "images/star.svg",
+      "images/star_o.svg",
+      "images/stroke.svg",
+      "images/svg-edit-home.svg",
+      "images/text.svg",
+      "images/text_decoration_linethrough.svg",
+      "images/text_decoration_overline.svg",
+      "images/text_decoration_underline.svg",
+      "images/text_length.svg",
+      "images/textmarker.svg",
+      "images/textmarker_bottom.svg",
+      "images/textmarker_top.svg",
+      "images/to_path.svg",
+      "images/tool_add_subpath.svg",
+      "images/tool_foreign.svg",
+      "images/tool_imagelib.svg",
+      "images/tool_node_clone.svg",
+      "images/tool_node_delete.svg",
+      "images/tool_node_link.svg",
+      "images/tool_openclose_path.svg",
+      "images/tool_placemark.svg",
+      "images/triangle.svg",
+      "images/triangle_o.svg",
+      "images/undo.svg",
+      "images/ungroup.svg",
+      "images/unlink_use.svg",
+      "images/verticalslash.svg",
+      "images/warning.svg",
+      "images/webappfind.svg",
+      "images/width.svg",
+      "images/wireframe.svg",
+      "images/word_spacing.svg",
+      "images/xmark.svg",
+      "images/zoom.svg",
+      "index.html",
+      "svgedit.css",
+      "xdomain-index.html"
+    ],
+    "source": "candidates/fifth-f36/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f36/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE-SVG-Edit.txt",
+        "LICENSE-jGraduate-Apache2.0.txt",
+        "AUTHORS-SVG-Edit.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f36/site",
+      "developmentFixturesInOriginal": [
+        "tests/"
+      ]
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f36/source",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
     "prompt": "arena/confirmation/fossil-catalog/TASK.md",
     "id": "fossil-catalog-candidate-1",
     "task": "fossil-catalog",

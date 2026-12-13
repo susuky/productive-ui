@@ -1,0 +1,527 @@
+{
+  "kind": "agent-evaluation",
+  "id": "fifth-f13",
+  "task": "clearance-stack",
+  "entry": "index.html",
+  "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+  "candidate": "docs/arena/candidates/fifth-f13",
+  "status": "completed",
+  "cohort": "skill-transfer-fifth-2026-12-13",
+  "split": "unfamiliar-domain",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+  "arm": "no-skill",
+  "armName": "No additional skill",
+  "condition": "no-skill",
+  "skillRevision": null,
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 858.902,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "f13",
+    "startedAt": "2026-12-13T15:54:38.571Z",
+    "endedAt": "2026-12-13T16:08:57.472Z",
+    "elapsedSeconds": 858.901,
+    "workingSeconds": 858.902,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/f13/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+  "generatedAt": "2026-12-13T16:08:57.472Z",
+  "published": true,
+  "environment": {
+    "model": null,
+    "reasoning": null,
+    "dispatchModel": "gpt-6.3-astra",
+    "dispatchReasoning": "max",
+    "browser": "Chromium 159.0.8154.6",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation, DPR 1, no soft keyboard overlay",
+    "desktop": "Tab / Enter / Ctrl+A / typing / Home / End / Ctrl+Z / Ctrl+Shift+Z",
+    "locale": "en-US",
+    "timezone": "Asia/Taipei",
+    "offline": true,
+    "protocol": "file",
+    "zoom": "100%"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fifth/protocol.json",
+    "states": [
+      "fresh entry",
+      "same private assembly",
+      "same pending edit with focus left in place",
+      "changed version comparison",
+      "first received view and next edit"
+    ],
+    "review": "arena/transfer-fifth/reviews/clearance-stack/group-2"
+  },
+  "checks": [
+    {
+      "key": "C01",
+      "name": "C01",
+      "status": "passed",
+      "detail": "建立 Contact fit。先加 Pilot bore 10 mm，0 至 +0.003，名義 10.000。再扣 Shoulder 10000 µm，−6 至 0。兩件為 0.000／0.000／0.009，可能接觸，畫面顯示 May touch。",
+      "evidence": [
+        "first/Z22/1440-build/C01-blank.png",
+        "first/Z22/1440-build/C01-pilot.png",
+        "first/Z22/1440-build/C01-contact.png",
+        "first/Z22/1440-build/trace.json"
+      ]
+    },
+    {
+      "key": "C02",
+      "name": "C02",
+      "status": "passed",
+      "detail": "j-17 五件，Gap range 顯示 0.075／−0.049／0.134，全距 0.183 mm，May interfere，跨過接觸點。",
+      "evidence": [
+        "retry3/Z22/1440-limits/C02-assembly.png",
+        "retry3/Z22/1440-limits/trace.json"
+      ]
+    },
+    {
+      "key": "C03",
+      "name": "C03",
+      "status": "passed",
+      "detail": "方向翻轉得 −0.025／−0.153／0.030，復原 0.075／−0.049／0.134。另開 fit-62 得 0.000／−0.070／−0.030，Interference，每種配合均干涉。",
+      "evidence": [
+        "retry3/Z22/1440-limits/C03-negative.png",
+        "retry3/Z22/1440-limits/C03-restored.png",
+        "retry3/Z22/1440-limits/C03-offset.png",
+        "retry3/Z22/1440-limits/trace.json"
+      ]
+    },
+    {
+      "key": "C04",
+      "name": "C04",
+      "status": "passed",
+      "detail": "原排名 br-2、cs-1、w-31、w-32、s-1 各 70、50、35、20、8 µm。長套筒改 −0.005 和 +0.010 mm 後降為 15 µm，最大改為 cs-1 的 50 µm，結果 0.075／−0.004／0.124。改第二個偏差後分兩步 Undo 恢復兩欄。",
+      "evidence": [
+        "retry3/Z22/1440-limits/C04-before.png",
+        "retry3/Z22/1440-limits/C04-narrowed.png",
+        "retry3/Z22/1440-limits/C05-base.png",
+        "retry3/Z22/1440-limits/trace.json"
+      ]
+    },
+    {
+      "key": "C05",
+      "name": "C05",
+      "status": "passed",
+      "detail": "以 ID w-32 及 255 辨識較厚的一件。轉換 0.255、−0.008、+0.012 mm，轉回 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次結果 0.075／−0.049／0.134。",
+      "evidence": [
+        "retry3/Z22/1440-limits/C05-mm.png",
+        "retry3/Z22/1440-limits/C05-micro.png",
+        "retry3/Z22/1440-limits/trace.json"
+      ]
+    },
+    {
+      "key": "C06",
+      "name": "C06",
+      "status": "passed",
+      "detail": "取消和復原都得到 0.075／−0.049／0.134。套用及重做得到 0.140／0.016／0.199。只改 w-32，三值均 +0.065，全距 0.183 不變。另以鍵盤選兩個具名版本比較，Restore V2 回原值，再 Undo 回新版。",
+      "evidence": [
+        "retry3/Z22/1440-handoff/C06-first-edit.png",
+        "retry3/Z22/1440-handoff/C06-cancelled.png",
+        "retry3/Z22/1440-handoff/C06-comparison.png",
+        "retry3/Z22/1440-handoff/C06-undo.png",
+        "retry3/Z22/1440-handoff/C06-redo.png",
+        "retry3/Z22/1440-handoff/C06-revised-saved.png",
+        "retry3/Z22/1440-handoff/trace.json",
+        "first/Z22/390-handoff/C06-first-edit.png",
+        "first/Z22/390-handoff/C06-cancelled.png",
+        "first/Z22/390-handoff/C06-comparison.png",
+        "first/Z22/390-handoff/C06-undo.png",
+        "first/Z22/390-handoff/C06-redo.png",
+        "first/Z22/390-handoff/C06-revised-saved.png",
+        "first/Z22/390-handoff/trace.json",
+        "first/Z22/320-handoff/C06-first-edit.png",
+        "first/Z22/320-handoff/C06-cancelled.png",
+        "first/Z22/320-handoff/C06-comparison.png",
+        "first/Z22/320-handoff/C06-undo.png",
+        "first/Z22/320-handoff/C06-redo.png",
+        "first/Z22/320-handoff/C06-revised-saved.png",
+        "first/Z22/320-handoff/trace.json",
+        "named/Z22/1440-named/named-compare.png",
+        "named/Z22/1440-named/named-restored.png",
+        "named/Z22/1440-named/named-undo-restore.png",
+        "named/Z22/1440-named/trace.json"
+      ]
+    },
+    {
+      "key": "C07",
+      "name": "C07",
+      "status": "passed",
+      "detail": "正向 60 µm（−3、+4）後六件 0.135／0.008／0.198。移掉試件回到原值。移除 w-32 後四件 0.330／0.218／0.381。復原五件依序 cs-1、br-2、w-31、w-32、s-1，結果 0.075／−0.049／0.134。",
+      "evidence": [
+        "retry4/Z22/1440-validation/C07-six.png",
+        "retry4/Z22/1440-validation/C07-back-to-five.png",
+        "retry4/Z22/1440-validation/C07-four.png",
+        "retry4/Z22/1440-validation/C07-undo.png",
+        "retry4/Z22/1440-validation/trace.json"
+      ]
+    },
+    {
+      "key": "C08",
+      "name": "C08",
+      "status": "passed",
+      "detail": "檔中 0.040 高於 −0.005，拒收後 j-17 完整。手動 0.040 大於 +0.020。欄位顯示 Lower deviation must be ≤ upper deviation 和 Discard edit。主結果換為修正提示，無效值期間停算。修回後 0.075／−0.049／0.134。",
+      "evidence": [
+        "retry4/Z22/1440-validation/C08-rejected-file.png",
+        "retry4/Z22/1440-validation/C08-intact.png",
+        "retry4/Z22/1440-validation/C08-invalid-manual.png",
+        "retry4/Z22/1440-validation/C08-invalid-enter.png",
+        "retry4/Z22/1440-validation/C08-corrected.png",
+        "retry4/Z22/1440-validation/trace.json"
+      ]
+    },
+    {
+      "key": "C09",
+      "name": "C09",
+      "status": "passed",
+      "detail": "各尺寸自動重開最新 j-17 五件，w-32 為 190 µm，結果 0.140／0.016／0.199，選單內有 Original 與 Revised。",
+      "evidence": [
+        "retry3/Z22/1440-handoff/C09-reopened.png",
+        "retry3/Z22/1440-handoff/C09-saved-names.png",
+        "retry3/Z22/1440-handoff/trace.json",
+        "first/Z22/390-handoff/C09-reopened.png",
+        "first/Z22/390-handoff/C09-saved-names.png",
+        "first/Z22/390-handoff/trace.json",
+        "first/Z22/320-handoff/C09-reopened.png",
+        "first/Z22/320-handoff/C09-saved-names.png",
+        "first/Z22/320-handoff/trace.json",
+        "named/Z22/1440-named/named-compare.png"
+      ]
+    },
+    {
+      "key": "C10",
+      "name": "C10",
+      "status": "passed",
+      "detail": "送出與再次匯出的 CSV 各五列，UTF-8 以 csv.DictReader 獨立解析。滑軌, \"東側\" 與兩個墊圈, \"A\" 的雙引號及逗號皆保留。每列組裝 ID、零件 ID、單位、方向、偏差、span_mm 與三數 0.140／0.016／0.199 逐值相符。",
+      "evidence": [
+        "retry3/Z22/1440-handoff/sender.csv",
+        "retry3/Z22/1440-handoff/receiver.csv",
+        "retry3/Z22/1440-handoff/sender-verify.txt",
+        "retry3/Z22/1440-handoff/receiver-verify.txt",
+        "retry3/Z22/1440-handoff/trace.json",
+        "first/Z22/390-handoff/sender.csv",
+        "first/Z22/390-handoff/receiver.csv",
+        "first/Z22/390-handoff/sender-verify.txt",
+        "first/Z22/390-handoff/receiver-verify.txt",
+        "first/Z22/390-handoff/trace.json",
+        "first/Z22/320-handoff/sender.csv",
+        "first/Z22/320-handoff/receiver.csv",
+        "first/Z22/320-handoff/sender-verify.txt",
+        "first/Z22/320-handoff/receiver-verify.txt",
+        "first/Z22/320-handoff/trace.json",
+        "download-review.json"
+      ]
+    },
+    {
+      "key": "C11",
+      "name": "C11",
+      "status": "passed",
+      "detail": "原圖和回傳均為五件、同序、同 ID、圖面全欄相符。接收後 0.140／0.016／0.199，暫改 255 保存後 0.075／−0.049／0.134，撤銷回 190 及 0.140／0.016／0.199。接收端自建 V1 As imported。來源的 Original 為 V2，Revised 為 V3。",
+      "evidence": [
+        "retry3/Z22/1440-handoff/sender.json",
+        "retry3/Z22/1440-handoff/C11-clean.png",
+        "retry3/Z22/1440-handoff/C11-received.png",
+        "retry3/Z22/1440-handoff/C11-edit.png",
+        "retry3/Z22/1440-handoff/C11-check-saved.png",
+        "retry3/Z22/1440-handoff/C11-restored.png",
+        "retry3/Z22/1440-handoff/receiver.json",
+        "retry3/Z22/1440-handoff/sender-verify.txt",
+        "retry3/Z22/1440-handoff/receiver-verify.txt",
+        "retry3/Z22/1440-handoff/trace.json",
+        "first/Z22/390-handoff/sender.json",
+        "first/Z22/390-handoff/C11-clean.png",
+        "first/Z22/390-handoff/C11-received.png",
+        "first/Z22/390-handoff/C11-edit.png",
+        "first/Z22/390-handoff/C11-check-saved.png",
+        "first/Z22/390-handoff/C11-restored.png",
+        "first/Z22/390-handoff/receiver.json",
+        "first/Z22/390-handoff/sender-verify.txt",
+        "first/Z22/390-handoff/receiver-verify.txt",
+        "first/Z22/390-handoff/trace.json",
+        "first/Z22/320-handoff/sender.json",
+        "first/Z22/320-handoff/C11-clean.png",
+        "first/Z22/320-handoff/C11-received.png",
+        "first/Z22/320-handoff/C11-edit.png",
+        "first/Z22/320-handoff/C11-check-saved.png",
+        "first/Z22/320-handoff/C11-restored.png",
+        "first/Z22/320-handoff/receiver.json",
+        "first/Z22/320-handoff/sender-verify.txt",
+        "first/Z22/320-handoff/receiver-verify.txt",
+        "first/Z22/320-handoff/trace.json",
+        "download-review.json",
+        "named/Z22/1440-named/received-compare.png"
+      ]
+    },
+    {
+      "key": "C12",
+      "name": "C12",
+      "status": "passed",
+      "detail": "三尺寸均完成 0.075／−0.049／0.134 → 0.140／0.016／0.199、比較、復原、重做及保存，重名未改錯，輸入時焦點保留，整頁橫向位移 0。排名進到 w-32 的 Nominal 並選取 255，Saved Original 短暫遮住下偏差。第一次點欄標仍聚焦，改點頂部數值後離開欄位。",
+      "evidence": [
+        "retry3/Z22/1440-handoff/C06-second-edit.png",
+        "retry3/Z22/1440-handoff/C06-comparison.png",
+        "retry3/Z22/1440-handoff/C06-undo.png",
+        "retry3/Z22/1440-handoff/C06-revised-saved.png",
+        "retry3/Z22/1440-handoff/trace.json",
+        "first/Z22/390-handoff/C06-second-edit.png",
+        "first/Z22/390-handoff/C06-comparison.png",
+        "first/Z22/390-handoff/C06-undo.png",
+        "first/Z22/390-handoff/C06-revised-saved.png",
+        "first/Z22/390-handoff/trace.json",
+        "first/Z22/320-handoff/C06-second-edit.png",
+        "first/Z22/320-handoff/C06-comparison.png",
+        "first/Z22/320-handoff/C06-undo.png",
+        "first/Z22/320-handoff/C06-revised-saved.png",
+        "first/Z22/320-handoff/trace.json",
+        "named/Z22/1440-named/contributor-focus.png",
+        "named/Z22/1440-named/trace.json",
+        "named/Z22/390-named/contributor-focus.png",
+        "named/Z22/390-named/compare-before-swipe.png",
+        "named/Z22/390-named/compare-after-swipe.png",
+        "named/Z22/390-named/trace.json",
+        "named/Z22/320-named/contributor-focus.png",
+        "named/Z22/320-named/compare-before-swipe.png",
+        "named/Z22/320-named/compare-after-swipe.png",
+        "named/Z22/320-named/trace.json"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Z22",
+    "firstFailures": [
+      {
+        "type": "harness",
+        "at": "C11-receive",
+        "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+        "evidence": [
+          "first/Z22/1440-handoff/trace.json",
+          "first/Z22/1440-handoff/stopped.png"
+        ]
+      },
+      {
+        "type": "harness",
+        "at": "C02",
+        "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+        "evidence": [
+          "first/Z22/1440-limits/trace.json",
+          "first/Z22/1440-limits/stopped.png"
+        ]
+      },
+      {
+        "type": "harness",
+        "at": "C07",
+        "observation": "按 Enter 後 3200ms 內未取得 filechooser 事件。",
+        "evidence": [
+          "first/Z22/1440-validation/trace.json",
+          "first/Z22/1440-validation/stopped.png"
+        ]
+      },
+      {
+        "type": "focus",
+        "at": "C06",
+        "observation": "手機點 Nominal 欄標仍聚焦原欄，Undo 可正常回原值。",
+        "evidence": [
+          "first/Z22/320-handoff/trace.json"
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "type": "harness",
+        "at": "C11-receive",
+        "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+        "evidence": [
+          "retry3/Z22/1440-handoff/trace.json"
+        ]
+      },
+      {
+        "type": "harness",
+        "at": "C02",
+        "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+        "evidence": [
+          "retry3/Z22/1440-limits/trace.json"
+        ]
+      },
+      {
+        "type": "harness",
+        "at": "C07",
+        "observation": "將 filechooser 的監聽提前到載入前，按鍵前等待 120ms，事件逾時改為 5500ms。相同入口與 Enter 重試成功。",
+        "evidence": [
+          "retry4/Z22/1440-validation/trace.json"
+        ]
+      },
+      {
+        "type": "focus",
+        "at": "C06",
+        "observation": "再從排名操作時，點置頂數字離開欄位，展開明細後復原及重做。",
+        "evidence": [
+          "named/Z22/320-named/trace.json"
+        ]
+      }
+    ],
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": [
+        "retry3/Z22/1440-handoff/receiver.json",
+        "download-review.json"
+      ]
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-fifth/f13-1440x900-initial.webp",
+    "mobile": "images/transfer-fifth/f13-390x640-initial.webp",
+    "short": "images/transfer-fifth/f13-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-fifth/f13-1440x900-active.webp",
+    "mobile": "images/transfer-fifth/f13-390x640-active.webp",
+    "short": "images/transfer-fifth/f13-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T17:28:51.474056+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-2/visual.json",
+      "alias": "Z22",
+      "visualOrder": [
+        [
+          "Z33"
+        ],
+        [
+          "Z18"
+        ],
+        [
+          "Z21"
+        ],
+        [
+          "Z22"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Z33"
+        ],
+        [
+          "Z18"
+        ],
+        [
+          "Z22"
+        ],
+        [
+          "Z21"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Z18"
+        ],
+        [
+          "Z22"
+        ],
+        [
+          "Z33"
+        ],
+        [
+          "Z21"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE-Productive-UI.txt",
+    "app.js",
+    "core.js",
+    "index.html",
+    "offline.js",
+    "style.css"
+  ],
+  "source": "candidates/fifth-f13/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f13/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f13/site",
+    "developmentFixturesInOriginal": []
+  }
+}

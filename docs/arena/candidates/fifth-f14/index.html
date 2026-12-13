@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meter log</title>
+  <link rel="stylesheet" href="log.css">
+  <script defer src="log.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="undoIcon" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h12a5.5 5.5 0 0 1 0 11h-4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V5h8l2 3h8v3M2 19l3-8h17l-3 8Z"/></symbol>
+    <symbol id="alertIcon" viewBox="0 0 24 24"><path d="M10.5 4a1.7 1.7 0 0 1 3 0l8.2 14a1.7 1.7 0 0 1-1.5 2.5H3.8A1.7 1.7 0 0 1 2.3 18Z"/><path d="M12 9v4m0 3v.3"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0ZM14 5l5 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap">
+      <h1>
+        <svg viewBox="0 0 40 40" aria-hidden="true" width="38" height="38">
+          <rect width="40" height="40" rx="11" fill="#12364c"/>
+          <path d="M7 26a13.6 13.6 0 1 1 26 0" fill="none" stroke="#74e7dc" stroke-width="3" stroke-linecap="round"/>
+          <path d="m14 32 5-10h-6l12-11-4 9h6Z" fill="white"/>
+        </svg>Meter log
+      </h1>
+      <div class="actions" id="utilities">
+        <button id="undo" disabled><svg aria-hidden="true"><use href="#undoIcon"/></svg>Undo</button>
+        <button id="redo" hidden><svg aria-hidden="true"><use href="#undoIcon"/></svg>Redo</button>
+        <button id="files" aria-expanded="false" aria-controls="fileActions">Files<svg aria-hidden="true"><use href="#down"/></svg></button>
+        <div id="fileActions">
+          <button id="csv" title="Download all readings as CSV"><svg aria-hidden="true"><use href="#download"/></svg>CSV</button>
+          <button id="backup" title="Save all meters and readings"><svg aria-hidden="true"><use href="#download"/></svg>Save JSON</button>
+          <button id="open"><svg aria-hidden="true"><use href="#folder"/></svg>Open JSON</button>
+        </div>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <label class="chooser">
+        <span class="sr">Meter</span>
+        <span class="choice" aria-hidden="true"><span id="identity"></span><span id="name"></span><svg><use href="#down"/></svg></span>
+        <select id="meter" aria-label="Meter"></select>
+      </label>
+      <button id="add" class="primary"><svg aria-hidden="true"><use href="#plus"/></svg>Add reading</button>
+    </div>
+    <p id="status" role="status"></p>
+    <section class="ledger" aria-label="Meter readings">
+      <div class="summary" id="summary">
+        <button id="explain" aria-haspopup="dialog"><span id="comparison"></span><svg aria-hidden="true"><use href="#info"/></svg></button>
+        <button id="review"><svg aria-hidden="true"><use href="#alertIcon"/></svg><span id="reviewCount"></span><svg class="jump" aria-hidden="true"><use href="#down"/></svg></button>
+        <span id="count"></span>
+      </div>
+      <table role="table" aria-label="Readings and usage, latest first">
+        <thead role="rowgroup"><tr role="row">
+          <th role="columnheader" scope="col">Read at</th>
+          <th role="columnheader" class="amount" scope="col">Total <span>kWh</span></th>
+          <th role="columnheader" class="usage" scope="col">Used <span>kWh</span></th>
+          <th role="columnheader" class="pace" scope="col">Daily average <span>kWh/day</span></th>
+          <th role="columnheader" class="notes" scope="col">Note</th>
+          <th role="columnheader" class="edit" scope="col"><span class="sr">Actions</span></th>
+        </tr></thead>
+        <tbody role="rowgroup" id="entries"></tbody>
+      </table>
+      <p id="empty" hidden>No readings yet.</p>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="entry">
+      <h2 id="title">Add reading</h2>
+      <div class="fields">
+        <label>Meter<select id="target"></select></label>
+        <div id="newMeter" hidden>
+          <label>New meter ID<input id="newId" type="text"></label>
+          <label>Meter name<input id="newName" type="text"></label>
+        </div>
+        <label>Read at<input id="at" type="datetime-local" required></label>
+        <label>Total kWh<input id="total" type="number" min="0" step="0.001" required inputmode="decimal"></label>
+        <div id="preview" aria-live="polite"></div>
+        <label>Note<textarea id="note" rows="2"></textarea></label>
+      </div>
+      <div class="bottom">
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="remove">Delete</button>
+          <button type="button" id="cancel">Cancel</button>
+          <button class="primary">Save</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="replace" aria-labelledby="question">
+    <h2 id="question">Replace this log?</h2>
+    <p id="incoming"></p>
+    <p id="replaceError" role="alert"></p>
+    <form class="actions">
+      <button type="button" id="reject" autofocus>Cancel</button>
+      <button class="primary" value="replace">Replace</button>
+    </form>
+  </dialog>
+  <dialog id="method" aria-labelledby="methodTitle">
+    <h2 id="methodTitle">Reading the log</h2>
+    <p><strong>Used</strong> is the change since this meter’s previous reading. Open Edit to see both ends of the interval. A lower total shows a drop to check. Equal totals mean zero use.</p>
+    <p><strong>Daily average</strong> puts every interval on the same scale. Divide use by elapsed time in days on the property clock. The longest bar marks the highest rate.</p>
+    <p><strong>The tick marks the median</strong> of this meter’s positive daily rates. With at least three positive intervals, a rate above twice the median is high. A positive rate below half is low. Review also includes all drops.</p>
+    <form method="dialog" class="actions"><button class="primary">Close</button></form>
+  </dialog>
+</body>
+</html>

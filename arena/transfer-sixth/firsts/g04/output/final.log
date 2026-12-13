@@ -1,0 +1,21 @@
+Viewport [ 1440, 900, 1440 ]
+final-100 audit 0 [] axe []
+PASS all 24 initial slots including 4 vacant, two unseeded
+PASS bad time rejected, draft reopened, same-name and other event stable, Enter, Escape focus, undo, reload, unchanged save, redo
+final-seed audit 0 [] axe []
+PASS explicit reseed and undo
+final-move audit 0 [] axe []
+final-swap audit 0 [] axe []
+final-scratch audit 0 [] axe []
+PASS cross-heat occupied swap, undo and redo, scratch, undo and redo, move to vacated lane, reload
+final-roster audit 0 [] axe []
+final-files audit 0 [] axe []
+PASS native JSON + CSV files checked independently incl 20 entries, prior placement of scratch, unseeded, drafts, original time and status, quoted team
+PASS print button invokes window.print and A4 PDF contains saved corrections, both events and scratch 2 pages
+Viewport [ 390, 640, 390 ]
+PASS 390 touch fresh client import, reload, complete JSON roundtrip, next correction, reinstate and reposition
+PASS CSV current and original import, undo replacement, malformed JSON rejected without changing work
+Viewport [ 320, 480, 320 ]
+PASS 320 touch edge button and label, ID tie, reseed, cross heat swap and undo, empty lane fill, reload, untouched neighbor event
+PASS simulated storage write failure, retry restores durable value
+Page errors or external requests []

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082e49">
+<title>Heat Sheet · Riverside Club Meet</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="desk">
+<header class="mast">
+  <div class="wrap bar">
+    <div class="brand"><svg aria-hidden="true" width="45" height="38" viewBox="0 0 48 40" fill="none">
+      <circle cx="33" cy="11" r="5.2" fill="#ffda58"/>
+      <path d="M8 13 19 5l10 14h-9l-4-8-6 5z" fill="currentColor"/><path d="M8 22 22 11l6 7-10 6z" fill="currentColor"/>
+      <path d="M2 23q5 4 11 0t11 0 11 0 11 0M2 31q5 4 11 0t11 0 11 0 11 0" stroke="#5de6e1" stroke-linecap="round" stroke-width="3.6"/>
+    </svg><span>Heat Sheet</span></div>
+    <span class="saved" id="saved"></span>
+    <div class="tools">
+      <button id="undo" data-act="undo" aria-keyshortcuts="Control+z Meta+z"></button>
+      <button id="redo" data-act="redo" aria-keyshortcuts="Control+Shift+z Meta+Shift+z"></button>
+      <button id="files" data-act="files" aria-label="Meet files, import and export"></button>
+      <button id="print" data-act="print" aria-label="Print all heats"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="warning" role="alert" hidden></div>
+  <div class="meet"><div><h1 id="title">Riverside Club Meet</h1><div class="sub" id="details"></div></div>
+    <button data-act="roster" id="roster"></button>
+  </div>
+  <div class="actionbar">
+    <nav aria-label="Events" id="events"></nav>
+    <div class="actions">
+      <button id="move" data-act="move" aria-label="Move / swap lanes" title="Move or swap lanes"></button>
+      <button id="seed" data-act="seed" aria-label="Reseed event" title="Reseed this event"></button>
+    </div>
+  </div>
+  <div id="moving" hidden></div>
+  <div id="sheets"></div>
+  <div id="extras"></div>
+  <div id="message" role="status"></div>
+</main>
+</div>
+<div id="paper"></div>
+<dialog id="popup" aria-labelledby="dialog-title"></dialog>
+<script type="module" src="desk.js"></script>
+</body>
+</html>

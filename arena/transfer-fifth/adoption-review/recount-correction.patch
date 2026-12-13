@@ -1,0 +1,23 @@
+--- first/recount.py
++++ final/recount.py
+@@ -112,7 +112,8 @@
+    if product['majorDataLoss']['observed']:major.append(a['alias'])
+    assert sorted(q['id'] for q in product['checks'])==[prefix+str(i).zfill(2) for i in range(1,13)]
+    def inspect(file):
+-    if not (d/file).is_file() or not (w/'review'/d.name/file).is_file():missingPaths.append([str(d),file])
++    original=(Path('visual')/t/file[13:]) if file.startswith('../../visual/') else d/file
++    if not original.is_file() or not (w/'review'/d.name/file).is_file():missingPaths.append([str(d),file])
+    for q in product['checks']:
+     status={'passed':'pass','failed':'fail'}.get(q['status'],q['status'])
+     assert status in ('pass','fail','blocked','unobserved') and q['evidence']
+@@ -157,7 +158,9 @@
+ (here/'counter.log').write_text(check.stdout+check.stderr)
+ check.check_returncode()
+ other=load(workspace/'counter/results.json')
+-assert other["allConditionPairs"]==pairs
++def key_pair(x):
++ return x["task"],x["repetition"],x["leftCondition"],x["rightCondition"],x["metric"]
++assert sorted(other["allConditionPairs"],key=key_pair)==sorted(pairs,key=key_pair)
+ assert other["preference"]==pref['all']
+ for t in tasks:
+  assert other["preferenceByTask"][t]==pref[t]

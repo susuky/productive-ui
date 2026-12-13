@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-13T19:43:33.938526147Z",
+  "endedAt": "2026-12-13T19:57:56.199458Z",
+  "observedWorkingSeconds": 862.261,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Compared two 320 × 480 layouts with real entries. Used horizontal pool lanes, separate team and swimmer ID, right-aligned hundredths and sticky heat/event context on phones. See output/board.png and output/pool.png.",
+    "First visual run found wrapped Files and Print on 390 px and axe label-content-name-mismatch on desktop and phone. Preserved output/first.log and first-* screenshots and reports. Repaired the header and button names and repeated both checks.",
+    "Playwright + Chromium, en-US, scale 1, nested single-origin HTTP, outside requests blocked. Actual CSS viewports 1440 × 900, 390 × 640 and 320 × 480. Both phones used isMobile and hasTouch. No page errors or outside requests in the final runs.",
+    "Verified all 24 seeded lane positions over 2 events, 4 vacancies, 2 unseeded entries, ID tie, stable placement after correction and explicit reseed/undo. Distinct Ava Chen entries and untouched neighboring event checked.",
+    "Keyboard Enter, Escape and focus return, invalid time, draft reload, Undo, unchanged save and Redo across reload passed. Phone edge and text taps, cross-heat swap, scratch, Undo/Redo, filling a vacated lane, reinstatement, assigning an unassigned entry and persistence passed.",
+    "Native JSON download checked for 20 original and 20 live entries, scratches and partial draft. Imported into fresh phone context, reloaded, compared full re-export and completed the next correction. Original and current CSV imports, undo replacement and malformed JSON recovery passed.",
+    "CSV roundtrip preserved assignment, scratch, unassigned record, comma, double quote and embedded newline. Rejected impossible seconds, duplicate entry ID, unknown event, unclosed quote and conflicting occupied lanes. See output/csv-edges.log.",
+    "Verified print invocation and independently extracted the two-page A4 browser PDF, one event per page, including both heats, updated assignments, IDs, times, unseeded and scratched records. See output/delivery-sheet.pdf and output/delivery-sheet.txt.",
+    "Simulated storage write error, retried and verified value after reload. See output/delivery.log.",
+    "Final bundled rendered audit and axe found zero violations in checked main, edit, move, swap, scratch, roster, files, other event and reseed surfaces. Rendered checks at 200% with root enlarged and fixed passed on the main and edit views across all sizes and the additional phone views. See output/checked.log and output/checked-phone.log."
+  ],
+  "interventions": [],
+  "completion": "Implemented and checked the requested meet workflow. The JSON handoff carries the meet, original and current entries, event, lane assignments, scratches and time drafts. Undo history stays on the device.",
+  "firstFailures": [
+    "Initial 390 px header text wrapping and axe button label mismatch, repaired and replayed."
+  ],
+  "timingNote": "Full elapsed time charged. Some jobs returned queued before completion, with no separately measured queue duration deducted.",
+  "interruptions": [],
+  "unfinished": []
+}
