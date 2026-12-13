@@ -1,0 +1,56 @@
+<button type="button" id="palette-toggle" aria-expanded="false" aria-controls="palette-dock" aria-keyshortcuts="Alt+P" title="Palettes (Alt+P)">
+  <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+    <rect x="2" y="2" width="8" height="8" rx="2" fill="#f6ba26"/>
+    <rect x="12" y="2" width="8" height="8" rx="2" fill="#ff8964"/>
+    <rect x="2" y="12" width="8" height="8" rx="2" fill="#67d5cc"/>
+    <rect x="12" y="12" width="8" height="8" rx="2" fill="#f7f8fa"/>
+  </svg>Palettes
+  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 8 6 3l5 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+</button>
+<section id="palette-dock" aria-label="Color palettes" hidden>
+  <div class="palette-tools">
+    <select id="palette-list" aria-label="Active palette"></select>
+    <button type="button" id="palette-new" aria-label="New palette">＋ New</button>
+    <button type="button" id="palette-edit">Edit</button>
+  </div>
+  <div class="palette-context">
+    <span id="palette-scope" role="status"></span>
+    <button type="button" id="palette-multi" aria-pressed="false" title="Tap shapes to add or remove them from the selection">Multi-select</button>
+  </div>
+  <div id="palette-swatches" role="group" aria-label="Fill swatches"></div>
+  <div class="palette-transfer">
+    <button type="button" id="palette-import">Import</button>
+    <button type="button" id="palette-export">Export</button>
+    <input type="file" id="palette-file" accept=".json,application/json" hidden>
+  </div>
+  <div id="palette-error" role="alert" hidden></div>
+</section>
+<dialog id="palette-dialog" aria-labelledby="palette-heading">
+  <form novalidate>
+    <header>
+      <h2 id="palette-heading"></h2>
+      <button type="button" id="palette-delete" hidden>Delete palette</button>
+    </header>
+    <label for="palette-name">Palette name</label>
+    <input type="text" id="palette-name" autocomplete="off" spellcheck="false" required>
+    <div class="palette-subhead">
+      <strong>Colors · Hex</strong>
+      <button type="button" id="palette-add">＋ Add color</button>
+    </div>
+    <div id="palette-rows"></div>
+    <footer>
+      <p id="palette-message" role="alert" hidden></p>
+      <button type="button" id="palette-cancel">Cancel</button>
+      <button type="submit" id="palette-save" aria-label="Save palette">Save</button>
+    </footer>
+  </form>
+</dialog>
+<template id="palette-row">
+  <div class="palette-row">
+    <input type="color">
+    <input type="text" autocomplete="off" spellcheck="false" required>
+    <button type="button" data-action="up"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12l6-6 6 6"/></svg></button>
+    <button type="button" data-action="down"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8l6 6 6-6"/></svg></button>
+    <button type="button" data-action="remove"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg></button>
+  </div>
+</template>

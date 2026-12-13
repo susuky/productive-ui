@@ -1,0 +1,29 @@
+mainsail 153.4 171.1 mainsail
+sun 230 141 sun
+sun 230 141 sun
+touch deselection ok
+TRACE touchend tools_rect SE-FLYINGBUTTON select DIV
+TRACE mousedown tools_rect SE-FLYINGBUTTON select DIV
+TRACE click tools_rect SE-FLYINGBUTTON select DIV
+TRACE touchend tools_rect SE-FLYINGBUTTON select DIV
+TRACE mousedown tools_rect SE-FLYINGBUTTON select DIV
+TRACE click tools_rect SE-FLYINGBUTTON select DIV
+before touch [ 'select', 1 ]
+TRACE mousedown mainsail path select path
+TRACE touchend mainsail path select path
+TRACE modeChange undefined #document select #document
+svg mainsail" d="M137,57 L137,121 L85,121 Q117,98 137,57 z" stroke="#173949" stroke-width="3" stroke-linejoin="round" fill="#E55D4F"></path><path id="jib" d="M 107 32 L 145 91 L 107 91 L 107 32 z" stroke="#173949" stroke-width="3" stroke-linejoin="round" fill="#FFFEF5" style="pointer-events: inherit;"></path><path id="hull" d="M 30 101 L 169 101 L 143 122 L 50 122 L 30 101 z" stroke="#173949" stroke-width="4" stroke-linejoin="round" fill="#F3B644" style="pointer-events: inherit;"></path><circle id="porthole" cx="126" cy="111" r="4" fill="#173949" style="pointer-events: inherit;"></circle><path id="foam" d="M22,132L52,132M66,132L151,132M169,132L187,132M109,144L153,144M38,144L77,144" fill="none" stroke="#F5E9D0" stroke-width="3" stroke-linecap="round" style="pointer-events: inherit;"></path></g>
+touch drawing [ 'select', 1 ]
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(await page.locator('#svgcontent rect').count()>1)
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f03/output/probe.cjs:96:9
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f03/output/probe.cjs:47:2) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
