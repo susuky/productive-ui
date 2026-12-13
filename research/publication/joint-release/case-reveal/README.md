@@ -11,3 +11,7 @@
 `local/result.json` 記錄實際寬度、滑動範圍、把手外框、比例文字及分隔線位置；全部通過。對應畫面保存在 `local/`。Chromium 159，2026-12-13 04:12 UTC。
 
 公開重播使用同一腳本，設定 `PUBLIC_URL=https://susuky.github.io/productive-ui/` 與新的 `REVEAL_OUTPUT` 目錄。此處本機紀錄屬修正者驗證；公開重播及新代理的獨立判斷另行保存。
+
+## 正式公開重播
+
+公開部署 `39c6a5212`（[Pages run 49066035432](https://github.com/susuky/productive-ui/actions/runs/49066035432)）成功。相同腳本於 2026-12-13 04:24 UTC 對正式網址完成 18 次模式切換與 26 次邊界檢查，全部通過；結果、畫面、部署紀錄在 `public/`。GitHub 實際發布為 29,750 檔、796,472,564 bytes，原始圖檔仍保留。

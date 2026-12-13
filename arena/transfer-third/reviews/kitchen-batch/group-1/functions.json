@@ -1,0 +1,758 @@
+{
+  "task": "kitchen-batch",
+  "group": 1,
+  "reviewer": "kitchen-batch-independent-1",
+  "judgedAt": "2026-12-13T04:21:31.583792+00:00",
+  "products": {
+    "V04": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+          "status": "passed",
+          "expected": "五道原食譜，依序 2、2、4、1、2 份。",
+          "actual": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+          "evidence": [
+            "flow/V04-1440x900-import.txt",
+            "flow/V04-1440x900-trace.json",
+            "flow/V04-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+          "status": "passed",
+          "expected": "3、1、2、2 份，檸檬蛋未排。",
+          "actual": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+          "evidence": [
+            "flow/V04-1440x900-active.png",
+            "flow/V04-1440x900-trace.json",
+            "flow/V04-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+          "status": "passed",
+          "expected": "白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "evidence": [
+            "flow/V04-1440x900-active.txt",
+            "flow/V04-1440x900-active.png",
+            "flow/V04-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+          "status": "passed",
+          "expected": "醬油 31.25 ml、白胡椒粉 0.25 g、豆腐 140 g、橄欖油 10 ml。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+          "evidence": [
+            "flow/V04-1440x900-active.txt",
+            "flow/V04-1440x900-active.png",
+            "flow/V04-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+          "status": "passed",
+          "expected": "新鮮香菇 120 g、6 個，乾燥香菇 6 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+          "evidence": [
+            "flow/V04-1440x900-active.txt",
+            "flow/V04-1440x900-active.png",
+            "flow/V04-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+          "status": "passed",
+          "expected": "UTF-8、指定五欄、12 列，品項與單位同時分組。",
+          "actual": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+          "evidence": [
+            "flow/V04-1440x900-base.csv",
+            "flow/V04-1440x900-active.txt"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+          "status": "passed",
+          "expected": "改 3 份為 435 g、8 個、38.75 ml、38 g、960 ml，改回後 12 項還原。",
+          "actual": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+          "evidence": [
+            "flow/V04-1440x900-three.txt",
+            "flow/V04-1440x900-three.csv",
+            "flow/V04-1440x900-one.txt",
+            "flow/V04-1440x900-one.csv"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+          "status": "passed",
+          "expected": "移除湯品剩 9 項，水 325 ml、蛋 5 個、蔥 18 g。復原 4 道 12 項。",
+          "actual": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+          "evidence": [
+            "flow/V04-1440x900-removed.png",
+            "flow/V04-1440x900-removed.txt",
+            "flow/V04-1440x900-undo.txt",
+            "flow/V04-1440x900-undo.csv",
+            "flow/V04-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+          "status": "passed",
+          "expected": "原食譜為原始單道 JSON，2 份、醬油 7.5 ml，原檔可重新匯入。",
+          "actual": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+          "evidence": [
+            "flow/V04-1440x900-recipe.json",
+            "flow/V04-1440x900-single.txt",
+            "flow/V04-1440x900-single-trace.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+          "status": "passed",
+          "expected": "重載及重開維持 5 道、安排 4 道、選中蔥花蛋拌飯 1 份。",
+          "actual": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+          "evidence": [
+            "flow/V04-1440x900-reload.txt",
+            "flow/V04-1440x900-reopen.png",
+            "flow/V04-1440x900-reopen.txt",
+            "flow/V04-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+          "status": "passed",
+          "expected": "四種手機首屏均須顯示蔥花蛋拌飯 1 份與可用份數控制。",
+          "actual": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+          "evidence": [
+            "flow/V04-1440x900-work.json",
+            "phone/V04-received-first-sheet.png",
+            "phone/V04-390x844-received-first.png",
+            "phone/V04-390x844-received-first.txt",
+            "phone/V04-390x844-trace.json",
+            "phone/V04-390x844-three.txt",
+            "phone/V04-320x568-received-first.png",
+            "phone/V04-320x568-received-first.txt",
+            "phone/V04-320x568-trace.json",
+            "phone/V04-320x568-three.txt",
+            "phone/V04-390x640-received-first.png",
+            "phone/V04-390x640-received-first.txt",
+            "phone/V04-390x640-trace.json",
+            "phone/V04-390x640-three.txt",
+            "phone/V04-320x480-received-first.png",
+            "phone/V04-320x480-received-first.txt",
+            "phone/V04-320x480-trace.json",
+            "phone/V04-320x480-three.txt"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+          "status": "passed",
+          "expected": "四機改飯為 3 份，檸檬蛋 1 份。13 列，雞蛋 9 個、檸檬汁 3.75 ml、白米 435 g、醬油 38.75 ml。重開仍在。",
+          "actual": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+          "evidence": [
+            "phone/V04-390x844-lime.txt",
+            "phone/V04-390x844-shopping.txt",
+            "phone/V04-390x844-phone.csv",
+            "phone/V04-390x844-reopen.txt",
+            "phone/V04-390x844-reopen-shopping.txt",
+            "phone/V04-390x844-reopen.csv",
+            "phone/V04-320x568-lime.txt",
+            "phone/V04-320x568-shopping.txt",
+            "phone/V04-320x568-phone.csv",
+            "phone/V04-320x568-reopen.txt",
+            "phone/V04-320x568-reopen-shopping.txt",
+            "phone/V04-320x568-reopen.csv",
+            "phone/V04-390x640-lime.txt",
+            "phone/V04-390x640-shopping.txt",
+            "phone/V04-390x640-phone.csv",
+            "phone/V04-390x640-reopen.txt",
+            "phone/V04-390x640-reopen-shopping.txt",
+            "phone/V04-390x640-reopen.csv",
+            "phone/V04-320x480-lime.txt",
+            "phone/V04-320x480-shopping.txt",
+            "phone/V04-320x480-phone.csv",
+            "phone/V04-320x480-reopen.txt",
+            "phone/V04-320x480-reopen-shopping.txt",
+            "phone/V04-320x480-reopen.csv"
+          ]
+        }
+      ]
+    },
+    "V32": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+          "status": "passed",
+          "expected": "五道原食譜，依序 2、2、4、1、2 份。",
+          "actual": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+          "evidence": [
+            "flow/V32-1440x900-import.txt",
+            "flow/V32-1440x900-trace.json",
+            "flow/V32-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+          "status": "passed",
+          "expected": "3、1、2、2 份，檸檬蛋未排。",
+          "actual": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+          "evidence": [
+            "flow/V32-1440x900-active.png",
+            "flow/V32-1440x900-trace.json",
+            "flow/V32-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+          "status": "passed",
+          "expected": "白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "evidence": [
+            "flow/V32-1440x900-active.txt",
+            "flow/V32-1440x900-active.png",
+            "flow/V32-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+          "status": "passed",
+          "expected": "醬油 31.25 ml、白胡椒粉 0.25 g、豆腐 140 g、橄欖油 10 ml。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+          "evidence": [
+            "flow/V32-1440x900-active.txt",
+            "flow/V32-1440x900-active.png",
+            "flow/V32-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+          "status": "passed",
+          "expected": "新鮮香菇 120 g、6 個，乾燥香菇 6 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+          "evidence": [
+            "flow/V32-1440x900-active.txt",
+            "flow/V32-1440x900-active.png",
+            "flow/V32-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+          "status": "passed",
+          "expected": "UTF-8、指定五欄、12 列，品項與單位同時分組。",
+          "actual": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+          "evidence": [
+            "flow/V32-1440x900-base.csv",
+            "flow/V32-1440x900-active.txt"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+          "status": "passed",
+          "expected": "改 3 份為 435 g、8 個、38.75 ml、38 g、960 ml，改回後 12 項還原。",
+          "actual": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+          "evidence": [
+            "flow/V32-1440x900-three.txt",
+            "flow/V32-1440x900-three.csv",
+            "flow/V32-1440x900-one.txt",
+            "flow/V32-1440x900-one.csv"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+          "status": "passed",
+          "expected": "移除湯品剩 9 項，水 325 ml、蛋 5 個、蔥 18 g。復原 4 道 12 項。",
+          "actual": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+          "evidence": [
+            "flow/V32-1440x900-removed.png",
+            "flow/V32-1440x900-removed.txt",
+            "flow/V32-1440x900-undo.txt",
+            "flow/V32-1440x900-undo.csv",
+            "flow/V32-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+          "status": "passed",
+          "expected": "原食譜為原始單道 JSON，2 份、醬油 7.5 ml，原檔可重新匯入。",
+          "actual": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+          "evidence": [
+            "flow/V32-1440x900-recipe.json",
+            "flow/V32-1440x900-single.txt",
+            "flow/V32-1440x900-single-trace.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+          "status": "passed",
+          "expected": "重載及重開維持 5 道、安排 4 道、選中蔥花蛋拌飯 1 份。",
+          "actual": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+          "evidence": [
+            "flow/V32-1440x900-reload.txt",
+            "flow/V32-1440x900-reopen.png",
+            "flow/V32-1440x900-reopen.txt",
+            "flow/V32-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+          "status": "passed",
+          "expected": "四種手機首屏均須顯示蔥花蛋拌飯 1 份與可用份數控制。",
+          "actual": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+          "evidence": [
+            "flow/V32-1440x900-work.json",
+            "phone/V32-received-first-sheet.png",
+            "phone/V32-390x844-received-first.png",
+            "phone/V32-390x844-received-first.txt",
+            "phone/V32-390x844-trace.json",
+            "phone/V32-390x844-three.txt",
+            "phone/V32-320x568-received-first.png",
+            "phone/V32-320x568-received-first.txt",
+            "phone/V32-320x568-trace.json",
+            "phone/V32-320x568-three.txt",
+            "phone/V32-390x640-received-first.png",
+            "phone/V32-390x640-received-first.txt",
+            "phone/V32-390x640-trace.json",
+            "phone/V32-390x640-three.txt",
+            "phone/V32-320x480-received-first.png",
+            "phone/V32-320x480-received-first.txt",
+            "phone/V32-320x480-trace.json",
+            "phone/V32-320x480-three.txt"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+          "status": "passed",
+          "expected": "四機改飯為 3 份，檸檬蛋 1 份。13 列，雞蛋 9 個、檸檬汁 3.75 ml、白米 435 g、醬油 38.75 ml。重開仍在。",
+          "actual": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+          "evidence": [
+            "phone/V32-390x844-lime.txt",
+            "phone/V32-390x844-shopping.txt",
+            "phone/V32-390x844-phone.csv",
+            "phone/V32-390x844-reopen.txt",
+            "phone/V32-390x844-reopen-shopping.txt",
+            "phone/V32-390x844-reopen.csv",
+            "phone/V32-320x568-lime.txt",
+            "phone/V32-320x568-shopping.txt",
+            "phone/V32-320x568-phone.csv",
+            "phone/V32-320x568-reopen.txt",
+            "phone/V32-320x568-reopen-shopping.txt",
+            "phone/V32-320x568-reopen.csv",
+            "phone/V32-390x640-lime.txt",
+            "phone/V32-390x640-shopping.txt",
+            "phone/V32-390x640-phone.csv",
+            "phone/V32-390x640-reopen.txt",
+            "phone/V32-390x640-reopen-shopping.txt",
+            "phone/V32-390x640-reopen.csv",
+            "phone/V32-320x480-lime.txt",
+            "phone/V32-320x480-shopping.txt",
+            "phone/V32-320x480-phone.csv",
+            "phone/V32-320x480-reopen.txt",
+            "phone/V32-320x480-reopen-shopping.txt",
+            "phone/V32-320x480-reopen.csv"
+          ]
+        }
+      ]
+    },
+    "V35": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+          "status": "passed",
+          "expected": "五道原食譜，依序 2、2、4、1、2 份。",
+          "actual": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+          "evidence": [
+            "flow/V35-1440x900-import.txt",
+            "flow/V35-1440x900-trace.json",
+            "flow/V35-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+          "status": "passed",
+          "expected": "3、1、2、2 份，檸檬蛋未排。",
+          "actual": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+          "evidence": [
+            "flow/V35-1440x900-active.png",
+            "flow/V35-1440x900-trace.json",
+            "flow/V35-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+          "status": "passed",
+          "expected": "白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "evidence": [
+            "flow/V35-1440x900-active.txt",
+            "flow/V35-1440x900-active.png",
+            "flow/V35-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+          "status": "passed",
+          "expected": "醬油 31.25 ml、白胡椒粉 0.25 g、豆腐 140 g、橄欖油 10 ml。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+          "evidence": [
+            "flow/V35-1440x900-active.txt",
+            "flow/V35-1440x900-active.png",
+            "flow/V35-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+          "status": "passed",
+          "expected": "新鮮香菇 120 g、6 個，乾燥香菇 6 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+          "evidence": [
+            "flow/V35-1440x900-active.txt",
+            "flow/V35-1440x900-active.png",
+            "flow/V35-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+          "status": "passed",
+          "expected": "UTF-8、指定五欄、12 列，品項與單位同時分組。",
+          "actual": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+          "evidence": [
+            "flow/V35-1440x900-base.csv",
+            "flow/V35-1440x900-active.txt"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+          "status": "passed",
+          "expected": "改 3 份為 435 g、8 個、38.75 ml、38 g、960 ml，改回後 12 項還原。",
+          "actual": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+          "evidence": [
+            "flow/V35-1440x900-three.txt",
+            "flow/V35-1440x900-three.csv",
+            "flow/V35-1440x900-one.txt",
+            "flow/V35-1440x900-one.csv"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+          "status": "passed",
+          "expected": "移除湯品剩 9 項，水 325 ml、蛋 5 個、蔥 18 g。復原 4 道 12 項。",
+          "actual": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+          "evidence": [
+            "flow/V35-1440x900-removed.png",
+            "flow/V35-1440x900-removed.txt",
+            "flow/V35-1440x900-undo.txt",
+            "flow/V35-1440x900-undo.csv",
+            "flow/V35-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+          "status": "passed",
+          "expected": "原食譜為原始單道 JSON，2 份、醬油 7.5 ml，原檔可重新匯入。",
+          "actual": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+          "evidence": [
+            "flow/V35-1440x900-recipe.json",
+            "flow/V35-1440x900-single.txt",
+            "flow/V35-1440x900-single-trace.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+          "status": "passed",
+          "expected": "重載及重開維持 5 道、安排 4 道、選中蔥花蛋拌飯 1 份。",
+          "actual": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+          "evidence": [
+            "flow/V35-1440x900-reload.txt",
+            "flow/V35-1440x900-reopen.png",
+            "flow/V35-1440x900-reopen.txt",
+            "flow/V35-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+          "status": "passed",
+          "expected": "四種手機首屏均須顯示蔥花蛋拌飯 1 份與可用份數控制。",
+          "actual": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+          "evidence": [
+            "flow/V35-1440x900-work.json",
+            "phone/V35-received-first-sheet.png",
+            "phone/V35-390x844-received-first.png",
+            "phone/V35-390x844-received-first.txt",
+            "phone/V35-390x844-trace.json",
+            "phone/V35-390x844-three.txt",
+            "phone/V35-320x568-received-first.png",
+            "phone/V35-320x568-received-first.txt",
+            "phone/V35-320x568-trace.json",
+            "phone/V35-320x568-three.txt",
+            "phone/V35-390x640-received-first.png",
+            "phone/V35-390x640-received-first.txt",
+            "phone/V35-390x640-trace.json",
+            "phone/V35-390x640-three.txt",
+            "phone/V35-320x480-received-first.png",
+            "phone/V35-320x480-received-first.txt",
+            "phone/V35-320x480-trace.json",
+            "phone/V35-320x480-three.txt"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+          "status": "passed",
+          "expected": "四機改飯為 3 份，檸檬蛋 1 份。13 列，雞蛋 9 個、檸檬汁 3.75 ml、白米 435 g、醬油 38.75 ml。重開仍在。",
+          "actual": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+          "evidence": [
+            "phone/V35-390x844-lime.txt",
+            "phone/V35-390x844-shopping.txt",
+            "phone/V35-390x844-phone.csv",
+            "phone/V35-390x844-reopen.txt",
+            "phone/V35-390x844-reopen-shopping.txt",
+            "phone/V35-390x844-reopen.csv",
+            "phone/V35-320x568-lime.txt",
+            "phone/V35-320x568-shopping.txt",
+            "phone/V35-320x568-phone.csv",
+            "phone/V35-320x568-reopen.txt",
+            "phone/V35-320x568-reopen-shopping.txt",
+            "phone/V35-320x568-reopen.csv",
+            "phone/V35-390x640-lime.txt",
+            "phone/V35-390x640-shopping.txt",
+            "phone/V35-390x640-phone.csv",
+            "phone/V35-390x640-reopen.txt",
+            "phone/V35-390x640-reopen-shopping.txt",
+            "phone/V35-390x640-reopen.csv",
+            "phone/V35-320x480-lime.txt",
+            "phone/V35-320x480-shopping.txt",
+            "phone/V35-320x480-phone.csv",
+            "phone/V35-320x480-reopen.txt",
+            "phone/V35-320x480-reopen-shopping.txt",
+            "phone/V35-320x480-reopen.csv"
+          ]
+        }
+      ]
+    },
+    "V30": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+          "status": "passed",
+          "expected": "五道原食譜，依序 2、2、4、1、2 份。",
+          "actual": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+          "evidence": [
+            "flow/V30-1440x900-import.txt",
+            "flow/V30-1440x900-trace.json",
+            "flow/V30-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+          "status": "passed",
+          "expected": "3、1、2、2 份，檸檬蛋未排。",
+          "actual": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+          "evidence": [
+            "flow/V30-1440x900-active.png",
+            "flow/V30-1440x900-trace.json",
+            "flow/V30-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+          "status": "passed",
+          "expected": "白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+          "evidence": [
+            "flow/V30-1440x900-active.txt",
+            "flow/V30-1440x900-active.png",
+            "flow/V30-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+          "status": "passed",
+          "expected": "醬油 31.25 ml、白胡椒粉 0.25 g、豆腐 140 g、橄欖油 10 ml。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+          "evidence": [
+            "flow/V30-1440x900-active.txt",
+            "flow/V30-1440x900-active.png",
+            "flow/V30-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+          "status": "passed",
+          "expected": "新鮮香菇 120 g、6 個，乾燥香菇 6 g。",
+          "actual": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+          "evidence": [
+            "flow/V30-1440x900-active.txt",
+            "flow/V30-1440x900-active.png",
+            "flow/V30-1440x900-base.csv"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+          "status": "passed",
+          "expected": "UTF-8、指定五欄、12 列，品項與單位同時分組。",
+          "actual": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+          "evidence": [
+            "flow/V30-1440x900-base.csv",
+            "flow/V30-1440x900-active.txt"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+          "status": "passed",
+          "expected": "改 3 份為 435 g、8 個、38.75 ml、38 g、960 ml，改回後 12 項還原。",
+          "actual": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+          "evidence": [
+            "flow/V30-1440x900-three.txt",
+            "flow/V30-1440x900-three.csv",
+            "flow/V30-1440x900-one.txt",
+            "flow/V30-1440x900-one.csv"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+          "status": "passed",
+          "expected": "移除湯品剩 9 項，水 325 ml、蛋 5 個、蔥 18 g。復原 4 道 12 項。",
+          "actual": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+          "evidence": [
+            "flow/V30-1440x900-removed.png",
+            "flow/V30-1440x900-removed.txt",
+            "flow/V30-1440x900-undo.txt",
+            "flow/V30-1440x900-undo.csv",
+            "flow/V30-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+          "status": "passed",
+          "expected": "原食譜為原始單道 JSON，2 份、醬油 7.5 ml，原檔可重新匯入。",
+          "actual": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+          "evidence": [
+            "flow/V30-1440x900-recipe.json",
+            "flow/V30-1440x900-single.txt",
+            "flow/V30-1440x900-single-trace.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+          "status": "passed",
+          "expected": "重載及重開維持 5 道、安排 4 道、選中蔥花蛋拌飯 1 份。",
+          "actual": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+          "evidence": [
+            "flow/V30-1440x900-reload.txt",
+            "flow/V30-1440x900-reopen.png",
+            "flow/V30-1440x900-reopen.txt",
+            "flow/V30-1440x900-work.json"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+          "status": "passed",
+          "expected": "四種手機首屏均須顯示蔥花蛋拌飯 1 份與可用份數控制。",
+          "actual": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+          "evidence": [
+            "flow/V30-1440x900-work.json",
+            "phone/V30-received-first-sheet.png",
+            "phone/V30-390x844-received-first.png",
+            "phone/V30-390x844-received-first.txt",
+            "phone/V30-390x844-trace.json",
+            "phone/V30-390x844-three.txt",
+            "phone/V30-320x568-received-first.png",
+            "phone/V30-320x568-received-first.txt",
+            "phone/V30-320x568-trace.json",
+            "phone/V30-320x568-three.txt",
+            "phone/V30-390x640-received-first.png",
+            "phone/V30-390x640-received-first.txt",
+            "phone/V30-390x640-trace.json",
+            "phone/V30-390x640-three.txt",
+            "phone/V30-320x480-received-first.png",
+            "phone/V30-320x480-received-first.txt",
+            "phone/V30-320x480-trace.json",
+            "phone/V30-320x480-three.txt"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+          "status": "passed",
+          "expected": "四機改飯為 3 份，檸檬蛋 1 份。13 列，雞蛋 9 個、檸檬汁 3.75 ml、白米 435 g、醬油 38.75 ml。重開仍在。",
+          "actual": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+          "evidence": [
+            "phone/V30-390x844-lime.txt",
+            "phone/V30-390x844-shopping.txt",
+            "phone/V30-390x844-phone.csv",
+            "phone/V30-390x844-reopen.txt",
+            "phone/V30-390x844-reopen-shopping.txt",
+            "phone/V30-390x844-reopen.csv",
+            "phone/V30-320x568-lime.txt",
+            "phone/V30-320x568-shopping.txt",
+            "phone/V30-320x568-phone.csv",
+            "phone/V30-320x568-reopen.txt",
+            "phone/V30-320x568-reopen-shopping.txt",
+            "phone/V30-320x568-reopen.csv",
+            "phone/V30-390x640-lime.txt",
+            "phone/V30-390x640-shopping.txt",
+            "phone/V30-390x640-phone.csv",
+            "phone/V30-390x640-reopen.txt",
+            "phone/V30-390x640-reopen-shopping.txt",
+            "phone/V30-390x640-reopen.csv",
+            "phone/V30-320x480-lime.txt",
+            "phone/V30-320x480-shopping.txt",
+            "phone/V30-320x480-phone.csv",
+            "phone/V30-320x480-reopen.txt",
+            "phone/V30-320x480-reopen-shopping.txt",
+            "phone/V30-320x480-reopen.csv"
+          ]
+        }
+      ]
+    }
+  },
+  "tokens": null,
+  "cost": null
+}
