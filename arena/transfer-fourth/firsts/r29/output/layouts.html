@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{background:#f2f5f8;color:#132b3a;font:16px system-ui;margin:0 auto;padding:20px;max-width:1120px}
+header,.filters,.record,.head{display:flex;align-items:center;gap:10px}
+strong{font-size:1.2em}header{margin-bottom:18px}
+header strong,input{flex:1;min-width:0}main{display:grid;grid-template-columns:1.8fr 1fr;gap:20px}
+ul,aside{padding:0;list-style:none;margin:12px 0;background:white;border-radius:12px}button,input,textarea{border:1px solid #98aeb9;color:inherit;background:white;border-radius:9px;font:inherit;padding:10px}button{font-weight:600;min-height:44px}
+.blue{background:#174bb5;color:white;border:0;padding-inline:22px}
+.record{padding:12px 16px;border-bottom:1px solid #e6ecee}
+.tkt{font-size:17px;font-weight:bold;font-family:monospace;color:#345272}
+.person{flex:1;min-width:0}small{display:block;color:#546778;font-size:14px}
+.active{background:#e0edff;box-shadow:inset 4px 0 #174bb5}
+aside{align-self:start;overflow:hidden;margin:0}
+.head{background:#142e45;color:white;justify-content:space-between;padding:22px}
+.head .tkt{color:white;border-left:1px dashed white;padding-left:15px}
+.editor{padding:22px}textarea{width:100%;display:block;margin:12px auto;resize:none}
+.head small{color:#e0edff;margin-top:6px}.undo{color:#174bb5;border:none;font-size:14px}
+.modeB main{display:block;margin:auto;max-width:800px}.modeB aside{display:none}
+.modeB .record{background:white}.modeB ul{background:transparent}.modeB .active{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px;background:#fffcec;box-shadow:inset 5px 0 #d09b20}
+.modeB .active .tkt{font-size:22px}.modeB .active textarea{margin-top:0}
+.modeB .blue{background:#087060}.modeB .undo{color:#087060}
+.modeB .person{order:-1}
+@media(max-width:700px){
+body{padding:12px}aside{display:none}main{display:block}
+header{font-size:14px}header strong{white-space:nowrap}.record{padding:13px 10px}
+.blue{padding-inline:16px} .modeB .active{grid-template-columns:1fr;gap:9px}.modeB .active .left{display:flex;gap:15px}
+}
+</style>
+<header><strong>海岸開放日</strong> <span>5 / 14</span> <button>交班</button></header>
+<main><section><div class="filters"><input placeholder="搜尋姓名、單位、票號"><button>下午⌄</button></div>
+<div class="filters"><b style="flex:1">全部 7</b> 未報到 5　已報到 2</div><ul></ul></section>
+<aside></aside></main><script>
+fetch('../input/app/sample.json').then(r=>r.json()).then(d=>{
+ const b=location.search==='?b';document.body.classList.toggle('modeB',b)
+ for(const x of d.attendees.filter(x=>x.session==='下午')){
+ const active=x.id===d.selectedId
+ const row=document.createElement('li');row.className='record'+(active?' active':'')
+ const person='<div class="person"><b>'+x.name+'</b><small>'+x.organization+'</small></div>'
+ const ticket='<div class="tkt">'+x.ticket+'<small>'+x.session+'</small></div>'
+ const edit='<textarea rows="3">'+x.notes+'</textarea><button class="blue">儲存報到</button>'
+ const undo='<button class="undo">↶ 復原 王博文 C112</button>'
+ row.innerHTML=active&&b ? '<div class="left">'+ticket+person+'</div><div>'+edit+'</div>':ticket+person+(x.checkedIn?'<b>✓ 已報到</b>':'<button class="blue">報到</button>')
+ if(active){document.querySelector('aside').innerHTML='<div class="head">'+person+ticket+'</div><div class="editor">備註'+edit+undo+'</div>'}
+ document.querySelector('ul').append(row)
+ }
+})
+</script>

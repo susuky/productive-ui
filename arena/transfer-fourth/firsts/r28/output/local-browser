@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$(node -p 'require("playwright").chromium.executablePath()')" --no-sandbox --disable-gpu --disable-background-networking "$@" 2>output/shoot-errors.txt
