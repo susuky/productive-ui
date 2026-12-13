@@ -1,0 +1,36 @@
+PASS sample chronological amounts, rate, flat-free first, switching, keyboard review, preview, Escape restores focus
+PASS keyboard Save, flags and adjacent usage recompute, full storage equality, unchanged Save, Undo and Redo
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    meters: [
+      {
+        id: 'H1',
+        name: 'House'
+...
+      {
++       at: '2026-05-06T07:30',
+-       at: '2026-05-06T08:00',
+        id: 'h-5',
++       kWh: 8478.42,
+-       kWh: 8466.1,
+        meterId: 'H1',
++       note: 'Away Tuesday'
+-       note: 'I changed this\n手寫 "電"'
+      },
+      {
+        at: '2026-05-07T07:30',
+        id: 'h-6',
+        kWh: 8489.42,
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f14/output/flow.cjs:94:8
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f14/output/tools.cjs:23:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

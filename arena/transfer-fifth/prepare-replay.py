@@ -58,6 +58,8 @@ if __name__ == "__main__":
         parser.error("Choose a new replay directory.")
     mapping = json.loads((public / "identity-reveal.json").read_text())
     groups = stage(args.task, args.output, mapping, args.group)
+    if args.task == "svg-palettes":
+        shutil.copytree(public / "inputs/svg-palettes/app", args.output / "original/app")
     judging = public / "judging" / args.task
     if judging.exists():
         shutil.copytree(judging, args.output / "judging")
