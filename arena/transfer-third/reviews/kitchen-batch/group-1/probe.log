@@ -1,0 +1,13 @@
+Chromium 159.0.8154.6, 1440x900, node plan.cjs, keyboard probe, first failure
+Error: Tab 無法到達 getByRole('button', { name: /^減少一份$/ })
+V04
+- region "本次菜單 3 道"
+ - heading "香菇豆腐蛋花湯"
+ - group "香菇豆腐蛋花湯 份數"
+  - button "減少一份"
+  - spinbutton "香菇豆腐蛋花湯 份數": "4"
+  - text: 份
+  - button "增加一份"
+ - button "切換到 香菇雞肉炊飯 3 份"
+ - button "切換到 蔥花蛋拌飯 2 份"
+Keyboard retry for all four via visible quantity field and Enter (planv2.cjs). V04 selection uses 切換到, V30 and V32 select the planned row. Phone controls remain +/-.
