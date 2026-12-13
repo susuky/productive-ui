@@ -1,0 +1,9 @@
+Product self-check notes
+
+The initial command using an absolute cwd was rejected by the runner before any file read. The project-relative command recorded the first successful read time in output/startedAt, then read the work order and supplied product. No contents from other runs were accessed.
+
+Initial screen renders in look-* and flag-* revealed misplaced desktop rotation buttons and tightly joined mobile X/Y units. Both were corrected. Later screenshots use the viewport width as prefix.
+
+The first print DOM matched the downloaded SVG but the physical PDF was blank because of an editor-only CSS display rule. Retained first-print-blank.pdf. The print stylesheet now displays the clean standalone SVG. A first test tried native window.print and printToPDF concurrently and hit Chromium's "Page is already being printed". The separate print check now exercises the button after PDF creation. One trial explicitly forced the screen media type between print calls, which printed editor chrome in test-forced-screen.pdf. Resetting the emulation to browser default allowed the real print stylesheet on each call.
+
+The initial 5 mm edge fixture also touched the Welcome sticker. The editor flagged the overlap correctly. The fixture moved the test square to y=120 to isolate the left margin. Tests cover the real sample, prior local saves, transfer to a clean browser context and custom geometry.

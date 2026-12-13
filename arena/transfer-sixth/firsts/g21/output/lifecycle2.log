@@ -1,0 +1,49 @@
+viewport [ 1440, 900, 1, 'en-US', 1440, 900 ]
+1440 PASS node identity, adjacency, multiline, navigation
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
+  'digraph review {\n' +
+    '  graph [rankdir=LR, bgcolor="#f7f8fb"];\n' +
+    '  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];\n' +
+    '  intake [label="Intake"];\n' +
+    '  check_east [label="Check"];\n' +
++   '  \n' +
++   '   [label="Check"];\n' +
+-   '  check_west [label="Check"];\n' +
+    '  records [label="Records"];\n' +
+    '  publish [label="Publish"];\n' +
+    '  intake -> check_east;\n' +
+    '  intake -> check_west;\n' +
+    '  check_east -> records;\n' +
+
+    at verify (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g21/output/lifecycle.cjs:11:12)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g21/output/lifecycle.cjs:83:5
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g21/output/runner.cjs:44:3) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'digraph review {\n' +
+    '  graph [rankdir=LR, bgcolor="#f7f8fb"];\n' +
+    '  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];\n' +
+    '  intake [label="Intake"];\n' +
+    '  check_east [label="Check"];\n' +
+    '  \n' +
+    '   [label="Check"];\n' +
+    '  records [label="Records"];\n' +
+    '  publish [label="Publish"];\n' +
+    '  intake -> check_east;\n' +
+    '...',
+  expected: 'digraph review {\n' +
+    '  graph [rankdir=LR, bgcolor="#f7f8fb"];\n' +
+    '  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];\n' +
+    '  intake [label="Intake"];\n' +
+    '  check_east [label="Check"];\n' +
+    '  check_west [label="Check"];\n' +
+    '  records [label="Records"];\n' +
+    '  publish [label="Publish"];\n' +
+    '  intake -> check_east;\n' +
+    '  intake -> check_west;\n' +
+    '...',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

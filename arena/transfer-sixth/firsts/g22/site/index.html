@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <title>Heat Sheet</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="screen">
+  <header class="mast">
+    <div class="wrap">
+      <div class="wordmark"><img src="mark.svg" alt="" width="36" height="36">Heat Sheet</div>
+      <span id="save" role="status"></span>
+      <div class="file-tools">
+        <button class="btn subtle" id="import" aria-label="Import meet" title="Import meet" data-icon="import"><span class="wide">Import</span></button>
+        <button class="btn subtle" id="print" aria-label="Print heat sheets" title="Print heat sheets" data-icon="print"><span class="wide">Print</span></button>
+        <button class="btn main" id="export" data-icon="download">Export</button>
+      </div>
+    </div>
+  </header>
+  <section class="pool">
+    <div class="wrap">
+      <div>
+        <h1 id="meet">Heat Sheet</h1>
+        <div id="date"></div>
+      </div>
+    </div>
+  </section>
+  <div class="toolbar">
+    <div class="wrap">
+      <nav aria-label="Events" id="events"></nav>
+      <div class="tools">
+        <button id="entries" class="btn plain" data-icon="people">Entries</button>
+        <button id="reseed" class="btn plain" data-icon="reseed">Reseed</button>
+        <span class="divider"></span>
+        <button id="undo" class="btn plain" data-icon="undo" aria-label="Undo" title="Undo"><span class="wide">Undo</span></button>
+        <button id="redo" class="btn plain" data-icon="redo" aria-label="Redo" title="Redo"></button>
+      </div>
+    </div>
+  </div>
+  <main id="workspace" class="wrap" aria-label="Heat sheets">
+    <p role="status">Loading meet…</p>
+  </main>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="heading"></dialog>
+</div>
+<div id="paper"></div>
+</body>
+</html>
+

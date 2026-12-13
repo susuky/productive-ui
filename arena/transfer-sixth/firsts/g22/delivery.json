@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-13T22:25:31Z",
+  "endedAt": "2026-12-13T22:40:16Z",
+  "observedWorkingSeconds": 885,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Passed output/final.cjs on Chromium from a nested path over one HTTP origin with outside requests blocked. Actual CSS viewports 1440x900 keyboard, 390x640 and 320x480 mobile with touch, all en-US DPR 1. No horizontal overflow. See output/checked.txt.",
+    "Verified both event assignments by lane, retained placements after time correction, invalid time rejection, draft reload, cross-heat occupied swap, reload undo and redo, scratch with refill, unassign, event isolation, explicit reseed and undo, restore, blank time, duplicate-name lookup, move to vacant lane and undo.",
+    "Downloaded current meet JSON and CSV at every size. Invalid CSV left the meet unchanged. Imported JSON in fresh browser contexts and continued editing after reload. Reimported CSV and original meet + CSV.",
+    "Activated native Print from the UI. Generated A4 PDFs through Chromium print CSS before invoking native Print in the final tests. Each PDF contained two pages. Extracted and checked event, team, time, scratch, vacancy and unassigned details.",
+    "Passed output/model-tests.mjs for time ties, blank ties, CSV comma quoting in name and team, exported CSV and JSON original and current entries and PDF text at all sizes.",
+    "Inspected desktop and phone screenshots, including smallest edit and lane dialogs and scratch. Guide screenshot lint clean on all three sizes after removing extra toolbar shadow. Evidence in output/final and output/*-initial.png."
+  ],
+  "interventions": [],
+  "failures": [
+    "Absolute cwd rejected before workspace access. Used run-relative cwd for first read and all work. Oversized stylesheet command failed and was split into two writes.",
+    "Guide screenshot launcher exited initially. Retried with the installed Chromium using local output/chrome. Initial toolbar grouping lint resolved.",
+    "First two PDF checks encountered Page is already being printed after native window.print in headless Chromium, including a one-second wait. Retained logs in output/results.txt and output/results2.txt. Separated PDF capture from UI print activation by taking the PDF first. Final tests passed."
+  ],
+  "limitations": [
+    "No independent review, other workers excluded by work order. Physical printer and phone software keyboard not exercised."
+  ],
+  "design": "Parallel heat tables on desktop, stacked lanes and sticky event controls on phones. Locally drawn pool illustration, local DM Sans, short change highlights and reduced motion support. JSON carries original and current entries and event assignments. Undo history stays on the local device."
+}
