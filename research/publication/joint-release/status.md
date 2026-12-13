@@ -10,7 +10,7 @@
 | 新產品及副產物 | Subtitle Studio、Fairshare、Area Studio、Court Score 與 MEND 已有可用入口及實際輸出 | [Work](https://susuky.github.io/productive-ui/work/) · [公開驗收](public-work/README.md) |
 | Work 瀏覽與歷史產品比較 | 任務／介面分類、公開操作、7 個產品的 783 個歷史畫面通過 | [公開驗收](public-work/README.md) |
 | Productive UI 第二輪陌生任務 | 36 份首次交付、九組匿名判決保留；視覺對 Oil UI 7／9，手機交接核心項目退步，候選版不採用 | [研究](../../../arena/transfer-second/README.md) · [獨立採用審查](../../../arena/transfer-second/adoption-review.md) |
-| Productive UI 第三輪 | 已凍結三種新任務、四條件、各三次及匿名順序；24／36 首次交付封存，5／9 組盲審完成；20 份交付合計 239／240 核心檢查通過，短手機原生工具列失敗與兩項已知觸控缺點均保留；第三次獨立建構已開始，身分保持封存 | [預先固定方法](../../../arena/transfer-third/protocol.json) |
+| Productive UI 第三輪 | 已凍結三種新任務、四條件、各三次及匿名順序；24／36 首次交付封存，6／9 組盲審完成；24 份交付合計 287／288 核心檢查通過，短手機原生工具列失敗與已知操作缺點均保留；第三次獨立建構已開始，身分保持封存 | [預先固定方法](../../../arena/transfer-third/protocol.json) |
 | AI Discoverability 評測 | 引用來源、品牌、部分排名及分母修正；既有三項驗證流程通過 | [評測案例](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/evaluator) · [最新檢查](https://github.com/susuky/ai-discoverability/tree/main/examples/publication/joint-2026-12-13) |
 | AI Discoverability 策略 | 第一輪失敗保留，第二輪候選對正式版及無 Skill 均為 2／3 匿名偏好、三項功能門檻通過，受測指令已發布 | [策略比較](https://github.com/susuky/ai-discoverability/tree/main/examples/strategy-benchmark/second) |
 | 曝光後測 | 原四產品固定搜尋 0／20、未登入 Gemini 推薦 0／9；GitHub 品牌查詢找到儲存庫。四個新工具與 13 個獨立代理回答各自保留 | [完整後測](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/after) |
