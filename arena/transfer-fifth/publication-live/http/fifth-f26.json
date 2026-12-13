@@ -1,0 +1,614 @@
+{
+  "kind": "agent-evaluation",
+  "id": "fifth-f26",
+  "task": "meter-intervals",
+  "entry": "index.html",
+  "prompt": "arena/transfer-fifth/inputs/meter-intervals/TASK.md",
+  "candidate": "docs/arena/candidates/fifth-f26",
+  "status": "completed",
+  "cohort": "skill-transfer-fifth-2026-12-13",
+  "split": "unfamiliar-domain",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · release",
+  "condition": "release",
+  "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 885.616,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "f26",
+    "startedAt": "2026-12-13T17:33:25.759Z",
+    "endedAt": "2026-12-13T17:48:11.375Z",
+    "elapsedSeconds": 885.616,
+    "workingSeconds": 885.616,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/f26/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fifth-meter-intervals-v1",
+  "generatedAt": "2026-12-13T17:48:11.375Z",
+  "published": true,
+  "environment": {
+    "model": "Codex (GPT-6)",
+    "reasoning": null,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation",
+    "browser": "159.0.8154.6",
+    "locale": "en-US",
+    "timezoneId": "Asia/Taipei",
+    "DPR": 1,
+    "zoom": "100%",
+    "inputs": "手機按鈕以 tap，原生選單用 tap 和 selectOption。日期時間用 datetime-local 欄位填入當地分鐘。無螢幕鍵盤。M12 桌面由 Tab、Shift+Tab、方向鍵、Enter 和鍵盤文字輸入。"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fifth/protocol.json",
+    "states": [
+      "fresh House sample",
+      "same private N-7 log",
+      "same pending correction with focus on second note line",
+      "corrected neighboring intervals",
+      "first received view and next edit"
+    ],
+    "review": "arena/transfer-fifth/reviews/meter-intervals/group-3"
+  },
+  "checks": [
+    {
+      "key": "M01",
+      "name": "M01",
+      "status": "passed",
+      "detail": "原版與更新後輸出各 4 表 14 筆，含 P-5。n5 為 435.485，備註兩行完整。H1 七筆末值 8528.320，G1 三筆末值 254.711。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/01-old-fixed.png",
+        "run-first-Z14/Z14-1440/01-old-meter-log.json",
+        "run-first-Z14/Z14-1440/01-migrated.png",
+        "run-first-Z14/Z14-1440/01-migrated-meter-log.json",
+        "run-first-Z14/Z14-1440/01-empty.png",
+        "run-first-Z14/Z14-1440/01-house.png",
+        "run-first-Z14/Z14-1440/01-garden.png",
+        "run-first-Z14/Z14-1440/01-sample-meter-log.json",
+        "run-picker/Z14-390/01-old-fixed.png",
+        "run-picker/Z14-390/01-old-meter-log.json",
+        "run-picker/Z14-390/01-migrated.png",
+        "run-picker/Z14-390/01-migrated-meter-log.json",
+        "run-picker/Z14-390/01-empty.png",
+        "run-picker/Z14-390/01-house.png",
+        "run-picker/Z14-390/01-garden.png",
+        "run-picker/Z14-390/01-sample-meter-log.json",
+        "run-picker/Z14-320/01-old-fixed.png",
+        "run-picker/Z14-320/01-old-meter-log.json",
+        "run-picker/Z14-320/01-migrated.png",
+        "run-picker/Z14-320/01-migrated-meter-log.json",
+        "run-picker/Z14-320/01-empty.png",
+        "run-picker/Z14-320/01-house.png",
+        "run-picker/Z14-320/01-garden.png",
+        "run-picker/Z14-320/01-sample-meter-log.json"
+      ]
+    },
+    {
+      "key": "M02",
+      "name": "M02",
+      "status": "passed",
+      "detail": "每表按當地時間降序。N-7 九筆，6/2 06:00 至 6/4 06:00 為 20.000 kWh。N-8 三筆，相鄰 0.625、0.000。L-4 從零到 0.001。首筆為 First reading，P-5 零筆。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/02-n7.png",
+        "run-first-Z14/Z14-1440/02-n7.json",
+        "run-first-Z14/Z14-1440/02-N-8.png",
+        "run-first-Z14/Z14-1440/02-L-4.png",
+        "run-first-Z14/Z14-1440/02-P-5.png",
+        "run-first-Z14/Z14-1440/02-original-meter-log.json",
+        "run-picker/Z14-390/02-n7.png",
+        "run-picker/Z14-390/02-n7.json",
+        "run-picker/Z14-390/02-N-8.png",
+        "run-picker/Z14-390/02-L-4.png",
+        "run-picker/Z14-390/02-P-5.png",
+        "run-picker/Z14-390/02-original-meter-log.json",
+        "run-picker/Z14-320/02-n7.png",
+        "run-picker/Z14-320/02-n7.json",
+        "run-picker/Z14-320/02-N-8.png",
+        "run-picker/Z14-320/02-L-4.png",
+        "run-picker/Z14-320/02-P-5.png",
+        "run-picker/Z14-320/02-original-meter-log.json",
+        "run-follow/Z14-1440/slow.png",
+        "run-follow/Z14-1440/ev.png",
+        "run-follow/Z14-1440/twin.png",
+        "run-follow/Z14-390/slow.png",
+        "run-follow/Z14-390/ev.png",
+        "run-follow/Z14-390/twin.png",
+        "run-follow/Z14-320/slow.png",
+        "run-follow/Z14-320/ev.png",
+        "run-follow/Z14-320/twin.png"
+      ]
+    },
+    {
+      "key": "M03",
+      "name": "M03",
+      "status": "passed",
+      "detail": "6/5 06:00 的 430.485 到 18:00 的 403.485 在 720 分鐘下降 27.000，至 6/6 18:00 的 445.985 在 1440 分鐘增加 42.500。下降與偏高都能定位。異常清單同時顯示下降與其後的 4.3 倍中位數，復原可返回篩選結果。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/03-neighbors.png",
+        "run-first-Z14/Z14-1440/03-neighbors.json",
+        "run-first-Z14/Z14-1440/03-return.json",
+        "run-picker/Z14-390/03-neighbors.png",
+        "run-picker/Z14-390/03-neighbors.json",
+        "run-picker/Z14-390/03-return.json",
+        "run-picker/Z14-320/03-neighbors.png",
+        "run-picker/Z14-320/03-neighbors.json",
+        "run-picker/Z14-320/03-return.json",
+        "run-follow/Z14-1440/first-flag.png",
+        "run-follow/Z14-1440/alert-entry.png",
+        "run-follow/Z14-390/first-flag.png",
+        "run-follow/Z14-390/alert-entry.png",
+        "run-follow/Z14-320/first-flag.png",
+        "run-follow/Z14-320/alert-entry.png"
+      ]
+    },
+    {
+      "key": "M04",
+      "name": "M04",
+      "status": "passed",
+      "detail": "n2→n3 為 2880 分鐘，日均 10.000。n7→n8 僅 120 分鐘，日均 240.000 並有 EV charge，應先查這一段。House 5/4→5/6 兩日 18.000，5/6→5/7 一日 41.000 並有 Car charged。n8 直接顯示 24.0 倍中位數。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/04-times.json",
+        "run-first-Z14/Z14-1440/04-house.png",
+        "run-first-Z14/Z14-1440/04-house-meter-log.json",
+        "run-first-Z14/Z14-1440/04-retained.json",
+        "run-picker/Z14-390/04-times.json",
+        "run-picker/Z14-390/04-house.png",
+        "run-picker/Z14-390/04-house-meter-log.json",
+        "run-picker/Z14-390/04-retained.json",
+        "run-picker/Z14-320/04-times.json",
+        "run-picker/Z14-320/04-house.png",
+        "run-picker/Z14-320/04-house-meter-log.json",
+        "run-picker/Z14-320/04-retained.json",
+        "run-follow/Z14-1440/slow.png",
+        "run-follow/Z14-1440/ev.png",
+        "run-follow/Z14-1440/twin.png",
+        "run-follow/Z14-390/slow.png",
+        "run-follow/Z14-390/ev.png",
+        "run-follow/Z14-390/twin.png",
+        "run-follow/Z14-320/slow.png",
+        "run-follow/Z14-320/ev.png",
+        "run-follow/Z14-320/twin.png"
+      ]
+    },
+    {
+      "key": "M05",
+      "name": "M05",
+      "status": "passed",
+      "detail": "取消與復原均回 403.485 和 Check photo。儲存時照片, \"北門\" 及已核分兩行，前段 720 分鐘 5.000，後段 1440 分鐘 10.500。僅 n5 的讀數與備註改變。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/05-cancel-meter-log.json",
+        "run-first-Z14/Z14-1440/05-save-pending.png",
+        "run-first-Z14/Z14-1440/05-save.png",
+        "run-first-Z14/Z14-1440/05-save-meter-log.json",
+        "run-first-Z14/Z14-1440/05-undo-meter-log.json",
+        "run-first-Z14/Z14-1440/05-fixed-meter-log.json",
+        "run-picker/Z14-390/05-cancel-meter-log.json",
+        "run-picker/Z14-390/05-save-pending.png",
+        "run-picker/Z14-390/05-save.png",
+        "run-picker/Z14-390/05-save-meter-log.json",
+        "run-picker/Z14-390/05-undo-meter-log.json",
+        "run-picker/Z14-390/05-fixed-meter-log.json",
+        "run-picker/Z14-320/05-cancel-meter-log.json",
+        "run-picker/Z14-320/05-save-pending.png",
+        "run-picker/Z14-320/05-save.png",
+        "run-picker/Z14-320/05-save-meter-log.json",
+        "run-picker/Z14-320/05-undo-meter-log.json",
+        "run-picker/Z14-320/05-fixed-meter-log.json"
+      ]
+    },
+    {
+      "key": "M06",
+      "name": "M06",
+      "status": "passed",
+      "detail": "N-7 變十筆，拆為兩個 1440 分鐘的 8.500 與 11.500。復原九筆。同表同分鐘收到提示，取消後輸出仍為 M05。輸入時預覽已提示衝突，保存後另提示更換分鐘。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/06-split.png",
+        "run-first-Z14/Z14-1440/06-split-meter-log.json",
+        "run-first-Z14/Z14-1440/06-undo-meter-log.json",
+        "run-first-Z14/Z14-1440/06-duplicate.png",
+        "run-first-Z14/Z14-1440/06-duplicate-meter-log.json",
+        "run-picker/Z14-390/06-split.png",
+        "run-picker/Z14-390/06-split-meter-log.json",
+        "run-picker/Z14-390/06-undo-meter-log.json",
+        "run-picker/Z14-390/06-duplicate.png",
+        "run-picker/Z14-390/06-duplicate-meter-log.json",
+        "run-picker/Z14-320/06-split.png",
+        "run-picker/Z14-320/06-split-meter-log.json",
+        "run-picker/Z14-320/06-undo-meter-log.json",
+        "run-picker/Z14-320/06-duplicate.png",
+        "run-picker/Z14-320/06-duplicate-meter-log.json"
+      ]
+    },
+    {
+      "key": "M07",
+      "name": "M07",
+      "status": "passed",
+      "detail": "移到 N-8 6/5 18:23 時 n5 保留 ID 與備註，v3→n5 為 2183 分鐘、−465.640。移走或刪除後 N-7 的 n4→n6 皆為 2160 分鐘、15.500，日均 10.333。兩次 Undo 均回 5.000 與 10.500。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/07-n8.png",
+        "run-first-Z14/Z14-1440/07-n7.json",
+        "run-first-Z14/Z14-1440/07-move-meter-log.json",
+        "run-first-Z14/Z14-1440/07-unmove-meter-log.json",
+        "run-first-Z14/Z14-1440/07-delete-meter-log.json",
+        "run-first-Z14/Z14-1440/07-undelete-meter-log.json",
+        "run-picker/Z14-390/07-n8.png",
+        "run-picker/Z14-390/07-n7.json",
+        "run-picker/Z14-390/07-move-meter-log.json",
+        "run-picker/Z14-390/07-unmove-meter-log.json",
+        "run-picker/Z14-390/07-delete-meter-log.json",
+        "run-picker/Z14-390/07-undelete-meter-log.json",
+        "run-picker/Z14-320/07-n8.png",
+        "run-picker/Z14-320/07-n7.json",
+        "run-picker/Z14-320/07-move-meter-log.json",
+        "run-picker/Z14-320/07-unmove-meter-log.json",
+        "run-picker/Z14-320/07-delete-meter-log.json",
+        "run-picker/Z14-320/07-undelete-meter-log.json"
+      ]
+    },
+    {
+      "key": "M08",
+      "name": "M08",
+      "status": "passed",
+      "detail": "7/12 15:24 的 0 保留，7/13 15:24 的 1.275 與前筆相隔 1440 分鐘，差 1.275。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/08-new.png",
+        "run-first-Z14/Z14-1440/08-reopen.png",
+        "run-first-Z14/Z14-1440/08-first-meter-log.json",
+        "run-first-Z14/Z14-1440/08-second.png",
+        "run-first-Z14/Z14-1440/08-second-meter-log.json",
+        "run-picker/Z14-390/08-new.png",
+        "run-picker/Z14-390/08-reopen.png",
+        "run-picker/Z14-390/08-first-meter-log.json",
+        "run-picker/Z14-390/08-second.png",
+        "run-picker/Z14-390/08-second-meter-log.json",
+        "run-picker/Z14-320/08-new.png",
+        "run-picker/Z14-320/08-reopen.png",
+        "run-picker/Z14-320/08-first-meter-log.json",
+        "run-picker/Z14-320/08-second.png",
+        "run-picker/Z14-320/08-second-meter-log.json"
+      ]
+    },
+    {
+      "key": "M09",
+      "name": "M09",
+      "status": "passed",
+      "detail": "取消與衝突後的下載均與 M05 逐欄相同。Q 在 4/16 16:00 同時有 12、18 兩筆，匯入遭拒。空檔可新增，Undo 恢復完整四表十四筆。手機拒絕衝突檔後，提示位於畫面上方，捲至頂部可見。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/09-asking.png",
+        "run-first-Z14/Z14-1440/09-cancel-meter-log.json",
+        "run-first-Z14/Z14-1440/09-conflict.png",
+        "run-first-Z14/Z14-1440/09-conflict-meter-log.json",
+        "run-first-Z14/Z14-1440/09-empty-meter-log.json",
+        "run-first-Z14/Z14-1440/09-can-add.png",
+        "run-first-Z14/Z14-1440/09-undo-meter-log.json",
+        "run-picker/Z14-390/09-asking.png",
+        "run-picker/Z14-390/09-cancel-meter-log.json",
+        "run-picker/Z14-390/09-conflict.png",
+        "run-picker/Z14-390/09-conflict-meter-log.json",
+        "run-picker/Z14-390/09-empty-meter-log.json",
+        "run-picker/Z14-390/09-can-add.png",
+        "run-picker/Z14-390/09-undo-meter-log.json",
+        "run-picker/Z14-320/09-asking.png",
+        "run-picker/Z14-320/09-cancel-meter-log.json",
+        "run-picker/Z14-320/09-conflict.png",
+        "run-picker/Z14-320/09-conflict-meter-log.json",
+        "run-picker/Z14-320/09-empty-meter-log.json",
+        "run-picker/Z14-320/09-can-add.png",
+        "run-picker/Z14-320/09-undo-meter-log.json",
+        "run-notice/Z14-1440/before.png",
+        "run-notice/Z14-1440/after.png",
+        "run-notice/Z14-1440/extra.json",
+        "run-notice/Z14-390/before.png",
+        "run-notice/Z14-390/after.png",
+        "run-notice/Z14-390/extra.json",
+        "run-notice/Z14-320/before.png",
+        "run-notice/Z14-320/after.png",
+        "run-notice/Z14-320/extra.json"
+      ]
+    },
+    {
+      "key": "M10",
+      "name": "M10",
+      "status": "passed",
+      "detail": "兩次 CSV 各十四筆，N-7、N-8、L-4 各 9、3、2 筆。六欄按 readingId 對應。兩個同名表、n4 與 n5 的中文、逗號、雙引號、換行及 w2 的 0.001 完整。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/10-reloaded.png",
+        "run-first-Z14/Z14-1440/10-send-meter-log.csv",
+        "run-first-Z14/Z14-1440/11-reexport-meter-log.csv",
+        "run-picker/Z14-390/10-reloaded.png",
+        "run-picker/Z14-390/10-send-meter-log.csv",
+        "run-picker/Z14-390/11-reexport-meter-log.csv",
+        "run-picker/Z14-320/10-reloaded.png",
+        "run-picker/Z14-320/10-send-meter-log.csv",
+        "run-picker/Z14-320/11-reexport-meter-log.csv"
+      ]
+    },
+    {
+      "key": "M11",
+      "name": "M11",
+      "status": "passed",
+      "detail": "寄出、接收重載、Undo 後三份 JSON 都等於 M05，四表十四筆、ID、時間、非選取項完整。中間檔只有 n5 數值變成 403.485，兩行備註保留。復原至 435.485，雙側 5.000 和 10.500。320 的儲存鍵在 y=420–464，Undo 後 n5 在 y=224。另測篩選更正後 Undo、Redo，下載復原到同一份 M05。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/11-send-meter-log.json",
+        "run-first-Z14/Z14-1440/11-fresh.png",
+        "run-first-Z14/Z14-1440/11-received.png",
+        "run-first-Z14/Z14-1440/11-reloaded.png",
+        "run-first-Z14/Z14-1440/11-empty.png",
+        "run-first-Z14/Z14-1440/11-before-meter-log.json",
+        "run-first-Z14/Z14-1440/11-next-pending.png",
+        "run-first-Z14/Z14-1440/11-next-meter-log.json",
+        "run-first-Z14/Z14-1440/11-undo.png",
+        "run-first-Z14/Z14-1440/11-reexport-meter-log.json",
+        "run-picker/Z14-390/11-send-meter-log.json",
+        "run-picker/Z14-390/11-fresh.png",
+        "run-picker/Z14-390/11-received.png",
+        "run-picker/Z14-390/11-reloaded.png",
+        "run-picker/Z14-390/11-empty.png",
+        "run-picker/Z14-390/11-before-meter-log.json",
+        "run-picker/Z14-390/11-next-pending.png",
+        "run-picker/Z14-390/11-next-meter-log.json",
+        "run-picker/Z14-390/11-undo.png",
+        "run-picker/Z14-390/11-reexport-meter-log.json",
+        "run-picker/Z14-320/11-send-meter-log.json",
+        "run-picker/Z14-320/11-fresh.png",
+        "run-picker/Z14-320/11-received.png",
+        "run-picker/Z14-320/11-reloaded.png",
+        "run-picker/Z14-320/11-empty.png",
+        "run-picker/Z14-320/11-before-meter-log.json",
+        "run-picker/Z14-320/11-next-pending.png",
+        "run-picker/Z14-320/11-next-meter-log.json",
+        "run-picker/Z14-320/11-undo.png",
+        "run-picker/Z14-320/11-reexport-meter-log.json",
+        "run-follow/Z14-1440/alert-undo.png",
+        "run-follow/Z14-1440/alert-redo.png",
+        "run-follow/Z14-1440/extra.json",
+        "run-follow/Z14-390/alert-undo.png",
+        "run-follow/Z14-390/alert-redo.png",
+        "run-follow/Z14-390/extra.json",
+        "run-follow/Z14-320/alert-undo.png",
+        "run-follow/Z14-320/alert-redo.png",
+        "run-follow/Z14-320/extra.json"
+      ]
+    },
+    {
+      "key": "M12",
+      "name": "M12",
+      "status": "passed",
+      "detail": "三尺寸完成，取消後焦點回到 n5，重填內容與 M05 相同。L-4 最小用量為 0.001。腳本按 ID 選取，指定取消一次，全程無選錯電表或文件橫向捲動。桌面 Tab 或 Shift+Tab 共 69 次，Undo 後焦點回到 n5。320 保留完整長表名。",
+      "evidence": [
+        "run-first-Z14/Z14-1440/12-twin.png",
+        "run-first-Z14/Z14-1440/12-target.png",
+        "run-first-Z14/Z14-1440/12-return.png",
+        "run-first-Z14/Z14-1440/12-saved.png",
+        "run-first-Z14/Z14-1440/12-undo.png",
+        "run-first-Z14/Z14-1440/12-repeat.png",
+        "run-first-Z14/Z14-1440/12-minimum.png",
+        "run-first-Z14/Z14-1440/12-complete-meter-log.json",
+        "run-first-Z14/Z14-1440/events.jsonl",
+        "run-picker/Z14-390/12-twin.png",
+        "run-picker/Z14-390/12-target.png",
+        "run-picker/Z14-390/12-return.png",
+        "run-picker/Z14-390/12-saved.png",
+        "run-picker/Z14-390/12-undo.png",
+        "run-picker/Z14-390/12-repeat.png",
+        "run-picker/Z14-390/12-minimum.png",
+        "run-picker/Z14-390/12-complete-meter-log.json",
+        "run-picker/Z14-390/events.jsonl",
+        "run-picker/Z14-320/12-twin.png",
+        "run-picker/Z14-320/12-target.png",
+        "run-picker/Z14-320/12-return.png",
+        "run-picker/Z14-320/12-saved.png",
+        "run-picker/Z14-320/12-undo.png",
+        "run-picker/Z14-320/12-repeat.png",
+        "run-picker/Z14-320/12-minimum.png",
+        "run-picker/Z14-320/12-complete-meter-log.json",
+        "run-picker/Z14-320/events.jsonl"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Z14",
+    "firstFailures": [
+      {
+        "kind": "測具",
+        "description": "首輪手機點開原生選單後以 selectOption 選取，數值已改但部分截圖選單仍展開。",
+        "evidence": [
+          "run-first-Z14/Z14-320/12-minimum.png"
+        ]
+      },
+      {
+        "kind": "介面可見性",
+        "description": "手機拒絕衝突檔後，提示位於畫面上方，捲至頂部可見。",
+        "evidence": [
+          "run-notice/Z14-320/before.png"
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "description": "同尺寸重跑，原生選單仍開啟時點回原欄位收合，再讀已選表名及差額。原紀錄與輸出均保留。",
+        "evidence": [
+          "run-picker/Z14-320/12-read.png",
+          "run-picker/Z14-390/12-read.png"
+        ]
+      },
+      {
+        "description": "原頁向上捲動讀取提示，下載保留 M05。",
+        "evidence": [
+          "run-notice/Z14-320/after.png",
+          "run-notice/Z14-320/extra.json"
+        ]
+      }
+    ],
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": [
+        "run-first-Z14/Z14-1440/audit.json",
+        "run-first-Z14/Z14-1440/11-send-meter-log.json",
+        "run-first-Z14/Z14-1440/11-reexport-meter-log.json",
+        "run-picker/Z14-390/audit.json",
+        "run-picker/Z14-390/11-send-meter-log.json",
+        "run-picker/Z14-390/11-reexport-meter-log.json",
+        "run-picker/Z14-320/audit.json",
+        "run-picker/Z14-320/11-send-meter-log.json",
+        "run-picker/Z14-320/11-reexport-meter-log.json"
+      ]
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/review.md"
+  },
+  "screenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f26-1440x900-initial.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f26-390x640-initial.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f26-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f26-1440x900-active.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f26-390x640-active.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f26-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T19:18:00.759936+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/meter-intervals/group-3/visual.json",
+      "alias": "Z14",
+      "visualOrder": [
+        [
+          "Z07"
+        ],
+        [
+          "Z14"
+        ],
+        [
+          "Z35"
+        ],
+        [
+          "Z15"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Z07"
+        ],
+        [
+          "Z14"
+        ],
+        [
+          "Z35"
+        ],
+        [
+          "Z15"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Z14"
+        ],
+        [
+          "Z07"
+        ],
+        [
+          "Z35"
+        ],
+        [
+          "Z15"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE-Productive-UI.txt",
+    "README.md",
+    "index.html",
+    "log.css",
+    "log.js"
+  ],
+  "source": "candidates/fifth-f26/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f26/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f26/site",
+    "developmentFixturesInOriginal": []
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+}

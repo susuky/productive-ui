@@ -1,0 +1,110 @@
+{
+  "startedAt": "2026-12-13T21:04:53.860Z",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "observedQueueSeconds": 10.222,
+  "queueObservations": [
+    {
+      "name": "source",
+      "job": "4ca5cdf708ef4c41b696af83d928caf4",
+      "created": 1797195909.3805506,
+      "firstRunner": "2026-12-13T21:05:14.193Z",
+      "seconds": 4.812
+    },
+    {
+      "name": "stylecheck",
+      "job": "2ca57f5d865042bc814e0c07b380557d",
+      "created": 1797196394.7286537,
+      "firstRunner": "2026-12-13T21:13:16.741Z",
+      "seconds": 2.012
+    },
+    {
+      "name": "pass2",
+      "job": "e6e96b2e89994e969670f172bd70a515",
+      "created": 1797196642.4864192,
+      "firstRunner": "2026-12-13T21:17:25.884Z",
+      "seconds": 3.398
+    }
+  ],
+  "timingMethod": "Runner UTC from the first successful RUN.md read. Only explicitly observed queued command windows, from server created time to the first recorded runner timestamp, were deducted. The source read printed its timestamp at the end of the short read. Other command and tool waits are counted as work.",
+  "checks": [
+    {
+      "name": "Original input and local runtime",
+      "result": "passed",
+      "evidence": "output/review.json",
+      "details": "Bundled meet, CSV and license. Chromium served from a temporary loopback HTTP server at /nested/meet/ with off-origin requests blocked. Same-origin data and static assets. Browser and server closed after each run."
+    },
+    {
+      "name": "1440×900 CSS pixels",
+      "result": "passed",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "interaction": "Keyboard Tab/Enter, typing, Ctrl+Z",
+      "evidence": "output/pass3-1440/steps.json",
+      "details": "Initial exact assignments in both events. Invalid clock rejected. South Ava corrected to 00:28.07 with stable placements. Explicit reseed and undo. Cross-heat occupied swap, undo, redo. Scratch and move to vacant lane, undo. Other event unchanged. Close and reopen with partial draft, scratch and swap. Undo/redo preserved unrelated draft. JSON and CSV browser downloads. New context file chooser import, continued correction to 00:31.04 and re-export. Reopened CSV, discarded draft, restored scratch, opened source CSV. Swimmer search and ID tie breaks for equal and blank times."
+    },
+    {
+      "name": "390×640 CSS pixels",
+      "result": "passed",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "isMobile": true,
+      "hasTouch": true,
+      "interaction": "Native Playwright touch taps and input filling",
+      "evidence": "output/pass3-390/steps.json",
+      "details": "Initial exact assignments in both events. Invalid clock rejected. South Ava corrected to 00:28.07 with stable placements. Explicit reseed and undo. Cross-heat occupied swap, undo, redo. Scratch and move to vacant lane, undo. Other event unchanged. Close and reopen with partial draft, scratch and swap. Undo/redo preserved unrelated draft. JSON and CSV browser downloads. New context file chooser import, continued correction to 00:31.04 and re-export. Reopened CSV, discarded draft, restored scratch, opened source CSV. Swimmer search and ID tie breaks for equal and blank times."
+    },
+    {
+      "name": "320×480 CSS pixels",
+      "result": "passed",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "isMobile": true,
+      "hasTouch": true,
+      "interaction": "Native Playwright touch taps and input filling",
+      "evidence": "output/pass3-320/steps.json",
+      "details": "Initial exact assignments in both events. Invalid clock rejected. South Ava corrected to 00:28.07 with stable placements. Explicit reseed and undo. Cross-heat occupied swap, undo, redo. Scratch and move to vacant lane, undo. Other event unchanged. Close and reopen with partial draft, scratch and swap. Undo/redo preserved unrelated draft. JSON and CSV browser downloads. New context file chooser import, continued correction to 00:31.04 and re-export. Reopened CSV, discarded draft, restored scratch, opened source CSV. Swimmer search and ID tie breaks for equal and blank times."
+    },
+    {
+      "name": "Portable copies and CSV",
+      "result": "passed",
+      "evidence": "output/review.json",
+      "details": "All original fields for 20 entries matched the input in downloaded handoff.json and continued.json. Parsed 20 CSV rows and matched every current entry field with JSON at each viewport, including prior scratch position and North, Masters."
+    },
+    {
+      "name": "Native print and A4 PDF",
+      "result": "passed",
+      "evidence": "output/pass3-1440/sheets.pdf",
+      "details": "Observed beforeprint after activating Print via keyboard. Chromium PDF generation produced one page for each event with both heats. Extracted PDF text and checked swimmers, IDs, teams, times, and vacant scratch."
+    }
+  ],
+  "failures": [
+    {
+      "issue": "Absolute working directory rejected before the first workspace read.",
+      "outcome": "Used the project-relative path to the same run."
+    },
+    {
+      "issue": "Single large CSS write returned INVALID_ARGUMENT. No stylesheet was written.",
+      "outcome": "Wrote the stylesheet in smaller sections."
+    },
+    {
+      "issue": "First 320px move dialog required scrolling to see the whole sixth lane.",
+      "outcome": "Shortened spacing and reviewed all six visible choices in output/pass3-320/swap.png."
+    },
+    {
+      "issue": "First desktop PDF check collided with active browser printing. Page.printToPDF returned Page is already being printed.",
+      "outcome": "Retained output/pass1.log and output/pass1-1440/failure.png. Generated PDF before independently activating Print and observing beforeprint. All three contexts passed pass2 and pass3."
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "notes": "The board starts seeded. Edit a swimmer to change their time, scratch or restore them. JSON is the full handoff including drafts and undo history. The desktop and phone tests target the supplied two events.",
+  "endedAt": "2026-12-13T21:19:36.848Z",
+  "elapsedSeconds": 882.988,
+  "observedWorkingSeconds": 872.766
+}

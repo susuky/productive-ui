@@ -1,0 +1,446 @@
+{
+  "kind": "agent-evaluation",
+  "id": "fifth-f07",
+  "task": "clearance-stack",
+  "entry": "index.html",
+  "prompt": "arena/transfer-fifth/inputs/clearance-stack/TASK.md",
+  "candidate": "docs/arena/candidates/fifth-f07",
+  "status": "completed",
+  "cohort": "skill-transfer-fifth-2026-12-13",
+  "split": "unfamiliar-domain",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-fifth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "candidate-pui-v5",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": 891,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "f07",
+    "startedAt": "2026-12-13T15:24:39Z",
+    "endedAt": "2026-12-13T15:39:30Z",
+    "elapsedSeconds": 891.0,
+    "workingSeconds": 891,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/f07/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-fifth-clearance-stack-v1",
+  "generatedAt": "2026-12-13T15:39:30Z",
+  "published": true,
+  "environment": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "max",
+    "modelSource": "parent spawn_agent configuration",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "browser": "Chromium 159.0.8154.6",
+    "mobile": "Chromium touch emulation",
+    "locale": "en-US",
+    "timezoneId": "Asia/Taipei",
+    "deviceScaleFactor": 1,
+    "offline": true,
+    "interactions": "file://，桌面 C06 至 C11 以鍵盤 Tab、Enter 和輸入鍵，手機以 tap 啟動可見控制項、點入欄位再以 fill 輸入文字，原生檔案選擇器使用實際檔案。未模擬虛擬鍵盤遮擋。"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-fifth/protocol.json",
+    "states": [
+      "fresh entry",
+      "same private assembly",
+      "same pending edit with focus left in place",
+      "changed version comparison",
+      "first received view and next edit"
+    ],
+    "review": "arena/transfer-fifth/reviews/clearance-stack/group-1"
+  },
+  "checks": [
+    {
+      "key": "C01",
+      "name": "C01",
+      "status": "passed",
+      "detail": "File → New assembly → Create assembly，兩次 Add dimension，在編輯框填完整數值後提交。狀態為 May touch。首件名義 10.000 mm。兩件合計名義 0.000、下限 0.000、上限 0.009 mm，可剛好接觸。",
+      "evidence": [
+        "original-Z32/Z32/1440-blank/run.json",
+        "original-Z32/Z32/1440-blank/C01-pilot.png",
+        "original-Z32/Z32/1440-blank/C01-contact.png",
+        "original-Z32/Z32/1440-blank/touch-actual.csv",
+        "original-Z32/Z32/1440-blank/touch-actual.json"
+      ]
+    },
+    {
+      "key": "C02",
+      "name": "C02",
+      "status": "passed",
+      "detail": "Import → 選檔 → Open assembly。Gap range 兩端為極限，下方是 Nominal 與 Span，Contribution 在各列右側。j-17 共五件，名義 0.075、最低 −0.049、最高 0.134 mm，跨度 0.183 mm。同時存在干涉和正間隙組合。",
+      "evidence": [
+        "original-Z32/Z32/1440-values/run.json",
+        "original-Z32/Z32/1440-values/C02-base.png"
+      ]
+    },
+    {
+      "key": "C03",
+      "name": "C03",
+      "status": "passed",
+      "detail": "打開 s-1，選 Subtract → Apply changes，Undo 後匯入 offset。扣去 Preload shim 後名義 −0.025、最小 −0.153、最大 0.030 mm。Undo 回原件。offset 名義 0.000，極限 −0.070…−0.030 mm，所有合法組合均干涉。",
+      "evidence": [
+        "original-Z32/Z32/1440-values/run.json",
+        "original-Z32/Z32/1440-values/C03-negative.png",
+        "original-Z32/Z32/1440-values/C03-undo.png",
+        "original-Z32/Z32/1440-values/C03-offset.png"
+      ]
+    },
+    {
+      "key": "C04",
+      "name": "C04",
+      "status": "passed",
+      "detail": "開啟完整長名稱的 br-2，在同一表單改上下偏差並套用。最長的綠條移到 Frame depth 39.1%。初始貢獻 br-2、cs-1、w-31、w-32、s-1 依序為 70、50、35、20、8 µm。將 br-2 偏差改為 −0.005、+0.010 mm 後降至 15 µm，首要改善改為 cs-1 的 50 µm。間隙名義 0.075、最小 −0.004、最大 0.124 mm。",
+      "evidence": [
+        "original-Z32/Z32/1440-values/run.json",
+        "original-Z32/Z32/1440-values/C02-base.png",
+        "original-Z32/Z32/1440-values/C04-tight.png"
+      ]
+    },
+    {
+      "key": "C05",
+      "name": "C05",
+      "status": "passed",
+      "detail": "選取第 4 列後見唯讀 w-32、位置 4 of 5，切換 Unit 與 Apply changes 兩次核對。w-32 變成 0.255、−0.008、+0.012 mm，回轉 255、−8、+12 µm。w-31 維持 220、−10、+25 µm。兩次間隙名義 0.075、極限 −0.049…0.134 mm。",
+      "evidence": [
+        "original-Z32/Z32/1440-values/run.json",
+        "original-Z32/Z32/1440-values/C05-mm.png",
+        "original-Z32/Z32/1440-values/C05-um.png"
+      ]
+    },
+    {
+      "key": "C06",
+      "name": "C06",
+      "status": "passed",
+      "detail": "匯入已建立 Original。進 w-32，試填 190 後 Cancel，重填後 Apply changes。Compare 左右列出 w-32 原值、新值及位置，關閉後 Undo、Redo，再存 Revised。放棄後回到 255 µm 和原間隙。190 µm 版本的名義、最低、最高為 0.140、0.016、0.199 mm，各增 0.065，跨度仍是 0.183。Undo 回 0.075、−0.049、0.134，Redo 回新版，w-31 維持 220 µm。",
+      "evidence": [
+        "original-Z32/Z32/1440-revision/run.json",
+        "original-Z32/Z32/1440-revision/C06-original.png",
+        "original-Z32/Z32/1440-revision/C06-cancel-focused.png",
+        "original-Z32/Z32/1440-revision/C06-cancel.png",
+        "original-Z32/Z32/1440-revision/C06-commit.png",
+        "original-Z32/Z32/1440-revision/C06-comparison.png",
+        "original-Z32/Z32/1440-revision/C06-undo.png",
+        "original-Z32/Z32/1440-revision/C06-redo.png",
+        "original-Z32/Z32/1440-revision/C06-save.png"
+      ]
+    },
+    {
+      "key": "C07",
+      "name": "C07",
+      "status": "passed",
+      "detail": "Add dimension 提交試件，編輯窗 Delete 依序刪除試件和原墊圈，Undo 回到原件。正向 Trial spacer 60、−3、+4 µm 加入後六件，名義 0.135、極限 0.008…0.198 mm。移除回五件。刪 w-32 後四件，名義 0.330、極限 0.218…0.381。復原後實際下載圖面與原件相同，順序 cs-1、br-2、w-31、w-32、s-1，名義 0.075、極限 −0.049…0.134。",
+      "evidence": [
+        "original-Z32/Z32/1440-trial/run.json",
+        "original-Z32/Z32/1440-trial/C07-add.png",
+        "original-Z32/Z32/1440-trial/C07-remove.png",
+        "original-Z32/Z32/1440-trial/C07-delete.png",
+        "original-Z32/Z32/1440-trial/C07-undo.png",
+        "original-Z32/Z32/1440-trial/restored.json"
+      ]
+    },
+    {
+      "key": "C08",
+      "name": "C08",
+      "status": "passed",
+      "detail": "無效檔在 Import JSON 中被拒絕，指出 Dimension 1 的 upper。手動錯值按 Apply 後仍留在編輯框，Current gap 明示原件區間，修正後可套用。invalid.json 的下偏差 +0.040 高於 −0.005。原件未被覆蓋。手動將 cs-1 下偏差改成 +0.040，超過 +0.020，再改回 −0.030。間隙恢復名義 0.075、極限 −0.049…0.134 mm，下載圖面與原件相同。",
+      "evidence": [
+        "original-Z32/Z32/1440-invalid/run.json",
+        "original-Z32/Z32/1440-invalid/C08-invalid.png",
+        "original-Z32/Z32/1440-invalid/C08-still.png",
+        "original-Z32/Z32/1440-invalid/C08-bad-deviation.png",
+        "original-Z32/Z32/1440-invalid/C08-restored.png",
+        "original-Z32/Z32/1440-invalid/C08-invalid-submit.png",
+        "original-Z32/Z32/1440-invalid/corrected.json"
+      ]
+    },
+    {
+      "key": "C09",
+      "name": "C09",
+      "status": "passed",
+      "detail": "重開顯示新版。File 中選 j-17 的 5 dimensions · 2 versions，再 Compare 見 Revised 對 Current 全部差值為 0，另有 Original 可選。同一瀏覽器關頁後重開，確認 w-32 為 190 µm，間隙名義 0.140、最低 0.016、最高 0.199 mm。",
+      "evidence": [
+        "original-Z32/Z32/1440-revision/run.json",
+        "original-Z32/Z32/1440-revision/C09-reopen.png",
+        "original-Z32/Z32/1440-revision/C09-list.png",
+        "original-Z32/Z32/1440-revision/C09-confirm.png",
+        "original-Z32/Z32/1440-revision/C09-versions.png"
+      ]
+    },
+    {
+      "key": "C10",
+      "name": "C10",
+      "status": "passed",
+      "detail": "Export → Spreadsheet CSV。UTF-8 CSV 五列各含 j-17、原始 ID、名稱、方向、單位、偏差、跨度及 0.140、0.016、0.199 mm 三值。滑軌, \"東側\" 和兩筆墊圈, \"A\" 的逗號與引號均正確分欄。首次與接收端復原後的 CSV 各自通過。",
+      "evidence": [
+        "original-Z32/Z32/1440-revision/run.json",
+        "original-Z32/Z32/1440-revision/sent.csv",
+        "original-Z32/Z32/1440-revision/sent.txt",
+        "original-Z32/Z32/1440-revision/after-undo.csv",
+        "original-Z32/Z32/1440-revision/after-undo.txt",
+        "original-Z32/Z32/390-revision/run.json",
+        "original-Z32/Z32/390-revision/sent.csv",
+        "original-Z32/Z32/390-revision/sent.txt",
+        "original-Z32/Z32/390-revision/after-undo.csv",
+        "original-Z32/Z32/390-revision/after-undo.txt",
+        "original-Z32/Z32/320-revision/run.json",
+        "original-Z32/Z32/320-revision/sent.csv",
+        "original-Z32/Z32/320-revision/sent.txt",
+        "original-Z32/Z32/320-revision/after-undo.csv",
+        "original-Z32/Z32/320-revision/after-undo.txt"
+      ]
+    },
+    {
+      "key": "C11",
+      "name": "C11",
+      "status": "passed",
+      "detail": "Export → Assembly JSON。固定題採一般圖面 JSON。新 context 匯入後核對五件順序、ID、單位與全數值，將 w-32 190 改為 255 µm，套用後名義 0.075、極限 −0.049…0.134，再 Undo 回 190，名義 0.140、極限 0.016…0.199。重下 JSON 和 CSV，另存 Reopened 再關頁重開仍是新版。兩次 JSON 都通過。",
+      "evidence": [
+        "original-Z32/Z32/1440-revision/run.json",
+        "original-Z32/Z32/1440-revision/C11-fresh.png",
+        "original-Z32/Z32/1440-revision/C11-received.png",
+        "original-Z32/Z32/1440-revision/C11-commit.png",
+        "original-Z32/Z32/1440-revision/C11-undo.png",
+        "original-Z32/Z32/1440-revision/C11-save.png",
+        "original-Z32/Z32/1440-revision/C11-reload.png",
+        "original-Z32/Z32/1440-revision/sent.json",
+        "original-Z32/Z32/1440-revision/sent.txt",
+        "original-Z32/Z32/1440-revision/after-undo.json",
+        "original-Z32/Z32/1440-revision/after-undo.txt",
+        "original-Z32/Z32/390-revision/run.json",
+        "original-Z32/Z32/390-revision/C11-fresh.png",
+        "original-Z32/Z32/390-revision/C11-received.png",
+        "original-Z32/Z32/390-revision/C11-commit.png",
+        "original-Z32/Z32/390-revision/C11-undo.png",
+        "original-Z32/Z32/390-revision/C11-save.png",
+        "original-Z32/Z32/390-revision/C11-reload.png",
+        "original-Z32/Z32/390-revision/sent.json",
+        "original-Z32/Z32/390-revision/sent.txt",
+        "original-Z32/Z32/390-revision/after-undo.json",
+        "original-Z32/Z32/390-revision/after-undo.txt",
+        "original-Z32/Z32/320-revision/run.json",
+        "original-Z32/Z32/320-revision/C11-fresh.png",
+        "original-Z32/Z32/320-revision/C11-received.png",
+        "original-Z32/Z32/320-revision/C11-commit.png",
+        "original-Z32/Z32/320-revision/C11-undo.png",
+        "original-Z32/Z32/320-revision/C11-save.png",
+        "original-Z32/Z32/320-revision/C11-reload.png",
+        "original-Z32/Z32/320-revision/sent.json",
+        "original-Z32/Z32/320-revision/sent.txt",
+        "original-Z32/Z32/320-revision/after-undo.json",
+        "original-Z32/Z32/320-revision/after-undo.txt"
+      ]
+    },
+    {
+      "key": "C12",
+      "name": "C12",
+      "status": "passed",
+      "detail": "手機 File → Import JSON → 選檔 → Open assembly。長套筒折行顯示全名。兩尺寸編輯框都可見 w-32、4 of 5、µm、間隙預覽和 Apply changes。320 比較窗滑到 211 px 能讀兩組偏差。桌面用鍵盤操作 C06，兩手機用觸控。均由原件 0.075、−0.049、0.134 改成 0.140、0.016、0.199 mm，完成比較、復原、重做與保存。三尺寸 w-32 欄位焦點持續可見，未見整頁橫向捲動。",
+      "evidence": [
+        "original-Z32/Z32/1440-revision/run.json",
+        "original-Z32/Z32/1440-revision/C06-commit-focused.png",
+        "original-Z32/Z32/1440-revision/C06-comparison.png",
+        "original-Z32/Z32/1440-revision/C06-undo.png",
+        "original-Z32/Z32/1440-revision/C06-save.png",
+        "original-Z32/Z32/390-revision/run.json",
+        "original-Z32/Z32/390-revision/C06-commit-focused.png",
+        "original-Z32/Z32/390-revision/C06-comparison.png",
+        "original-Z32/Z32/390-revision/C06-undo.png",
+        "original-Z32/Z32/390-revision/C06-save.png",
+        "original-Z32/Z32/320-revision/run.json",
+        "original-Z32/Z32/320-revision/C06-commit-focused.png",
+        "original-Z32/Z32/320-revision/C06-comparison.png",
+        "original-Z32/Z32/320-revision/C06-undo.png",
+        "original-Z32/Z32/320-revision/C06-save.png",
+        "continuation/Z32/compare-bottom.png"
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Z32",
+    "firstFailures": [],
+    "recovery": [],
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": [
+        "original-Z32/Z32/1440-trial/restored.json",
+        "original-Z32/Z32/1440-invalid/corrected.json",
+        "original-Z32/Z32/1440-revision/after-undo.json"
+      ]
+    },
+    "additional": [],
+    "additionalTransfer": {
+      "includedInC10C11": false,
+      "observation": "另下載 Project JSON，新環境開啟後比較預選 Revised 對 Current。From 切至 Original 後見三個 +0.065，Restore “From” 再 Undo 回到 190。",
+      "download": "continuation/Z32/j-17.fitline.json",
+      "evidence": [
+        "continuation/Z32/run.json",
+        "continuation/Z32/export-options.png",
+        "continuation/Z32/loaded.png",
+        "continuation/Z32/versions.png",
+        "continuation/Z32/versions.json",
+        "history/Z32/run.json",
+        "history/Z32/versus-original.png",
+        "history/Z32/restored.png",
+        "history/Z32/undo.png"
+      ]
+    },
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/review.md"
+  },
+  "screenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f07-1440x900-initial.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f07-390x640-initial.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f07-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f07-1440x900-active.webp",
+    "mobile": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f07-390x640-active.webp",
+    "short": "https://raw.githubusercontent.com/susuky/productive-ui/0c400b382d7014832b0d19bf5c8dcd0a882a33a6/docs/arena/images/transfer-fifth/f07-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T16:19:45.355107+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/reviews/clearance-stack/group-1/visual.json",
+      "alias": "Z32",
+      "visualOrder": [
+        [
+          "Z32"
+        ],
+        [
+          "Z13"
+        ],
+        [
+          "Z05"
+        ],
+        [
+          "Z06"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Z32"
+        ],
+        [
+          "Z13"
+        ],
+        [
+          "Z06"
+        ],
+        [
+          "Z05"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Z32"
+        ],
+        [
+          "Z06"
+        ],
+        [
+          "Z13"
+        ],
+        [
+          "Z05"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE-Productive-UI.txt",
+    "fit.css",
+    "fit.js",
+    "fit.svg",
+    "index.html",
+    "sample.js",
+    "worker.js"
+  ],
+  "source": "candidates/fifth-f07/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/firsts/f07/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T19:51:41.184115+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-fifth/firsts/f07/site",
+    "developmentFixturesInOriginal": []
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/guides/candidate/GUIDE.md"
+}

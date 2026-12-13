@@ -1,0 +1,196 @@
+const {main,assert,fs}=require('./base.cjs')
+const label=process.argv[2]
+main(async({width,height,mobile,context,url})=>{
+ const dir='output/'+label+'-'+width
+ fs.mkdirSync(dir,{recursive:true})
+ let p,ctx
+ const events=[],errors=[]
+ function log(message,data){events.push({at:new Date().toISOString(),message,data});fs.writeFileSync(dir+'/steps.json',JSON.stringify(events,null,2))}
+ const shot=name=>p.screenshot({path:dir+'/'+name+'.png',animations:'disabled'})
+ const loc=sel=>p.locator(sel)
+ const click=async sel=>{
+   const b=loc(sel)
+   if(mobile){await b.tap();return}
+   await b.waitFor({state:'visible'})
+   for(let n=0;n<62;n++){
+     if(await b.evaluate(e=>document.activeElement===e)){await p.keyboard.press('Enter');return}
+     await p.keyboard.press('Tab')
+   }
+   throw Error('Tab did not reach '+sel)
+ }
+ const type=async(sel,v)=>{
+   if(mobile){await loc(sel).tap();await loc(sel).fill(v)}
+   else{
+     assert(await loc(sel).evaluate(el=>el===document.activeElement))
+     await p.keyboard.press('Control+a')
+     if(v) await p.keyboard.type(v)
+     else await p.keyboard.press('Backspace')
+   }
+ }
+ const exportFile=async(ext,name)=>{
+   await click('#export')
+   const [download]=await Promise.all([p.waitForEvent('download'),click('#'+ext)])
+   const file=dir+'/'+name+'.'+ext
+   await download.saveAs(file)
+   log('Browser download', {original:download.suggestedFilename(),file})
+   const text=fs.readFileSync(file,'utf8')
+   return ext==='json'?JSON.parse(text):text
+ }
+ const importFile=async file=>{
+   const [picker]=await Promise.all([p.waitForEvent('filechooser'),click('#open')])
+   await picker.setFiles(file)
+   await loc('#modal-heading').waitFor()
+   assert.match(await loc('#modal-heading').innerText(),/Open Riverside/)
+   await click('#go')
+ }
+ const page=async()=>{
+   p=await ctx.newPage()
+   p.on('pageerror',e=>errors.push(String(e)))
+   await p.goto(url)
+   await loc('#board .line').first().waitFor()
+   const data=await p.evaluate(()=>({width:innerWidth,height:innerHeight,pageWidth:document.documentElement.scrollWidth,screenWidth:visualViewport.width,screenHeight:visualViewport.height,dpr:devicePixelRatio,touch:navigator.maxTouchPoints,language:navigator.language}))
+   log('Opened page',data)
+   assert.deepEqual([data.width,data.height,data.pageWidth,data.dpr,data.touch>0],[width,height,width,1,mobile])
+ }
+ const entry=id=>'[data-edit="'+id+'"]'
+ const move=id=>'[data-move="'+id+'"]'
+ const clock=async id=>loc(entry(id)+' .clock').innerText()
+ const position=async id=>loc(entry(id)).evaluate(el=>[Number(el.closest('section').querySelector('h2').textContent.split(' ')[1]),Number(el.querySelector('.lane').textContent)])
+ const edit=async(id,t)=>{await click(entry(id));await type('#time',t);await click('#go')}
+ const event100='[data-event="E100"]',event50='[data-event="E50"]'
+ const ids=async()=>loc('#board .line').evaluateAll(items=>items.map(el=>el.dataset.edit||''))
+ const north='E50-S001',south='E50-S007',liam='E50-S004',leo='E50-S012',noah='E50-S002'
+ try {
+   ctx=await context()
+   await page()
+   log('Interaction mode',mobile?'Touch taps with text field fill':'Tab and Enter, keyboard typing, Ctrl+Z')
+   await shot('home')
+   const original=await ids()
+   assert.deepEqual(original,[10,6,3,11,7,12,8,2,4,9,1,5].map(n=>'E50-S'+String(n).padStart(3,'0')))
+   assert.equal(await clock(leo),'Unseeded')
+   log('Initial 50 m seeding',original)
+   await click(event100)
+   const other=await ids()
+   assert.deepEqual(other,['','','E100-S006','E100-S014','','','E100-S013','E100-S001','E100-S004','E100-S002','E100-S005','E100-S003'])
+   log('Initial 100 m seeding',other)
+   await click(event50)
+   await click(entry(south))
+   await type('#time','00:66.00')
+   assert(await loc('#go').isDisabled())
+   await shot('invalid')
+   await type('#time','00:28.07')
+   await click('#go')
+   assert.equal(await clock(south),'00:28.07')
+   assert.equal(await clock(north),'00:32.40')
+   assert.deepEqual(await ids(),original)
+   log('Rejected invalid seconds, corrected South Ava without moving anyone or changing North Ava')
+   await click('#reseed')
+   await click('#go')
+   assert.deepEqual(await position(south),[2,3])
+   await click('#undo')
+   assert.deepEqual(await ids(),original)
+   log('Explicit reseed puts new fastest in H2 L3. Undo restores the layout.')
+   await click(move(north))
+   await click('[data-target="1,3"]')
+   await shot('swap')
+   await click('#go')
+   assert.deepEqual(await position(north),[1,3])
+   assert.deepEqual(await position('E50-S003'),[2,5])
+   if(mobile) await click('#undo')
+   else await p.keyboard.press('Control+z')
+   assert.deepEqual(await ids(),original)
+   await click('#redo')
+   assert.deepEqual(await position(north),[1,3])
+   log('Swapped occupied lanes across heats, undo and redo')
+   await click(entry(south))
+   await click('#scratch')
+   await click('#go')
+   assert.match(await clock(south),/Scratched/)
+   assert.equal(await loc('.scratched').count(),1)
+   await shot('scratch')
+   await click(move(liam));await click('[data-target="1,5"]');await click('#go')
+   assert.deepEqual(await position(liam),[1,5])
+   assert.equal(await loc('.other .scratched').count(),1)
+   await click('#undo')
+   assert.deepEqual(await position(liam),[2,3])
+   assert.match(await clock(south),/Scratched/)
+   log('Scratch leaves old lane available. Moving in retains scratch. Undo restores vacancy.')
+   await click(event100)
+   assert.deepEqual(await ids(),other)
+   assert.equal(await clock('E100-S001'),'01:12.30')
+   await click(event50)
+   await click(entry(noah))
+   await type('#time','00:31.')
+   await p.close()
+   await page()
+   await click(entry(noah))
+   assert.equal(await loc('#time').inputValue(),'00:31.')
+   await click('#leave')
+   assert.match(await clock(south),/Scratched/)
+   assert.deepEqual(await position(north),[1,3])
+   log('Close tab and reopen with manual swap, scratch and unfinished time')
+   const json=await exportFile('json','handoff')
+   const csv=await exportFile('csv','lanes')
+   const get=id=>json.entries.find(r=>r.entry_id===id)
+   assert.equal(json.original_entries.length,20)
+   assert.equal(json.entries.length,20)
+   assert.equal(json.original_entries.find(r=>r.entry_id===south).seed_time,'00:36.15')
+   assert.equal(get(south).status,'scratched')
+   assert.equal(get(south).previous_lane,5)
+   assert.equal(get(south).previous_heat,1)
+   assert.equal(get(south).lane,null)
+   assert.equal(get(north).heat,1)
+   assert.equal(get(north).lane,3)
+   assert.equal(json.drafts[noah],'00:31.')
+   assert.match(csv,/"North, Masters"/)
+   assert.match(csv,/E50-S007,E50,S007,Ava Chen,South,00:28.07,scratched/)
+   assert.equal(csv.trim().split('\r\n').length,21)
+   log('Native CSV and JSON exports verified')
+   if(!mobile){
+     await p.pdf({path:dir+'/sheets.pdf',format:'A4'})
+     await p.evaluate(()=>{window.addEventListener('beforeprint',()=>console.info('beforeprint observed'),{once:true})})
+     const event=p.waitForEvent('console',{predicate:m=>m.text()==='beforeprint observed'})
+     await click('#print')
+     await event
+     log('Invoked Print and produced PDF with Chromium print media')
+   }
+   await ctx.close()
+   ctx=await context()
+   await page()
+   assert.deepEqual(await ids(),original)
+   await importFile(dir+'/handoff.json')
+   assert.deepEqual(await position(north),[1,3])
+   assert.match(await clock(south),/Scratched/)
+   await shot('reopened')
+   await click(entry(noah))
+   assert.equal(await loc('#time').inputValue(),'00:31.')
+   await type('#time','00:31.04')
+   await click('#go')
+   assert.equal(await clock(noah),'00:31.04')
+   const next=await exportFile('json','continued')
+   assert.equal(next.entries.find(r=>r.entry_id===noah).seed_time,'00:31.04')
+   assert.deepEqual(next.entries.filter(r=>r.entry_id!==noah),json.entries.filter(r=>r.entry_id!==noah))
+   assert.deepEqual(next.original_entries,json.original_entries)
+   log('Fresh context imported downloaded JSON, continued editing, exported new file preserving every other swimmer')
+   await importFile(dir+'/lanes.csv')
+   assert.deepEqual(await position(north),[1,3])
+   assert.match(await clock(south),/Scratched/)
+   await click(entry(noah))
+   assert.equal(await loc('#time').inputValue(),'00:31.')
+   await click('#discard');await click('#leave')
+   await click(entry(south));await click('#restore')
+   assert.deepEqual(await position(south),[1,5])
+   assert.equal(await clock(south),'00:28.07')
+   await importFile('input/entries.csv')
+   assert.deepEqual(await ids(),original)
+   assert.equal(await clock(south),'00:36.15')
+   assert.deepEqual(errors,[])
+   log('CSV reimport, discard draft, restore scratched swimmer, reimport supplied entries. No browser errors.')
+   log('Passed')
+ }catch(e){
+   log('Failure',{message:String(e),stack:e.stack,errors})
+   if(p&&!p.isClosed())await shot('failure')
+   throw e
+ }finally{await ctx?.close()}
+})
+

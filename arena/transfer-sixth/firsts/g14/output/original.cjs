@@ -1,0 +1,20 @@
+const run=require('./browser.cjs');
+run(async fresh=>{
+ const p=await fresh(1440,900);
+ await p.screenshot({path:'output/original-desktop.png'});
+ await p.locator('#list button').nth(1).click();
+ await p.locator('[name=x]').fill('94');
+ console.log('original flags',await p.locator('#warning').textContent());
+ await p.locator('#undo').click();
+ await p.locator('#pages button').nth(1).click(); await p.locator('#list button').nth(2).click();await p.locator('#save').click();
+ await p.reload(); await p.waitForSelector('#paper [data-id]');
+ console.log('original resume',await p.locator('#text').inputValue());
+ const q=await fresh(320,480);
+ await q.locator('[data-id="studio-21"]').tap();
+ const snap=async name=>{await q.screenshot({path:'output/'+name+'.png'});console.log(name,await q.evaluate(()=>[innerWidth,innerHeight,document.body.scrollHeight,...['#paper','input[name=x]'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.top,r.width,r.height]})]))};
+ await snap('original-phone');
+ await q.addStyleTag({content:`header{padding:4px}.brand,.inventory,.section-title,.foot,form>label{display:none}.workspace{height:290px;grid-template-rows:45px 1fr 8px}.properties{padding:8px}.page-bar{padding:0 10px}form{gap:8px}legend{margin:0 0 2px}.pair label{display:flex;align-items:center;gap:4px}.pair input{margin:0}label{min-width:0}`});
+ await snap('composition-fit');
+ await q.addStyleTag({content:`.board{align-items:start;overflow:hidden}#paper{width:100%;flex-shrink:0}`});
+ await snap('composition-crop');
+},'input/product');

@@ -1,0 +1,88 @@
+{
+  "startedAt": "2026-12-13T21:28:32.570Z",
+  "observedQueueSeconds": 0,
+  "queueObservation": "No explicit queued intervals observed. No deductions for command execution, MCP latency, observation or browser work.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "interventions": [],
+  "interruptions": [],
+  "checks": [
+    {
+      "result": "passed",
+      "check": "Operated original product, saved and reopened a selection. Compared fit and crop compositions at 320 × 480. Original X input began at CSS y 769.36. Retained full-sheet fit with zoom and pan.",
+      "evidence": [
+        "output/original.cjs",
+        "output/original-phone.png",
+        "output/composition-fit.png",
+        "output/composition-crop.png",
+        "output/draft/"
+      ]
+    },
+    {
+      "result": "passed",
+      "check": "Served original at a nested URL. Saved Old desk on Spare #4 at -3.875 degrees using Ctrl+S. Switched to site at that exact origin and path, reloaded and checked the saved page, sticker and values.",
+      "evidence": [
+        "output/check3.cjs",
+        "output/final/events.json"
+      ]
+    },
+    {
+      "result": "passed",
+      "check": "Chromium en-US scale 1. Actual 1440×900 CSS desktop with keyboard and mouse, 320×480 and 390×640 mobile/touch with native taps and CDP touch drags. Tested duplicate-date selection, overlap, Move clear, two undos, edge-touch at 102 mm and 0.01 mm overlap, selection via warning, next flagged, zoom and pan, switching to Spare, labels, four geometry values, arbitrary angle, quarter turn, nudge, undo, Save, reload.",
+      "evidence": [
+        "output/final.log",
+        "output/final/",
+        "output/check3.cjs"
+      ]
+    },
+    {
+      "result": "passed",
+      "check": "Browser downloads at all three sizes. Re-imported in brand-new contexts, checked active Spare #5 and values, saved and reloaded. Rejected malformed import, imported original sample, undid import. Independent Python JSON/XML readback of both pages, every field and neighbour, chosen sticker, standalone 210×297 mm SVG viewBox, coordinates, centres, rotations, colours, labels and motif primitive counts. Native Print button exercised separately from printToPDF. pdfinfo one A4 page 594.96×841.92 pt, pdftotext checked labels.",
+      "evidence": [
+        "output/final-native.log",
+        "output/verify.py",
+        "output/final/1440.pdf",
+        "output/final/front.svg",
+        "output/final/320.json",
+        "output/final/320.svg"
+      ]
+    },
+    {
+      "result": "passed",
+      "check": "320 mobile tapped through a fully covered sticker, zoomed, rotated 18.5°, changed x to -1.125, detected combined inset and overlap warnings, moved clear and undid. Invalid width kept history. Keyboard move and simulated storage write failure, restored browser storage and retried Save in same document, reloaded.",
+      "evidence": [
+        "output/edges.cjs",
+        "output/edges.log",
+        "output/edge-buried.png",
+        "output/edge-outside.png",
+        "output/edge-fixed.png",
+        "output/storage-unavailable.png"
+      ]
+    },
+    {
+      "result": "passed with SVG artwork observations",
+      "check": "No Axe violations in initial and overlap states at all three sizes or mobile list and text editor. Rendered audit and both 200% enlargement modes retained actual CSS viewports, no page overflow, no non-paper warnings. Original artwork text at fit still triggers small-text and contrast reports inside #paper. Zoom, selection readout and inventory remain available.",
+      "evidence": [
+        "output/final-audit.log",
+        "output/final-audit.json",
+        "output/audit.cjs",
+        "output/final-320-root.png",
+        "output/final-390-fixed.png"
+      ]
+    }
+  ],
+  "failures": [
+    "Initial absolute cwd request was rejected before reading files. Project-relative cwd succeeded. A combined source write exceeded the tool argument limit. Checked unchanged source before writing in smaller chunks.",
+    "Initial test attempted printToPDF while the Print command was active and received a print-in-progress error. One 390 tap immediately after injected touch drag did not clear in the first test. Separated print actions and allowed touch completion before tapping. Preserved output/check1.log.",
+    "One 320 original import check proceeded on an earlier error notification. Waited for the specific import success message in output/check3.cjs. Kept output/check2.log. Both check3 and final runs passed.",
+    "First audit observed accessible-name mismatch and overflow with 200% text. Corrected row and status semantics and compact layout. Retained output/before-audit.json, output/after-audit.json and both original and revised captures."
+  ],
+  "limitations": [
+    "Original printed label geometry preserved. Small labels on a fitted A4 sheet may require zoom or reading the selected sticker in the inspector. The bundled rendered audit reports small-text and contrast within the artwork SVG."
+  ],
+  "unfinished": [],
+  "endedAt": "2026-12-13T21:43:07.881Z",
+  "observedWorkingSeconds": 875.311
+}
