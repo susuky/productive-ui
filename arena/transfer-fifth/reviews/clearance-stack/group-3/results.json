@@ -1,0 +1,1096 @@
+{
+  "task": "clearance-stack",
+  "group": 3,
+  "judgedAt": "2026-12-13T19:08:36.565903+00:00",
+  "environment": {
+    "browser": "Chromium 159.0.8154.6",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation, DPR 1, portrait",
+    "desktop": "C12 keyboard navigation and input. C01–C11 pointer and keyboard.",
+    "viewportScale": 1,
+    "locale": "en-US",
+    "timezone": "Asia/Taipei",
+    "entry": "offline file URL",
+    "measurement": "數值均以名義／最小／最大 mm 列出；每項的第一條實測路徑及畫面保留於 trace.json。"
+  },
+  "products": [
+    {
+      "alias": "Z01",
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "Files → New assembly → Add dimension。每件在視窗內填 ID、名稱、方向、單位及三值後加入。",
+          "observation": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 May touch，可剛好接觸。",
+          "evidence": [
+            "trial1/Z01/1440/C01/trace.json",
+            "trial1/Z01/1440/C01/pilot.png",
+            "trial1/Z01/1440/C01/touch.png"
+          ]
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "Files → Import JSON → assembly.json → Assembly gap，再切 µm 與 mm。",
+          "observation": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+          "evidence": [
+            "trial1/Z01/1440/C02/trace.json",
+            "trial1/Z01/1440/C02/original.png",
+            "trial1/Z01/1440/C02/microns.png",
+            "trial1/Z01/1440/C02/mm.png"
+          ]
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "第五件 s-1 選減號 → Undo。另從 Files → Import JSON 開 offset.json。",
+          "observation": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+          "evidence": [
+            "trial1/Z01/1440/C03/trace.json",
+            "trial1/Z01/1440/C03/reversed.png",
+            "trial1/Z01/1440/C03/undone.png",
+            "trial1/Z01/1440/C03/offset.png"
+          ]
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "Rank by impact → br-2 Lower −0.005、Upper +0.010。",
+          "observation": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+          "evidence": [
+            "trial1/Z01/1440/C04/trace.json",
+            "trial1/Z01/1440/C04/rank.png",
+            "trial1/Z01/1440/C04/reranked.png"
+          ]
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "開啟零件視窗，切換單位再按 Apply changes，以 ID 和 255 µm 辨識 w-32。",
+          "observation": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z01/1440/C05/trace.json",
+            "trial1/Z01/1440/C05/mm.png",
+            "trial1/Z01/1440/C05/microns.png"
+          ]
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "另存 Original → 開 w-32 → Cancel → 再開並 Apply changes → Compare → Undo → 重填並存 Revised",
+          "observation": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+          "evidence": [
+            "trial1/Z01/1440/C06/trace.json",
+            "trial1/Z01/1440/C06/cancel-pending.png",
+            "trial1/Z01/1440/C06/cancelled.png",
+            "trial1/Z01/1440/C06/pending.png",
+            "trial1/Z01/1440/C06/compare.png",
+            "trial1/Z01/1440/C06/undone.png",
+            "trial1/Z01/1440/C06/saved-compare.png"
+          ]
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension → 打開試件用 Delete → 打開 w-32 用 Delete → Undo",
+          "observation": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z01/1440/C07/trace.json",
+            "trial1/Z01/1440/C07/added.png",
+            "trial1/Z01/1440/C07/trial-removed.png",
+            "trial1/Z01/1440/C07/washer-removed.png",
+            "trial1/Z01/1440/C07/undone.png"
+          ]
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "Files → Import JSON 開 invalid.json（0.040 > −0.005）→ 關閉 → cs-1 Lower 改 0.040 > 0.020 → 修回 −0.030。",
+          "observation": "錯檔指出 Dimension 1 的 lower。手填時背景維持已套用的圖面，視窗暫停試算，Apply changes 會把焦點退回 Lower。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z01/1440/C08/trace.json",
+            "trial1/Z01/1440/C08/invalid-file.png",
+            "trial1/Z01/1440/C08/after-import.png",
+            "trial1/Z01/1440/C08/invalid.png",
+            "trial1/Z01/1440/C08/invalid-submit.png",
+            "trial1/Z01/1440/C08/repaired.png"
+          ]
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "保存 Revised → 關閉頁面 → 同一個瀏覽器環境另開入口 → Compare。",
+          "observation": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開仍可直接 Undo 回 255，Redo 回 190。另從 Files 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+          "evidence": [
+            "trial1/Z01/1440/C06/trace.json",
+            "trial1/Z01/1440/C06/reopened.png",
+            "trial1/Z01/1440/C06/reopened-compare.png",
+            "continuity/Z01/local/trace.json",
+            "continuity/Z01/local/sample-versions.png"
+          ]
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "Export → Spreadsheet CSV → 實際下載，以 Python csv.DictReader 及獨立對照程式讀取。",
+          "observation": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+          "evidence": [
+            "trial1/Z01/1440/C06/trace.json",
+            "trial1/Z01/1440/C06/send-csv-menu.png",
+            "trial1/Z01/1440/C06/readback.json",
+            "trial1/Z01/1440/C06/send-csv-j-17.csv",
+            "trial1/Z01/1440/C06/receive-csv-j-17.csv",
+            "trial1/Z01/1440/C06/backup-csv-j-17.csv"
+          ]
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "Export → Assembly JSON → 新 context → Files → Import JSON → w-32 改 255 → 保存 Receiver trial → Undo → 保存 Receiver restored → 關頁重開 → 再下載 JSON 和 CSV。另用 Assembly backup 從乾淨環境再做一輪。",
+          "observation": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 以 Imported 作新起點。Assembly backup 另帶 Imported、Original、Revised，乾淨接收後可直接 Undo 到 255 再 Redo 到 190。接收端再次備份另含 Receiver trial、Receiver restored。",
+          "evidence": [
+            "trial1/Z01/1440/C06/trace.json",
+            "trial1/Z01/1440/C06/send-json-menu.png",
+            "trial1/Z01/1440/C06/receive-received.png",
+            "trial1/Z01/1440/C06/receive-versions.png",
+            "trial1/Z01/1440/C06/receive-changed.png",
+            "trial1/Z01/1440/C06/receive-trial-saved.png",
+            "trial1/Z01/1440/C06/receive-undone.png",
+            "trial1/Z01/1440/C06/receive-reopened.png",
+            "trial1/Z01/1440/C06/backup-version-pair.png",
+            "trial1/Z01/1440/C06/backup-undone.png",
+            "trial1/Z01/1440/C06/readback.json",
+            "continuity/Z01/json/trace.json",
+            "continuity/Z01/archive/trace.json",
+            "trial1/Z01/1440/C06/send-json-j-17.json",
+            "trial1/Z01/1440/C06/send-archive-j-17.stackline.json",
+            "trial1/Z01/1440/C06/receive-json-j-17.json",
+            "trial1/Z01/1440/C06/backup-json-j-17.json",
+            "trial1/Z01/1440/C06/backup-archive-j-17.stackline.json"
+          ]
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面鍵盤 Tab、Shift+Tab、Enter 操作，手機各用觸控開啟與輸入。確認 br-2、w-31 後重走 C06。",
+          "observation": "先看完整折行的名稱，開零件檢查 ID。輸入 190 的焦點保持在 Nominal，兩款手機和桌面在 Undo 後都回到 w-32。320 的 Apply changes 初始只露上緣，向下捲動即可按。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+          "evidence": [
+            "trial1/Z01/1440/C12/trace.json",
+            "trial1/Z01/1440/C12/inspect-br-2.png",
+            "trial1/Z01/1440/C12/pending.png",
+            "trial1/Z01/1440/C12/undone.png",
+            "trial1/Z01/1440/C12/saved-compare.png",
+            "trial1/Z01/390/C12/trace.json",
+            "trial1/Z01/390/C12/saved-compare.png",
+            "trial1/Z01/390/C12/inspect-br-2.png",
+            "trial1/Z01/390/C12/pending.png",
+            "trial1/Z01/390/C12/compare.png",
+            "trial1/Z01/390/C12/undone.png",
+            "trial1/Z01/390/C12/saved.png",
+            "trial2/Z01/390/C12/trace.json",
+            "trial2/Z01/390/C12/saved-compare.png",
+            "trial1/Z01/320/C12/trace.json",
+            "trial1/Z01/320/C12/saved-compare.png",
+            "trial1/Z01/320/C12/inspect-br-2.png",
+            "trial1/Z01/320/C12/pending.png",
+            "trial1/Z01/320/C12/compare.png",
+            "trial1/Z01/320/C12/undone.png",
+            "trial1/Z01/320/C12/saved.png",
+            "trial2/Z01/320/C12/trace.json",
+            "trial2/Z01/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "trial1/Z01/1440/C06/send-csv-j-17.csv",
+        "trial1/Z01/1440/C06/send-json-j-17.json",
+        "trial1/Z01/1440/C06/send-archive-j-17.stackline.json",
+        "trial1/Z01/1440/C06/receive-json-j-17.json",
+        "trial1/Z01/1440/C06/receive-csv-j-17.csv",
+        "trial1/Z01/1440/C06/backup-json-j-17.json",
+        "trial1/Z01/1440/C06/backup-csv-j-17.csv",
+        "trial1/Z01/1440/C06/backup-archive-j-17.stackline.json"
+      ],
+      "firstFailures": [],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z01/390/C12/saved-compare.png",
+            "trial1/Z01/320/C12/saved-compare.png",
+            "trial2/Z01/390/C12/saved-compare.png",
+            "trial2/Z01/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z01/1440/C06/readback.json",
+          "continuity/Z01/local/trace.json"
+        ]
+      },
+      "readback": [
+        {
+          "raw": "trial1/Z01/1440/C06/send-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z01/1440/C06/send-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z01/1440/C06/send-archive-j-17.stackline.json",
+          "matches": true,
+          "format": "archive"
+        },
+        {
+          "raw": "trial1/Z01/1440/C06/receive-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z01/1440/C06/receive-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z01/1440/C06/backup-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z01/1440/C06/backup-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z01/1440/C06/backup-archive-j-17.stackline.json",
+          "matches": true,
+          "format": "archive"
+        }
+      ],
+      "versionTransfer": "一般 JSON 以 Imported 作新起點。Assembly backup 另帶 Imported、Original、Revised，乾淨接收後可直接 Undo 到 255 再 Redo 到 190。接收端再次備份另含 Receiver trial、Receiver restored。",
+      "localReopen": "重開仍可直接 Undo 回 255，Redo 回 190。"
+    },
+    {
+      "alias": "Z31",
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "New → Add dimension。兩件各用一次表單與方向選單。",
+          "observation": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 May touch，可剛好接觸。",
+          "evidence": [
+            "trial1/Z31/1440/C01/trace.json",
+            "trial1/Z31/1440/C01/pilot.png",
+            "trial1/Z31/1440/C01/touch.png"
+          ]
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "Import → assembly.json → Gap range，再切 µm 與 mm。",
+          "observation": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+          "evidence": [
+            "trial1/Z31/1440/C02/trace.json",
+            "trial1/Z31/1440/C02/original.png",
+            "trial1/Z31/1440/C02/microns.png",
+            "trial1/Z31/1440/C02/mm.png"
+          ]
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "第五件 s-1 選減號 → Undo。另從 Import 開 offset.json。",
+          "observation": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+          "evidence": [
+            "trial1/Z31/1440/C03/trace.json",
+            "trial1/Z31/1440/C03/reversed.png",
+            "trial1/Z31/1440/C03/undone.png",
+            "trial1/Z31/1440/C03/offset.png"
+          ]
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "右側 Range contributors → br-2 Lower −0.005、Upper +0.010。",
+          "observation": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+          "evidence": [
+            "trial1/Z31/1440/C04/trace.json",
+            "trial1/Z31/1440/C04/rank.png",
+            "trial1/Z31/1440/C04/reranked.png"
+          ]
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "表內第四列 Unit 選單，以 ID 和 255 µm 辨識 w-32。",
+          "observation": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z31/1440/C05/trace.json",
+            "trial1/Z31/1440/C05/mm.png",
+            "trial1/Z31/1440/C05/microns.png"
+          ]
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "Save version → Original → 直接改第四列 → Esc 放棄 → 再改 → Compare → Undo → 重填並存 Revised",
+          "observation": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+          "evidence": [
+            "trial1/Z31/1440/C06/trace.json",
+            "trial1/Z31/1440/C06/cancel-pending.png",
+            "trial1/Z31/1440/C06/cancelled.png",
+            "trial1/Z31/1440/C06/pending.png",
+            "trial1/Z31/1440/C06/compare.png",
+            "trial1/Z31/1440/C06/undone.png",
+            "trial1/Z31/1440/C06/saved-compare.png"
+          ]
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension → 各列 More actions → Remove dimension → Undo",
+          "observation": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z31/1440/C07/trace.json",
+            "trial1/Z31/1440/C07/added.png",
+            "trial1/Z31/1440/C07/trial-removed.png",
+            "trial1/Z31/1440/C07/washer-removed.png",
+            "trial1/Z31/1440/C07/undone.png"
+          ]
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "Import 開 invalid.json（0.040 > −0.005）→ 關閉 → cs-1 Lower 改 0.040 > 0.020 → 修回 −0.030。",
+          "observation": "錯檔指出 Part 1 的 Lower。手填時三值變成破折號，顯示 Fix entries to resume autosave，Save 會指回錯誤欄位。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z31/1440/C08/trace.json",
+            "trial1/Z31/1440/C08/invalid-file.png",
+            "trial1/Z31/1440/C08/after-import.png",
+            "trial1/Z31/1440/C08/invalid.png",
+            "trial1/Z31/1440/C08/invalid-submit.png",
+            "trial1/Z31/1440/C08/repaired.png"
+          ]
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "保存 Revised → 關閉頁面 → 同一個瀏覽器環境另開入口 → Compare。",
+          "observation": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開 Undo 停用，Compare → Original → Open base 回 255，按 Undo 回 190。另從 Open 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+          "evidence": [
+            "trial1/Z31/1440/C06/trace.json",
+            "trial1/Z31/1440/C06/reopened.png",
+            "trial1/Z31/1440/C06/reopened-compare.png",
+            "continuity/Z31/local/trace.json",
+            "continuity/Z31/local/sample-versions.png"
+          ]
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "Export → CSV spreadsheet → 實際下載，以 Python csv.DictReader 及獨立對照程式讀取。",
+          "observation": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+          "evidence": [
+            "trial1/Z31/1440/C06/trace.json",
+            "trial1/Z31/1440/C06/send-csv-menu.png",
+            "trial1/Z31/1440/C06/readback.json",
+            "trial1/Z31/1440/C06/send-csv-j-17.csv",
+            "trial1/Z31/1440/C06/receive-csv-j-17.csv"
+          ]
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "Export → JSON drawing → 新 context → Import → w-32 改 255 → 保存 Receiver trial → Undo → 保存 Receiver restored → 關頁重開 → 再下載 JSON 和 CSV。",
+          "observation": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 帶走目前圖面，Compare 為 Current 與 Opened。另測接收後尚未編輯即 Undo，退回的是 Rotor cover，Redo 可回 j-17。",
+          "evidence": [
+            "trial1/Z31/1440/C06/trace.json",
+            "trial1/Z31/1440/C06/send-json-menu.png",
+            "trial1/Z31/1440/C06/receive-received.png",
+            "trial1/Z31/1440/C06/receive-versions.png",
+            "trial1/Z31/1440/C06/receive-changed.png",
+            "trial1/Z31/1440/C06/receive-trial-saved.png",
+            "trial1/Z31/1440/C06/receive-undone.png",
+            "trial1/Z31/1440/C06/receive-reopened.png",
+            "trial1/Z31/1440/C06/readback.json",
+            "continuity/Z31/json/trace.json",
+            "trial1/Z31/1440/C06/send-json-j-17.json",
+            "trial1/Z31/1440/C06/receive-json-j-17.json"
+          ]
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面鍵盤 Tab、Shift+Tab、Enter 操作，手機各用觸控開啟與輸入。確認 br-2、w-31 後重走 C06。",
+          "observation": "長套筒在表內完整換行，同名列靠 ID 分開。桌面 Esc 可直接回到 w-32，手機用頂部 Undo 放棄。輸入 190 時焦點保持在正確列，正式復原後手機焦點在 Undo，桌面留在 Compare。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+          "evidence": [
+            "trial1/Z31/1440/C12/trace.json",
+            "trial1/Z31/1440/C12/inspect-br-2.png",
+            "trial1/Z31/1440/C12/pending.png",
+            "trial1/Z31/1440/C12/undone.png",
+            "trial1/Z31/1440/C12/saved-compare.png",
+            "trial1/Z31/390/C12/trace.json",
+            "trial1/Z31/390/C12/saved-compare.png",
+            "trial1/Z31/390/C12/inspect-br-2.png",
+            "trial1/Z31/390/C12/pending.png",
+            "trial1/Z31/390/C12/compare.png",
+            "trial1/Z31/390/C12/undone.png",
+            "trial1/Z31/390/C12/saved.png",
+            "trial2/Z31/390/C12/trace.json",
+            "trial2/Z31/390/C12/saved-compare.png",
+            "trial1/Z31/320/C12/trace.json",
+            "trial1/Z31/320/C12/saved-compare.png",
+            "trial1/Z31/320/C12/inspect-br-2.png",
+            "trial1/Z31/320/C12/pending.png",
+            "trial1/Z31/320/C12/compare.png",
+            "trial1/Z31/320/C12/undone.png",
+            "trial1/Z31/320/C12/saved.png",
+            "trial2/Z31/320/C12/trace.json",
+            "trial2/Z31/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "trial1/Z31/1440/C06/send-csv-j-17.csv",
+        "trial1/Z31/1440/C06/send-json-j-17.json",
+        "trial1/Z31/1440/C06/receive-json-j-17.json",
+        "trial1/Z31/1440/C06/receive-csv-j-17.csv"
+      ],
+      "firstFailures": [],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z31/390/C12/saved-compare.png",
+            "trial1/Z31/320/C12/saved-compare.png",
+            "trial2/Z31/390/C12/saved-compare.png",
+            "trial2/Z31/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z31/1440/C06/readback.json",
+          "continuity/Z31/local/trace.json"
+        ]
+      },
+      "readback": [
+        {
+          "raw": "trial1/Z31/1440/C06/send-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z31/1440/C06/send-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z31/1440/C06/receive-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z31/1440/C06/receive-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        }
+      ],
+      "versionTransfer": "一般 JSON 帶走目前圖面，Compare 為 Current 與 Opened。另測接收後尚未編輯即 Undo，退回的是 Rotor cover，Redo 可回 j-17。",
+      "localReopen": "重開 Undo 停用，Compare → Original → Open base 回 255，按 Undo 回 190。"
+    },
+    {
+      "alias": "Z03",
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "Assemblies → New assembly → Add dimension。每件在表單填入方向與三值。",
+          "observation": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 Contact possible，可剛好接觸。",
+          "evidence": [
+            "trial1/Z03/1440/C01/trace.json",
+            "trial1/Z03/1440/C01/pilot.png",
+            "trial1/Z03/1440/C01/touch.png"
+          ]
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "Import → Assembly JSON → assembly.json → Gap range，再切 µm 與 mm。",
+          "observation": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+          "evidence": [
+            "trial1/Z03/1440/C02/trace.json",
+            "trial1/Z03/1440/C02/original.png",
+            "trial1/Z03/1440/C02/microns.png",
+            "trial1/Z03/1440/C02/mm.png"
+          ]
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "第五件 s-1 選減號 → Undo。另從 Import → Assembly JSON 開 offset.json。",
+          "observation": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+          "evidence": [
+            "trial1/Z03/1440/C03/trace.json",
+            "trial1/Z03/1440/C03/reversed.png",
+            "trial1/Z03/1440/C03/undone.png",
+            "trial1/Z03/1440/C03/offset.png"
+          ]
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "右側 Range contributors，編號回指原表 → br-2 Lower −0.005、Upper +0.010。",
+          "observation": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+          "evidence": [
+            "trial1/Z03/1440/C04/trace.json",
+            "trial1/Z03/1440/C04/rank.png",
+            "trial1/Z03/1440/C04/reranked.png"
+          ]
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "第四列 Unit 選單，以 ID 和 255 µm 辨識 w-32。",
+          "observation": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z03/1440/C05/trace.json",
+            "trial1/Z03/1440/C05/mm.png",
+            "trial1/Z03/1440/C05/microns.png"
+          ]
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "Compare 確認自動 Original → 第四列輸入後 Undo 放棄 → 再填並比較 → Undo → 重填並存 Revised",
+          "observation": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+          "evidence": [
+            "trial1/Z03/1440/C06/trace.json",
+            "trial1/Z03/1440/C06/cancel-pending.png",
+            "trial1/Z03/1440/C06/cancelled.png",
+            "trial1/Z03/1440/C06/pending.png",
+            "trial1/Z03/1440/C06/compare.png",
+            "trial1/Z03/1440/C06/undone.png",
+            "trial1/Z03/1440/C06/saved-compare.png"
+          ]
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension → 各列 Options → Delete dimension → Undo",
+          "observation": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z03/1440/C07/trace.json",
+            "trial1/Z03/1440/C07/added.png",
+            "trial1/Z03/1440/C07/trial-removed.png",
+            "trial1/Z03/1440/C07/washer-removed.png",
+            "trial1/Z03/1440/C07/undone.png"
+          ]
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "Import → Assembly JSON 開 invalid.json（0.040 > −0.005）→ 關閉 → cs-1 Lower 改 0.040 > 0.020 → 修回 −0.030。",
+          "observation": "錯檔指出 Dimension 1 的 lower。手填時三值變成破折號，顯示 Correct the marked dimension，標示 Frame depth 的 lower，提供 Discard draft。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z03/1440/C08/trace.json",
+            "trial1/Z03/1440/C08/invalid-file.png",
+            "trial1/Z03/1440/C08/after-import.png",
+            "trial1/Z03/1440/C08/invalid.png",
+            "trial1/Z03/1440/C08/invalid-submit.png",
+            "trial1/Z03/1440/C08/repaired.png"
+          ]
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "保存 Revised → 關閉頁面 → 同一個瀏覽器環境另開入口 → Compare。",
+          "observation": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開仍可直接 Undo 回 255，Redo 回 190。另從 Assemblies 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+          "evidence": [
+            "trial1/Z03/1440/C06/trace.json",
+            "trial1/Z03/1440/C06/reopened.png",
+            "trial1/Z03/1440/C06/reopened-compare.png",
+            "continuity/Z03/local/trace.json",
+            "continuity/Z03/local/sample-versions.png"
+          ]
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "Export → Download CSV → 實際下載，以 Python csv.DictReader 及獨立對照程式讀取。",
+          "observation": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+          "evidence": [
+            "trial1/Z03/1440/C06/trace.json",
+            "trial1/Z03/1440/C06/send-csv-menu.png",
+            "trial1/Z03/1440/C06/readback.json",
+            "trial1/Z03/1440/C06/send-csv-j-17.csv",
+            "trial1/Z03/1440/C06/receive-csv-j-17.csv"
+          ]
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "Export → Download JSON → 新 context → Import → Assembly JSON → w-32 改 255 → 保存 Receiver trial → Undo → 保存 Receiver restored → 關頁重開 → 再下載 JSON 和 CSV。",
+          "observation": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 在新環境將收到的 190 命名為 Original，寄件端的 255 版未同行。接收端以該 190 為基準另存和修改。",
+          "evidence": [
+            "trial1/Z03/1440/C06/trace.json",
+            "trial1/Z03/1440/C06/send-json-menu.png",
+            "trial1/Z03/1440/C06/receive-received.png",
+            "trial1/Z03/1440/C06/receive-versions.png",
+            "trial1/Z03/1440/C06/receive-changed.png",
+            "trial1/Z03/1440/C06/receive-trial-saved.png",
+            "trial1/Z03/1440/C06/receive-undone.png",
+            "trial1/Z03/1440/C06/receive-reopened.png",
+            "trial1/Z03/1440/C06/readback.json",
+            "continuity/Z03/json/trace.json",
+            "trial1/Z03/1440/C06/send-json-j-17.json",
+            "trial1/Z03/1440/C06/receive-json-j-17.json"
+          ]
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面鍵盤 Tab、Shift+Tab、Enter 操作，手機各用觸控開啟與輸入。確認 br-2、w-31 後重走 C06。",
+          "observation": "長名稱折行，按原表 03、04 及 ID 確認墊圈。輸入 190 時焦點保持在 w-32，Undo 後桌面與手機都把焦點交給 Redo。手機頂部有結果及復原鍵。桌面選檔第二次以空白鍵完成。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+          "evidence": [
+            "trial1/Z03/1440/C12/trace.json",
+            "trial1/Z03/390/C12/trace.json",
+            "trial1/Z03/390/C12/saved-compare.png",
+            "trial1/Z03/390/C12/inspect-br-2.png",
+            "trial1/Z03/390/C12/pending.png",
+            "trial1/Z03/390/C12/compare.png",
+            "trial1/Z03/390/C12/undone.png",
+            "trial1/Z03/390/C12/saved.png",
+            "trial2/Z03/390/C12/trace.json",
+            "trial2/Z03/390/C12/saved-compare.png",
+            "trial1/Z03/320/C12/trace.json",
+            "trial1/Z03/320/C12/saved-compare.png",
+            "trial1/Z03/320/C12/inspect-br-2.png",
+            "trial1/Z03/320/C12/pending.png",
+            "trial1/Z03/320/C12/compare.png",
+            "trial1/Z03/320/C12/undone.png",
+            "trial1/Z03/320/C12/saved.png",
+            "trial2/Z03/320/C12/trace.json",
+            "trial2/Z03/320/C12/saved-compare.png",
+            "trial1/Z03/1440/C12/problem-revise.png",
+            "trial2/Z03/1440/C12/trace.json",
+            "trial2/Z03/1440/C12/pending.png",
+            "trial2/Z03/1440/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "trial1/Z03/1440/C06/send-csv-j-17.csv",
+        "trial1/Z03/1440/C06/send-json-j-17.json",
+        "trial1/Z03/1440/C06/receive-json-j-17.json",
+        "trial1/Z03/1440/C06/receive-csv-j-17.csv"
+      ],
+      "firstFailures": [
+        {
+          "id": "C12",
+          "kind": "keyboard file chooser",
+          "observation": "1440 以 Enter 開 Import 後，焦點位於原生檔案欄，再按 Enter 等待 2200 ms 未收到 filechooser。",
+          "evidence": [
+            "trial1/Z03/1440/C12/trace.json",
+            "trial1/Z03/1440/C12/problem-revise.png",
+            "Z03-01.log"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "原生檔案欄改按 Space，鍵盤走完全程。保留第一次與重試。",
+          "evidence": [
+            "trial2/Z03/1440/C12/trace.json",
+            "Z03-02.log"
+          ]
+        },
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z03/390/C12/saved-compare.png",
+            "trial1/Z03/320/C12/saved-compare.png",
+            "trial2/Z03/390/C12/saved-compare.png",
+            "trial2/Z03/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z03/1440/C06/readback.json",
+          "continuity/Z03/local/trace.json"
+        ]
+      },
+      "readback": [
+        {
+          "raw": "trial1/Z03/1440/C06/send-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z03/1440/C06/send-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z03/1440/C06/receive-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z03/1440/C06/receive-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        }
+      ],
+      "versionTransfer": "一般 JSON 在新環境將收到的 190 命名為 Original，寄件端的 255 版未同行。接收端以該 190 為基準另存和修改。",
+      "localReopen": "重開仍可直接 Undo 回 255，Redo 回 190。"
+    },
+    {
+      "alias": "Z26",
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "checks": [
+        {
+          "id": "C01",
+          "status": "pass",
+          "firstPath": "New → Add dimension。兩次各新增一列，直接改名稱、ID、方向、單位、名義與偏差。",
+          "observation": "首件 Pilot bore 名義 10.000。加入負方向 Shoulder 後兩件為 0.000／0.000／0.009，畫面顯示 Clearance or contact，可剛好接觸。",
+          "evidence": [
+            "trial1/Z26/1440/C01/trace.json",
+            "trial1/Z26/1440/C01/pilot.png",
+            "trial1/Z26/1440/C01/touch.png"
+          ]
+        },
+        {
+          "id": "C02",
+          "status": "pass",
+          "firstPath": "Import → assembly.json → Gap range，再切 µm 與 mm。",
+          "observation": "j-17 五件 0.075／−0.049／0.134，寬 0.183。含干涉與正間隙，切換到 µm 為 75／−49／134。",
+          "evidence": [
+            "trial1/Z26/1440/C02/trace.json",
+            "trial1/Z26/1440/C02/original.png",
+            "trial1/Z26/1440/C02/microns.png",
+            "trial1/Z26/1440/C02/mm.png"
+          ]
+        },
+        {
+          "id": "C03",
+          "status": "pass",
+          "firstPath": "第五件 s-1 選減號 → Undo。另從 Import 開 offset.json。",
+          "observation": "改向後 −0.025／−0.153／0.030，Undo 回 0.075／−0.049／0.134。offset 為 0.000／−0.070／−0.030，整段干涉。",
+          "evidence": [
+            "trial1/Z26/1440/C03/trace.json",
+            "trial1/Z26/1440/C03/reversed.png",
+            "trial1/Z26/1440/C03/undone.png",
+            "trial1/Z26/1440/C03/offset.png"
+          ]
+        },
+        {
+          "id": "C04",
+          "status": "pass",
+          "firstPath": "右側 Range contributors → br-2 Lower −0.005、Upper +0.010。",
+          "observation": "原始 br-2、cs-1、w-31、w-32、s-1 依次 70、50、35、20、8 µm。改後 0.075／−0.004／0.124，br-2 降為 15 µm，首位改為 cs-1 的 50 µm。",
+          "evidence": [
+            "trial1/Z26/1440/C04/trace.json",
+            "trial1/Z26/1440/C04/rank.png",
+            "trial1/Z26/1440/C04/reranked.png"
+          ]
+        },
+        {
+          "id": "C05",
+          "status": "pass",
+          "firstPath": "在第四列 Unit 下拉選取，以 ID 和 255 µm 辨識 w-32。",
+          "observation": "w-32 轉成 0.255／−0.008／+0.012 mm，轉回 255／−8／+12 µm。w-31 保持 220／−10／+25 µm。兩次間隙皆 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z26/1440/C05/trace.json",
+            "trial1/Z26/1440/C05/mm.png",
+            "trial1/Z26/1440/C05/microns.png"
+          ]
+        },
+        {
+          "id": "C06",
+          "status": "pass",
+          "firstPath": "Save version → Original → 第四列試改 → Undo 放棄 → 再改 → Compare → Undo → 重填並存 Revised",
+          "observation": "放棄與正式 Undo 均回 255 及 0.075／−0.049／0.134。190 版為 0.140／0.016／0.199，三值各 +0.065，跨度 0.183。比較只列 w-32，另存後再次選取兩個版本。",
+          "evidence": [
+            "trial1/Z26/1440/C06/trace.json",
+            "trial1/Z26/1440/C06/cancel-pending.png",
+            "trial1/Z26/1440/C06/cancelled.png",
+            "trial1/Z26/1440/C06/pending.png",
+            "trial1/Z26/1440/C06/compare.png",
+            "trial1/Z26/1440/C06/undone.png",
+            "trial1/Z26/1440/C06/saved-compare.png"
+          ]
+        },
+        {
+          "id": "C07",
+          "status": "pass",
+          "firstPath": "Add dimension 在第六列直接填值 → 各列 Options → Delete dimension → Undo",
+          "observation": "正向 Trial spacer 60／−3／+4 µm 後六件為 0.135／0.008／0.198。刪試件回原值，再刪 w-32 四件為 0.330／0.218／0.381。Undo 恢復 cs-1、br-2、w-31、w-32、s-1 及 0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z26/1440/C07/trace.json",
+            "trial1/Z26/1440/C07/added.png",
+            "trial1/Z26/1440/C07/trial-removed.png",
+            "trial1/Z26/1440/C07/washer-removed.png",
+            "trial1/Z26/1440/C07/undone.png"
+          ]
+        },
+        {
+          "id": "C08",
+          "status": "pass",
+          "firstPath": "Import 開 invalid.json（0.040 > −0.005）→ 關閉 → cs-1 Lower 改 0.040 > 0.020 → 修回 −0.030。",
+          "observation": "錯檔指出 Row 1 的 Lower。手填時顯示 Draft with errors，三值與排行暫停顯示，Save version 停用，Ctrl+S 也未建立錯誤版本。 匯入拒絕後及修回後 j-17 保留五件，0.075／−0.049／0.134。",
+          "evidence": [
+            "trial1/Z26/1440/C08/trace.json",
+            "trial1/Z26/1440/C08/invalid-file.png",
+            "trial1/Z26/1440/C08/after-import.png",
+            "trial1/Z26/1440/C08/invalid.png",
+            "trial1/Z26/1440/C08/invalid-submit.png",
+            "trial1/Z26/1440/C08/repaired.png"
+          ]
+        },
+        {
+          "id": "C09",
+          "status": "pass",
+          "firstPath": "保存 Revised → 關閉頁面 → 同一個瀏覽器環境另開入口 → Compare。",
+          "observation": "自動回到 j-17，w-32 為 190，0.140／0.016／0.199。Original、Revised 可再比較。重開 Undo 停用，Compare → Original → Restore A 回 255，按 Undo 回 190。另從 Open 取回未選取的 ac-42 與 Workshop sample，仍為 0.200／0.115／0.305。",
+          "evidence": [
+            "trial1/Z26/1440/C06/trace.json",
+            "trial1/Z26/1440/C06/reopened.png",
+            "trial1/Z26/1440/C06/reopened-compare.png",
+            "continuity/Z26/local/trace.json",
+            "continuity/Z26/local/sample-versions.png"
+          ]
+        },
+        {
+          "id": "C10",
+          "status": "pass",
+          "firstPath": "Export → Spreadsheet CSV → 實際下載，以 Python csv.DictReader 及獨立對照程式讀取。",
+          "observation": "寄出及接收端復原後各有五列。組件名「滑軌, \"東側\"」、兩列「墊圈, \"A\"」、各 ID、單位、方向、三個尺寸欄與每件 span_mm 均相符。每列的間隙為 0.140／0.016／0.199。",
+          "evidence": [
+            "trial1/Z26/1440/C06/trace.json",
+            "trial1/Z26/1440/C06/send-csv-menu.png",
+            "trial1/Z26/1440/C06/readback.json",
+            "trial1/Z26/1440/C06/send-csv-j-17.csv",
+            "trial1/Z26/1440/C06/receive-csv-j-17.csv",
+            "trial1/Z26/1440/C06/backup-csv-j-17.csv"
+          ]
+        },
+        {
+          "id": "C11",
+          "status": "pass",
+          "firstPath": "Export → Editable JSON → 新 context → Import → w-32 改 255 → 保存 Receiver trial → Undo → 保存 Receiver restored → 關頁重開 → 再下載 JSON 和 CSV。另用 Version history JSON 從乾淨環境再做一輪。",
+          "observation": "五件順序、名稱、ID、方向、單位、名義及偏差全部相符。255 時 0.075／−0.049／0.134，Undo 恢復 190 與 0.140／0.016／0.199，重開後相同。一般 JSON 以 Imported drawing 作起點。Version history JSON 帶 Imported drawing、Original、Revised，剛載入時 Undo 停用。Compare → Original → Restore A 回 255，再按 Undo 回 190；再次備份另含兩個接收端版本。",
+          "evidence": [
+            "trial1/Z26/1440/C06/trace.json",
+            "trial1/Z26/1440/C06/send-json-menu.png",
+            "trial1/Z26/1440/C06/receive-received.png",
+            "trial1/Z26/1440/C06/receive-versions.png",
+            "trial1/Z26/1440/C06/receive-changed.png",
+            "trial1/Z26/1440/C06/receive-trial-saved.png",
+            "trial1/Z26/1440/C06/receive-undone.png",
+            "trial1/Z26/1440/C06/receive-reopened.png",
+            "trial1/Z26/1440/C06/backup-version-pair.png",
+            "trial1/Z26/1440/C06/backup-undone.png",
+            "trial1/Z26/1440/C06/readback.json",
+            "continuity/Z26/json/trace.json",
+            "continuity/Z26/archive/trace.json",
+            "trial1/Z26/1440/C06/send-json-j-17.json",
+            "trial1/Z26/1440/C06/send-archive-j-17.versions.json",
+            "trial1/Z26/1440/C06/receive-json-j-17.json",
+            "trial1/Z26/1440/C06/backup-json-j-17.json",
+            "trial1/Z26/1440/C06/backup-archive-j-17.versions.json"
+          ]
+        },
+        {
+          "id": "C12",
+          "status": "pass",
+          "firstPath": "桌面鍵盤 Tab、Shift+Tab、Enter 操作，手機各用觸控開啟與輸入。確認 br-2、w-31 後重走 C06。",
+          "observation": "長名稱在表中截斷，點 Options 會完整顯示套筒名與 br-2。第四列輸入時焦點穩定，兩款手機在正式 Undo 後焦點回到頁面，需重新找 w-32；頂部浮列可點回結果。 三個尺寸均成功比較、復原、重填、保存。0.075／−0.049／0.134 變為 0.140／0.016／0.199，未誤改其他零件，未發生整頁橫捲。",
+          "evidence": [
+            "trial1/Z26/1440/C12/trace.json",
+            "trial1/Z26/1440/C12/inspect-br-2.png",
+            "trial1/Z26/1440/C12/pending.png",
+            "trial1/Z26/1440/C12/undone.png",
+            "trial1/Z26/1440/C12/saved-compare.png",
+            "trial1/Z26/390/C12/trace.json",
+            "trial1/Z26/390/C12/saved-compare.png",
+            "trial1/Z26/390/C12/inspect-br-2.png",
+            "trial1/Z26/390/C12/pending.png",
+            "trial1/Z26/390/C12/compare.png",
+            "trial1/Z26/390/C12/undone.png",
+            "trial1/Z26/390/C12/saved.png",
+            "trial2/Z26/390/C12/trace.json",
+            "trial2/Z26/390/C12/saved-compare.png",
+            "trial1/Z26/320/C12/trace.json",
+            "trial1/Z26/320/C12/saved-compare.png",
+            "trial1/Z26/320/C12/inspect-br-2.png",
+            "trial1/Z26/320/C12/pending.png",
+            "trial1/Z26/320/C12/compare.png",
+            "trial1/Z26/320/C12/undone.png",
+            "trial1/Z26/320/C12/saved.png",
+            "trial2/Z26/320/C12/trace.json",
+            "trial2/Z26/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "trial1/Z26/1440/C06/send-csv-j-17.csv",
+        "trial1/Z26/1440/C06/send-json-j-17.json",
+        "trial1/Z26/1440/C06/send-archive-j-17.versions.json",
+        "trial1/Z26/1440/C06/receive-json-j-17.json",
+        "trial1/Z26/1440/C06/receive-csv-j-17.csv",
+        "trial1/Z26/1440/C06/backup-json-j-17.json",
+        "trial1/Z26/1440/C06/backup-csv-j-17.csv",
+        "trial1/Z26/1440/C06/backup-archive-j-17.versions.json"
+      ],
+      "firstFailures": [],
+      "recovery": [
+        {
+          "id": "C12",
+          "observation": "第一次手動選兩個已存版本時，原生選單在截圖時仍展開。第一次工作版比較和兩次選取結果均保留，補跑在選取後點標題收起選單再拍。",
+          "evidence": [
+            "trial1/Z26/390/C12/saved-compare.png",
+            "trial1/Z26/320/C12/saved-compare.png",
+            "trial2/Z26/390/C12/saved-compare.png",
+            "trial2/Z26/320/C12/saved-compare.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "trial1/Z26/1440/C06/readback.json",
+          "continuity/Z26/local/trace.json"
+        ]
+      },
+      "readback": [
+        {
+          "raw": "trial1/Z26/1440/C06/send-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z26/1440/C06/send-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z26/1440/C06/send-archive-j-17.versions.json",
+          "matches": true,
+          "format": "archive"
+        },
+        {
+          "raw": "trial1/Z26/1440/C06/receive-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z26/1440/C06/receive-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z26/1440/C06/backup-json-j-17.json",
+          "matches": true,
+          "format": "json"
+        },
+        {
+          "raw": "trial1/Z26/1440/C06/backup-csv-j-17.csv",
+          "matches": true,
+          "format": "csv"
+        },
+        {
+          "raw": "trial1/Z26/1440/C06/backup-archive-j-17.versions.json",
+          "matches": true,
+          "format": "archive"
+        }
+      ],
+      "versionTransfer": "一般 JSON 以 Imported drawing 作起點。Version history JSON 帶 Imported drawing、Original、Revised，剛載入時 Undo 停用。Compare → Original → Restore A 回 255，再按 Undo 回 190；再次備份另含兩個接收端版本。",
+      "localReopen": "重開 Undo 停用，Compare → Original → Restore A 回 255，按 Undo 回 190。"
+    }
+  ]
+}

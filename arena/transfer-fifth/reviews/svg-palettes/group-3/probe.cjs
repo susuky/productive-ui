@@ -1,0 +1,12 @@
+const {launch,editor,screens}=require('../../judging/editor.cjs'),{entries}=require('./host.cjs')
+process.chdir(__dirname)
+;(async()=>{let b=await launch();try{for(let a of entries){let i=await editor(b,'../../'+a,screens[0],[]),p=i.page;p.setDefaultTimeout(1400)
+await i.open('../../judging/fixtures/tags.svg','tag')
+await i.shape('tag')
+let x=p.getByText('Palettes',{exact:true}).filter({visible:true}).first()
+console.log(a,'Trigger',await x.evaluate(e=>(e.parentElement||e).outerHTML.slice(0,175)))
+await x.click();await i.settle()
+let ls=async()=>{let ui=await p.locator('button:visible,select:visible,input:visible,textarea:visible').evaluateAll(els=>els.filter(e=>{let n=e.getRootNode().host?.id||'';return (n.includes('palette')||e.id.startsWith('pal')||e.closest('[id*="palette"]')||e.parentNode.id?.includes('pal'))}).map(e=>[e.tagName,e.id,e.className,e.getAttribute('aria-label')||e.title||e.innerText.slice(0,30),e.value||'',e.getRootNode()?.host?.id].filter(Boolean).join(' '))); console.log(ui.filter((s,i)=>!s.includes('#')||i<5).slice(0,34).join('\n'))}
+await ls();let n=p.locator('button:visible').filter({hasText:/^\s*\+?\s*New( palette)?\s*$/i}).first()
+await n.click(); await i.settle();await ls(); await p.screenshot({path:'probe/'+a+'.png'})
+await p.context().close()}}finally{await b.close()}})()

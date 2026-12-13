@@ -1,0 +1,135 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process')
+const {launch,screens,editorContext,openEditorPage,selection,snapshot}=require('../../judging/editor.cjs')
+const {entries,save}=require('./host.cjs')
+process.chdir(__dirname)
+const fixtures='../../judging/fixtures/',harbor='../../original/samples/harbor.svg'
+const PA=['#1273A9','#D24A61','#F4B942'],PB=['#2B907C','#663F71'],blue='#1273A8',green='#38B37B',title='Harbor dusk'
+const [alias,trial,...tasks]=process.argv.slice(2)
+const orig=alias==='original',site=orig?'../../original/app/dist/editor':'../../'+alias
+const dir=trial+'/'+alias+'/'
+fs.mkdirSync(dir,{recursive:true})
+const out=x=>dir+x, data={alias,trial,started:new Date().toISOString(),actions:[],states:{},downloads:[],errors:[],exceptions:[]}
+const flush=()=>save(out('run.json'),data)
+const lab=(action,more={})=>{data.actions.push({action,...more})}
+const cfg=({
+ Z25:['#palette #open','#palette #close','#palette #active','#palette #swatches button','#palette #entries .hex','#palette #'],
+ Z20:['#pal-toggle','#pal-close','#pal-list','#pal-grid button','#pal-hex','#pal-'],
+ Z23:['#palette #toggle','#palette #close','#palette #list','#palette #grid button','#palette #colors input[type="text"]','#palette #'],
+ Z11:['#palettes_toggle','#palettes_close','#palette_choice','#palette_colors button','#palette_rows input[type="text"]','#palette_']
+})[alias]||[]
+const [trigger,close,list,grid,fields,pre]=cfg,sel=k=>pre+k
+let b,p,e,context,m,scenario
+const L=x=>typeof x==='string'?p.locator(x):x
+const wait=async(ms=70)=>{await p.waitForTimeout(ms);await e.settle()}
+const tap=async(x,opts={})=>{lab((m?'tap ':'click ')+x,opts);await L(x)[m?'tap':'click'](opts);await e.settle()}
+const key=async k=>{lab('key '+k);await p.keyboard.press(k);await e.settle()}
+async function fresh(name,mobile=false){
+ scenario=name;m=mobile
+ context=await editorContext(b,site,screens[+m],data.errors)
+ context.setDefaultTimeout(3600)
+ await page()
+}
+async function page(){
+ e=await openEditorPage(context);p=e.page
+ lab('new page '+scenario,{storageChoice:e.storagePrompt,viewport:p.viewportSize(),tabs:context.pages().length})
+ await wait()
+}
+async function retab(){await p.close();lab('close only tab',{tabs:context.pages().length});await page()}
+async function info(){
+ let state=await snapshot(p)
+ state.focus=await p.evaluate(()=>{let n=document.activeElement;while(n.shadowRoot?.activeElement)n=n.shadowRoot.activeElement;return [n.tagName,n.id,n.getAttribute('aria-label'),n.getAttribute('title'),n.dataset.rgb||n.dataset.color||null]})
+ if(!orig){
+  state.palettes=await L(list).evaluateAll(xs=>xs.map(x=>({current:x.selectedOptions[0]?.textContent,all:[...x.options].map(o=>o.textContent)})))
+  state.colors=await L(grid).evaluateAll(xs=>xs.map(x=>x.dataset.rgb||x.dataset.color))
+  state.inputs=await L(fields).evaluateAll(xs=>xs.map(x=>x.value))
+  state.panel=await L(close).isVisible()
+  state.ui=await p.locator('#palette, #palettes_panel, #palette_dialog').evaluateAll(nodes=>nodes.map(n=>[...((n.shadowRoot||n).querySelectorAll('[role=status],[role=alert],#target,#palette_target,#pal-target,#heading,#pal-heading,#palette_heading,#mode,#notice,#feedback,#error,#form-error,#pal-status,#palette_message,#palette_error'))].filter(x=>x.getBoundingClientRect().width).map(x=>x.textContent).filter(Boolean)).flat())
+ }
+ return state
+}
+async function snap(name,screen=true){
+ await wait(95)
+ let state=await info()
+ state.step=data.actions.length
+ if(screen){state.file=name+'.png';await p.screenshot({path:out(state.file)})}
+ data.states[name]=state
+ console.log(name, state.selected.join(','),Object.keys(state.shapes).length, state.history.undo,state.history.redo,state.shapes.tag?.fill||state.shapes.mainsail?.fill,state.shapes.seal?.fill||'',state.ui?.join(' / ')||'')
+ flush();return state
+}
+async function expectFile(control,event){
+ const prom=p.waitForEvent(event,{timeout:5500}).catch(()=>null);await tap(control)
+ if(event==='filechooser'&&control==='#tool_open'){
+  await wait(140)
+  const okay=p.locator('se-elix-alert-dialog').getByText('Ok',{exact:true}).filter({visible:true}).first()
+  if(await okay.isVisible())await tap(okay)
+ }
+ const r=await prom;if(!r)throw new Error('no '+event+' from '+control);return r
+}
+async function open(file,first='tag'){
+ await tap('#main_button');let fc=await expectFile('#tool_open','filechooser')
+ lab('open '+file);await fc.setFiles(path.resolve(file));await wait(160)
+ const okay=p.locator('se-elix-alert-dialog').getByText('Ok',{exact:true}).filter({visible:true}).first()
+ if(await okay.isVisible())await tap(okay)
+ await L('#svgcontent #'+first).waitFor()
+ await wait(240)
+}
+async function shape(id,shift=false){
+ const opts=shift?{modifiers:['Shift']}:{}
+ if(id==='mainsail')opts.position={x:37,y:49}
+ await tap('#svgcontent #'+id,opts);await wait(80)
+ if(!(await selection(p)).includes(id))throw new Error('selection '+id+': '+(await selection(p)))
+}
+async function download(control,file){
+ const d=await expectFile(control,'download')
+ await d.saveAs(out(file));let record={file,suggested:d.suggestedFilename(),context:scenario,control}
+ if(file.endsWith('.json'))record.parsed=JSON.parse(fs.readFileSync(out(file),'utf8'))
+ data.downloads.push(record);flush();await wait(100);return record
+}
+async function svg(file,action,expected){
+ await tap('#main_button');let d=await download(action,file+'.svg')
+ let cmd=['../../judging/check-svg.py',out(file+'.svg'),'--png',out(file+'.render.png'),...(expected?['--tag',expected,'--seal',expected]:[])]
+ let r=cp.spawnSync('/usr/bin/python3',cmd,{encoding:'utf8'})
+ fs.writeFileSync(out(file+'.render.json'),r.stdout);d.librsvgStatus=r.status;d.stderr=r.stderr;flush()
+}
+const fixed=()=>tap('[data-rgb="#007fff" i]:visible, #js-se-palette *[data-rgb="#007fff" i]:visible'.replace(/,.*/,''))
+async function adjacent(label){
+ await shape('ribbon');await snap(label+'-other')
+ await key('ArrowRight');await snap(label+'-right')
+ await tap('#tool_undo');await snap(label+'-undo-nudge')
+}
+async function pair(){await shape('tag');await shape('seal',true)}
+async function native(label,implicit=false,baseline=false){
+ await open(fixtures+(implicit?'tags-implicit.svg':'tags.svg'))
+ await pair();await snap(label+'-before')
+ if(baseline)await fixed();else await fill(1,label+'-palette')
+ await snap(label+'-applied')
+ await tap('#tool_undo');await snap(label+'-undo')
+ if(baseline&&implicit){await tap('#tool_undo');await snap(label+'-undo2');await tap('#tool_redo');await snap(label+'-redo1')}
+ await tap('#tool_redo');await snap(label+'-redo')
+ await svg(label,implicit?'#tool_save':'#tool_save_as',baseline?'#007FFF':null)
+ await snap(label+'-downloaded',false)
+}
+async function nudge(label,baseline=false){
+ await open(fixtures+'tags.svg');await pair();await snap(label+'-before')
+ if(baseline)await fixed();else await fill(1,label+'-palette')
+ await snap(label+'-applied')
+ await tap('#tool_undo');await snap(label+'-undo')
+ await tap('#tool_redo');await snap(label+'-redo')
+ await adjacent(label)
+}
+async function stage(name,fn){
+ try{await fn()}catch(err){
+  let msg=String(err.stack||err);console.log('EXCEPTION',name,msg.slice(0,800));data.exceptions.push({name,msg})
+  if(p&&!p.isClosed())try{await snap(name+'-failure')}catch{await p.screenshot({path:out(name+'-error.png')}).catch(()=>{})}
+ }finally{flush()}
+}
+async function run(){
+ b=await launch();data.chrome=b.version();data.playwright=require('playwright/package.json').version
+ try{for(const t of tasks)await stage(t,async()=>await plan[t]())}
+ finally{await b.close();data.finished=new Date().toISOString();flush()}
+}
+const plan={
+ original:async()=>{await fresh('Original explicit');await native('S04-explicit',false,true);await fresh('Original implicit');await native('S04-implicit',true,true)},
+ fixed:async()=>{await fresh('Fixed UI');await nudge('fixed',true)}
+}
+run()

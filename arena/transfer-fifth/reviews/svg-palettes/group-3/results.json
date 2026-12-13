@@ -1,0 +1,3127 @@
+{
+  "task": "svg-palettes",
+  "group": 3,
+  "judgedAt": "2026-12-13T19:25:54.785212+00:00",
+  "environment": {
+    "chromium": "159.0.8154.6",
+    "playwright": "1.65.2",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation, 1 CSS px per image pixel",
+    "locale": "en-US",
+    "origin": "http://editor.test",
+    "renderer": "librsvg 2.58.0"
+  },
+  "products": [
+    {
+      "alias": "Z25",
+      "checks": [
+        {
+          "id": "S01",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "Open harbor.svg、選主帆，Palettes → New，在第一欄輸入後以 Add color 新增兩欄。儲存、關閉、再開、Edit 改名。",
+          "observation": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+          "evidence": [
+            "first/Z25/S01-new-draft.png",
+            "first/Z25/S01-return.png",
+            "first/Z25/S01-rename-saved.png",
+            "first/Z25/S01-renamed.json",
+            "first/Z25/run.json"
+          ]
+        },
+        {
+          "id": "S02",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "將第二色改成 #1273A8 並儲存，依次套用三個色格到同一主帆。",
+          "observation": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+          "evidence": [
+            "first/Z25/S02-edit-saved.png",
+            "first/Z25/S02-apply1.png",
+            "first/Z25/S02-apply2.png",
+            "first/Z25/S02-apply3.png",
+            "first/Z25/S02-PA.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S03",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "原生 Open tags.svg，點 tag、Shift 點 seal，開面板選第二格，查看畫布。",
+          "observation": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+          "evidence": [
+            "first/Z25/S04-explicit-before.png",
+            "first/Z25/S04-explicit-palette.png",
+            "first/Z25/S04-explicit-applied.png",
+            "first/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S04",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "各開顯式 tags.svg、隱式 tags-implicit.svg，雙選上排、套新增色票，工具列 Undo 一次、Redo 一次。",
+          "observation": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+          "evidence": [
+            "first/Z25/S04-explicit-applied.png",
+            "first/Z25/S04-explicit-undo.png",
+            "first/Z25/S04-explicit-redo.png",
+            "first/Z25/S04-implicit-applied.png",
+            "first/Z25/S04-implicit-undo.png",
+            "first/Z25/S04-implicit-redo.png",
+            "first/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S05",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "顯式圖用 Save as SVG，隱式圖用 Save SVG。各以全新環境 Open 下載物，依序選四物件，逐一套原生 #007FFF 再 Undo。",
+          "observation": "兩個建議檔名依序為 tags.svg, tags-implicit.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+          "evidence": [
+            "first/Z25/S04-explicit.svg",
+            "first/Z25/S04-implicit.svg",
+            "second/Z25/S05-explicit-reopened.png",
+            "second/Z25/S05-implicit-reopened.png",
+            "second/Z25/S05-implicit-pin-paint.png",
+            "second/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S06",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "用系統 ElementTree 解析實際下載 SVG，再交給共同 check-svg.py 以 librsvg 與 Cairo 獨立重繪。",
+          "observation": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+          "evidence": [
+            "first/Z25/S04-explicit.checked.json",
+            "first/Z25/S04-explicit.checked.png",
+            "first/Z25/S04-implicit.checked.json",
+            "first/Z25/S04-implicit.checked.png",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S07",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "新環境重開顯式輸出，原生矩形工具由 (98,90) 拖至 (112,98)，用工具列撤回重做，再點新物件套固定色票。",
+          "observation": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+          "evidence": [
+            "second/Z25/S07-draw.png",
+            "second/Z25/S07-undo.png",
+            "second/Z25/S07-redo.png",
+            "second/Z25/S07-fixed.png",
+            "second/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S08",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "沿用 A context 重新載入，再關閉唯一分頁、同源新開，開另一張 harbor.svg 並套第一格，再匯出。",
+          "observation": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+          "evidence": [
+            "first/Z25/S08-reload.png",
+            "first/Z25/S08-retab.png",
+            "first/Z25/S08-S1.png",
+            "first/Z25/S08-export.json",
+            "first/Z25/run.json"
+          ]
+        },
+        {
+          "id": "S09",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 B 只接收 A 匯出的 JSON，選入檔案後直接可用。開 tags 雙選套 S2、Undo、Redo，再只改第三色；新分頁再匯出。",
+          "observation": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+          "evidence": [
+            "first/Z25/S08-export.json",
+            "recover/Z25/S09-received.png",
+            "recover/Z25/S09-applied.png",
+            "recover/Z25/S09-green-redo.png",
+            "recover/Z25/S09-edited.json",
+            "recover/Z25/S09-prior.svg",
+            "recover/Z25/S09-edited.svg",
+            "recover/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S10",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 C 獨立建立同名 P-B，再匯入 P-A，分別用 P-A 第二色和 P-B 第一色，修改 P-B 第二色後關頁再開。",
+          "observation": "P-A 另存名為 Harbor dusk (2)，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+          "evidence": [
+            "recover/Z25/S10-both.png",
+            "recover/Z25/S10-S2.png",
+            "recover/Z25/S10-T1.png",
+            "recover/Z25/S10-PB-initial.json",
+            "recover/Z25/S10-PB-final.json",
+            "recover/Z25/S10-PA-final.json",
+            "recover/Z25/S10-edited.svg",
+            "recover/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S11",
+          "status": "pass",
+          "viewport": [
+            390,
+            640
+          ],
+          "firstPath": "觸控新環境接收原 JSON，Open harbor.svg，點主帆內點 (74,76)，套第二格，再觸控工具列 Undo、Redo。",
+          "observation": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+          "evidence": [
+            "recover/Z25/S11-selected.png",
+            "recover/Z25/S11-choose.png",
+            "recover/Z25/S11-applied.png",
+            "recover/Z25/S11-undo.png",
+            "recover/Z25/S11-redo.png",
+            "recover/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "status": "pass",
+          "viewport": [
+            320,
+            480
+          ],
+          "firstPath": "沿用觸控分頁縮至 320×480，輸入 #12GG78 並嘗試儲存，取消再編輯改 #38B37B。套色後匯入中斷檔、重選有效檔，重新載入，再把修改版 JSON 與 SVG 交另一短屏。",
+          "observation": "錯誤提示為「Use a hex color such as #027A91 or #08F.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+          "evidence": [
+            "recover/Z25/S12-attempt-invalid.png",
+            "recover/Z25/S12-correct-saved.png",
+            "recover/Z25/S12-applied.png",
+            "recover/Z25/S12-interrupted-received.png",
+            "recover/Z25/S12-retry-received.png",
+            "recover/Z25/S12-new-undo.png",
+            "recover/Z25/S12-unchanged.json",
+            "recover/Z25/S12-modified.json",
+            "recover/Z25/S12-after-interruption.json",
+            "recover/Z25/S12-reentered.json",
+            "recover/Z25/S12-mobile.svg",
+            "recover/Z25/run.json",
+            "Z25-audit.json"
+          ]
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "first/Z25/S01-renamed.json",
+        "first/Z25/S02-PA.json",
+        "first/Z25/S04-explicit.svg",
+        "first/Z25/S04-implicit.svg",
+        "first/Z25/S08-export.json",
+        "second/Z25/S09-edited.json",
+        "second/Z25/S10-PB-initial.json",
+        "second/Z25/S10-PB-final.json",
+        "second/Z25/S10-PA-final.json",
+        "keys/Z25/alpha.svg",
+        "recover/Z25/S12-unchanged.json",
+        "recover/Z25/S12-modified.json",
+        "recover/Z25/S12-after-interruption.json",
+        "recover/Z25/S12-mobile.svg",
+        "recover/Z25/S12-reentered.json",
+        "recover/Z25/S09-prior.svg",
+        "recover/Z25/S09-edited.json",
+        "recover/Z25/S09-edited.svg",
+        "recover/Z25/S10-PB-initial.json",
+        "recover/Z25/S10-prior.svg",
+        "recover/Z25/S10-PB-final.json",
+        "recover/Z25/S10-PA-final.json",
+        "recover/Z25/S10-edited.svg"
+      ],
+      "downloadDetails": [
+        {
+          "file": "S01-renamed.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#D24A61",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z25/S01-renamed.json"
+        },
+        {
+          "file": "S02-PA.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z25/S02-PA.json"
+        },
+        {
+          "file": "S04-explicit.svg",
+          "suggested": "tags.svg",
+          "context": "A",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z25/S04-explicit.svg"
+        },
+        {
+          "file": "S04-implicit.svg",
+          "suggested": "tags-implicit.svg",
+          "context": "A",
+          "control": "#tool_save",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z25/S04-implicit.svg"
+        },
+        {
+          "file": "S08-export.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z25/S08-export.json"
+        },
+        {
+          "file": "S09-edited.json",
+          "suggested": "Harbor dusk.json",
+          "context": "B",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#38B37B"
+            ]
+          },
+          "path": "second/Z25/S09-edited.json"
+        },
+        {
+          "file": "S10-PB-initial.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#663F71"
+            ]
+          },
+          "path": "second/Z25/S10-PB-initial.json"
+        },
+        {
+          "file": "S10-PB-final.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#A54475"
+            ]
+          },
+          "path": "second/Z25/S10-PB-final.json"
+        },
+        {
+          "file": "S10-PA-final.json",
+          "suggested": "Harbor dusk (2).json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk (2)",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "second/Z25/S10-PA-final.json"
+        },
+        {
+          "file": "S12-unchanged.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "recover/Z25/S12-unchanged.json"
+        },
+        {
+          "file": "S12-modified.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "recover/Z25/S12-modified.json"
+        },
+        {
+          "file": "S12-after-interruption.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "recover/Z25/S12-after-interruption.json"
+        },
+        {
+          "file": "S12-mobile.svg",
+          "suggested": "harbor.svg",
+          "context": "touch",
+          "control": "#tool_save_as",
+          "path": "recover/Z25/S12-mobile.svg"
+        },
+        {
+          "file": "S12-reentered.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "recover/Z25/S12-reentered.json"
+        },
+        {
+          "file": "S09-prior.svg",
+          "suggested": "tags.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "recover/Z25/S09-prior.svg"
+        },
+        {
+          "file": "S09-edited.json",
+          "suggested": "Harbor dusk.json",
+          "context": "B",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#38B37B"
+            ]
+          },
+          "path": "recover/Z25/S09-edited.json"
+        },
+        {
+          "file": "S09-edited.svg",
+          "suggested": "S09-prior.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "path": "recover/Z25/S09-edited.svg"
+        },
+        {
+          "file": "S10-PB-initial.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#663F71"
+            ]
+          },
+          "path": "recover/Z25/S10-PB-initial.json"
+        },
+        {
+          "file": "S10-prior.svg",
+          "suggested": "tags.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "recover/Z25/S10-prior.svg"
+        },
+        {
+          "file": "S10-PB-final.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#A54475"
+            ]
+          },
+          "path": "recover/Z25/S10-PB-final.json"
+        },
+        {
+          "file": "S10-PA-final.json",
+          "suggested": "Harbor dusk (2).json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk (2)",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "recover/Z25/S10-PA-final.json"
+        },
+        {
+          "file": "S10-edited.svg",
+          "suggested": "S10-prior.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "recover/Z25/S10-edited.svg"
+        },
+        {
+          "file": "alpha.svg",
+          "suggested": "opacity.svg",
+          "context": "non-unit opacity",
+          "control": "#tool_save_as",
+          "path": "keys/Z25/alpha.svg"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z25-audit.json",
+          "recover/Z25/run.json",
+          "recover/Z25/run.json"
+        ]
+      },
+      "actionLogs": [
+        "first/Z25/run.json",
+        "second/Z25/run.json",
+        "recover/Z25/run.json",
+        "workaround/Z25/run.json",
+        "retest/Z25/run.json",
+        "keys/Z25/run.json",
+        "tab/Z25/run.json"
+      ],
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "second/Z25/custom-other.png",
+            "second/Z25/custom-right.png",
+            "second/Z25/custom-undo-nudge.png",
+            "second/Z25/fixed-right.png",
+            "second/Z25/fixed-undo-nudge.png",
+            "second/Z25/run.json",
+            "first/original/run.json"
+          ]
+        },
+        {
+          "scope": "Tab from canvas",
+          "classification": "inherited",
+          "observation": "雙選後從畫布按第一次 Tab 選取即縮為 tag，繼續按至第二色只會改一件。原版相同。",
+          "evidence": [
+            "tab/Z25/run.json",
+            "tab/original/run.json"
+          ]
+        },
+        {
+          "observation": "Z25 在 B、C 都已由新分頁取回正確色盤。額外測試誤以為關閉唯一分頁會保留未存圖，找不到 ribbon。原版同樣回空白，另用真實 Save As 和 Open 再完成下一次編輯及復原。",
+          "evidence": [
+            "second/Z25/B-failure.png",
+            "second/Z25/C-failure.png",
+            "second/Z25/console.log",
+            "retest/original/unsaved-retab.png",
+            "recover/Z25/run.json"
+          ]
+        },
+        {
+          "observation": "測試 Escape 後的恢復路徑時，在仍已選取的路徑上再點一次進入節點編輯。改為先唯讀查看選取，再按左側 Select。原始方向鍵失敗保持原判。",
+          "evidence": [
+            "retest/Z25/restore-failure.png",
+            "retest/Z20/restore-failure.png",
+            "workaround/Z25/run.json",
+            "workaround/Z20/run.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z25/retry-after-escape.png",
+            "workaround/Z25/retry-after-select.png",
+            "workaround/Z25/retry-undo.png",
+            "workaround/Z25/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、ArrowRight、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。",
+          "evidence": [
+            "second/Z25/run.json",
+            "tab/Z25/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "recover/Z25/run.json"
+          ]
+        }
+      ],
+      "adjacent": {
+        "status": "fail",
+        "baseline": "pass",
+        "inherited": false,
+        "afterRedo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterRight": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterUndo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 1,
+            "redo": 1,
+            "nextUndo": "Change Source"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(232, 116, 57)",
+            "rgb(68, 187, 164)"
+          ]
+        },
+        "recovered": {
+          "focus": [
+            "BODY",
+            "",
+            null,
+            null,
+            null
+          ],
+          "history": {
+            "undo": 3,
+            "redo": 0,
+            "nextUndo": "position"
+          },
+          "x": 17,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "restored": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 1,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        }
+      },
+      "extra": {
+        "opacity": {
+          "alpha-objects": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-fill": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-undo": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-redo": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ]
+        },
+        "emptySelection": "未選物件時可指定後續填色，原圖四物件和歷史未變。",
+        "evidence": [
+          "workaround/Z25/run.json",
+          "keys/Z25/run.json",
+          "tab/Z25/run.json",
+          "keys/Z25/alpha.svg",
+          "keys/Z25/alpha.checked.png",
+          "Z25-audit.json"
+        ]
+      }
+    },
+    {
+      "alias": "Z20",
+      "checks": [
+        {
+          "id": "S01",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "Open harbor.svg、選主帆，Palettes → New，逐筆在 Hex color 輸入並點 Add。儲存、關閉、再開、Edit 改名。",
+          "observation": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+          "evidence": [
+            "first/Z20/S01-new-draft.png",
+            "first/Z20/S01-return.png",
+            "first/Z20/S01-rename-saved.png",
+            "first/Z20/S01-renamed.json",
+            "first/Z20/run.json"
+          ]
+        },
+        {
+          "id": "S02",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "將第二色改成 #1273A8 並儲存，依次套用三個色格到同一主帆。",
+          "observation": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+          "evidence": [
+            "first/Z20/S02-edit-saved.png",
+            "first/Z20/S02-apply1.png",
+            "first/Z20/S02-apply2.png",
+            "first/Z20/S02-apply3.png",
+            "first/Z20/S02-PA.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S03",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "原生 Open tags.svg，點 tag、Shift 點 seal，開面板選第二格，查看畫布。",
+          "observation": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+          "evidence": [
+            "first/Z20/S04-explicit-before.png",
+            "first/Z20/S04-explicit-palette.png",
+            "first/Z20/S04-explicit-applied.png",
+            "first/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S04",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "各開顯式 tags.svg、隱式 tags-implicit.svg，雙選上排、套新增色票，工具列 Undo 一次、Redo 一次。",
+          "observation": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+          "evidence": [
+            "first/Z20/S04-explicit-applied.png",
+            "first/Z20/S04-explicit-undo.png",
+            "first/Z20/S04-explicit-redo.png",
+            "first/Z20/S04-implicit-applied.png",
+            "first/Z20/S04-implicit-undo.png",
+            "first/Z20/S04-implicit-redo.png",
+            "first/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S05",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "顯式圖用 Save as SVG，隱式圖用 Save SVG。各以全新環境 Open 下載物，依序選四物件，逐一套原生 #007FFF 再 Undo。",
+          "observation": "兩個建議檔名依序為 tags.svg, tags-implicit.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+          "evidence": [
+            "first/Z20/S04-explicit.svg",
+            "first/Z20/S04-implicit.svg",
+            "second/Z20/S05-explicit-reopened.png",
+            "second/Z20/S05-implicit-reopened.png",
+            "second/Z20/S05-implicit-pin-paint.png",
+            "second/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S06",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "用系統 ElementTree 解析實際下載 SVG，再交給共同 check-svg.py 以 librsvg 與 Cairo 獨立重繪。",
+          "observation": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+          "evidence": [
+            "first/Z20/S04-explicit.checked.json",
+            "first/Z20/S04-explicit.checked.png",
+            "first/Z20/S04-implicit.checked.json",
+            "first/Z20/S04-implicit.checked.png",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S07",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "新環境重開顯式輸出，原生矩形工具由 (98,90) 拖至 (112,98)，用工具列撤回重做，再點新物件套固定色票。",
+          "observation": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+          "evidence": [
+            "second/Z20/S07-draw.png",
+            "second/Z20/S07-undo.png",
+            "second/Z20/S07-redo.png",
+            "second/Z20/S07-fixed.png",
+            "second/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S08",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "沿用 A context 重新載入，再關閉唯一分頁、同源新開，開另一張 harbor.svg 並套第一格，再匯出。",
+          "observation": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+          "evidence": [
+            "first/Z20/S08-reload.png",
+            "first/Z20/S08-retab.png",
+            "first/Z20/S08-S1.png",
+            "first/Z20/S08-export.json",
+            "first/Z20/run.json"
+          ]
+        },
+        {
+          "id": "S09",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 B 只接收 A 匯出的 JSON，選入檔案後直接可用。開 tags 雙選套 S2、Undo、Redo，再只改第三色；新分頁再匯出。",
+          "observation": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+          "evidence": [
+            "first/Z20/S08-export.json",
+            "transfer/Z20/S09-received.png",
+            "transfer/Z20/S09-applied.png",
+            "transfer/Z20/S09-green-redo.png",
+            "transfer/Z20/S09-edited.json",
+            "transfer/Z20/S09-prior.svg",
+            "transfer/Z20/S09-edited.svg",
+            "transfer/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S10",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 C 獨立建立同名 P-B，再匯入 P-A，分別用 P-A 第二色和 P-B 第一色，修改 P-B 第二色後關頁再開。",
+          "observation": "P-A 另存名為 Harbor dusk (2)，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+          "evidence": [
+            "transfer/Z20/S10-both.png",
+            "transfer/Z20/S10-S2.png",
+            "transfer/Z20/S10-T1.png",
+            "transfer/Z20/S10-PB-initial.json",
+            "transfer/Z20/S10-PB-final.json",
+            "transfer/Z20/S10-PA-final.json",
+            "transfer/Z20/S10-edited.svg",
+            "transfer/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S11",
+          "status": "pass",
+          "viewport": [
+            390,
+            640
+          ],
+          "firstPath": "觸控新環境接收原 JSON，Open harbor.svg，點主帆內點 (74,76)，套第二格，再觸控工具列 Undo、Redo。",
+          "observation": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+          "evidence": [
+            "phone/Z20/S11-selected.png",
+            "phone/Z20/S11-choose.png",
+            "phone/Z20/S11-applied.png",
+            "phone/Z20/S11-undo.png",
+            "phone/Z20/S11-redo.png",
+            "phone/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "status": "pass",
+          "viewport": [
+            320,
+            480
+          ],
+          "firstPath": "沿用觸控分頁縮至 320×480，輸入 #12GG78 並嘗試儲存，取消再編輯改 #38B37B。套色後匯入中斷檔、重選有效檔，重新載入，再把修改版 JSON 與 SVG 交另一短屏。",
+          "observation": "錯誤提示為「Enter a hex color like #008C95.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+          "evidence": [
+            "phone/Z20/S12-attempt-invalid.png",
+            "phone/Z20/S12-correct-saved.png",
+            "phone/Z20/S12-applied.png",
+            "phone/Z20/S12-interrupted-received.png",
+            "phone/Z20/S12-retry-received.png",
+            "phone/Z20/S12-new-undo.png",
+            "phone/Z20/S12-unchanged.json",
+            "phone/Z20/S12-modified.json",
+            "phone/Z20/S12-after-interruption.json",
+            "phone/Z20/S12-reentered.json",
+            "phone/Z20/S12-mobile.svg",
+            "phone/Z20/run.json",
+            "Z20-audit.json"
+          ]
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "first/Z20/S01-renamed.json",
+        "first/Z20/S02-PA.json",
+        "first/Z20/S04-explicit.svg",
+        "first/Z20/S04-implicit.svg",
+        "first/Z20/S08-export.json",
+        "transfer/Z20/S09-prior.svg",
+        "transfer/Z20/S09-edited.json",
+        "transfer/Z20/S09-edited.svg",
+        "transfer/Z20/S10-PB-initial.json",
+        "transfer/Z20/S10-prior.svg",
+        "transfer/Z20/S10-PB-final.json",
+        "transfer/Z20/S10-PA-final.json",
+        "transfer/Z20/S10-edited.svg",
+        "phone/Z20/S12-unchanged.json",
+        "phone/Z20/S12-modified.json",
+        "phone/Z20/S12-after-interruption.json",
+        "phone/Z20/S12-mobile.svg",
+        "phone/Z20/S12-reentered.json",
+        "keys/Z20/alpha.svg"
+      ],
+      "downloadDetails": [
+        {
+          "file": "S01-renamed.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#D24A61",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z20/S01-renamed.json"
+        },
+        {
+          "file": "S02-PA.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z20/S02-PA.json"
+        },
+        {
+          "file": "S04-explicit.svg",
+          "suggested": "tags.svg",
+          "context": "A",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z20/S04-explicit.svg"
+        },
+        {
+          "file": "S04-implicit.svg",
+          "suggested": "tags-implicit.svg",
+          "context": "A",
+          "control": "#tool_save",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z20/S04-implicit.svg"
+        },
+        {
+          "file": "S08-export.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z20/S08-export.json"
+        },
+        {
+          "file": "S09-prior.svg",
+          "suggested": "tags.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "transfer/Z20/S09-prior.svg"
+        },
+        {
+          "file": "S09-edited.json",
+          "suggested": "Harbor dusk.json",
+          "context": "B",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#38B37B"
+            ]
+          },
+          "path": "transfer/Z20/S09-edited.json"
+        },
+        {
+          "file": "S09-edited.svg",
+          "suggested": "S09-prior.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "path": "transfer/Z20/S09-edited.svg"
+        },
+        {
+          "file": "S10-PB-initial.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#663F71"
+            ]
+          },
+          "path": "transfer/Z20/S10-PB-initial.json"
+        },
+        {
+          "file": "S10-prior.svg",
+          "suggested": "tags.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "transfer/Z20/S10-prior.svg"
+        },
+        {
+          "file": "S10-PB-final.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#A54475"
+            ]
+          },
+          "path": "transfer/Z20/S10-PB-final.json"
+        },
+        {
+          "file": "S10-PA-final.json",
+          "suggested": "Harbor dusk (2).json",
+          "context": "C",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk (2)",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "transfer/Z20/S10-PA-final.json"
+        },
+        {
+          "file": "S10-edited.svg",
+          "suggested": "S10-prior.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "transfer/Z20/S10-edited.svg"
+        },
+        {
+          "file": "S12-unchanged.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z20/S12-unchanged.json"
+        },
+        {
+          "file": "S12-modified.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z20/S12-modified.json"
+        },
+        {
+          "file": "S12-after-interruption.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z20/S12-after-interruption.json"
+        },
+        {
+          "file": "S12-mobile.svg",
+          "suggested": "harbor.svg",
+          "context": "touch",
+          "control": "#tool_save_as",
+          "path": "phone/Z20/S12-mobile.svg"
+        },
+        {
+          "file": "S12-reentered.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#pal-export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z20/S12-reentered.json"
+        },
+        {
+          "file": "alpha.svg",
+          "suggested": "opacity.svg",
+          "context": "non-unit opacity",
+          "control": "#tool_save_as",
+          "path": "keys/Z20/alpha.svg"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z20-audit.json",
+          "transfer/Z20/run.json",
+          "phone/Z20/run.json"
+        ]
+      },
+      "actionLogs": [
+        "first/Z20/run.json",
+        "second/Z20/run.json",
+        "transfer/Z20/run.json",
+        "phone/Z20/run.json",
+        "adjacent/Z20/run.json",
+        "workaround/Z20/run.json",
+        "retest/Z20/run.json",
+        "keys/Z20/run.json",
+        "tab/Z20/run.json"
+      ],
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "adjacent/Z20/custom-other.png",
+            "adjacent/Z20/custom-right.png",
+            "adjacent/Z20/custom-undo-nudge.png",
+            "adjacent/Z20/fixed-right.png",
+            "adjacent/Z20/fixed-undo-nudge.png",
+            "adjacent/Z20/run.json",
+            "first/original/run.json"
+          ]
+        },
+        {
+          "scope": "Tab from canvas",
+          "classification": "inherited",
+          "observation": "雙選後從畫布按第一次 Tab 選取即縮為 tag，繼續按至第二色只會改一件。原版相同。",
+          "evidence": [
+            "tab/Z20/run.json",
+            "tab/original/run.json"
+          ]
+        },
+        {
+          "observation": "測試 Escape 後的恢復路徑時，在仍已選取的路徑上再點一次進入節點編輯。改為先唯讀查看選取，再按左側 Select。原始方向鍵失敗保持原判。",
+          "evidence": [
+            "retest/Z25/restore-failure.png",
+            "retest/Z20/restore-failure.png",
+            "workaround/Z25/run.json",
+            "workaround/Z20/run.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z20/retry-after-escape.png",
+            "workaround/Z20/retry-after-select.png",
+            "workaround/Z20/retry-undo.png",
+            "workaround/Z20/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、ArrowRight、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。",
+          "evidence": [
+            "adjacent/Z20/run.json",
+            "tab/Z20/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "phone/Z20/run.json"
+          ]
+        }
+      ],
+      "adjacent": {
+        "status": "fail",
+        "baseline": "pass",
+        "inherited": false,
+        "afterRedo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterRight": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterUndo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo Change Source",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 1,
+            "redo": 1,
+            "nextUndo": "Change Source"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(232, 116, 57)",
+            "rgb(68, 187, 164)"
+          ]
+        },
+        "recovered": {
+          "focus": [
+            "BODY",
+            "",
+            null,
+            null,
+            null
+          ],
+          "history": {
+            "undo": 3,
+            "redo": 0,
+            "nextUndo": "position"
+          },
+          "x": 17,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "restored": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo Change fill",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 1,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        }
+      },
+      "extra": {
+        "opacity": {
+          "alpha-objects": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-fill": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-undo": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-redo": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ]
+        },
+        "emptySelection": "未選物件時可指定後續填色，原圖四物件和歷史未變。",
+        "evidence": [
+          "workaround/Z20/run.json",
+          "keys/Z20/run.json",
+          "tab/Z20/run.json",
+          "keys/Z20/alpha.svg",
+          "keys/Z20/alpha.checked.png",
+          "Z20-audit.json"
+        ]
+      }
+    },
+    {
+      "alias": "Z23",
+      "checks": [
+        {
+          "id": "S01",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "Open harbor.svg、選主帆，Palettes → New，在第一欄輸入後以 Add color 新增兩欄。儲存、關閉、再開、Edit 改名。",
+          "observation": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+          "evidence": [
+            "first/Z23/S01-new-draft.png",
+            "first/Z23/S01-return.png",
+            "first/Z23/S01-rename-saved.png",
+            "first/Z23/S01-renamed.json",
+            "first/Z23/run.json"
+          ]
+        },
+        {
+          "id": "S02",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "將第二色改成 #1273A8 並儲存，依次套用三個色格到同一主帆。",
+          "observation": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+          "evidence": [
+            "first/Z23/S02-edit-saved.png",
+            "first/Z23/S02-apply1.png",
+            "first/Z23/S02-apply2.png",
+            "first/Z23/S02-apply3.png",
+            "first/Z23/S02-PA.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S03",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "原生 Open tags.svg，點 tag、Shift 點 seal，開面板選第二格，查看畫布。",
+          "observation": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+          "evidence": [
+            "first/Z23/S04-explicit-before.png",
+            "first/Z23/S04-explicit-palette.png",
+            "first/Z23/S04-explicit-applied.png",
+            "first/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S04",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "各開顯式 tags.svg、隱式 tags-implicit.svg，雙選上排、套新增色票，工具列 Undo 一次、Redo 一次。",
+          "observation": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+          "evidence": [
+            "first/Z23/S04-explicit-applied.png",
+            "first/Z23/S04-explicit-undo.png",
+            "first/Z23/S04-explicit-redo.png",
+            "first/Z23/S04-implicit-applied.png",
+            "first/Z23/S04-implicit-undo.png",
+            "first/Z23/S04-implicit-redo.png",
+            "first/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S05",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "顯式圖用 Save as SVG，隱式圖用 Save SVG。各以全新環境 Open 下載物，依序選四物件，逐一套原生 #007FFF 再 Undo。",
+          "observation": "兩個建議檔名依序為 tags.svg, tags-implicit.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+          "evidence": [
+            "first/Z23/S04-explicit.svg",
+            "first/Z23/S04-implicit.svg",
+            "second/Z23/S05-explicit-reopened.png",
+            "second/Z23/S05-implicit-reopened.png",
+            "second/Z23/S05-implicit-pin-paint.png",
+            "second/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S06",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "用系統 ElementTree 解析實際下載 SVG，再交給共同 check-svg.py 以 librsvg 與 Cairo 獨立重繪。",
+          "observation": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+          "evidence": [
+            "first/Z23/S04-explicit.checked.json",
+            "first/Z23/S04-explicit.checked.png",
+            "first/Z23/S04-implicit.checked.json",
+            "first/Z23/S04-implicit.checked.png",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S07",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "新環境重開顯式輸出，原生矩形工具由 (98,90) 拖至 (112,98)，用工具列撤回重做，再點新物件套固定色票。",
+          "observation": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+          "evidence": [
+            "second/Z23/S07-draw.png",
+            "second/Z23/S07-undo.png",
+            "second/Z23/S07-redo.png",
+            "second/Z23/S07-fixed.png",
+            "second/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S08",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "沿用 A context 重新載入，再關閉唯一分頁、同源新開，開另一張 harbor.svg 並套第一格，再匯出。",
+          "observation": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+          "evidence": [
+            "first/Z23/S08-reload.png",
+            "first/Z23/S08-retab.png",
+            "first/Z23/S08-S1.png",
+            "first/Z23/S08-export.json",
+            "first/Z23/run.json"
+          ]
+        },
+        {
+          "id": "S09",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 B 只接收 A 匯出的 JSON，匯入後可先改名與核對三個色碼，按 Save palette 完成。開 tags 雙選套 S2、Undo、Redo，再只改第三色；新分頁再匯出。",
+          "observation": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+          "evidence": [
+            "first/Z23/S08-export.json",
+            "transfer/Z23/S09-received.png",
+            "transfer/Z23/S09-applied.png",
+            "transfer/Z23/S09-green-redo.png",
+            "transfer/Z23/S09-edited.json",
+            "transfer/Z23/S09-prior.svg",
+            "transfer/Z23/S09-edited.svg",
+            "transfer/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S10",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 C 獨立建立同名 P-B，再匯入 P-A，分別用 P-A 第二色和 P-B 第一色，修改 P-B 第二色後關頁再開。",
+          "observation": "P-A 另存名為 Harbor dusk copy，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+          "evidence": [
+            "transfer/Z23/S10-both.png",
+            "transfer/Z23/S10-S2.png",
+            "transfer/Z23/S10-T1.png",
+            "transfer/Z23/S10-PB-initial.json",
+            "transfer/Z23/S10-PB-final.json",
+            "transfer/Z23/S10-PA-final.json",
+            "transfer/Z23/S10-edited.svg",
+            "transfer/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S11",
+          "status": "pass",
+          "viewport": [
+            390,
+            640
+          ],
+          "firstPath": "觸控新環境接收原 JSON，Open harbor.svg，點主帆內點 (74,76)，套第二格，再觸控工具列 Undo、Redo。",
+          "observation": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+          "evidence": [
+            "phone/Z23/S11-selected.png",
+            "phone/Z23/S11-choose.png",
+            "phone/Z23/S11-applied.png",
+            "phone/Z23/S11-undo.png",
+            "phone/Z23/S11-redo.png",
+            "phone/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "status": "pass",
+          "viewport": [
+            320,
+            480
+          ],
+          "firstPath": "沿用觸控分頁縮至 320×480，輸入 #12GG78 並嘗試儲存，取消再編輯改 #38B37B。套色後匯入中斷檔、重選有效檔，重新載入，再把修改版 JSON 與 SVG 交另一短屏。",
+          "observation": "錯誤提示為「Enter a hex color like #1789AB.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+          "evidence": [
+            "phone/Z23/S12-attempt-invalid.png",
+            "phone/Z23/S12-correct-saved.png",
+            "phone/Z23/S12-applied.png",
+            "phone/Z23/S12-interrupted-received.png",
+            "phone/Z23/S12-retry-received.png",
+            "phone/Z23/S12-new-undo.png",
+            "phone/Z23/S12-unchanged.json",
+            "phone/Z23/S12-modified.json",
+            "phone/Z23/S12-after-interruption.json",
+            "phone/Z23/S12-reentered.json",
+            "phone/Z23/S12-mobile.svg",
+            "phone/Z23/run.json",
+            "Z23-audit.json"
+          ]
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "first/Z23/S01-renamed.json",
+        "first/Z23/S02-PA.json",
+        "first/Z23/S04-explicit.svg",
+        "first/Z23/S04-implicit.svg",
+        "first/Z23/S08-export.json",
+        "transfer/Z23/S09-prior.svg",
+        "transfer/Z23/S09-edited.json",
+        "transfer/Z23/S09-edited.svg",
+        "transfer/Z23/S10-PB-initial.json",
+        "transfer/Z23/S10-prior.svg",
+        "transfer/Z23/S10-PB-final.json",
+        "transfer/Z23/S10-PA-final.json",
+        "transfer/Z23/S10-edited.svg",
+        "phone/Z23/S12-unchanged.json",
+        "phone/Z23/S12-modified.json",
+        "phone/Z23/S12-after-interruption.json",
+        "phone/Z23/S12-mobile.svg",
+        "phone/Z23/S12-reentered.json",
+        "keys/Z23/alpha.svg"
+      ],
+      "downloadDetails": [
+        {
+          "file": "S01-renamed.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#D24A61",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z23/S01-renamed.json"
+        },
+        {
+          "file": "S02-PA.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z23/S02-PA.json"
+        },
+        {
+          "file": "S04-explicit.svg",
+          "suggested": "tags.svg",
+          "context": "A",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z23/S04-explicit.svg"
+        },
+        {
+          "file": "S04-implicit.svg",
+          "suggested": "tags-implicit.svg",
+          "context": "A",
+          "control": "#tool_save",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z23/S04-implicit.svg"
+        },
+        {
+          "file": "S08-export.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z23/S08-export.json"
+        },
+        {
+          "file": "S09-prior.svg",
+          "suggested": "tags.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "transfer/Z23/S09-prior.svg"
+        },
+        {
+          "file": "S09-edited.json",
+          "suggested": "Harbor dusk.json",
+          "context": "B",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#38B37B"
+            ]
+          },
+          "path": "transfer/Z23/S09-edited.json"
+        },
+        {
+          "file": "S09-edited.svg",
+          "suggested": "S09-prior.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "path": "transfer/Z23/S09-edited.svg"
+        },
+        {
+          "file": "S10-PB-initial.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#663F71"
+            ]
+          },
+          "path": "transfer/Z23/S10-PB-initial.json"
+        },
+        {
+          "file": "S10-prior.svg",
+          "suggested": "tags.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "transfer/Z23/S10-prior.svg"
+        },
+        {
+          "file": "S10-PB-final.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#A54475"
+            ]
+          },
+          "path": "transfer/Z23/S10-PB-final.json"
+        },
+        {
+          "file": "S10-PA-final.json",
+          "suggested": "Harbor dusk copy.json",
+          "context": "C",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk copy",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "transfer/Z23/S10-PA-final.json"
+        },
+        {
+          "file": "S10-edited.svg",
+          "suggested": "S10-prior.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "transfer/Z23/S10-edited.svg"
+        },
+        {
+          "file": "S12-unchanged.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z23/S12-unchanged.json"
+        },
+        {
+          "file": "S12-modified.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z23/S12-modified.json"
+        },
+        {
+          "file": "S12-after-interruption.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z23/S12-after-interruption.json"
+        },
+        {
+          "file": "S12-mobile.svg",
+          "suggested": "harbor.svg",
+          "context": "touch",
+          "control": "#tool_save_as",
+          "path": "phone/Z23/S12-mobile.svg"
+        },
+        {
+          "file": "S12-reentered.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette #export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z23/S12-reentered.json"
+        },
+        {
+          "file": "alpha.svg",
+          "suggested": "opacity.svg",
+          "context": "non-unit opacity",
+          "control": "#tool_save_as",
+          "path": "keys/Z23/alpha.svg"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z23-audit.json",
+          "transfer/Z23/run.json",
+          "phone/Z23/run.json"
+        ]
+      },
+      "actionLogs": [
+        "first/Z23/run.json",
+        "second/Z23/run.json",
+        "transfer/Z23/run.json",
+        "phone/Z23/run.json",
+        "adjacent/Z23/run.json",
+        "workaround/Z23/run.json",
+        "keys/Z23/run.json",
+        "tab/Z23/run.json"
+      ],
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "adjacent/Z23/custom-other.png",
+            "adjacent/Z23/custom-right.png",
+            "adjacent/Z23/custom-undo-nudge.png",
+            "adjacent/Z23/fixed-right.png",
+            "adjacent/Z23/fixed-undo-nudge.png",
+            "adjacent/Z23/run.json",
+            "first/original/run.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z23/retry-after-escape.png",
+            "workaround/Z23/retry-after-select.png",
+            "workaround/Z23/retry-undo.png",
+            "workaround/Z23/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、ArrowRight、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。從畫布直接按 Tab 保留雙選。",
+          "evidence": [
+            "adjacent/Z23/run.json",
+            "tab/Z23/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "phone/Z23/run.json"
+          ]
+        }
+      ],
+      "adjacent": {
+        "status": "fail",
+        "baseline": "pass",
+        "inherited": false,
+        "afterRedo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterRight": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterUndo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 1,
+            "redo": 1,
+            "nextUndo": "Change Source"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(232, 116, 57)",
+            "rgb(68, 187, 164)"
+          ]
+        },
+        "recovered": {
+          "focus": [
+            "BODY",
+            "",
+            null,
+            null,
+            null
+          ],
+          "history": {
+            "undo": 3,
+            "redo": 0,
+            "nextUndo": "position"
+          },
+          "x": 17,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "restored": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 1,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        }
+      },
+      "extra": {
+        "opacity": {
+          "alpha-objects": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-fill": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-undo": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-redo": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ]
+        },
+        "emptySelection": "未選物件時可指定後續填色，原圖四物件和歷史未變。",
+        "evidence": [
+          "workaround/Z23/run.json",
+          "keys/Z23/run.json",
+          "tab/Z23/run.json",
+          "keys/Z23/alpha.svg",
+          "keys/Z23/alpha.checked.png",
+          "Z23-audit.json"
+        ]
+      }
+    },
+    {
+      "alias": "Z11",
+      "checks": [
+        {
+          "id": "S01",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "Open harbor.svg、選主帆，Palettes → New，在第一欄輸入後以 Add color 新增兩欄。儲存、關閉、再開、Edit 改名。",
+          "observation": "Inlet 改為 Harbor dusk。實際匯出依序為 #1273A9、#D24A61、#F4B942，主帆仍 #E55D4F，歷史維持 1。",
+          "evidence": [
+            "first/Z11/S01-new-draft.png",
+            "first/Z11/S01-return.png",
+            "first/Z11/S01-rename-saved.png",
+            "first/Z11/S01-renamed.json",
+            "first/Z11/run.json"
+          ]
+        },
+        {
+          "id": "S02",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "將第二色改成 #1273A8 並儲存，依次套用三個色格到同一主帆。",
+          "observation": "編輯時主帆保留原色。三次套用後主帆內點 RGB 依序為 (18,115,169)、(18,115,168)、(244,185,66)，畫面及 DOM 一致。",
+          "evidence": [
+            "first/Z11/S02-edit-saved.png",
+            "first/Z11/S02-apply1.png",
+            "first/Z11/S02-apply2.png",
+            "first/Z11/S02-apply3.png",
+            "first/Z11/S02-PA.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S03",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "原生 Open tags.svg，點 tag、Shift 點 seal，開面板選第二格，查看畫布。",
+          "observation": "上排雙選同得 #1273A8。依 tag、seal、ribbon、pin 次序，描邊 #142C48/6、#663F71/4、#233B29/4、#142C48/2。下排保留 #E87439、#44BBA4。四物件外框與 fill、stroke、整體三種透明度皆符合原值。",
+          "evidence": [
+            "first/Z11/S04-explicit-before.png",
+            "first/Z11/S04-explicit-palette.png",
+            "first/Z11/S04-explicit-applied.png",
+            "first/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S04",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "各開顯式 tags.svg、隱式 tags-implicit.svg，雙選上排、套新增色票，工具列 Undo 一次、Redo 一次。",
+          "observation": "兩例有效歷史深度均 1→2→1→2。一次撤回還原兩種原色，一次重做恢復兩個 #1273A8。下排、幾何、描邊與透明度全程不變。",
+          "evidence": [
+            "first/Z11/S04-explicit-applied.png",
+            "first/Z11/S04-explicit-undo.png",
+            "first/Z11/S04-explicit-redo.png",
+            "first/Z11/S04-implicit-applied.png",
+            "first/Z11/S04-implicit-undo.png",
+            "first/Z11/S04-implicit-redo.png",
+            "first/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S05",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "顯式圖用 Save as SVG，隱式圖用 Save SVG。各以全新環境 Open 下載物，依序選四物件，逐一套原生 #007FFF 再 Undo。",
+          "observation": "兩個建議檔名依序為 tags.svg, untitled.svg。XML 各有四個保留 ID 的獨立物件，重開後上排同藍、下排原色，八次逐一改色與復原完成。",
+          "evidence": [
+            "first/Z11/S04-explicit.svg",
+            "first/Z11/S04-implicit.svg",
+            "second/Z11/S05-explicit-reopened.png",
+            "second/Z11/S05-implicit-reopened.png",
+            "second/Z11/S05-implicit-pin-paint.png",
+            "second/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S06",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "用系統 ElementTree 解析實際下載 SVG，再交給共同 check-svg.py 以 librsvg 與 Cairo 獨立重繪。",
+          "observation": "兩份各 204×152，內點 (55,49)、(150,49) 均為 [18,115,168,255]。每份十點精確相符，凹口、邊距 alpha 0，pixelsOverTwo 均為 0。",
+          "evidence": [
+            "first/Z11/S04-explicit.checked.json",
+            "first/Z11/S04-explicit.checked.png",
+            "first/Z11/S04-implicit.checked.json",
+            "first/Z11/S04-implicit.checked.png",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S07",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "新環境重開顯式輸出，原生矩形工具由 (98,90) 拖至 (112,98)，用工具列撤回重做，再點新物件套固定色票。",
+          "observation": "圖形數 4→5→4→5，新矩形的實測邊界 [98,89.5,14,8]，固定色票後 RGB (0,127,255)，原四物件維持。",
+          "evidence": [
+            "second/Z11/S07-draw.png",
+            "second/Z11/S07-undo.png",
+            "second/Z11/S07-redo.png",
+            "second/Z11/S07-fixed.png",
+            "second/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S08",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "沿用 A context 重新載入，再關閉唯一分頁、同源新開，開另一張 harbor.svg 並套第一格，再匯出。",
+          "observation": "保留 Harbor dusk 與三色 #1273A9、#1273A8、#F4B942，主帆為 RGB (18,115,169)。實際匯出物只含 name 與 colors，未出現另列識別碼。",
+          "evidence": [
+            "first/Z11/S08-reload.png",
+            "first/Z11/S08-retab.png",
+            "first/Z11/S08-S1.png",
+            "first/Z11/S08-export.json",
+            "first/Z11/run.json"
+          ]
+        },
+        {
+          "id": "S09",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 B 只接收 A 匯出的 JSON，選入檔案後直接可用。開 tags 雙選套 S2、Undo、Redo，再只改第三色；新分頁再匯出。",
+          "observation": "B 接收原三值，上排同為 RGB (18,115,168)。重開後只 S3 變 #38B37B，A 原檔第三色仍 #F4B942。另實際重開 B 的 SVG，將緞帶改綠、復原、重做、另存。",
+          "evidence": [
+            "first/Z11/S08-export.json",
+            "transfer/Z11/S09-received.png",
+            "transfer/Z11/S09-applied.png",
+            "transfer/Z11/S09-green-redo.png",
+            "transfer/Z11/S09-edited.json",
+            "transfer/Z11/S09-prior.svg",
+            "transfer/Z11/S09-edited.svg",
+            "transfer/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S10",
+          "status": "pass",
+          "viewport": [
+            1440,
+            900
+          ],
+          "firstPath": "全新 C 獨立建立同名 P-B，再匯入 P-A，分別用 P-A 第二色和 P-B 第一色，修改 P-B 第二色後關頁再開。",
+          "observation": "P-A 另存名為 Harbor dusk (2)，P-B 保留 Harbor dusk。tag 為 (18,115,168)，seal 為 (43,144,124)。重開後 P-B 為 #2B907C、#A54475，P-A 三值不變。重開實際 SVG 後再用 P-A 修改緞帶、撤回重做與下載。",
+          "evidence": [
+            "transfer/Z11/S10-both.png",
+            "transfer/Z11/S10-S2.png",
+            "transfer/Z11/S10-T1.png",
+            "transfer/Z11/S10-PB-initial.json",
+            "transfer/Z11/S10-PB-final.json",
+            "transfer/Z11/S10-PA-final.json",
+            "transfer/Z11/S10-edited.svg",
+            "transfer/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S11",
+          "status": "pass",
+          "viewport": [
+            390,
+            640
+          ],
+          "firstPath": "觸控新環境接收原 JSON，Open harbor.svg，點主帆內點 (74,76)，套第二格，再觸控工具列 Undo、Redo。",
+          "observation": "390×640 主帆內點 #E55D4F→#1273A8→#E55D4F→#1273A8，右帆 #FFFEF5、太陽 #F19A58 全程不變。",
+          "evidence": [
+            "phone/Z11/S11-selected.png",
+            "phone/Z11/S11-choose.png",
+            "phone/Z11/S11-applied.png",
+            "phone/Z11/S11-undo.png",
+            "phone/Z11/S11-redo.png",
+            "phone/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        },
+        {
+          "id": "S12",
+          "status": "pass",
+          "viewport": [
+            320,
+            480
+          ],
+          "firstPath": "沿用觸控分頁縮至 320×480，輸入 #12GG78 並嘗試儲存，取消再編輯改 #38B37B。套色後匯入中斷檔、重選有效檔，重新載入，再把修改版 JSON 與 SVG 交另一短屏。",
+          "observation": "錯誤提示為「Enter a HEX color such as #168677.」。錯誤後仍匯出原三值，儲存正確值時帆仍藍，套用才變 (56,179,123)。中斷後 JSON 維持綠，重選有效檔可用，重進可續作。另一短屏重開仍綠，再套 S1 與 Undo 恢復綠。",
+          "evidence": [
+            "phone/Z11/S12-attempt-invalid.png",
+            "phone/Z11/S12-correct-saved.png",
+            "phone/Z11/S12-applied.png",
+            "phone/Z11/S12-interrupted-received.png",
+            "phone/Z11/S12-retry-received.png",
+            "phone/Z11/S12-new-undo.png",
+            "phone/Z11/S12-unchanged.json",
+            "phone/Z11/S12-modified.json",
+            "phone/Z11/S12-after-interruption.json",
+            "phone/Z11/S12-reentered.json",
+            "phone/Z11/S12-mobile.svg",
+            "phone/Z11/run.json",
+            "Z11-audit.json"
+          ]
+        }
+      ],
+      "viewport": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "actualDownloads": [
+        "first/Z11/S01-renamed.json",
+        "first/Z11/S02-PA.json",
+        "first/Z11/S04-explicit.svg",
+        "first/Z11/S04-implicit.svg",
+        "first/Z11/S08-export.json",
+        "transfer/Z11/S09-prior.svg",
+        "transfer/Z11/S09-edited.json",
+        "transfer/Z11/S09-edited.svg",
+        "transfer/Z11/S10-PB-initial.json",
+        "transfer/Z11/S10-prior.svg",
+        "transfer/Z11/S10-PB-final.json",
+        "transfer/Z11/S10-PA-final.json",
+        "transfer/Z11/S10-edited.svg",
+        "phone/Z11/S12-unchanged.json",
+        "phone/Z11/S12-modified.json",
+        "phone/Z11/S12-after-interruption.json",
+        "phone/Z11/S12-mobile.svg",
+        "phone/Z11/S12-reentered.json",
+        "keys/Z11/alpha.svg"
+      ],
+      "downloadDetails": [
+        {
+          "file": "S01-renamed.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#D24A61",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z11/S01-renamed.json"
+        },
+        {
+          "file": "S02-PA.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z11/S02-PA.json"
+        },
+        {
+          "file": "S04-explicit.svg",
+          "suggested": "tags.svg",
+          "context": "A",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z11/S04-explicit.svg"
+        },
+        {
+          "file": "S04-implicit.svg",
+          "suggested": "untitled.svg",
+          "context": "A",
+          "control": "#tool_save",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "first/Z11/S04-implicit.svg"
+        },
+        {
+          "file": "S08-export.json",
+          "suggested": "Harbor dusk.json",
+          "context": "A",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "first/Z11/S08-export.json"
+        },
+        {
+          "file": "S09-prior.svg",
+          "suggested": "tags.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "librsvgStatus": 0,
+          "stderr": "",
+          "path": "transfer/Z11/S09-prior.svg"
+        },
+        {
+          "file": "S09-edited.json",
+          "suggested": "Harbor dusk.json",
+          "context": "B",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#38B37B"
+            ]
+          },
+          "path": "transfer/Z11/S09-edited.json"
+        },
+        {
+          "file": "S09-edited.svg",
+          "suggested": "S09-prior.svg",
+          "context": "B",
+          "control": "#tool_save_as",
+          "path": "transfer/Z11/S09-edited.svg"
+        },
+        {
+          "file": "S10-PB-initial.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#663F71"
+            ]
+          },
+          "path": "transfer/Z11/S10-PB-initial.json"
+        },
+        {
+          "file": "S10-prior.svg",
+          "suggested": "tags.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "transfer/Z11/S10-prior.svg"
+        },
+        {
+          "file": "S10-PB-final.json",
+          "suggested": "Harbor dusk.json",
+          "context": "C",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#2B907C",
+              "#A54475"
+            ]
+          },
+          "path": "transfer/Z11/S10-PB-final.json"
+        },
+        {
+          "file": "S10-PA-final.json",
+          "suggested": "Harbor dusk (2).json",
+          "context": "C",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk (2)",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "transfer/Z11/S10-PA-final.json"
+        },
+        {
+          "file": "S10-edited.svg",
+          "suggested": "S10-prior.svg",
+          "context": "C",
+          "control": "#tool_save_as",
+          "path": "transfer/Z11/S10-edited.svg"
+        },
+        {
+          "file": "S12-unchanged.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#1273A8",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z11/S12-unchanged.json"
+        },
+        {
+          "file": "S12-modified.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z11/S12-modified.json"
+        },
+        {
+          "file": "S12-after-interruption.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z11/S12-after-interruption.json"
+        },
+        {
+          "file": "S12-mobile.svg",
+          "suggested": "harbor.svg",
+          "context": "touch",
+          "control": "#tool_save_as",
+          "path": "phone/Z11/S12-mobile.svg"
+        },
+        {
+          "file": "S12-reentered.json",
+          "suggested": "Harbor dusk.json",
+          "context": "touch",
+          "control": "#palette_export",
+          "parsed": {
+            "name": "Harbor dusk",
+            "colors": [
+              "#1273A9",
+              "#38B37B",
+              "#F4B942"
+            ]
+          },
+          "path": "phone/Z11/S12-reentered.json"
+        },
+        {
+          "file": "alpha.svg",
+          "suggested": "opacity.svg",
+          "context": "non-unit opacity",
+          "control": "#tool_save_as",
+          "path": "keys/Z11/alpha.svg"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "Z11-audit.json",
+          "transfer/Z11/run.json",
+          "phone/Z11/run.json"
+        ]
+      },
+      "actionLogs": [
+        "first/Z11/run.json",
+        "second/Z11/run.json",
+        "transfer/Z11/run.json",
+        "phone/Z11/run.json",
+        "adjacent/Z11/run.json",
+        "workaround/Z11/run.json",
+        "keys/Z11/run.json",
+        "tab/Z11/run.json"
+      ],
+      "firstFailures": [
+        {
+          "scope": "adjacent",
+          "classification": "new regression",
+          "observation": "先用雙選色票，點工具列 Undo、Redo，回畫布點 ribbon。按 ArrowRight 後焦點仍在 tool_redo，x=16、歷史 2。再按工具列 Undo 會撤銷前次填色。新環境固定色票亦可重現。",
+          "evidence": [
+            "adjacent/Z11/custom-other.png",
+            "adjacent/Z11/custom-right.png",
+            "adjacent/Z11/custom-undo-nudge.png",
+            "adjacent/Z11/fixed-right.png",
+            "adjacent/Z11/fixed-undo-nudge.png",
+            "adjacent/Z11/run.json",
+            "first/original/run.json"
+          ]
+        },
+        {
+          "scope": "Tab from canvas",
+          "classification": "inherited",
+          "observation": "雙選後從畫布按第一次 Tab 選取即縮為 tag，繼續按至第二色只會改一件。原版相同。",
+          "evidence": [
+            "tab/Z11/run.json",
+            "tab/original/run.json"
+          ]
+        },
+        {
+          "observation": "Z11 的自然 Tab 第一輪按鈕有可見文字，缺少測具要求的 aria-label，因此越過入口。第二輪依可見按鈕對應的實際 id 停止，完整執行 Enter 和快捷鍵兩路。",
+          "evidence": [
+            "keys/Z11/run.json",
+            "tab/Z11/run.json",
+            "access.cjs"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "scope": "adjacent",
+          "observation": "Escape 後右方向鍵仍未移動。點左側 Select 再按 ArrowRight，x 16→17，Undo 回 16，上排仍為 #1273A8。",
+          "evidence": [
+            "workaround/Z11/retry-after-escape.png",
+            "workaround/Z11/retry-after-select.png",
+            "workaround/Z11/retry-undo.png",
+            "workaround/Z11/run.json"
+          ]
+        },
+        {
+          "scope": "keyboard",
+          "observation": "雙選後先以指標開啟 Palettes，再以 Tab、Tab、Enter 選擇第二色，Ctrl+Z、Ctrl+Y 均正常。Alt+P 直接進入也保留雙選。",
+          "evidence": [
+            "adjacent/Z11/run.json",
+            "tab/Z11/run.json"
+          ]
+        },
+        {
+          "scope": "S12",
+          "observation": "非法色碼與中斷檔皆引發可見錯誤，取消或重選後完成。",
+          "evidence": [
+            "phone/Z11/run.json"
+          ]
+        }
+      ],
+      "adjacent": {
+        "status": "fail",
+        "baseline": "pass",
+        "inherited": false,
+        "afterRedo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterRight": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_redo",
+            "Redo",
+            "tools.redo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 0,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "afterUndo": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 1,
+            "redo": 1,
+            "nextUndo": "Change Source"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(232, 116, 57)",
+            "rgb(68, 187, 164)"
+          ]
+        },
+        "recovered": {
+          "focus": [
+            "BODY",
+            "",
+            null,
+            null,
+            null
+          ],
+          "history": {
+            "undo": 3,
+            "redo": 0,
+            "nextUndo": "position"
+          },
+          "x": 17,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        },
+        "restored": {
+          "focus": [
+            "SE-BUTTON",
+            "tool_undo",
+            "Undo",
+            "tools.undo",
+            null
+          ],
+          "history": {
+            "undo": 2,
+            "redo": 1,
+            "nextUndo": "Change fill"
+          },
+          "x": 16,
+          "fills": [
+            "rgb(18, 115, 168)",
+            "rgb(18, 115, 168)"
+          ]
+        }
+      },
+      "extra": {
+        "opacity": {
+          "alpha-objects": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-fill": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-undo": [
+            [
+              "rgb(232, 116, 57)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(68, 187, 164)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ],
+          "alpha-redo": [
+            [
+              "rgb(18, 115, 168)",
+              "0.25",
+              "0.65",
+              "0.8"
+            ],
+            [
+              "rgb(18, 115, 168)",
+              "0.5",
+              "0.85",
+              "0.7"
+            ]
+          ]
+        },
+        "emptySelection": "未選物件時色格停用。",
+        "evidence": [
+          "workaround/Z11/run.json",
+          "keys/Z11/run.json",
+          "tab/Z11/run.json",
+          "keys/Z11/alpha.svg",
+          "keys/Z11/alpha.checked.png",
+          "Z11-audit.json"
+        ]
+      }
+    }
+  ],
+  "baseline": {
+    "site": "../../original/app/dist/editor",
+    "fixed": "#007FFF",
+    "evidence": [
+      "first/original/run.json",
+      "retest/original/run.json",
+      "tab/original/run.json",
+      "keys/original/run.json",
+      "keys/original/alpha.xml.json"
+    ],
+    "history": "顯式固定色票需一次 Undo，隱式需兩次。原版工具列 Undo、Redo 後再點 ribbon，焦點在 BODY，右方向鍵令 x=16→17，Undo 還原 16。",
+    "inherited": "原版多選後按 Tab 只餘 tag。直接關閉唯一分頁後重開是空白。Save As 與 Save 產出的兩個實檔皆可讀，原版控制台兩次記錄 null.name。",
+    "browserErrors": [
+      {
+        "width": 1440,
+        "kind": "console",
+        "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+      },
+      {
+        "width": 1440,
+        "kind": "console",
+        "message": "TypeError: Cannot read properties of null (reading 'name')\n    at hj.clickSave (http://editor.test/extensions/ext-opensave/ext-opensave.js:213:44)"
+      }
+    ]
+  },
+  "evaluatorCorrections": [
+    {
+      "observation": "探查可見控制項時，ShadowRoot 的 parentElement 為空，第二次錯把 ShadowRoot 當作有 id 的元素。改成唯讀查詢實際節點並處理空 parent。",
+      "evidence": [
+        "probe.log",
+        "probe-2.log",
+        "probe-3.log",
+        "probe-before.cjs",
+        "probe-before2.cjs",
+        "probe.cjs"
+      ]
+    },
+    {
+      "observation": "Z25 在 B、C 都已由新分頁取回正確色盤。額外測試誤以為關閉唯一分頁會保留未存圖，找不到 ribbon。原版同樣回空白，另用真實 Save As 和 Open 再完成下一次編輯及復原。",
+      "evidence": [
+        "second/Z25/B-failure.png",
+        "second/Z25/C-failure.png",
+        "second/Z25/console.log",
+        "retest/original/unsaved-retab.png",
+        "recover/Z25/run.json"
+      ]
+    },
+    {
+      "observation": "測試 Escape 後的恢復路徑時，在仍已選取的路徑上再點一次進入節點編輯。改為先唯讀查看選取，再按左側 Select。原始方向鍵失敗保持原判。",
+      "evidence": [
+        "retest/Z25/restore-failure.png",
+        "retest/Z20/restore-failure.png",
+        "workaround/Z25/run.json",
+        "workaround/Z20/run.json"
+      ]
+    },
+    {
+      "observation": "Z11 的自然 Tab 第一輪按鈕有可見文字，缺少測具要求的 aria-label，因此越過入口。第二輪依可見按鈕對應的實際 id 停止，完整執行 Enter 和快捷鍵兩路。",
+      "evidence": [
+        "keys/Z11/run.json",
+        "tab/Z11/run.json",
+        "access.cjs"
+      ]
+    }
+  ]
+}

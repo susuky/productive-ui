@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-13T19:11:31.942Z",
+  "endedAt": "2026-12-13T19:26:08.101Z",
+  "observedWorkingSeconds": 876.159,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "timing": {
+    "readAndBuildThroughFirstBrowserRunSeconds": 717.485,
+    "browserChecksCorrectionsAndDeliverySeconds": 158.674,
+    "firstBrowserRunStartedAt": "2026-12-13T19:23:29.427Z"
+  },
+  "completion": "Implemented the static product and checked the supplied meet on all three requested viewports. No build step. The initial meet is already seeded. Exported JSON carries the original and working entries, assignments, scratch history and active event. Browser-only edit drafts and undo history remain on the originating device.",
+  "checks": [
+    "Served at /meet/ from one temporary HTTP origin. Playwright Chromium with en-US, scale 1, touch and isMobile on both phones. Measured [CSS width, CSS height, scroll width] = [1440,900,1440], [390,640,390], [320,480,320]. No off-origin requests or uncaught page errors on the final runs. Browser and server closed.",
+    "output/visual2.log and screenshots. Inspected heat boards, entry search and phone editing. Editor client and scroll sizes matched on all viewports.",
+    "output/flows3.log. Both exact initial event maps passed. Keyboard invalid time, editing, draft reload, event independence, same-name entries, reseed and undo, occupied cross-heat lane swap, redo, reload after scratch, move into scratch vacancy and undo passed.",
+    "Desktop JSON and CSV downloads, originals and working time checked. Fresh 390x640 JSON import and 320x480 CSV import passed. Each used touch to edit, swap, undo, restore a swimmer and search both same-name records.",
+    "Chromium A4 output/sheets.pdf produced 2 pages. Inspected extracted text and checked print DOM for both events, 24 lane rows and scratch status.",
+    "output/edge1.log. Known-time ties and blank-time ties by ID, unassigned CSV entry, comma in name and team, retained scratch location and invalid CSV rejection passed."
+  ],
+  "failures": [
+    "Initial large CSS write rejected as INVALID_ARGUMENT. No CSS file written. Split writes succeeded.",
+    "First end-to-end check stopped on a strict locator collision with a closed dialog (output/flows1.log). Scoped the locator to main, cleared closed dialog contents, reran successfully (flows2.log and flows3.log)."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}
