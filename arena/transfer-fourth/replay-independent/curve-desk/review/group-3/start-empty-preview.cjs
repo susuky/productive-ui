@@ -1,0 +1,2 @@
+const {play,products,viewports}=require('./common.cjs'); const {controls}=require('./ui.cjs');
+play(async open=>{for(let {alias:a} of products){let w=await controls(await open(a,viewports[0],'start-empty-preview/'+a));await w.step(w.btn(/^新(增)?分析/),'新分析');await w.snap('new');console.log(a,(await w.dialog.count()?await w.dialog.ariaSnapshot():await w.p.locator('body').innerText()).slice(0,520));await w.ctx.close();}})
