@@ -29,3 +29,5 @@
 ## 公開研究入口驗收
 
 [新代理獨立驗收](publication-review/review.md)完成 36 份首次成品、216 張預覽、九組判斷、432 項固定檢查與四次實際重播。兩個手機可讀性問題已修正並複驗；local release gate passed，部署後依報告列出的入口抽測。
+
+[正式網址重驗](publication-live/README.md)已完成；部署版本 d0585005d、Pages 執行 49085827435，保留原始否決結果與可用比較入口。
