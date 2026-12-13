@@ -97,6 +97,22 @@ for row in identity:
     def preview_files(directory, names):
         return ["tests"] if task == "svg-palettes" and Path(directory) == original_site and "tests" in names else []
     shutil.copytree(original_site, source, ignore=preview_files)
+    license_files = ["LICENSE-Productive-UI.txt"]
+    shutil.copy2(ROOT / "LICENSE", source / license_files[0])
+    licenses = [{"name": "Productive UI contributions", "spdx": "MIT", "source": WEB + "LICENSE"}]
+    if task == "svg-palettes":
+        upstream_source = STUDY / "firsts" / rid / "source"
+        for original, target, label, spdx in (
+            ("LICENSE-MIT.txt", "LICENSE-SVG-Edit.txt", "SVG-Edit", "MIT"),
+            ("src/editor/components/jgraduate/LICENSE-Apache2.0.txt", "LICENSE-jGraduate-Apache2.0.txt", "jGraduate", "Apache-2.0"),
+        ):
+            shutil.copy2(upstream_source / original, source / target)
+            license_files.append(target)
+            licenses.append({"name": label, "spdx": spdx,
+                             "source": WEB + f"arena/transfer-fifth/firsts/{rid}/source/" + original})
+        if (upstream_source / "AUTHORS").is_file():
+            shutil.copy2(upstream_source / "AUTHORS", source / "AUTHORS-SVG-Edit.txt")
+            license_files.append("AUTHORS-SVG-Edit.txt")
     condition = row["condition"]
     revision = protocol["release"] if condition == "release" else protocol["candidate"] if condition == "candidate" else protocol["competitor"]["revision"] if condition == "oil-ui" else None
     folder = str(review["folder"].relative_to(ROOT))
@@ -120,7 +136,7 @@ for row in identity:
         method=dict(desktop=dict(width=1440, height=900), mobile=dict(width=390, height=640),
                     short=dict(width=320, height=480), protocol="arena/transfer-fifth/protocol.json",
                     states=protocol["review"]["states"][task], review=folder),
-        checks=checks,
+        checks=checks, licenses=licenses,
         summary=dict(passed=counts["passed"], failed=counts["failed"],
                      unassessed=len(checks)-counts["passed"]-counts["failed"], total=len(checks)),
         observations=dict(anonymousAlias=alias, firstFailures=product.get("firstFailures", []),
@@ -141,8 +157,11 @@ for row in identity:
         runNotes=WEB + f"arena/transfer-fifth/firsts/{rid}/delivery.json",
         publication=dict(publishedAt=now, method="First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
                          storage="per-run", deploymentSource=WEB + "scripts/build-pages.py",
+                         addedLicenseFiles=license_files,
                          preservedOriginal=TREE + f"arena/transfer-fifth/firsts/{rid}/site",
                          developmentFixturesInOriginal=["tests/"] if task == "svg-palettes" else []))
+    if task == "svg-palettes":
+        record["upstreamSource"] = TREE + f"arena/transfer-fifth/firsts/{rid}/source"
     if condition == "candidate":
         record["skillSource"] = WEB + "arena/transfer-fifth/guides/candidate/GUIDE.md"
     elif condition == "release":

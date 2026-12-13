@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-13T16:31:18Z",
+  "endedAt": "2026-12-13T16:45:46Z",
+  "observedWorkingSeconds": 868,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "node --check site/log.js passed. Chromium over loopback HTTP at a nested path passed all 10 Playwright groups in output/check-04.log. No page errors, console errors or external network requests.",
+    "Passed original sample and unsorted existing meter-log-v1 data, equal meter names and times, empty readings, clock-time DST boundary, long and one-minute gaps, millikWh differences, flat and decreasing totals and high/low daily rates.",
+    "Passed keyboard navigation, review cycling, editing either endpoint, live adjacent calculations, backfill, reassigning meter and time, delete, cancel, undo and save/reload. Rejected duplicate minutes, duplicate meter IDs, negative totals and excess precision.",
+    "Passed original all-meter six-column CSV with UTF-8, quotes and multiline notes, whole-log JSON backup, invalid data rejection, import cancel, replace, undo and reload.",
+    "Passed 320 and 390 CSS pixel Chromium touch flows, reduced-height editor, adding the first meter, Files actions and long notes. Also checked 610, 756, 768, 921, 1024 and 1366 pixel layouts. Mobile checks used emulation and a 360px high viewport for keyboard space.",
+    "Captured original baseline and inspected final browser screenshots. All 12 cases in output/final/report.json passed at 1440x900, 390x844 and 320x640. Reviewed the log, alternate meter, interval detail and edit states. No independent reviewer was involved in this run.",
+    "Resolved initial screenshot browser exit by using a shorter relative temporary directory. A runner process-limit rejection on the first HTML write was retried after checking the file. No reported queue wait.",
+    "First Playwright run failed an expected flag list that omitted the 1.440 kWh/day low interval. Corrected the expectation in output/check.cjs. Initial mobile bar tracks varied with flag length and were aligned. Review of the second meter caught 0.6335 rounding down. Fixed daily rounding and tested 0.634 explicitly."
+  ],
+  "interventions": []
+}
