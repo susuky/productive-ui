@@ -14,14 +14,14 @@
 | AI Discoverability 評測 | 引用來源、品牌、部分排名及分母修正；既有三項驗證流程通過 | [評測案例](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/evaluator) · [最新檢查](https://github.com/susuky/ai-discoverability/tree/main/examples/publication/joint-2026-12-13) |
 | AI Discoverability 策略 | 第一輪失敗保留，第二輪候選對正式版及無 Skill 均為 2／3 匿名偏好、三項功能門檻通過，受測指令已發布 | [策略比較](https://github.com/susuky/ai-discoverability/tree/main/examples/strategy-benchmark/second) |
 | 曝光後測 | 原四產品固定搜尋 0／20、未登入 Gemini 推薦 0／9；GitHub 品牌查詢找到儲存庫。四個新工具與 13 個獨立代理回答各自保留 | [完整後測](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/after) |
-| 公開部署 | `543da208` 網站的研究頁、36 份交付、216 個原版圖片連結與 Page Edge 修復已通過實際 HTTP 及瀏覽器驗收 | [部署核對](second-study/README.md) |
+| 公開部署 | `543da208` 的研究頁、交付與 Page Edge 已驗收；`f7205c2e2` 的歷史產品原圖連結及 21 種控制畫面通過正式公開驗證 | [部署核對](second-study/README.md) |
 
 ## 正在收斂的項目
 
 - Productive UI 第三輪候選的陌生任務品質、逐項核心功能及匿名勝率。
 - Productive UI 採用後正式 Skill 發布與三種普通需求的乾淨公開安裝驗收。
 - AI Discoverability 發布審查提出的來源、歧義品牌、sitemap 與報表問題之修正及新代理複驗；陌生訂價句型仍有分類缺口，保持未完成。
-- 歷史產品截圖改以確切 Git 版本提供；796,274,217 bytes 的發布包、全部 1,566 張原圖及 21 種控制畫面已通過，接續公開部署與獨立審查。
+- 歷史產品截圖改以確切 Git 版本提供；正式發布為 796,472,369 bytes，全部 1,566 張原圖目的地及 21 種公開控制畫面已通過，接續獨立審查。
 - 兩個專案正式版本、最後獨立審查、遠端與部署核對、工作區及容量收尾。
 
 Host 未提供實際 Token 與成本，所有觀察保留 `null`；降低 20% 的效率門檻保持未完成。Google 第一名與長期 AI 推薦率沿用固定資料持續研究，完整觀察與有效分母已公開。

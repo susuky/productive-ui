@@ -25,3 +25,9 @@ python3 scripts/test-build-pages.py
 ```
 
 `CASE_ARCHIVE_CHECK=views` 可只執行 21 種控制畫面，`CASE_ARCHIVE_OUTPUT` 指定新的輸出目錄。正式部署後另核對實際公開版本及圖片目的地。
+
+## 正式公開驗證
+
+[f7205c2e2 的 Pages 部署](https://github.com/susuky/productive-ui/actions/runs/49062886816)成功。GitHub 實際建置為 **796,472,369 bytes**、29,750 個檔案；較本地短版本號的數字增加 198,152 bytes，來自完整版本號的連結文字。原始截圖保留容量為 373,619,141 bytes。[部署紀錄](live/deployment.json)。
+
+公開站的 1,566 個圖片目的地全部對上此完整版本或保留的共用資產路徑。七個產品在三個尺寸的 21 次實際載入、原圖寬高、完整圖片入口、模式切換、重新開啟及品牌圖均通過，無橫向溢出或 JavaScript 例外。[完整公開結果與畫面](live/result.json) · [重播腳本](verify-live.cjs)。
