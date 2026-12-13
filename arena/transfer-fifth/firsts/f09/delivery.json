@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-13T15:32:58Z",
+  "endedAt": "2026-12-13T15:47:36Z",
+  "observedWorkingSeconds": 878,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "Before edits, opened the original harbor.svg through the menu and selected both sails. The stock strip moved history from 1 to 3. One Undo left both fills changed. Original at 320x480 cropped the drawing after selection. Evidence in output/original.log and before*.jpg. Compared bottom and vertical strips at 320x480.",
+    "Final npm run build --offline completed for all workspaces and 12 extensions. Static browser-fs-access runtime present. Standard passed on changed JS. Vitest passed all 629 tests in 47 files. See output/build-final.log, standard-final.log, unit-final.log.",
+    "Playwright Chromium against the static entry, 1280x800 desktop and touch at 390x640 and 320x480. Through Open, selected two sails with Shift or Multi. Created a named palette, edited its name, changed and removed colors, saved, verified ordered JSON export. Coloring changed both sails, left sun and hull untouched, increased the history size by one, and reapplying did not add history. Native Undo restored both original colors and selection. Redo restored the new colors. Selection left workarea dimensions unchanged at 250x371 on the shortest screen. See output/test-final.log and final*.jpg.",
+    "All three sizes persisted the active palette across reload, reopened a downloaded SVG in a fresh browser context, imported the downloaded palette there, and applied its second swatch to the sun. Downloaded files in output/final*.json and output/final*.svg.",
+    "Desktop and 320x480 tested default strip, No paint, explicit zero and .37 opacity, native history and redo preservation on identical color, keyboard arrow and Enter, and exactly one Save As file. See output/replay-final.log.",
+    "Desktop and 320x480 exercised invalid hex, simulated storage quota error then retry with draft intact, color reordering, creating and switching multiple palettes, invalid JSON content, deletion confirmation and cancellation, and drawing a line by mouse and touch. Desktop keyboard tested Shift+Enter stroke and Ctrl+Z/Y. Short phone tested access to zoom/paint tools. Output/extra-final.log is the final run.",
+    "Rendered audit including shadow-root adaptation and axe on palette form and saved states at 320 and 1280 found zero reported violations. Captured 200% text with root enlarged and fixed. Short screens can scroll inside the palette. Screenshots and audit results in output/finalextra*. Browser and temporary server stopped."
+  ],
+  "failures": [
+    "First pass lost selection on desktop when refreshing the layer list. A touch fired both touchend and click for Undo. Repaired and retested. See output/test1.log.",
+    "Second run test driver retained the closed context after opening a fresh browser. Corrected the driver, with results retained in output/test2.log and test3.log. Initial style check reported a blank line, corrected.",
+    "First axe run hit a recursively defined value accessor on se-text. Corrected it and repeated both audits. See output/extra.log and extra-final.log.",
+    "Initial Save As test produced duplicate downloads on touch. Replaced double event bindings for Open, Save and Save As with click activation. Retested successfully. See output/replay.log and replay-final.log."
+  ],
+  "limitations": [
+    "Phone checks used Chromium touch emulation. SVG file I/O checks used the browser file-input and download branch. New palette controls are in English. Palettes are local to this browser origin, with JSON import/export for transfer."
+  ],
+  "interventions": []
+}
