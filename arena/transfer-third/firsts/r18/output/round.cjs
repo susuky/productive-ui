@@ -1,0 +1,161 @@
+const fs=require('node:fs')
+const assert=require('node:assert/strict')
+const destination='output/'+process.argv[2]
+fs.mkdirSync(destination,{recursive:true})
+const orig=JSON.parse(fs.readFileSync('input/samples/bookmobile.json'))
+const east=['branches',0,'stops',0,'books',0,'copies']
+const west=['branches',1,'stops',1,'books',1,'copies']
+const get=(doc,path)=>path.reduce((obj,key)=>obj[key],doc)
+const eastNote='東區週三還書 📚'
+const westNote='西區增加兩本。\n活動中心 16:30'
+const mobileNote='西區已點收 8 本。\n明早還車。'
+const errors=[]
+let active
+const run=require('./run.cjs')
+async function capture(page,name){
+  await page.waitForTimeout(160)
+  await page.screenshot({path:destination+'/'+name+'.png'})
+}
+async function mode(page,mode){
+ await page.locator('button.jsoneditor-modes').click()
+ await page.locator('.jsoneditor-type-modes').filter({hasText:mode}).click()
+ await page.waitForSelector('.jsoneditor-mode-'+mode.toLowerCase())
+}
+async function check(page,path,value,note){
+ await page.waitForTimeout(140)
+ const s=await page.evaluate(()=>{const r=document.querySelector('.current-row'), info=document.querySelector('#info'), bounds=document.querySelector('div.jsoneditor-tree').getBoundingClientRect(), row=r?.getBoundingClientRect(), input=document.querySelector('#note');return {path:r?.node.getPath(),value:r?.node.getValue(),label:info.innerText,note:input.value,rowVisible:row&&row.top>=bounds.top-1&&row.bottom<=bounds.bottom+1,shown:input.getBoundingClientRect().bottom<=innerHeight&&input.getBoundingClientRect().top>=0,overflow:document.documentElement.scrollWidth-innerWidth}})
+ console.log('selection',s)
+ assert.deepEqual(s.path,path)
+ assert.equal(s.value,value)
+ assert.equal(s.note,note)
+ assert.ok(s.rowVisible&&s.shown)
+ assert.equal(s.overflow,0)
+}
+async function save(page, id, filename){
+ const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#'+id).click()])
+ console.log('download',download.suggestedFilename())
+ const file=destination+'/'+filename
+ await download.saveAs(file)
+ return JSON.parse(fs.readFileSync(file,'utf8'))
+}
+async function choose(page,id,file){
+ const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#'+id).click()])
+ await chooser.setFiles(file)
+ await page.waitForTimeout(180)
+}
+async function test(open,browser,url){
+ const visited=[]
+ const visit=async (...args)=>{
+   const p=await open(...args); active=p
+   p.on('pageerror',e=>errors.push(e.message))
+   p.on('request',r=>{if(!r.url().startsWith(url)&&!r.url().startsWith('blob:'))visited.push(r.url())})
+   return p
+ }
+ const p=await visit()
+ await check(p,east,3,'')
+ await p.locator('.jsoneditor-field').filter({hasText:'copies'}).first().click()
+ await p.locator('#toggle').click()
+ await p.locator('#note').fill('東區盤點中')
+ await p.locator('#note').fill(eastNote)
+ const last=p.locator('.jsoneditor-number').nth(5)
+ await last.click()
+ await p.locator('#toggle').click()
+ await p.locator('#note').fill(westNote)
+ await check(p,west,2,westNote)
+ assert.equal(await p.locator('.bookmark').count(),2)
+ await last.fill('7')
+ await p.locator('#filename').click()
+ await p.waitForTimeout(500)
+ await p.locator('button.jsoneditor-undo').click()
+ await check(p,west,2,westNote)
+ await p.locator('button.jsoneditor-redo').click()
+ await check(p,west,7,westNote)
+ await p.locator('button.jsoneditor-collapse-all').click()
+ await p.locator('.bookmark').first().click()
+ await check(p,east,3,eastNote)
+ await p.locator('.bookmark').last().click()
+ await check(p,west,7,westNote)
+ await capture(p,'desktop')
+ const search=p.locator('.jsoneditor-search input')
+ await search.fill('海邊的信')
+ await p.waitForTimeout(420)
+ console.log('search',await p.locator('.jsoneditor-results').textContent())
+ assert.ok((await p.locator('.jsoneditor-results').textContent()).includes('2'))
+ await search.press('Enter')
+ await search.fill('')
+ await p.waitForTimeout(430)
+ await p.locator('.bookmark').last().click()
+ await check(p,west,7,westNote)
+ await mode(p,'Code')
+ await p.locator('.ace_content').first().click()
+ await p.keyboard.press('Control+a')
+ orig.branches[1].stops[1].books[1].copies=7
+ orig.onDuty='珮雯、明宏'
+ await p.keyboard.insertText(JSON.stringify(orig,null,2))
+ await p.waitForTimeout(220)
+ await capture(p,'code')
+ assert.deepEqual(await save(p,'download','desktop.json'),orig)
+ const work=await save(p,'export','desktop.work.json')
+ assert.deepEqual(work.document,orig)
+ assert.equal(work.bookmarks.length,2)
+ assert.deepEqual(work.selectedPath,west)
+ assert.equal(work.bookmarks[1].note,westNote)
+ console.log('desktop Code → raw JSON and work export verified')
+ await p.reload()
+ await check(p,west,7,westNote)
+ const m=await visit(320,568,true)
+ await m.locator('[aria-controls="work-menu"]').tap()
+ await choose(m,'import',destination+'/desktop.work.json')
+ await check(m,west,7,westNote)
+ await capture(m,'mobile-import')
+ await m.locator('#show-list').tap()
+ await capture(m,'mobile-list')
+ await m.locator('.bookmark').first().tap()
+ await check(m,east,3,eastNote)
+ await m.locator('#show-list').tap()
+ await m.locator('.bookmark').last().tap()
+ await check(m,west,7,westNote)
+ await m.locator('.current-row .jsoneditor-number').tap()
+ await m.locator('.current-row .jsoneditor-number').fill('8')
+ await m.locator('#note').tap()
+ await m.locator('#note').fill(mobileNote)
+ await m.waitForTimeout(250)
+ await m.locator('#filename').tap()
+ await check(m,west,8,mobileNote)
+ await m.setViewportSize({width:320,height:360})
+ await m.locator('#note').tap()
+ await capture(m,'mobile-short')
+ await m.setViewportSize({width:320,height:568})
+ await m.locator('[aria-controls="work-menu"]').tap()
+ const returnFile=await save(m,'export','mobile.work.json')
+ assert.equal(get(returnFile.document,west),8)
+ assert.equal(returnFile.bookmarks[1].note,mobileNote)
+ assert.deepEqual(returnFile.selectedPath,west)
+ await m.reload()
+ await check(m,west,8,mobileNote)
+ const r=await visit(1440,900)
+ await choose(r,'import',destination+'/mobile.work.json')
+ await check(r,west,8,mobileNote)
+ await capture(r,'return')
+ await r.locator('#toggle').click()
+ assert.equal(await r.locator('.bookmark').count(),1)
+ assert.equal(await r.locator('#note').inputValue(),'')
+ await r.locator('#restore').click()
+ await check(r,west,8,mobileNote)
+ await r.locator('#toggle').click()
+ await r.locator('#dismiss').click()
+ const result=await save(r,'export','final.work.json')
+ assert.deepEqual(result.selectedPath,west)
+ assert.deepEqual(result.bookmarks,[{path:east,note:eastNote}])
+ orig.branches[1].stops[1].books[1].copies=8
+ assert.deepEqual(await save(r,'download','final.json'),orig)
+ await choose(r,'import',destination+'/final.json')
+ assert.ok(await r.locator('#message').isVisible())
+ await check(r,west,8,'')
+ assert.deepEqual(errors,[])
+ assert.deepEqual(visited,[])
+ console.log('PASS: cross-device, removal, restore, invalid import, offline, page errors',errors)
+}
+run(async (...args)=>{
+ try{await test(...args)}catch(e){await capture(active,'failure');throw e}
+})

@@ -1,0 +1,79 @@
+{
+  "startedAt": "2026-12-13T04:42:32Z",
+  "endedAt": "2026-12-13T04:57:04Z",
+  "observedWorkingSeconds": 871.294,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    {
+      "check": "原版與成品的桌機、手機截圖",
+      "outcome": "保留原始 Tree、Code 和本機 JSONEditor 10.4.3。第一次自查發現筆記提示色對比 4.31:1，調深後再測 1440×900、390×844 無對比提示、橫向溢出、主控台錯誤或破圖。依獨立作業要求自行走查，未派獨立評審。",
+      "evidence": [
+        "output/baseline.png",
+        "output/baseline-mobile.png",
+        "output/check1.log",
+        "output/check2.log",
+        "output/check2/page-1440x900.png",
+        "output/check2/page-390x844.png"
+      ]
+    },
+    {
+      "check": "桌機 Tree 與 Code 編輯、搜尋、復原、重做及書籤定位",
+      "outcome": "通過。東西兩區同名站點和同名書的 copies 分別存筆記，全部收合後可由清單直接展開原列。Tree 從 2 改為 7，復原至 2，重做至 7。Code 更新 onDuty。實際下載的純 JSON 與預期文件逐欄相符，含字串、布林、數字、陣列、null 與 Unicode。",
+      "evidence": [
+        "output/round2.log",
+        "output/round2/desktop.png",
+        "output/round2/code.png",
+        "output/round2/desktop.json",
+        "output/round2/desktop.work.json"
+      ]
+    },
+    {
+      "check": "桌機 → 320×568 觸控手機 → 新桌機環境",
+      "outcome": "通過。以 HTTP 子目錄提供成品，在不同瀏覽器環境用實際下載的工作檔匯入。手機首屏同時顯示西區、活動中心、海邊的信、copies、7、完整路徑和多行筆記。觸控切換兩個書籤，改成 8 並更新筆記，重整後保留，在新桌機匯入仍定位西區。移除、復原、再次移除、匯出與拒絕錯誤工作檔均通過。瀏覽器及測試伺服器隨各測試關閉。",
+      "evidence": [
+        "output/round.cjs",
+        "output/round2/mobile-import.png",
+        "output/round2/mobile-list.png",
+        "output/round2/mobile.work.json",
+        "output/round2/return.png",
+        "output/round2/final.json",
+        "output/round2/final.work.json"
+      ]
+    },
+    {
+      "check": "手機純 JSON 進出及未加入書籤的最後選取欄位",
+      "outcome": "通過。工作檔匯入和重新整理都保留未加書籤的西區欄位，手機純 JSON 下載與桌機文件一致。載入自有 JSON 後可為字串 03 加筆記並讀回。",
+      "evidence": [
+        "output/plain.log",
+        "output/from-mobile.json",
+        "output/mobile-string.png"
+      ]
+    },
+    {
+      "check": "根值、特殊鍵名和格式錯誤復原",
+      "outcome": "首次測試根值 false 重整變為空物件，改以 JSONEditor.set 還原。第二次測試的 Code 輸入殘留額外右括號，改以完整無效字串測試，再確認修復後內容。最終通過 false、null、0、字串 03、陣列與空物件六種根值、數字字串鍵、含點與括號鍵名、錯誤 Code 阻擋匯出、修復後點書籤切回 Tree。",
+      "evidence": [
+        "output/custom1.log",
+        "output/custom1/failed.png",
+        "output/custom2.log",
+        "output/custom2/failed.png",
+        "output/custom4.log",
+        "output/custom4/invalid.png",
+        "output/custom4/restore.png"
+      ]
+    },
+    {
+      "check": "手機搜尋與短視窗筆記",
+      "outcome": "原版搜尋移動後曾保留舊欄位，已讓側欄跟隨搜尋結果。手機連續搜尋、Enter、下一筆三次路徑一致。另以 360×340 短視窗聚焦長筆記並檢視截圖。",
+      "evidence": [
+        "output/search.log",
+        "output/search-result.png",
+        "output/short-final.png"
+      ]
+    }
+  ],
+  "interventions": []
+}
