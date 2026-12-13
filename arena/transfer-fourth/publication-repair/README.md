@@ -13,3 +13,7 @@
 Pages 既有十項檢查通過。Arena 改名後的第一輪測試仍定位 Open candidate，首次失敗保存在 focused-first.log；同步既有測試的連結名稱後，Arena 10/10 通過，見 arena-fixed.log。沒有改評分或降低預期行為。scripts/check.py exit 0；歷史封存上游的非使用入口警告照原規則保留。
 
 實際建置 818631047 bytes，低於平台 1 GB 上限。[建置結果](build-summary.json)與[執行條件](build-run.json)保留。正式部署與新的獨立操作審查接續記錄於本目錄。
+
+## 實際正式部署
+
+修訂已由 7572d72432dc1cda9e05fbb95a4cfc380d35953e 發布，GitHub Actions 49114084032 的 build、deploy 均成功。五個實際 HTTP 核對確認新研究說明、入口、r12 metadata 與修正版 HTML／JavaScript，見 [正式部署](deployment.json)。新的獨立操作複驗接續保存。
