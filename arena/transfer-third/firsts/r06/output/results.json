@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "Inherited the original app’s localStorage and exported all 14 rooms, filters, selectedId and undo unchanged",
+    "Imported undo targeted 3F 303 rather than the selected lounge",
+    "320×568 handoff kept both lines, all controls and the selected room in view; next and previous wrapped within 3F",
+    "Saved Unicode, spaces and line breaks, reloaded, saved again without losing undo or changing the hidden 2F lounge",
+    "New export → original import and undo → original export → new import and export matched exactly",
+    "Combined floor and status persisted; saving out of filter kept the selected room open through export/import and allowed next and undo",
+    "Empty result retained an edited room until filter change, then stored null selection; clearing filters restored 14 rooms",
+    "Mobile tap selected the other lounge, draft cancel and save-and-continue worked, then undo returned to the correct floor",
+    "Invalid JSON reported an error, left the register unchanged and allowed a successful retry",
+    "Resized to 320×342 during note focus; note and save control were tappable and the edit persisted",
+    "Custom register with four floors, duplicated 0007, arbitrary IDs, CRLF and hidden rooms round-tripped; only the chosen ID changed",
+    "Cancelling a filter switch preserved the draft, discarding it kept the saved record and prior undo",
+    "Save-and-export included the current draft and updated undo in both downloaded JSON and local storage",
+    "At 320×480, choosing the final room from the scrolled list brought its note and controls back into view",
+    "Room changes and wrap kept the document still and the selected tile visible on 320, 360, 375 and 390 px phones",
+    "Desktop 1280×720 displayed all rooms and editor; selection, saved status, note, reload and undo passed",
+    "Filtering by status retained full-floor completion counts on desktop and mobile",
+    "Offline local file loaded without network; navigation to room 202 passed",
+    "No external requests or page exceptions; tested under a nested HTTP path"
+  ],
+  "errors": []
+}

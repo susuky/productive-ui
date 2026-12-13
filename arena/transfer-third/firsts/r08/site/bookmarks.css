@@ -1,0 +1,313 @@
+:root {
+  --ink: #142536;
+  --muted: #53677d;
+  --blue: #145ecc;
+  --sky: #e4efff;
+  --tint: #f3f7fe;
+  --line: #d8e2ef;
+  --pad: clamp(18px, 1.65vw, 28px);
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+body,header,header *,main,aside,aside *,dialog,dialog *,#notice,#notice *,#error,#error * { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 15px/1.45 system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: var(--ink);
+  background: white;
+}
+.symbols { position: absolute; width: 0; height: 0 }
+:where(header,aside,dialog,#notice,#error) svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:where(header,aside,dialog,#notice,#error) button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 12px;
+  min-height: 38px;
+  color: inherit;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .13s, color .13s;
+}
+:where(header,aside,dialog,#notice,#error) button:focus-visible,
+textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+:is(header,aside,dialog,#error) button:hover { color: var(--blue); background: var(--sky) }
+:is(header,aside,dialog) button.primary { background: var(--blue); color: white }
+:is(header,aside,dialog) button.primary:hover { background: #054bad }
+aside button:disabled { opacity: .58; cursor: default }
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; color: var(--blue) }
+.brand svg { width: 26px; height: 26px; stroke-width: 1.7 }
+#filename { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 17px }
+#file-actions { display: flex; align-items: center; gap: 5px }
+.divider { height: 22px; width: 1px; margin: 0 5px; background: var(--line) }
+#show-list, #show-files { display: none }
+#error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffefec;
+  color: #962d16;
+  padding: 2px 12px;
+  font-size: 14px;
+}
+#message { flex: 1; overflow-wrap: anywhere; max-height: 15vh; overflow: auto }
+main { display: grid; grid-template-columns: minmax(0,1fr) clamp(352px,30vw,440px); grid-template-rows: minmax(0,1fr); flex: 1; min-height: 0 }
+#editor { min-height: 0; min-width: 0 }
+
+#editor .jsoneditor { border: 0; box-sizing: border-box }
+#editor .jsoneditor > .jsoneditor-menu { box-sizing: border-box; background-color: #286edb; border-color: #286edb }
+#editor .jsoneditor-menu button { opacity: 1 }
+#editor .jsoneditor-menu button:disabled { opacity: .42 }
+#editor .jsoneditor-search .jsoneditor-frame { border-radius: 4px }
+#editor .jsoneditor-search input { color: var(--ink); font-size: 14px }
+#editor .jsoneditor-navigation-bar { background: #f6f8fc; border-color: var(--line); color: var(--muted) }
+#editor .jsoneditor-tree-inner { padding-top: 5px }
+#editor table.jsoneditor-values { margin-left: calc(var(--level, 0) * 22px) !important }
+#editor .jsoneditor-tree-inner tr > td { vertical-align: middle }
+#editor .jsoneditor-tree-inner > table > tbody > tr:not(:empty) { height: 30px }
+#editor .jsoneditor-tree-inner > table > tbody > tr:hover { background-color: #f5f9ff }
+#editor .jsoneditor-tree-inner tr[data-current] { background-color: var(--sky) !important; box-shadow: inset 3px 0 var(--blue) }
+#editor .jsoneditor-tree-inner tr[data-saved] > td:nth-child(2) { position: relative }
+#editor .jsoneditor-tree-inner tr[data-saved] > td:nth-child(2)::after {
+  content: "";
+  background: var(--blue);
+  position: absolute;
+  pointer-events: none;
+  right: -3px;
+  top: 50%;
+  margin-top: -6px;
+  width: 9px;
+  height: 12px;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);
+}
+#editor .jsoneditor-tree-inner :is(.jsoneditor-field,.jsoneditor-value,.jsoneditor-readonly) { font: 14px/1.4 var(--mono); color: var(--ink) }
+#editor .jsoneditor-tree-inner :is(.jsoneditor-array,.jsoneditor-object,.jsoneditor-readonly) { color: var(--muted) }
+#editor .jsoneditor-tree-inner .jsoneditor-string, [data-type=string] { color: #087248 }
+#editor .jsoneditor-tree-inner .jsoneditor-number, [data-type=number] { color: #b33214 }
+#editor .jsoneditor-tree-inner :is(.jsoneditor-null,.jsoneditor-boolean), [data-type=null], [data-type=boolean] { color: #6541ad }
+#editor .jsoneditor-tree-inner .jsoneditor-field { word-break: normal; overflow-wrap: anywhere }
+#editor .jsoneditor-tree-inner tr[data-current] .jsoneditor-field { font-weight: 700 }
+aside, #list-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0 }
+aside { border-left: 1px solid var(--line) }
+#current {
+  flex: none;
+  max-height: 65%;
+  overflow: auto;
+  padding: var(--pad);
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+}
+.selection-line { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap }
+#locate-field {
+  flex: 0 1 auto;
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  gap: 6px;
+  white-space: normal;
+  text-align: left;
+}
+#locate-field svg { color: var(--blue) }
+code { font-family: var(--mono); overflow-wrap: anywhere }
+#field-name, #field-value { font-size: 18px; line-height: 1.35; font-weight: 700 }
+#field-value { max-width: 100%; overflow: auto; max-height: 3.2em; white-space: pre-wrap }
+#toggle { margin-left: auto; padding: 0 11px; min-height: 36px; gap: 5px }
+#toggle[aria-pressed=true] { color: var(--blue); background: #deebff }
+#toggle[aria-pressed=true] svg { fill: currentColor }
+#toggle[aria-pressed=true]:hover { color: #9e2e19; background: #ffe9e2 }
+#context { margin: 13px 0 4px; font-weight: 600; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere }
+#context:empty { margin-top: 8px }
+#path, .saved-path {
+  display: block;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+#memo { margin-top: 17px }
+#memo label { font-size: 14px; font-weight: 600 }
+#edited { font-size: 13px; color: var(--muted); margin-left: 6px }
+#note {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  background-color: white;
+  border: 1px solid #bdcde3;
+  border-radius: 7px;
+  padding: 10px 12px;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  max-height: 32vh;
+  min-height: 64px;
+}
+#note::placeholder { color: #63778c }
+#list-slot, #list-pane { min-height: 0; display: flex; flex-direction: column; flex: 1 }
+.list-heading { display: flex; align-items: center; padding: 18px var(--pad) 12px }
+h2 { display: flex; align-items: center; margin: 0; gap: 7px; font-size: 16px }
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7eef8;
+  color: #405a7c;
+  padding: 1px 7px;
+  min-width: 22px;
+  border-radius: 15px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#empty { color: var(--muted); margin: 2px var(--pad) 18px; font-size: 14px }
+#bookmarks { overflow: auto; overscroll-behavior: contain }
+#bookmarks .saved {
+  width: 100%;
+  display: block;
+  white-space: normal;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 14px var(--pad);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+#bookmarks .saved[aria-current=true] { background: var(--sky); box-shadow: inset 3px 0 var(--blue) }
+#bookmarks .saved:focus-visible { outline-offset: -3px }
+.saved-field { display: flex; gap: 8px; align-items: baseline; font-weight: 700; font-size: 16px }
+.saved-field code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+.saved-field code:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.saved-context { display: block; font-size: 15px; font-weight: 600; margin: 4px 0 2px }
+.saved-note { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 6px }
+#notice {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  background: var(--ink);
+  color: white;
+  padding: 4px 6px 4px 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 8px;
+  z-index: 20;
+  box-shadow: 0 4px 18px #14253622;
+}
+#notice button { color: #b8d8ff }
+#notice button:hover { background: #38516a }
+#sheet {
+  padding: 0 0 env(safe-area-inset-bottom);
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  margin: auto auto 0;
+  width: min(100%,520px);
+  max-width: none;
+  max-height: 86dvh;
+  color: var(--ink);
+  overflow: hidden;
+}
+#sheet::backdrop { background: #12284160 }
+.sheet-heading { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px 7px 18px; border-bottom: 1px solid var(--line) }
+#sheet-body { max-height: calc(86dvh - 68px); overflow: auto }
+#sheet-body .list-heading { display: none }
+#sheet-body #empty { padding: 16px 0 }
+#sheet-body #file-actions { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 12px }
+#sheet-body #file-actions button { justify-content: flex-start; gap: 12px; min-height: 46px; font-size: 16px }
+#sheet-body .divider { height: 1px; width: auto; margin: 5px }
+@media (max-width: 900px) {
+  #file-slot { display: none }
+  #show-files { display: inline-flex }
+  main { grid-template-columns: minmax(0,1fr) 330px }
+}
+@media (max-width: 780px) {
+  :root { --pad: 14px }
+  main { display: flex; flex-direction: column }
+  header { gap: 7px; padding: 5px 10px }
+  #filename { font-size: 15px }
+  .brand svg { width: 22px; height: 22px }
+  #show-list { display: inline-flex }
+  header :is(#show-list,#show-files) { padding: 0 8px; min-height: 40px; gap: 4px }
+  #editor { flex: 1 }
+  #list-slot { display: none }
+  aside { flex: none; max-height: 56%; border: 0; border-top: 1px solid #bbd0ec }
+  #current { padding: 9px var(--pad) calc(10px + env(safe-area-inset-bottom)); flex: auto; max-height: none; border: 0 }
+  #context { margin: 4px 0 1px; font-size: 15px }
+  #context:empty { margin: 0 }
+  #field-name, #field-value { font-size: 17px }
+  #field-value { max-height: 2.8em }
+  #locate-field, #toggle { min-height: 40px }
+  #path { font-size: 12.5px; line-height: 1.35 }
+  #memo { margin-top: 8px }
+  #memo label, #edited { display: none }
+  #note { padding: 7px 10px; margin: 0; height: clamp(68px,13dvh,112px); font-size: 16px; resize: none }
+  #notice { bottom: auto; top: 55px; left: 8px }
+  #editor table.jsoneditor-values { margin-left: calc(var(--level, 0) * 12px) !important }
+  #editor .jsoneditor-tree-inner > table > tbody > tr:not(:empty) { height: 34px }
+  #editor .jsoneditor-tree-inner button.jsoneditor-button { min-height: 28px }
+  #editor .jsoneditor-tree-inner :is(.jsoneditor-field,.jsoneditor-value,.jsoneditor-readonly) { font-size: 15px }
+}
+@media (max-width: 575px), (min-width: 781px) and (max-width: 905px) {
+  #editor .jsoneditor-mode-tree > .jsoneditor-menu { height: 68px }
+  #editor .jsoneditor-search { top: 36px }
+  #editor .jsoneditor-mode-tree > .jsoneditor-outer.has-main-menu-bar.has-nav-bar { margin-top: -94px; padding-top: 94px }
+  #editor .jsoneditor-search input { font-size: 16px }
+  #editor .jsoneditor-search { left: 5px; display: flex; align-items: center; justify-content: flex-end }
+  #editor .jsoneditor-search .jsoneditor-frame { display: flex; flex: 1; align-items: center; max-width: 100% }
+  #editor .jsoneditor-search .jsoneditor-results { white-space: nowrap }
+  #editor .jsoneditor-search input { flex: 1; min-width: 0 }
+}
+@media (max-width: 440px) {
+  #editor .jsoneditor-menu a.jsoneditor-poweredBy { display: none }
+  #editor table.jsoneditor-values { margin-left: calc(min(var(--level, 0),9) * 10px) !important }
+  #show-list svg { display: none }
+}
+@media (max-width: 359px) {
+  .brand { display: none }
+  header { padding-inline: 6px; gap: 4px }
+  #field-name, #field-value { font-size: 16px }
+  #toggle { padding: 0 8px }
+}
+@media (max-height: 480px) and (max-width:780px) {
+  header { padding-block: 1px }
+  #current { padding-block: 5px }
+  #note { height: 62px }
+  aside { max-height: 48% }
+  #editor .jsoneditor-mode-tree > .jsoneditor-menu { height: 36px }
+  #editor .jsoneditor-mode-tree > .jsoneditor-outer.has-main-menu-bar.has-nav-bar { margin-top: -62px; padding-top: 62px }
+  #editor .jsoneditor-search { top: 3px }
+  #editor .jsoneditor-mode-tree .jsoneditor-menu > :is(.jsoneditor-sort,.jsoneditor-transform) { display: none }
+  #editor .jsoneditor-search input { width: clamp(50px,calc(100vw - 300px),130px) }
+  #editor .jsoneditor-results { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}

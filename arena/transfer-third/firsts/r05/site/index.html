@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>書車資料 · JSONEditor</title>
+<link rel="stylesheet" href="vendor/jsoneditor/dist/jsoneditor.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/jsoneditor/dist/jsoneditor.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5.5 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16L12 16.7z"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M17.5 12v9L11 16.7 4.5 21V5a2 2 0 0 1 2-2H13m6 0v6M16 6h6"/></symbol>
+  <symbol id="remove" viewBox="0 0 24 24"><path d="M17.5 12v9L11 16.7 4.5 21V5a2 2 0 0 1 2-2H13m3 3h6"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M12 3v12m-5-7 5-5 5 5"/></symbol>
+  <symbol id="downloadIcon" viewBox="0 0 24 24"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h6l2 3h7a1 1 0 0 1 1 1v3M3 19h16l3-8H6z"/></symbol>
+  <symbol id="goto" viewBox="0 0 24 24"><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header class="appbar">
+  <svg class="logo" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <rect x="1" y="1" width="34" height="34" rx="8" fill="#16427c"/>
+    <path d="M13.5 10Q10 10 10 13v2q0 3-3 3 3 0 3 3v2q0 3 3.5 3m9-16Q26 10 26 13v2q0 3 3 3-3 0-3 3v2q0 3-3.5 3" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    <path d="M15 1h6v19l-3-2.7-3 2.7z" fill="#ffc34d"/>
+  </svg>
+  <h1 id="filename">bookmobile.json</h1>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <input type="file" id="workFile" accept=".json,application/json" hidden>
+  <button class="narrow" id="filesButton" aria-expanded="false" aria-controls="files">檔案<svg><use href="#down"/></svg></button>
+  <nav aria-label="檔案" id="files">
+    <button id="open"><svg><use href="#folder"/></svg>載入 JSON</button>
+    <button id="download"><svg><use href="#downloadIcon"/></svg>下載 JSON</button>
+    <span class="rule" aria-hidden="true"></span>
+    <button id="importWork"><svg><use href="#upload"/></svg>匯入工作檔</button>
+    <button id="exportWork" class="primary"><svg><use href="#downloadIcon"/></svg>匯出工作檔</button>
+  </nav>
+  <button id="showList" class="narrow primary" aria-haspopup="dialog"><svg><use href="#bookmark"/></svg>書籤 <span id="phoneCount">0</span></button>
+</header>
+<div class="feedback" id="feedback" hidden>
+  <span id="message" role="alert"></span>
+  <button id="undoRemoval" hidden>復原移除</button>
+  <button id="dismiss" aria-label="關閉訊息"><svg><use href="#close"/></svg></button>
+</div>
+<main>
+  <section id="editor" aria-label="JSONEditor 文件編輯器"></section>
+  <aside id="inspector" aria-label="欄位與書籤">
+    <section id="active" aria-labelledby="activeTitle">
+      <div class="actions">
+        <button id="locate" title="回到目前欄位" aria-label="回到目前欄位"><svg><use href="#goto"/></svg><span id="activeTitle">目前欄位</span></button>
+        <button id="toggleMark"><svg><use href="#add"/></svg><span>加入書籤</span></button>
+      </div>
+      <div class="details">
+        <div id="target"></div>
+        <div id="memo" hidden>
+          <label for="note">筆記</label>
+          <textarea id="note" rows="3" placeholder="寫下這個欄位的筆記…" dir="auto"></textarea>
+        </div>
+      </div>
+    </section>
+    <section id="collection" aria-labelledby="collectionTitle">
+      <div class="listHead">
+        <h2 id="collectionTitle"><svg><use href="#bookmark"/></svg>欄位書籤 <span id="count">0</span></h2>
+        <button id="closeList" class="narrow" aria-label="關閉書籤"><svg><use href="#close"/></svg></button>
+      </div>
+      <div id="entries"></div>
+      <div id="empty">
+        <svg viewBox="0 0 104 72" aria-hidden="true" fill="none">
+          <g transform="rotate(-10 51 36)"><rect x="16" y="12" width="69" height="47" rx="5" fill="#e5edf8" stroke="#8aa8d2"/></g>
+          <rect x="19" y="15" width="69" height="47" rx="5" stroke="#7596c1" fill="white"/>
+          <path d="M30 26h24M30 34h14M30 42h32M30 50h19" stroke="#9db4d4" stroke-width="3" stroke-linecap="round"/>
+          <path d="M65 13h13v24l-6.5-5-6.5 5z" fill="#f4ba42" stroke="#d59321" stroke-linejoin="round"/>
+        </svg>
+        <strong>還沒有書籤</strong>
+        <p>在 Tree 選取欄位，<br>按「加入書籤」就能寫筆記。</p>
+      </div>
+    </section>
+  </aside>
+</main>
+<dialog id="drawer" aria-labelledby="collectionTitle"></dialog>
+</body>
+</html>

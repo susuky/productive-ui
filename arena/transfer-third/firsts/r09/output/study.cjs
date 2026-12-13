@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({headless:true});try{
+const p=await b.newPage({viewport:{width:660,height:568}});
+const items=[['香菇','新鮮',120,'g'],['香菇','新鮮',6,'個'],['香菇','乾燥',9,'g'],['白胡椒粉','',0.375,'g'],['豆腐','嫩豆腐',210,'g'],['青蔥','',24,'g'],['雞蛋','',5.5,'個']];
+const recipes=['香菇雞肉炊飯','鮮菇煎蛋','香菇豆腐蛋花湯','蔥花蛋拌飯'];
+await p.setContent(`<!doctype html><meta charset="utf-8"><html lang="zh-Hant"><style>*{box-sizing:border-box}body{background:#c2bdaf;margin:0;display:flex;gap:20px;color:#203c34;font:15px 'Noto Sans CJK TC'}
+main{width:320px;background:#f8f4e9;padding:14px;min-height:568px}header,h2,section,li,footer{display:flex;justify-content:space-between;align-items:center}
+header{font:bold 22px 'Noto Serif CJK TC';padding-bottom:16px}b{font:bold 14px 'Noto Sans CJK TC'}h2{font:700 21px 'Noto Serif CJK TC';margin:0 0 8px}section{padding:12px 2px;border-top:1px solid #ddd6c6}article{background:#fffefa;padding:14px;box-shadow:0 3px 6px #0001;border-top:3px solid #294539}li{border-top:1px dashed #d7d5c9;padding:9px 0}li:before{content:'';border:1.5px solid #84908c;border-radius:4px;width:16px;height:16px;margin-right:8px}li div{flex:1}small,b{color:#9b3921}strong{font:bold 18px Arial}em{font:14px Arial;display:inline-block;width:24px;text-align:right}
+.focus{background:#123f36;color:white;margin:0 -2px;padding:13px 6px;border-radius:6px}.b .focus{display:block;margin:0;padding:15px 14px 18px}.b h1{font:bold 25px 'Noto Serif CJK TC';margin:4px 0 12px}.b footer{font-size:17px}.b article{margin-top:12px}.b li{padding:11px 0}.b i{font-style:normal;color:#f9e7a0}.a article{margin-top:8px}</style>`+['a','b'].map(c=>`<main class="${c}"><header>◉ 週末備餐 <b>開啟　另存</b></header>${c==='a'?`<h2>這次備餐 <b>＋ 選菜</b></h2>`+recipes.map((r,i)=>`<section class="${i===2?'focus':''}">${r} <span>−　${[3,2,3,1][i]} 份　＋</span></section>`).join(''):`<section class="focus"><footer><i>這次備餐 4 道⌄</i>＋ 選菜</footer><h1>香菇豆腐蛋花湯</h1><footer><span>−　3 份　＋</span><span>原配方　×</span></footer></section>`}<article><h2>購物清單 <b>↓ 下載 CSV</b></h2>${items.map(([n,v,q,u])=>`<li><div>${n} <small>${v}</small></div><strong>${q}</strong><em>${u}</em></li>`).join('')}</article></main>`).join(''));
+await p.screenshot({path:'output/study.png'})
+}finally{await b.close()}})()

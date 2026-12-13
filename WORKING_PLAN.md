@@ -3,6 +3,8 @@
 
 2026-12-12 · Asia/Taipei。依使用者本輪完整 Working Plan 執行。本文件為唯一共同計畫；所有本輪可執行收斂條件達成前，持續實作、獨立審查及修正。
 
+目前驗收結果與未完成項目見[共同驗收進度](research/publication/joint-release/status.md)。
+
 ## 1. 任務、基線與目標
 
 | 專案 | 工作區 | 原任務 |
