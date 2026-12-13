@@ -1,0 +1,67 @@
+Open, Browser Save, Reading, Night, Spell, actual .md and .html true
+Empty name rejected, repeated names with distinct IDs and independent text true
+Both directions of diff reconstruct text exactly, arrows switch version, draft unchanged [["removed","# Approved 港口 release"],["added","# Release announcement 改寫 📣"],["same",""],["removed","Friday, 18:00"],["added","Saturday, 18:00"],["same",""],["same","## What changes"],["same","- The board opens at 17:30."],["removed","- Volunteers meet by the west door."],["added","- Volunteers meet by the north door."],["same",""],["same","## Notes"],["removed","Bring a printed list.  "],["removed","Keep the previous handoff."],["added","Bring a printed list."],["added","Keep the revised handoff."],["same",""],["same","```text"],["same","## Notes"],["same","This line is an example, not another section."],["same","```"],["same",""],["same","## Notes"],["same","Please keep both groups separate.[^1]"],["same",""],["same","[^1]: Contact Mei for the final headcount."],["added",""],["added",""],["added","修訂  "],["same",""]]
+Restore each version, one native Undo, Redo, match, Escape, keyboard reopen true
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '# New Document'
+- '# North Quay release\n' +
+-   '\n' +
+-   'Friday, 18:00\n' +
+-   '\n' +
+-   '## What changes\n' +
+-   '- The board opens at 17:30.\n' +
+-   '- Volunteers meet by the west door.\n' +
+-   '\n' +
+-   '## Notes\n' +
+-   'Bring a printed list.  \n' +
+-   'Keep the previous handoff.\n' +
+-   '\n' +
+-   '```text\n' +
+-   '## Notes\n' +
+-   'This line is an example, not another section.\n' +
+-   '```\n' +
+-   '\n' +
+-   '## Notes\n' +
+-   'Please keep both groups separate.[^1]\n' +
+-   '\n' +
+-   '[^1]: Contact Mei for the final headcount.\n'
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mature-extension/runs/u07/output/journey.cjs:123:9
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9)
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/mature-extension/runs/u07/output/browser.cjs:34:4) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '# New Document',
+  expected: '# North Quay release\n' +
+    '\n' +
+    'Friday, 18:00\n' +
+    '\n' +
+    '## What changes\n' +
+    '- The board opens at 17:30.\n' +
+    '- Volunteers meet by the west door.\n' +
+    '\n' +
+    '## Notes\n' +
+    'Bring a printed list.  \n' +
+    'Keep the previous handoff.\n' +
+    '\n' +
+    '```text\n' +
+    '## Notes\n' +
+    'This line is an example, not another section.\n' +
+    '```\n' +
+    '\n' +
+    '## Notes\n' +
+    'Please keep both groups separate.[^1]\n' +
+    '\n' +
+    '[^1]: Contact Mei for the final headcount.\n',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0
