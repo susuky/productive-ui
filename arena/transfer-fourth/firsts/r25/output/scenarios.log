@@ -1,0 +1,13 @@
+PASS Original session upgrades without changing storage. Afternoon view, C111 selection and C112 undo restored.
+PASS Undo restores C112 only, persists on reload and keeps C111 selected.
+PASS Case-insensitive search by name, organization and ticket. Empty results recover via reset.
+PASS Duplicate-name edit saves notes and status together. Filter hides row. Reload, select another guest, undo restores both fields by ID.
+PASS One-tap check-in retains notes and supports undo. Unsaved edit dialog resumes draft. Unchanged save keeps prior undo.
+PASS Whole-work JSON exports all 14 and exact state. Visible CSV is one row with UTF-8, quoted commas, quotes and line breaks.
+PASS Fresh mobile browser imports new JSON and restores all filters, notes, selection and usable undo.
+PASS Original app imports new JSON, renders selected C111 and successfully undoes notes.
+PASS Bad JSON and wrong structure preserve current work. Cancel sample and replacement, retry the same file, and confirm importing evening.json.
+PASS Completed row opens details, manual uncheck removes the row from completed view, undo restores it with notes.
+PASS Desktop draft survives filter and canceled navigation. Saving and undoing a hidden attendee preserve the current selection.
+PASS Simulated storage write failure reports an error and keeps the previous data after reload.
+PASS No page exceptions, console errors or external network requests.
