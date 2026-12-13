@@ -1,0 +1,156 @@
+
+#records {min-height:0;min-width:0;display:flex;flex-direction:column;border-left:1px solid #cdd9d4;background:white}
+#head {padding:19px 20px 16px;border-bottom:1px solid var(--line)}
+.row {justify-content:space-between;gap:8px;flex-wrap:wrap}
+#progress {margin-top:14px;font-size:.86rem;color:var(--text)}
+#completed {font-weight:600;color:var(--accent)}
+progress {display:block;appearance:none;width:100%;height:6px;border:0;background:#e6ece8;border-radius:12px;margin-top:8px}
+progress::-webkit-progress-bar {background:#e6ece8;border-radius:12px}
+progress::-webkit-progress-value {background:var(--bright);border-radius:12px}
+progress::-moz-progress-bar {background:var(--bright);border-radius:12px}
+#empty,#list {flex:1;min-height:0;margin:0;overflow:auto;overscroll-behavior:contain}
+#empty {padding:22px 16px;display:flex;align-items:center;flex-direction:column;text-align:center}
+#empty:before,#empty:after {content:"";flex:1 1 0}
+#empty:after {flex:1.8}
+#empty .paper {width:min(158px,45%);flex:none;margin-bottom:18px}
+#empty p {font-size:.9rem;color:var(--text);margin:7px 0 14px}
+#empty button {font-size:.9rem;min-height:44px;flex:none}
+#empty [data-icon=next] svg {width:15px}
+#list {padding:0;list-style:none}
+.record {position:relative;border-bottom:1px solid var(--line);padding:5px 12px;scroll-margin:6px}
+.record.selected {background:#edf6f3;box-shadow:inset 4px 0 var(--accent)}
+.recordLine {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:3px}
+.inspect {width:100%;justify-content:flex-start;text-align:left;gap:12px;padding:10px 6px}
+.inspect:hover {background:#1e584709}
+.inspect .meta {overflow:hidden;flex:1}
+.meta .name,.meta small,.preview {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.meta .name {font-size:1.02rem;font-weight:670;line-height:1.5}
+.meta small,.preview {font-size:.82rem;color:var(--text);font-weight:450;margin-top:3px;line-height:1.5}
+.meta small {white-space:normal;overflow-wrap:anywhere}
+.selected .name,.fullNote {white-space:pre-wrap;overflow-wrap:anywhere}
+.toggle {min-width:44px;min-height:44px;padding:4px;font-size:.76rem;color:var(--text);display:flex;flex-direction:column;gap:3px}
+.toggle .box {border:1.5px solid #718b81;width:22px;height:22px;border-radius:7px;display:grid;place-items:center}
+.done .toggle {color:var(--accent)}
+.done .box {background:var(--accent);color:white;border-color:var(--accent)}
+.detail {padding:0 6px 4px 48px}
+.fullNote {font-size:.925rem;line-height:1.6;padding-bottom:7px}
+.detail .actions {display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin-left:-8px}
+.actions button {color:var(--accent);font-size:.86rem;padding:6px 8px;min-height:40px}
+.actions button:hover {background:#cfe9df}
+.actions .delete {margin-left:auto;color:#8e402a}
+.actions .delete:hover {background:#fbece3}
+.actions .icon {width:16px;height:16px}
+#trash {padding:8px 14px 8px 18px;background:#203b3b;color:white;display:flex;gap:8px;align-items:center;font-size:.87rem}
+#deleted {flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#undo {color:#a9f2d8;padding:8px;flex-shrink:0}
+#undo:hover {background:#ffffff12}
+dialog {
+  border:none;border-radius:18px;margin:auto;padding:0;box-shadow:0 14px 70px #132e2e33;
+  color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 30px);max-width:none;
+}
+dialog::backdrop {background:#10292666}
+#pointForm {display:flex;flex-direction:column;max-height:calc(100dvh - 30px)}
+.dialogBody {padding:22px;overflow:auto;overscroll-behavior:contain}
+.dialogBody .row {margin-bottom:9px}
+.dialogBody label {display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:600;margin:15px 0 6px}
+.dialogBody label.finished {cursor:pointer;margin:0;color:var(--accent);min-height:42px}
+#done {width:24px;height:24px;accent-color:var(--accent);margin:0}
+input[type=text],textarea {border-radius:8px;border:1px solid #7e958f;min-height:44px;padding:10px 12px;width:100%;background:white}
+input::placeholder,textarea::placeholder {color:#62726d}
+textarea {resize:vertical;min-height:66px;display:block;line-height:1.45}
+.xy {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.5em,100%),1fr));gap:14px}
+.xy>* {min-width:0}
+#problem:not(:empty) {font-size:.9rem;color:#9d2d14;margin-top:12px}
+[aria-invalid=true] {border-color:#b44421!important;outline-color:#b44421!important}
+footer {display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:#f9fbfa}
+footer button {flex:1;min-height:44px;max-width:13em}
+#msgBody {line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;margin-top:14px}
+@media (max-width:970px) {
+  .topbar {padding:10px 16px;gap:10px}
+  .subtitle {display:none}
+  main {grid-template-columns:minmax(0,1fr) 328px}
+}
+@media (max-width:760px) {
+  .brand {gap:8px}
+  .brand svg {width:34px;height:34px}
+  h1 {font-size:1.1rem}
+  .wide {display:none}
+  .files {gap:6px}
+  main {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(max(182px,11.5em),52%) minmax(max(202px,13em),1fr);overflow-y:auto}
+  #records {border-left:none;border-top:1px solid #cdd9d4}
+  #empty {display:grid;grid-template-columns:24% minmax(0,1fr);column-gap:18px;align-content:center;text-align:left;padding:14px 20px;justify-items:start}
+  #empty:before,#empty:after {display:none}
+  #empty svg.paper {grid-row:1/4;width:100%;margin:0}
+  #empty p {margin:3px 0}
+  #empty button {padding:6px 0}
+  #head {padding:10px 16px}
+  #head h2 {font-size:1.1rem}
+  #progress {display:flex;align-items:center;gap:12px;margin-top:6px;font-size:.81rem}
+  #progress progress {flex:1;width:40px;margin:0}
+  #map .leaflet-control-layers {padding:3px;margin:10px}
+  #home {top:10px;right:10px;min-height:44px}
+  #map .leaflet-bar {margin:62px 10px 0 0}
+  #location,#pick {left:8px;max-width:calc(100% - 16px)}
+  #position {font-size:.78rem;padding:0 4px}
+  #location button {padding:6px 9px}
+  #add,.actions button,.files button {min-height:44px}
+  .record {padding:3px 10px}
+  .inspect {padding:8px 6px}
+}
+@media (max-width:580px) {
+  .topbar {padding:7px 12px;gap:4px;justify-content:space-between}
+  #storage {margin:0}
+  #storage .saved {display:none}
+  #storage:not(.failure) {display:none}
+  #storage.failure {order:3;flex-basis:100%;justify-content:center}
+  #storage button {min-height:32px}
+  .files>button {font-size:.88rem;gap:5px;padding:6px 10px}
+  .files [data-icon=download] {display:none}
+  #empty h3 {font-size:.96rem}
+  #empty p {font-size:.855rem}
+  .dialogBody {padding:16px}
+  footer {padding:12px 16px}
+}
+@media (max-width:370px),(max-height:570px) {
+  #empty {display:flex;align-items:center;justify-content:safe center;padding:8px;text-align:center}
+  #empty svg.paper {display:none}
+  .brand {gap:5px}
+  .files [data-icon=upload] {display:none}
+  .files>button {padding:6px 9px}
+  .topbar {padding-inline:9px}
+  #head {padding:7px 12px}
+  #position {font-size:.75rem}
+}
+@media (min-width:620px) and (max-height:500px) {
+  main {grid-template-columns:minmax(0,1fr) min(45vw,330px);grid-template-rows:minmax(0,1fr)}
+  #head {padding:6px 10px}
+  #records {border-left:1px solid #cdd9d4}
+}
+#map .point-marker .badge {min-width:1.45em;min-height:1.45em}
+.badge {min-width:1.35em;min-height:1.35em}
+#empty {align-content:safe center}
+@media(max-width:600px) {
+  #map .leaflet-control-layers-base {flex-wrap:wrap;width:max-content;max-width:calc(100vw - 3em - 104px)}
+  #map .leaflet-control-layers label {flex:1}
+  #map .leaflet-control-layers label span span {padding:5px 10px;justify-content:center;white-space:nowrap;flex:1}
+  #map .leaflet-bar {margin-top:max(62px,2em + 30px)}
+  #home {padding-inline:11px}
+  .detail {padding-left:6px}
+  .detail .actions {margin:0}
+  #map .leaflet-control-attribution {line-height:1.55;min-height:24px}
+  #map .leaflet-control-attribution a {min-height:24px;line-height:24px}
+  .meta small,.preview {line-height:1.38}
+  .inspect .badge {align-self:flex-start;margin-top:2px}
+}
+.pickLabel {padding:0 10px;font-size:.9rem;font-weight:600;border-right:1px solid #a8bdb6}
+@media(max-height:420px){
+  .dialogBody {padding:10px 16px}
+  .dialogBody label {margin:9px 0 4px}
+  footer {padding:8px 12px}
+}
+@media(max-width:760px) and (max-height:560px) {
+  .record {padding-block:2px}
+  .inspect {padding-block:5px}
+  .fullNote {padding-bottom:3px}
+  .detail {padding-bottom:0}
+}
