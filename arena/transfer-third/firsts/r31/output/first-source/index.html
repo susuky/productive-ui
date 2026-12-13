@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>書車資料 · JSONEditor</title>
+<link rel="stylesheet" href="vendor/jsoneditor/dist/jsoneditor.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/jsoneditor/dist/jsoneditor.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="file-open" viewBox="0 0 24 24"><path d="M3 18V5a1 1 0 0 1 1-1h5l3 3h7q1 0 1 1v3M3 19h16l3-9H6z"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="load-pack" viewBox="0 0 24 24"><path d="M4 13V4h10l5 5v11h-9m4-16v5h5M2 17h10m-4-4 4 4-4 4"/></symbol>
+  <symbol id="save-pack" viewBox="0 0 24 24"><path d="M13 3H5v18h14v-8M12 11l8-8m-6 0h6v6"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1-1h12q1 0 1 1v17l-7-5-7 5z"/></symbol>
+  <symbol id="book-add" viewBox="0 0 24 24"><path d="M13 3H6a1 1 0 0 0-1 1v17l7-5 7 5v-9m0-10v7m-3.5-3.5h7"/></symbol>
+  <symbol id="delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
+</svg>
+<header class="top">
+  <h1><svg class="logo" viewBox="0 0 36 32" aria-hidden="true"><path d="M10 3Q5 3 5 8v4q0 4-4 4 4 0 4 4v4q0 5 5 5M26 3q5 0 5 5v4q0 4 4 4-4 0-4 4v4q0 5-5 5" stroke-width="2.6"/><path fill="#008279" stroke="none" d="M12 3h12v23l-6-5-6 5z"/></svg><span>JSONEditor</span></h1>
+  <strong id="filename">bookmobile.json</strong>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <input type="file" id="workspace-file" accept=".json,application/json" hidden>
+  <button id="open" aria-label="載入 JSON" title="載入 JSON"><svg><use href="#file-open"/></svg><span>載入 JSON</span></button>
+  <button id="download" aria-label="下載 JSON" title="下載 JSON"><svg><use href="#save"/></svg><span>下載 JSON</span></button>
+  <div id="workspace">
+    <button id="workspace-button" aria-expanded="false" aria-controls="workspace-actions">工作檔<svg><use href="#down"/></svg></button>
+    <div id="workspace-actions">
+      <button id="import"><svg><use href="#load-pack"/></svg>匯入工作檔</button>
+      <button id="export" class="primary"><svg><use href="#save-pack"/></svg>匯出工作檔</button>
+    </div>
+  </div>
+</header>
+<div id="message" role="alert"></div>
+<main>
+  <section id="editor" aria-label="JSON 編輯器"></section>
+  <aside id="rail" aria-label="欄位書籤">
+    <section id="detail">
+      <div class="actions">
+        <h2><svg><use href="#book"/></svg>目前欄位</h2>
+        <button id="show-list" aria-expanded="false" aria-controls="shelf"><svg><use href="#book"/></svg>書籤<b id="total"></b><svg><use href="#down"/></svg></button>
+        <button id="mark" class="primary"><svg><use href="#book-add"/></svg>加入書籤</button>
+        <button id="remove" hidden><svg><use href="#delete"/></svg>移除書籤</button>
+      </div>
+      <button id="jump" title="回到 Tree 欄位">
+        <span id="context"></span>
+        <span class="reading"><strong id="identity"></strong><code id="field"></code><code id="value"></code></span>
+        <span class="locator"><svg><use href="#target"/></svg><code id="path"></code></span>
+      </button>
+      <div id="notes" hidden>
+        <label for="note">書籤筆記</label>
+        <textarea id="note" placeholder="寫下這個欄位的筆記…" rows="3" spellcheck="false"></textarea>
+      </div>
+      <div id="removed" hidden role="status">已移除書籤和筆記<button id="recover">復原移除</button></div>
+    </section>
+    <section id="shelf">
+      <div class="filters">
+        <button id="saved" aria-pressed="true">書籤<b id="count"></b></button>
+        <button id="related" aria-pressed="false">同名欄位<b id="matches"></b></button>
+        <button id="close-list" aria-label="關閉書籤清單"><svg><use href="#x"/></svg></button>
+      </div>
+      <div id="entries"></div>
+    </section>
+  </aside>
+</main>
+</body>
+</html>
