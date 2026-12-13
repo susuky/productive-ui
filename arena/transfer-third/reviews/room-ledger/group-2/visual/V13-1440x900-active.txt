@@ -1,0 +1,45 @@
+- banner:
+  - heading "旅館巡房" [level=1]
+  - button "復原 3F 交誼廳"
+  - button "匯入"
+  - button "匯出"
+- main:
+  - heading "房間總覽" [level=2]
+  - text: 7 / 14 間
+  - combobox "樓層":
+    - option "全部樓層"
+    - option "2F"
+    - option "3F" [selected]
+  - combobox "狀態篩選":
+    - option "全部狀態" [selected]
+    - option "待檢"
+    - option "待修"
+    - option "完成"
+  - region "房間總覽":
+    - heading "3F" [level=3]
+    - text: 完成 3 / 7
+    - button "選取 3F 301 待檢": 301 待檢
+    - button "選取 3F 302 完成": 302 完成
+    - button "選取 3F 303 已補 2 瓶水 完成": 303 已補 2 瓶水 完成
+    - button "選取 3F 304 抽風機異音 待修": 304 抽風機異音 待修
+    - button "選取 3F 305 完成": 305 完成
+    - button "選取 3F 306 待檢": 306 待檢
+    - button "選取 3F 交誼廳 補杯子，剩 3 個 窗邊 🌿 待修": 交誼廳 補杯子，剩 3 個 窗邊 🌿 待修
+  - form "3F 交誼廳":
+    - heading "3F 交誼廳" [level=2]
+    - group "巡檢狀態":
+      - text: 巡檢狀態
+      - radio "待檢"
+      - text: 待檢
+      - radio "待修" [checked]
+      - text: 待修
+      - radio "完成"
+      - text: 完成
+    - text: 備註
+    - status: 已儲存 3F 交誼廳
+    - textbox "備註":
+      - /placeholder: 輸入巡房備註
+      - text: 補杯子，剩 3 個 窗邊 🌿
+    - button "上一間"
+    - button "儲存"
+    - button "下一間"

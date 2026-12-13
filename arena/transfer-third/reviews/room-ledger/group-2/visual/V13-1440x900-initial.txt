@@ -1,0 +1,54 @@
+- banner:
+  - heading "旅館巡房" [level=1]
+  - button "復原" [disabled]
+  - button "匯入"
+  - button "匯出"
+- main:
+  - heading "房間總覽" [level=2]
+  - text: 14 / 14 間
+  - combobox "樓層":
+    - option "全部樓層" [selected]
+    - option "2F"
+    - option "3F"
+  - combobox "狀態篩選":
+    - option "全部狀態" [selected]
+    - option "待檢"
+    - option "待修"
+    - option "完成"
+  - region "房間總覽":
+    - heading "2F" [level=3]
+    - text: 完成 2 / 7
+    - button "選取 2F 201 已換床單 完成": 201 已換床單 完成
+    - button "選取 2F 202 待檢": 202 待檢
+    - button "選取 2F 203 衣櫃把手鬆動 待修": 203 衣櫃把手鬆動 待修
+    - button "選取 2F 204 補兩條浴巾 待檢": 204 補兩條浴巾 待檢
+    - button "選取 2F 205 完成": 205 完成
+    - button "選取 2F 206 待檢": 206 待檢
+    - button "選取 2F 交誼廳 西窗卡住 待修": 交誼廳 西窗卡住 待修
+    - heading "3F" [level=3]
+    - text: 完成 2 / 7
+    - button "選取 3F 301 待檢": 301 待檢
+    - button "選取 3F 302 完成": 302 完成
+    - button "選取 3F 303 補水 待檢": 303 補水 待檢
+    - button "選取 3F 304 抽風機異音 待修": 304 抽風機異音 待修
+    - button "選取 3F 305 完成": 305 完成
+    - button "選取 3F 306 待檢": 306 待檢
+    - button "選取 3F 交誼廳 茶水櫃少一個杯子 待檢": 交誼廳 茶水櫃少一個杯子 待檢
+  - form "2F 201":
+    - heading "2F 201" [level=2]
+    - group "巡檢狀態":
+      - text: 巡檢狀態
+      - radio "待檢"
+      - text: 待檢
+      - radio "待修"
+      - text: 待修
+      - radio "完成" [checked]
+      - text: 完成
+    - text: 備註
+    - status
+    - textbox "備註":
+      - /placeholder: 輸入巡房備註
+      - text: 已換床單
+    - button "上一間"
+    - button "儲存"
+    - button "下一間"

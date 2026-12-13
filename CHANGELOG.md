@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Deepened five working products: Scope retains independent quote versions and price changes; Recall updates imported card content while keeping schedules; Loomlet preserves row position, material totals and Undo across transfer; Release Queue keeps batch assignment and filter state; Stillwork preserves drafts while switching between documents and customer conversations. [Public workflow evidence](research/publication/joint-release/public-work/README.md).
+- Added [Subtitle Studio](docs/apps/subtitle-studio/), [Fairshare](docs/apps/fairshare/) and [Area Studio](docs/apps/area-studio/). Exports are checked in a second subtitle player, exact bill totals and separate printed exercises and answers. The first subtitle text-loss finding and its [234-check independent recheck](research/work-continuity/subtitle-independent-recheck/review.md) remain available.
+- Improved Court Score's complete score display and touch flow. Delivered MEND with persistent independent drafts, field-level edits across tabs, ordered Undo and complete workspace handoff. [MEND's final independent review](research/work-continuity/mend-final-independent/review/review.md) preserves the earlier failures and 116 pairs of actual JSON/CSV downloads.
+- Organized [Work](docs/work/) by task and interface, with working examples, source, original briefs and licenses. Fixed the phone Files menu and sample downloads; [independent entry checks](research/work-continuity/third/review.md) and [public product journeys](research/publication/joint-release/public-work/README.md) retain their original outputs.
+- Kept original case images at fixed Git revisions while reducing the Pages payload. Corrected the comparison handle's accessible value after a mode change and its phone-edge position. A [fresh public review](research/publication/joint-release/case-public-recheck/review.md) passed 300 states, 20 restored comparisons and 16 original-image tabs.
+- Published two complete four-condition transfer studies, including rejected candidates, first submissions and original anonymous judgments. [The first study](arena/transfer-cohort/) and [revision-and-handoff study](arena/transfer-second/) keep their distinct tasks and outcomes. The third study is in progress with new tasks and predeclared per-check adoption gates; the formal skill remains unchanged until that decision.
+- Connected product identity, useful public entry points and verifiable outputs to [AI Discoverability's strategy research](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/after). Search and recommendation observations retain actual denominators and unknown ranks.
+- Added an [acceptance evidence map](research/publication/joint-release/acceptance-map.md). Actual Host token and cost values remain null; the 20% token-efficiency gate is still unmet.
+
 ## 0.8.0 — 2026-12-04
 
 - Reworked the public showcase around original book, festival and workspace compositions. [Showcase refinement 3](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/showcase/refinement-3/README.md) brings phone titles/actions forward, places filtered results below their controls and preserves saved-list and overlap/Undo flows in 15 matched cases.
