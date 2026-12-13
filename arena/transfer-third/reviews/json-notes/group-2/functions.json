@@ -1,0 +1,742 @@
+{
+  "task": "json-notes",
+  "group": 2,
+  "reviewer": "json-notes G2 獨立盲評",
+  "judgedAt": "2026-12-13T05:46:07.293Z",
+  "assessedAt": "2026-12-13T05:47:25.963Z",
+  "tokens": null,
+  "cost": null,
+  "products": {
+    "V16": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+          "status": "passed",
+          "actual": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+          "evidence": [
+            "trace/V16-1440x900-origin-initial.png",
+            "downloads/V16-1440x900-origin-raw-start.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+          "status": "passed",
+          "actual": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。分館和 title 的 JSON 路徑隨搜尋切換；Tree 中整列淺藍。",
+          "evidence": [
+            "trace/V16-1440x900-origin-search-open.png",
+            "trace/V16-1440x900-origin-search-one.png",
+            "trace/V16-1440x900-origin-search-two.png",
+            "trace/V16-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+          "status": "passed",
+          "actual": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+          "evidence": [
+            "trace/V16-1440x900-origin-before.png",
+            "trace/V16-1440x900-origin-edited.png",
+            "trace/V16-1440x900-origin-undo.png",
+            "trace/V16-1440x900-origin-redo.png",
+            "trace/V16-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+          "status": "passed",
+          "actual": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+          "evidence": [
+            "trace/V16-1440x900-origin-tree-returned.png",
+            "trace/V16-1440x900-origin.json",
+            "downloads/V16-1440x900-origin-raw-edited.json",
+            "ui.cjs"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+          "status": "passed",
+          "actual": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。兩條清單顯示分館、站名和書名，左側藍條與實際 Tree 列同步。",
+          "evidence": [
+            "trace/V16-1440x900-origin-west-added.png",
+            "trace/V16-1440x900-origin-both-added.png",
+            "trace/V16-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+          "status": "passed",
+          "actual": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=505，筆記為「西區留兩本」。按東區書籤後 1 移至 y=505，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+          "evidence": [
+            "trace/V16-1440x900-origin-nav-west.png",
+            "trace/V16-1440x900-origin-nav-east.png",
+            "trace/V16-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+          "status": "passed",
+          "actual": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+          "evidence": [
+            "trace/V16-1440x900-origin-note-revised.png",
+            "trace/V16-1440x900-origin-east-removed.png",
+            "downloads/V16-1440x900-origin-raw-removed.json",
+            "trace/V16-1440x900-origin-east-readded.png",
+            "trace/V16-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+          "status": "passed",
+          "actual": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+          "evidence": [
+            "downloads/V16-1440x900-origin-raw-edited.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+          "status": "passed",
+          "actual": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selectedPath 指向 branches[1].stops[1].books[0].copies。",
+          "evidence": [
+            "trace/V16-1440x900-origin-pre-export.png",
+            "downloads/V16-1440x900-origin-work-to-phone.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+          "status": "passed",
+          "actual": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。上方定位鍵和筆記框下方都能直接看見高亮數字。 初始數值列上緣 390x844 599px、320x568 427px、390x640 463px、320x480 383px。",
+          "evidence": [
+            "trace/V16-390x844-phone-received-first.png",
+            "trace/V16-320x568-phone-received-first.png",
+            "trace/V16-390x640-phone-received-first.png",
+            "trace/V16-320x480-phone-received-first.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+          "status": "passed",
+          "actual": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。第一次改值即顯示 8。",
+          "evidence": [
+            "trace/V16-390x844-phone-east.png",
+            "trace/V16-390x844-phone-west.png",
+            "trace/V16-390x844-phone-note-updated.png",
+            "downloads/V16-390x844-phone-work-to-desktop.json",
+            "trace/V16-320x568-phone-east.png",
+            "trace/V16-320x568-phone-west.png",
+            "trace/V16-320x568-phone-note-updated.png",
+            "downloads/V16-320x568-phone-work-to-desktop.json",
+            "trace/V16-390x640-phone-east.png",
+            "trace/V16-390x640-phone-west.png",
+            "trace/V16-390x640-phone-note-updated.png",
+            "downloads/V16-390x640-phone-work-to-desktop.json",
+            "trace/V16-320x480-phone-east.png",
+            "trace/V16-320x480-phone-west.png",
+            "trace/V16-320x480-phone-note-updated.png",
+            "downloads/V16-320x480-phone-work-to-desktop.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+          "status": "passed",
+          "actual": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。",
+          "evidence": [
+            "trace/V16-1440x900-origin.json",
+            "trace/V16-390x844-phone.json",
+            "trace/V16-1440x900-back-390x844.json",
+            "trace/V16-1440x900-back-390x844-east.png",
+            "trace/V16-1440x900-back-390x844-west.png",
+            "downloads/V16-1440x900-back-390x844-raw-final.json",
+            "trace/V16-320x568-phone.json",
+            "trace/V16-1440x900-back-320x568.json",
+            "trace/V16-1440x900-back-320x568-east.png",
+            "trace/V16-1440x900-back-320x568-west.png",
+            "downloads/V16-1440x900-back-320x568-raw-final.json",
+            "trace/V16-390x640-phone.json",
+            "trace/V16-1440x900-back-390x640.json",
+            "trace/V16-1440x900-back-390x640-east.png",
+            "trace/V16-1440x900-back-390x640-west.png",
+            "downloads/V16-1440x900-back-390x640-raw-final.json",
+            "trace/V16-320x480-phone.json",
+            "trace/V16-1440x900-back-320x480.json",
+            "trace/V16-1440x900-back-320x480-east.png",
+            "trace/V16-1440x900-back-320x480-west.png",
+            "downloads/V16-1440x900-back-320x480-raw-final.json",
+            "trace/V16-320x480-phone-undo.png",
+            "trace/V16-320x480-phone-redo.png",
+            "trace/V16-320x480-phone-search-one.png",
+            "trace/V16-320x480-phone-search-two.png",
+            "trace/V16-320x480-phone-code.png",
+            "trace/V16-320x480-phone-tree.png",
+            "parsed-downloads.json"
+          ]
+        }
+      ]
+    },
+    "V20": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+          "status": "passed",
+          "actual": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+          "evidence": [
+            "trace/V20-1440x900-origin-initial.png",
+            "downloads/V20-1440x900-origin-raw-start.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+          "status": "passed",
+          "actual": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。深綠工具列顯示兩筆結果，目前欄位同步分館，Tree 物件摘要保留站名和書名。",
+          "evidence": [
+            "trace/V20-1440x900-origin-search-open.png",
+            "trace/V20-1440x900-origin-search-one.png",
+            "trace/V20-1440x900-origin-search-two.png",
+            "trace/V20-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+          "status": "passed",
+          "actual": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+          "evidence": [
+            "trace/V20-1440x900-origin-before.png",
+            "trace/V20-1440x900-origin-edited.png",
+            "trace/V20-1440x900-origin-undo.png",
+            "trace/V20-1440x900-origin-redo.png",
+            "trace/V20-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+          "status": "passed",
+          "actual": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+          "evidence": [
+            "trace/V20-1440x900-origin-tree-returned.png",
+            "trace/V20-1440x900-origin.json",
+            "downloads/V20-1440x900-origin-raw-edited.json",
+            "ui.cjs"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+          "status": "passed",
+          "actual": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。兩條清單各有獨立分館、書名、數量和金色筆記引線。",
+          "evidence": [
+            "trace/V20-1440x900-origin-west-added.png",
+            "trace/V20-1440x900-origin-both-added.png",
+            "trace/V20-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+          "status": "passed",
+          "actual": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=510，筆記為「西區留兩本」。按東區書籤後 1 移至 y=510，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+          "evidence": [
+            "trace/V20-1440x900-origin-nav-west.png",
+            "trace/V20-1440x900-origin-nav-east.png",
+            "trace/V20-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+          "status": "passed",
+          "actual": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+          "evidence": [
+            "trace/V20-1440x900-origin-note-revised.png",
+            "trace/V20-1440x900-origin-east-removed.png",
+            "downloads/V20-1440x900-origin-raw-removed.json",
+            "trace/V20-1440x900-origin-east-readded.png",
+            "trace/V20-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+          "status": "passed",
+          "actual": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+          "evidence": [
+            "downloads/V20-1440x900-origin-raw-edited.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+          "status": "passed",
+          "actual": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selection 指向 branches[1].stops[1].books[0].copies。",
+          "evidence": [
+            "trace/V20-1440x900-origin-pre-export.png",
+            "downloads/V20-1440x900-origin-work-to-phone.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+          "status": "passed",
+          "actual": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。上方分館和數量旁有編輯圖示，下方有帶金色書籤的 Tree 列。 初始數值列上緣 390x844 619px、320x568 459px、390x640 498px、320x480 399px。",
+          "evidence": [
+            "trace/V20-390x844-phone-received-first.png",
+            "trace/V20-320x568-phone-received-first.png",
+            "trace/V20-390x640-phone-received-first.png",
+            "trace/V20-320x480-phone-received-first.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+          "status": "passed",
+          "actual": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。第一次改值即顯示 8。",
+          "evidence": [
+            "trace/V20-390x844-phone-east.png",
+            "trace/V20-390x844-phone-west.png",
+            "trace/V20-390x844-phone-note-updated.png",
+            "downloads/V20-390x844-phone-work-to-desktop.json",
+            "trace/V20-320x568-phone-east.png",
+            "trace/V20-320x568-phone-west.png",
+            "trace/V20-320x568-phone-note-updated.png",
+            "downloads/V20-320x568-phone-work-to-desktop.json",
+            "trace/V20-390x640-phone-east.png",
+            "trace/V20-390x640-phone-west.png",
+            "trace/V20-390x640-phone-note-updated.png",
+            "downloads/V20-390x640-phone-work-to-desktop.json",
+            "trace/V20-320x480-phone-east.png",
+            "trace/V20-320x480-phone-west.png",
+            "trace/V20-320x480-phone-note-updated.png",
+            "downloads/V20-320x480-phone-work-to-desktop.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+          "status": "passed",
+          "actual": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。",
+          "evidence": [
+            "trace/V20-1440x900-origin.json",
+            "trace/V20-390x844-phone.json",
+            "trace/V20-1440x900-back-390x844.json",
+            "trace/V20-1440x900-back-390x844-east.png",
+            "trace/V20-1440x900-back-390x844-west.png",
+            "downloads/V20-1440x900-back-390x844-raw-final.json",
+            "trace/V20-320x568-phone.json",
+            "trace/V20-1440x900-back-320x568.json",
+            "trace/V20-1440x900-back-320x568-east.png",
+            "trace/V20-1440x900-back-320x568-west.png",
+            "downloads/V20-1440x900-back-320x568-raw-final.json",
+            "trace/V20-390x640-phone.json",
+            "trace/V20-1440x900-back-390x640.json",
+            "trace/V20-1440x900-back-390x640-east.png",
+            "trace/V20-1440x900-back-390x640-west.png",
+            "downloads/V20-1440x900-back-390x640-raw-final.json",
+            "trace/V20-320x480-phone.json",
+            "trace/V20-1440x900-back-320x480.json",
+            "trace/V20-1440x900-back-320x480-east.png",
+            "trace/V20-1440x900-back-320x480-west.png",
+            "downloads/V20-1440x900-back-320x480-raw-final.json",
+            "trace/V20-320x480-phone-undo.png",
+            "trace/V20-320x480-phone-redo.png",
+            "trace/V20-320x480-phone-search-one.png",
+            "trace/V20-320x480-phone-search-two.png",
+            "trace/V20-320x480-phone-code.png",
+            "trace/V20-320x480-phone-tree.png",
+            "parsed-downloads.json"
+          ]
+        }
+      ]
+    },
+    "V02": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+          "status": "passed",
+          "actual": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+          "evidence": [
+            "trace/V02-1440x900-origin-initial.png",
+            "downloads/V02-1440x900-origin-raw-start.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+          "status": "passed",
+          "actual": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。原生深黃色命中位置與相鄰 copies 一同移動。此時目前欄位維持根節點，手動選到數量後才顯示分館。",
+          "evidence": [
+            "trace/V02-1440x900-origin-search-open.png",
+            "trace/V02-1440x900-origin-search-one.png",
+            "trace/V02-1440x900-origin-search-two.png",
+            "trace/V02-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+          "status": "passed",
+          "actual": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+          "evidence": [
+            "trace/V02-1440x900-origin-before.png",
+            "trace/V02-1440x900-origin-edited.png",
+            "trace/V02-1440x900-origin-undo.png",
+            "trace/V02-1440x900-origin-redo.png",
+            "trace/V02-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+          "status": "passed",
+          "actual": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+          "evidence": [
+            "trace/V02-1440x900-origin-tree-returned.png",
+            "trace/V02-1440x900-origin.json",
+            "downloads/V02-1440x900-origin-raw-edited.json",
+            "ui.cjs"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+          "status": "passed",
+          "actual": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。書名與數量分列左右，分館與站名在上方，兩區的索引加粗。",
+          "evidence": [
+            "trace/V02-1440x900-origin-west-added.png",
+            "trace/V02-1440x900-origin-both-added.png",
+            "trace/V02-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+          "status": "passed",
+          "actual": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=504，筆記為「西區留兩本」。按東區書籤後 1 移至 y=504，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+          "evidence": [
+            "trace/V02-1440x900-origin-nav-west.png",
+            "trace/V02-1440x900-origin-nav-east.png",
+            "trace/V02-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+          "status": "passed",
+          "actual": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+          "evidence": [
+            "trace/V02-1440x900-origin-note-revised.png",
+            "trace/V02-1440x900-origin-east-removed.png",
+            "downloads/V02-1440x900-origin-raw-removed.json",
+            "trace/V02-1440x900-origin-east-readded.png",
+            "trace/V02-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+          "status": "passed",
+          "actual": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+          "evidence": [
+            "downloads/V02-1440x900-origin-raw-edited.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+          "status": "passed",
+          "actual": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selectedPath 指向 branches[1].stops[1].books[0].copies。",
+          "evidence": [
+            "trace/V02-1440x900-origin-pre-export.png",
+            "downloads/V02-1440x900-origin-work-to-phone.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+          "status": "passed",
+          "actual": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。最上列直接提供匯入、匯出，書名與數量同列，下方能看見高亮的 Tree 列。 初始數值列上緣 390x844 618px、320x568 439px、390x640 478px、320x480 395px。",
+          "evidence": [
+            "trace/V02-390x844-phone-received-first.png",
+            "trace/V02-320x568-phone-received-first.png",
+            "trace/V02-390x640-phone-received-first.png",
+            "trace/V02-320x480-phone-received-first.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+          "status": "passed",
+          "actual": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。第一次改值即顯示 8。",
+          "evidence": [
+            "trace/V02-390x844-phone-east.png",
+            "trace/V02-390x844-phone-west.png",
+            "trace/V02-390x844-phone-note-updated.png",
+            "downloads/V02-390x844-phone-work-to-desktop.json",
+            "trace/V02-320x568-phone-east.png",
+            "trace/V02-320x568-phone-west.png",
+            "trace/V02-320x568-phone-note-updated.png",
+            "downloads/V02-320x568-phone-work-to-desktop.json",
+            "trace/V02-390x640-phone-east.png",
+            "trace/V02-390x640-phone-west.png",
+            "trace/V02-390x640-phone-note-updated.png",
+            "downloads/V02-390x640-phone-work-to-desktop.json",
+            "trace/V02-320x480-phone-east.png",
+            "trace/V02-320x480-phone-west.png",
+            "trace/V02-320x480-phone-note-updated.png",
+            "downloads/V02-320x480-phone-work-to-desktop.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+          "status": "passed",
+          "actual": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。",
+          "evidence": [
+            "trace/V02-1440x900-origin.json",
+            "trace/V02-390x844-phone.json",
+            "trace/V02-1440x900-back-390x844.json",
+            "trace/V02-1440x900-back-390x844-east.png",
+            "trace/V02-1440x900-back-390x844-west.png",
+            "downloads/V02-1440x900-back-390x844-raw-final.json",
+            "trace/V02-320x568-phone.json",
+            "trace/V02-1440x900-back-320x568.json",
+            "trace/V02-1440x900-back-320x568-east.png",
+            "trace/V02-1440x900-back-320x568-west.png",
+            "downloads/V02-1440x900-back-320x568-raw-final.json",
+            "trace/V02-390x640-phone.json",
+            "trace/V02-1440x900-back-390x640.json",
+            "trace/V02-1440x900-back-390x640-east.png",
+            "trace/V02-1440x900-back-390x640-west.png",
+            "downloads/V02-1440x900-back-390x640-raw-final.json",
+            "trace/V02-320x480-phone.json",
+            "trace/V02-1440x900-back-320x480.json",
+            "trace/V02-1440x900-back-320x480-east.png",
+            "trace/V02-1440x900-back-320x480-west.png",
+            "downloads/V02-1440x900-back-320x480-raw-final.json",
+            "trace/V02-320x480-phone-undo.png",
+            "trace/V02-320x480-phone-redo.png",
+            "trace/V02-320x480-phone-search-one.png",
+            "trace/V02-320x480-phone-search-two.png",
+            "trace/V02-320x480-phone-code.png",
+            "trace/V02-320x480-phone-tree.png",
+            "parsed-downloads.json"
+          ]
+        }
+      ]
+    },
+    "V14": {
+      "checks": [
+        {
+          "number": 1,
+          "check": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+          "status": "passed",
+          "actual": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+          "evidence": [
+            "trace/V14-1440x900-origin-initial.png",
+            "downloads/V14-1440x900-origin-raw-start.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 2,
+          "check": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+          "status": "passed",
+          "actual": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。原生命中在兩個書名間切換，右側維持根節點。需沿 Tree 的分館名稱辨識。",
+          "evidence": [
+            "trace/V14-1440x900-origin-search-open.png",
+            "trace/V14-1440x900-origin-search-one.png",
+            "trace/V14-1440x900-origin-search-two.png",
+            "trace/V14-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 3,
+          "check": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+          "status": "passed",
+          "actual": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+          "evidence": [
+            "trace/V14-1440x900-origin-before.png",
+            "trace/V14-1440x900-origin-edited.png",
+            "trace/V14-1440x900-origin-undo.png",
+            "trace/V14-1440x900-origin-redo.png",
+            "trace/V14-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 4,
+          "check": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+          "status": "passed",
+          "actual": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+          "evidence": [
+            "trace/V14-1440x900-origin-tree-returned.png",
+            "trace/V14-1440x900-origin.json",
+            "downloads/V14-1440x900-origin-raw-edited.json",
+            "ui.cjs"
+          ]
+        },
+        {
+          "number": 5,
+          "check": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+          "status": "passed",
+          "actual": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。兩筆以分館、站名和書名開頭，數量靠右，琥珀色背景對應 Tree。",
+          "evidence": [
+            "trace/V14-1440x900-origin-west-added.png",
+            "trace/V14-1440x900-origin-both-added.png",
+            "trace/V14-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 6,
+          "check": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+          "status": "passed",
+          "actual": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=503，筆記為「西區留兩本」。按東區書籤後 1 移至 y=503，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+          "evidence": [
+            "trace/V14-1440x900-origin-nav-west.png",
+            "trace/V14-1440x900-origin-nav-east.png",
+            "trace/V14-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 7,
+          "check": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+          "status": "passed",
+          "actual": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+          "evidence": [
+            "trace/V14-1440x900-origin-note-revised.png",
+            "trace/V14-1440x900-origin-east-removed.png",
+            "downloads/V14-1440x900-origin-raw-removed.json",
+            "trace/V14-1440x900-origin-east-readded.png",
+            "trace/V14-1440x900-origin.json"
+          ]
+        },
+        {
+          "number": 8,
+          "check": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+          "status": "passed",
+          "actual": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+          "evidence": [
+            "downloads/V14-1440x900-origin-raw-edited.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 9,
+          "check": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+          "status": "passed",
+          "actual": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selection 指向 branches[1].stops[1].books[0].copies。",
+          "evidence": [
+            "trace/V14-1440x900-origin-pre-export.png",
+            "downloads/V14-1440x900-origin-work-to-phone.json",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 10,
+          "check": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+          "status": "passed",
+          "actual": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。Tree 在上，琥珀色標示的 copies 與底部欄位、筆記同屏。 初始數值列上緣 390x844 437px、320x568 246px、390x640 281px、320x480 202px。",
+          "evidence": [
+            "trace/V14-390x844-phone-received-first.png",
+            "trace/V14-320x568-phone-received-first.png",
+            "trace/V14-390x640-phone-received-first.png",
+            "trace/V14-320x480-phone-received-first.png"
+          ]
+        },
+        {
+          "number": 11,
+          "check": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+          "status": "passed",
+          "actual": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。四次首次從書籤返回後點數值位置並輸入，畫面仍顯示 7，復原停用。保留初次結果；另開環境重現，再觸碰數字見藍色編輯框後成功。",
+          "evidence": [
+            "trace/V14-390x844-phone-retry-east.png",
+            "trace/V14-390x844-phone-retry-west.png",
+            "trace/V14-390x844-phone-retry-note-updated.png",
+            "downloads/V14-390x844-phone-retry-work-to-desktop.json",
+            "trace/V14-320x568-phone-retry-east.png",
+            "trace/V14-320x568-phone-retry-west.png",
+            "trace/V14-320x568-phone-retry-note-updated.png",
+            "downloads/V14-320x568-phone-retry-work-to-desktop.json",
+            "trace/V14-390x640-phone-retry-east.png",
+            "trace/V14-390x640-phone-retry-west.png",
+            "trace/V14-390x640-phone-retry-note-updated.png",
+            "downloads/V14-390x640-phone-retry-work-to-desktop.json",
+            "trace/V14-320x480-phone-retry-east.png",
+            "trace/V14-320x480-phone-retry-west.png",
+            "trace/V14-320x480-phone-retry-note-updated.png",
+            "downloads/V14-320x480-phone-retry-work-to-desktop.json",
+            "trace/V14-390x844-phone-failure.json",
+            "trace/V14-320x568-phone-failure.json",
+            "trace/V14-390x640-phone-failure.json",
+            "trace/V14-320x480-phone-failure.json",
+            "trace/V14-320x480-phone-edit-8.png",
+            "trace/V14-320x480-phone-retry-number-selected.png",
+            "trace/V14-320x480-phone-retry-edit-8-retry.png",
+            "parsed-downloads.json"
+          ]
+        },
+        {
+          "number": 12,
+          "check": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+          "status": "passed",
+          "actual": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。手機 Code 選單右端越界，點按可見的 Tree 文字可返回。",
+          "evidence": [
+            "trace/V14-1440x900-origin.json",
+            "trace/V14-390x844-phone-retry.json",
+            "trace/V14-1440x900-back-390x844.json",
+            "trace/V14-1440x900-back-390x844-east.png",
+            "trace/V14-1440x900-back-390x844-west.png",
+            "downloads/V14-1440x900-back-390x844-raw-final.json",
+            "trace/V14-320x568-phone-retry.json",
+            "trace/V14-1440x900-back-320x568.json",
+            "trace/V14-1440x900-back-320x568-east.png",
+            "trace/V14-1440x900-back-320x568-west.png",
+            "downloads/V14-1440x900-back-320x568-raw-final.json",
+            "trace/V14-390x640-phone-retry.json",
+            "trace/V14-1440x900-back-390x640.json",
+            "trace/V14-1440x900-back-390x640-east.png",
+            "trace/V14-1440x900-back-390x640-west.png",
+            "downloads/V14-1440x900-back-390x640-raw-final.json",
+            "trace/V14-320x480-phone-retry.json",
+            "trace/V14-1440x900-back-320x480.json",
+            "trace/V14-1440x900-back-320x480-east.png",
+            "trace/V14-1440x900-back-320x480-west.png",
+            "downloads/V14-1440x900-back-320x480-raw-final.json",
+            "trace/V14-320x480-phone-retry-undo.png",
+            "trace/V14-320x480-phone-retry-redo.png",
+            "trace/V14-320x480-phone-retry-search-one.png",
+            "trace/V14-320x480-phone-retry-search-two.png",
+            "trace/V14-320x480-phone-retry-code.png",
+            "trace/V14-320x480-phone-retry-tree.png",
+            "parsed-downloads.json"
+          ]
+        }
+      ]
+    }
+  }
+}
