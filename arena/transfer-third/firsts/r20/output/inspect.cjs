@@ -1,0 +1,22 @@
+require('./browser.cjs')(async(create,root)=>{
+ const page=await create(1000,600);await page.goto(root+'input/')
+ await page.getByTitle('Expand all fields',{exact:false}).first().click()
+ await page.screenshot({path:'output/host.png'})
+ let field=page.locator('.jsoneditor-field').filter({hasText:'copies'}).first()
+ await field.click()
+ console.log(await page.evaluate(()=>{
+ const row=document.activeElement.closest('tr')
+ return [row?.outerHTML, row&&Object.keys(row),Object.keys(editor),Object.keys(editor.node),editor.getSelection().start?.path,editor.options?.language,document.querySelector('.jsoneditor-menu')?.outerHTML,editor.node.findNode?.toString()]
+ }))
+ const val=field.locator('xpath=ancestor::tr[1]').locator('.jsoneditor-value')
+ await val.fill('30');await val.blur();await page.waitForTimeout(300)
+ console.log('edited',await page.evaluate(()=>editor.get().branches[0].stops[0].books[0].copies))
+ await page.locator('.jsoneditor-undo').click()
+ console.log('undo',await page.evaluate(()=>editor.get().branches[0].stops[0].books[0].copies))
+ await page.locator('.jsoneditor-redo').click()
+ console.log('redo',await page.evaluate(()=>editor.get().branches[0].stops[0].books[0].copies))
+ await page.setViewportSize({width:320,height:568})
+ await page.evaluate(()=>editor.setSelection({path:['branches',1,'stops',1,'books',1,'copies']},{path:['branches',1,'stops',1,'books',1,'copies']}))
+ await page.waitForTimeout(400)
+ await page.screenshot({path:'output/host-small.png'})
+})

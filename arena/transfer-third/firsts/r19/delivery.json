@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-13T04:52:56Z",
+  "endedAt": "2026-12-13T05:08:03Z",
+  "observedWorkingSeconds": 878.719,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    {
+      "check": "初次與完成後的桌機及手機截圖",
+      "outcome": "通過 1440×900 和 390×844 畫面檢查，無 console 錯誤、橫向溢出或壞圖。已看圖並調整手機檔案按鈕和紙邊。",
+      "evidence": "output/final-shots/report.json"
+    },
+    {
+      "check": "匯入、選菜、份數、切換、移除、復原、本機重開",
+      "outcome": "通過。單檔與多檔匯入五道，安排四道，保留一份未選配方。移除最後一道亦可復原。",
+      "evidence": "output/third-test/results.ndjson"
+    },
+    {
+      "check": "畫面用量、UTF-8 CSV 及兩類 JSON 實際下載",
+      "outcome": "通過。12 組購物用量逐列核對。新鮮香菇秤重與計顆、乾燥香菇分列。原配方與輸入相符。另用 Python CSV 和 Decimal 複核。",
+      "evidence": "output/read_csv.log"
+    },
+    {
+      "check": "裝置轉移及離線操作",
+      "outcome": "通過。全新 360×740 手機開啟工作檔立即顯示香菇豆腐蛋花湯 1 份，斷網改成 2 份、查看、下載及重開，白胡椒粉由 0.125 g 變為 0.25 g。另測直接離線開啟 HTML。",
+      "evidence": "output/third-test/phone-open.png"
+    },
+    {
+      "check": "異常輸入、儲存失敗及響應式配置",
+      "outcome": "通過。測試錯誤 JSON、取消與取代工作檔、份數為零、同名不同 ID、同食材不同單位、長名稱、逗點和引號、儲存失敗後手動匯出。12 種寬度 320 至 1440 無橫向溢出。",
+      "evidence": "output/third-test/results.ndjson"
+    },
+    {
+      "check": "本機檔案請求判定",
+      "outcome": "第二次測試誤判自身 file URL 為外部請求。保留失敗與腳本，限定本機入口檔 URL 後第三次全數通過。",
+      "evidence": "output/second-test/results.ndjson"
+    },
+    {
+      "check": "計時",
+      "outcome": "兩次執行名額不足，已扣除 28.736 秒，未觀測到其他排隊。",
+      "evidence": "output/queue.json"
+    }
+  ],
+  "interventions": []
+}

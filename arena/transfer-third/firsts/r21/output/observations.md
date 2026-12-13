@@ -1,0 +1,5 @@
+Runner start 2026-12-13T04:58:22.503Z. No observed execution queue or outside intervention. The initial directory probe returned 1 for the absent optional guide. An oversized first CSS command was rejected before execution. The styles were written in smaller sections.
+
+The initial import notice covered some rooms and the illustration overlapped the lounge title. See first-320-import.png and first-1024-import.png. Feedback was moved to the notes label and the illustration scaled. Compare revised-320-import.png and revised-1024-import.png. The 390 px grid was compacted to show all fourteen rooms at 844 px height. Compare first-390.png and revised-390.png. Tablet portraits now show note previews in rows. Compare l1-size-768x1024.png and final-size-768x1024.png.
+
+flow-v1.txt retains the first offline test harness error. The original scripts are run-v1.cjs and flows-v1.cjs. Reusing the existing browser page in offline mode resolved the error. See flow-v2.txt and flow-final.txt. Keyboard checks simulate resized viewports with focus and taps in headless Chromium. Each harness closes Chromium and its loopback server on exit.
