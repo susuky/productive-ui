@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');const {resolve}=require('path')
+;(async()=>{const browser=await chromium.launch({args:['--disable-gpu']})
+try{const page=await browser.newPage();await page.goto('file://'+resolve('input/index.html'))
+await page.evaluate(()=>editor.expandAll())
+console.log(await page.evaluate(()=>{let n=editor.node.childs[2].childs[0].childs[2].childs[0].childs[1].childs[0].childs[1];let o={};for(const k of ['getPath','expandTo','findNodeByPath','getValue','_onEvent','onEvent','focus','scrollTo','getLevel','_onChangeValue','_onChangeField'])o[k]=n[k]?.toString().slice(0,3000);o.dom=Object.keys(n.dom);o.row=Object.keys(n.dom.tr);o.detect=n.dom.tr.node===n;o.path=n.getPath();editor.setSelection({path:n.getPath()});o.nav=document.querySelector('.jsoneditor-treepath').outerHTML;o.selected=n.dom.tr.outerHTML;o.select=editor.select.toString();o.onEvent=editor._onEvent.toString().slice(-2000);o.history=Object.keys(editor.history);o.code=editor.setMode.toString().slice(0,1800);return o}))
+}finally{await browser.close()}})()

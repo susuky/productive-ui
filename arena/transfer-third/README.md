@@ -7,3 +7,9 @@
 功能採用條件已逐項固定：每個領域的每個核心檢查，候選三次的通過數均須至少達到正式版。匿名視覺對 Oil UI 至少 6/9 勝，整體對正式版至少 6/9 勝且每領域至少一勝。Host 實際 Token 與費用維持 null。
 
 **實驗進行中。** 首次交付、匿名判決、身分揭露及採用決策將依協議保存；目前沒有本輪勝率或採用結論。第二輪拒絕採用的完整結果見 [前輪研究](../transfer-second/README.md)。
+
+## 在新 checkout 重播
+
+全部匿名判決固定、身分公開後，使用 `prepare-replay.py TASK --output NEW_DIRECTORY` 建立新的重播目錄，再依各組 `review.md` 或 `replay.sh` 執行。輸出目錄請放在已安裝本專案依賴的 checkout 內，原始下載、截圖及判決保留於 `reviews/`。
+
+準備器只在新副本調整兩支早期審查腳本的 ll1 專用 Playwright／Chrome 路徑，使用目前安裝的 Playwright 與預設 Chromium；需要指定瀏覽器時可設 `CHROMIUM_PATH`。原始審查腳本保持不變。這兩條重播路徑已在新目錄實際啟動瀏覽器並開啟 JSONEditor、巡房交班成品。
