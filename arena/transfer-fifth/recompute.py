@@ -2,6 +2,7 @@
 """Recompute the frozen fifth study from preserved, anonymous first judgments."""
 from collections import Counter
 from datetime import datetime
+from itertools import combinations
 from pathlib import Path
 import json
 import statistics
@@ -25,6 +26,7 @@ functions = {t: {c: {
     "workingSeconds": [], "elapsedSeconds": [], "majorDataLoss": []
 } for c in conditions} for t in tasks}
 pairs = []
+all_condition_pairs = []
 all_checks = []
 timing = []
 review_sources = []
@@ -75,6 +77,15 @@ for task in tasks:
             orders[metric] = ordering(ranks[metric], aliases)
         unknown = {"visual": visual.get("unobservedPairs", [])}
         unknown.update({m: ranks.get("unobservedPairs", {}).get(m, []) for m in ("ease", "overall")})
+        for left_condition, right_condition in combinations(conditions, 2):
+            left = next(r["alias"] for r in group if r["condition"] == left_condition)
+            right = next(r["alias"] for r in group if r["condition"] == right_condition)
+            for metric in metrics:
+                all_condition_pairs.append(dict(task=task, repetition=rep, metric=metric,
+                    leftCondition=left_condition, rightCondition=right_condition,
+                    leftAlias=left, rightAlias=right,
+                    resultForLeft=result(orders[metric], left, right, unknown[metric]),
+                    source=str(folder.relative_to(ROOT))))
         candidate = next(r["alias"] for r in group if r["condition"] == "candidate")
         for other in others:
             alias = next(r["alias"] for r in group if r["condition"] == other)
@@ -149,11 +160,12 @@ summary = dict(
     protocol="protocol.json", firstSubmissions=len(mapping), plannedComparisons=9,
     plannedCoreObservations=432, observedCoreRecords=len(all_checks),
     preference=preference, preferenceByTask=by_task, functions=functions,
-    pairs=pairs, coreObservations=all_checks, timing=timing, reviewSources=review_sources,
+    pairs=pairs, allConditionPairs=all_condition_pairs, coreObservations=all_checks, timing=timing, reviewSources=review_sources,
     adoption=dict(checks=checks, eligibleForIndependentAdoptionReview=all(checks.values()),
                   regressions=regressions,
                   fullUpstreamAndOriginalFeatureReview="Independent adoption reviewer confirms source and original workflow preservation."),
     usage=protocol["usage"], interpretation=protocol["interpretation"])
+assert len(all_condition_pairs) == 162
 assert len(all_checks) == 432
 (ROOT / "results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
 print(json.dumps(dict(firstSubmissions=36, coreRecords=len(all_checks),
