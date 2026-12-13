@@ -1,0 +1,11 @@
+--- a/review.js
++++ b/review.js
+@@ -535,7 +535,7 @@
+     }
+     byId('undo').onclick=()=>{editor.undo();editor.focus()};
+     byId('redo').onclick=()=>{editor.redo();editor.focus()};
+-    byId('search').onclick=()=>{editor.focus();editor.execCommand('find')};
++    byId('search').onclick=()=>editor.execCommand('find');
+     byId('settings').onclick=()=>editor.showSettingsMenu();
+     document.addEventListener('focusin',event=>{
+       if (!event.target.closest('#ace_settingsmenu')) return;

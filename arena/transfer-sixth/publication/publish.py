@@ -7,6 +7,7 @@ from pathlib import Path
 import json
 import shutil
 from PIL import Image
+from shared_runtime import share_runtime
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
@@ -94,6 +95,10 @@ for row in identity:
         shutil.rmtree(source)
     original_site = STUDY / "firsts" / rid / "site"
     shutil.copytree(original_site, source)
+    shared_assets = None
+    if task == "graph-notes":
+        shared_assets = share_runtime(source, STUDY / "inputs/graph-notes/product", DOCS / "shared/graphviz-ecaf161")
+        shared_assets["sharedDirectory"] = "docs/arena/shared/graphviz-ecaf161"
     license_files = ["LICENSE-Productive-UI.txt"]
     shutil.copy2(ROOT / "LICENSE", source / license_files[0])
     licenses = [{"name": "Productive UI contributions", "spdx": "MIT", "source": WEB + "LICENSE"}]
@@ -152,7 +157,7 @@ for row in identity:
                          storage="per-run", deploymentSource=WEB + "scripts/build-pages.py",
                          addedLicenseFiles=license_files,
                          preservedOriginal=TREE + f"arena/transfer-sixth/firsts/{rid}/site",
-                         developmentFixturesInOriginal=[]))
+                         developmentFixturesInOriginal=[], sharedAssets=shared_assets))
     if task == "graph-notes":
         record["upstreamSource"] = TREE + f"arena/transfer-sixth/firsts/{rid}/site"
     if condition == "candidate":
@@ -219,8 +224,8 @@ for task in protocol["tasks"]:
 page += [
     '<section><h2>Conditions and evidence</h2><p>This study revisits the second study’s swim-meet, label-sheet and Graphviz task families with fresh isolated builders. The meet input and upstream Graphviz source are retained. The sixth candidate researcher did not read these task inputs; the fixed sixth-study procedures and all first outcomes are preserved.</p><p>Original captures at 1440 × 900, 390 × 640 and 320 × 480 retain the actual product state. The preview states were selected before independent judgments. A blocked state remains a blocked view, with its observation record. All first submissions, actual exports, failures and recovery paths remain available.</p>',
     '<p>The frozen gates require at least 6/9 visual wins against Oil UI, at least 6/9 overall wins against the release and at least 2/3 overall wins within each task. Each core check must match or exceed the release across three attempts; task totals must retain quality. An independent review checks original features, the complete upstream editor and major data loss.</p>',
-    '<p>Each development mode uses one unfamiliar domain, so results are reported by task. The 900-second working target was soft. Elapsed time uses recorded UTC start and finish; work time uses the builder’s recorded duration. Original delivery notes preserve interruptions and any observed queue time. Actual token use and costs are null, and the 20% token-reduction gate remains unmet.</p>',
-    '<p>The complete GraphvizOnline source at ecaf161 was supplied before building, including Ace and its runtime, native graph outputs and licenses. Preserved first products, independent file readers and print evidence can be replayed from the repository. Live Arena previews receive per-run browser storage and indexing metadata during the Pages build.</p>',
+    '<p>Each development mode uses one of these repeated task families, so results are reported by task. The 900-second working target was soft. Elapsed time uses recorded UTC start and finish; work time uses the builder’s recorded duration. Original delivery notes preserve interruptions and any observed queue time. Actual token use and costs are null, and the 20% token-reduction gate remains unmet.</p>',
+    '<p>The complete GraphvizOnline source at ecaf161 was supplied before building, including Ace and its runtime, native graph outputs and licenses. Preserved first products, independent file readers and print evidence can be replayed from the repository. Live Arena previews receive per-run browser storage and indexing metadata during the Pages build. Unchanged Graphviz and Ace browser libraries use a shared local URL; each complete original first submission remains available.</p>',
     '<p>' + href("arena/transfer-sixth/protocol.json", "Frozen protocol") + ' · '
     + href("arena/transfer-sixth/prepare-replay.py", "Prepare a replay") + ' · '
     + href("arena/transfer-sixth/preview-sources.json", "Original preview sources") + ' · '
