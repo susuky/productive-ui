@@ -103,13 +103,16 @@ for row in identity:
     if task == "svg-palettes":
         upstream_source = STUDY / "firsts" / rid / "source"
         for original, target, label, spdx in (
-            ("LICENSE-MIT.txt", "LICENSE-SVG-Edit.txt", "SVG-Edit", "MIT"),
+            ("LICENSE-MIT.txt", "LICENSE-SVG-Edit.txt", "SVG-Edit core notice", "MIT"),
             ("src/editor/components/jgraduate/LICENSE-Apache2.0.txt", "LICENSE-jGraduate-Apache2.0.txt", "jGraduate", "Apache-2.0"),
         ):
             shutil.copy2(upstream_source / original, source / target)
             license_files.append(target)
             licenses.append({"name": label, "spdx": spdx,
                              "source": WEB + f"arena/transfer-fifth/firsts/{rid}/source/" + original})
+        licenses.append({"name": "SVG-Edit package declaration",
+                         "spdx": load(upstream_source / "package.json")["license"],
+                         "source": WEB + f"arena/transfer-fifth/firsts/{rid}/source/package.json"})
         if (upstream_source / "AUTHORS").is_file():
             shutil.copy2(upstream_source / "AUTHORS", source / "AUTHORS-SVG-Edit.txt")
             license_files.append("AUTHORS-SVG-Edit.txt")
@@ -147,6 +150,8 @@ for row in identity:
                           additionalRegression=product.get("additionalRegression"),
                           keyboardEvidence=product.get("keyboardEvidence"),
                           importFlow=product.get("importFlow"),
+                          versionTransfer=product.get("versionTransfer"),
+                          localReopen=product.get("localReopen"),
                           reviewNotes=WEB + folder + "/review.md"),
         screenshots=shots["initial"], activeScreenshots=shots["active"],
         visualVotes=[dict(kind="independent-ai-review", model=protocol["model"],
