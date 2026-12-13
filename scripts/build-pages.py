@@ -151,7 +151,8 @@ for origin in all_files:
         origin.is_relative_to(source / "arena/images")
         or origin.is_relative_to(source / "cases/products")
     )
-    if suffix == ".zip" or historical_preview or (candidate and not retained):
+    source_map = origin.name.endswith((".js.map", ".mjs.map", ".css.map"))
+    if source_map or suffix == ".zip" or historical_preview or (candidate and not retained):
         archives[origin] = origin
     elif candidate:
         retained_runtime.append(origin)
@@ -203,9 +204,11 @@ def published_url(value, origin, navigation=False):
     return public_evidence_url(archive_url(value, origin), origin, navigation)
 
 def rewrite_css(content, origin):
-    return css_path.sub(
+    content = css_path.sub(
         lambda m: m[0].replace(m["url"], published_url(m["url"], origin), 1), content
     )
+    return re.sub(r"(/\*[#@]\s*sourceMappingURL=)([^\s*]+)(\s*\*/)",
+                  lambda m: m[1] + published_url(m[2], origin) + m[3], content)
 
 def rewrite_script(content, origin):
     # Live Arena previews share an origin. Scope the entrants' storage keys to
@@ -238,7 +241,9 @@ def rewrite_script(content, origin):
         # These initial-preview URLs are consumed by arena/index.html.
         base = source / "arena/data.js" if origin == source / "arena/v08/batch-data.js" and value.startswith("images/") else origin
         return match[0][0] + published_url(value, base) + match[0][-1]
-    return quoted_path.sub(replace, content)
+    content = quoted_path.sub(replace, content)
+    return re.sub(r"(?m)(^[ \t]*//[#@][ \t]*sourceMappingURL=)([^\s]+)",
+                  lambda m: m[1] + published_url(m[2], origin), content)
 
 
 def rewrite_srcset(value, origin):
