@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-13T17:42:08Z",
+  "endedAt": "2026-12-13T17:56:08Z",
+  "observedWorkingSeconds": 840,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "app/dist/editor/index.html",
+  "httpRoot": "app/dist/editor",
+  "checks": [
+    "Rebuilt all workspaces with npm run build --offline after source changes. Final build succeeded with the existing Vite native config and inlineDynamicImports warnings. Confirmed editor index, license and extensions/node_modules/browser-fs-access runtime. See output/build-4.log.",
+    "Real Chromium at 1280x800 using mouse and keyboard and at 390x640 and 320x480 using touch. Opened input/samples/harbor.svg through the SVG-Edit menu. Created, named, saved, renamed, reordered, edited and removed swatches. Applied a custom swatch to both sails. Native Undo restored the two original fills, Redo reapplied both. History 1 to 2 to 1 to 2. Strokes, implicit opacity and workspace height stayed unchanged. See output/final.log and final screenshots.",
+    "Downloaded palette JSON and SVG through the browser download path. Reloaded to verify active palette persistence. Reopened the SVG and imported the palette in new browser contexts on all three sizes. Names, order, colors and rendered fills matched. Tests used browser file input/download, not the operating system file picker.",
+    "Drew 100x60 rectangles with real pointer drags and emulated touches on all sizes, applied the standard palette, used Undo, Redo and Save As. Also tested desktop Shift-click stroke and no fill. See output/finaltools.log.",
+    "Keyboard navigation with Tab, Enter, Space, arrows and Escape plus Ctrl+Z/Y and keyboard activation of editor history controls passed. Checked empty and duplicate names, invalid hex, cancel while editing, switching and deleting palettes, invalid JSON palette content and reload. See output/tab.log.",
+    "Selected individual and multiple shapes with pre-existing opacity 0.42 and 0.81 in a copy of the sample. Verified a long name and 13 colors, applying via dialog and strip, opacity preservation, adjacent undo history, and a reduced 264px-high mobile viewport during editing. See output/opacity.log. Mobile tests used Chromium touch emulation.",
+    "StandardJS passed on edited JS files. The three original touch adapter unit tests passed. Browser and HTTP server fixtures closed on exit.",
+    "During development initial screenshots showed clipped palette and storage controls. Initial touch drawing failed because the tiny flyout handle intercepted taps. Tab changed selection and an off-screen text input raised a focus error. Corrected these and retested. Initial long-palette test incorrectly expected 14 values after entering 13. Corrected the test count, then passed all sizes. Original logs, screenshots and failures remain under output/. One command orchestration reset during source inspection was recovered using the same request. No external intervention."
+  ],
+  "interventions": []
+}

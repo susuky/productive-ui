@@ -1,0 +1,36 @@
+tab BODY > INPUT > inner > SELECT > select-container > select-container > inner > toggle
+tab list > new
+tab name
+message Enter a palette name.
+tab name > add > Pick color 1 > Hex color 1
+message Enter a hex color like #1789AB.
+tab Hex color 1 > cancel > save > BODY > name > add
+tab Hex color 2
+tab Hex color 2 > Move up 2 > Remove color 2 > cancel > save
+tab list > edit > new > Fill #27C38B
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '#E55D4F',
++   '#FFFEF5',
+-   '#123456',
+-   '#123456',
+    2
+  ]
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f27/output/keyboard.cjs:29:9
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/runs/f27/output/browser.cjs:23:2) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ '#E55D4F', '#FFFEF5', 2 ],
+  expected: [ '#123456', '#123456', 2 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0
