@@ -26,3 +26,9 @@ node research/publication/joint-release/second-study/smoke-pass.cjs
 ```
 
 本機檢查以現有原始圖片回應產生的 archive URL，讓尚未推送的圖片也能被實際渲染。公開部署的 HTTP 與版本一致性另存發布回執。完整 Work 的真實公開操作與 783 個歷史展示畫面驗證見 [前一份公開操作紀錄](../public-work/README.md)。
+
+## 正式部署後核對
+
+`543da208c8a86395319c2b352c7017fffb28dd7f` 的 [Pages 部署](https://github.com/susuky/productive-ui/actions/runs/49058901503)成功。03:06–03:07 UTC 的[實際 HTTP 核對](live-public.json)確認 36 個初次交付入口、216 個連到確切 Git 版本的原版截圖，以及研究頁、Page Edge 與 sitemap，全數通過。
+
+03:09 UTC 的[實際瀏覽器驗收](live-browser/result.json)確認研究頁在 1440、390、320 px 無橫向溢出，保留未採用候選版的決定；Arena 成功載入確切版本的原始截圖。Page Edge 的 canonical、名稱及索引設定正確。`verify-live.py` 與 `verify-rendered.cjs` 保留實際核對方法。
