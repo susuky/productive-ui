@@ -1,0 +1,54 @@
+--- a/docs/apps/mend/assets/app.js
++++ b/docs/apps/mend/assets/app.js
+@@ -55,7 +55,7 @@
+ const minutes = value => {const [h,m]=value.split(':').map(Number);return h*60+m};
+ const timeText = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+ function editorDraft(){
+-  return {...sessions.find(s=>s.id===selected),start:$('#start').value,end:$('#end').value,
++  return {...sessions.find(s=>s.id===selected),...Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value])),
+     volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+ }
+ function nearestOpenSlot(draft){
+@@ -223,8 +223,13 @@
+   const current=sessions.find(s=>s.id===id);
+   if(type==='sessionDraft'||type==='noteDraft'){
+     const drafts=type==='sessionDraft'?sessionDrafts:noteDrafts;
+-    if(value===undefined)drafts.delete(id);
+-    else drafts.set(id,value);
++    if(type==='sessionDraft'&&command.discard){
++      const draft=drafts.get(id);
++      for(const [name,previous] of Object.entries(command.discard)){
++        if(JSON.stringify(draft?.[name])===JSON.stringify(previous))delete draft[name];
++      }
++    }else if(value===undefined)drafts.delete(id);
++    else drafts.set(id,type==='sessionDraft'?{...drafts.get(id),...value}:value);
+     return storeDrafts();
+   }
+   const before=sessions,beforeHistory=history;
+@@ -295,13 +300,12 @@
+   if(![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
+   try{if(event.key===KEY){readSaved();const update=JSON.parse(event.newValue||'null');refreshOpenEditors(update?.sessions||sessions);lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
+ });
+-function rememberEditorDraft(){
++function rememberEditorDraft(event){
+   if(!selected)return;
+-  const draft=Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value]));
+-  draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+-  const changes=changedFields(draft,editorBase||sessions.find(s=>s.id===selected));
++  const fields=event?.target?[event.target.name==='volunteer'?'volunteers':event.target.id]:['start','end'];
++  const draft=editorDraft(),patch=Object.fromEntries(fields.filter(name=>[...EDIT_FIELDS,'volunteers'].includes(name)).map(name=>[name,draft[name]]));
+   $('#editor-heading').textContent=draft.title||sessions.find(s=>s.id===selected).title;
+-  rememberDraft('sessionDraft',selected,Object.keys(changes).length?changes:undefined,'#form-message');
++  rememberDraft('sessionDraft',selected,patch,'#form-message');
+ }
+ function openEditor(id,resume=false){
+   readSaved();try{readDrafts()}catch{}
+@@ -359,7 +363,7 @@
+   if(b){const id=b.dataset.edit;openEditor(id,sessionDrafts.has(id))}
+ });
+ $('#close-editor').onclick=()=>withWorkspace(closeEditor);
+-$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected},closeEditor);
++$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected,discard:changedFields(editorDraft(),editorBase)},closeEditor);
+ $('#editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeEditor)});
+ for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+ onSave('#session-form',element=>{

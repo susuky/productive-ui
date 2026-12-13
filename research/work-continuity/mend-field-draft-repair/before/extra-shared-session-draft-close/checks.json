@@ -1,0 +1,68 @@
+{
+  "name": "extra-shared-session-draft-close",
+  "steps": [
+    {
+      "label": "A unfinished time present",
+      "pass": true
+    },
+    {
+      "label": "independent unsaved time survives second session editor",
+      "pass": false,
+      "detail": {
+        "actual": [
+          [
+            "s1",
+            {
+              "station": "Bench B"
+            }
+          ]
+        ],
+        "expected": [
+          [
+            "s1",
+            {
+              "start": "09:14",
+              "station": "Bench B"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "label": "B bench state",
+      "pass": true
+    },
+    {
+      "label": "recover unfinished A time",
+      "pass": false,
+      "detail": {
+        "actual": "09:30",
+        "expected": "09:14"
+      }
+    }
+  ],
+  "actions": [],
+  "errors": [],
+  "downloads": [
+    "extra-shared-session-draft-close/A-typed.json",
+    "extra-shared-session-draft-close/B-typed.json",
+    "extra-shared-session-draft-close/after-reload.json"
+  ],
+  "images": [
+    "extra-shared-session-draft-close/pending-time.png",
+    "extra-shared-session-draft-close/pending-bench.png",
+    "extra-shared-session-draft-close/reopened-session.png",
+    "extra-shared-session-draft-close/failure-end-1.png",
+    "extra-shared-session-draft-close/failure-end-0.png",
+    "extra-shared-session-draft-close/failure-end-2.png"
+  ],
+  "afterTyping": [
+    [
+      "s1",
+      {
+        "station": "Bench B"
+      }
+    ]
+  ],
+  "pass": false
+}

@@ -1,0 +1,44 @@
+{
+  "product": "MEND",
+  "task_id": "1214cc40ec59459d9398ea927fad13c1",
+  "verdict": "FAIL",
+  "pass": false,
+  "version": {
+    "base": "df4704cda175daaccc944a9a42331c7d8a996340",
+    "patch": "frozen-candidate.patch"
+  },
+  "summary": "A 捨棄或還原先前共用的草稿後，B 未改該欄卻在儲存時將舊草稿寫回正式排班。",
+  "evidence": [
+    "first-judgment.json",
+    "review.md",
+    "late-run/late-editor-discard-after-action.json",
+    "late-run/late-editor-discard-stale-time.png",
+    "late-run/late-editor-discard-b-save.json",
+    "late-run/late-editor-discard-after-reopen.json",
+    "discard-run/discard-open-edit-more-edited-again.json",
+    "discard-run/discard-open-edit-more-b-save.json",
+    "discard-run/discard-open-note-b-save.json",
+    "rapid-run/checks.json"
+  ],
+  "tested": {
+    "cases": 41,
+    "passed": 32,
+    "failed": 9,
+    "failuresByImpact": {
+      "displayOnly": 2,
+      "wrongCommit": 7
+    },
+    "jsonDownloads": 208,
+    "csvDownloads": 8,
+    "immediateSavesPassed": 8,
+    "immediateSavesTotal": 8,
+    "immediateUndoExportsPassed": 16,
+    "immediateUndoExportsTotal": 16
+  },
+  "replay": {
+    "command": "bash replay.sh",
+    "narrow": "PICK='^late-editor-(discard|save)$' bash replay.sh",
+    "verified": "runs/replay-LrLbyuVB/results/checks.json",
+    "observed": "Discard 失敗，明確 Save 對照通過。"
+  }
+}

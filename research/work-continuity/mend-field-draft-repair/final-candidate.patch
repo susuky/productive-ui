@@ -1,0 +1,72 @@
+--- a/docs/apps/mend/assets/app.js
++++ b/docs/apps/mend/assets/app.js
+@@ -55,7 +55,7 @@
+ const minutes = value => {const [h,m]=value.split(':').map(Number);return h*60+m};
+ const timeText = value => String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+ function editorDraft(){
+-  return {...sessions.find(s=>s.id===selected),start:$('#start').value,end:$('#end').value,
++  return {...sessions.find(s=>s.id===selected),...Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value])),
+     volunteers:[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value)};
+ }
+ function nearestOpenSlot(draft){
+@@ -223,8 +223,13 @@
+   const current=sessions.find(s=>s.id===id);
+   if(type==='sessionDraft'||type==='noteDraft'){
+     const drafts=type==='sessionDraft'?sessionDrafts:noteDrafts;
+-    if(value===undefined)drafts.delete(id);
+-    else drafts.set(id,value);
++    if(type==='sessionDraft'&&command.discard){
++      const draft=drafts.get(id);
++      for(const [name,previous] of Object.entries(command.discard)){
++        if(JSON.stringify(draft?.[name])===JSON.stringify(previous))delete draft[name];
++      }
++    }else if(value===undefined)drafts.delete(id);
++    else drafts.set(id,type==='sessionDraft'?{...drafts.get(id),...value}:value);
+     return storeDrafts();
+   }
+   const before=sessions,beforeHistory=history;
+@@ -295,13 +300,12 @@
+   if(![KEY,DRAFT_KEY,NOTE_DRAFT_KEY].includes(event.key))return;
+   try{if(event.key===KEY){readSaved();const update=JSON.parse(event.newValue||'null');refreshOpenEditors(update?.sessions||sessions);lastChange=null}readDrafts();updateSaveStatus();if(!$('#editor').open&&!$('#note-editor').open)render()}catch{}
+ });
+-function rememberEditorDraft(){
++function rememberEditorDraft(event){
+   if(!selected)return;
+-  const draft=Object.fromEntries(EDIT_FIELDS.map(name=>[name,$('#'+name).value]));
+-  draft.volunteers=[...document.querySelectorAll('[name=volunteer]:checked')].map(x=>x.value);
+-  const changes=changedFields(draft,editorBase||sessions.find(s=>s.id===selected));
++  const fields=event?.target?[event.target.name==='volunteer'?'volunteers':event.target.id]:['start','end'];
++  const draft=editorDraft(),patch=Object.fromEntries(fields.filter(name=>[...EDIT_FIELDS,'volunteers'].includes(name)).map(name=>[name,draft[name]]));
+   $('#editor-heading').textContent=draft.title||sessions.find(s=>s.id===selected).title;
+-  rememberDraft('sessionDraft',selected,Object.keys(changes).length?changes:undefined,'#form-message');
++  rememberDraft('sessionDraft',selected,patch,'#form-message');
+ }
+ function openEditor(id,resume=false){
+   readSaved();try{readDrafts()}catch{}
+@@ -359,7 +363,7 @@
+   if(b){const id=b.dataset.edit;openEditor(id,sessionDrafts.has(id))}
+ });
+ $('#close-editor').onclick=()=>withWorkspace(closeEditor);
+-$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected},closeEditor);
++$('#cancel-edit').onclick=()=>changeWorkspace({type:'sessionDraft',id:selected,discard:changedFields(editorDraft(),editorBase)},closeEditor);
+ $('#editor').addEventListener('cancel',e=>{e.preventDefault();withWorkspace(closeEditor)});
+ for(const input of [$('#start'),$('#end')])input.addEventListener('input',choices);
+ onSave('#session-form',element=>{
+@@ -383,7 +387,7 @@
+   });
+ };
+ function download(content,type,name){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('.export').open=false}
+-$('#export-csv').onclick=()=>{readSaved();const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')};
++$('#export-csv').onclick=()=>withWorkspace(()=>{readSaved();const cell=s=>'"'+String(s).replaceAll('"','""')+'"';const rows=[['Date','Start','End','Session','Workbench','Volunteers','Notes','Overlaps'],...[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>['2026-12-05',s.start,s.end,s.title,s.station,s.volunteers.map(id=>PEOPLE.find(p=>p.id===id).name).join('; '),s.notes,conflicts(s).map(c=>c.person.name+' / '+c.session.title).join('; ')])];download('﻿'+rows.map(r=>r.map(cell).join(',')).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8','mend-saturday-rota.csv')});
+ $('#export-html').onclick=()=>{readSaved();const rows=[...sessions].sort((a,b)=>a.start.localeCompare(b.start)).map(s=>`<article><time>${clockText(s.start)}–${clockText(s.end)}</time><div><h2>${esc(s.title)}</h2><p>${esc(s.station)}</p><strong>${s.volunteers.map(id=>esc(PEOPLE.find(p=>p.id===id).name)).join(' · ')||'Needs a volunteer'}</strong><p>${esc(s.notes)}</p>${conflicts(s).length?`<p class="warning">Overlap: ${conflicts(s).map(c=>esc(c.person.name)+' also on '+esc(c.session.title)).join('; ')}</p>`:''}</div></article>`).join('');download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mend — Saturday rota</title><style>body{max-width:850px;margin:30px auto;padding:0 20px;background:#f3f1e9;color:#243b32;font:16px/1.5 Arial,sans-serif}h1{font:42px/1.15 Georgia,serif;margin:10px 0}h1 span{font:20px Arial,sans-serif;color:#627065}header>p:first-child{font-size:12px;letter-spacing:1.2px}article{display:grid;grid-template-columns:130px 1fr;gap:20px;border-top:1px solid #b9c5b9;padding:24px 0;break-inside:avoid}h2{font-size:20px;margin:0}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}time{font-weight:bold}.warning{color:#8a3c1b}@media(max-width:500px){article{grid-template-columns:1fr;gap:7px}h1{font-size:30px}h1 span{font-size:17px}body{margin:20px auto}article{padding:20px 0}}</style><header><p>MEND · SATURDAY ROTA</p><h1>5 December <span>2026</span></h1><p>Oakfield Community Hall · ${esc($('#day-time').textContent)}</p></header>${rows}<footer>Shared from Mend · ${new Date().toLocaleDateString('en-GB')}</footer></html>`,'text/html;charset=utf-8','mend-saturday-rota.html')};$('#print').onclick=()=>{$('.export').open=false;window.print()};
+ 
+ $('#session-form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault()});
+@@ -557,7 +561,7 @@
+   readSaved();try{readDrafts()}catch{}
+   return {format:'mend-workspace',version:1,sessions,history,sessionDrafts:[...sessionDrafts],noteDrafts:[...noteDrafts],view:currentView()};
+ }
+-$('#export-workspace').onclick=()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json');
++$('#export-workspace').onclick=()=>withWorkspace(()=>download(JSON.stringify(workspaceDocument(),null,2)+'\n','application/json','mend-workspace.json'));
+ $('#open-workspace').onclick=()=>{$('.export').open=false;$('#workspace-file').click()};
+ let incomingWorkspace=null;
+ $('#workspace-file').onchange=async()=>{

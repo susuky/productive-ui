@@ -1,0 +1,134 @@
+{
+  "at": "2026-12-13T00:12:12.588Z",
+  "baseline": "df4704cda175daaccc944a9a42331c7d8a996340 + frozen-candidate.patch",
+  "mode": "僅以獨立副本公開 README、sample、index、瀏覽器操作與實際下載判斷。未檢閱 app.js。",
+  "decision": "需要修正",
+  "result": "兩個已開啟的 Session 視窗各改一欄可保留、單獨完成、重開、匯入與逐次復原。獨立 notes、HOLD→FINAL、立即關閉或重載及跨頁即時匯出也通過。",
+  "finding": "若 B 開啟編輯器時接到 A 的待辦欄位，A Discard 或改回原值後，B 仍顯示舊草稿，按 Save 會把該欄提交到正式活動。單純 × 再開檔正確。已在時間、Session notes 與 Handover notes 重現。",
+  "example": "A 改 09:15，B 此時開 Edit，僅改工作台。A Discard 後實際下載為正式時間 09:30、僅有工作台草稿。B Save 後已存時間成為遭捨棄的 09:15，關頁重開仍然如此。",
+  "evidence": [
+    "late-run/late-editor-discard-after-action.json",
+    "late-run/late-editor-discard-b-save.json",
+    "late-run/late-editor-discard-after-reopen.json",
+    "late-run/late-editor-discard-stale-time.png"
+  ],
+  "scope": "逐項比對整份 sessions、完整 history、sessionDrafts、noteDrafts。view 另列。兩種先後順序都接受，CSV 逐欄比對。",
+  "runs": [
+    {
+      "dir": "field-run",
+      "cases": 11,
+      "pass": 11,
+      "assertions": 77,
+      "downloads": 61,
+      "differences": [],
+      "errors": 0
+    },
+    {
+      "dir": "note-run",
+      "cases": 14,
+      "pass": 12,
+      "assertions": 107,
+      "downloads": 70,
+      "differences": [
+        {
+          "name": "resume-shared-discard",
+          "fail": [
+            "pending-form"
+          ]
+        },
+        {
+          "name": "resume-handover-discard",
+          "fail": [
+            "untouched"
+          ]
+        }
+      ],
+      "errors": 0
+    },
+    {
+      "dir": "discard-run",
+      "cases": 4,
+      "pass": 0,
+      "assertions": 24,
+      "downloads": 15,
+      "differences": [
+        {
+          "name": "discard-open-save",
+          "fail": [
+            "after-discard",
+            "b-save",
+            "reopened"
+          ]
+        },
+        {
+          "name": "discard-open-edit-more",
+          "fail": [
+            "after-discard",
+            "b-save",
+            "reopened"
+          ]
+        },
+        {
+          "name": "discard-open-no-workbench",
+          "fail": [
+            "after-discard",
+            "b-save",
+            "reopened"
+          ]
+        },
+        {
+          "name": "discard-open-note",
+          "fail": [
+            "still-visible",
+            "b-save",
+            "reopened"
+          ]
+        }
+      ],
+      "errors": 0
+    },
+    {
+      "dir": "rapid-run",
+      "cases": 8,
+      "pass": 8,
+      "assertions": 48,
+      "downloads": 48,
+      "differences": [],
+      "errors": 0
+    },
+    {
+      "dir": "late-run",
+      "cases": 4,
+      "pass": 1,
+      "assertions": 31,
+      "downloads": 22,
+      "differences": [
+        {
+          "name": "late-editor-discard",
+          "fail": [
+            "untouched-time",
+            "b-save",
+            "after-reopen"
+          ]
+        },
+        {
+          "name": "late-editor-revert",
+          "fail": [
+            "untouched-time",
+            "b-save",
+            "after-reopen"
+          ]
+        },
+        {
+          "name": "late-session-notes",
+          "fail": [
+            "untouched-notes",
+            "b-save",
+            "after-reopen"
+          ]
+        }
+      ],
+      "errors": 0
+    }
+  ]
+}
