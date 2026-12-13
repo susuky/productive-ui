@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f2">
+  <title>週末備餐</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2316533e' d='M2 14H30L27 27Q16 32 5 27ZM4 12Q4 7 13 7V4H19V7Q28 7 28 12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="art.js" defer></script>
+  <script src="planner.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <h1><span data-icon="logo"></span>週末備餐</h1>
+      <div class="bar-actions">
+        <span class="status" id="status"></span>
+        <button id="openWork" class="plain" aria-label="開啟工作檔 JSON"><span data-icon="folder"></span>開啟工作檔</button>
+        <button id="saveWork" class="outline" aria-label="下載工作檔 JSON" hidden><span data-icon="download"></span>下載工作檔</button>
+        <button id="workMenu" class="outline" aria-haspopup="dialog" hidden><span data-icon="folder"></span>工作檔<span data-icon="down"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="writeIssue" class="warn" role="alert" hidden>本機儲存失敗，請下載工作檔保留這次修改。<button class="plain" id="retry">重試</button></div>
+    <div class="notice" id="notice" role="status" hidden><span></span><button data-icon="close" class="plain icon" aria-label="關閉訊息"></button></div>
+    <section id="start" aria-labelledby="welcome">
+      <div id="illustration"></div>
+      <div id="landing">
+        <h2 id="welcome">這週，煮什麼？</h2>
+        <p>挑幾道菜、調整份數，買菜清單就備好了。</p>
+        <button class="primary jumbo" id="firstImport" data-import><span data-icon="upload"></span>匯入食譜 JSON</button>
+        <p class="hint">可一次選取多檔<span class="drop-hint">，或將檔案拖到這裡</span></p>
+        <button class="plain demo" id="demo"><span data-icon="book"></span>試用 4 道範例食譜<span data-icon="right"></span></button>
+      </div>
+    </section>
+    <div id="undoBar" class="notice" hidden><span role="status"></span><button class="plain" id="undo"><span data-icon="undo"></span>復原</button><button aria-label="關閉移除提示" id="hideUndo" class="plain icon" data-icon="close"></button></div>
+    <div id="shelf" hidden></div>
+    <div id="workspace" hidden>
+      <section id="planning" aria-labelledby="planTitle">
+        <div class="toolbar">
+          <h2 id="planTitle">本次備餐 <span id="dishCount" class="count"></span></h2>
+          <button class="plain icon" id="compactUndo" data-icon="undo" aria-label="復原移除" hidden></button>
+          <button class="primary" id="choose" aria-haspopup="dialog"><span data-icon="plus"></span>挑選食譜</button>
+        </div>
+        <div id="cards"></div>
+      </section>
+      <section id="receipt" aria-labelledby="shopTitle">
+        <div class="toolbar">
+          <h2 id="shopTitle"><span data-icon="basket"></span>購物清單</h2>
+          <button class="outline" id="csv" aria-label="下載 CSV 購物清單"><span data-icon="download"></span>下載 CSV</button>
+        </div>
+        <div class="progress"><span id="tally"></span><div class="track"><div id="line"></div></div><button id="clear" class="plain" hidden>取消全選</button></div>
+        <ul id="list"></ul>
+      </section>
+    </div>
+  </main>
+  <section id="catalog" aria-labelledby="libraryTitle" hidden>
+    <div class="toolbar">
+      <h2 id="libraryTitle">我的食譜 <span class="count" id="recipeCount"></span></h2>
+      <button data-import class="outline"><span data-icon="upload"></span>匯入食譜 JSON</button>
+      <button class="plain icon" id="closeLibrary" data-icon="close" aria-label="關閉食譜庫"></button>
+    </div>
+    <div class="warn" role="alert" id="importIssue" hidden></div>
+    <div id="choices"></div>
+    <div class="choice-actions">
+      <button class="plain" id="all">全選</button>
+      <button class="primary" id="add" disabled>加入備餐</button>
+    </div>
+  </section>
+  <dialog id="library" aria-labelledby="libraryTitle"></dialog>
+  <dialog id="switcher" class="compact" aria-labelledby="switchTitle">
+    <div class="toolbar"><h2 id="switchTitle">切換菜色</h2><button class="plain icon" data-close data-icon="close" aria-label="關閉"></button></div>
+    <div id="dishes"></div>
+  </dialog>
+  <dialog id="work" class="compact" aria-labelledby="fileTitle">
+    <div class="toolbar"><h2 id="fileTitle">工作檔</h2><button class="plain icon" data-close data-icon="close" aria-label="關閉"></button></div>
+    <p>一份 JSON 帶走所有食譜、備餐份數和購物進度。</p>
+    <button class="primary" id="workSave"><span data-icon="download"></span>下載工作檔 JSON</button>
+    <button class="plain" id="workOpen"><span data-icon="folder"></span>開啟工作檔 JSON</button>
+  </dialog>
+  <dialog id="replace" class="compact" aria-labelledby="replaceTitle">
+    <h2 id="replaceTitle">開啟這份工作檔？</h2>
+    <p id="incoming"></p>
+    <button class="plain" id="backup"><span data-icon="download"></span>先下載目前的工作檔</button>
+    <div class="choice-actions"><button class="outline" data-close>取消</button><button id="confirm" class="primary">取代並開啟</button></div>
+  </dialog>
+  <input type="file" id="recipeFiles" accept=".json,application/json" multiple aria-label="匯入食譜 JSON" hidden>
+  <input type="file" id="workFile" accept=".json,application/json" aria-label="開啟工作檔 JSON" hidden>
+  <div id="drop" hidden>放開以匯入食譜</div>
+  <div class="sr" id="live" role="status"></div>
+</body>
+</html>

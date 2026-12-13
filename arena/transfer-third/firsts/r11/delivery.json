@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-13T03:30:19Z",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "checks": [
+    "Original JSONEditor 10.4.3 operated in Chrome before extension. Original native Tree value, selection, collapse and 320px layout inspected. Two mobile compositions rendered in output/variants.png.",
+    "Node syntax check passed. Served the static entry at a nested HTTP path using bundled dependencies. Chrome was run headlessly without GPU, with independent contexts.",
+    "Tree field clicks on repeated copies at two paths, note revision, collapsed-tree bookmark jump, search, Undo/Redo and remove/restore/re-remove passed.",
+    "Native downloads compared with full expected documents. Data-only JSON kept values and types. Workspace kept both notes, numeric path indices, modified document and selection.",
+    "First mobile views at 390×844, 320×568 and 320×480 showed the selected native field, modified 71 value and note without scrolling. Touch switched bookmarks. Phone edit to 72 and revised note survived fresh desktop import.",
+    "Code edit and Tree return, invalid work file and retry, custom JSON import, keyboard add, dotted key, numeric string, slash and tilde, null, false and leading-zero string passed. No external page requests or browser page errors in the final journey.",
+    "Rendered audit on active desktop and phone, phone drawer/menu, and both 200% text modes returned zero findings after contrast and spacing fixes. Axe on wrapper surfaces in active desktop/phone and phone drawer returned zero violations. At 200% on 320×480 the field and value remain visible and the note starts in view. Long labels or notes scroll.",
+    "Evidence in output/journey-final.log, output/final-audit.json, output/arrival-320x480.png, output/journey-list.png and output/return-desktop.png. Temporary servers and browsers closed by output/session.cjs."
+  ],
+  "interventions": [
+    "First Chrome launch failed because the run directory exceeded the Unix socket path limit. Retried with a shorter reference to the same run-local temporary directory.",
+    "WebCodex returned INVALID_ARGUMENT on three edit requests (update1, newstyle, stylealone). Used a smaller targeted edit. No pause durations deducted."
+  ],
+  "endedAt": "2026-12-13T03:45:05Z",
+  "observedWorkingSeconds": 886
+}
