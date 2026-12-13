@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>海風展館 · 巡點記錄</title>
+<link rel="stylesheet" href="./vendor/leaflet.css">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="12" fill="#006b61"/>
+      <path d="M20 26C14 20 11.7 16.6 11.7 13.7A8.3 8.3 0 0 1 28.3 13.7C28.3 16.6 26 20 20 26Z" fill="#fff"/>
+      <circle cx="20" cy="13.8" r="3.5" fill="#006b61"/>
+      <path d="M7 29q3.25 -3 6.5 0t6.5 0t6.5 0t6.5 0M9 33q2.75 -2.4 5.5 0t5.5 0t5.5 0t5.5 0" stroke="#81e3ca" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h1>海風展館</h1>
+  </div>
+  <span id="status" role="status"></span>
+  <nav aria-label="資料交接">
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="import" title="匯入交接檔 (JSON)" aria-label="匯入交接檔 JSON"><i data-icon="upload"></i><span>匯入<span class="wide"> JSON</span></span></button>
+    <button id="csv" title="匯出 CSV" aria-label="匯出 CSV"><i data-icon="table"></i><span><span class="wide">匯出 </span>CSV</span></button>
+    <button id="export" class="navy" title="匯出完整交接檔 (JSON)" aria-label="匯出交接檔 JSON"><i data-icon="download"></i><span><span class="wide">匯出</span>交接檔</span></button>
+  </nav>
+</header>
+<main>
+  <section id="canvas" aria-label="場地地圖">
+    <div id="map" aria-label="展館平面圖"></div>
+    <div class="tools">
+      <div id="readout">
+        <i data-icon="target"></i>
+        <output id="position" aria-live="polite">點選地圖查看座標</output>
+      </div>
+      <button type="button" class="primary" id="place"><i data-icon="plus"></i>新增巡點</button>
+    </div>
+    <div id="instruction" role="status" hidden></div>
+  </section>
+  <aside aria-label="巡點清單">
+    <div class="overview">
+      <div class="summary">
+        <h2>巡點記錄</h2>
+        <span id="count" aria-live="polite"></span>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="巡點完成進度"></progress>
+      <div id="filters" role="group" aria-label="依狀態篩選" hidden>
+        <button data-filter="all">全部</button>
+        <button data-filter="open">待巡</button>
+        <button data-filter="done">已完成</button>
+      </div>
+    </div>
+    <div id="scroll">
+      <div id="empty">
+        <svg aria-hidden="true" viewBox="0 0 176 114" width="164" height="106" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 89 38 40 75 49 115 30 147 40 160 88 115 80 72 99Z" fill="#dfefea"/>
+          <path d="M16 82 38 33 75 42 115 23 147 33 160 81 115 73 72 92Z" fill="#fff" stroke="#8eafa6"/>
+          <path d="M75 42 72 92 115 73V23Z" fill="#e5f5ef" stroke="#8eafa6"/>
+          <path d="M46 65q27 -30 32 -3t42 -6" stroke="#137469" stroke-width="2.5" stroke-dasharray="4 5"/>
+          <circle cx="46" cy="65" r="5" fill="#fcbd66" stroke="#bc5c09"/>
+          <path d="M119 55Q101 35 101 25a18 18 0 1 1 36 0Q137 35 119 55Z" fill="#00786a" stroke="#00685e"/>
+          <circle cx="119" cy="25" r="7" fill="white"/>
+        </svg>
+        <h3>還沒有巡點</h3>
+        <p>點選地圖上的位置新增巡點，<br>或匯入交接檔繼續巡查。</p>
+        <button id="sample"><i data-icon="map"></i>載入範例</button>
+      </div>
+      <div id="list"></div>
+    </div>
+    <div id="undoBar" hidden>
+      <span id="deleted"></span><button id="undo"><i data-icon="undo"></i>復原</button>
+    </div>
+  </aside>
+</main>
+<template id="record">
+  <form class="editor">
+    <label class="field">名稱<input name="pointName" type="text" required placeholder="輸入巡點名稱" autocomplete="off"></label>
+    <div class="coords">
+      <label class="field">X 座標<input type="number" step="any" name="x" min="0" max="900" required></label>
+      <label class="field">Y 座標<input type="number" step="any" name="y" min="0" max="600" required></label>
+    </div>
+    <label class="field">備註<textarea name="note" rows="3" placeholder="輸入巡查事項或交接內容"></textarea></label>
+    <label class="completed"><input type="checkbox" name="done">已完成</label>
+    <div class="actions">
+      <button class="remove" type="button" title="刪除巡點" aria-label="刪除巡點"><i data-icon="trash"></i>刪除</button>
+      <button class="cancel" type="button">取消</button>
+      <button class="primary save" type="submit">儲存</button>
+    </div>
+  </form>
+</template>
+<div id="toast" role="status" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogInfo">
+  <form method="dialog">
+    <h2 id="dialogTitle"></h2><p id="dialogInfo"></p>
+    <div class="actions">
+      <button id="stay" value="cancel" autofocus>取消</button>
+      <button class="primary" id="confirm" value="yes">確定</button>
+    </div>
+  </form>
+</dialog>
+<script src="./vendor/leaflet.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
