@@ -1,0 +1,316 @@
+{
+  "decision": "do-not-adopt",
+  "candidate": "candidate-pui-v5",
+  "recordedAt": "2026-12-13T19:41:08.656230+00:00",
+  "firstDecision": "decision-first.json",
+  "changesToFirstDecision": [],
+  "publicSummary": "Keep the current release. The fifth candidate won 7 of 9 visual comparisons against Oil UI and 4 of 9 continuation comparisons against the release. It won 2 of 3 on clearance, 0 of 3 on the meter log and 2 of 3 on SVG-Edit. Both versions passed all 108 fixed checks each. All six candidate and release SVG builds lost arrow-key movement after toolbar history actions in the tested sequence. The original editor retained it.",
+  "gates": {
+    "visualVsOil": {
+      "pass": true,
+      "minimumWins": 6,
+      "score": {
+        "wins": 7,
+        "ties": 0,
+        "losses": 2,
+        "unobserved": 0,
+        "plannedPairs": 9
+      },
+      "winsByTask": {
+        "clearance-stack": 3,
+        "meter-intervals": 1,
+        "svg-palettes": 3
+      }
+    },
+    "overallVsRelease": {
+      "pass": false,
+      "minimumWins": 6,
+      "score": {
+        "wins": 4,
+        "ties": 0,
+        "losses": 5,
+        "unobserved": 0,
+        "plannedPairs": 9
+      },
+      "shortfall": 2
+    },
+    "overallEachTask": {
+      "pass": false,
+      "minimumWinsPerTask": 2,
+      "results": {
+        "clearance-stack": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1,
+          "unobserved": 0,
+          "plannedPairs": 3
+        },
+        "meter-intervals": {
+          "wins": 0,
+          "ties": 0,
+          "losses": 3,
+          "unobserved": 0,
+          "plannedPairs": 3
+        },
+        "svg-palettes": {
+          "wins": 2,
+          "ties": 0,
+          "losses": 1,
+          "unobserved": 0,
+          "plannedPairs": 3
+        }
+      },
+      "shortfalls": {
+        "meter-intervals": 2
+      }
+    },
+    "everyCoreCheckNondecreasing": {
+      "pass": true,
+      "compared": 36,
+      "candidateEqualToRelease": 36,
+      "regressions": [],
+      "evidence": "counts.json"
+    },
+    "everyTaskTotalNondecreasing": {
+      "pass": true,
+      "counts": {
+        "clearance-stack": {
+          "no-skill": 36,
+          "release": 36,
+          "candidate": 36,
+          "oil-ui": 36
+        },
+        "meter-intervals": {
+          "no-skill": 36,
+          "release": 36,
+          "candidate": 36,
+          "oil-ui": 36
+        },
+        "svg-palettes": {
+          "no-skill": 36,
+          "release": 36,
+          "candidate": 36,
+          "oil-ui": 36
+        }
+      }
+    },
+    "noNewMajorCandidateDataLoss": {
+      "pass": true,
+      "originalFindings": [],
+      "independentCandidateFindings": []
+    },
+    "upstreamAndLicenses": {
+      "pass": true,
+      "products": 12,
+      "originalSourcePathsPerProduct": 676,
+      "missing": [],
+      "unchangedAttributionFiles": [
+        "AUTHORS",
+        "LICENSE-MIT.txt",
+        "archive/screencasts/svgopen2010/LICENSE-Apache2.0.txt",
+        "licenseInfo.json",
+        "src/editor/components/jgraduate/LICENSE-Apache2.0.txt",
+        "src/editor/extensions/ext-shapes/shapelib/license-MIT-raphael.txt"
+      ],
+      "evidence": "builds.json"
+    },
+    "originalFeaturesPreserved": {
+      "pass": false,
+      "preserved": [
+        "Meter data and migration including the empty meter, correction, file replacement, Undo and transfer",
+        "SVG-Edit native Open, selection, shape editing, drawing, Save, Save As, reopen, Undo and Redo"
+      ],
+      "regressed": "After toolbar history actions, selecting a shape leaves focus on the toolbar. ArrowRight then fails to nudge the new selection. Reproduced against upstream for all three candidate and release pairs. The next Undo can revert the preceding paint instead.",
+      "candidate": [
+        "Z09",
+        "Z36",
+        "Z11"
+      ],
+      "release": [
+        "Z34",
+        "Z30",
+        "Z20"
+      ],
+      "coreScoreChange": 0,
+      "evidence": [
+        "replay/S1-focus.log",
+        "replay/S2-arrow.log",
+        "replay/svg-palettes/group-3/adopt-original/original/run.json",
+        "replay/svg-palettes/group-3/adopt-next/Z11/run.json",
+        "replay/svg-palettes/group-3/adopt-recovery/Z11/run.json"
+      ]
+    }
+  },
+  "scope": {
+    "frozenAt": "2026-12-13T14:55:00.711034+00:00",
+    "revealedAt": "2026-12-13T19:28:27.567923+00:00",
+    "submissions": 36,
+    "groups": 9,
+    "observations": 432,
+    "originalStatusCounts": {
+      "pass": 432
+    },
+    "pairDecisions": 162,
+    "hostEnvironment": {
+      "tools": "Same ll1 permissions, network, Node 24.15, Playwright 1.65.2, Chromium 159.0.8154.6 and free public sources. No paid APIs, model routing, other workers or GPU work.",
+      "keyboardAndTouch": "Normal keyboard navigation on desktop and touch on phones are explicit common requirements.",
+      "entry": {
+        "clearance-stack": "site/index.html",
+        "meter-intervals": "site/index.html",
+        "svg-palettes": "app/dist/editor/index.html"
+      }
+    },
+    "model": "gpt-6.3-astra",
+    "reasoning": "max",
+    "sameConditionEvidence": "Protocol and snapshots define the assignment. Every builder output contains Playwright code. Delivery records have no per-run host model or effort fields.",
+    "queueSeconds": 0,
+    "softTargetSeconds": 900,
+    "exceededBySeconds": {
+      "Z09": 47.418,
+      "Z36": 9.508,
+      "Z11": 63
+    }
+  },
+  "deficiencies": [
+    {
+      "gate": "overallVsRelease",
+      "detail": "4 wins out of 9. Six required.",
+      "evidence": "pairs.json"
+    },
+    {
+      "gate": "overallEachTask",
+      "task": "meter-intervals",
+      "detail": "0 wins out of 3. Two required. Reviewers preferred the release for checking adjacent anomalies, keeping the corrected row in view and restoring its context.",
+      "pairs": [
+        [
+          "Z24",
+          "Z16"
+        ],
+        [
+          "Z19",
+          "Z29"
+        ],
+        [
+          "Z07",
+          "Z14"
+        ]
+      ],
+      "evidence": [
+        "../reviews/meter-intervals/group-1/rankings.json",
+        "../reviews/meter-intervals/group-2/rankings.json",
+        "../reviews/meter-intervals/group-3/rankings.json"
+      ]
+    },
+    {
+      "gate": "originalFeaturesPreserved",
+      "task": "svg-palettes",
+      "detail": "After toolbar history actions, selecting a shape leaves focus on the toolbar. ArrowRight then fails to nudge the new selection. Reproduced against upstream for all three candidate and release pairs. The next Undo can revert the preceding paint instead.",
+      "evidence": [
+        "replay/S1-focus.log",
+        "replay/S2-arrow.log",
+        "replay/svg-palettes/group-3/adopt-original/original/run.json",
+        "replay/svg-palettes/group-3/adopt-next/Z11/run.json",
+        "replay/svg-palettes/group-3/adopt-recovery/Z11/run.json"
+      ]
+    }
+  ],
+  "verification": {
+    "recomputed": "Direct comparison of all 162 pairs and 432 product checks with the isolated public recomputation agreed.",
+    "screenshots": 576,
+    "originalDownloads": 1540,
+    "liveProductDownloads": 651,
+    "independentOutputDiscrepancies": [],
+    "replayProducts": 18,
+    "upstreamControlDownloads": 2,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "resolvedCoreEvidence": 6325,
+    "resolvedRecoveryEvidence": 269,
+    "unresolvedPaths": [],
+    "firstReplayObservations": [
+      {
+        "alias": "Z06",
+        "condition": "release",
+        "check": "C09",
+        "viewport": [
+          1440,
+          900
+        ],
+        "finding": "First reopen showed only Rotor cover after saving Revised. The same script in a fresh session showed both versions and completed transfer.",
+        "cause": "undetermined",
+        "evidence": [
+          "replay/clearance-stack/group-1/adopt-core/Z06/1440-revision/C06-save.json",
+          "replay/clearance-stack/group-1/adopt-core/Z06/1440-revision/C09-list.json",
+          "replay/C1-Z06-retry/Z06/1440-revision/C09-list.json"
+        ]
+      },
+      {
+        "alias": "Z24",
+        "condition": "candidate",
+        "check": "M09",
+        "viewport": [
+          320,
+          480
+        ],
+        "finding": "The first live runner reported no prompt after a conflicting file. The screenshot and DOM show a zero-meter replacement prompt open. The wait also accepted a previous error. An unchanged fresh replay completed the replacement and Undo.",
+        "cause": "reader timing",
+        "evidence": [
+          "replay/meter-intervals/group-1/adopt-core/Z24/320/M09-first-failure.png",
+          "replay/meter-intervals/group-1/adopt-core/Z24/320/run.json",
+          "replay/M1-Z24-retry/Z24/320/run.json"
+        ]
+      }
+    ],
+    "firstScoreChanges": [],
+    "denominatorChanges": []
+  },
+  "tokenEfficiency": {
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "targetReductionPercent": 20,
+    "status": "unmet",
+    "separateFromAdoption": true
+  },
+  "usage": {
+    "hostTokenFieldsExposed": false,
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "efficiencyGate": "unmet",
+    "evidence": "Host collaboration metadata exposes model, effort and agent status, with no actual token or cost counters. Source size and duration are not substitutes."
+  },
+  "evidence": [
+    "decision-first.json",
+    "builds.json",
+    "counts.json",
+    "pairs.json",
+    "counter.log",
+    "recount.log",
+    "recount-first.log",
+    "recount-correction.patch",
+    "calculated.json",
+    "original-outputs.csv",
+    "original-outputs.json",
+    "original-samples.json",
+    "one-step-blue.json",
+    "live-outputs.csv",
+    "live-outputs.json",
+    "live-samples.json",
+    "live-observations.json",
+    "staging.log",
+    "session.log"
+  ]
+}

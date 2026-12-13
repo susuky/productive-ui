@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Meter log</title>
+  <link rel="stylesheet" href="log.css">
+  <script defer src="log.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap toolbar">
+      <h1>
+        <svg aria-hidden="true" class="brand" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="10" fill="#0c554a"/>
+          <path d="M6 19a11 11 0 1 1 22 0M8 13l2 1M17 8v3M26 13l-2 1" stroke="#c6f38d" fill="none" stroke-width="2" stroke-linecap="round"/>
+          <path d="m19 12-8 9h5l-1 7 8-10h-5z" fill="#fff"/>
+        </svg>
+        Meter log
+      </h1>
+      <div class="actions">
+        <button id="undo" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 4-5 5 5 5M5 9h9a6 6 0 0 1 0 12h-2"/></svg>Undo</button>
+        <button id="redo" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 4 5 5-5 5M19 9h-9a6 6 0 0 0 0 12h2"/></svg>Redo</button>
+        <div class="fileGroup">
+          <button id="filesToggle" aria-controls="files" aria-expanded="false">Files<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div id="files">
+            <button id="csv"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>CSV</button>
+            <button id="backup">Save JSON</button>
+            <button id="open">Open JSON</button>
+            <input id="file" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <label for="meter">Meter</label>
+      <div class="switch">
+        <select id="meter"></select>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+      <button id="add" class="primary">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>
+        Add reading
+      </button>
+    </div>
+    <p id="status" role="status"></p>
+    <section aria-label="Meter readings" class="ledger">
+      <div id="summary">
+        <button id="methodToggle" aria-controls="method" aria-expanded="false">
+          <span id="benchmark"></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+        </button>
+        <span id="count"></span>
+        <button id="review" hidden>
+          <span id="reviewCount"></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div id="method" hidden>
+        <p><strong>Used</strong> is the difference from the previous reading on this meter. Each bar shows that difference per 24 hours at the property. A longer gap can mean more energy at the same daily rate.</p>
+        <p>The tick marks the median of this meter’s positive daily rates. With at least three, <strong>High</strong> means twice the median or more and <strong>Low</strong> means half or less. A <strong>Drop</strong> means the total fell. Check both readings. <strong>Flat</strong> means the total stayed the same.</p>
+      </div>
+      <table aria-label="Readings and usage since the previous reading" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" class="date">Read at</th>
+            <th scope="col" class="amount">Total <span>kWh</span></th>
+            <th scope="col" class="used">Used <span>kWh</span></th>
+            <th scope="col" class="rate"><span class="wide">Daily use </span><span>kWh/day</span></th>
+            <th scope="col" class="notes">Note</th>
+            <th scope="col" class="edit"><span class="visuallyHidden">Edit reading</span></th>
+          </tr>
+        </thead>
+        <tbody id="entries" role="rowgroup"></tbody>
+      </table>
+      <p id="empty" hidden>No readings yet. Add a reading to begin.</p>
+    </section>
+    <template id="editIcon">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4"/></svg>
+    </template>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="entry">
+      <h2 id="title">Add reading</h2>
+      <label>Meter<select id="target"></select></label>
+      <div id="newMeter" hidden>
+        <label>New meter ID<input id="newId" type="text"></label>
+        <label>Meter name<input id="newName" type="text"></label>
+      </div>
+      <label>Read at<input id="at" type="datetime-local" required></label>
+      <label>Total kWh<input id="total" type="number" min="0" step="0.001" required inputmode="decimal" aria-describedby="preview"></label>
+      <div id="preview" aria-live="polite"></div>
+      <label>Note<textarea id="note" rows="2"></textarea></label>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="remove">Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="replace" aria-labelledby="question">
+    <h2 id="question">Replace this log?</h2>
+    <p id="incoming"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button class="primary" value="replace">Replace</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "startedAt": "2026-12-13T19:32:05.556371080Z",
+  "endedAt": "2026-12-13T19:46:34.325363Z",
+  "observedWorkingSeconds": 868.769,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "completion": "Implemented and exercised the graph review, persistence, responsive views and existing editor and export workflows.",
+  "decisions": [
+    "Start with dependencies.dot and select the first most-connected node, Records. Original Graphviz example is in More options.",
+    "Desktop defaults to a split workspace. Phones default to Diagram. Shared state uses Graphviz node names, DOT, engine, selected name and notes. The address bar updates with edits. Share uses a local compressed URL and Save review downloads JSON.",
+    "Native exports are generated before review highlighting. Original HTML, main.js and styles are preserved in site/source, with the complete Ace directory, runtime, notices and README in site.",
+    "View changes are immediate. Selected nodes and incident edges turn blue. A blue dot marks a note."
+  ],
+  "checks": [
+    "Passed the final initial and selected-note screenshot lint at 1440x900, 390x640 and 320x480. Visually checked screenshots. See output/baseline, output/final/report.json and output/final.",
+    "Passed Playwright with locale en-US, deviceScaleFactor 1, isMobile and hasTouch enabled for phones. Measured CSS width, height and document scroll width 1440/900/1440, 390/640/390, 320/480/320. Tested at /tools/graph/ over a loopback HTTP origin with outside requests blocked. No outside requests or uncaught browser errors in the passing suites.",
+    "Passed output/flows2.log. Verified exact supplied DOT, both Check identities and distinct multiline notes including Unicode, neighbor navigation, keyboard activation, JSON download, malformed file and recovery, reload, local compressed URL and copy confirmation. Reopened desktop reviews in fresh phone contexts via Share link at 390 and file at 320. Edited and reopened both on desktop. Original example rendered on both phones.",
+    "Passed output/native6.log. Checked Ace cursor, Ctrl+Z, Ctrl+F and Ctrl+comma, settings via touch including Done, zoom and pan across views, fit, touchscreen pan, raw SVG, actual downloads for SVG, PNG, JSON, plain, XDOT and PS. Tested changes to quoted and chained IDs, subgraph, port, self-loop, renamed label, invalid DOT and undo recovery.",
+    "Passed output/engines1.log. Tested all ten native engines on positioned DOT, preserved selected ID and note, incoming and outgoing names, review file picker, changed Ace theme to TextMate, original raw and fragment URLs, touch Undo and Redo.",
+    "The 285px-tall additional viewport check verified that a focused note remained onscreen with reduced available height. A physical on-screen keyboard was not exercised.",
+    "Used self-review only per work order. No independent reviewer. Browser and server lifecycles exited after the checks."
+  ],
+  "firstFailures": [
+    "The Node require probe did not expose Viz.instance. Inspected Graphviz output with the supplied UMD build evaluated in a CommonJS scope. The browser uses the original local script.",
+    "The first baseline screenshot browser exited early. Used a local headless Chromium launcher with GPU disabled for subsequent captures.",
+    "output/native1.log timed out on Ctrl+comma immediately after Escape in Ace search. Waiting for Ace focus restoration before sending the shortcut passed.",
+    "output/native2.log used exact string comparison on a transform differing by about 1e-14 px. Compared numeric values to 0.01 px after layout settled.",
+    "output/native3.log assumed a string typed key by key formed one native undo group. Ace split the two slashes out. A single text insertion and undo passed.",
+    "output/native4.log expected Graphviz to reject text after a closed graph. Graphviz accepted it. An incomplete edge inside the graph triggered the error and recovery test.",
+    "Inspection found the original Ace close control clipped on phones. A patch helper hit an escaping syntax error, then the corrected edit supplied a visible Done action. The final touch test passed."
+  ],
+  "queueObservation": "A command briefly reported queued without separate queue duration. No time was deducted.",
+  "unfinished": [],
+  "interventions": []
+}

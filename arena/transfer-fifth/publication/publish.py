@@ -92,10 +92,12 @@ for row in identity:
     if source.exists():
         shutil.rmtree(source)
     original_site = STUDY / "firsts" / rid / "site"
-    # Keep upstream browser test fixtures with the complete first submission.
-    # Every editor runtime asset and license remains in the live preview.
+    # The live Arena entry uses the ESM editor. Complete tests and the alternate
+    # IIFE distribution remain in each immutable first submission.
     def preview_files(directory, names):
-        return ["tests"] if task == "svg-palettes" and Path(directory) == original_site and "tests" in names else []
+        if task == "svg-palettes" and Path(directory) == original_site:
+            return [n for n in names if n in {"tests", "iife-index.html", "iife-Editor.js", "iife-Editor.js.map"}]
+        return []
     shutil.copytree(original_site, source, ignore=preview_files)
     license_files = ["LICENSE-Productive-UI.txt"]
     shutil.copy2(ROOT / "LICENSE", source / license_files[0])

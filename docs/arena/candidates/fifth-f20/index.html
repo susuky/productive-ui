@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meter log</title>
+  <link rel="stylesheet" href="log.css">
+  <script defer src="log.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="undoIcon" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5M3 10h12a6 6 0 0 1 0 12h-4" transform="translate(0 -1.5)"/></symbol>
+      <symbol id="editIcon" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></symbol>
+      <symbol id="downIcon" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+      <symbol id="infoIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></symbol>
+      <symbol id="filesIcon" viewBox="0 0 24 24"><path d="M3 6Q3 4 5 4h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2ZM3 10h18"/></symbol>
+      <symbol id="plusIcon" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="alertIcon" viewBox="0 0 24 24"><path d="M10.2 4.4a2 2 0 0 1 3.6 0L22 18a1.8 1.8 0 0 1-1.6 2.7H3.6A1.8 1.8 0 0 1 2 18zM12 10v4m0 3v.1"/></symbol>
+    </defs>
+  </svg>
+  <header class="top">
+    <div class="wrap">
+      <h1><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect fill="#123d38" width="40" height="40" rx="11"/><g stroke="#92eacc" stroke-linecap="round" stroke-width="2.7"><path d="m7.5 24 .4-3m2-5 1.6-2.2m4.1-3 2.4-.6m5.2.1 2.5 1M31 17l1 2.8M32.4 24v1"/></g><path fill="#ffb876" d="m16 25 13-12-6.6 16Z"/><circle cx="19.3" cy="27" r="4" fill="#ffb876"/></svg>Meter log</h1>
+      <div class="actions">
+        <button id="undo" disabled><svg aria-hidden="true"><use href="#undoIcon"/></svg>Undo</button>
+        <div class="files">
+          <button id="files" aria-expanded="false" aria-controls="fileMenu"><svg aria-hidden="true"><use href="#filesIcon"/></svg>Files<svg class="caret" aria-hidden="true"><use href="#downIcon"/></svg></button>
+          <div id="fileMenu" hidden>
+            <button id="csv">Download CSV</button>
+            <button id="backup">Save JSON</button>
+            <button id="open">Open JSON</button>
+          </div>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="tools" aria-label="Meter and readings">
+      <label class="choice">
+        <span id="meterName" aria-hidden="true"></span>
+        <svg aria-hidden="true"><use href="#downIcon"/></svg>
+        <select id="meter" aria-label="Meter"></select>
+      </label>
+      <button id="add" class="primary"><svg aria-hidden="true"><use href="#plusIcon"/></svg>Add reading</button>
+    </section>
+    <p id="status" role="status"></p>
+    <section id="usage" aria-label="Usage between readings">
+      <div id="detail" aria-live="polite" aria-atomic="true"></div>
+      <div id="chart">
+        <div class="chartHead">
+          <h2>Daily average <span>kWh/day</span></h2>
+          <span id="median"></span>
+          <button id="help" aria-label="How usage and unusual changes are calculated"><svg aria-hidden="true"><use href="#infoIcon"/></svg></button>
+        </div>
+        <div id="plot">
+          <div id="reference"></div>
+          <div id="bars" role="group" aria-label="Daily average by interval end"></div>
+        </div>
+      </div>
+    </section>
+    <section class="log" aria-labelledby="logHeading">
+      <div class="titleRow">
+        <h2 id="logHeading">Readings <span id="count"></span></h2>
+        <button id="unusual" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#alertIcon"/></svg><span></span></button>
+      </div>
+      <table aria-labelledby="logHeading">
+        <thead><tr><th>Read at</th><th class="amount">Total <span>kWh</span></th><th class="used">Used <span>kWh</span></th><th class="daily">kWh/day</th><th class="notes">Note</th><th class="editCol"><span class="sr">Edit</span></th></tr></thead>
+        <tbody id="entries"></tbody>
+      </table>
+      <p id="empty" hidden>No readings yet.</p>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="entry">
+      <div class="fields">
+        <h2 id="title">Add reading</h2>
+        <label>Meter<select id="target"></select></label>
+        <div id="newMeter" hidden>
+          <label>New meter ID<input id="newId" type="text"></label>
+          <label>Meter name<input id="newName" type="text"></label>
+        </div>
+        <label>Read at<input id="at" type="datetime-local" required></label>
+        <span id="readBack"></span>
+        <label>Total kWh<input id="total" type="number" min="0" step="0.001" required inputmode="decimal"></label>
+        <div id="preview" aria-live="polite"></div>
+        <label>Note<textarea id="note" rows="2"></textarea></label>
+        <p id="error" role="alert"></p>
+      </div>
+      <div class="actions">
+        <button type="button" id="remove">Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="replace" aria-labelledby="question">
+    <h2 id="question">Replace this log?</h2>
+    <p id="incoming"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button class="primary" value="replace">Replace</button>
+    </form>
+  </dialog>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">Reading the chart</h2>
+    <p><b>Used</b> is the change since the previous reading on this meter. The first reading sets the starting total.</p>
+    <p>Each bar ends on the date shown. Its height is the average per 24 hours, using the time between readings on the property clock. Select a bar to see or edit either reading.</p>
+    <p>With three or more positive intervals, the dashed line marks this meter’s median daily rate across the entire log. <b>High</b> means at least twice that rate. <b>Low</b> means half or less.</p>
+    <p><b>Flat</b> means zero use. A <b>drop</b> means the total went down. Check both readings or look for a meter reset. Neither enters the median.</p>
+    <form method="dialog" class="actions"><button class="primary">Close</button></form>
+  </dialog>
+</body>
+</html>

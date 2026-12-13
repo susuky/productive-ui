@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-13T19:47:14.377Z",
+  "endedAt": "2026-12-13T20:01:30.801Z",
+  "observedWorkingSeconds": 852.424,
+  "observedQueueSeconds": 4,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, captured the supplied product at all requested sizes. The phone preview extended below the fold and required scrolling for properties. The supplied Spare button had a contrast warning. Evidence in output/before.",
+    "Node syntax passed. No build step. The final browser checks served site/ at /proof/nested/sheet/ with Chromium en-US, DPR 1. Observed CSS viewports 1440x900 desktop, 390x640 and 320x480 touch + mobile. No page errors or external requests. See output/check.cjs and output/final-check/results.json.",
+    "At the three actual CSS viewports in that order, the fitted paper was 509.08 x 719.97, 262.31 x 370.98 and 161.91 x 228.97 CSS pixels. Sample, stacked stickers, rotated warnings and the legacy long-name project kept the paper and numeric controls in the viewport.",
+    "Passed on all three viewports: choose the two Studio pass labels by number/date, navigate flagged stickers, tap through layers, move the lower fully covered sticker from 12,12 to 28,32 mm by touch or mouse, undo in one step, Find space and undo, adjust five geometry fields, rotate both ways, edit text and date, zoom and fit. Desktop Tab/Enter, nudge, Ctrl+Z and Ctrl+S passed.",
+    "Rotated rectangles touching exactly passed without a flag. A 0.01 mm overlap and a 0.01 mm inset violation were flagged. Recovering with Find space passed.",
+    "Passed Save/reload, automatic resume, restoration from the original local key and snapshot, original v1 JSON, export/import plus undo, malformed JSON and storage failure feedback. A separate browser context imported reordered pages and labels with duplicate IDs across pages. Reopening retained the correct Spare selection using the page and sticker IDs.",
+    "Parsed actual SVG downloads from each viewport. The current page had five stickers, the edited transform and escaped text, a 210mm by 297mm root with the correct viewBox, and no editing overlays. Desktop print SVG matched the download. pdfinfo reported one A4 page, 594.96 x 841.92 pt, in output/final-check/A4.pdf.",
+    "Final screenshot lint at all three sizes for overlap and rotation passed. See output/final/report.json and output/final-check/*.png. Visual and interaction review were self-checks under the independent work order."
+  ],
+  "firstFailures": [
+    "The initial baseline screenshot utility exited before browser startup. An output-local Chromium launcher and short temporary path were used after observing a Unix socket path length failure and an incorrectly escaped path. Baselines then succeeded.",
+    "The first visual pass showed a cramped right edge on the 320px phone, especially when the project changed. Constrained the root grid and rechecked the actual viewport and element bounds.",
+    "Two early screenshot steps targeted the phone-only picker and text switch at desktop width and reported hidden controls in output/states/report.json. Desktop shows the same controls directly. Subsequent Playwright checks exercised desktop navigation and mobile toggles separately."
+  ],
+  "design": "Existing three-column editor on desktop, compact mobile control dock and full-sheet view. Numbered overlap badges and hatching, nearest gap, zoom and one-step placement. Live updates with brief button transitions. Existing artwork, data, license, geometry and output renderer retained.",
+  "completion": "Implemented and checked the requested flows. Find space checks candidate positions along nearby bounds and safe edges. Physical phone keyboards and physical printers were not exercised.",
+  "observedElapsedSeconds": 856.424,
+  "queueNote": "Counted 4 seconds conservatively for two commands observed queued before the runner printed UTC, at 19:52:36 to 19:52:39 and 19:54:04 to 19:54:06. Other tool and browser time included.",
+  "interruptions": [],
+  "interventions": []
+}

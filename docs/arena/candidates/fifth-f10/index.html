@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axial · Clearance calculator</title>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path fill="#2259dc" d="m1 25 17-9 17 9v4l-17-9-17 9zm0-8 17-9 17 9v5l-17-9-17 9zm0-8L18 0l17 9v5L18 5 1 14z"/><path fill="#5286ff" d="m5 30 13-7 13 7-13 6z"/></svg>Axial</div>
+<nav aria-label="File">
+<button class="flat" id="new" data-icon="plus">New</button>
+<button class="flat" id="open" data-icon="folder">Open</button>
+<button class="flat" id="import" data-icon="import">Import</button>
+<span class="sep"></span>
+<button class="outline" id="export" data-icon="download">Export</button>
+<button class="primary" id="save" data-icon="save">Save</button>
+</nav>
+</div></header>
+<main class="wrap">
+<section class="project">
+<div class="heading">
+<button id="rename" title="Edit assembly name and ID"><h1 id="title"></h1><span data-icon="edit"></span></button>
+<div class="meta"><span id="aid"></span><span id="state"></span></div>
+</div>
+<div class="history">
+<button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" class="flat square" data-icon="undo"></button>
+<button id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" class="flat square" data-icon="redo"></button>
+<button id="compare" class="outline" data-icon="compare">Compare</button>
+</div>
+</section>
+<div id="storageWarn" role="status" hidden></div>
+<div class="overview">
+<section class="gap" aria-labelledby="gaphead">
+<div class="cap"><h2 id="gaphead">Gap</h2><span id="status" role="status"></span><div class="unitToggle" role="group" aria-label="Result unit"><button aria-pressed="true" id="mm">mm</button><button aria-pressed="false" id="um">µm</button></div></div>
+<div class="values" id="values" aria-live="polite" aria-atomic="true"></div>
+<div class="gauge" id="gauge" aria-hidden="true"></div>
+</section>
+<section class="panel ranking" aria-label="Contributors">
+<button id="rankToggle" aria-expanded="true" aria-controls="ranks" class="cap">
+<h2>Contributors</h2><span id="total"></span><span data-icon="down"></span>
+</button><div id="ranks"></div>
+</section>
+</div>
+<div id="floating" hidden aria-hidden="true"><div class="wrap" id="smallResults"></div></div>
+<section class="panel stack">
+<div class="cap"><h2>Dimensions</h2><span id="count"></span><button class="soft" id="add" data-icon="plus">Add dimension</button></div>
+<div class="cols row" aria-hidden="true"><span>Part</span><span>Direction</span><span>Nominal</span><span>Lower dev.</span><span>Upper dev.</span><span>Unit</span></div>
+<div id="rows"></div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<input type="file" id="picker" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

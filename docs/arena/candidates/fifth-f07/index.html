@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112f2d">
+  <title>Fitline · Assembly clearance</title>
+  <link rel="icon" href="./fit.svg">
+  <link rel="stylesheet" href="./fit.css">
+  <script src="./sample.js" defer></script>
+  <script src="./fit.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap tools">
+      <div class="brand"><img src="./fit.svg" alt="" width="32" height="32"><span>Fitline</span></div>
+      <button id="file" data-icon="folder" aria-haspopup="dialog">File</button>
+      <button id="import" class="hide-small" data-icon="import">Import</button>
+      <span id="storage" role="status"></span>
+      <div class="undo-tools">
+        <button id="undo" aria-label="Undo" title="Undo" data-icon="undo"></button>
+        <button id="redo" aria-label="Redo" title="Redo" data-icon="redo"></button>
+      </div>
+      <button id="export" class="outline" data-icon="export" aria-haspopup="dialog">Export</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="save-warning" role="alert" hidden>Local save failed. Keep a project file or <button id="retry">Retry</button></div>
+    <div class="titlebar">
+      <div class="titletext"><h1 id="name"></h1><button data-icon="edit" aria-label="Edit assembly name" title="Edit assembly name" id="rename"></button><span id="assembly-id"></span></div>
+      <div class="row-actions">
+        <button id="version" data-icon="save" aria-haspopup="dialog" aria-label="Save version">Save<span class="hide-small"> version</span></button>
+        <button id="compare" class="outline" data-icon="compare" aria-haspopup="dialog">Compare</button>
+      </div>
+    </div>
+    <section class="instrument" aria-label="Gap results">
+      <div class="readout">
+        <div class="line"><h2>Gap range</h2><span id="verdict"></span><div class="switch" aria-label="Result unit" role="group"><button id="mm">mm</button><button id="um">µm</button></div></div>
+        <div id="range"></div>
+        <div class="minor" id="stats"></div>
+      </div>
+      <div id="gauge"></div>
+    </section>
+    <section aria-labelledby="stack-title">
+      <div class="stack-tools">
+        <h2 id="stack-title">Dimensions <span id="n"></span></h2>
+        <button id="sort" data-icon="sort" aria-label="Largest first by contribution" aria-pressed="false"><span>Largest first</span></button>
+        <button id="add" class="primary" data-icon="plus">Add<span class="hide-small"> dimension</span></button>
+      </div>
+      <div class="sheet">
+        <div class="colhead" aria-hidden="true">
+          <span>Part</span><span>Nominal</span><span>Lower</span><span>Upper</span><span>Unit</span><span>Contribution</span><span></span>
+        </div>
+        <div id="rows"></div>
+        <div id="empty" hidden><p>Add a dimension to calculate the gap.</p><button id="first" class="primary" data-icon="plus">Add dimension</button></div>
+      </div>
+    </section>
+    <div id="sum"></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="heading"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

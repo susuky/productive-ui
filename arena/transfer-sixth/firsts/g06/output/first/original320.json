@@ -1,0 +1,64 @@
+{
+  "report": {
+    "viewport": {
+      "width": 320,
+      "height": 480
+    },
+    "observed": {
+      "textNodes": 27,
+      "controls": 23
+    },
+    "targets": {
+      "minTextPx": 12,
+      "targetPx": 24
+    },
+    "findings": [
+      {
+        "rule": "target-size",
+        "selector": "#raw > input:nth-of-type(1)",
+        "width": 16,
+        "height": 16,
+        "targetPx": 24
+      },
+      {
+        "rule": "small-text",
+        "selector": "#node2 > text:nth-of-type(2)",
+        "kind": "svg-text",
+        "fontSizePx": 8.3,
+        "targetPx": 12,
+        "text": "check_east"
+      },
+      {
+        "rule": "small-text",
+        "selector": "#node3 > text:nth-of-type(2)",
+        "kind": "svg-text",
+        "fontSizePx": 8.3,
+        "targetPx": 12,
+        "text": "check_west"
+      },
+      {
+        "rule": "text-contrast",
+        "selector": "#node4 > text:nth-of-type(1)",
+        "kind": "svg-text",
+        "ratio": 1.06,
+        "required": 4.5,
+        "foreground": "rgb(255, 255, 255)",
+        "text": "Records"
+      }
+    ],
+    "manual": []
+  },
+  "violations": [
+    [
+      "page-has-heading-one",
+      [
+        [
+          [
+            "html"
+          ],
+          "Fix all of the following:\n  Page must have a level-one heading"
+        ]
+      ]
+    ]
+  ]
+}

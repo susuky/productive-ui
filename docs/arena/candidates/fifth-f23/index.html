@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123e40">
+  <title>Meter log</title>
+  <link rel="stylesheet" href="log.css">
+  <script defer src="log.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-2" transform="translate(0 -1)"/></symbol>
+    <symbol id="i-csv" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h5a2 2 0 0 1 2 2v2M3 18l2-7h17l-2 7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M14 5 4 15l-1 6 6-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0l-2 2Zm0 0 5 5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect fill="#0f5551" width="36" height="36" rx="10"/><path d="M6 21a12 12 0 1 1 24 0" fill="none" stroke="#b0efda" stroke-width="2.6" stroke-linecap="round"/><path d="m21 11-10 11h6l-2 7 10-12h-6Z" fill="white"/></svg>Meter log</h1>
+      <div class="actions">
+        <button id="undo" disabled><svg><use href="#i-undo"/></svg>Undo</button>
+        <div id="files">
+          <button id="fileButton" aria-expanded="false" aria-controls="fileActions">Files<svg><use href="#i-chevron"/></svg></button>
+          <div id="fileActions">
+            <button id="csv"><svg><use href="#i-csv"/></svg>CSV</button>
+            <button id="backup"><svg><use href="#i-save"/></svg>Save JSON</button>
+            <button id="open"><svg><use href="#i-open"/></svg>Open JSON</button>
+          </div>
+        </div>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <label class="selector">
+        <span id="meterName"></span>
+        <span id="meterId"></span>
+        <svg><use href="#i-chevron"/></svg>
+        <select id="meter" aria-label="Meter"></select>
+      </label>
+      <button id="add" class="primary"><svg><use href="#i-add"/></svg>Add reading</button>
+    </div>
+    <p id="status" role="status"></p>
+    <section id="usage" aria-label="Usage between readings">
+      <div class="summary">
+        <div>
+          <div class="summaryHeader">
+            <h2 id="period"></h2>
+            <button id="latest" hidden>Latest<svg><use href="#i-right"/></svg></button>
+          </div>
+          <div id="amount" aria-live="polite"></div>
+          <div id="timespan"></div>
+        </div>
+        <div id="endpoints">
+          <button id="start"></button>
+          <button id="end"></button>
+        </div>
+      </div>
+      <div class="plot">
+        <div class="plotTitle">
+          <h2>Daily use <span>kWh/day</span></h2>
+          <span id="median"></span>
+          <button id="about" aria-label="How usage and flags are calculated"><svg><use href="#i-info"/></svg></button>
+          <div id="pages" hidden>
+            <button id="earlier" aria-label="Earlier intervals"><svg><use href="#i-left"/></svg></button>
+            <button id="later" aria-label="Later intervals"><svg><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div id="chart" role="group" aria-label="Choose an interval by end date"></div>
+      </div>
+    </section>
+    <div class="listTitle">
+      <h2>Readings</h2>
+      <div class="filters" role="group" aria-label="Show readings">
+        <button id="all" aria-pressed="true">All <span></span></button>
+        <button id="review" aria-pressed="false"><svg><use href="#i-flag"/></svg>Review <span></span></button>
+      </div>
+    </div>
+    <table aria-label="Readings, latest first">
+      <thead><tr>
+        <th>Read at</th><th class="numeric">Total <span>kWh</span></th>
+        <th class="numeric">Used <span>kWh</span></th><th>Interval</th>
+        <th class="numeric">kWh/day</th><th aria-label="Flag"></th>
+        <th>Note</th><th aria-label="Actions"></th>
+      </tr></thead>
+      <tbody id="entries"></tbody>
+    </table>
+    <p id="empty" hidden></p>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="entry">
+      <h2 id="title">Add reading</h2>
+      <label>Meter<select id="target"></select></label>
+      <div id="newMeter" hidden>
+        <label>New meter ID<input id="newId" type="text"></label>
+        <label>Meter name<input id="newName" type="text"></label>
+      </div>
+      <label>Read at<input id="at" type="datetime-local" required></label>
+      <label>Total kWh<input id="total" type="number" min="0" step="0.001" required inputmode="decimal"></label>
+      <div id="preview" aria-live="polite"></div>
+      <label>Note<textarea id="note" rows="2"></textarea></label>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="remove">Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="replace" aria-labelledby="question">
+    <h2 id="question">Replace this log?</h2>
+    <p id="incoming"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button class="primary" value="replace">Replace</button>
+    </form>
+  </dialog>
+  <dialog id="explain" aria-labelledby="how">
+    <h2 id="how">Usage between readings</h2>
+    <p><b>Used</b> is this total minus the previous total on the same meter. The first reading sets the starting point.</p>
+    <p><b>Daily use</b> is that difference divided by the interval in days, using the property’s clock. Each bar ends on the date shown.</p>
+    <p><b>High</b> and <b>Low</b> flag rates at least twice or at most half the median of this meter’s positive daily rates. These flags start with three positive intervals.</p>
+    <p><b>Drop</b> means the total decreased. Check both readings for a mistake or meter reset. A drop has no usage rate. <b>Flat</b> means zero use.</p>
+    <form method="dialog" class="actions"><button class="primary">Close</button></form>
+  </dialog>
+</body>
+</html>

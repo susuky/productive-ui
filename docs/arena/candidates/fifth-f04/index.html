@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103b36">
+<title>Stackline · Assembly clearance</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#f4f6f4;--white:#fff;--ink:#142f2c;--muted:#516963;--pine:#0b3834;--green:#006857;
+ --hover:#dceee8;--ice:#8bf4c5;--line:#d9e2de;--bad:#a32a13;--warn:#ffc099;--radius:13px;
+ --num:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,fieldset{margin:0}
+h1,h2,h3{font-weight:650;line-height:1.2;letter-spacing:-.032em}
+h1{font-size:30px;overflow-wrap:anywhere} h2{font-size:20px}
+small,.fine{font-size:13px;color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,input,select{border-radius:7px;min-height:40px}
+button,select{cursor:pointer;-webkit-tap-highlight-color:#1488781a}
+button{border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;background:transparent;font-weight:600;font-size:14px;white-space:nowrap;transition:background .14s,color .14s}
+button:hover:not(:disabled){background:var(--hover);color:var(--green)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{background:var(--green);color:white}
+button.primary:hover:not(:disabled){background:#004838;color:white}
+button.soft{background:#e5eee9;color:var(--green)}
+button.surface{background:white;box-shadow:0 1px 3px #142f2c1a}
+button.danger{color:var(--bad);background:#fff0ea}
+button:disabled{opacity:.43;cursor:default}
+button.square{width:40px;padding:0;flex:none}
+input,textarea,select{width:100%;padding:8px 10px;background:white;border:1px solid #c5d3cd}
+input:focus,select:focus,textarea:focus{background:white}
+:focus-visible{outline:3px solid #1d927d;outline-offset:2px}
+input[aria-invalid=true]{border-color:var(--bad);background:#fff5ef}
+[hidden]{display:none!important}
+svg{width:18px;height:18px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:30px}
+.flex,.line,.group,.tools,.brand,.doc,.title{display:flex;align-items:center;gap:10px}
+.line{justify-content:space-between}
+.group{gap:4px}
+.push{margin-left:auto}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+header .wrap{height:66px}
+.brand{font-size:21px;font-weight:730;letter-spacing:-.055em;gap:9px}
+.brand svg{width:30px;height:34px;color:var(--green);stroke:none;fill:currentColor}
+nav{display:flex;align-items:center;gap:2px}
+#saved{display:flex;align-items:center;gap:5px;margin-left:13px;color:var(--muted);font-size:13px}
+#saved svg{height:15px;width:15px}
+main{padding-block:28px 60px}
+.doc{justify-content:space-between;margin-bottom:21px}
+.title{min-width:0;align-items:center;gap:8px}
+#assembly{min-width:0}
+#assembly small,.id,.mono{font-family:var(--num);overflow-wrap:anywhere}
+#assembly small{display:block;margin-top:1px}
+.tools{gap:8px}
+#readout{border-radius:var(--radius);background:var(--pine);color:white;display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center;padding:25px 30px 29px;position:relative}
+.status{font-weight:500;color:var(--ice);display:flex;align-items:center;gap:7px;font-size:16px}
+.status.warn{color:var(--warn)}
+.status svg{width:20px;height:20px}
+#unitSwitch{background:#062c27;padding:3px;border-radius:8px;gap:2px}
+#unitSwitch button{font-size:14px;color:#cbdfd9;padding-inline:13px;min-height:31px;border-radius:5px}
+#unitSwitch button[aria-pressed=true],#unitSwitch button:hover{background:#e4f8ec;color:var(--pine)}
+#unitSwitch button:focus-visible{outline-color:var(--ice)}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+#numbers div{min-width:0}
+#numbers span{display:block;color:#c1d7ce;font-weight:500;font-size:14px}
+#numbers strong{display:block;letter-spacing:-.045em;line-height:1.2;font-size:clamp(26px,3vw,41px);font-weight:550;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin-top:5px}
+#numbers .long{font-size:23px}
+#numbers .risk{color:var(--warn)}
+#numbers .low:not(.risk){color:var(--ice)}
+#plot{min-width:0;min-height:108px}
+#plot svg{width:100%;height:auto;display:block;stroke:none;font:14px var(--num)}
+#plot figcaption{color:#c1d7ce;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+#plot b{color:white;overflow-wrap:anywhere}
+#summary{position:sticky;top:0;z-index:4;height:0}
+#summary>div{background:var(--pine);color:white;display:flex;align-items:center;padding:10px 15px;border-radius:0 0 9px 9px;gap:15px;box-shadow:0 4px 9px #142f2c22;flex-wrap:wrap;line-height:1.25;font-size:14px}
+#summary strong{margin-left:auto;color:var(--ice);font-family:var(--num);overflow-wrap:anywhere}
+#summary button{min-height:30px;font-size:13px;padding:2px 7px}
+#stack{background:white;margin-top:20px;border-radius:var(--radius);box-shadow:0 2px 7px #152a2407}
+#stackhead{padding:18px 22px}
+#stackhead h2{display:flex;align-items:center;gap:9px}
+#count{color:var(--muted);letter-spacing:0;font-weight:500;font-size:15px}
+#sort[aria-pressed=true]{background:var(--hover);color:var(--green)}
+.grid{display:grid;align-items:center;grid-template-columns:minmax(120px,2.3fr) 78px repeat(3,minmax(75px,1.1fr)) 78px minmax(113px,1.65fr) 40px;gap:clamp(10px,1.1vw,17px);padding-inline:22px}
+.labels{font-size:13px;background:#edf2ef;color:#405f58;font-weight:500;padding-block:11px}
+.row{position:relative;padding-block:16px;scroll-margin:70px}
+.row+.row{border-top:1px solid #e4ebe7}
+.row:focus-within{background:#f5fbf8}
+.field{display:grid;grid-template-columns:1fr;min-width:0;position:relative}
+.field>span,.flip{display:none}
+.name input{border:1px solid transparent;font-weight:600;min-height:31px;padding:2px 4px;margin:-1px -5px;text-overflow:ellipsis;background:transparent}
+.name input:hover,.name input:focus{background:white;border-color:#b8cdc4}
+.id{color:var(--muted);font-size:12px;line-height:1.4}
+.sign{background:#edf2ef;padding:3px;display:flex;gap:2px;border-radius:8px}
+.sign button{font-size:21px;flex:1;font-weight:500;line-height:1;min-height:34px;color:#536964;padding:0}
+.sign button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #103b3638;font-weight:700}
+.field input{font-family:var(--num);font-size:15px;text-align:right;background:#fcfdfc;padding-inline:7px}
+.field input:focus{background:white}
+.labels .num{text-align:right;padding-right:7px}
+select.unit{font-size:14px;padding:6px;background:white}
+.impact{display:grid;gap:7px;min-width:0;padding-left:7px}
+.impact .line{gap:3px;flex-wrap:wrap;font:14px var(--num);font-variant-numeric:tabular-nums}
+.impact strong{overflow-wrap:anywhere;font-weight:500}
+.impact small{font:13px var(--num)}
+.bar{height:6px;background:#e7efeb;border-radius:2px;overflow:hidden}
+.bar i{display:block;background:#67ac95;height:100%;transition:width .17s}
+.high i{background:#00705b}
+.option .impact{min-width:103px;padding-left:0}
+.option .impact .line{display:flex}
+.option .impact strong:before{display:none}
+.high strong,.high small{color:var(--green);font-weight:700}
+.err{color:var(--bad);font-size:14px;margin:0;grid-column:1/-1;font-weight:500;overflow-wrap:anywhere}
+#empty{padding:35px;text-align:center}
+#stackfoot{padding:13px 22px;border-top:1px solid #e1e9e4;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#stackfoot p{font-size:14px;overflow-wrap:anywhere;min-width:0}
+#stackfoot button{color:var(--muted);font-weight:500;padding-inline:0}
+dialog{border:0;border-radius:15px;padding:0;width:min(460px,calc(100% - 24px));max-width:none;background:white;color:var(--ink);max-height:calc(100dvh - 30px);box-shadow:0 15px 70px #052d2644;overflow:auto}
+dialog.wide{width:min(720px,calc(100% - 24px))}
+dialog::backdrop{background:#0d292970}
+body:has(dialog[open]){overflow:hidden}
+dialog .top{position:sticky;top:0;padding:15px 18px 12px 23px;z-index:2;background:white;border-bottom:1px solid var(--line)}
+dialog form{display:grid;gap:17px;padding:21px 23px}
+dialog form>*{min-width:0}
+dialog label{display:grid;gap:5px;color:var(--muted);font-size:14px}
+dialog label input,dialog select,dialog textarea{font-size:16px;color:var(--ink)}
+dialog input[type=file]{font-size:14px}
+dialog .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+dialog .option,.version{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px;background:#f1f6f3;white-space:normal}
+.option span,.version span{display:grid;gap:4px;text-align:left;min-width:0;overflow-wrap:anywhere}
+.option>svg{color:var(--green);height:23px;width:23px}
+.option small,.version small{font-weight:400}
+#versions,.list{display:grid;gap:8px}
+.version{border-radius:8px}
+.version button{padding:0 6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.explain{font-size:14px;color:var(--muted);line-height:1.55}
+#changes>div,.metric{display:grid;grid-template-columns:1.05fr repeat(3,minmax(0,1fr));gap:8px;padding:11px 0;border-top:1px solid var(--line);align-items:center;font-size:14px;overflow-wrap:anywhere}
+.metric span{text-align:right;font-family:var(--num)}
+.metric.head{font-size:13px;color:var(--muted);border:0}
+#changes>div{grid-template-columns:1fr 1.7fr;font-size:14px;gap:12px}
+#changes p{font-size:14px;padding-block:4px}
+#changes small{display:block}
+#notice{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--pine);border-radius:10px;box-shadow:0 5px 21px #0a2f2926;color:white;padding:12px 17px;max-width:94vw;width:max-content;font-size:14px;z-index:5;overflow-wrap:anywhere;pointer-events:none}
+#notice:empty{display:none}
+#problem{color:var(--bad);margin-bottom:12px}
+@media(max-width:1000px){
+ .wrap{padding-inline:18px}
+ #saved{margin-left:4px}
+ .grid{padding-inline:15px;gap:9px}
+ #readout{padding:20px;gap:4%}
+}
+@media(max-width:870px){
+ .wrap{max-width:700px}
+ #saved{display:none}
+ .tools{gap:5px}
+ #readout{grid-template-columns:1fr;gap:19px}
+ #plot svg{max-height:115px}
+ #numbers strong{font-size:35px}
+ .labels{display:none}
+ #stackhead{border-bottom:1px solid var(--line)}
+ .grid.row{grid-template-columns:repeat(6,minmax(0,1fr));gap:11px 10px;padding:18px 22px}
+ .name{grid-column:1/4;grid-row:1;min-width:0}
+ .sign{grid-column:4/6;grid-row:1}
+ .more{grid-column:6;grid-row:1;justify-self:end}
+ .field{grid-column:span 2;gap:5px}
+ .field>span{display:block;font-size:13px;color:var(--muted);font-weight:500}
+ .field input,.name input,select.unit{font-size:16px}
+ .unit{grid-column:span 2}
+ .impact{grid-column:span 4;gap:6px}
+ .impact strong:before{content:"Span  ";font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--muted)}
+ .flip{display:flex;position:absolute;left:1px;bottom:1px;min-height:40px;width:25px;font-size:16px;padding:0;color:var(--green);background:#edf5f1;border-radius:6px 0 0 6px}
+ .field:has(.flip) input{padding-left:27px;min-height:42px}
+ .field input{min-height:42px}
+}
+@media(max-width:670px){
+ .wrap{padding-inline:13px}
+ header .wrap{height:55px;gap:4px}
+ .brand{font-size:18px;gap:5px}
+ .brand svg{width:24px}
+ nav{gap:0}
+ nav button{padding-inline:9px;font-size:14px}
+ nav svg{display:none}
+ main{padding-block:14px 40px}
+ .doc{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:12px}
+ .title{gap:7px;justify-content:space-between}
+ h1{font-size:24px}
+ #assembly{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+ #assembly small{font-size:12px}
+ .tools{justify-content:space-between}
+ .tools .group{margin-right:auto}
+ .tools .group button{width:36px}
+ .tools>button{padding-inline:10px}
+ #readout{padding:15px 16px 13px;gap:12px}
+ #numbers{margin-top:9px;gap:6px}
+ #numbers span{font-size:13px}
+ #numbers strong{font-size:clamp(22px,6.8vw,34px);margin-top:2px}
+ #numbers .long{font-size:17px}
+ #numbers.large{grid-template-columns:1fr;gap:2px}
+ #numbers.large div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+ #numbers.large strong{font-size:19px}
+ #plot svg{max-height:none}
+ #plot figcaption{font-size:13px}
+ #stack{margin-top:13px}
+ #stackhead{padding:10px 12px;gap:4px}
+ #stackhead button{padding:0 10px;font-size:14px}
+ #stackhead h2{font-size:18px;gap:5px}
+ #count{font-size:14px}
+ #sort span{display:none}
+ #notice{bottom:auto;top:max(5px,env(safe-area-inset-top));padding:10px 15px;font-size:13px}
+ .grid.row{padding:14px 14px;gap:10px 8px}
+ .sign button{min-height:38px}
+ .name input{min-height:35px}
+ #stackfoot{padding:10px 14px;gap:1px}
+ #summary>div{padding:6px 9px;gap:6px;font-size:12px}
+ #summary button{width:26px}
+ dialog form{padding:17px 16px;gap:15px}
+ dialog .top{padding:9px 9px 9px 16px}
+ .metric{font-size:13px;gap:3px}
+ textarea{max-height:140px}
+}
+@media(max-width:365px){
+ #new{display:none}
+ .wrap{padding-inline:9px}
+ nav button{padding-inline:7px;font-size:13px}
+ .brand{font-size:17px}
+ .tools>button{padding-inline:8px;font-size:13px}
+ .tools>button svg,#add span{display:none}
+ #readout{padding-inline:12px}
+ .status{font-size:14px}
+ #unitSwitch button{padding-inline:10px}
+ .grid.row{gap:9px 6px;padding-inline:10px}
+ .field input{padding-inline:4px}
+ .field:has(.flip) input{padding-left:24px}
+ .flip{width:21px}
+ .impact .line{font-size:13px}
+ .impact small{font-size:12px}
+ .metric{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap line">
+ <div class="flex">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 34"><path d="M0 8 17 0l15 7-17 8Zm0 9 5-2.5 10 4.7 12-5.7 5 2.5-17 8Zm0 9 5-2.5 10 4.7 12-5.7 5 2.5-17 8Z"/></svg>Stackline</div>
+ <div id="saved"></div></div>
+ <nav aria-label="Assembly"><button id="new" data-icon="plus">New</button><button id="open" data-icon="open">Open</button><button id="import" data-icon="import">Import</button><button id="export" data-icon="export">Export</button></nav>
+</div></header>
+<main class="wrap">
+<p id="problem" role="alert" hidden></p>
+<div class="doc">
+ <div class="title"><div id="assembly"><h1></h1><small></small></div><button class="square" id="edit" aria-label="Edit assembly name and ID" title="Edit assembly name and ID" data-icon="edit"></button></div>
+ <div class="tools">
+ <div class="group"><button id="undo" class="square" data-icon="undo" title="Undo (Ctrl Z)" aria-label="Undo"></button><button id="redo" class="square" data-icon="redo" title="Redo (Ctrl Shift Z)" aria-label="Redo"></button></div>
+ <button id="compare" class="surface" data-icon="compare">Compare</button><button id="save" class="primary" data-icon="save">Save version</button>
+ </div>
+</div>
+<section id="readout" aria-label="Gap results">
+ <div><div class="line"><div id="status" class="status" role="status"></div>
+ <div class="group" id="unitSwitch" role="group" aria-label="Result unit"><button data-display="mm">mm</button><button data-display="µm">µm</button></div></div>
+ <div id="numbers" aria-live="polite"></div></div>
+ <figure id="plot" aria-label="Gap interval and nominal marker"></figure>
+</section>
+<div id="summary" hidden></div>
+<section id="stack" aria-label="Dimension stack">
+<div class="line" id="stackhead"><h2>Dimensions <span id="count"></span></h2>
+<div class="group"><button id="sort" data-icon="sort" aria-haspopup="dialog" title="Rank by contribution" aria-label="Rank by contribution"><span>Rank by span</span></button>
+<button id="add" aria-label="Add dimension" class="soft" data-icon="plus">Add<span>dimension</span></button></div></div>
+<div class="grid labels" aria-hidden="true"><span>Part</span><span>Direction</span><span class="num">Nominal</span><span class="num">Lower dev.</span><span class="num">Upper dev.</span><span>Unit</span><span>Span · share</span><span></span></div>
+<div id="rows"></div>
+<div id="stackfoot"><p id="largest"></p><button data-icon="info" id="help">How it works</button></div>
+</section>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div class="line top"><h2 id="heading"></h2><button id="close" class="square" data-icon="close" aria-label="Close"></button></div><form novalidate></form></dialog>
+<div id="notice" role="status"></div>
+<script>
+'use strict'
+const example = 
+{
+  "id": "ac-42",
+  "name": "Rotor cover",
+  "dimensions": [
+    {
+      "id": "case",
+      "name": "Housing depth",
+      "direction": 1,
+      "nominal": 32.5,
+      "lower": -0.025,
+      "upper": 0.05,
+      "unit": "mm"
+    },
+    {
+      "id": "spindle",
+      "name": "Spindle shoulder",
+      "direction": -1,
+      "nominal": 31.95,
+      "lower": -0.04,
+      "upper": 0.03,
+      "unit": "mm"
+    },
+    {
+      "id": "thrust",
+      "name": "Thrust washer",
+      "direction": -1,
+      "nominal": 400,
+      "lower": -10,
+      "upper": 25,
+      "unit": "µm"
+    },
+    {
+      "id": "spacer",
+      "name": "Cover shim",
+      "direction": 1,
+      "nominal": 50,
+      "lower": -5,
+      "upper": 5,
+      "unit": "µm"
+    }
+  ]
+}
+
+const $=(q,scope=document)=>scope.querySelector(q)
+const $$=(q,scope=document)=>Array.from(scope.querySelectorAll(q))
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const clone=value=>JSON.parse(JSON.stringify(value))
+const paths={
+ plus:'M5 12H19 M12 5V19',open:'M3 8V5a1 1 0 0 1 1-1h5l3 3h8v3 M4 20h15l3-9H6z M4 20 2 8h4',
+ import:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',export:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',
+ edit:'M3 21l1-5L17 3l4 4L8 20l-5 1ZM14 6l4 4',
+ undo:'M9 5 3 11l6 6M4 11h11q6 0 6 8',redo:'M15 5l6 6-6 6m5-6H9q-6 0-6 8',
+ save:'M4 3h12l4 4v14H4zM8 3v7h8V3M8 21v-7h8v7',
+ compare:'M9 4H3v16h6M15 4h6v16h-6M12 3v18',
+ close:'M6 6l12 12M6 18 18 6',sort:'M4 5h16M4 12h11M4 19h6',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.2',
+ ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+ tick:'M4 12l5 5L20 6',warn:'M12 3 1 21h22zM12 9v5m0 3v.2',
+ more:'M5 12h.2M12 12h.2M19 12h.2', up:'M5 15l7-7 7 7',down:'M5 9l7 7 7-7',
+ copy:'M9 9h12v12H9zM4 16H3V3h13v2',json:'M8 3C2 3 8 12 2 12c6 0 0 9 6 9M16 3c6 0 0 9 6 9-6 0 0 9-6 9',
+ table:'M3 4h18v16H3zM3 9h18M3 15h18M9 9v11M15 9v11'
+}
+function icon(name){return `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}" ${name==='more'?'stroke-width="4"':''}/></svg>`}
+$$('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+function tell(message){
+ const notice=$('#notice');notice.textContent=message; clearTimeout(tell.timer)
+ tell.timer=setTimeout(()=>notice.textContent='',2000)
+}
+for(const event of ['pointerdown','keydown','input'])document.addEventListener(event,()=>{$('#notice').textContent=''},true)
+const named=s=>typeof s==='string'&&s.trim().length>0
+const fields=['nominal','lower','upper']
+function micro(n,u){return u==='mm'?Math.round(n*1000):n}
+function valueIn(n,u){return u==='mm'?n/1000:n}
+function physical(value,unit){
+ const scaled=micro(value,unit)
+ return Number.isSafeInteger(scaled)&&valueIn(scaled,unit)===value
+}
+function validateRow(d,seen){
+ if(!d||typeof d!=='object'||!named(d.id))return ['id','Enter a part ID.']
+ if(seen.has(d.id))return ['id',`Duplicate part ID “${d.id}”. Each part needs its own ID.`]
+ seen.add(d.id)
+ if(!named(d.name))return ['name','Enter a part name.']
+ if(![1,-1].includes(d.direction))return ['direction','Direction must be 1 or −1.']
+ if(!['mm','µm'].includes(d.unit))return ['unit','Use mm or µm as the unit.']
+ for(const k of fields){
+  if(typeof d[k]!=='number'||!Number.isFinite(d[k]))return [k,`Enter a number for ${k}.`]
+  if(!physical(d[k],d.unit))return [k,`Use ${d.unit==='mm'?'up to three decimal places in mm':'whole µm'} for ${k}.`]
+ }
+ if(d.nominal<0)return ['nominal','Nominal must be zero or greater.']
+ if(d.lower>d.upper)return ['lower','Lower deviation must be ≤ upper deviation.']
+ if(micro(d.nominal,d.unit)+micro(d.lower,d.unit)<0)return ['lower','Nominal + lower deviation must be zero or greater.']
+ return null
+}
+function check(doc){
+ if(!doc||!named(doc.id))return 'An assembly ID is required.'
+ if(!named(doc.name))return 'An assembly name is required.'
+ if(!Array.isArray(doc.dimensions)||!doc.dimensions.length)return 'Include at least one dimension.'
+ const seen=new Set()
+ for(const [i,d] of doc.dimensions.entries()){
+  const issue=validateRow(d,seen)
+  if(issue)return `Dimension ${i+1}${d?.name?' ('+d.name+')':''} · ${issue[1]}`
+ }
+ return ''
+}
+// All analysis is in whole micrometres. Subtraction reverses the endpoints.
+function contribution(d){
+ const [n,l,h]=fields.map(k=>micro(d[k],d.unit))
+ return {nominal:d.direction*n,min:d.direction===1?n+l:-n-h,max:d.direction===1?n+h:-n-l,span:h-l}
+}
+function calculate(doc){
+ const result={min:0,nominal:0,max:0,span:0}
+ for(const d of doc.dimensions){
+  const c=contribution(d)
+  for(const k in result)result[k]+=c[k]
+ }
+ return result
+}
+function verdict({min,max}){
+ if(min>0)return 'Clearance'
+ if(max<0)return 'Interference'
+ if(min===0&&max===0)return 'Touching'
+ if(min===0)return 'Touching possible'
+ if(max===0)return 'Interference or contact'
+ return 'Interference possible'
+}
+const storageKey='stackline-v1:'+location.pathname.replace(/index\.html$/,'')
+let state={doc:clone(example),past:[],future:[],versions:[],unit:'mm'}
+let available=true, editing=null
+try{
+ const data=localStorage.getItem(storageKey)
+ if(data)state=JSON.parse(data)
+}catch{available=false}
+const display=(n,unit=state.unit)=>unit==='mm'?(n/1000).toFixed(3):String(n)
+const delta=n=>(n>0?'+':'')+display(n)
+const pct=(n,total)=>total?+(100*n/total).toFixed(1)+'%':'0%'
+function persist(){
+ try{
+  localStorage.setItem(storageKey,JSON.stringify(state))
+  available=true
+ }catch{available=false}
+ $('#problem').hidden=available
+ $('#problem').textContent=available?'':'Local storage unavailable. Export JSON to keep your work.'
+ $('#saved').innerHTML=available?icon('tick')+'Saved locally':icon('warn')+'Session only'
+}
+function historyStart(field=null){
+ if(!field||editing!==field){
+  state.past.push(clone(state.doc))
+  if(state.past.length>80)state.past.shift()
+  editing=field
+ }
+ state.future=[]
+}
+function update(fn,message){
+ historyStart()
+ fn(state.doc)
+ render()
+ if(message)tell(message)
+}
+function travel(back){
+ const take=back?state.past:state.future,give=back?state.future:state.past
+ if(!take.length)return
+ editing=null
+ give.push(state.doc)
+ state.doc=take.pop()
+ render()
+ tell(back?'Change undone':'Change redone')
+}
+function changeDocument(doc,notice){
+ update(()=>state.doc=clone(doc),notice)
+ window.scrollTo(0,0)
+}
+const unitButtons=$$('[data-display]')
+unitButtons.forEach(b=>b.onclick=()=>{state.unit=b.dataset.display;refresh()})
+const modal=$('#modal'),form=$('form',modal)
+$('#undo').onclick=()=>travel(true)
+$('#redo').onclick=()=>travel(false)
+document.addEventListener('keydown',event=>{
+ if(modal.open||!(event.ctrlKey||event.metaKey))return
+ const key=event.key.toLowerCase()
+ if(!['z','y','s'].includes(key))return
+ event.preventDefault()
+ if(key==='s')$('#save').click()
+ else travel(key==='z'&&!event.shiftKey)
+})
+function draw(r){
+ const host=$('#plot')
+ if(!r){host.innerHTML='<figcaption>Gap range unavailable</figcaption>';return}
+ const width=Math.max(240,host.clientWidth),height=88
+ const start=Math.min(r.min,r.nominal),end=Math.max(r.max,r.nominal)
+ const zoom=end>start&&end-start<Math.max(Math.abs(start),Math.abs(end))*0.14
+ const neg=zoom?start:Math.min(0,start),pos=zoom?end:Math.max(0,end)
+ const rough=Math.max(1,(pos-neg)/(width>395?5:3.2))
+ const exp=Math.pow(10,Math.floor(Math.log10(rough)))
+ const step=[1,2,2.5,5,10].map(x=>x*exp).find(x=>x>=rough&&Number.isInteger(x))
+ const left=Math.floor(neg/step)*step,right=Math.ceil(pos/step)*step+(neg===pos?step:0)
+ const pad=8,axis=n=>pad+(width-2*pad)*(n-left)/(right-left)
+ const ticks=(right-left)/step,zeroVisible=left<=0&&right>=0
+ const ink='#c2dbcf',mint='#8bf4c5',warn='#ffc099'
+ let out=`<svg aria-hidden="true" viewBox="0 0 ${width} ${height}">
+ <rect x="${pad}" y="29" width="${width-2*pad}" height="14" rx="2" fill="#315753"/>
+ <rect x="${pad}" y="29" width="${Math.max(0,Math.min(axis(0),width-pad)-pad)}" height="14" fill="#764d40"/>`
+ const axisText=n=>String(valueIn(n,state.unit))
+ const maxLen=Math.max(axisText(left).length,axisText(right).length)
+ const skip=Math.ceil((maxLen*11.4+9)*ticks/(width-2*pad))
+ for(let i=0;i<=ticks*10;i++){
+  const major=i%10===0,n=left+i*step/10,x=axis(n),baseline=n===0
+  out+=`<path d="M${x} 47v${major?12:i%5===0?8:4}" stroke="${major?ink:'#769e92'}"/>`
+  if(major&&(baseline||i===0||i===ticks*10||((i/10)%skip===0&&i/10<=ticks-skip&&(!zeroVisible||Math.abs(n/step)>=skip)))){
+   out+=`<text x="${i===0?0:i===ticks*10?width:x}" y="77" fill="${baseline?'#fff':ink}" text-anchor="${i===0?'start':i===ticks*10?'end':'middle'}" font-size="12">${axisText(n)}</text>`
+  }
+ }
+ const seg=(a,b,color)=>`<rect x="${axis(a)}" width="${Math.max(0,axis(b)-axis(a))}" y="29" height="14" fill="${color}" />`
+ if(r.min<0)out+=seg(r.min,Math.min(0,r.max),warn)
+ if(r.max>0)out+=seg(Math.max(0,r.min),r.max,mint)
+ if(zeroVisible)out+=`<path d="M${axis(0)} 22v36" stroke="#fff" stroke-dasharray="2 3" />`
+ for(const n of [r.min,r.max])out+=`<path d="M${axis(n)} 25v21" stroke="${n<=0?warn:mint}" stroke-width="3"/>`
+ out+=`<g transform="translate(${axis(r.nominal)} 0)"><path d="M-6 9h12L0 18Z" fill="white"/><path d="M0 24v20" stroke="#0b3834" stroke-width="3"/><path d="M0 21v21" stroke="white" stroke-width="1.5"/></g></svg>`
+ host.innerHTML=`<figcaption><span>Gap range (${state.unit})</span><b>Span ${display(r.span)} ${state.unit}</b></figcaption>`+out
+}
+function result(r){
+ const warning=r&&r.min<=0
+ const verdictText=r?verdict(r):state.doc.dimensions.length?'Check dimensions':'Add a dimension'
+ $('#status').className='status'+(warning||!r?' warn':'')
+ $('#status').innerHTML=icon(warning||!r?'warn':'ok')+verdictText
+ $('#numbers').classList.toggle('large',!!r&&[r.min,r.nominal,r.max].some(n=>display(n).length>8))
+ $('#numbers').innerHTML=[['min','Minimum'],['nominal','Nominal'],['max','Maximum']].map(([key,name])=>{
+  const text=r?display(r[key]):'—'
+  return `<div><span>${name}</span><strong id="gap-${key}" class="${key==='min'?'low':''} ${text.length>6?'long':''} ${r&&r[key]<=0?'risk':''}">${text}</strong></div>`
+ }).join('')
+ $('#summary').innerHTML=`<div><span>${verdictText}</span><strong>${r?display(r.min)+' … '+display(r.max)+' '+state.unit:''}</strong><button aria-label="Back to results" title="Back to results">${icon('up')}</button></div>`
+ $('#summary button').onclick=()=>window.scrollTo(0,0)
+ draw(r)
+}
+const rowBox=$('#rows')
+const labelFor={nominal:'Nominal',lower:'Lower deviation',upper:'Upper deviation'}
+function rowHTML(d,i){
+ const input=(field)=>`<label class="field"><span>${field==='nominal'?'Nominal':field==='lower'?'Lower dev.':'Upper dev.'}</span>
+ <input inputmode="decimal" autocomplete="off" data-key="${field}" value="${esc(d[field])}" aria-label="${labelFor[field]} for ${esc(d.name)} (${esc(d.id)})" aria-describedby="error-${i}">
+ ${field==='nominal'?'':`<button class="flip" type="button" data-flip="${field}" aria-label="Reverse sign of ${field} deviation for ${esc(d.name)}">±</button>`}</label>`
+ return `<div class="grid row" role="group" aria-label="Dimension ${i+1}: ${esc(d.name)}" data-row="${i}">
+ <div class="name"><input data-key="name" aria-label="Part name ${i+1}" value="${esc(d.name)}" title="${esc(d.name)}" aria-describedby="error-${i}"><div class="id">${esc(d.id)}</div></div>
+ <div class="sign" role="group" aria-label="Direction for ${esc(d.name)}">
+ ${[1,-1].map(v=>`<button data-sign="${v}" aria-pressed="${v===d.direction}" title="${v===1?'Add':'Subtract'}" aria-label="${v===1?'Add':'Subtract'} ${esc(d.name)} (${esc(d.id)})">${v===1?'+':'−'}</button>`).join('')}
+ </div>
+ ${fields.map(input).join('')}
+ <select class="unit" aria-label="Unit for ${esc(d.name)} (${esc(d.id)})">${['mm','µm'].map(u=>`<option ${d.unit===u?'selected':''}>${u}</option>`).join('')}</select>
+ <div class="impact"></div>
+ <button class="square more" aria-label="Part options for ${esc(d.name)} (${esc(d.id)})" title="Edit ID, move, duplicate or delete">${icon('more')}</button>
+ <p id="error-${i}" class="err" role="alert" hidden></p>
+ </div>`
+}
+function impact(span,total,highest){
+ return `<div class="line"><strong>${display(span)} ${state.unit}</strong><small>${pct(span,total)}</small></div><div class="bar"><i style="width:${highest?100*span/highest:0}%"></i></div>`
+}
+function refresh(){
+ const doc=state.doc,ds=doc.dimensions
+ const seen=new Set(),errors=ds.map(d=>validateRow(d,seen))
+ const invalid=errors.some(Boolean)||!ds.length
+ const r=invalid?null:calculate(doc)
+ const spans=r?ds.map(d=>contribution(d).span):[]
+ const highest=spans.reduce((a,b)=>Math.max(a,b),0)
+ $$('.row',rowBox).forEach((row,i)=>{
+  const e=errors[i],msg=$('.err',row)
+  msg.hidden=!e
+  msg.textContent=e?e[1]:''
+  $$('[data-key]',row).forEach(inp=>inp.setAttribute('aria-invalid',String(e?.[0]===inp.dataset.key)))
+  $('.unit',row).disabled=!!e
+  const meter=$('.impact',row)
+  meter.classList.toggle('high',spans[i]===highest&&highest!==0)
+  meter.innerHTML=r?impact(spans[i],r.span,highest):'—'
+ })
+ const top=ds.filter((_,i)=>spans[i]===highest)
+ const duplicate=d=>ds.some(other=>other!==d&&other.name===d.name)
+ $('#largest').innerHTML=!r?'':highest?`Largest span · <b>${top.map(d=>esc(d.name)+(duplicate(d)?' ('+esc(d.id)+')':'')).join(', ')}</b> · ${pct(highest,r.span)} each`.replace(top.length===1?' each':'\0',''):'All parts have zero span.'
+ $('#undo').disabled=!state.past.length
+ $('#redo').disabled=!state.future.length
+ for(const id of ['export','save','compare','sort'])$('#'+id).disabled=invalid
+ unitButtons.forEach(b=>b.setAttribute('aria-pressed',String(state.unit===b.dataset.display)))
+ result(r)
+ persist()
+}
+function render(){
+ $('h1').textContent=state.doc.name
+ $('#assembly small').textContent=state.doc.id
+ document.title=state.doc.name+' · Stackline'
+ const ds=state.doc.dimensions
+ $('#count').textContent=ds.length
+ rowBox.innerHTML=ds.length?ds.map(rowHTML).join(''):'<div id="empty">Add the first dimension to calculate your gap.</div>'
+ refresh()
+}
+function parseEntry(raw){
+ const s=raw.trim().replace('−','-').replace(',','.')
+ return /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s)&&Number.isFinite(+s)?Number(s):raw
+}
+const rowIndex=el=>Number(el.closest('.row').dataset.row)
+rowBox.addEventListener('input',e=>{
+ const field=e.target,k=field.dataset.key
+ if(!k)return
+ historyStart(field)
+ const d=state.doc.dimensions[rowIndex(field)]
+ d[k]=k==='name'?field.value:parseEntry(field.value)
+ refresh()
+})
+rowBox.addEventListener('focusout',e=>{
+ editing=null
+ const key=e.target.dataset.key
+ if(key==='name'){
+  const row=e.target.closest('.row'),d=state.doc.dimensions[rowIndex(row)]
+  if(d){
+   const template=document.createElement('template')
+   template.innerHTML=rowHTML(d,rowIndex(row))
+   const attrs=$$('[aria-label]',template.content)
+   $$('[aria-label]',row).forEach((el,i)=>el.setAttribute('aria-label',attrs[i+1].getAttribute('aria-label')))
+   row.setAttribute('aria-label',attrs[0].getAttribute('aria-label'))
+   e.target.title=d.name
+  }
+ }
+})
+rowBox.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.dataset.key)e.target.blur()
+})
+rowBox.addEventListener('change',e=>{
+ if(!e.target.matches('.unit'))return
+ const i=rowIndex(e.target),u=e.target.value
+ update(doc=>{
+  const d=doc.dimensions[i]
+  for(const k of fields)d[k]=valueIn(micro(d[k],d.unit),u)
+  d.unit=u
+ })
+ $$('.unit',rowBox)[i].focus({preventScroll:true})
+})
+rowBox.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const i=rowIndex(b),d=state.doc.dimensions[i]
+ if(b.dataset.sign){
+  const v=+b.dataset.sign
+  if(d.direction===v)return
+  historyStart()
+  d.direction=v
+  $$('button',b.parentElement).forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+  refresh()
+ }else if(b.dataset.flip){
+  const k=b.dataset.flip,field=$('[data-key='+k+']',b.closest('.row'))
+  field.value=field.value.startsWith('-')?field.value.slice(1):'-'+field.value.replace(/^\+/,'')
+  field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()
+ }else if(b.classList.contains('more'))partOptions(i)
+})
+function freshPart(){
+ const ds=state.doc.dimensions
+ let n=ds.length+1
+ while(ds.some(d=>d.id==='part-'+n))n++
+ return {id:'part-'+n,name:'Part '+n,direction:1,nominal:0,lower:0,upper:0,unit:'mm'}
+}
+function focusPart(i){
+ const el=$$('[data-key=name]',rowBox)[i]
+ if(!el)return
+ el.closest('.row').scrollIntoView({block:'nearest'})
+ el.focus({preventScroll:true});el.select()
+}
+$('#add').onclick=()=>{
+ update(doc=>doc.dimensions.push(freshPart()))
+ focusPart(state.doc.dimensions.length-1)
+}
+new IntersectionObserver(entries=>{$('#summary').hidden=entries[0].boundingClientRect.bottom>0},{threshold:0}).observe($('#readout'))
+new ResizeObserver(()=>{draw(check(state.doc)?null:calculate(state.doc))}).observe($('#readout'))
+
+
+function showDialog(title,content,submit,wide=false){
+ $('#notice').textContent=''
+ $('#heading').textContent=title
+ modal.classList.toggle('wide',wide)
+ form.innerHTML=content
+ form.onsubmit=e=>{e.preventDefault();if(submit)submit()}
+ $$('[data-dismiss]',form).forEach(b=>b.onclick=()=>modal.close())
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+ const focus=$('[autofocus]',form)||$('button:not(:disabled), select, input',form)
+ if(focus)focus.focus({preventScroll:true})
+}
+$('#close').onclick=()=>modal.close()
+function actions(text){
+ return `<p id="formerror" class="err" role="alert" hidden></p>
+ <div class="actions"><button type="button" data-dismiss>Cancel</button><button class="primary" type="submit">${text}</button></div>`
+}
+function issue(message){
+ const error=$('#formerror')
+ error.hidden=false;error.textContent=message;error.scrollIntoView({block:'nearest'})
+}
+function inputText(label,key,value,focus=false){
+ return `<label>${label}<input type="text" id="${key}" autocomplete="off" value="${esc(value)}" ${focus?'autofocus':''}></label>`
+}
+function assemblyDialog(create){
+ const doc=state.doc
+ const id=create?'assembly-'+Date.now().toString(36):doc.id
+ const name=create?'':doc.name
+ showDialog(create?'New assembly':'Edit assembly',
+ inputText('Assembly name','docname',name,true)+inputText('Assembly ID','docid',id)+actions(create?'Create assembly':'Apply'),()=>{
+  const name=$('#docname').value,id=$('#docid').value
+  if(!named(name)||!named(id))return issue('Enter an assembly name and ID.')
+  modal.close()
+  if(create)changeDocument({id,name,dimensions:[]},'Assembly created')
+  else if(name!==doc.name||id!==doc.id)update(d=>{d.name=name;d.id=id},'Assembly updated')
+ })
+ $('#docname').select()
+}
+$('#new').onclick=()=>assemblyDialog(true)
+$('#edit').onclick=()=>assemblyDialog(false)
+function partOptions(i){
+ const ds=state.doc.dimensions,d=ds[i]
+ showDialog('Part options',inputText('Part name','partname',d.name,true)+inputText('Part ID','partid',d.id)+
+ `<div class="grid2"><button type="button" class="soft" id="moveup" ${i===0?'disabled':''}>${icon('up')}Move up</button>
+ <button type="button" class="soft" id="movedown" ${i===ds.length-1?'disabled':''}>${icon('down')}Move down</button>
+ <button type="button" class="soft" id="duplicate">${icon('copy')}Duplicate</button>
+ <button type="button" class="danger" id="remove">Delete part</button></div>`+actions('Apply'),()=>{
+  const name=$('#partname').value,id=$('#partid').value
+  if(!named(name)||!named(id))return issue('Enter a part name and ID.')
+  if(ds.some((item,index)=>index!==i&&item.id===id))return issue('Another part uses this ID. Choose a unique ID.')
+  modal.close()
+  if(d.name!==name||d.id!==id)update(()=>{d.name=name;d.id=id},'Part updated')
+ })
+ $('#remove').onclick=()=>{
+  modal.close()
+  update(()=>ds.splice(i,1),'Part deleted · Undo to restore')
+ }
+ $('#duplicate').onclick=()=>{
+  modal.close()
+  update(()=>ds.splice(i+1,0,{...d,id:freshPart().id}),'Part duplicated')
+  focusPart(i+1)
+ }
+ function move(to){
+  modal.close()
+  update(()=>{ds.splice(i,1);ds.splice(to,0,d)},'Part moved')
+  $$('.more',rowBox)[to].focus()
+ }
+ $('#moveup').onclick=()=>move(i-1)
+ $('#movedown').onclick=()=>move(i+1)
+}
+function saveVersion(){
+ let n=state.versions.length+1
+ while(state.versions.some(v=>v.label==='Revision '+n))n++
+ showDialog('Save version',inputText('Version name','versionname','Revision '+n,true)+
+ `<p class="explain">Saved on this device under Open. Use Export for a portable copy.</p>`+actions('Save version'),()=>{
+  const label=$('#versionname').value.trim()
+  if(!label)return issue('Enter a version name.')
+  const version={label,at:new Date().toISOString(),doc:clone(state.doc)}
+  if(state.versions.some(v=>v.label===label&&v.doc.id===state.doc.id))return issue('Use a new version name for this assembly.')
+  state.versions.unshift(version)
+  persist()
+  if(!available){
+   state.versions.shift()
+   return issue('Local save failed. Use Export → Editable JSON to keep this version.')
+  }
+  modal.close()
+  tell(label+' saved')
+ })
+ $('#versionname').select()
+}
+$('#save').onclick=saveVersion
+function versionRange(doc){
+ const r=calculate(doc)
+ return `${display(r.min)} … ${display(r.max)} ${state.unit}`
+}
+function openVersions(){
+ showDialog('Open assembly',`<div class="grid2">
+ <button type="button" class="soft" id="blank">${icon('plus')}New</button>
+ <button type="button" class="soft" id="fromfile">${icon('import')}Import JSON</button></div>
+ <h2>Saved versions</h2><div id="versions">
+ ${state.versions.map((v,i)=>`<div class="version"><span><b>${esc(v.label)}</b>
+ <small>${esc(v.doc.name)} · ${esc(v.doc.id)}</small><small>${versionRange(v.doc)} · ${new Date(v.at).toLocaleString()}</small></span>
+ <button type="button" data-open="${i}" class="soft" aria-label="Open ${esc(v.label)}">Open</button>
+ <button type="button" class="square" data-remove="${i}" aria-label="Delete version ${esc(v.label)}" title="Delete version">${icon('close')}</button></div>`).join('')||'<p class="explain">Save a version to return to it here.</p>'}
+ </div>
+ <button type="button" class="option" id="sample"><span>Rotor cover<small>Example assembly · 4 dimensions</small></span>${icon('open')}</button>`)
+ $('#blank').onclick=()=>assemblyDialog(true)
+ $('#fromfile').onclick=importDialog
+ $('#sample').onclick=()=>{modal.close();changeDocument(example,'Example opened')}
+ $$('[data-open]',form).forEach(b=>b.onclick=()=>{
+  const v=state.versions[b.dataset.open]
+  modal.close();changeDocument(v.doc,'Opened '+v.label)
+ })
+ $$('[data-remove]',form).forEach(b=>b.onclick=()=>{
+  const idx=+b.dataset.remove,v=state.versions[idx]
+  showDialog('Delete version?',`<p>Remove “${esc(v.label)}” from this device? Your active assembly stays open.</p>`+actions('Delete version'),()=>{
+   state.versions.splice(idx,1);persist()
+   if(!available){state.versions.splice(idx,0,v);return issue('Could not remove the saved version.')}
+   openVersions()
+  })
+ })
+}
+$('#open').onclick=openVersions
+function importDialog(){
+ showDialog('Import assembly',`<label>JSON file<input type="file" id="file" accept=".json,application/json"></label>
+ <label>Or paste JSON<textarea rows="6" id="jsontext" spellcheck="false" placeholder='{"id":"…", "name":"…", "dimensions":[…]}'></textarea></label>
+ <p class="explain" id="preview">Import replaces the active assembly. Undo brings it back.</p>`+actions('Import JSON'),()=>{
+  const doc=readJSON()
+  if(!doc)return
+  modal.close()
+  changeDocument(doc,'Assembly imported')
+ })
+ const textarea=$('#jsontext'),file=$('#file'),preview=$('#preview')
+ function readJSON(){
+  $('#formerror').hidden=true
+  let doc
+  try{doc=JSON.parse(textarea.value)}
+  catch{return issue('Invalid JSON. Check the file or paste a complete assembly object.')}
+  const error=check(doc)
+  if(error)return issue(error)
+  return doc
+ }
+ function showPreview(){
+  const doc=readJSON()
+  preview.textContent=doc?doc.name+' · '+doc.dimensions.length+' dimensions · '+versionRange(doc):''
+ }
+ textarea.oninput=()=>{file.value='';preview.textContent='';$('#formerror').hidden=true}
+ textarea.onchange=showPreview
+ file.onchange=async()=>{
+  const selected=file.files[0]
+  if(!selected)return
+  const action=$('button[type=submit]',form)
+  action.disabled=true
+  try{
+   const text=await selected.text()
+   if(!modal.open||!file.isConnected||file.files[0]!==selected)return
+   textarea.value=text
+   showPreview()
+  }catch{
+   if(file.isConnected){textarea.value='';issue('Could not read this file. Try a UTF-8 JSON file.')}
+  }finally{action.disabled=false}
+ }
+}
+$('#import').onclick=importDialog
+const csvColumns=['assemblyId','assemblyName','id','name','direction','nominal','lower','upper','unit','span_mm','gap_nominal_mm','gap_min_mm','gap_max_mm']
+function csvCell(value){
+ const s=String(value)
+ return /[,"\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s
+}
+function csv(doc){
+ const r=calculate(doc)
+ return [csvColumns.join(','),...doc.dimensions.map(d=>[
+ doc.id,doc.name,d.id,d.name,d.direction,d.nominal,d.lower,d.upper,d.unit,
+ contribution(d).span/1000,r.nominal/1000,r.min/1000,r.max/1000
+ ].map(csvCell).join(','))].join('\r\n')+'\r\n'
+}
+function download(format){
+ const doc=state.doc,json=format==='json',text=json?JSON.stringify(doc,null,2)+'\n':csv(doc)
+ const blob=new Blob([text],{type:(json?'application/json':'text/csv')+';charset=utf-8'})
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download=doc.id.replace(/[\\/:*?"<>|]/g,'-')+'.'+format
+ document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+$('#export').onclick=()=>{
+ showDialog('Export assembly',`<div class="list">
+ <button class="option" id="editable" type="button"><span>Editable JSON<small>Assembly with original units and IDs</small></span>${icon('json')}</button>
+ <button class="option" id="sheet" type="button"><span>Spreadsheet CSV<small>Dimensions, spans and gap results in mm</small></span>${icon('table')}</button></div>`)
+ $('#editable').onclick=()=>{download('json');modal.close()}
+ $('#sheet').onclick=()=>{download('csv');modal.close()}
+}
+function compare(){
+ const previous=state.past.findLast(doc=>!check(doc))
+ const choices=[{label:'Current',doc:state.doc},...state.versions]
+ if(previous)choices.push({label:'Before last edit',doc:previous})
+ if(choices.length<2){
+  showDialog('Compare versions',`<p>Save this version, then change a dimension to see the difference.</p><button type="button" class="primary" id="firstversion">Save version</button>`)
+  $('#firstversion').onclick=saveVersion
+  return
+ }
+ function select(id,label,index){
+  return `<label>${label}<select id="${id}">${choices.map((v,i)=>`<option value="${i}" ${i===index?'selected':''}>${esc(v.label)} · ${esc(v.doc.name)}</option>`).join('')}</select></label>`
+ }
+ showDialog('Compare versions',`<div class="grid2">${select('from','A · Reference',1)}${select('to','B · Compare',0)}</div>
+ <div id="results"></div><div id="diff"></div>
+ <div class="actions"><button type="button" id="restore" class="soft">Open A</button><button type="button" data-dismiss class="primary">Done</button></div>`,null,true)
+ function describe(d){
+  return `${d.direction===1?'+':'−'} ${esc(d.name)} · ${d.nominal} [${d.lower}, ${d.upper}] ${d.unit}`
+ }
+ function analyze(){
+  const a=choices[$('#from').value],b=choices[$('#to').value]
+  const A=calculate(a.doc),B=calculate(b.doc)
+  const rMetrics=[['min','Minimum'],['nominal','Nominal'],['max','Maximum'],['span','Span']]
+  $('#results').innerHTML=`<div class="metric head"><b>Gap · ${state.unit}</b><span>A</span><span>B</span><span>Δ B−A</span></div>
+  ${rMetrics.map(([k,title])=>`<div class="metric"><b>${title}</b><span>${display(A[k])}</span><span>${display(B[k])}</span><span>${delta(B[k]-A[k])}</span></div>`).join('')}
+  <p class="fine">A · ${verdict(A)} &nbsp; → &nbsp; B · ${verdict(B)}</p>`
+  const refs=new Map(a.doc.dimensions.map((d,i)=>[d.id,{...d,index:i}]))
+  const targets=new Map(b.doc.dimensions.map((d,i)=>[d.id,{...d,index:i}]))
+  const ids=new Set([...refs.keys(),...targets.keys()])
+  const changes=[]
+  for(const id of ids){
+   const x=refs.get(id),y=targets.get(id)
+   const changed=!x||!y||['name','direction','unit',...fields].some(k=>x[k]!==y[k])
+   const moved=x&&y&&x.index!==y.index
+   if(!changed&&!moved)continue
+   const zero={min:0,max:0,span:0},old=x?contribution(x):zero,now=y?contribution(y):zero
+   const tag=!x?'Added':!y?'Removed':changed?'Changed':'Moved'
+   changes.push(`<div><span><b>${tag}</b><small class="mono">${esc(id)}</small>${moved?`<small>Row ${x.index+1} → ${y.index+1}</small>`:''}</span>
+   <span>${x?'<p>A · '+describe(x)+'</p>':''}${y?'<p>B · '+describe(y)+'</p>':''}
+   <small>Δ min ${delta(now.min-old.min)} · max ${delta(now.max-old.max)} · span ${delta(now.span-old.span)} ${state.unit}</small></span></div>`)
+  }
+  $('#diff').innerHTML=`<h2>Part changes · ${changes.length}</h2>
+  ${a.doc.id!==b.doc.id||a.doc.name!==b.doc.name?`<p class="fine">${esc(a.doc.name)} (${esc(a.doc.id)}) → ${esc(b.doc.name)} (${esc(b.doc.id)})</p>`:''}
+  <div id="changes">${changes.join('')||'<p>No part changes.</p>'}</div>`
+  $('#restore').disabled=$('#from').value==='0'
+  $('#restore').onclick=()=>{modal.close();changeDocument(a.doc,'Opened '+a.label)}
+ }
+ $('#from').onchange=analyze;$('#to').onchange=analyze
+ analyze()
+}
+$('#compare').onclick=compare
+$('#sort').onclick=()=>{
+ const doc=state.doc,total=calculate(doc).span
+ const order=doc.dimensions.map(d=>({...d,...contribution(d)})).sort((a,b)=>b.span-a.span)
+ const largest=order[0].span
+ let rank=0
+ showDialog('Contributions',`<p class="explain">Share of the total gap span · ${display(total)} ${state.unit}</p><div class="list">
+ ${order.map((d,i)=>{
+  if(i===0||d.span!==order[i-1].span)rank=i+1
+  return `<button class="option" type="button" data-pick="${i}">
+   <span><b>${rank}. ${esc(d.name)}</b><small>${esc(d.id)}</small></span>
+   <span class="impact ${d.span===largest&&largest?'high':''}">${impact(d.span,total,largest)}</span></button>`
+ }).join('')}</div>`)
+ $$('[data-pick]').forEach(button=>button.onclick=()=>{
+  const d=order[button.dataset.pick]
+  modal.close()
+  focusPart(doc.dimensions.findIndex(part=>part.id===d.id))
+ })
+}
+$('#help').onclick=()=>showDialog('How it works',`
+ <p><b>Positive gaps clear.</b> Zero means contact. A negative gap means interference.</p>
+ <p>Enter signed lower and upper deviations from nominal. For 15 mm with −0.010 and +0.025 mm, the part ranges from 14.990 to 15.025 mm.</p>
+ <p><b>Minimum gap</b> adds the shortest positive parts and subtracts the longest negative parts. <b>Maximum gap</b> uses the opposite ends. The white pointer marks nominal.</p>
+ <p>Span equals upper minus lower. Bars compare each span with the largest. Percentages show the share of the total span.</p>
+ <p>One millimetre equals 1,000 µm. Use whole µm or up to three decimals in mm. Changing a row’s unit converts all three values.</p>
+ <p>Edits save locally. Use the three dots on a row to change its ID, move, duplicate or delete it. Compare matches parts by ID.</p>
+ <div class="actions"><button class="primary" type="button" data-dismiss>Done</button></div>`)
+render()
+</script>
+</body>
+</html>

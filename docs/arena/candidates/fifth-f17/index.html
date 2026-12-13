@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Meter log</title>
+  <link rel="stylesheet" href="log.css">
+  <script defer src="log.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#17537e"/><g fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M6 19a10 10 0 1 1 20 0M16 19l5-6M10 24h12"/><circle cx="16" cy="19" r="1"/></g></svg>Meter log</h1>
+      <div class="actions">
+        <button id="undo" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 4 3 9l5 5M3 9h9a5 5 0 0 1 5 5v2"/></svg>Undo</button>
+        <div id="fileTools">
+          <button id="files" aria-controls="exports" aria-expanded="false">Files<svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></button>
+          <div id="exports">
+            <button id="csv">CSV</button>
+            <button id="backup">Save JSON</button>
+            <button id="open">Open JSON</button>
+          </div>
+        </div>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </header>
+    <div class="tools">
+      <label class="grow">Meter<select id="meter"></select></label>
+      <div id="summary">
+        <button id="guide" title="How usage and daily rates are calculated" aria-haspopup="dialog"><span id="typical"></span><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8v.2"/></svg></button>
+        <button id="review" hidden></button>
+      </div>
+      <button id="add" class="primary"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>Add reading</button>
+    </div>
+    <p id="status" role="status"></p>
+    <table aria-label="Readings and usage since the previous reading" id="log">
+      <thead><tr>
+        <th scope="col">Read at</th>
+        <th scope="col" class="amount">Total kWh</th>
+        <th scope="col" class="amount usage">Used kWh</th>
+        <th scope="col" class="pace">Daily rate <span>(kWh/day)</span></th>
+        <th scope="col" class="notes">Note</th>
+        <th scope="col" class="edit" aria-label="Actions"></th>
+      </tr></thead>
+      <tbody id="entries"></tbody>
+    </table>
+    <p id="empty" hidden>No readings yet.</p>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="entry">
+      <h2 id="title">Add reading</h2>
+      <div class="fields">
+        <label>Meter<select id="target"></select></label>
+        <div id="newMeter" hidden>
+          <label>New meter ID<input id="newId" type="text"></label>
+          <label>Meter name<input id="newName" type="text"></label>
+        </div>
+        <label>Read at<input id="at" type="datetime-local" min="0001-01-01T00:00" max="9999-12-31T23:59" required></label>
+        <label>Total kWh<input id="total" type="number" min="0" step="0.001" required inputmode="decimal"></label>
+        <div id="preview" aria-live="polite"></div>
+        <label>Note<textarea id="note" rows="2"></textarea></label>
+      </div>
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="remove">Delete</button>
+        <button type="button" id="cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <h2 id="detailTitle">Usage between readings</h2>
+    <div id="pair"></div>
+    <div class="actions">
+      <button id="next">Next change</button>
+      <button class="primary" id="closeDetail">Close</button>
+    </div>
+  </dialog>
+  <dialog id="help" aria-labelledby="how">
+    <h2 id="how">How usage works</h2>
+    <p><strong>Used kWh</strong> is the difference from the previous total on this meter. Select a usage value to see both readings.</p>
+    <p><strong>Daily rate</strong> scales that difference to 24 hours using the recorded clock times. For example, 18 kWh in two days is 9 kWh/day. The longest bar marks the highest rate on this meter.</p>
+    <p><strong>Typical</strong> is the median of this meter’s positive daily rates. With three or more positive intervals, rates at least twice the median are marked <b>High</b>. Those at half the median or less are marked <b>Low</b>.</p>
+    <p><strong>No change</strong> means zero use. A <strong>Drop</strong> means the total went down. Check both readings for mistakes or a meter reset.</p>
+    <form method="dialog" class="actions"><button class="primary">Close</button></form>
+  </dialog>
+  <dialog id="replace" aria-labelledby="question">
+    <h2 id="question">Replace this log?</h2>
+    <p id="incoming"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button>
+      <button class="primary" value="replace">Replace</button>
+    </form>
+  </dialog>
+</body>
+</html>
