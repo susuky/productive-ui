@@ -1,0 +1,267 @@
+:root {
+  --navy:#173e72;
+  --blue:#1b59ac;
+  --ink:#162b46;
+  --soft:#485e7b;
+  --line:#d5dfec;
+  --accent:#efa928;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:16px/1.45 system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  color:var(--ink);
+}
+[hidden] {display:none!important}
+body {display:flex;flex-direction:column;margin:0;height:100vh;height:100dvh;min-height:0}
+button, textarea {font:inherit;color:inherit}
+button {cursor:pointer;background:none;border:none;padding:0}
+button:disabled {cursor:default}
+button:focus-visible,textarea:focus-visible {outline:3px solid #1970dd;outline-offset:2px}
+button svg,h2 svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.appbar {display:flex;align-items:center;gap:10px;padding:10px 18px;background:white;position:relative;z-index:4}
+.logo {width:34px;height:34px;flex:none}
+h1,h2,p {margin:0}
+h1 {font-size:1rem;font-weight:650;line-height:1.55;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav, .actions, .listHead, h2 {display:flex;align-items:center}
+nav {gap:4px}
+.appbar button,.actions button,.feedback button,.listHead button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;font-size:.875rem;font-weight:550;
+  white-space:nowrap;border-radius:6px;padding:5px 11px;box-sizing:border-box;
+}
+.appbar button:hover,.listHead button:hover {background:#edf3fa}
+button.primary {background:var(--blue);color:white;padding-inline:15px}
+button.primary:hover {background:var(--navy)}
+.rule {height:20px;border-left:1px solid var(--line);margin-inline:8px}
+button.narrow {display:none}
+.feedback {display:flex;align-items:center;gap:8px;background:#ffefeb;color:#872a15;padding:0 12px;overflow-wrap:anywhere;font-size:.875rem}
+.feedback.removed {background:#edf5ff;color:var(--navy)}
+#message {flex:1}
+#undoRemoval {color:var(--blue);text-decoration:underline}
+main {display:grid;grid-template-columns:minmax(0,1fr) clamp(336px,33vw,450px);flex:1;min-height:0}
+#editor,#inspector,#active,#collection,#entries {min-width:0;min-height:0}
+#inspector {display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line)}
+#active {overflow:auto;max-height:64%;flex:none;background:#f1f6fc;border-bottom:1px solid #c9d8e9}
+.actions {padding:5px 14px 5px 10px;background:var(--navy);color:#fff;justify-content:space-between;min-height:44px;box-sizing:border-box}
+.actions button {min-height:34px}
+#locate {font-weight:600;letter-spacing:.015em}
+#locate:hover {background:#ffffff24}
+#toggleMark {background:#ffcf6b;color:#3e2d08}
+#toggleMark:hover {background:#ffdc94}
+#toggleMark.marked {background:#ffffff17;color:#fff}
+#toggleMark.marked:hover {background:#ffffff32}
+#toggleMark:disabled,#locate:disabled {opacity:.6}
+.actions button:focus-visible {outline:2px solid white}
+.details {padding:19px 20px 21px}
+.identity {display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;overflow-wrap:anywhere}
+.subject {min-width:0;display:grid;gap:3px}
+.route {font-size:.875rem;color:var(--soft);font-weight:500}
+.subjectName {font-size:1.25rem;letter-spacing:.02em;line-height:1.4}
+.pair {display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 11px;min-width:0}
+.key,.val,.address {font-family:var(--mono)}
+.key {font-weight:600;font-size:1rem}
+.val {font-size:2rem;color:#1a579b;font-weight:700;line-height:1.12;white-space:pre-wrap}
+.val.number {color:#b33517;font-size:2.3rem}
+.val.boolean,.val.null {color:#713491}
+.val.string {color:#04674f}
+.val.long,.val.undefined {font-size:1rem;line-height:1.5}
+.val.undefined {color:#a23e16}
+.address {display:block;overflow-wrap:anywhere;font-size:.8125rem;line-height:1.6;margin-top:10px;color:#425773}
+.address .index {color:#1a59ac;font-weight:600}
+#memo {margin-top:16px;position:relative}
+#memo label {display:block;font-size:.8125rem;font-weight:650;color:#654500;position:absolute;left:14px;top:8px;cursor:text}
+#note {
+  resize:vertical;display:block;background:#fffbed;border:1px solid #bda36b;border-left:4px solid #e7ad36;
+  box-sizing:border-box;width:100%;border-radius:5px;padding:calc(1.5em + 10px) 11px 9px;
+  font-size:1rem;line-height:1.55;min-height:70px;max-height:32dvh;outline-offset:1px;
+}
+#note::placeholder {color:#736746}
+#collection {flex:1;display:flex;flex-direction:column}
+.listHead {justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+h2 {font-size:1rem;gap:8px}
+h2 svg {fill:var(--blue);color:var(--blue)}
+#count {font:600 .82rem/1.6 var(--mono);padding:0 7px;border-radius:4px;background:#e5eef9;color:#284e82}
+#entries {overflow-y:auto;overscroll-behavior:contain;flex:1}
+.entry {display:block;width:100%;padding:15px 20px 15px 32px;border-bottom:1px solid #e1e8f0;position:relative;text-align:left}
+.entry::before {content:"";position:absolute;left:13px;top:18px;width:10px;height:15px;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);background:#8ba4c7}
+.entry[aria-current=true] {background:#f2f7ff;box-shadow:inset 4px 0 var(--blue)}
+.entry[aria-current=true]::before {background:var(--accent)}
+.entry:hover {background:#e8f2ff}
+.entry:focus-visible {outline-offset:-3px}
+.entry .identity {gap:4px 10px}
+.entry .route {font-size:.8125rem}
+.entry .subjectName {font-size:1rem}
+.entry .key {font-size:.9rem}
+.entry .val {font-size:1.25rem}
+.entry .val.long {font-size:.875rem}
+.entry .address {font-size:.75rem;margin-top:6px}
+.snippet {font-size:.875rem;line-height:1.5;color:#594a24;margin-top:7px;padding-left:8px;border-left:2px solid #d4a535;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snippet:empty {display:none}
+#empty {text-align:center;padding:clamp(20px,6vh,64px) 24px 18px;overflow:auto}
+#empty svg {display:block;width:94px;margin:0 auto 12px}
+#empty strong {font-size:1rem}
+#empty p {font-size:.875rem;color:var(--soft);margin:6px auto 0;max-width:18em;text-wrap:balance;line-height:1.7}
+#drawer {padding:0;border:0;border-radius:12px 12px 0 0;margin:auto auto 0;width:100%;max-width:none;color:inherit;background:white}
+#drawer::backdrop {background:#0a1f3f5c}
+#drawer #collection {max-height:76dvh;min-height:260px}
+#drawer .listHead {padding:6px 12px}
+#drawer .entry {padding-right:12px}
+
+/* Retain JSONEditor's tree, command buttons, mode menu and keyboard behavior. */
+#editor > .jsoneditor {border:none}
+#editor .jsoneditor > .jsoneditor-menu {background:var(--navy);height:44px;border:none;padding:7px 10px;display:flex;align-items:center}
+#editor .jsoneditor > .jsoneditor-menu > button {opacity:1;border-radius:4px}
+#editor .jsoneditor > .jsoneditor-menu > button:disabled {opacity:.43;filter:brightness(0) invert(1)}
+#editor .jsoneditor > .jsoneditor-menu > .jsoneditor-modes > button {opacity:1;background-color:#ffffff24;padding-inline:9px;font-weight:600;min-height:1.25em}
+#editor .jsoneditor-menu > button:focus-visible,#editor .jsoneditor-modes > button:focus-visible {outline:2px solid white;outline-offset:1px}
+#editor .jsoneditor-navigation-bar {background:#f0f5fb;border-color:var(--line);color:var(--soft);height:30px;line-height:30px;padding-left:6px}
+#editor .jsoneditor-outer.has-main-menu-bar {padding-top:44px;margin-top:-44px}
+#editor .jsoneditor-outer.has-nav-bar.has-main-menu-bar {padding-top:74px;margin-top:-74px}
+#editor .jsoneditor-search {right:12px;top:8px;align-items:center}
+#editor .jsoneditor-search .jsoneditor-frame {border:1px solid transparent;background:white;border-radius:4px;height:26px;display:flex;align-items:center}
+#editor .jsoneditor-search .jsoneditor-frame:focus-within {outline:2px solid #ffc555;outline-offset:1px}
+#editor .jsoneditor-search input {font-size:14px;width:144px;height:24px}
+#editor .jsoneditor-search input::placeholder {color:#63738a}
+#editor .jsoneditor-search button {width:24px;filter:brightness(.55)}
+#editor .jsoneditor-search .jsoneditor-refresh {background-position:-96px -72px}
+#editor .jsoneditor-search .jsoneditor-next {background-position:-120px -72px}
+#editor .jsoneditor-search .jsoneditor-previous {background-position:-144px -72px}
+#editor .jsoneditor-search .jsoneditor-next:hover {background-position:-120px -48px}
+#editor .jsoneditor-search .jsoneditor-previous:hover {background-position:-144px -48px}
+#editor .jsoneditor-menu .searchToggle {display:none}
+#editor .jsoneditor-menu a.jsoneditor-poweredBy {font-size:12px;opacity:1;padding:14px}
+#editor table.jsoneditor-tree>tbody>tr:not(:empty) {height:28px}
+#editor table.jsoneditor-tree>tbody>tr>td {vertical-align:middle}
+#editor .jsoneditor-values td {vertical-align:middle}
+#editor .jsoneditor-field,#editor .jsoneditor-value,#editor .jsoneditor-readonly {font-family:var(--mono);font-size:14px;line-height:18px;color:#203956}
+#editor td.jsoneditor-separator {color:#52647e}
+#editor .jsoneditor-tree input[type=checkbox] {
+  appearance:none;cursor:pointer;width:24px;height:24px;margin:1px;padding:4px;
+  background:transparent;display:grid;place-items:center;
+}
+#editor .jsoneditor-tree input[type=checkbox]::before {
+  content:"";width:14px;height:14px;border-radius:3px;border:1px solid #6a809c;
+  background:white;
+}
+#editor .jsoneditor-tree input[type=checkbox]:checked::before {
+  border-color:var(--blue);background:var(--blue) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='white' stroke-width='2' stroke-linecap='round' d='M3 8l3 3 7-7'/%3E%3C/svg%3E")
+}
+#editor .jsoneditor-tree input[type=checkbox]:focus-visible {outline:2px solid var(--blue);outline-offset:-1px}
+@media (forced-colors:active) {
+  #editor .jsoneditor-tree input[type=checkbox] {appearance:auto}
+}
+#editor .jsoneditor-number {color:#b33517}
+#editor .jsoneditor-string {color:#04674f}
+#editor .jsoneditor-boolean,#editor .jsoneditor-null {color:#713491}
+#editor .jsoneditor-array,#editor .jsoneditor-object {color:#315897}
+#editor .jsoneditor-field:focus,#editor .jsoneditor-value:focus {background:#fff9e7;border-color:#b58626;outline:1px solid #b58626}
+#editor table.jsoneditor-tree>tbody>tr:hover {background-color:#f2f7fc}
+#editor table.jsoneditor-tree>tbody>tr[data-current] {box-shadow:inset 4px 0 var(--blue);background-color:#dfedff}
+#editor tr[data-current] .jsoneditor-field {font-weight:700}
+#editor tr[data-saved] > td:last-child {position:relative}
+#editor tr[data-saved] > td:last-child::after {
+  content:"";position:absolute;right:10px;top:5px;width:10px;height:16px;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);background:#df9817;
+}
+#editor .jsoneditor-tree button:focus-visible {outline:2px solid var(--blue);outline-offset:-2px}
+#editor .jsoneditor-tree button.jsoneditor-dragarea,#editor .jsoneditor-tree button.jsoneditor-contextmenu-button {filter:brightness(.85)}
+#editor .jsoneditor-search button:focus-visible {outline:2px solid var(--blue)}
+#editor .jsoneditor-search .jsoneditor-results {color:white}
+
+@media (max-width:1020px) {
+  .appbar {padding-inline:10px}
+  nav {gap:0}
+  nav button {padding-inline:8px}
+  #editor .jsoneditor-search input {width:105px}
+  #editor .jsoneditor-menu a.jsoneditor-poweredBy {display:none}
+}
+@media (max-width:920px) and (min-width:761px),(max-width:575px) {
+  #editor .jsoneditor-search {display:none;right:43px;left:6px;background:var(--navy);height:40px;top:2px;z-index:2}
+  #editor .jsoneditor-search.searchOpen {display:flex}
+  #editor .jsoneditor-search .jsoneditor-frame {flex:1;min-width:0;height:30px}
+  #editor .jsoneditor-search input {min-width:0;width:0;flex:1;font-size:16px}
+  #editor .jsoneditor-menu .searchToggle {display:block;margin-left:auto;background-image:none;position:relative}
+  #editor .searchToggle::before,#editor .searchToggle::after {content:"";position:absolute}
+  #editor .searchToggle::before {width:11px;height:11px;top:3px;left:3px;border-radius:50%;border:2px solid white}
+  #editor .searchToggle::after {width:9px;top:17px;left:13px;height:2px;background:white;transform:rotate(45deg)}
+  #editor .searchToggle[aria-expanded=true]::before,#editor .searchToggle[aria-expanded=true]::after {width:19px;top:11px;left:3px;border:0;border-radius:0;height:2px;background:white}
+  #editor .searchToggle[aria-expanded=true]::before {transform:rotate(-45deg)}
+}
+@media (max-width:760px) {
+  .appbar {gap:6px;padding:6px 9px}
+  .logo {width:28px;height:28px}
+  h1 {font-size:.875rem}
+  .appbar button {gap:3px;padding-inline:8px}
+  button.narrow {display:inline-flex}
+  #files {display:none}
+  #files.expanded {display:grid;position:absolute;right:8px;top:calc(100% - 2px);background:white;box-shadow:0 6px 22px #112f5833;border:1px solid var(--line);border-radius:9px;padding:6px;gap:3px;max-width:95vw}
+  #files button {justify-content:flex-start;min-height:42px;gap:10px;padding-inline:14px}
+  #files .rule {height:0;border-top:1px solid var(--line);margin:2px 6px}
+  main {grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+  #inspector {border:none}
+  #active {display:flex;flex-direction:column-reverse;max-height:50dvh;border-top:1px solid #a9bedb;border-bottom:none}
+  #active .details {padding:10px 14px;overflow:auto}
+  .actions {background:#e6eef9;color:var(--navy);padding:4px 9px;min-height:42px;flex:none;border-top:1px solid #d2dfee}
+  #locate {padding-inline:5px}
+  #locate:hover {background:#d6e4f6}
+  #toggleMark.marked {background:transparent;color:var(--navy)}
+  #toggleMark.marked:hover {background:#d3e2f6}
+  .actions button:focus-visible {outline-color:var(--blue)}
+  .subject {gap:0}
+  .route {font-size:.8125rem}
+  .subjectName {font-size:1.1rem}
+  .identity {gap:3px 10px}
+  .key {font-size:.938rem}
+  .val {font-size:1.48rem}
+  .val.number {font-size:2rem}
+  .address {font-size:.75rem;margin-top:4px}
+  #memo {margin-top:7px}
+  #memo label {left:10px;top:8px;line-height:1.5rem}
+  #note {height:calc(3rem + 16px);min-height:44px;max-height:22dvh;resize:none;line-height:1.5rem;padding:7px 8px 7px calc(1.7em + 16px)}
+  #editor .jsoneditor-navigation-bar {display:none}
+  #editor .jsoneditor-outer.has-nav-bar.has-main-menu-bar {padding-top:44px;margin-top:-44px}
+  #editor table.jsoneditor-values {margin-left:calc(min(var(--level,0),12) * 11px)!important}
+  #editor table.jsoneditor-tree>tbody>tr:not(:empty) {height:31px}
+  #editor .jsoneditor > .jsoneditor-menu {padding-inline:6px}
+  #editor .jsoneditor > .jsoneditor-menu > .jsoneditor-modes > button {margin-left:4px;padding-inline:6px}
+}
+@media (max-width:360px) {
+  .appbar {gap:4px;padding-inline:6px}
+  .appbar button {padding-inline:5px;font-size:.8125rem}
+  .logo {width:24px;height:24px}
+  #showList svg {display:none}
+  #active .details {padding-inline:10px}
+  #editor table.jsoneditor-values {margin-left:calc(min(var(--level,0),12) * 9px)!important}
+  #editor .jsoneditor > .jsoneditor-menu {padding-inline:3px}
+}
+@media (max-height:450px) and (max-width:760px) {
+  #active {max-height:47dvh}
+  .actions {min-height:36px;padding-block:1px}
+  #active .details {padding-block:6px}
+  #note {height:46px}
+}
+
+@media (max-width:760px) {
+  .details {container:details / inline-size}
+  .actions button {min-width:0}
+  #editor .jsoneditor > .jsoneditor-menu > button {flex:none}
+  #editor .jsoneditor > .jsoneditor-menu > .jsoneditor-modes > button {white-space:nowrap}
+}
+@media (max-width:360px) {
+  #editor .jsoneditor > .jsoneditor-menu > button {margin-inline:1px}
+  #editor .jsoneditor > .jsoneditor-menu > button.searchToggle {margin-left:auto}
+  #editor .jsoneditor > .jsoneditor-menu > .jsoneditor-modes > button {padding-inline:3px}
+}
+@container details (max-width: 17em) {
+  .details .identity {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .details .pair {display:grid;gap:0;justify-items:end}
+  .details .val {max-width:6em}
+  .details .address {white-space:nowrap;overflow-x:auto;padding-bottom:3px}
+}
+/* Let large text borrow space from the document while keeping it operable. */
+@media (max-width:760px) {
+  #inspector {container:inspector / inline-size}
+}
+@container inspector (max-width:19em) {
+  #active {max-height:min(66dvh, calc(100dvh - 148px))}
+  #active #note {height:calc(3em + 16px)}
+  #active .details {padding-block:6px}
+  #active .actions button {padding-inline:4px}
+}

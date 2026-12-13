@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <title>週末備餐</title>
+  <link rel="stylesheet" href="./kitchen.css">
+  <link rel="icon" href="./pot.svg" type="image/svg+xml">
+  <script src="./examples.js" defer></script>
+  <script src="./kitchen.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap bar">
+    <h1><img class="logo" src="./pot.svg" width="44" height="44" alt="">週末備餐</h1>
+    <div class="tools">
+      <span class="saveState" id="saveState" hidden><span data-icon="tick"></span>已存於本機</span>
+      <button id="open" title="開啟工作檔 JSON"><span data-icon="folder"></span>開啟工作檔</button>
+      <button id="save" class="outline" aria-label="下載工作檔 JSON" title="下載工作檔 JSON" hidden>
+        <span data-icon="download"></span><span class="fileText">下載工作檔</span>
+      </button>
+    </div>
+  </div>
+</header>
+<input type="file" id="recipeFile" accept=".json,application/json" aria-label="匯入食譜 JSON" multiple hidden>
+<input type="file" id="workFile" accept=".json,application/json" aria-label="開啟工作檔 JSON" hidden>
+<main class="wrap">
+  <div class="alert" hidden id="writeError" role="alert">本機儲存失敗，請下載工作檔保留變更。<button id="retry">重試</button></div>
+  <div id="message" class="alert" hidden role="alert"><span id="messageText"></span><button aria-label="關閉訊息" id="dismiss"><span data-icon="close"></span></button></div>
+  <div class="live" role="status" id="status"></div>
+  <section id="welcome" aria-labelledby="welcomeTitle">
+    <div class="intro">
+      <div class="lead">
+        <h2 id="welcomeTitle">這週末，吃什麼？</h2>
+        <p>挑好菜色，調整份數，<br>就能帶著購物清單去買菜。</p>
+        <button class="solid big" id="start"><span data-icon="upload"></span>匯入食譜 JSON</button>
+        <small>每檔一道，可多選<span class="dropHint">或拖放檔案到這裡</span></small>
+      </div>
+      <div id="board"></div>
+    </div>
+    <div class="sampleHeading">
+      <h3>範例菜單</h3>
+      <button id="examples" class="outline"><span data-icon="plus"></span>載入 4 道範例</button>
+    </div>
+    <div class="tastes" id="tastes"></div>
+  </section>
+  <div id="workspace" hidden>
+    <aside id="rail" aria-label="選擇菜色">
+      <section id="library" aria-labelledby="bookTitle">
+        <div class="libraryHead">
+          <h2 id="bookTitle">我的食譜 <small id="bookCount"></small></h2>
+          <button class="smallTint" id="import" title="匯入食譜 JSON"><span data-icon="upload"></span>匯入食譜</button>
+        </div>
+        <div id="recipes"></div>
+      </section>
+    </aside>
+    <section class="recipe" aria-labelledby="title">
+      <div class="recipeTop">
+        <button id="choose" class="outline" aria-haspopup="dialog"><span data-icon="book"></span>選菜 <span id="mobileCount"></span><span data-icon="down"></span></button>
+        <span id="planCount"></span>
+        <button class="remove" id="remove"><span data-icon="trash"></span>移除</button>
+      </div>
+      <div id="recovery" hidden>
+        <span id="lastRemoved"></span>
+        <button id="undo"><span data-icon="undo"></span>復原</button>
+      </div>
+      <div class="dish">
+        <div id="portrait"></div>
+        <div class="adjust">
+          <h2 id="title" tabindex="-1"></h2>
+          <div id="stepper">
+            <button id="less" aria-label="減少一份"><span data-icon="minus"></span></button>
+            <label><input id="portions" inputmode="numeric" type="number" min="1" step="1" required aria-label="備餐份數" aria-describedby="portionError">份</label>
+            <button id="more" aria-label="增加一份"><span data-icon="plus"></span></button>
+          </div>
+          <button id="add" class="solid"><span data-icon="plus"></span>加入備餐</button>
+          <small id="portionError" hidden role="alert">請輸入 1 以上的整數</small>
+        </div>
+      </div>
+      <div class="sectionTop">
+        <h3 id="detailHeading">食材用量</h3>
+        <button id="detail" aria-expanded="false" aria-controls="lines">食材用量<span data-icon="down"></span></button>
+        <button id="original" title="下載原食譜 JSON"><span data-icon="download"></span>原食譜 JSON</button>
+      </div>
+      <div id="lines"></div>
+    </section>
+    <section id="shopping" aria-labelledby="shopTitle">
+      <div class="shopHead">
+        <h2 id="shopTitle"><span data-icon="basket"></span>購物清單</h2>
+        <button id="csv" aria-label="下載 CSV 購物清單" title="下載購物清單 CSV"><span data-icon="download"></span>下載 CSV</button>
+      </div>
+      <div class="paper">
+        <div class="progress"><span id="itemCount"></span><span id="progress"></span></div>
+        <div id="list"></div>
+        <p id="noPlan">從食譜加入備餐，這裡就會列出要買的食材。</p>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="drawer" aria-labelledby="bookTitle">
+  <button class="drawerClose" aria-label="關閉食譜" id="close"><span data-icon="close"></span></button>
+  <div id="drawerContent"></div>
+</dialog>
+<div id="drop" hidden>放開以匯入 JSON</div>
+</body>
+</html>

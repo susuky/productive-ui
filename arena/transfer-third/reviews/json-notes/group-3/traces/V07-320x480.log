@@ -1,0 +1,170 @@
+opened 2026-12-13T06:52:21.411Z
+tap getByRole('button', { name: 'JSON', exact: true })
+menu - banner:
+  - strong: bookmobile.json
+  - button "JSON" [expanded]:
+    - text: JSON
+    - img
+  - button "載入 JSON":
+    - img
+    - text: 載入 JSON
+  - button "下載 JSON":
+    - img
+    - text: 下載 JSON
+  - button "工作檔":
+    - text: 工作檔
+    - img
+
+tap getByRole('button', { name: '載入 JSON', exact: true })
+chosen judging-input.json
+loaded - banner:
+  - strong: judging-input.json
+  - button "JSON":
+    - text: JSON
+    - img
+  - button "工作檔":
+    - text: 工作檔
+    - img
+- main:
+  - button "Expand all fields"
+  - button "Collapse all fields"
+  - button "Sort contents"
+  - button "Filter, sort, or transform contents"
+  - button "Undo last action (Ctrl+Z)" [disabled]
+  - button "Redo (Ctrl+Shift+Z)" [disabled]
+  - button "Tree ▾"
+  - button
+  - textbox
+  - button "Next result (Enter)"
+  - button "Previous result (Shift + Enter)"
+  - text: Select a node...
+
+- complementary "欄位書籤":
+    - button "書籤 0":
+      - img
+      - text: 書籤 0
+      - img
+    - button "新增書籤" [disabled]:
+      - img
+      - text: 新增書籤
+    - paragraph: 在 Tree 點選欄位或值，就能加入書籤。
+tap getByRole('button', { name: 'Tree ▾', exact: true })
+opened 2026-12-13T06:53:36.936Z
+tap getByRole('button', { name: 'JSON', exact: true })
+menu - banner:
+  - strong: bookmobile.json
+  - button "JSON" [expanded]:
+    - text: JSON
+    - img
+  - button "載入 JSON":
+    - img
+    - text: 載入 JSON
+  - button "下載 JSON":
+    - img
+    - text: 下載 JSON
+  - button "工作檔":
+    - text: 工作檔
+    - img
+
+tap getByRole('button', { name: '載入 JSON', exact: true })
+chosen judging-input.json
+tap getByRole('button', { name: /^全部展開|^Expand all fields/ })
+select 4 getByRole('row', { name: 'copies : 4', exact: true }).getByText('4', { exact: true })
+selected 書籤
+0
+新增書籤
+copies
+4
+西區 › 活動中心 › 夜班手記
+$.branches[1].stops[1].books[0].copies
+edited 4 => 7 Tree ▾ ... object►branches►1►stops►1►books►0►shelf object {5} onDuty : 詠芯 route : 春日巡迴書車 📚 branches [2] 0 {3} id : east name : 東區 stops [2] 0 {2} name : 活動中心 books [2] 0 {4} title : 海邊的信 copies : 3 shelf : 03 reserved : false 1 {4} title : 夜班手記 copies : 1 shelf : 04 reserved : true 1 {2} name : 榕樹公園 books [1] 0 {4} title : 青蛙與雨 copies : 6 shelf : 06 reserved : null 1 {3} id : west name : 西區 stops [2] 0 {2} name : 市集 books [1] 0 {4} title : 日光 copies : 5 shelf : 02 reserved : true 1 {2} name : 活動中心 books [2] 0 {4} title : 夜班手記 copies : 7 shelf : 4 reserved : false 1 {4} title : 海邊的信 copies : 2 shelf : 08 reserved : null extraStops [1] 0 {3} open : true name : 書店 copies : 1.25 contact : null 書籤 0 新增書籤 copies 7 西區 › 活動中心 › 夜班手記 $.branches[1].stops[1].books[0].copies
+tap getByRole('button', { name: 'Tree ▾', exact: true })
+tap getByRole('button', { name: 'Code', exact: true })
+edited route Code ▾
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+{
+  "onDuty": "詠芯",
+  "route": "冬日巡迴 📚",
+  "branches": [
+    {
+      "id": "east",
+      "name": "東區",
+      "stops": [
+        {
+          "name": "活動中心",
+          "books": [
+            {
+              "title": "海邊的信"
+                ,
+              "copies": 3,
+ 
+Ln:3Col:22
+書籤
+0
+新增書籤
+copies
+7
+西區 › 活動中心 › 夜班手記
+$.branches[1].stops[1].b
+tap getByRole('button', { name: 'Code ▾', exact: true })
+tap getByRole('button', { name: 'Tree', exact: true })
+tap getByRole('button', { name: /^全部展開|^Expand all fields/ })
+select 7 getByRole('row', { name: 'copies : 7', exact: true }).getByText('7', { exact: true })
+selected 書籤
+0
+新增書籤
+copies
+7
+西區 › 活動中心 › 夜班手記
+$.branches[1].stops[1].books[0].copies
+tap getByRole('button', { name: /^(加入|新增)書籤/ })
+bookmark - banner:
+  - strong: judging-input.json
+  - button "JSON":
+    - text: JSON
+    - img
+  - button "工作檔":
+    - text: 工作檔
+    - img
+- main:
+  - button "Expand all fields"
+  - button "Collapse all fields"
+  - button "Sort contents"
+  - button "Filter, sort, or transform contents"
+  - button "Undo last action (Ctrl+Z)" [disabled]
+  - button "Redo (Ctrl+Shift+Z)" [disabled]
+  - button "Tree ▾"
+  - button
+  - textbox
+  - button "Next result (Enter)"
+  - button "Previous result (Shift + Enter)"
+  - text: ... object►branches►1►stops►1►books►0►copies
+
+- complementary "欄位書籤":
+    - button "書籤 1":
+      - img
+      - text: 書籤 1
+      - img
+    - button "移除書籤":
+      - img
+      - text: 移除書籤
+    - text: copies
+    - code: "7"
+    - text: 西區 › 活動中心 › 夜班手記
+    - img
+    - text: 筆記
+    - textbox "筆記":
+      - /placeholder: 寫下這個欄位的筆記…

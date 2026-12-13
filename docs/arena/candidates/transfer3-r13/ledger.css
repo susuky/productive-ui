@@ -1,0 +1,283 @@
+:root {
+  color-scheme: light;
+  --ink: #132f43;
+  --muted: #55697a;
+  --navy: #16364a;
+  --edge: #d4dfe4;
+  --line: #e2e9ec;
+  --blue: #16589a;
+  --active: #e7f2ff;
+  --radius: 14px;
+  --side: clamp(22px, 4vw, 72px);
+  --gap: clamp(16px, 2vw, 30px);
+  --shadow: 0 1px 2px #17344208, 0 5px 16px #17344206;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.5;
+  background: #eff3f5;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body, h1, h2, h3, p, fieldset, legend {margin: 0; padding: 0}
+body {min-width: 0}
+button, select, textarea {color: inherit; font: inherit; background: white; border: 1px solid #bccbd4; border-radius: 9px; margin: 0}
+button, select, .choices label {
+  min-height: 44px; font-weight: 600; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: border-color .12s, box-shadow .12s;
+}
+button, .choices label {display: inline-flex; justify-content: center; align-items: center; gap: 7px; padding: 7px 13px}
+svg {display: block; width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none}
+.symbols {position: absolute; width: 0; height: 0}
+button:disabled {color: #718390; cursor: default; background: transparent}
+button:focus-visible, select:focus-visible, textarea:focus-visible, .choices label:has(:focus-visible) {
+  outline: 3px solid #216acc; outline-offset: 2px;
+}
+button:enabled:active {box-shadow: inset 0 0 0 60px #14385610}
+header {background: white; border-bottom: 1px solid var(--edge)}
+.top, main {width: min(100%, calc(1340px + 2 * var(--side))); margin: auto; padding-inline: var(--side)}
+.top {display: flex; align-items: center; gap: 10px; min-height: 78px; padding-block: 10px; flex-wrap: wrap}
+h1 {font-size: 1.42rem; display: flex; align-items: center; gap: 12px; margin-right: auto; letter-spacing: .04em; font-weight: 750}
+.top button {font-size: .95rem; min-width: 86px; background: transparent}
+#undo {border-color: transparent; margin-right: 8px; min-width: 0}
+#undo small {font: inherit; font-size: .9em; color: var(--muted)}
+#undo small:empty {display: none}
+main {
+  display: grid; align-items: start; margin-top: clamp(18px, 3.6vh, 38px); padding-bottom: 32px;
+  grid-template-columns: minmax(0, 1fr) clamp(364px, 32vw, 442px);
+  grid-template-rows: auto 1fr; gap: 18px var(--gap);
+  grid-template-areas: "filters detail" "rooms detail";
+}
+.filters {
+  grid-area: filters; display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
+  min-width: 0;
+}
+#overview {font-size: 1.31rem; font-weight: 700}
+#count {font-size: .92rem; color: var(--muted); margin-right: auto}
+.filters label {display: flex; align-items: center; position: relative; min-width: 0; max-width: 100%}
+.filters svg {position: absolute; left: 12px; width: 18px; height: 18px}
+.filters svg:last-child {left: auto; right: 9px; width: 16px; stroke-width: 2.2}
+select {appearance: none; padding: 7px 32px 7px 38px; font-size: .94rem; min-width: 0; max-width: 100%; border-color: #c5d2da}
+#rooms {grid-area: rooms; min-width: 0}
+#list {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 286px), 1fr)); gap: 16px; align-items: start}
+.floor, #details, #empty, #noSelection {border: 1px solid var(--edge); border-radius: var(--radius); background: white; box-shadow: var(--shadow)}
+.floor {min-width: 0}
+.floor-head {display: flex; gap: 10px; align-items: center; padding: 14px 18px; flex-wrap: wrap; border-bottom: 1px solid var(--edge)}
+.floor-head h3 {font-size: 1.34rem; line-height: 1.45; margin-right: auto; overflow-wrap: anywhere; font-weight: 750}
+.floor-head small {font-size: .84rem; color: var(--muted)}
+.track {display: flex; gap: 3px; width: 72px; height: 6px; align-items: stretch}
+.track i {background: #dce6eb; flex: 1; border-radius: 1px}
+.track .filled {background: #24816e}
+.room {
+  text-align: left; display: grid; position: relative; gap: 10px; width: 100%; min-height: clamp(62px, 8.4vh, 78px);
+  padding: 10px 13px 10px 18px; border: 0; border-radius: 0; justify-content: normal;
+  grid-template-columns: minmax(3.5em, auto) minmax(0, 1fr) auto 15px;
+}
+.room + .room {border-top: 1px solid var(--line)}
+.room:last-child {border-radius: 0 0 var(--radius) var(--radius)}
+.room:focus-visible {outline-offset: -4px; z-index: 1}
+.room .level {display: none}
+.room .number {font-weight: 700; font-size: 1.2rem; overflow-wrap: anywhere}
+.room .preview {font-weight: 400; font-size: .91rem; line-height: 1.55; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis}
+.room > svg {width: 16px; height: 16px; color: #7d909c}
+.room[aria-current="true"] {color: #0c4f91; background-color: var(--active); box-shadow: inset 4px 0 var(--blue)}
+.room[aria-current="true"] > svg {color: var(--blue); stroke-width: 3}
+.room[aria-current="true"] .preview {color: #325879}
+[data-kind="clock"] {--tint: #edf1f8; --tone: #485e80; --solid: #435b80}
+[data-kind="wrench"] {--tint: #fff0e1; --tone: #a2470d; --solid: #ac4a10}
+[data-kind="done"] {--tint: #e4f5ed; --tone: #126950; --solid: #107158}
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; line-height: 1.5; padding: 4px 9px;
+  font-size: .85rem; border-radius: 7px; background: var(--tint); color: var(--tone); font-weight: 600;
+}
+.badge svg {width: 16px; height: 16px; stroke-width: 2}
+#empty, #noSelection {padding: 30px 12px; text-align: center; color: var(--muted)}
+#reset {margin-top: 16px; color: var(--blue)}
+#details, #noSelection {grid-area: detail; min-width: 0; position: sticky; top: 20px}
+#details {--pad: clamp(18px, 1.8vw, 26px); box-shadow: 0 6px 26px #18344c0c, 0 1px 2px #18344c08}
+.plate {
+  padding: var(--pad); background: var(--navy) url("room.svg") no-repeat right 5% center / 46% auto;
+  border-radius: var(--radius) var(--radius) 0 0; color: white; display: flex; align-items: start; flex-direction: column;
+  justify-content: center; gap: 5px; min-height: 146px;
+}
+.plate.lounge {background-image: url("lounge.svg")}
+#room {font-weight: 700; font-size: 2.45rem; line-height: 1.25; overflow-wrap: anywhere; max-width: 53%}
+#room.numeric {font-size: 3.5rem; letter-spacing: .015em; line-height: 1.1}
+#room span {color: #f1d09b; display: flex; align-items: center; gap: 10px; font-size: 1.22rem; line-height: 1.5; margin-bottom: 4px}
+#room span::after {content: ""; background: #dfbd8688; width: 34px; height: 1px}
+#outside {font-size: .83rem; color: #ffdc9e}
+.editor {padding: var(--pad)}
+fieldset {min-width: 0; border: none}
+legend, .note-label label {font-size: .97rem; font-weight: 650}
+.choices {display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap}
+.choices label {
+  flex: 1 1 4.5em; padding-inline: 5px; min-height: 54px; position: relative;
+  border-radius: 10px; border: 1px solid #b7c7d1; color: var(--tone);
+}
+.choices input {opacity: 0; cursor: pointer; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0}
+.choices label:has(:checked) {color: white; border-color: var(--solid); background: var(--solid)}
+.choices label:has(:checked) svg {stroke-width: 2.3}
+.note-label {display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 22px 0 9px; flex-wrap: wrap}
+#message {font-size: .85rem; font-weight: 500; color: #11664e; overflow-wrap: anywhere}
+#message.dirty {color: #994816}
+textarea {
+  width: 100%; padding: 12px 14px; line-height: 1.65; resize: vertical; display: block; font-size: 1.065rem;
+  min-height: calc(3.3em + 22px); height: clamp(130px, 18vh, 205px); background: #fbfcfd;
+}
+textarea::placeholder {color: #586c79}
+textarea:focus {background: white; border-color: var(--blue)}
+.actions {display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--pad)}
+.actions button {flex: 1 1 5em; padding-inline: 6px; min-height: 48px; gap: 4px}
+.actions button svg {width: 17px; height: 17px; stroke-width: 2.1}
+#save, #keep {background: var(--blue); color: white; border-color: var(--blue)}
+#save {flex-grow: 1.5; gap: 7px}
+#next {flex-basis: 6.8em}
+#next.commit { color: var(--blue); border-color: var(--blue)}
+#alert {grid-column: 1/-1; grid-row: 3; color: #8b350c; background: #fff4e7; border: 1px solid #e4bd88; border-radius: 10px; padding: 9px 14px; font-size: .95rem}
+dialog {border: 0; padding: 23px; max-width: min(415px, calc(100% - 24px)); border-radius: 14px; color: var(--ink)}
+dialog::backdrop {background: #132f4370}
+dialog h2 {font-size: 1.17rem; overflow-wrap: anywhere}
+dialog p {margin-block: 10px 22px; color: var(--muted)}
+dialog div {display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end}
+dialog button {padding-inline: 9px}
+#discard {border-color: transparent; color: #a34016}
+@media (hover:hover) {
+  button:enabled:hover:not([aria-current="true"], #save, #keep), select:hover {background-color: #f2f7fa; border-color: #9db4c3}
+  #save:hover, #keep:hover {background-color: #0a457e}
+  .choices label:not(:has(:checked)):hover {background: var(--tint); border-color: var(--tone)}
+}
+@media (max-width: 1130px) {
+  :root {--side: 22px}
+  #overview {font-size: 1.14rem}
+  #list {gap: 14px}
+  main {grid-template-columns: minmax(0,1fr) 356px}
+}
+@media (max-width: 950px) {
+  :root {--side: 16px}
+  .filters {gap: 7px}
+  .filters svg:first-child {display: none}
+  select {padding-left: 11px}
+  #count {font-size: .85rem}
+}
+@media (max-width: 790px) {
+  :root {--side: 14px}
+  body {height: 100vh; height: 100dvh; display: flex; flex-direction: column}
+  .top {min-height: 56px; gap: 3px; padding-block: 5px}
+  h1 {font-size: 1.13rem; gap: 7px; letter-spacing: 0}
+  h1 img {width: 26px; height: 30px}
+  .top button {border: 0; padding-inline: 7px; min-width: 44px; gap: 5px; font-size: .91rem}
+  .top svg {width: 17px; height: 17px}
+  #undo {margin: 0 4px 0 0; min-width: 44px}
+  #undo small {display: none}
+  main {
+    flex: 1 1 auto; min-height: 0; margin: 0; padding: 0;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(62px,1fr) auto auto;
+    grid-template-areas: "filters" "rooms" "detail" "alert"; gap: 0; align-items: stretch;
+  }
+  .filters {padding: 9px var(--side); gap: 8px}
+  .filters svg:first-child {display: block}
+  .filters label {flex: 1 1 6em; max-width: 170px}
+  select {width: 100%; padding: 7px 25px 7px 33px; font-size: .9rem}
+  .filters svg:first-child {left: 10px; width: 17px}
+  .filters svg:last-child {right: 7px}
+  #overview {display: none}
+  #count {order: 1; margin: 0 0 0 auto}
+  #rooms {container-type: size; overflow: auto; overscroll-behavior: contain; padding-inline: var(--side); scroll-padding: 4px}
+  #list {grid-template-columns: 1fr; padding-bottom: 10px; gap: 10px}
+  #list:empty {display: none}
+  .floor-head {display: none}
+  .floor {border-radius: 10px}
+  .room {
+    grid-template-columns: auto minmax(3.1em, auto) minmax(0,1fr) auto 15px;
+    min-height: clamp(48px, calc((100cqh - 12px) / 7), 56px); gap: 9px; padding: 7px 10px 7px 13px;
+  }
+  .room:first-of-type {border-top-left-radius: 10px; border-top-right-radius: 10px}
+  .room:last-child {border-bottom-left-radius: 10px; border-bottom-right-radius: 10px}
+  .room .number {font-size: 1.07rem}
+  .room .level {display: inline; color: var(--muted); font-size: .92rem; font-weight: 600; overflow-wrap: anywhere}
+  .room .preview {font-size: .86rem}
+  .badge {padding: 4px 7px; font-size: .83rem; gap: 4px}
+  .badge svg {width: 15px; height: 15px}
+  #details, #noSelection {position: static; border-radius: 18px 18px 0 0; border: 0; box-shadow: 0 -5px 18px #142f430f; --pad: clamp(14px, 4.5vw, 24px)}
+  .plate {
+    flex-direction: row; align-items: center; justify-content: start; gap: 10px; padding: 11px var(--pad);
+    min-height: 74px; background-size: auto 88%; background-position: right 5% center; border-radius: 16px 16px 0 0;
+  }
+  #room, #room.numeric {display: flex; align-items: center; gap: 12px; font-size: 1.82rem; max-width: 65%; min-width: 0}
+  #room.numeric {font-size: 2.14rem}
+  #room span {font-size: 1.16rem; margin: 0; gap: 12px}
+  #room span::after {height: 1.1em; width: 1px}
+  .plate:has(#outside:not([hidden])) {background-image: none}
+  .plate:has(#outside:not([hidden])) #room {max-width: 78%}
+  #outside {margin-left: auto; font-size: .83rem}
+  .editor {padding-top: 14px; padding-bottom: max(var(--pad),env(safe-area-inset-bottom))}
+  legend {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+  .choices {margin: 0}
+  .choices label {min-height: 48px}
+  .note-label {margin: 12px 0 7px}
+  .note-label label {font-size: .94rem}
+  textarea {resize: none; height: clamp(84px, 12dvh, 128px); padding: 8px 11px; font-size: 1rem; line-height: 1.5; min-height: calc(3em + 18px)}
+  .actions {margin-top: 13px}
+  #empty {padding: 14px}
+  #reset {margin-top: 8px}
+  #alert {grid-area: alert; border-radius: 0}
+}
+@media (max-width: 374px) {
+  :root {--side: 10px}
+  .top {gap: 1px}
+  .top button {padding-inline: 4px; gap: 3px}
+  #undo {margin: 0}
+  .top svg {width: 15px; height: 15px}
+  .filters {gap: 6px}
+  .filters label {flex-basis: 5em}
+  .filters svg:first-child {display: none}
+  select {padding-left: 11px}
+  .room {gap: 6px; padding-inline: 10px 7px}
+  .room .number {font-size: 1rem}
+  .room .preview {font-size: .83rem}
+  .actions, .choices {gap: 6px}
+  .actions button {padding-inline: 3px; gap: 2px; font-size: .94rem}
+  .actions button svg {width: 15px}
+  #save {gap: 4px}
+  .plate {background-size: min(33%, 112px) auto}
+  #room {font-size: 1.65rem}
+}
+@media (max-width: 790px) and (max-height: 665px) {
+  .top {padding-block: 2px; min-height: 48px}
+  .filters {padding-block: 6px}
+  .room {min-height: 48px}
+  .plate {min-height: 56px; padding-block: 7px; background-size: auto 90%}
+  #room.numeric {font-size: 1.9rem}
+  .editor {padding-top: 9px; padding-bottom: max(10px,env(safe-area-inset-bottom))}
+  .choices label, .actions button {min-height: 44px}
+  .note-label {margin: 5px 0 4px}
+  textarea {height: 72px}
+  .actions {margin-top: 9px}
+}
+@media (max-width: 790px) and (max-height: 438px) {
+  .top, .filters {padding-block: 0; min-height: 0}
+  .plate {min-height: 46px; background-size: auto 90%; padding-block: 4px}
+  #room, #room.numeric {font-size: 1.5rem}
+  .editor {padding-block: 6px}
+  .note-label {margin-block: 2px}
+  .note-label label {font-size: .83rem}
+  textarea {height: 66px}
+  .actions {margin-top: 6px}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {transition: none !important}
+}
+#details, .filters {container-type: inline-size}
+@container (width < 18em) {
+  .plate, .plate.lounge {background-image: none}
+  #room, #room.numeric {max-width: 100%; flex-wrap: wrap}
+  #room span {flex: none; max-width: 100%}
+  .filters label {flex: 1 0 100%; max-width: 100%}
+  .filters svg:first-child {display: block}
+  .filters select {padding-left: 36px}
+  .room .number {font-size: 1.1em}
+}
+@media (max-width: 790px) and (max-height: 389px) {
+  main {grid-template-rows: max-content 58px max-content max-content}
+}

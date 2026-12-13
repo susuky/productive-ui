@@ -9,7 +9,8 @@ const third={'seating-plan':'Winter Supper','night-rail':'Lantern Rail','contras
 const fourth={'court-score':'Court Score','bakery-pickup':'Crumb pickups','trail-signs':'Heron Marsh signs'};
 const transfer={'dilution-desk':'Dilution Desk','ceramic-shelves':'Ceramic Shelves','markdown-workbench':'Markdown Workbench'};
 const secondTransfer={'heat-sheet':'Heat Sheet','label-sheet':'Label Sheet','graph-notes':'Graphviz reading notes'};
-const domains={...secondTransfer,...transfer,...fourth,...third,...confirmations,'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions'};
+const thirdTransfer={'kitchen-batch':'Kitchen Batch','room-ledger':'Room Ledger','json-notes':'JSON field notes'};
+const domains={...thirdTransfer,...secondTransfer,...transfer,...fourth,...third,...confirmations,'seed-library':'Seed Library','studio-ledger':'Studio Ledger','audio-regions':'AudioMass regions'};
 const tasks={checkin:'Workshop check-in',handoff:'Shift handoff',...domains};
 const condition=r=>domains[r.task]&&r.condition?r.arm+'/'+r.condition:r.arm;
 const label=run=>domains[run.task]&&run.armName?run.armName:run.arm==='combined'&&run.cohort===run.task+'-2026-12'?'Frontend Design + Productive UI':catalog.arms.find(a=>a.id===run.arm)?.name;
@@ -27,10 +28,12 @@ const comparisons=Array.from(groups.values(),group=>{
   const replayLink=replay?'<br><a href="runs/'+esc(replay.id)+'.json" data-run="'+esc(replay.id)+'">Replay '+replay.summary.passed+'/'+replay.summary.total+'</a>':'';
   return '<td><a href="runs/'+esc(run.id)+'.json" data-run="'+esc(run.id)+'">'+(outcome?outcome.passed+'/'+outcome.total+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':''):run.status==='dependency-unavailable'?'Offline':'Failed')+'</a>'+replayLink+'</td>';
  }).join('')+'</tr>').join('');
- return '<section data-cohort="'+esc(cohort)+'"><div class="batch-heading"><h2>'+tasks[task]+'</h2><div class="links"><a href="task-'+task+'.html">Task brief</a>'+(domains[task]?'<a href="'+(secondTransfer[task]?'transfer-second-study':transfer[task]?'transfer-study':fourth[task]?'fourth-study':third[task]?'third-study':confirmations[task]?'confirmation-study':'domain-study')+'.html#'+task+'">Study</a>':'')+'</div></div><table class="batch-table" aria-label="'+tasks[task]+' task checks"><thead><tr><th scope="col">Skill</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table><p class="batch-note">'+esc(cohort)+' · <a href="?view=blind&amp;task='+task+'">Blind review</a> · <a href="?view=conditions&amp;arm=no-skill&amp;task='+task+'">Reproduce</a></p></section>';
+ return '<section data-cohort="'+esc(cohort)+'"><div class="batch-heading"><h2>'+tasks[task]+'</h2><div class="links"><a href="task-'+task+'.html">Task brief</a>'+(domains[task]?'<a href="'+(thirdTransfer[task]?'transfer-third-study':secondTransfer[task]?'transfer-second-study':transfer[task]?'transfer-study':fourth[task]?'fourth-study':third[task]?'third-study':confirmations[task]?'confirmation-study':'domain-study')+'.html#'+task+'">Study</a>':'')+'</div></div><table class="batch-table" aria-label="'+tasks[task]+' task checks"><thead><tr><th scope="col">Skill</th>'+head+'</tr></thead><tbody>'+rows+'</tbody></table><p class="batch-note">'+esc(cohort)+' · <a href="?view=blind&amp;task='+task+'">Blind review</a> · <a href="?view=conditions&amp;arm=no-skill&amp;task='+task+'">Reproduce</a></p></section>';
 }).join('');
 for(const [id,title] of Object.entries({...tasks,queue:'Queue repair'})){
- const taskRoot=(secondTransfer[id]?'arena/transfer-second/inputs/':transfer[id]?'arena/transfer-cohort/':fourth[id]?'arena/fourth-cohort/':third[id]?'arena/third-cohort/':confirmations[id]?'arena/confirmation/':'arena/tasks/')+id;
+ // Keep the third study's full task briefs, rendered with its frozen inputs.
+ if(thirdTransfer[id])continue;
+ const taskRoot=(thirdTransfer[id]?'arena/transfer-third/inputs/':secondTransfer[id]?'arena/transfer-second/inputs/':transfer[id]?'arena/transfer-cohort/':fourth[id]?'arena/fourth-cohort/':third[id]?'arena/third-cohort/':confirmations[id]?'arena/confirmation/':'arena/tasks/')+id;
  const brief=await readFile(taskRoot+'/TASK.md','utf8');
  const url='https://github.com/susuky/productive-ui/blob/main/'+taskRoot+'/TASK.md';
  const start=domains[id]?'https://github.com/susuky/productive-ui/tree/main/'+taskRoot:id==='handoff'?'candidates/queue-v08-productive-ui-1/index.html':id==='queue'?'v08/starting-point/':null;

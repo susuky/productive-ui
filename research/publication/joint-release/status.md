@@ -10,7 +10,7 @@
 | 新產品及副產物 | Subtitle Studio、Fairshare、Area Studio、Court Score 與 MEND 已有可用入口及實際輸出 | [Work](https://susuky.github.io/productive-ui/work/) · [公開驗收](public-work/README.md) |
 | Work 瀏覽與歷史產品比較 | 任務／介面分類、公開操作、7 個產品的 783 個歷史畫面通過 | [公開驗收](public-work/README.md) |
 | Productive UI 第二輪陌生任務 | 36 份首次交付、九組匿名判決保留；視覺對 Oil UI 7／9，手機交接核心項目退步，候選版不採用 | [研究](../../../arena/transfer-second/README.md) · [獨立採用審查](../../../arena/transfer-second/adoption-review.md) |
-| Productive UI 第三輪 | 已凍結三種新任務、四條件、各三次及匿名順序；24／36 首次交付封存，6／9 組盲審完成；24 份交付合計 287／288 核心檢查通過，短手機原生工具列失敗與已知操作缺點均保留；第三次獨立建構已開始，身分保持封存 | [預先固定方法](../../../arena/transfer-third/protocol.json) |
+| Productive UI 第三輪 | 36 份首次交付、九組匿名審查完成；視覺對 Oil UI 6／9、整體對正式版 3／9，候選未採用。候選與正式版各 108／108，所有條件合計 431／432；後續探索另重現兩份候選的欄位名稱損毀 | [原始結果與重算](../../../arena/transfer-third/README.md) · [獨立採用審查](../../../arena/transfer-third/adoption-review/review.md) · [因果重現](../../../arena/transfer-third/follow-up/report.zh-TW.md) |
 | AI Discoverability 評測 | 引用來源、品牌、部分排名及分母修正；既有三項驗證流程通過 | [評測案例](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/evaluator) · [最新檢查](https://github.com/susuky/ai-discoverability/tree/main/examples/publication/joint-2026-12-13) |
 | AI Discoverability 策略 | 第一輪失敗保留，第二輪候選對正式版及無 Skill 均為 2／3 匿名偏好、三項功能門檻通過，受測指令已發布 | [策略比較](https://github.com/susuky/ai-discoverability/tree/main/examples/strategy-benchmark/second) |
 | 曝光後測 | 原四產品固定搜尋 0／20、未登入 Gemini 推薦 0／9；GitHub 品牌查詢找到儲存庫。四個新工具與 13 個獨立代理回答各自保留 | [完整後測](https://github.com/susuky/ai-discoverability/tree/main/examples/strategies/after) |
@@ -18,7 +18,7 @@
 
 ## 正在收斂的項目
 
-- Productive UI 第三輪候選的陌生任務品質、逐項核心功能及匿名勝率。
+- Productive UI 新原型已由未讀舊結論的代理從第一性原理重寫，三個已公開舊題的首次試作完成，正在匿名操作比較。新的三類陌生題目與原始工具正在固定及預驗；本輪採用門檻維持不變。
 - Productive UI 採用後正式 Skill 發布與三種普通需求的乾淨公開安裝驗收。
 - AI Discoverability [0.1.0 已正式發布](https://github.com/susuky/ai-discoverability/releases/tag/v0.1.0)，tag 與 main 同為 `5b4a174`。90 項測試、fixture、20 組歷史重播及公開乾淨安裝通過；新代理獨立核對來源與分母，原始失敗完整保留。最終三道 CI 成功，Git 乾淨，完整 checkout 約 200 MB。
 - 歷史產品截圖以確切 Git 版本提供；目前正式發布為 796,472,564 bytes。原 1,566 張目的地驗證保留，獨立審查所提兩項比較控制問題已修，新的 Reviewer 已通過完整公開操作；原始失敗與修正後證據均保留。

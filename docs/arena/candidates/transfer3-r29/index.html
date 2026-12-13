@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>旅館巡房</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="ledger.css">
+  <script defer src="ledger.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bell" viewBox="0 0 32 32">
+    <path d="M4 22a12 12 0 0 1 24 0zM2 26h28M16 6v4m-3-4h6M8 19q1.3-4 5-5"/>
+  </symbol>
+  <symbol id="import-icon" viewBox="0 0 24 24"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 3v13m-5-5 5 5 5-5"/></symbol>
+  <symbol id="export-icon" viewBox="0 0 24 24"><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M12 16V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h10q8 0 8 8"/></symbol>
+  <symbol id="pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="repair" viewBox="0 0 24 24"><path d="M21 7.2A6 6 0 0 1 13 15l-5.6 5.7a2.8 2.8 0 0 1-4-4L9 11a6 6 0 0 1 7.8-8l-4.1 4.1 4.2 4.2Z"/></symbol>
+  <symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5.2-6"/></symbol>
+  <symbol id="prev-icon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next-icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="save-icon" viewBox="0 0 24 24"><path d="M4 21a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12l5 5v12a1 1 0 0 1-1 1ZM7 3v6h9V3M7 21v-7h10v7"/></symbol>
+  <symbol id="levels" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+</svg>
+<header>
+  <div class="bar">
+    <h1><svg aria-hidden="true"><use href="#bell"/></svg>旅館巡房</h1>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="undo" type="button"><svg aria-hidden="true"><use href="#undo-icon"/></svg>復原</button>
+    <button id="open" type="button"><svg aria-hidden="true"><use href="#import-icon"/></svg>匯入</button>
+    <button id="export" type="button"><svg aria-hidden="true"><use href="#export-icon"/></svg>匯出</button>
+  </div>
+</header>
+<main>
+  <form id="details" aria-labelledby="room" hidden>
+    <div class="plaque">
+      <h2 id="room" aria-live="polite"><span id="level"></span> <span id="name"></span></h2>
+    </div>
+    <div class="editor">
+      <fieldset id="status">
+        <legend>巡檢狀態</legend>
+        <div class="options">
+          <label class="pending"><input type="radio" name="status" value="待檢"><span><svg aria-hidden="true"><use href="#pending"/></svg>待檢</span></label>
+          <label class="repair"><input type="radio" name="status" value="待修"><span><svg aria-hidden="true"><use href="#repair"/></svg>待修</span></label>
+          <label class="done"><input type="radio" name="status" value="完成"><span><svg aria-hidden="true"><use href="#done"/></svg>完成</span></label>
+        </div>
+      </fieldset>
+      <div class="note-heading">
+        <label for="note">備註</label>
+        <span id="message" role="status"></span>
+      </div>
+      <textarea id="note" rows="3" placeholder="輸入巡房備註" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="prev" type="button" aria-label="上一間"><svg aria-hidden="true"><use href="#prev-icon"/></svg></button>
+        <button id="save" type="submit"><svg aria-hidden="true"><use href="#save-icon"/></svg>儲存</button>
+        <button id="next" type="button"><span id="next-label">下一間</span><svg aria-hidden="true"><use href="#next-icon"/></svg></button>
+      </div>
+    </div>
+  </form>
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="filters">
+      <h2 id="overview-title"><span>房間</span>總覽</h2>
+      <span id="count"></span>
+      <label><select id="floor" aria-label="樓層"></select><svg aria-hidden="true"><use href="#down"/></svg></label>
+      <label><select id="filter" aria-label="狀態"></select><svg aria-hidden="true"><use href="#down"/></svg></label>
+    </div>
+    <div id="board">
+      <div id="list"></div>
+      <div id="empty" hidden>沒有符合條件的房間<button id="reset" type="button">清除篩選</button></div>
+    </div>
+  </section>
+  <div id="no-room" hidden>請選取房間</div>
+</main>
+<p id="notice" role="alert" hidden></p>
+</body>
+</html>

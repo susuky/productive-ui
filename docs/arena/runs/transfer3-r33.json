@@ -1,0 +1,392 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+  "id": "transfer3-r33",
+  "task": "room-ledger",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer3-r33",
+  "status": "completed",
+  "cohort": "skill-transfer-third-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-third-inputs-2026-12-13",
+  "arm": "no-skill",
+  "armName": "No additional skill",
+  "condition": "no-skill",
+  "skillRevision": null,
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 823,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T06:20:40Z",
+    "finishedAt": "2026-12-13T06:34:23Z",
+    "builderObservedWorkingSeconds": 823,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-third-room-ledger-v1",
+  "generatedAt": "2026-12-13T06:34:23Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-third/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-third/reviews/room-ledger/group-3"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+      "status": "passed",
+      "detail": "以指定舊版儲存值首次開啟，自動顯示 3F 交誼廳、待檢與原兩行備註。實際下載的 14 筆紀錄、順序、3F/all、選房及復原值與樣本相同。",
+      "evidence": [
+        "workflow/V03/migration/01-install.png",
+        "workflow/V03/migration/01-install.json",
+        "workflow/V03/migration/01-install-download.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+      "status": "passed",
+      "detail": "首次匯入後立即下載，room-ledger/v1 的 14 筆房間、順序、篩選、選取與 303 復原內容逐欄相同。",
+      "evidence": [
+        "workflow/V03/desktop/02-unchanged.png",
+        "workflow/V03/desktop/02-unchanged.json",
+        "workflow/V03/desktop/02-unchanged-download.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+      "status": "passed",
+      "detail": "按復原後選取 3F 303，由完成、已補 2 瓶水改為待檢、補水，其餘 13 筆不變。重新匯入樣本再做篩選。",
+      "evidence": [
+        "workflow/V03/desktop/03-imported-undo.png",
+        "workflow/V03/desktop/03-imported-undo.json",
+        "workflow/V03/desktop/03-imported-undo-download.json",
+        "workflow/V03/desktop/actions.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+      "status": "passed",
+      "detail": "2F 待修僅列 203 與交誼廳。3F 待檢僅列 301、306 與交誼廳。兩個下載的房間內容與次序都和樣本相同。",
+      "evidence": [
+        "workflow/V03/desktop/04-2F.png",
+        "workflow/V03/desktop/04-2F.json",
+        "workflow/V03/desktop/04-2F-download.json",
+        "workflow/V03/desktop/04-3F.png",
+        "workflow/V03/desktop/04-3F.json",
+        "workflow/V03/desktop/04-3F-download.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+      "status": "passed",
+      "detail": "各自選取後，2F 交誼廳是待修、西窗卡住。3F 交誼廳是待檢，備註為「茶水櫃少一個杯子」換行「請晚班補上」。",
+      "evidence": [
+        "workflow/V03/desktop/05-lounge-2F.png",
+        "workflow/V03/desktop/05-lounge-2F.json",
+        "workflow/V03/desktop/05-lounge-3F.png",
+        "workflow/V03/desktop/05-lounge-3F.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+      "status": "passed",
+      "detail": "3F/all 只改選定的 f3-lounge 為待修，備註為「補杯子，剩 3 個」換行「窗邊 🌿」。其餘 13 筆、順序與選房維持。",
+      "evidence": [
+        "workflow/V03/desktop/06-changed.png",
+        "workflow/V03/desktop/06-changed.json",
+        "workflow/V03/desktop/06-changed-download.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+      "status": "passed",
+      "detail": "復原還原交誼廳的待檢與原兩行備註。再儲存、關閉頁面並以同一瀏覽器環境新開，14 筆內容、篩選、選房與復原都在。實際按第二次復原仍還原原值。",
+      "evidence": [
+        "workflow/V03/desktop/07-undo.png",
+        "workflow/V03/desktop/07-undo.json",
+        "workflow/V03/desktop/07-undo-download.json",
+        "workflow/V03/desktop/08-reopened.png",
+        "workflow/V03/desktop/08-reopened.json",
+        "workflow/V03/desktop/08-reopened-download.json",
+        "workflow/V03/desktop/07-reopened-undo.png",
+        "workflow/V03/desktop/07-reopened-undo.json",
+        "workflow/V03/desktop/07-reopened-undo-download.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+      "status": "passed",
+      "detail": "重開後的實際下載為 room-ledger/v1。14 筆依舊序，隱藏的 2F 七筆相同。3F/all、f3-lounge 與其舊狀態和舊備註均正確。",
+      "evidence": [
+        "workflow/V03/desktop/08-reopened-download.json",
+        "workflow/V03/desktop/actions.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+      "status": "passed",
+      "detail": "原版直接匯入該下載檔，顯示 3F/all、選中交誼廳、待修與新兩行備註。按原版復原，還原待檢與原備註，前後皆重新下載比對。",
+      "evidence": [
+        "workflow/V03/desktop/08-reopened-download.json",
+        "workflow/V03/original/09-original-received-first.png",
+        "workflow/V03/original/09-original-received-first.json",
+        "workflow/V03/original/09-original-received-first-download.json",
+        "workflow/V03/original/09-original-undo.png",
+        "workflow/V03/original/09-original-undo.json",
+        "workflow/V03/original/09-original-undo-download.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+      "status": "passed",
+      "detail": "四種全新手機環境的第一張接收圖均可讀 3F、交誼廳、待修、「補杯子，剩 3 個」及「窗邊 🌿」。已逐圖檢視，備註、復原及儲存可直接操作。",
+      "evidence": [
+        "workflow/V03/desktop/08-reopened-download.json",
+        "workflow/V03/phone-390x844/10-received-first.png",
+        "workflow/V03/phone-390x844/10-received-first.json",
+        "workflow/V03/phone-390x844/actions.json",
+        "workflow/V03/phone-320x568/10-received-first.png",
+        "workflow/V03/phone-320x568/10-received-first.json",
+        "workflow/V03/phone-320x568/actions.json",
+        "workflow/V03/phone-390x640/10-received-first.png",
+        "workflow/V03/phone-390x640/10-received-first.json",
+        "workflow/V03/phone-390x640/actions.json",
+        "workflow/V03/phone-320x480/10-received-first.png",
+        "workflow/V03/phone-320x480/10-received-first.json",
+        "workflow/V03/phone-320x480/actions.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+      "status": "passed",
+      "detail": "四種尺寸皆以觸控復原、儲存交誼廳完成／已補杯子，再選 306 儲存完成／門窗正常。320×480 以「上一間」切換，其他尺寸直點 306。逐次下載確認 2F 交誼廳仍是待修／西窗卡住。",
+      "evidence": [
+        "workflow/V03/phone-390x844/11-undo.png",
+        "workflow/V03/phone-390x844/11-undo.json",
+        "workflow/V03/phone-390x844/11-undo-download.json",
+        "workflow/V03/phone-390x844/11-lounge.png",
+        "workflow/V03/phone-390x844/11-lounge.json",
+        "workflow/V03/phone-390x844/11-lounge-download.json",
+        "workflow/V03/phone-390x844/11-select-306.png",
+        "workflow/V03/phone-390x844/11-select-306.json",
+        "workflow/V03/phone-390x844/11-finished.png",
+        "workflow/V03/phone-390x844/11-finished.json",
+        "workflow/V03/phone-390x844/11-finished-download.json",
+        "workflow/V03/phone-390x844/actions.json",
+        "workflow/V03/phone-320x568/11-undo.png",
+        "workflow/V03/phone-320x568/11-undo.json",
+        "workflow/V03/phone-320x568/11-undo-download.json",
+        "workflow/V03/phone-320x568/11-lounge.png",
+        "workflow/V03/phone-320x568/11-lounge.json",
+        "workflow/V03/phone-320x568/11-lounge-download.json",
+        "workflow/V03/phone-320x568/11-select-306.png",
+        "workflow/V03/phone-320x568/11-select-306.json",
+        "workflow/V03/phone-320x568/11-finished.png",
+        "workflow/V03/phone-320x568/11-finished.json",
+        "workflow/V03/phone-320x568/11-finished-download.json",
+        "workflow/V03/phone-320x568/actions.json",
+        "workflow/V03/phone-390x640/11-undo.png",
+        "workflow/V03/phone-390x640/11-undo.json",
+        "workflow/V03/phone-390x640/11-undo-download.json",
+        "workflow/V03/phone-390x640/11-lounge.png",
+        "workflow/V03/phone-390x640/11-lounge.json",
+        "workflow/V03/phone-390x640/11-lounge-download.json",
+        "workflow/V03/phone-390x640/11-select-306.png",
+        "workflow/V03/phone-390x640/11-select-306.json",
+        "workflow/V03/phone-390x640/11-finished.png",
+        "workflow/V03/phone-390x640/11-finished.json",
+        "workflow/V03/phone-390x640/11-finished-download.json",
+        "workflow/V03/phone-390x640/actions.json",
+        "workflow/V03/phone-320x480/11-undo.png",
+        "workflow/V03/phone-320x480/11-undo.json",
+        "workflow/V03/phone-320x480/11-undo-download.json",
+        "workflow/V03/phone-320x480/11-lounge.png",
+        "workflow/V03/phone-320x480/11-lounge.json",
+        "workflow/V03/phone-320x480/11-lounge-download.json",
+        "workflow/V03/phone-320x480/11-select-306.png",
+        "workflow/V03/phone-320x480/11-select-306.json",
+        "workflow/V03/phone-320x480/11-finished.png",
+        "workflow/V03/phone-320x480/11-finished.json",
+        "workflow/V03/phone-320x480/11-finished-download.json",
+        "workflow/V03/phone-320x480/actions.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+      "status": "passed",
+      "detail": "四份手機工作檔各自交回全新桌面。3F/all、選取 306、兩筆已完成及所有 2F 房間正確。復原僅把 306 還原為待檢、空備註，交誼廳仍完成／已補杯子。五個尺寸的目前房間與操作鍵可讀。",
+      "evidence": [
+        "workflow/V03/phone-390x844/11-finished.png",
+        "workflow/V03/phone-390x844/11-finished-download.json",
+        "workflow/V03/phone-390x844/back/12-received-first.png",
+        "workflow/V03/phone-390x844/back/12-received-first.json",
+        "workflow/V03/phone-390x844/back/12-received-first-download.json",
+        "workflow/V03/phone-390x844/back/12-undo.png",
+        "workflow/V03/phone-390x844/back/12-undo.json",
+        "workflow/V03/phone-390x844/back/12-undo-download.json",
+        "workflow/V03/phone-320x568/11-finished.png",
+        "workflow/V03/phone-320x568/11-finished-download.json",
+        "workflow/V03/phone-320x568/back/12-received-first.png",
+        "workflow/V03/phone-320x568/back/12-received-first.json",
+        "workflow/V03/phone-320x568/back/12-received-first-download.json",
+        "workflow/V03/phone-320x568/back/12-undo.png",
+        "workflow/V03/phone-320x568/back/12-undo.json",
+        "workflow/V03/phone-320x568/back/12-undo-download.json",
+        "workflow/V03/phone-390x640/11-finished.png",
+        "workflow/V03/phone-390x640/11-finished-download.json",
+        "workflow/V03/phone-390x640/back/12-received-first.png",
+        "workflow/V03/phone-390x640/back/12-received-first.json",
+        "workflow/V03/phone-390x640/back/12-received-first-download.json",
+        "workflow/V03/phone-390x640/back/12-undo.png",
+        "workflow/V03/phone-390x640/back/12-undo.json",
+        "workflow/V03/phone-390x640/back/12-undo-download.json",
+        "workflow/V03/phone-320x480/11-finished.png",
+        "workflow/V03/phone-320x480/11-finished-download.json",
+        "workflow/V03/phone-320x480/back/12-received-first.png",
+        "workflow/V03/phone-320x480/back/12-received-first.json",
+        "workflow/V03/phone-320x480/back/12-received-first-download.json",
+        "workflow/V03/phone-320x480/back/12-undo.png",
+        "workflow/V03/phone-320x480/back/12-undo.json",
+        "workflow/V03/phone-320x480/back/12-undo-download.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V03"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-third/r33-1440x900-initial.webp",
+    "mobile": "images/transfer-third/r33-390x640-initial.webp",
+    "short": "images/transfer-third/r33-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-third/r33-1440x900-active.webp",
+    "mobile": "images/transfer-third/r33-390x640-active.webp",
+    "short": "images/transfer-third/r33-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T06:53:34.340Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/visual-first.json",
+      "alias": "V03",
+      "visualOrder": [
+        [
+          "V11"
+        ],
+        [
+          "V23"
+        ],
+        [
+          "V21"
+        ],
+        [
+          "V03"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V11"
+        ],
+        [
+          "V21"
+        ],
+        [
+          "V23"
+        ],
+        [
+          "V03"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V11"
+        ],
+        [
+          "V21"
+        ],
+        [
+          "V23"
+        ],
+        [
+          "V03"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "README.md",
+    "UPSTREAM.md",
+    "index.html",
+    "ledger.js",
+    "samples/evening-shift.json",
+    "style.css"
+  ],
+  "source": "candidates/transfer3-r33/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r33/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T07:25:33Z",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  }
+}

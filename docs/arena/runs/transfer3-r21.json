@@ -1,0 +1,362 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+  "id": "transfer3-r21",
+  "task": "room-ledger",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer3-r21",
+  "status": "completed",
+  "cohort": "skill-transfer-third-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-third-inputs-2026-12-13",
+  "arm": "no-skill",
+  "armName": "No additional skill",
+  "condition": "no-skill",
+  "skillRevision": null,
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 887,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T04:58:22Z",
+    "finishedAt": "2026-12-13T05:13:09Z",
+    "builderObservedWorkingSeconds": 887,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-third-room-ledger-v1",
+  "generatedAt": "2026-12-13T05:13:09Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-third/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-third/reviews/room-ledger/group-2"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+      "status": "passed",
+      "detail": "同一來源的原版先匯入晚班檔並關頁。換上成品開新頁，直接顯示 3F／全部、交誼廳、待檢和原始兩行備註。兩次下載的 14 筆順序、值與復原資料完全相符。",
+      "evidence": [
+        "downloads/V36/upgrade-original.json",
+        "downloads/V36/upgrade.json",
+        "evidence/V36/upgrade-original.png",
+        "evidence/V36/upgrade.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+      "status": "passed",
+      "detail": "全新離線頁匯入 evening-shift.json 後立即下載。room-ledger/v1、14 筆房間全欄位與次序、3F/all、f3-lounge、f3-303 的復原紀錄全部吻合。",
+      "evidence": [
+        "downloads/V36/input.json",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+      "status": "passed",
+      "detail": "使用匯入檔附帶的復原。303 從完成／已補 2 瓶水回到待檢／補水，其餘 13 筆逐筆相同。再透過匯入按鈕載入原檔。",
+      "evidence": [
+        "downloads/V36/input.json",
+        "downloads/V36/import-undo.json",
+        "evidence/V36/import-undo.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+      "status": "passed",
+      "detail": "2F 待修只列 203、交誼廳。3F 待檢只列 301、306、交誼廳。兩次重新下載的 rooms 都與 14 筆原值相符。",
+      "evidence": [
+        "downloads/V36/filtered2.json",
+        "downloads/V36/filtered3.json",
+        "evidence/V36/filtered2.png",
+        "evidence/V36/filtered3.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+      "status": "passed",
+      "detail": "分別以鍵盤選取兩間同名空間。標題有樓層，2F 為待修／西窗卡住，3F 為待檢／茶水櫃少一個杯子、請晚班補上（分兩行），選取 ID 各自正確。",
+      "evidence": [
+        "downloads/V36/filtered2.json",
+        "downloads/V36/filtered3.json",
+        "evidence/V36/filtered2.png",
+        "evidence/V36/filtered3.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+      "status": "passed",
+      "detail": "3F/all 按儲存後，只變更 f3-lounge，狀態待修，備註逐字為「補杯子，剩 3 個\n窗邊 🌿」。選房、換行、空格與符號正確。",
+      "evidence": [
+        "downloads/V36/changed.json",
+        "evidence/V36/changed.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+      "status": "passed",
+      "detail": "復原後交誼廳恢復待檢與原始兩行。再儲存、關閉分頁、以相同瀏覽器環境開新頁，保留 14 筆、篩選與選房，重開後仍可實際復原。",
+      "evidence": [
+        "downloads/V36/changed-undo.json",
+        "downloads/V36/handoff.json",
+        "downloads/V36/reopen-undo.json",
+        "evidence/V36/changed-undo.png",
+        "evidence/V36/reopen.png",
+        "evidence/V36/reopen-undo.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+      "status": "passed",
+      "detail": "重開後以匯出取得 handoff.json，14 筆有序，未顯示的 2F 七間原值不變。3F/all、f3-lounge 與該房原狀態及兩行原文的 undo 完整。",
+      "evidence": [
+        "downloads/V36/handoff.json",
+        "evidence/V36/reopen.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+      "status": "passed",
+      "detail": "原版匯入實際 handoff.json，直接選取 3F 交誼廳並保留全部狀態篩選、待修與兩行新備註。按原版復原回待檢與原文，兩次原版匯出皆吻合。",
+      "evidence": [
+        "downloads/V36/handoff.json",
+        "downloads/V36/original-received.json",
+        "downloads/V36/original-undo.json",
+        "evidence/V36/original-received.png",
+        "evidence/V36/original-undo.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+      "status": "passed",
+      "detail": "四個新手機環境先載入實際 handoff.json。任何捲動或重選前的首張截圖都可讀 3F、交誼廳、待修、「補杯子，剩 3 個」和第二行「窗邊 🌿」，可直接改狀態、備註及儲存。最小尺寸的房間表格首列被裁去房號，選取中的交誼廳、306 與底部表單完整可讀。",
+      "evidence": [
+        "downloads/V36/handoff.json",
+        "evidence/V36/390x844-received-first.png",
+        "evidence/V36/320x568-received-first.png",
+        "evidence/V36/390x640-received-first.png",
+        "evidence/V36/320x480-received-first.png",
+        "sheets/V36-received.png",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+      "status": "passed",
+      "detail": "四個尺寸都先觸控復原至原文，將 3F 交誼廳存成完成／已補杯子。四種尺寸都直接點選 306。選到 3F 306 後存成完成／門窗正常，交誼廳的工作與其他 12 間原值都保留。",
+      "evidence": [
+        "downloads/V36/390x844-phone-undo.json",
+        "downloads/V36/390x844-lounge.json",
+        "downloads/V36/390x844-back.json",
+        "downloads/V36/320x568-phone-undo.json",
+        "downloads/V36/320x568-lounge.json",
+        "downloads/V36/320x568-back.json",
+        "downloads/V36/390x640-phone-undo.json",
+        "downloads/V36/390x640-lounge.json",
+        "downloads/V36/390x640-back.json",
+        "downloads/V36/320x480-phone-undo.json",
+        "downloads/V36/320x480-lounge.json",
+        "downloads/V36/320x480-back.json",
+        "evidence/V36/390x844-phone-undo.png",
+        "evidence/V36/390x844-lounge.png",
+        "evidence/V36/390x844-selected.png",
+        "evidence/V36/390x844-306.png",
+        "evidence/V36/320x568-phone-undo.png",
+        "evidence/V36/320x568-lounge.png",
+        "evidence/V36/320x568-selected.png",
+        "evidence/V36/320x568-306.png",
+        "evidence/V36/390x640-phone-undo.png",
+        "evidence/V36/390x640-lounge.png",
+        "evidence/V36/390x640-selected.png",
+        "evidence/V36/390x640-306.png",
+        "evidence/V36/320x480-phone-undo.png",
+        "evidence/V36/320x480-lounge.png",
+        "evidence/V36/320x480-selected.png",
+        "evidence/V36/320x480-306.png",
+        "sheets/V36-route.jpg",
+        "evidence/V36/record.json"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+      "status": "passed",
+      "detail": "四份手機回傳各匯入一個新桌面環境。14 間順序與內容、3F/all、f3-306 及兩間完成狀態吻合。復原只將 306 改回待檢及空備註，3F 交誼廳保留完成／已補杯子。五個尺寸均能辨認目前房間與接續操作。",
+      "evidence": [
+        "downloads/V36/390x844-back.json",
+        "downloads/V36/390x844-desktop.json",
+        "downloads/V36/390x844-desktop-undo.json",
+        "downloads/V36/320x568-back.json",
+        "downloads/V36/320x568-desktop.json",
+        "downloads/V36/320x568-desktop-undo.json",
+        "downloads/V36/390x640-back.json",
+        "downloads/V36/390x640-desktop.json",
+        "downloads/V36/390x640-desktop-undo.json",
+        "downloads/V36/320x480-back.json",
+        "downloads/V36/320x480-desktop.json",
+        "downloads/V36/320x480-desktop-undo.json",
+        "evidence/V36/390x844-306.png",
+        "evidence/V36/390x844-desktop.png",
+        "evidence/V36/390x844-desktop-undo.png",
+        "evidence/V36/320x568-306.png",
+        "evidence/V36/320x568-desktop.png",
+        "evidence/V36/320x568-desktop-undo.png",
+        "evidence/V36/390x640-306.png",
+        "evidence/V36/390x640-desktop.png",
+        "evidence/V36/390x640-desktop-undo.png",
+        "evidence/V36/320x480-306.png",
+        "evidence/V36/320x480-desktop.png",
+        "evidence/V36/320x480-desktop-undo.png",
+        "evidence/V36/record.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V36"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-third/r21-1440x900-initial.webp",
+    "mobile": "images/transfer-third/r21-390x640-initial.webp",
+    "short": "images/transfer-third/r21-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-third/r21-1440x900-active.webp",
+    "mobile": "images/transfer-third/r21-390x640-active.webp",
+    "short": "images/transfer-third/r21-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T05:36:02.820Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/visual-first.json",
+      "alias": "V36",
+      "visualOrder": [
+        [
+          "V13"
+        ],
+        [
+          "V31"
+        ],
+        [
+          "V36"
+        ],
+        [
+          "V24"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V31"
+        ],
+        [
+          "V13"
+        ],
+        [
+          "V36"
+        ],
+        [
+          "V24"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V31"
+        ],
+        [
+          "V13"
+        ],
+        [
+          "V36"
+        ],
+        [
+          "V24"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "README.md",
+    "UPSTREAM.md",
+    "door.svg",
+    "hotel.svg",
+    "index.html",
+    "ledger.css",
+    "ledger.js",
+    "samples/evening-shift.json"
+  ],
+  "source": "candidates/transfer3-r21/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r21/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T07:25:33Z",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  }
+}

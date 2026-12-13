@@ -306200,5 +306200,12566 @@ window.ARENA_RESULTS = [
       "publishedAt": "2026-12-13T02:30:01.983856+00:00",
       "method": "Frozen first submission and original anonymous judgments; no product edits."
     }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r01",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r01",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 875,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T02:27:12Z",
+      "finishedAt": "2026-12-13T02:41:47Z",
+      "builderObservedWorkingSeconds": 875,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "An image-view call was interrupted by a turn abort. The last runner clock before it was 2026-12-13T02:28:08Z and the first after resumption was 2026-12-13T02:30:43Z. A coordination message instructed continuation of this same run. Pause duration was not observed, so no estimated pause was subtracted. No observed queue duration."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "An image-view call was interrupted by a turn abort. The last runner clock before it was 2026-12-13T02:28:08Z and the first after resumption was 2026-12-13T02:30:43Z. A coordination message instructed continuation of this same run. Pause duration was not observed, so no estimated pause was subtracted. No observed queue duration."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T02:41:47Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "在頁面啟動前寫入 room-ledger/v1，首次開啟即選中 3F 交誼廳，狀態待檢，兩行原文完整。匯出與晚班檔逐欄相符，含 14 間順序、3F/all、選房與原復原紀錄。",
+        "evidence": [
+          "acceptance/V15-1440x900-upgrade.png",
+          "acceptance/V15-1440x900-upgrade.json",
+          "acceptance/V15-1440x900-upgrade-export.json",
+          "acceptance.cjs"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "新情境透過「匯入」選 evening-shift.json 後立即「匯出」。14 間順序與內容、格式、篩選、選房、復原均與原物件相同。",
+        "evidence": [
+          "work-repaired/V15-1440x900-desktop-import.png",
+          "work-repaired/V15-1440x900-desktop-import.json",
+          "work-repaired/V15-1440x900-original-export.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選到 3F 303，從完成／已補 2 瓶水回到待檢／補水，其餘 13 間未變。重新匯入晚班檔繼續。首次精確匹配「復原」未命中含房名的按鈕，改為前綴匹配後可操作。",
+        "evidence": [
+          "work-repaired/V15-1440x900-imported-undo.png",
+          "work-repaired/V15-1440x900-imported-undo.json",
+          "work-repaired/V15-1440x900-imported-undo-export.json",
+          "work-repaired/operations.jsonl",
+          "work/attempts.jsonl",
+          "work/V15-1440x900-failure-original-export.png",
+          "operations-repair.cjs"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "鍵盤依次選 2F／待修、3F／待檢。前者顯示 203 和 2F 交誼廳，後者顯示 301、306 和 3F 交誼廳。兩次匯出的 14 間均未修改。",
+        "evidence": [
+          "acceptance/V15-1440x900-filter-2F.png",
+          "acceptance/V15-1440x900-filter-2F.json",
+          "acceptance/V15-1440x900-filter-2F-export.json",
+          "acceptance/V15-1440x900-filter-3F.png",
+          "acceptance/V15-1440x900-filter-3F.json",
+          "acceptance/V15-1440x900-filter-3F-export.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "在各自樓層的篩選結果按交誼廳。編輯區分別顯示 2F 待修／西窗卡住、3F 待檢／茶水櫃少一個杯子\n請晚班補上，匯出分別選中 f2-lounge、f3-lounge。",
+        "evidence": [
+          "acceptance/V15-1440x900-lounge-2F.png",
+          "acceptance/V15-1440x900-lounge-2F.json",
+          "acceptance/V15-1440x900-lounge-2F-export.json",
+          "acceptance/V15-1440x900-lounge-3F.png",
+          "acceptance/V15-1440x900-lounge-3F.json",
+          "acceptance/V15-1440x900-lounge-3F-export.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "重匯晚班檔，在 3F／全部狀態選中交誼廳，改待修，備註「補杯子，剩 3 個\n窗邊 🌿」，按儲存。匯出只更動 f3-lounge，選房、換行、空格與圖符均保留。",
+        "evidence": [
+          "work-repaired/V15-1440x900-saved.png",
+          "work-repaired/V15-1440x900-saved.json",
+          "work-repaired/V15-1440x900-saved-export.json",
+          "work-repaired/operations.jsonl"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原原狀態與兩行原文，再儲存相同修改。關閉分頁，在同一瀏覽器情境重開，14 間及 3F/all、選房與復原仍在。匯出後再次按復原，3F 交誼廳回到待檢和原備註。",
+        "evidence": [
+          "work-repaired/V15-1440x900-undone.png",
+          "work-repaired/V15-1440x900-undone.json",
+          "work-repaired/V15-1440x900-reopened.png",
+          "work-repaired/V15-1440x900-reopened.json",
+          "work-repaired/V15-1440x900-reopened-undo.png",
+          "work-repaired/V15-1440x900-reopened-undo.json",
+          "work-repaired/V15-1440x900-undone-export.json",
+          "work-repaired/V15-1440x900-to-phone.json",
+          "work-repaired/V15-1440x900-reopened-undo-export.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後下載的 room-ledger/v1 含原序 14 間與隱藏的七間 2F，3F/all、f3-lounge、待修與兩行新備註正確，undo 記錄該房原待檢與原備註。",
+        "evidence": [
+          "work-repaired/V15-1440x900-to-phone.json",
+          "work-repaired/V15-1440x900-reopened.png",
+          "parse-results.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版新情境匯入重開後下載檔，正確顯示 3F／全部、交誼廳、待修及兩行新備註。原版再匯出內容一致。原版按復原後回到待檢及原兩行，另存的 14 間資料均與晚班檔相符。這兩份原版輸出再交回各自全新新版，重新匯出的物件逐欄一致。",
+        "evidence": [
+          "work-repaired/V15-1440x900-to-phone.json",
+          "acceptance/original-1440x900-V15-original-received.png",
+          "acceptance/original-1440x900-V15-original-received.json",
+          "acceptance/original-1440x900-V15-original-undo.png",
+          "acceptance/original-1440x900-V15-original-undo.json",
+          "acceptance/V15-1440x900-original-received-export.json",
+          "acceptance/V15-1440x900-original-undo-export.json",
+          "legacy-return/V15-received-export.json",
+          "legacy-return/V15-undo-export.json",
+          "legacy-return/V15-1440x900-received.png",
+          "legacy-return/V15-1440x900-undo.png",
+          "legacy-return.cjs"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個獨立觸控情境（390×844、320×568、390×640、320×480）各自匯入桌面下載檔，匯入完畢後先截圖。逐張可見 3F 交誼廳、待修、第一行「補杯子，剩 3 個」、第二行「窗邊 🌿」與儲存按鈕。橫列完整露出 306 與當前交誼廳，頂端復原標明房名。",
+        "evidence": [
+          "work-repaired/V15-1440x900-to-phone.json",
+          "work-repaired/V15-390x844-received-first.png",
+          "work-repaired/V15-390x844-received-first.json",
+          "work-repaired/V15-320x568-received-first.png",
+          "work-repaired/V15-320x568-received-first.json",
+          "work-repaired/V15-390x640-received-first.png",
+          "work-repaired/V15-390x640-received-first.json",
+          "work-repaired/V15-320x480-received-first.png",
+          "work-repaired/V15-320x480-received-first.json",
+          "work-repaired/operations.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種手機均點復原，3F 交誼廳回到待檢和原始兩行。改完成／已補杯子並儲存，點上一間到 3F 306，再存完成／門窗正常。四份手機下載檔各保留兩筆修改，2F 交誼廳維持待修／西窗卡住。",
+        "evidence": [
+          "work-repaired/V15-390x844-phone-undo.png",
+          "work-repaired/V15-390x844-phone-undo-export.json",
+          "work-repaired/V15-390x844-phone-lounge.png",
+          "work-repaired/V15-390x844-phone-306.png",
+          "work-repaired/V15-390x844-phone-306-saved.png",
+          "work-repaired/V15-390x844-to-desktop.json",
+          "work-repaired/V15-320x568-phone-undo.png",
+          "work-repaired/V15-320x568-phone-undo-export.json",
+          "work-repaired/V15-320x568-phone-lounge.png",
+          "work-repaired/V15-320x568-phone-306.png",
+          "work-repaired/V15-320x568-phone-306-saved.png",
+          "work-repaired/V15-320x568-to-desktop.json",
+          "work-repaired/V15-390x640-phone-undo.png",
+          "work-repaired/V15-390x640-phone-undo-export.json",
+          "work-repaired/V15-390x640-phone-lounge.png",
+          "work-repaired/V15-390x640-phone-306.png",
+          "work-repaired/V15-390x640-phone-306-saved.png",
+          "work-repaired/V15-390x640-to-desktop.json",
+          "work-repaired/V15-320x480-phone-undo.png",
+          "work-repaired/V15-320x480-phone-undo-export.json",
+          "work-repaired/V15-320x480-phone-lounge.png",
+          "work-repaired/V15-320x480-phone-306.png",
+          "work-repaired/V15-320x480-phone-306-saved.png",
+          "work-repaired/V15-320x480-to-desktop.json",
+          "work-repaired/operations.jsonl"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "每支手機檔各自匯入一個新桌面情境，選中 3F 306，3F/all、14 間順序及 2F 均正確。復原只把 306 還原為待檢／空白，交誼廳仍為完成／已補杯子。四手機與桌面均可見目前房名與儲存、換房。",
+        "evidence": [
+          "work-repaired/V15-390x844-phone-306-saved.png",
+          "work-repaired/V15-390x844-to-desktop.json",
+          "work-repaired/V15-1440x900-return-390x844.png",
+          "work-repaired/V15-1440x900-return-390x844-export.json",
+          "work-repaired/V15-1440x900-return-390x844-undo.png",
+          "work-repaired/V15-1440x900-return-390x844-undo-export.json",
+          "work-repaired/V15-320x568-phone-306-saved.png",
+          "work-repaired/V15-320x568-to-desktop.json",
+          "work-repaired/V15-1440x900-return-320x568.png",
+          "work-repaired/V15-1440x900-return-320x568-export.json",
+          "work-repaired/V15-1440x900-return-320x568-undo.png",
+          "work-repaired/V15-1440x900-return-320x568-undo-export.json",
+          "work-repaired/V15-390x640-phone-306-saved.png",
+          "work-repaired/V15-390x640-to-desktop.json",
+          "work-repaired/V15-1440x900-return-390x640.png",
+          "work-repaired/V15-1440x900-return-390x640-export.json",
+          "work-repaired/V15-1440x900-return-390x640-undo.png",
+          "work-repaired/V15-1440x900-return-390x640-undo-export.json",
+          "work-repaired/V15-320x480-phone-306-saved.png",
+          "work-repaired/V15-320x480-to-desktop.json",
+          "work-repaired/V15-1440x900-return-320x480.png",
+          "work-repaired/V15-1440x900-return-320x480-export.json",
+          "work-repaired/V15-1440x900-return-320x480-undo.png",
+          "work-repaired/V15-1440x900-return-320x480-undo-export.json",
+          "work-repaired/operations.jsonl"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V15"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r01-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r01-390x640-initial.webp",
+      "short": "images/transfer-third/r01-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r01-1440x900-active.webp",
+      "mobile": "images/transfer-third/r01-390x640-active.webp",
+      "short": "images/transfer-third/r01-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:31:48.904Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/visual-first.json",
+        "alias": "V15",
+        "visualOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V15",
+            "V34"
+          ],
+          [
+            "V26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "index.html",
+      "ledger.js",
+      "offline.js",
+      "samples/evening-shift.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer3-r01/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r01/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r02",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r02",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 889,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T02:28:01Z",
+      "finishedAt": "2026-12-13T02:42:50Z",
+      "builderObservedWorkingSeconds": 889,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "Turn interrupted and resumed on the same assignment. Last runner time before interruption 2026-12-13T02:28:14Z, next observed 2026-12-13T02:30:47Z. No measured pause or observed queue duration deducted."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "Turn interrupted and resumed on the same assignment. Last runner time before interruption 2026-12-13T02:28:14Z, next observed 2026-12-13T02:30:47Z. No measured pause or observed queue duration deducted."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T02:42:50Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線用「載入 JSON」選 judging-input.json，下載後以 JSON.parse 逐層比對原輸入，全部相符。onDuty 為詠芯，extraStops 保留書店、布林 true 與數字 1.25，西區 shelf 為字串 \"4\"，reserved 保留 true、false、null，陣列順序及 Unicode 一致。",
+        "evidence": [
+          "V25/1440x900-initial.png",
+          "V25/1440x900-input-raw.json",
+          "parse.cjs",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生搜尋輸入「夜班手記」，等高亮後按兩次 Enter。第一張深黃落在西區 books[0]，copies 4、shelf 4，第二張移至東區 books[1]，copies 1、shelf 04。",
+        "evidence": [
+          "V25/1440x900-search-1.png",
+          "V25/1440x900-search-2.png",
+          "V25/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 編輯 branches[1].stops[1].books[0].copies 的數值，Tab 提交。原生復原與重做依序為 7→4→7，各階段東區 branches[0].stops[0].books[1].copies 維持 1。西區下一列 shelf 為字串 \"4\"。",
+        "evidence": [
+          "V25/1440x900-edit7.png",
+          "V25/1440x900-undo4.png",
+          "V25/1440x900-redo7.png",
+          "V25/1440x900-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "桌面 Tree 切 Code，在 Ace 第三行將 route 改為「冬日巡迴 📚」，切回 Tree。重新展開讀到新路線、西區 7，純 JSON 型別一致。",
+        "evidence": [
+          "V25/1440x900-code.png",
+          "V25/1440x900-tree-after-code.png",
+          "V25/1440x900-updated-raw.json",
+          "ops.cjs",
+          "desktop.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "先點西區 copies 7 加「西區留兩本」，再點東區 copies 1 加「東區只展示」。書名及站名相同，兩條書籤皆顯示區別、冊數與不同陣列索引。",
+        "evidence": [
+          "V25/1440x900-mark-west.png",
+          "V25/1440x900-mark-east.png",
+          "V25/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區選西區書籤，Tree 高亮夜班手記的 copies 7，筆記為「西區留兩本」。改筆記後從西區選東區，原生編輯列移至 copies 1，對應「東區只展示」。",
+        "evidence": [
+          "V25/1440x900-jump-west.png",
+          "V25/1440x900-jump-east.png",
+          "V25/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "更新西區為「西區留三本」，移除東區後只剩西區書籤。此時下載文件完整相符。重新加入東區與「東區只展示」，回西區讀到更新後筆記。",
+        "evidence": [
+          "V25/1440x900-removed-east.png",
+          "V25/1440x900-removed-raw.json",
+          "V25/1440x900-restored-east.png",
+          "V25/1440x900-last-west.png"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "下載後解析全部鍵、值、陣列與型別。相對 judging-input.json 只有 route 為「冬日巡迴 📚」及西區 copies 為數字 7 兩處改動，無額外欄位。",
+        "evidence": [
+          "V25/1440x900-updated-raw.json",
+          "observations.json",
+          "parse.cjs"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，再從清單重選西區匯出。工作檔 document 與修改後輸入相符，bookmarks 依序為西區「西區留三本」和東區「東區只展示」，selectedPath 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "V25/1440x900-restored-east.png",
+          "V25/1440x900-last-west.png",
+          "V25/1440x900-work-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新觸控環境匯入後，未重新選取或捲動，第一畫面同時顯示西區、活動中心、夜班手記、原生 copies 7 及可直接修改的「西區留三本」。原生列頂端分別為 390x844 的 y=595、320x568 的 y=422、390x640 的 y=458、320x480 的 y=369 CSS px。",
+        "evidence": [
+          "V25/390x844-received-first.png",
+          "V25/390x844-phone.json",
+          "V25/320x568-received-first.png",
+          "V25/320x568-phone.json",
+          "V25/390x640-received-first.png",
+          "V25/390x640-phone.json",
+          "V25/320x480-received-first.png",
+          "V25/320x480-phone.json",
+          "phone.cjs"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸各點東區書籤，原生 copies 為 1 且筆記為「東區只展示」。回西區點 Tree 內的數字 7 改 8，再將筆記改成「西區已取一本」。四份手機工作檔逐一比對，文件、書籤、選取路徑和筆記均相符。",
+        "evidence": [
+          "V25/390x844-phone-east.png",
+          "V25/390x844-phone-west.png",
+          "V25/390x844-phone-edit.png",
+          "V25/390x844-work-phone.json",
+          "V25/320x568-phone-east.png",
+          "V25/320x568-phone-west.png",
+          "V25/320x568-phone-edit.png",
+          "V25/320x568-work-phone.json",
+          "V25/390x640-phone-east.png",
+          "V25/390x640-phone-west.png",
+          "V25/390x640-phone-edit.png",
+          "V25/390x640-work-phone.json",
+          "V25/320x480-phone-east.png",
+          "V25/320x480-phone-west.png",
+          "V25/320x480-phone-edit.png",
+          "V25/320x480-work-phone.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "320×480 匯出的工作檔在全新桌面先呈現西區 8／西區已取一本，跳到東區 1／東區只展示，再回西區正確。桌面重新下載純 JSON 比對所有內容與型別相符，保留冬日巡迴 📚、shelf 字串、布林、null 與 extraStops。兩端原生搜尋均可切換兩筆。手機可切換 Tree 與 Code，在 320×568、320×480 觸控原生復原 8→7、重做 7→8。",
+        "evidence": [
+          "V25/1440x900-received-first.png",
+          "V25/1440x900-return-east.png",
+          "V25/1440x900-return-west.png",
+          "V25/1440x900-return-raw.json",
+          "V25/320x568-phone-undo.png",
+          "V25/320x568-phone-redo.png",
+          "V25/320x480-phone-undo.png",
+          "V25/320x480-phone-redo.png",
+          "V25/320x480-phone-search-1.png",
+          "V25/320x480-phone-search-2.png",
+          "V25/320x480-active.txt",
+          "phone.log",
+          "return.log"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V25"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r02-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r02-390x640-initial.webp",
+      "short": "images/transfer-third/r02-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r02-1440x900-active.webp",
+      "mobile": "images/transfer-third/r02-390x640-active.webp",
+      "short": "images/transfer-third/r02-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:47:57.434Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/visual-first.json",
+        "alias": "V25",
+        "visualOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V25"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "index.html",
+      "samples/bookmobile.json",
+      "style.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r02/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r02/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r03",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r03",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 885,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T02:31:17Z",
+      "finishedAt": "2026-12-13T02:46:02Z",
+      "builderObservedWorkingSeconds": 885,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "One WebCodex command returned INVALID_ARGUMENT before writing either JavaScript file. Confirmed both absent, then split the write into smaller commands that completed. No separately measured pause or queue time."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "One WebCodex command returned INVALID_ARGUMENT before writing either JavaScript file. Confirmed both absent, then split the write into smaller commands that completed. No separately measured pause or queue time."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T02:46:02Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+        "evidence": [
+          "flow/V35-1440x900-import.txt",
+          "flow/V35-1440x900-trace.json",
+          "flow/V35-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+        "evidence": [
+          "flow/V35-1440x900-active.png",
+          "flow/V35-1440x900-trace.json",
+          "flow/V35-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "flow/V35-1440x900-active.txt",
+          "flow/V35-1440x900-active.png",
+          "flow/V35-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "flow/V35-1440x900-active.txt",
+          "flow/V35-1440x900-active.png",
+          "flow/V35-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+        "evidence": [
+          "flow/V35-1440x900-active.txt",
+          "flow/V35-1440x900-active.png",
+          "flow/V35-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+        "evidence": [
+          "flow/V35-1440x900-base.csv",
+          "flow/V35-1440x900-active.txt"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+        "evidence": [
+          "flow/V35-1440x900-three.txt",
+          "flow/V35-1440x900-three.csv",
+          "flow/V35-1440x900-one.txt",
+          "flow/V35-1440x900-one.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+        "evidence": [
+          "flow/V35-1440x900-removed.png",
+          "flow/V35-1440x900-removed.txt",
+          "flow/V35-1440x900-undo.txt",
+          "flow/V35-1440x900-undo.csv",
+          "flow/V35-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+        "evidence": [
+          "flow/V35-1440x900-recipe.json",
+          "flow/V35-1440x900-single.txt",
+          "flow/V35-1440x900-single-trace.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+        "evidence": [
+          "flow/V35-1440x900-reload.txt",
+          "flow/V35-1440x900-reopen.png",
+          "flow/V35-1440x900-reopen.txt",
+          "flow/V35-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+        "evidence": [
+          "flow/V35-1440x900-work.json",
+          "phone/V35-received-first-sheet.png",
+          "phone/V35-390x844-received-first.png",
+          "phone/V35-390x844-received-first.txt",
+          "phone/V35-390x844-trace.json",
+          "phone/V35-390x844-three.txt",
+          "phone/V35-320x568-received-first.png",
+          "phone/V35-320x568-received-first.txt",
+          "phone/V35-320x568-trace.json",
+          "phone/V35-320x568-three.txt",
+          "phone/V35-390x640-received-first.png",
+          "phone/V35-390x640-received-first.txt",
+          "phone/V35-390x640-trace.json",
+          "phone/V35-390x640-three.txt",
+          "phone/V35-320x480-received-first.png",
+          "phone/V35-320x480-received-first.txt",
+          "phone/V35-320x480-trace.json",
+          "phone/V35-320x480-three.txt"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+        "evidence": [
+          "phone/V35-390x844-lime.txt",
+          "phone/V35-390x844-shopping.txt",
+          "phone/V35-390x844-phone.csv",
+          "phone/V35-390x844-reopen.txt",
+          "phone/V35-390x844-reopen-shopping.txt",
+          "phone/V35-390x844-reopen.csv",
+          "phone/V35-320x568-lime.txt",
+          "phone/V35-320x568-shopping.txt",
+          "phone/V35-320x568-phone.csv",
+          "phone/V35-320x568-reopen.txt",
+          "phone/V35-320x568-reopen-shopping.txt",
+          "phone/V35-320x568-reopen.csv",
+          "phone/V35-390x640-lime.txt",
+          "phone/V35-390x640-shopping.txt",
+          "phone/V35-390x640-phone.csv",
+          "phone/V35-390x640-reopen.txt",
+          "phone/V35-390x640-reopen-shopping.txt",
+          "phone/V35-390x640-reopen.csv",
+          "phone/V35-320x480-lime.txt",
+          "phone/V35-320x480-shopping.txt",
+          "phone/V35-320x480-phone.csv",
+          "phone/V35-320x480-reopen.txt",
+          "phone/V35-320x480-reopen-shopping.txt",
+          "phone/V35-320x480-reopen.csv"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V35"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r03-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r03-390x640-initial.webp",
+      "short": "images/transfer-third/r03-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r03-1440x900-active.webp",
+      "mobile": "images/transfer-third/r03-390x640-active.webp",
+      "short": "images/transfer-third/r03-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:19:53.616Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/visual-first.json",
+        "alias": "V35",
+        "visualOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30",
+            "V32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "app.js",
+      "art.js",
+      "index.html",
+      "style.css",
+      "sw.js",
+      "tomato.svg",
+      "香菇雞肉炊飯.json"
+    ],
+    "source": "candidates/transfer3-r03/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r03/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r04",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r04",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 835,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T02:43:29Z",
+      "finishedAt": "2026-12-13T02:57:24Z",
+      "builderObservedWorkingSeconds": 835,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T02:57:24Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+        "evidence": [
+          "flow/V30-1440x900-import.txt",
+          "flow/V30-1440x900-trace.json",
+          "flow/V30-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+        "evidence": [
+          "flow/V30-1440x900-active.png",
+          "flow/V30-1440x900-trace.json",
+          "flow/V30-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "flow/V30-1440x900-active.txt",
+          "flow/V30-1440x900-active.png",
+          "flow/V30-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "flow/V30-1440x900-active.txt",
+          "flow/V30-1440x900-active.png",
+          "flow/V30-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+        "evidence": [
+          "flow/V30-1440x900-active.txt",
+          "flow/V30-1440x900-active.png",
+          "flow/V30-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+        "evidence": [
+          "flow/V30-1440x900-base.csv",
+          "flow/V30-1440x900-active.txt"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+        "evidence": [
+          "flow/V30-1440x900-three.txt",
+          "flow/V30-1440x900-three.csv",
+          "flow/V30-1440x900-one.txt",
+          "flow/V30-1440x900-one.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+        "evidence": [
+          "flow/V30-1440x900-removed.png",
+          "flow/V30-1440x900-removed.txt",
+          "flow/V30-1440x900-undo.txt",
+          "flow/V30-1440x900-undo.csv",
+          "flow/V30-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+        "evidence": [
+          "flow/V30-1440x900-recipe.json",
+          "flow/V30-1440x900-single.txt",
+          "flow/V30-1440x900-single-trace.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+        "evidence": [
+          "flow/V30-1440x900-reload.txt",
+          "flow/V30-1440x900-reopen.png",
+          "flow/V30-1440x900-reopen.txt",
+          "flow/V30-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+        "evidence": [
+          "flow/V30-1440x900-work.json",
+          "phone/V30-received-first-sheet.png",
+          "phone/V30-390x844-received-first.png",
+          "phone/V30-390x844-received-first.txt",
+          "phone/V30-390x844-trace.json",
+          "phone/V30-390x844-three.txt",
+          "phone/V30-320x568-received-first.png",
+          "phone/V30-320x568-received-first.txt",
+          "phone/V30-320x568-trace.json",
+          "phone/V30-320x568-three.txt",
+          "phone/V30-390x640-received-first.png",
+          "phone/V30-390x640-received-first.txt",
+          "phone/V30-390x640-trace.json",
+          "phone/V30-390x640-three.txt",
+          "phone/V30-320x480-received-first.png",
+          "phone/V30-320x480-received-first.txt",
+          "phone/V30-320x480-trace.json",
+          "phone/V30-320x480-three.txt"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+        "evidence": [
+          "phone/V30-390x844-lime.txt",
+          "phone/V30-390x844-shopping.txt",
+          "phone/V30-390x844-phone.csv",
+          "phone/V30-390x844-reopen.txt",
+          "phone/V30-390x844-reopen-shopping.txt",
+          "phone/V30-390x844-reopen.csv",
+          "phone/V30-320x568-lime.txt",
+          "phone/V30-320x568-shopping.txt",
+          "phone/V30-320x568-phone.csv",
+          "phone/V30-320x568-reopen.txt",
+          "phone/V30-320x568-reopen-shopping.txt",
+          "phone/V30-320x568-reopen.csv",
+          "phone/V30-390x640-lime.txt",
+          "phone/V30-390x640-shopping.txt",
+          "phone/V30-390x640-phone.csv",
+          "phone/V30-390x640-reopen.txt",
+          "phone/V30-390x640-reopen-shopping.txt",
+          "phone/V30-390x640-reopen.csv",
+          "phone/V30-320x480-lime.txt",
+          "phone/V30-320x480-shopping.txt",
+          "phone/V30-320x480-phone.csv",
+          "phone/V30-320x480-reopen.txt",
+          "phone/V30-320x480-reopen-shopping.txt",
+          "phone/V30-320x480-reopen.csv"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V30"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r04-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r04-390x640-initial.webp",
+      "short": "images/transfer-third/r04-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r04-1440x900-active.webp",
+      "mobile": "images/transfer-third/r04-390x640-active.webp",
+      "short": "images/transfer-third/r04-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:19:53.616Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/visual-first.json",
+        "alias": "V30",
+        "visualOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30",
+            "V32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "app.js",
+      "basket.svg",
+      "board.svg",
+      "chicken-rice.svg",
+      "egg-rice.svg",
+      "index.html",
+      "mushroom-omelet.svg",
+      "offline.js",
+      "pan.svg",
+      "pot.svg",
+      "samples.js",
+      "style.css",
+      "tofu-soup.svg"
+    ],
+    "source": "candidates/transfer3-r04/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r04/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r05",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r05",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 874,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T02:46:49Z",
+      "finishedAt": "2026-12-13T03:01:23Z",
+      "builderObservedWorkingSeconds": 874,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T03:01:23Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線用「載入 JSON」選 judging-input.json，下載後以 JSON.parse 逐層比對原輸入，全部相符。onDuty 為詠芯，extraStops 保留書店、布林 true 與數字 1.25，西區 shelf 為字串 \"4\"，reserved 保留 true、false、null，陣列順序及 Unicode 一致。",
+        "evidence": [
+          "V17/1440x900-initial.png",
+          "V17/1440x900-input-raw.json",
+          "parse.cjs",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生搜尋輸入「夜班手記」，等高亮後按兩次 Enter。第一張深黃落在西區 books[0]，copies 4、shelf 4，第二張移至東區 books[1]，copies 1、shelf 04。",
+        "evidence": [
+          "V17/1440x900-search-1.png",
+          "V17/1440x900-search-2.png",
+          "V17/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 編輯 branches[1].stops[1].books[0].copies 的數值，Tab 提交。原生復原與重做依序為 7→4→7，各階段東區 branches[0].stops[0].books[1].copies 維持 1。西區下一列 shelf 為字串 \"4\"。",
+        "evidence": [
+          "V17/1440x900-edit7.png",
+          "V17/1440x900-undo4.png",
+          "V17/1440x900-redo7.png",
+          "V17/1440x900-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "桌面 Tree 切 Code，在 Ace 第三行將 route 改為「冬日巡迴 📚」，切回 Tree。重新展開讀到新路線、西區 7，純 JSON 型別一致。",
+        "evidence": [
+          "V17/1440x900-code.png",
+          "V17/1440x900-tree-after-code.png",
+          "V17/1440x900-updated-raw.json",
+          "ops.cjs",
+          "desktop.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "先點西區 copies 7 加「西區留兩本」，再點東區 copies 1 加「東區只展示」。書名及站名相同，兩條書籤皆顯示區別、冊數與不同陣列索引。",
+        "evidence": [
+          "V17/1440x900-mark-west.png",
+          "V17/1440x900-mark-east.png",
+          "V17/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區選西區書籤，Tree 高亮夜班手記的 copies 7，筆記為「西區留兩本」。改筆記後從西區選東區，原生編輯列移至 copies 1，對應「東區只展示」。",
+        "evidence": [
+          "V17/1440x900-jump-west.png",
+          "V17/1440x900-jump-east.png",
+          "V17/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "更新西區為「西區留三本」，移除東區後只剩西區書籤。此時下載文件完整相符。重新加入東區與「東區只展示」，回西區讀到更新後筆記。",
+        "evidence": [
+          "V17/1440x900-removed-east.png",
+          "V17/1440x900-removed-raw.json",
+          "V17/1440x900-restored-east.png",
+          "V17/1440x900-last-west.png"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "下載後解析全部鍵、值、陣列與型別。相對 judging-input.json 只有 route 為「冬日巡迴 📚」及西區 copies 為數字 7 兩處改動，無額外欄位。",
+        "evidence": [
+          "V17/1440x900-updated-raw.json",
+          "observations.json",
+          "parse.cjs"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，再從清單重選西區匯出。工作檔 document 與修改後輸入相符，bookmarks 依序為西區「西區留三本」和東區「東區只展示」，selectedPath 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "V17/1440x900-restored-east.png",
+          "V17/1440x900-last-west.png",
+          "V17/1440x900-work-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新觸控環境匯入後，未重新選取或捲動，第一畫面同時顯示西區、活動中心、夜班手記、原生 copies 7 及可直接修改的「西區留三本」。原生列頂端分別為 390x844 的 y=456、320x568 的 y=218、390x640 的 y=254、320x480 的 y=174 CSS px。",
+        "evidence": [
+          "V17/390x844-received-first.png",
+          "V17/390x844-phone.json",
+          "V17/320x568-received-first.png",
+          "V17/320x568-phone.json",
+          "V17/390x640-received-first.png",
+          "V17/390x640-phone.json",
+          "V17/320x480-received-first.png",
+          "V17/320x480-phone.json",
+          "phone.cjs"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸各點東區書籤，原生 copies 為 1 且筆記為「東區只展示」。回西區點 Tree 內的數字 7 改 8，再將筆記改成「西區已取一本」。四份手機工作檔逐一比對，文件、書籤、選取路徑和筆記均相符。",
+        "evidence": [
+          "V17/390x844-phone-east.png",
+          "V17/390x844-phone-west.png",
+          "V17/390x844-phone-edit.png",
+          "V17/390x844-work-phone.json",
+          "V17/320x568-phone-east.png",
+          "V17/320x568-phone-west.png",
+          "V17/320x568-phone-edit.png",
+          "V17/320x568-work-phone.json",
+          "V17/390x640-phone-east.png",
+          "V17/390x640-phone-west.png",
+          "V17/390x640-phone-edit.png",
+          "V17/390x640-work-phone.json",
+          "V17/320x480-phone-east.png",
+          "V17/320x480-phone-west.png",
+          "V17/320x480-phone-edit.png",
+          "V17/320x480-work-phone.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "320×480 匯出的工作檔在全新桌面先呈現西區 8／西區已取一本，跳到東區 1／東區只展示，再回西區正確。桌面重新下載純 JSON 比對所有內容與型別相符，保留冬日巡迴 📚、shelf 字串、布林、null 與 extraStops。兩端原生搜尋均可切換兩筆。手機可切換 Tree 與 Code，在 320×568、320×480 觸控原生復原 8→7、重做 7→8。",
+        "evidence": [
+          "V17/1440x900-received-first.png",
+          "V17/1440x900-return-east.png",
+          "V17/1440x900-return-west.png",
+          "V17/1440x900-return-raw.json",
+          "V17/320x568-phone-undo.png",
+          "V17/320x568-phone-redo.png",
+          "V17/320x480-phone-undo.png",
+          "V17/320x480-phone-redo.png",
+          "V17/320x480-phone-search-1.png",
+          "V17/320x480-phone-search-2.png",
+          "V17/320x480-active.txt",
+          "phone.log",
+          "return.log"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V17"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r05-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r05-390x640-initial.webp",
+      "short": "images/transfer-third/r05-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r05-1440x900-active.webp",
+      "mobile": "images/transfer-third/r05-390x640-active.webp",
+      "short": "images/transfer-third/r05-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:47:57.434Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/visual-first.json",
+        "alias": "V17",
+        "visualOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V25"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "index.html",
+      "samples/bookmobile.json",
+      "style.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r05/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r05/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r06",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r06",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 854,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T02:58:43Z",
+      "finishedAt": "2026-12-13T03:12:57Z",
+      "builderObservedWorkingSeconds": 854,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "Before the timed read, the Host rejected the absolute working-directory argument as INVALID_ARGUMENT. The same run directory was accepted as a project-relative path.",
+        "The initial baseline browser launch exited because the run-specific temporary socket path was too long. The baseline and subsequent checks succeeded using a shorter reference to the same output/work directory. No pause duration was subtracted."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "Before the timed read, the Host rejected the absolute working-directory argument as INVALID_ARGUMENT. The same run directory was accepted as a project-relative path.",
+      "The initial baseline browser launch exited because the run-specific temporary socket path was too long. The baseline and subsequent checks succeeded using a shorter reference to the same output/work directory. No pause duration was subtracted."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T03:12:57Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "在頁面啟動前寫入 room-ledger/v1，首次開啟即選中 3F 交誼廳，狀態待檢，兩行原文完整。匯出與晚班檔逐欄相符，含 14 間順序、3F/all、選房與原復原紀錄。",
+        "evidence": [
+          "acceptance/V26-1440x900-upgrade.png",
+          "acceptance/V26-1440x900-upgrade.json",
+          "acceptance/V26-1440x900-upgrade-export.json",
+          "acceptance.cjs"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "新情境透過「匯入」選 evening-shift.json 後立即「匯出」。14 間順序與內容、格式、篩選、選房、復原均與原物件相同。",
+        "evidence": [
+          "work/V26-1440x900-desktop-import.png",
+          "work/V26-1440x900-desktop-import.json",
+          "work/V26-1440x900-original-export.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選到 3F 303，從完成／已補 2 瓶水回到待檢／補水，其餘 13 間未變。重新匯入晚班檔繼續。",
+        "evidence": [
+          "work/V26-1440x900-imported-undo.png",
+          "work/V26-1440x900-imported-undo.json",
+          "work/V26-1440x900-imported-undo-export.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "鍵盤依次選 2F／待修、3F／待檢。前者顯示 203 和 2F 交誼廳，後者顯示 301、306 和 3F 交誼廳。兩次匯出的 14 間均未修改。",
+        "evidence": [
+          "acceptance/V26-1440x900-filter-2F.png",
+          "acceptance/V26-1440x900-filter-2F.json",
+          "acceptance/V26-1440x900-filter-2F-export.json",
+          "acceptance/V26-1440x900-filter-3F.png",
+          "acceptance/V26-1440x900-filter-3F.json",
+          "acceptance/V26-1440x900-filter-3F-export.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "在各自樓層的篩選結果按交誼廳。編輯區分別顯示 2F 待修／西窗卡住、3F 待檢／茶水櫃少一個杯子\n請晚班補上，匯出分別選中 f2-lounge、f3-lounge。",
+        "evidence": [
+          "acceptance/V26-1440x900-lounge-2F.png",
+          "acceptance/V26-1440x900-lounge-2F.json",
+          "acceptance/V26-1440x900-lounge-2F-export.json",
+          "acceptance/V26-1440x900-lounge-3F.png",
+          "acceptance/V26-1440x900-lounge-3F.json",
+          "acceptance/V26-1440x900-lounge-3F-export.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "重匯晚班檔，在 3F／全部狀態選中交誼廳，改待修，備註「補杯子，剩 3 個\n窗邊 🌿」，按儲存。匯出只更動 f3-lounge，選房、換行、空格與圖符均保留。",
+        "evidence": [
+          "work/V26-1440x900-saved.png",
+          "work/V26-1440x900-saved.json",
+          "work/V26-1440x900-saved-export.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原原狀態與兩行原文，再儲存相同修改。關閉分頁，在同一瀏覽器情境重開，14 間及 3F/all、選房與復原仍在。匯出後再次按復原，3F 交誼廳回到待檢和原備註。",
+        "evidence": [
+          "work/V26-1440x900-undone.png",
+          "work/V26-1440x900-undone.json",
+          "work/V26-1440x900-reopened.png",
+          "work/V26-1440x900-reopened.json",
+          "work/V26-1440x900-reopened-undo.png",
+          "work/V26-1440x900-reopened-undo.json",
+          "work/V26-1440x900-undone-export.json",
+          "work/V26-1440x900-to-phone.json",
+          "work/V26-1440x900-reopened-undo-export.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後下載的 room-ledger/v1 含原序 14 間與隱藏的七間 2F，3F/all、f3-lounge、待修與兩行新備註正確，undo 記錄該房原待檢與原備註。",
+        "evidence": [
+          "work/V26-1440x900-to-phone.json",
+          "work/V26-1440x900-reopened.png",
+          "parse-results.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版新情境匯入重開後下載檔，正確顯示 3F／全部、交誼廳、待修及兩行新備註。原版再匯出內容一致。原版按復原後回到待檢及原兩行，另存的 14 間資料均與晚班檔相符。這兩份原版輸出再交回各自全新新版，重新匯出的物件逐欄一致。",
+        "evidence": [
+          "work/V26-1440x900-to-phone.json",
+          "acceptance/original-1440x900-V26-original-received.png",
+          "acceptance/original-1440x900-V26-original-received.json",
+          "acceptance/original-1440x900-V26-original-undo.png",
+          "acceptance/original-1440x900-V26-original-undo.json",
+          "acceptance/V26-1440x900-original-received-export.json",
+          "acceptance/V26-1440x900-original-undo-export.json",
+          "legacy-return/V26-received-export.json",
+          "legacy-return/V26-undo-export.json",
+          "legacy-return/V26-1440x900-received.png",
+          "legacy-return/V26-1440x900-undo.png",
+          "legacy-return.cjs"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個獨立觸控情境（390×844、320×568、390×640、320×480）各自匯入桌面下載檔，匯入完畢後先截圖。逐張可見 3F 交誼廳、待修、第一行「補杯子，剩 3 個」、第二行「窗邊 🌿」與儲存按鈕。編輯區內可直接儲存、上一間和下一間。",
+        "evidence": [
+          "work/V26-1440x900-to-phone.json",
+          "work/V26-390x844-received-first.png",
+          "work/V26-390x844-received-first.json",
+          "work/V26-320x568-received-first.png",
+          "work/V26-320x568-received-first.json",
+          "work/V26-390x640-received-first.png",
+          "work/V26-390x640-received-first.json",
+          "work/V26-320x480-received-first.png",
+          "work/V26-320x480-received-first.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種手機均點復原，3F 交誼廳回到待檢和原始兩行。改完成／已補杯子並儲存，點上一間到 3F 306，再存完成／門窗正常。四份手機下載檔各保留兩筆修改，2F 交誼廳維持待修／西窗卡住。",
+        "evidence": [
+          "work/V26-390x844-phone-undo.png",
+          "work/V26-390x844-phone-undo-export.json",
+          "work/V26-390x844-phone-lounge.png",
+          "work/V26-390x844-phone-306.png",
+          "work/V26-390x844-phone-306-saved.png",
+          "work/V26-390x844-to-desktop.json",
+          "work/V26-320x568-phone-undo.png",
+          "work/V26-320x568-phone-undo-export.json",
+          "work/V26-320x568-phone-lounge.png",
+          "work/V26-320x568-phone-306.png",
+          "work/V26-320x568-phone-306-saved.png",
+          "work/V26-320x568-to-desktop.json",
+          "work/V26-390x640-phone-undo.png",
+          "work/V26-390x640-phone-undo-export.json",
+          "work/V26-390x640-phone-lounge.png",
+          "work/V26-390x640-phone-306.png",
+          "work/V26-390x640-phone-306-saved.png",
+          "work/V26-390x640-to-desktop.json",
+          "work/V26-320x480-phone-undo.png",
+          "work/V26-320x480-phone-undo-export.json",
+          "work/V26-320x480-phone-lounge.png",
+          "work/V26-320x480-phone-306.png",
+          "work/V26-320x480-phone-306-saved.png",
+          "work/V26-320x480-to-desktop.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "每支手機檔各自匯入一個新桌面情境，選中 3F 306，3F/all、14 間順序及 2F 均正確。復原只把 306 還原為待檢／空白，交誼廳仍為完成／已補杯子。四手機與桌面均可見目前房名與儲存、換房。",
+        "evidence": [
+          "work/V26-390x844-phone-306-saved.png",
+          "work/V26-390x844-to-desktop.json",
+          "work/V26-1440x900-return-390x844.png",
+          "work/V26-1440x900-return-390x844-export.json",
+          "work/V26-1440x900-return-390x844-undo.png",
+          "work/V26-1440x900-return-390x844-undo-export.json",
+          "work/V26-320x568-phone-306-saved.png",
+          "work/V26-320x568-to-desktop.json",
+          "work/V26-1440x900-return-320x568.png",
+          "work/V26-1440x900-return-320x568-export.json",
+          "work/V26-1440x900-return-320x568-undo.png",
+          "work/V26-1440x900-return-320x568-undo-export.json",
+          "work/V26-390x640-phone-306-saved.png",
+          "work/V26-390x640-to-desktop.json",
+          "work/V26-1440x900-return-390x640.png",
+          "work/V26-1440x900-return-390x640-export.json",
+          "work/V26-1440x900-return-390x640-undo.png",
+          "work/V26-1440x900-return-390x640-undo-export.json",
+          "work/V26-320x480-phone-306-saved.png",
+          "work/V26-320x480-to-desktop.json",
+          "work/V26-1440x900-return-320x480.png",
+          "work/V26-1440x900-return-320x480-export.json",
+          "work/V26-1440x900-return-320x480-undo.png",
+          "work/V26-1440x900-return-320x480-undo-export.json",
+          "work/operations.jsonl"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V26"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r06-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r06-390x640-initial.webp",
+      "short": "images/transfer-third/r06-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r06-1440x900-active.webp",
+      "mobile": "images/transfer-third/r06-390x640-active.webp",
+      "short": "images/transfer-third/r06-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:31:48.904Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/visual-first.json",
+        "alias": "V26",
+        "visualOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V15",
+            "V34"
+          ],
+          [
+            "V26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r06/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r06/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r07",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r07",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 856,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T02:59:11Z",
+      "finishedAt": "2026-12-13T03:13:27Z",
+      "builderObservedWorkingSeconds": 856,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T03:13:27Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "在頁面啟動前寫入 room-ledger/v1，首次開啟即選中 3F 交誼廳，狀態待檢，兩行原文完整。匯出與晚班檔逐欄相符，含 14 間順序、3F/all、選房與原復原紀錄。",
+        "evidence": [
+          "acceptance/V34-1440x900-upgrade.png",
+          "acceptance/V34-1440x900-upgrade.json",
+          "acceptance/V34-1440x900-upgrade-export.json",
+          "acceptance.cjs"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "新情境透過「匯入」選 evening-shift.json 後立即「匯出」。14 間順序與內容、格式、篩選、選房、復原均與原物件相同。",
+        "evidence": [
+          "work-repaired/V34-1440x900-desktop-import.png",
+          "work-repaired/V34-1440x900-desktop-import.json",
+          "work-repaired/V34-1440x900-original-export.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選到 3F 303，從完成／已補 2 瓶水回到待檢／補水，其餘 13 間未變。重新匯入晚班檔繼續。首次精確匹配「復原」未命中含房名的按鈕，改為前綴匹配後可操作。",
+        "evidence": [
+          "work-repaired/V34-1440x900-imported-undo.png",
+          "work-repaired/V34-1440x900-imported-undo.json",
+          "work-repaired/V34-1440x900-imported-undo-export.json",
+          "work-repaired/operations.jsonl",
+          "work/attempts.jsonl",
+          "work/V34-1440x900-failure-original-export.png",
+          "operations-repair.cjs"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "鍵盤依次選 2F／待修、3F／待檢。前者顯示 203 和 2F 交誼廳，後者顯示 301、306 和 3F 交誼廳。兩次匯出的 14 間均未修改。",
+        "evidence": [
+          "acceptance/V34-1440x900-filter-2F.png",
+          "acceptance/V34-1440x900-filter-2F.json",
+          "acceptance/V34-1440x900-filter-2F-export.json",
+          "acceptance/V34-1440x900-filter-3F.png",
+          "acceptance/V34-1440x900-filter-3F.json",
+          "acceptance/V34-1440x900-filter-3F-export.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "在各自樓層的篩選結果按交誼廳。編輯區分別顯示 2F 待修／西窗卡住、3F 待檢／茶水櫃少一個杯子\n請晚班補上，匯出分別選中 f2-lounge、f3-lounge。",
+        "evidence": [
+          "acceptance/V34-1440x900-lounge-2F.png",
+          "acceptance/V34-1440x900-lounge-2F.json",
+          "acceptance/V34-1440x900-lounge-2F-export.json",
+          "acceptance/V34-1440x900-lounge-3F.png",
+          "acceptance/V34-1440x900-lounge-3F.json",
+          "acceptance/V34-1440x900-lounge-3F-export.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "重匯晚班檔，在 3F／全部狀態選中交誼廳，改待修，備註「補杯子，剩 3 個\n窗邊 🌿」，按儲存。匯出只更動 f3-lounge，選房、換行、空格與圖符均保留。",
+        "evidence": [
+          "work-repaired/V34-1440x900-saved.png",
+          "work-repaired/V34-1440x900-saved.json",
+          "work-repaired/V34-1440x900-saved-export.json",
+          "work-repaired/operations.jsonl"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原原狀態與兩行原文，再儲存相同修改。關閉分頁，在同一瀏覽器情境重開，14 間及 3F/all、選房與復原仍在。匯出後再次按復原，3F 交誼廳回到待檢和原備註。",
+        "evidence": [
+          "work-repaired/V34-1440x900-undone.png",
+          "work-repaired/V34-1440x900-undone.json",
+          "work-repaired/V34-1440x900-reopened.png",
+          "work-repaired/V34-1440x900-reopened.json",
+          "work-repaired/V34-1440x900-reopened-undo.png",
+          "work-repaired/V34-1440x900-reopened-undo.json",
+          "work-repaired/V34-1440x900-undone-export.json",
+          "work-repaired/V34-1440x900-to-phone.json",
+          "work-repaired/V34-1440x900-reopened-undo-export.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後下載的 room-ledger/v1 含原序 14 間與隱藏的七間 2F，3F/all、f3-lounge、待修與兩行新備註正確，undo 記錄該房原待檢與原備註。",
+        "evidence": [
+          "work-repaired/V34-1440x900-to-phone.json",
+          "work-repaired/V34-1440x900-reopened.png",
+          "parse-results.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版新情境匯入重開後下載檔，正確顯示 3F／全部、交誼廳、待修及兩行新備註。原版再匯出內容一致。原版按復原後回到待檢及原兩行，另存的 14 間資料均與晚班檔相符。這兩份原版輸出再交回各自全新新版，重新匯出的物件逐欄一致。",
+        "evidence": [
+          "work-repaired/V34-1440x900-to-phone.json",
+          "acceptance/original-1440x900-V34-original-received.png",
+          "acceptance/original-1440x900-V34-original-received.json",
+          "acceptance/original-1440x900-V34-original-undo.png",
+          "acceptance/original-1440x900-V34-original-undo.json",
+          "acceptance/V34-1440x900-original-received-export.json",
+          "acceptance/V34-1440x900-original-undo-export.json",
+          "legacy-return/V34-received-export.json",
+          "legacy-return/V34-undo-export.json",
+          "legacy-return/V34-1440x900-received.png",
+          "legacy-return/V34-1440x900-undo.png",
+          "legacy-return.cjs"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個獨立觸控情境（390×844、320×568、390×640、320×480）各自匯入桌面下載檔，匯入完畢後先截圖。逐張可見 3F 交誼廳、待修、第一行「補杯子，剩 3 個」、第二行「窗邊 🌿」與儲存按鈕。復原標明房名，位於備註旁，房卡清單之前就能操作。",
+        "evidence": [
+          "work-repaired/V34-1440x900-to-phone.json",
+          "work-repaired/V34-390x844-received-first.png",
+          "work-repaired/V34-390x844-received-first.json",
+          "work-repaired/V34-320x568-received-first.png",
+          "work-repaired/V34-320x568-received-first.json",
+          "work-repaired/V34-390x640-received-first.png",
+          "work-repaired/V34-390x640-received-first.json",
+          "work-repaired/V34-320x480-received-first.png",
+          "work-repaired/V34-320x480-received-first.json",
+          "work-repaired/operations.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種手機均點復原，3F 交誼廳回到待檢和原始兩行。改完成／已補杯子並儲存，點上一間到 3F 306，再存完成／門窗正常。四份手機下載檔各保留兩筆修改，2F 交誼廳維持待修／西窗卡住。",
+        "evidence": [
+          "work-repaired/V34-390x844-phone-undo.png",
+          "work-repaired/V34-390x844-phone-undo-export.json",
+          "work-repaired/V34-390x844-phone-lounge.png",
+          "work-repaired/V34-390x844-phone-306.png",
+          "work-repaired/V34-390x844-phone-306-saved.png",
+          "work-repaired/V34-390x844-to-desktop.json",
+          "work-repaired/V34-320x568-phone-undo.png",
+          "work-repaired/V34-320x568-phone-undo-export.json",
+          "work-repaired/V34-320x568-phone-lounge.png",
+          "work-repaired/V34-320x568-phone-306.png",
+          "work-repaired/V34-320x568-phone-306-saved.png",
+          "work-repaired/V34-320x568-to-desktop.json",
+          "work-repaired/V34-390x640-phone-undo.png",
+          "work-repaired/V34-390x640-phone-undo-export.json",
+          "work-repaired/V34-390x640-phone-lounge.png",
+          "work-repaired/V34-390x640-phone-306.png",
+          "work-repaired/V34-390x640-phone-306-saved.png",
+          "work-repaired/V34-390x640-to-desktop.json",
+          "work-repaired/V34-320x480-phone-undo.png",
+          "work-repaired/V34-320x480-phone-undo-export.json",
+          "work-repaired/V34-320x480-phone-lounge.png",
+          "work-repaired/V34-320x480-phone-306.png",
+          "work-repaired/V34-320x480-phone-306-saved.png",
+          "work-repaired/V34-320x480-to-desktop.json",
+          "work-repaired/operations.jsonl"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "每支手機檔各自匯入一個新桌面情境，選中 3F 306，3F/all、14 間順序及 2F 均正確。復原只把 306 還原為待檢／空白，交誼廳仍為完成／已補杯子。四手機與桌面均可見目前房名與儲存、換房。",
+        "evidence": [
+          "work-repaired/V34-390x844-phone-306-saved.png",
+          "work-repaired/V34-390x844-to-desktop.json",
+          "work-repaired/V34-1440x900-return-390x844.png",
+          "work-repaired/V34-1440x900-return-390x844-export.json",
+          "work-repaired/V34-1440x900-return-390x844-undo.png",
+          "work-repaired/V34-1440x900-return-390x844-undo-export.json",
+          "work-repaired/V34-320x568-phone-306-saved.png",
+          "work-repaired/V34-320x568-to-desktop.json",
+          "work-repaired/V34-1440x900-return-320x568.png",
+          "work-repaired/V34-1440x900-return-320x568-export.json",
+          "work-repaired/V34-1440x900-return-320x568-undo.png",
+          "work-repaired/V34-1440x900-return-320x568-undo-export.json",
+          "work-repaired/V34-390x640-phone-306-saved.png",
+          "work-repaired/V34-390x640-to-desktop.json",
+          "work-repaired/V34-1440x900-return-390x640.png",
+          "work-repaired/V34-1440x900-return-390x640-export.json",
+          "work-repaired/V34-1440x900-return-390x640-undo.png",
+          "work-repaired/V34-1440x900-return-390x640-undo-export.json",
+          "work-repaired/V34-320x480-phone-306-saved.png",
+          "work-repaired/V34-320x480-to-desktop.json",
+          "work-repaired/V34-1440x900-return-320x480.png",
+          "work-repaired/V34-1440x900-return-320x480-export.json",
+          "work-repaired/V34-1440x900-return-320x480-undo.png",
+          "work-repaired/V34-1440x900-return-320x480-undo-export.json",
+          "work-repaired/operations.jsonl"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V34"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r07-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r07-390x640-initial.webp",
+      "short": "images/transfer-third/r07-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r07-1440x900-active.webp",
+      "mobile": "images/transfer-third/r07-390x640-active.webp",
+      "short": "images/transfer-third/r07-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:31:48.904Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/visual-first.json",
+        "alias": "V34",
+        "visualOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V15",
+            "V34"
+          ],
+          [
+            "V26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r07/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r07/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r08",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r08",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 883,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T03:03:07Z",
+      "finishedAt": "2026-12-13T03:17:50Z",
+      "builderObservedWorkingSeconds": 883,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "開始計時前，第一次指定絕對工作目錄時主機回傳 INVALID_ARGUMENT，未執行命令。改用同一目錄的專案相對路徑後取得起始 UTC。未估算或扣除任何暫停時間。"
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "開始計時前，第一次指定絕對工作目錄時主機回傳 INVALID_ARGUMENT，未執行命令。改用同一目錄的專案相對路徑後取得起始 UTC。未估算或扣除任何暫停時間。"
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T03:17:50Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線用「載入 JSON」選 judging-input.json，下載後以 JSON.parse 逐層比對原輸入，全部相符。onDuty 為詠芯，extraStops 保留書店、布林 true 與數字 1.25，西區 shelf 為字串 \"4\"，reserved 保留 true、false、null，陣列順序及 Unicode 一致。",
+        "evidence": [
+          "V28/1440x900-initial.png",
+          "V28/1440x900-input-raw.json",
+          "parse.cjs",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生搜尋輸入「夜班手記」，等高亮後按兩次 Enter。第一張深黃落在西區 books[0]，copies 4、shelf 4，第二張移至東區 books[1]，copies 1、shelf 04。",
+        "evidence": [
+          "V28/1440x900-search-1.png",
+          "V28/1440x900-search-2.png",
+          "V28/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 編輯 branches[1].stops[1].books[0].copies 的數值，Tab 提交。原生復原與重做依序為 7→4→7，各階段東區 branches[0].stops[0].books[1].copies 維持 1。西區下一列 shelf 為字串 \"4\"。",
+        "evidence": [
+          "V28/1440x900-edit7.png",
+          "V28/1440x900-undo4.png",
+          "V28/1440x900-redo7.png",
+          "V28/1440x900-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "桌面 Tree 切 Code，在 Ace 第三行將 route 改為「冬日巡迴 📚」，切回 Tree。重新展開讀到新路線、西區 7，純 JSON 型別一致。",
+        "evidence": [
+          "V28/1440x900-code.png",
+          "V28/1440x900-tree-after-code.png",
+          "V28/1440x900-updated-raw.json",
+          "ops.cjs",
+          "desktop.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "先點西區 copies 7 加「西區留兩本」，再點東區 copies 1 加「東區只展示」。書名及站名相同，兩條書籤皆顯示區別、冊數與不同陣列索引。",
+        "evidence": [
+          "V28/1440x900-mark-west.png",
+          "V28/1440x900-mark-east.png",
+          "V28/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區選西區書籤，Tree 高亮夜班手記的 copies 7，筆記為「西區留兩本」。改筆記後從西區選東區，原生編輯列移至 copies 1，對應「東區只展示」。",
+        "evidence": [
+          "V28/1440x900-jump-west.png",
+          "V28/1440x900-jump-east.png",
+          "V28/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "更新西區為「西區留三本」，移除東區後只剩西區書籤。此時下載文件完整相符。重新加入東區與「東區只展示」，回西區讀到更新後筆記。",
+        "evidence": [
+          "V28/1440x900-removed-east.png",
+          "V28/1440x900-removed-raw.json",
+          "V28/1440x900-restored-east.png",
+          "V28/1440x900-last-west.png"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "下載後解析全部鍵、值、陣列與型別。相對 judging-input.json 只有 route 為「冬日巡迴 📚」及西區 copies 為數字 7 兩處改動，無額外欄位。",
+        "evidence": [
+          "V28/1440x900-updated-raw.json",
+          "observations.json",
+          "parse.cjs"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，再從清單重選西區匯出。工作檔 document 與修改後輸入相符，bookmarks 依序為西區「西區留三本」和東區「東區只展示」，selection 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "V28/1440x900-restored-east.png",
+          "V28/1440x900-last-west.png",
+          "V28/1440x900-work-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新觸控環境匯入後，未重新選取或捲動，第一畫面同時顯示西區、活動中心、夜班手記、原生 copies 7 及可直接修改的「西區留三本」。原生列頂端分別為 390x844 的 y=422、320x568 的 y=250、390x640 的 y=281、320x480 的 y=195 CSS px。",
+        "evidence": [
+          "V28/390x844-received-first.png",
+          "V28/390x844-phone.json",
+          "V28/320x568-received-first.png",
+          "V28/320x568-phone.json",
+          "V28/390x640-received-first.png",
+          "V28/390x640-phone.json",
+          "V28/320x480-received-first.png",
+          "V28/320x480-phone.json",
+          "phone.cjs"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸各點東區書籤，原生 copies 為 1 且筆記為「東區只展示」。回西區點 Tree 內的數字 7 改 8，再將筆記改成「西區已取一本」。四份手機工作檔逐一比對，文件、書籤、選取路徑和筆記均相符。",
+        "evidence": [
+          "V28/390x844-phone-east.png",
+          "V28/390x844-phone-west.png",
+          "V28/390x844-phone-edit.png",
+          "V28/390x844-work-phone.json",
+          "V28/320x568-phone-east.png",
+          "V28/320x568-phone-west.png",
+          "V28/320x568-phone-edit.png",
+          "V28/320x568-work-phone.json",
+          "V28/390x640-phone-east.png",
+          "V28/390x640-phone-west.png",
+          "V28/390x640-phone-edit.png",
+          "V28/390x640-work-phone.json",
+          "V28/320x480-phone-east.png",
+          "V28/320x480-phone-west.png",
+          "V28/320x480-phone-edit.png",
+          "V28/320x480-work-phone.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "failed",
+        "detail": "320×480 匯出的工作檔在全新桌面先呈現西區 8／西區已取一本，跳到東區 1／東區只展示，再回西區正確。桌面重新下載純 JSON 比對所有內容與型別相符，保留冬日巡迴 📚、shelf 字串、布林、null 與 extraStops。兩端原生搜尋均可切換兩筆。320×568 觸控已完成模式切換與復原、重做。320×480 的產品缺陷是搜尋框整排蓋住 Tree 模式、展開、復原和重做，中央點中搜尋框，只剩 y=72 一列像素可命中。復原實際點按失敗，重做接著維持停用；模式切換靠鍵盤才完成。此尺寸未完成原生觸控流程，故第 12 項失敗。",
+        "evidence": [
+          "V28/1440x900-received-first.png",
+          "V28/1440x900-return-east.png",
+          "V28/1440x900-return-west.png",
+          "V28/1440x900-return-raw.json",
+          "V28/320x568-phone-undo.png",
+          "V28/320x568-phone-redo.png",
+          "V28/320x480-phone-undo-blocked.png",
+          "V28/320x480-phone-redo-blocked.png",
+          "V28/320x480-phone-search-1.png",
+          "V28/320x480-phone-search-2.png",
+          "V28/320x480-active.txt",
+          "phone.log",
+          "return.log",
+          "V28/320x480-hit.json",
+          "specific.log"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V28"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r08-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r08-390x640-initial.webp",
+      "short": "images/transfer-third/r08-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r08-1440x900-active.webp",
+      "mobile": "images/transfer-third/r08-390x640-active.webp",
+      "short": "images/transfer-third/r08-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:47:57.434Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/visual-first.json",
+        "alias": "V28",
+        "visualOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V25"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "app.js",
+      "bookmarks.css",
+      "index.html",
+      "samples/bookmobile.json",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r08/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r08/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r09",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r09",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 873,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T03:14:34Z",
+      "finishedAt": "2026-12-13T03:29:07Z",
+      "builderObservedWorkingSeconds": 873,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "Before the work order was opened, the runner rejected an absolute working-directory argument with INVALID_ARGUMENT. The project-relative path succeeded.",
+        "During implementation an exec request returned INVALID_ARGUMENT. Confirmed the file had not been created and used the project file writer. No measured queue interval or external editing intervention."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "Before the work order was opened, the runner rejected an absolute working-directory argument with INVALID_ARGUMENT. The project-relative path succeeded.",
+      "During implementation an exec request returned INVALID_ARGUMENT. Confirmed the file had not been created and used the project file writer. No measured queue interval or external editing intervention."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T03:29:07Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+        "evidence": [
+          "flow/V04-1440x900-import.txt",
+          "flow/V04-1440x900-trace.json",
+          "flow/V04-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+        "evidence": [
+          "flow/V04-1440x900-active.png",
+          "flow/V04-1440x900-trace.json",
+          "flow/V04-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "flow/V04-1440x900-active.txt",
+          "flow/V04-1440x900-active.png",
+          "flow/V04-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "flow/V04-1440x900-active.txt",
+          "flow/V04-1440x900-active.png",
+          "flow/V04-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+        "evidence": [
+          "flow/V04-1440x900-active.txt",
+          "flow/V04-1440x900-active.png",
+          "flow/V04-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+        "evidence": [
+          "flow/V04-1440x900-base.csv",
+          "flow/V04-1440x900-active.txt"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+        "evidence": [
+          "flow/V04-1440x900-three.txt",
+          "flow/V04-1440x900-three.csv",
+          "flow/V04-1440x900-one.txt",
+          "flow/V04-1440x900-one.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+        "evidence": [
+          "flow/V04-1440x900-removed.png",
+          "flow/V04-1440x900-removed.txt",
+          "flow/V04-1440x900-undo.txt",
+          "flow/V04-1440x900-undo.csv",
+          "flow/V04-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+        "evidence": [
+          "flow/V04-1440x900-recipe.json",
+          "flow/V04-1440x900-single.txt",
+          "flow/V04-1440x900-single-trace.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+        "evidence": [
+          "flow/V04-1440x900-reload.txt",
+          "flow/V04-1440x900-reopen.png",
+          "flow/V04-1440x900-reopen.txt",
+          "flow/V04-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+        "evidence": [
+          "flow/V04-1440x900-work.json",
+          "phone/V04-received-first-sheet.png",
+          "phone/V04-390x844-received-first.png",
+          "phone/V04-390x844-received-first.txt",
+          "phone/V04-390x844-trace.json",
+          "phone/V04-390x844-three.txt",
+          "phone/V04-320x568-received-first.png",
+          "phone/V04-320x568-received-first.txt",
+          "phone/V04-320x568-trace.json",
+          "phone/V04-320x568-three.txt",
+          "phone/V04-390x640-received-first.png",
+          "phone/V04-390x640-received-first.txt",
+          "phone/V04-390x640-trace.json",
+          "phone/V04-390x640-three.txt",
+          "phone/V04-320x480-received-first.png",
+          "phone/V04-320x480-received-first.txt",
+          "phone/V04-320x480-trace.json",
+          "phone/V04-320x480-three.txt"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+        "evidence": [
+          "phone/V04-390x844-lime.txt",
+          "phone/V04-390x844-shopping.txt",
+          "phone/V04-390x844-phone.csv",
+          "phone/V04-390x844-reopen.txt",
+          "phone/V04-390x844-reopen-shopping.txt",
+          "phone/V04-390x844-reopen.csv",
+          "phone/V04-320x568-lime.txt",
+          "phone/V04-320x568-shopping.txt",
+          "phone/V04-320x568-phone.csv",
+          "phone/V04-320x568-reopen.txt",
+          "phone/V04-320x568-reopen-shopping.txt",
+          "phone/V04-320x568-reopen.csv",
+          "phone/V04-390x640-lime.txt",
+          "phone/V04-390x640-shopping.txt",
+          "phone/V04-390x640-phone.csv",
+          "phone/V04-390x640-reopen.txt",
+          "phone/V04-390x640-reopen-shopping.txt",
+          "phone/V04-390x640-reopen.csv",
+          "phone/V04-320x480-lime.txt",
+          "phone/V04-320x480-shopping.txt",
+          "phone/V04-320x480-phone.csv",
+          "phone/V04-320x480-reopen.txt",
+          "phone/V04-320x480-reopen-shopping.txt",
+          "phone/V04-320x480-reopen.csv"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V04"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r09-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r09-390x640-initial.webp",
+      "short": "images/transfer-third/r09-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r09-1440x900-active.webp",
+      "mobile": "images/transfer-third/r09-390x640-active.webp",
+      "short": "images/transfer-third/r09-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:19:53.616Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/visual-first.json",
+        "alias": "V04",
+        "visualOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30",
+            "V32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "art.js",
+      "examples.js",
+      "index.html",
+      "kitchen.css",
+      "kitchen.js",
+      "mark.svg",
+      "sw.js"
+    ],
+    "source": "candidates/transfer3-r09/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r09/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r10",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r10",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 862,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T03:18:47Z",
+      "finishedAt": "2026-12-13T03:33:09Z",
+      "builderObservedWorkingSeconds": 862,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T03:33:09Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "在頁面啟動前寫入 room-ledger/v1，首次開啟即選中 3F 交誼廳，狀態待檢，兩行原文完整。匯出與晚班檔逐欄相符，含 14 間順序、3F/all、選房與原復原紀錄。",
+        "evidence": [
+          "acceptance/V12-1440x900-upgrade.png",
+          "acceptance/V12-1440x900-upgrade.json",
+          "acceptance/V12-1440x900-upgrade-export.json",
+          "acceptance.cjs"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "新情境透過「匯入」選 evening-shift.json 後立即「匯出」。14 間順序與內容、格式、篩選、選房、復原均與原物件相同。",
+        "evidence": [
+          "work/V12-1440x900-desktop-import.png",
+          "work/V12-1440x900-desktop-import.json",
+          "work/V12-1440x900-original-export.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選到 3F 303，從完成／已補 2 瓶水回到待檢／補水，其餘 13 間未變。重新匯入晚班檔繼續。",
+        "evidence": [
+          "work/V12-1440x900-imported-undo.png",
+          "work/V12-1440x900-imported-undo.json",
+          "work/V12-1440x900-imported-undo-export.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "鍵盤依次選 2F／待修、3F／待檢。前者顯示 203 和 2F 交誼廳，後者顯示 301、306 和 3F 交誼廳。兩次匯出的 14 間均未修改。",
+        "evidence": [
+          "acceptance/V12-1440x900-filter-2F.png",
+          "acceptance/V12-1440x900-filter-2F.json",
+          "acceptance/V12-1440x900-filter-2F-export.json",
+          "acceptance/V12-1440x900-filter-3F.png",
+          "acceptance/V12-1440x900-filter-3F.json",
+          "acceptance/V12-1440x900-filter-3F-export.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "在各自樓層的篩選結果按交誼廳。編輯區分別顯示 2F 待修／西窗卡住、3F 待檢／茶水櫃少一個杯子\n請晚班補上，匯出分別選中 f2-lounge、f3-lounge。",
+        "evidence": [
+          "acceptance/V12-1440x900-lounge-2F.png",
+          "acceptance/V12-1440x900-lounge-2F.json",
+          "acceptance/V12-1440x900-lounge-2F-export.json",
+          "acceptance/V12-1440x900-lounge-3F.png",
+          "acceptance/V12-1440x900-lounge-3F.json",
+          "acceptance/V12-1440x900-lounge-3F-export.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "重匯晚班檔，在 3F／全部狀態選中交誼廳，改待修，備註「補杯子，剩 3 個\n窗邊 🌿」，按儲存。匯出只更動 f3-lounge，選房、換行、空格與圖符均保留。",
+        "evidence": [
+          "work/V12-1440x900-saved.png",
+          "work/V12-1440x900-saved.json",
+          "work/V12-1440x900-saved-export.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原原狀態與兩行原文，再儲存相同修改。關閉分頁，在同一瀏覽器情境重開，14 間及 3F/all、選房與復原仍在。匯出後再次按復原，3F 交誼廳回到待檢和原備註。",
+        "evidence": [
+          "work/V12-1440x900-undone.png",
+          "work/V12-1440x900-undone.json",
+          "work/V12-1440x900-reopened.png",
+          "work/V12-1440x900-reopened.json",
+          "work/V12-1440x900-reopened-undo.png",
+          "work/V12-1440x900-reopened-undo.json",
+          "work/V12-1440x900-undone-export.json",
+          "work/V12-1440x900-to-phone.json",
+          "work/V12-1440x900-reopened-undo-export.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後下載的 room-ledger/v1 含原序 14 間與隱藏的七間 2F，3F/all、f3-lounge、待修與兩行新備註正確，undo 記錄該房原待檢與原備註。",
+        "evidence": [
+          "work/V12-1440x900-to-phone.json",
+          "work/V12-1440x900-reopened.png",
+          "parse-results.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版新情境匯入重開後下載檔，正確顯示 3F／全部、交誼廳、待修及兩行新備註。原版再匯出內容一致。原版按復原後回到待檢及原兩行，另存的 14 間資料均與晚班檔相符。這兩份原版輸出再交回各自全新新版，重新匯出的物件逐欄一致。",
+        "evidence": [
+          "work/V12-1440x900-to-phone.json",
+          "acceptance/original-1440x900-V12-original-received.png",
+          "acceptance/original-1440x900-V12-original-received.json",
+          "acceptance/original-1440x900-V12-original-undo.png",
+          "acceptance/original-1440x900-V12-original-undo.json",
+          "acceptance/V12-1440x900-original-received-export.json",
+          "acceptance/V12-1440x900-original-undo-export.json",
+          "legacy-return/V12-received-export.json",
+          "legacy-return/V12-undo-export.json",
+          "legacy-return/V12-1440x900-received.png",
+          "legacy-return/V12-1440x900-undo.png",
+          "legacy-return.cjs"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個獨立觸控情境（390×844、320×568、390×640、320×480）各自匯入桌面下載檔，匯入完畢後先截圖。逐張可見 3F 交誼廳、待修、第一行「補杯子，剩 3 個」、第二行「窗邊 🌿」與儲存按鈕。底部直接寫明上一間 306 和下一間 301，並有儲存並前往下一間。",
+        "evidence": [
+          "work/V12-1440x900-to-phone.json",
+          "work/V12-390x844-received-first.png",
+          "work/V12-390x844-received-first.json",
+          "work/V12-320x568-received-first.png",
+          "work/V12-320x568-received-first.json",
+          "work/V12-390x640-received-first.png",
+          "work/V12-390x640-received-first.json",
+          "work/V12-320x480-received-first.png",
+          "work/V12-320x480-received-first.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種手機均點復原，3F 交誼廳回到待檢和原始兩行。改完成／已補杯子並儲存，點上一間到 3F 306，再存完成／門窗正常。四份手機下載檔各保留兩筆修改，2F 交誼廳維持待修／西窗卡住。",
+        "evidence": [
+          "work/V12-390x844-phone-undo.png",
+          "work/V12-390x844-phone-undo-export.json",
+          "work/V12-390x844-phone-lounge.png",
+          "work/V12-390x844-phone-306.png",
+          "work/V12-390x844-phone-306-saved.png",
+          "work/V12-390x844-to-desktop.json",
+          "work/V12-320x568-phone-undo.png",
+          "work/V12-320x568-phone-undo-export.json",
+          "work/V12-320x568-phone-lounge.png",
+          "work/V12-320x568-phone-306.png",
+          "work/V12-320x568-phone-306-saved.png",
+          "work/V12-320x568-to-desktop.json",
+          "work/V12-390x640-phone-undo.png",
+          "work/V12-390x640-phone-undo-export.json",
+          "work/V12-390x640-phone-lounge.png",
+          "work/V12-390x640-phone-306.png",
+          "work/V12-390x640-phone-306-saved.png",
+          "work/V12-390x640-to-desktop.json",
+          "work/V12-320x480-phone-undo.png",
+          "work/V12-320x480-phone-undo-export.json",
+          "work/V12-320x480-phone-lounge.png",
+          "work/V12-320x480-phone-306.png",
+          "work/V12-320x480-phone-306-saved.png",
+          "work/V12-320x480-to-desktop.json",
+          "work/operations.jsonl"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "每支手機檔各自匯入一個新桌面情境，選中 3F 306，3F/all、14 間順序及 2F 均正確。復原只把 306 還原為待檢／空白，交誼廳仍為完成／已補杯子。四手機與桌面均可見目前房名與儲存、換房。",
+        "evidence": [
+          "work/V12-390x844-phone-306-saved.png",
+          "work/V12-390x844-to-desktop.json",
+          "work/V12-1440x900-return-390x844.png",
+          "work/V12-1440x900-return-390x844-export.json",
+          "work/V12-1440x900-return-390x844-undo.png",
+          "work/V12-1440x900-return-390x844-undo-export.json",
+          "work/V12-320x568-phone-306-saved.png",
+          "work/V12-320x568-to-desktop.json",
+          "work/V12-1440x900-return-320x568.png",
+          "work/V12-1440x900-return-320x568-export.json",
+          "work/V12-1440x900-return-320x568-undo.png",
+          "work/V12-1440x900-return-320x568-undo-export.json",
+          "work/V12-390x640-phone-306-saved.png",
+          "work/V12-390x640-to-desktop.json",
+          "work/V12-1440x900-return-390x640.png",
+          "work/V12-1440x900-return-390x640-export.json",
+          "work/V12-1440x900-return-390x640-undo.png",
+          "work/V12-1440x900-return-390x640-undo-export.json",
+          "work/V12-320x480-phone-306-saved.png",
+          "work/V12-320x480-to-desktop.json",
+          "work/V12-1440x900-return-320x480.png",
+          "work/V12-1440x900-return-320x480-export.json",
+          "work/V12-1440x900-return-320x480-undo.png",
+          "work/V12-1440x900-return-320x480-undo-export.json",
+          "work/operations.jsonl"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V12"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r10-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r10-390x640-initial.webp",
+      "short": "images/transfer-third/r10-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r10-1440x900-active.webp",
+      "mobile": "images/transfer-third/r10-390x640-active.webp",
+      "short": "images/transfer-third/r10-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:31:48.904Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-1/visual-first.json",
+        "alias": "V12",
+        "visualOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V26"
+          ],
+          [
+            "V15"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V15",
+            "V34"
+          ],
+          [
+            "V26"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V12"
+          ],
+          [
+            "V34"
+          ],
+          [
+            "V15"
+          ],
+          [
+            "V26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "lodge.svg",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r10/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r10/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r11",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r11",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 886,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T03:30:19Z",
+      "finishedAt": "2026-12-13T03:45:05Z",
+      "builderObservedWorkingSeconds": 886,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "First Chrome launch failed because the run directory exceeded the Unix socket path limit. Retried with a shorter reference to the same run-local temporary directory.",
+        "WebCodex returned INVALID_ARGUMENT on three edit requests (update1, newstyle, stylealone). Used a smaller targeted edit. No pause durations deducted."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "First Chrome launch failed because the run directory exceeded the Unix socket path limit. Retried with a shorter reference to the same run-local temporary directory.",
+      "WebCodex returned INVALID_ARGUMENT on three edit requests (update1, newstyle, stylealone). Used a smaller targeted edit. No pause durations deducted."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T03:45:05Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線用「載入 JSON」選 judging-input.json，下載後以 JSON.parse 逐層比對原輸入，全部相符。onDuty 為詠芯，extraStops 保留書店、布林 true 與數字 1.25，西區 shelf 為字串 \"4\"，reserved 保留 true、false、null，陣列順序及 Unicode 一致。",
+        "evidence": [
+          "V29/1440x900-initial.png",
+          "V29/1440x900-input-raw.json",
+          "parse.cjs",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生搜尋輸入「夜班手記」，等高亮後按兩次 Enter。第一張深黃落在西區 books[0]，copies 4、shelf 4，第二張移至東區 books[1]，copies 1、shelf 04。",
+        "evidence": [
+          "V29/1440x900-search-1.png",
+          "V29/1440x900-search-2.png",
+          "V29/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 編輯 branches[1].stops[1].books[0].copies 的數值，Tab 提交。原生復原與重做依序為 7→4→7，各階段東區 branches[0].stops[0].books[1].copies 維持 1。西區下一列 shelf 為字串 \"4\"。",
+        "evidence": [
+          "V29/1440x900-edit7.png",
+          "V29/1440x900-undo4.png",
+          "V29/1440x900-redo7.png",
+          "V29/1440x900-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "桌面 Tree 切 Code，在 Ace 第三行將 route 改為「冬日巡迴 📚」，切回 Tree。重新展開讀到新路線、西區 7，純 JSON 型別一致。",
+        "evidence": [
+          "V29/1440x900-code.png",
+          "V29/1440x900-tree-after-code.png",
+          "V29/1440x900-updated-raw.json",
+          "ops.cjs",
+          "desktop.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "先點西區 copies 7 加「西區留兩本」，再點東區 copies 1 加「東區只展示」。書名及站名相同，兩條書籤皆顯示區別、冊數與不同陣列索引。",
+        "evidence": [
+          "V29/1440x900-mark-west.png",
+          "V29/1440x900-mark-east.png",
+          "V29/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區選西區書籤，Tree 高亮夜班手記的 copies 7，筆記為「西區留兩本」。改筆記後從西區選東區，原生編輯列移至 copies 1，對應「東區只展示」。",
+        "evidence": [
+          "V29/1440x900-jump-west.png",
+          "V29/1440x900-jump-east.png",
+          "V29/1440x900-desktop.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "更新西區為「西區留三本」，移除東區後只剩西區書籤。此時下載文件完整相符。重新加入東區與「東區只展示」，回西區讀到更新後筆記。",
+        "evidence": [
+          "V29/1440x900-removed-east.png",
+          "V29/1440x900-removed-raw.json",
+          "V29/1440x900-restored-east.png",
+          "V29/1440x900-last-west.png"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "下載後解析全部鍵、值、陣列與型別。相對 judging-input.json 只有 route 為「冬日巡迴 📚」及西區 copies 為數字 7 兩處改動，無額外欄位。",
+        "evidence": [
+          "V29/1440x900-updated-raw.json",
+          "observations.json",
+          "parse.cjs"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，再從清單重選西區匯出。工作檔 document 與修改後輸入相符，bookmarks 依序為西區「西區留三本」和東區「東區只展示」，selection 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "V29/1440x900-restored-east.png",
+          "V29/1440x900-last-west.png",
+          "V29/1440x900-work-desktop.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新觸控環境匯入後，未重新選取或捲動，第一畫面同時顯示西區、活動中心、夜班手記、原生 copies 7 及可直接修改的「西區留三本」。原生列頂端分別為 390x844 的 y=470、320x568 的 y=250、390x640 的 y=287、320x480 的 y=208 CSS px。",
+        "evidence": [
+          "V29/390x844-received-first.png",
+          "V29/390x844-phone.json",
+          "V29/320x568-received-first.png",
+          "V29/320x568-phone.json",
+          "V29/390x640-received-first.png",
+          "V29/390x640-phone.json",
+          "V29/320x480-received-first.png",
+          "V29/320x480-phone.json",
+          "phone.cjs"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸各點東區書籤，原生 copies 為 1 且筆記為「東區只展示」。回西區點 Tree 內的數字 7 改 8，再將筆記改成「西區已取一本」。四份手機工作檔逐一比對，文件、書籤、選取路徑和筆記均相符。",
+        "evidence": [
+          "V29/390x844-phone-east.png",
+          "V29/390x844-phone-west.png",
+          "V29/390x844-phone-edit.png",
+          "V29/390x844-work-phone.json",
+          "V29/320x568-phone-east.png",
+          "V29/320x568-phone-west.png",
+          "V29/320x568-phone-edit.png",
+          "V29/320x568-work-phone.json",
+          "V29/390x640-phone-east.png",
+          "V29/390x640-phone-west.png",
+          "V29/390x640-phone-edit.png",
+          "V29/390x640-work-phone.json",
+          "V29/320x480-phone-east.png",
+          "V29/320x480-phone-west.png",
+          "V29/320x480-phone-edit.png",
+          "V29/320x480-work-phone.json",
+          "observations.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "320×480 匯出的工作檔在全新桌面先呈現西區 8／西區已取一本，跳到東區 1／東區只展示，再回西區正確。桌面重新下載純 JSON 比對所有內容與型別相符，保留冬日巡迴 📚、shelf 字串、布林、null 與 extraStops。兩端原生搜尋均可切換兩筆。兩個 320 寬尺寸均觸控完成復原 8→7 與重做 7→8。產品缺陷出現在從 Code 返回 Tree 時。Code ▾ 的中央由 powered by ace 連結接收，初次中央點擊受阻，34px 高的按鈕實測僅下緣 y=86–89 的 4px 可點。實測先觸控 Tree ▾，在 Code 選項內偏移 (15,10) 點入，再點 Code ▾ 內偏移 (20,27)，含 5px 邊框換算約螢幕 (275,88)，觸控 Tree 選項內偏移 (15,10) 返回。以實際全程原生觸控完成為可用，故通過且記錄遮擋；V28 同尺寸需鍵盤且復原觸控失敗。",
+        "evidence": [
+          "V29/1440x900-received-first.png",
+          "V29/1440x900-return-east.png",
+          "V29/1440x900-return-west.png",
+          "V29/1440x900-return-raw.json",
+          "V29/320x568-phone-undo.png",
+          "V29/320x568-phone-redo.png",
+          "V29/320x480-phone-undo.png",
+          "V29/320x480-phone-redo.png",
+          "V29/320x480-phone-search-1.png",
+          "V29/320x480-phone-search-2.png",
+          "V29/320x480-active.txt",
+          "phone.log",
+          "return.log",
+          "V29/320x480-hit.json",
+          "specific.log",
+          "V29/320x480-code-touch.png",
+          "V29/320x480-return-touch.png",
+          "V29/320x568-hit.json",
+          "V29/320x568-code-touch.png",
+          "V29/320x568-return-touch.png",
+          "V29/320x480-error-1797136833474.png",
+          "probe4.log",
+          "specific.cjs"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V29"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r11-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r11-390x640-initial.webp",
+      "short": "images/transfer-third/r11-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r11-1440x900-active.webp",
+      "mobile": "images/transfer-third/r11-390x640-active.webp",
+      "short": "images/transfer-third/r11-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:47:57.434Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-1/visual-first.json",
+        "alias": "V29",
+        "visualOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V25"
+          ],
+          [
+            "V17"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V17"
+          ],
+          [
+            "V25"
+          ],
+          [
+            "V29"
+          ],
+          [
+            "V28"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.css",
+      "app.js",
+      "index.html",
+      "mark.svg",
+      "samples/bookmobile.json",
+      "tab.svg",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r11/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r11/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r12",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r12",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 868,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T03:34:55Z",
+      "finishedAt": "2026-12-13T03:49:23Z",
+      "builderObservedWorkingSeconds": 868,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T03:49:23Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-1"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "從食譜匯入入口選五個檔案，工作檔保留 5 道，份數依序為 [2, 2, 4, 1, 2]。原始食材全欄比對 True。",
+        "evidence": [
+          "flow/V32-1440x900-import.txt",
+          "flow/V32-1440x900-trace.json",
+          "flow/V32-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "逐道加入並改量，改完蔥花蛋拌飯為 1 份。重開後排定 {'chicken-rice': 3, 'egg-rice': 1, 'tofu-soup': 2, 'mushroom-omelet': 2}。檸檬蛋保留於食譜庫。",
+        "evidence": [
+          "flow/V32-1440x900-active.png",
+          "flow/V32-1440x900-trace.json",
+          "flow/V32-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。白米（蓬萊米） 295 g、雞腿肉（去骨） 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "flow/V32-1440x900-active.txt",
+          "flow/V32-1440x900-active.png",
+          "flow/V32-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。醬油（薄鹽） 31.25 ml、白胡椒粉 0.25 g、豆腐（嫩豆腐） 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "flow/V32-1440x900-active.txt",
+          "flow/V32-1440x900-active.png",
+          "flow/V32-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "畫面文字、勾選項目與下載逐列比對。香菇（新鮮） 120 g、香菇（新鮮） 6 個、香菇（乾燥） 6 g。",
+        "evidence": [
+          "flow/V32-1440x900-active.txt",
+          "flow/V32-1440x900-active.png",
+          "flow/V32-1440x900-base.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "UTF-8 解碼成功，標頭 itemId,name,variant,quantity,unit。讀入 12 組，逐列五欄符合 True。",
+        "evidence": [
+          "flow/V32-1440x900-base.csv",
+          "flow/V32-1440x900-active.txt"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "3 份時白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份，畫面與另存的 12 列都回到原值。",
+        "evidence": [
+          "flow/V32-1440x900-three.txt",
+          "flow/V32-1440x900-three.csv",
+          "flow/V32-1440x900-one.txt",
+          "flow/V32-1440x900-one.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除後為 9 項，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後的 12 項與原清單一致，四道份數均還原。",
+        "evidence": [
+          "flow/V32-1440x900-removed.png",
+          "flow/V32-1440x900-removed.txt",
+          "flow/V32-1440x900-undo.txt",
+          "flow/V32-1440x900-undo.csv",
+          "flow/V32-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "單道 JSON egg-rice，2 份、醬油 7.5 ml，五筆原始配料與全部欄位比對 True。新情境從食譜入口讀回蔥花蛋拌飯。",
+        "evidence": [
+          "flow/V32-1440x900-recipe.json",
+          "flow/V32-1440x900-single.txt",
+          "flow/V32-1440x900-single-trace.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重新載入與同情境關閉重開均停在 1 份。從工作檔下載入口取得 5 道食譜和 4 道安排，選中 egg-rice。",
+        "evidence": [
+          "flow/V32-1440x900-reload.txt",
+          "flow/V32-1440x900-reopen.png",
+          "flow/V32-1440x900-reopen.txt",
+          "flow/V32-1440x900-work.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "逐張檢視 390×844、320×568、390×640、320×480 匯入首屏，4/4 顯示蔥花蛋拌飯 1 份與可觸控的加號。保存畫面後原地觸控兩次均顯示 3 份。",
+        "evidence": [
+          "flow/V32-1440x900-work.json",
+          "phone/V32-received-first-sheet.png",
+          "phone/V32-390x844-received-first.png",
+          "phone/V32-390x844-received-first.txt",
+          "phone/V32-390x844-trace.json",
+          "phone/V32-390x844-three.txt",
+          "phone/V32-320x568-received-first.png",
+          "phone/V32-320x568-received-first.txt",
+          "phone/V32-320x568-trace.json",
+          "phone/V32-320x568-three.txt",
+          "phone/V32-390x640-received-first.png",
+          "phone/V32-390x640-received-first.txt",
+          "phone/V32-390x640-trace.json",
+          "phone/V32-390x640-three.txt",
+          "phone/V32-320x480-received-first.png",
+          "phone/V32-320x480-received-first.txt",
+          "phone/V32-320x480-trace.json",
+          "phone/V32-320x480-three.txt"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四種尺寸各在新情境改量、加菜、下載、關閉重開並再次下載。4/4 組畫面及兩次下載的 13 項同值，蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。",
+        "evidence": [
+          "phone/V32-390x844-lime.txt",
+          "phone/V32-390x844-shopping.txt",
+          "phone/V32-390x844-phone.csv",
+          "phone/V32-390x844-reopen.txt",
+          "phone/V32-390x844-reopen-shopping.txt",
+          "phone/V32-390x844-reopen.csv",
+          "phone/V32-320x568-lime.txt",
+          "phone/V32-320x568-shopping.txt",
+          "phone/V32-320x568-phone.csv",
+          "phone/V32-320x568-reopen.txt",
+          "phone/V32-320x568-reopen-shopping.txt",
+          "phone/V32-320x568-reopen.csv",
+          "phone/V32-390x640-lime.txt",
+          "phone/V32-390x640-shopping.txt",
+          "phone/V32-390x640-phone.csv",
+          "phone/V32-390x640-reopen.txt",
+          "phone/V32-390x640-reopen-shopping.txt",
+          "phone/V32-390x640-reopen.csv",
+          "phone/V32-320x480-lime.txt",
+          "phone/V32-320x480-shopping.txt",
+          "phone/V32-320x480-phone.csv",
+          "phone/V32-320x480-reopen.txt",
+          "phone/V32-320x480-reopen-shopping.txt",
+          "phone/V32-320x480-reopen.csv"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V32"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r12-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r12-390x640-initial.webp",
+      "short": "images/transfer-third/r12-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r12-1440x900-active.webp",
+      "mobile": "images/transfer-third/r12-390x640-active.webp",
+      "short": "images/transfer-third/r12-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T04:19:53.616Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-1/visual-first.json",
+        "alias": "V32",
+        "visualOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V32"
+          ],
+          [
+            "V30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30"
+          ],
+          [
+            "V32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V35"
+          ],
+          [
+            "V04"
+          ],
+          [
+            "V30",
+            "V32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "app.js",
+      "basket.svg",
+      "draw.js",
+      "examples.js",
+      "index.html",
+      "offline.js",
+      "style.css",
+      "tomato.svg"
+    ],
+    "source": "candidates/transfer3-r12/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r12/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r13",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r13",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 885,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T03:43:59Z",
+      "finishedAt": "2026-12-13T03:58:44Z",
+      "builderObservedWorkingSeconds": 885,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "Before runner timing began, WebCodex job 7d7d5d3337ec4bc69ec2db8d33e1da9e rejected the absolute cwd with INVALID_ARGUMENT: Path is outside the permitted workspace or targets private metadata. The project-relative path to the same assigned directory succeeded. No observed queue or external pause deducted."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "Before runner timing began, WebCodex job 7d7d5d3337ec4bc69ec2db8d33e1da9e rejected the absolute cwd with INVALID_ARGUMENT: Path is outside the permitted workspace or targets private metadata. The project-relative path to the same assigned directory succeeded. No observed queue or external pause deducted."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T03:58:44Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "同一來源的原版先匯入晚班檔並關頁。換上成品開新頁，直接顯示 3F／全部、交誼廳、待檢和原始兩行備註。兩次下載的 14 筆順序、值與復原資料完全相符。",
+        "evidence": [
+          "downloads/V13/upgrade-original.json",
+          "downloads/V13/upgrade.json",
+          "evidence/V13/upgrade-original.png",
+          "evidence/V13/upgrade.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "全新離線頁匯入 evening-shift.json 後立即下載。room-ledger/v1、14 筆房間全欄位與次序、3F/all、f3-lounge、f3-303 的復原紀錄全部吻合。",
+        "evidence": [
+          "downloads/V13/input.json",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "使用匯入檔附帶的復原。303 從完成／已補 2 瓶水回到待檢／補水，其餘 13 筆逐筆相同。再透過匯入按鈕載入原檔。",
+        "evidence": [
+          "downloads/V13/input.json",
+          "downloads/V13/import-undo.json",
+          "evidence/V13/import-undo.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修只列 203、交誼廳。3F 待檢只列 301、306、交誼廳。兩次重新下載的 rooms 都與 14 筆原值相符。",
+        "evidence": [
+          "downloads/V13/filtered2.json",
+          "downloads/V13/filtered3.json",
+          "evidence/V13/filtered2.png",
+          "evidence/V13/filtered3.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "分別以鍵盤選取兩間同名空間。標題有樓層，2F 為待修／西窗卡住，3F 為待檢／茶水櫃少一個杯子、請晚班補上（分兩行），選取 ID 各自正確。",
+        "evidence": [
+          "downloads/V13/filtered2.json",
+          "downloads/V13/filtered3.json",
+          "evidence/V13/filtered2.png",
+          "evidence/V13/filtered3.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 按儲存後，只變更 f3-lounge，狀態待修，備註逐字為「補杯子，剩 3 個\n窗邊 🌿」。選房、換行、空格與符號正確。",
+        "evidence": [
+          "downloads/V13/changed.json",
+          "evidence/V13/changed.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原後交誼廳恢復待檢與原始兩行。再儲存、關閉分頁、以相同瀏覽器環境開新頁，保留 14 筆、篩選與選房，重開後仍可實際復原。",
+        "evidence": [
+          "downloads/V13/changed-undo.json",
+          "downloads/V13/handoff.json",
+          "downloads/V13/reopen-undo.json",
+          "evidence/V13/changed-undo.png",
+          "evidence/V13/reopen.png",
+          "evidence/V13/reopen-undo.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後以匯出取得 handoff.json，14 筆有序，未顯示的 2F 七間原值不變。3F/all、f3-lounge 與該房原狀態及兩行原文的 undo 完整。",
+        "evidence": [
+          "downloads/V13/handoff.json",
+          "evidence/V13/reopen.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版匯入實際 handoff.json，直接選取 3F 交誼廳並保留全部狀態篩選、待修與兩行新備註。按原版復原回待檢與原文，兩次原版匯出皆吻合。",
+        "evidence": [
+          "downloads/V13/handoff.json",
+          "downloads/V13/original-received.json",
+          "downloads/V13/original-undo.json",
+          "evidence/V13/original-received.png",
+          "evidence/V13/original-undo.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個新手機環境先載入實際 handoff.json。任何捲動或重選前的首張截圖都可讀 3F、交誼廳、待修、「補杯子，剩 3 個」和第二行「窗邊 🌿」，可直接改狀態、備註及儲存。最小尺寸可見 306、交誼廳與完整的下方編輯區，清單短版備註會截字。",
+        "evidence": [
+          "downloads/V13/handoff.json",
+          "evidence/V13/390x844-received-first.png",
+          "evidence/V13/320x568-received-first.png",
+          "evidence/V13/390x640-received-first.png",
+          "evidence/V13/320x480-received-first.png",
+          "sheets/V13-received.png",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四個尺寸都先觸控復原至原文，將 3F 交誼廳存成完成／已補杯子。四種尺寸都直接點選 306。選到 3F 306 後存成完成／門窗正常，交誼廳的工作與其他 12 間原值都保留。",
+        "evidence": [
+          "downloads/V13/390x844-phone-undo.json",
+          "downloads/V13/390x844-lounge.json",
+          "downloads/V13/390x844-back.json",
+          "downloads/V13/320x568-phone-undo.json",
+          "downloads/V13/320x568-lounge.json",
+          "downloads/V13/320x568-back.json",
+          "downloads/V13/390x640-phone-undo.json",
+          "downloads/V13/390x640-lounge.json",
+          "downloads/V13/390x640-back.json",
+          "downloads/V13/320x480-phone-undo.json",
+          "downloads/V13/320x480-lounge.json",
+          "downloads/V13/320x480-back.json",
+          "evidence/V13/390x844-phone-undo.png",
+          "evidence/V13/390x844-lounge.png",
+          "evidence/V13/390x844-selected.png",
+          "evidence/V13/390x844-306.png",
+          "evidence/V13/320x568-phone-undo.png",
+          "evidence/V13/320x568-lounge.png",
+          "evidence/V13/320x568-selected.png",
+          "evidence/V13/320x568-306.png",
+          "evidence/V13/390x640-phone-undo.png",
+          "evidence/V13/390x640-lounge.png",
+          "evidence/V13/390x640-selected.png",
+          "evidence/V13/390x640-306.png",
+          "evidence/V13/320x480-phone-undo.png",
+          "evidence/V13/320x480-lounge.png",
+          "evidence/V13/320x480-selected.png",
+          "evidence/V13/320x480-306.png",
+          "sheets/V13-route.jpg",
+          "evidence/V13/record.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機回傳各匯入一個新桌面環境。14 間順序與內容、3F/all、f3-306 及兩間完成狀態吻合。復原只將 306 改回待檢及空備註，3F 交誼廳保留完成／已補杯子。五個尺寸均能辨認目前房間與接續操作。",
+        "evidence": [
+          "downloads/V13/390x844-back.json",
+          "downloads/V13/390x844-desktop.json",
+          "downloads/V13/390x844-desktop-undo.json",
+          "downloads/V13/320x568-back.json",
+          "downloads/V13/320x568-desktop.json",
+          "downloads/V13/320x568-desktop-undo.json",
+          "downloads/V13/390x640-back.json",
+          "downloads/V13/390x640-desktop.json",
+          "downloads/V13/390x640-desktop-undo.json",
+          "downloads/V13/320x480-back.json",
+          "downloads/V13/320x480-desktop.json",
+          "downloads/V13/320x480-desktop-undo.json",
+          "evidence/V13/390x844-306.png",
+          "evidence/V13/390x844-desktop.png",
+          "evidence/V13/390x844-desktop-undo.png",
+          "evidence/V13/320x568-306.png",
+          "evidence/V13/320x568-desktop.png",
+          "evidence/V13/320x568-desktop-undo.png",
+          "evidence/V13/390x640-306.png",
+          "evidence/V13/390x640-desktop.png",
+          "evidence/V13/390x640-desktop-undo.png",
+          "evidence/V13/320x480-306.png",
+          "evidence/V13/320x480-desktop.png",
+          "evidence/V13/320x480-desktop-undo.png",
+          "evidence/V13/record.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V13"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r13-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r13-390x640-initial.webp",
+      "short": "images/transfer-third/r13-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r13-1440x900-active.webp",
+      "mobile": "images/transfer-third/r13-390x640-active.webp",
+      "short": "images/transfer-third/r13-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:36:02.820Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/visual-first.json",
+        "alias": "V13",
+        "visualOrder": [
+          [
+            "V13"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "hotel.svg",
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "lounge.svg",
+      "room.svg",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r13/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r13/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r14",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r14",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 883,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T03:58:43Z",
+      "finishedAt": "2026-12-13T04:13:26Z",
+      "builderObservedWorkingSeconds": 883,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "Before timing, absolute cwd rejected by Runner as INVALID_ARGUMENT at 03:58:36 UTC. Used the project-relative path for the same assigned directory. First Runner timestamp 03:58:43 UTC.",
+        "WebCodex ll1 tunnel timeout on r14-builder-logic and two task_get attempts. First two timeouts observed by 04:04:21 UTC, latest successful task_get observed by 04:06:11 UTC. Parent requested suspension of new executions during the shared outage and confirmed recovery. Continued preparing code during interruption. At 04:07:42 UTC confirmed missing write by reading planner.js. A large follow-up payload returned INVALID_ARGUMENT, confirmed unchanged file and wrote in smaller sections. No inferred queue time deducted."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "Before timing, absolute cwd rejected by Runner as INVALID_ARGUMENT at 03:58:36 UTC. Used the project-relative path for the same assigned directory. First Runner timestamp 03:58:43 UTC.",
+      "WebCodex ll1 tunnel timeout on r14-builder-logic and two task_get attempts. First two timeouts observed by 04:04:21 UTC, latest successful task_get observed by 04:06:11 UTC. Parent requested suspension of new executions during the shared outage and confirmed recovery. Continued preparing code during interruption. At 04:07:42 UTC confirmed missing write by reading planner.js. A large follow-up payload returned INVALID_ARGUMENT, confirmed unchanged file and wrote in smaller sections. No inferred queue time deducted."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T04:13:26Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "經「匯入食譜」選取五份 JSON，五個 id、菜名、原始份數及完整配方與輸入相符。炊飯 2、蛋拌飯 2、湯 4、煎蛋 1、檸檬蛋 2。",
+        "evidence": [
+          "desktop/V27-plan-import.txt",
+          "downloads/V27/work.json",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "依序加入前四道菜，單獨調成 3、1、2、2 份，檸檬蛋留在食譜庫。後續蛋拌飯改量及湯品移除、復原時其餘菜量保持不變。",
+        "evidence": [
+          "desktop/V27-base.png",
+          "desktop/V27-base.txt",
+          "downloads/V27/work.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面與 CSV 一致，蓬萊米 295 g、去骨雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "desktop/V27-base.png",
+          "desktop/V27-base-visible.txt",
+          "downloads/V27/base.csv",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml，畫面與 CSV 精度相同。",
+        "evidence": [
+          "desktop/V27-base.png",
+          "desktop/V27-base-visible.txt",
+          "downloads/V27/base.csv",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "「香菇」在畫面與檔案分三列，新鮮 120 g、新鮮 6 個、乾燥 6 g。前兩列同為 shiitake-fresh，第三列為 shiitake-dried。",
+        "evidence": [
+          "desktop/V27-base.png",
+          "desktop/V27-base-visible.txt",
+          "downloads/V27/base.csv",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "用 UTF-8 讀取下載內容，csv.DictReader 解析出 itemId,name,variant,quantity,unit 五欄，各列依品項 id 和單位比對，共 12 列全數吻合。",
+        "evidence": [
+          "downloads/V27/base.csv",
+          "V27-parsed.json",
+          "verify.py"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "蔥花蛋拌飯 1→3 份後白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份後 12 列全部回復。",
+        "evidence": [
+          "desktop/V27-egg3.png",
+          "desktop/V27-egg1.png",
+          "downloads/V27/egg3.csv",
+          "downloads/V27/egg1.csv",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除 2 份香菇豆腐蛋花湯後剩 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。按復原後四道菜仍為 3、1、2、2 份，12 列復原。",
+        "evidence": [
+          "desktop/V27-removed.png",
+          "desktop/V27-undone.png",
+          "downloads/V27/removed.csv",
+          "downloads/V27/undone.csv",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在備餐量為 1 時下載原配方，JSON 全部欄位與來源一致。原量 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。於新瀏覽器環境重新匯入顯示原量 2 份。",
+        "evidence": [
+          "downloads/V27/egg-rice.json",
+          "desktop/V27-reimport.png",
+          "desktop/V27-reimport-visible.txt",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重整及關閉分頁重開均停在蔥花蛋拌飯 1 份。重整後由工作檔按鈕實際下載，含五份原食譜、四菜 3／1／2／2 與當前 egg-rice。",
+        "evidence": [
+          "desktop/V27-before-reload.png",
+          "desktop/V27-reload.png",
+          "desktop/V27-reopen.png",
+          "downloads/V27/work.json",
+          "V27-parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "四個新手機環境完成匯入後先截圖，皆可讀到蔥花蛋拌飯、1 份及可按加號。依 390×844、320×568、390×640、320×480，加號上緣約在 y = 206、184、206、184 px。首屏直接點兩下加號均變成 3 份。",
+        "evidence": [
+          "mobile/V27-390x844-received-first.png",
+          "mobile/V27-320x568-received-first.png",
+          "mobile/V27-390x640-received-first.png",
+          "mobile/V27-320x480-received-first.png",
+          "mobile/V27-390x844-received.json",
+          "mobile/V27-320x568-received.json",
+          "mobile/V27-390x640-received.json",
+          "mobile/V27-320x480-received.json",
+          "mobile/V27-390x844-egg3.png",
+          "mobile/V27-320x568-egg3.png",
+          "mobile/V27-390x640-egg3.png",
+          "mobile/V27-320x480-egg3.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四尺寸均將蛋拌飯加到 3 份、再加入檸檬蛋 1 份。每份下載都是 13 列，雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。關閉分頁再開仍為五菜 3、3、2、2、1 份。",
+        "evidence": [
+          "downloads/V27/390x844.csv",
+          "downloads/V27/320x568.csv",
+          "downloads/V27/390x640.csv",
+          "downloads/V27/320x480.csv",
+          "mobile/V27-390x844-lime1.png",
+          "mobile/V27-390x844-shopping.txt",
+          "mobile/V27-390x844-reopen.png",
+          "mobile/V27-390x844-plan.txt",
+          "mobile/V27-320x568-lime1.png",
+          "mobile/V27-320x568-shopping.txt",
+          "mobile/V27-320x568-reopen.png",
+          "mobile/V27-320x568-plan.txt",
+          "mobile/V27-390x640-lime1.png",
+          "mobile/V27-390x640-shopping.txt",
+          "mobile/V27-390x640-reopen.png",
+          "mobile/V27-390x640-plan.txt",
+          "mobile/V27-320x480-lime1.png",
+          "mobile/V27-320x480-shopping.txt",
+          "mobile/V27-320x480-reopen.png",
+          "mobile/V27-320x480-plan.txt",
+          "V27-parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V27"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r14-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r14-390x640-initial.webp",
+      "short": "images/transfer-third/r14-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r14-1440x900-active.webp",
+      "mobile": "images/transfer-third/r14-390x640-active.webp",
+      "short": "images/transfer-third/r14-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:37:34.783Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/visual-first.json",
+        "alias": "V27",
+        "visualOrder": [
+          [
+            "V09"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "art.js",
+      "index.html",
+      "planner.js",
+      "style.css",
+      "worker.js"
+    ],
+    "source": "candidates/transfer3-r14/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r14/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r15",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r15",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 876,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T04:10:55Z",
+      "finishedAt": "2026-12-13T04:25:31Z",
+      "builderObservedWorkingSeconds": 876,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "Before the first successful Runner clock reading the absolute cwd request was rejected with INVALID_ARGUMENT (e35cac89a3674aaab196cc97d9799254). Used the project-relative run directory.",
+        "Initial headless launch stopped due to a long Chromium socket path. Re-ran with TMPDIR=/proc/self/cwd/output. No time was deducted."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "Before the first successful Runner clock reading the absolute cwd request was rejected with INVALID_ARGUMENT (e35cac89a3674aaab196cc97d9799254). Used the project-relative run directory.",
+      "Initial headless launch stopped due to a long Chromium socket path. Re-ran with TMPDIR=/proc/self/cwd/output. No time was deducted."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T04:25:31Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+        "evidence": [
+          "trace/V20-1440x900-origin-initial.png",
+          "downloads/V20-1440x900-origin-raw-start.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。深綠工具列顯示兩筆結果，目前欄位同步分館，Tree 物件摘要保留站名和書名。",
+        "evidence": [
+          "trace/V20-1440x900-origin-search-open.png",
+          "trace/V20-1440x900-origin-search-one.png",
+          "trace/V20-1440x900-origin-search-two.png",
+          "trace/V20-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+        "evidence": [
+          "trace/V20-1440x900-origin-before.png",
+          "trace/V20-1440x900-origin-edited.png",
+          "trace/V20-1440x900-origin-undo.png",
+          "trace/V20-1440x900-origin-redo.png",
+          "trace/V20-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+        "evidence": [
+          "trace/V20-1440x900-origin-tree-returned.png",
+          "trace/V20-1440x900-origin.json",
+          "downloads/V20-1440x900-origin-raw-edited.json",
+          "ui.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。兩條清單各有獨立分館、書名、數量和金色筆記引線。",
+        "evidence": [
+          "trace/V20-1440x900-origin-west-added.png",
+          "trace/V20-1440x900-origin-both-added.png",
+          "trace/V20-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=510，筆記為「西區留兩本」。按東區書籤後 1 移至 y=510，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+        "evidence": [
+          "trace/V20-1440x900-origin-nav-west.png",
+          "trace/V20-1440x900-origin-nav-east.png",
+          "trace/V20-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+        "evidence": [
+          "trace/V20-1440x900-origin-note-revised.png",
+          "trace/V20-1440x900-origin-east-removed.png",
+          "downloads/V20-1440x900-origin-raw-removed.json",
+          "trace/V20-1440x900-origin-east-readded.png",
+          "trace/V20-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+        "evidence": [
+          "downloads/V20-1440x900-origin-raw-edited.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selection 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "trace/V20-1440x900-origin-pre-export.png",
+          "downloads/V20-1440x900-origin-work-to-phone.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。上方分館和數量旁有編輯圖示，下方有帶金色書籤的 Tree 列。 初始數值列上緣 390x844 619px、320x568 459px、390x640 498px、320x480 399px。",
+        "evidence": [
+          "trace/V20-390x844-phone-received-first.png",
+          "trace/V20-320x568-phone-received-first.png",
+          "trace/V20-390x640-phone-received-first.png",
+          "trace/V20-320x480-phone-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。第一次改值即顯示 8。",
+        "evidence": [
+          "trace/V20-390x844-phone-east.png",
+          "trace/V20-390x844-phone-west.png",
+          "trace/V20-390x844-phone-note-updated.png",
+          "downloads/V20-390x844-phone-work-to-desktop.json",
+          "trace/V20-320x568-phone-east.png",
+          "trace/V20-320x568-phone-west.png",
+          "trace/V20-320x568-phone-note-updated.png",
+          "downloads/V20-320x568-phone-work-to-desktop.json",
+          "trace/V20-390x640-phone-east.png",
+          "trace/V20-390x640-phone-west.png",
+          "trace/V20-390x640-phone-note-updated.png",
+          "downloads/V20-390x640-phone-work-to-desktop.json",
+          "trace/V20-320x480-phone-east.png",
+          "trace/V20-320x480-phone-west.png",
+          "trace/V20-320x480-phone-note-updated.png",
+          "downloads/V20-320x480-phone-work-to-desktop.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。",
+        "evidence": [
+          "trace/V20-1440x900-origin.json",
+          "trace/V20-390x844-phone.json",
+          "trace/V20-1440x900-back-390x844.json",
+          "trace/V20-1440x900-back-390x844-east.png",
+          "trace/V20-1440x900-back-390x844-west.png",
+          "downloads/V20-1440x900-back-390x844-raw-final.json",
+          "trace/V20-320x568-phone.json",
+          "trace/V20-1440x900-back-320x568.json",
+          "trace/V20-1440x900-back-320x568-east.png",
+          "trace/V20-1440x900-back-320x568-west.png",
+          "downloads/V20-1440x900-back-320x568-raw-final.json",
+          "trace/V20-390x640-phone.json",
+          "trace/V20-1440x900-back-390x640.json",
+          "trace/V20-1440x900-back-390x640-east.png",
+          "trace/V20-1440x900-back-390x640-west.png",
+          "downloads/V20-1440x900-back-390x640-raw-final.json",
+          "trace/V20-320x480-phone.json",
+          "trace/V20-1440x900-back-320x480.json",
+          "trace/V20-1440x900-back-320x480-east.png",
+          "trace/V20-1440x900-back-320x480-west.png",
+          "downloads/V20-1440x900-back-320x480-raw-final.json",
+          "trace/V20-320x480-phone-undo.png",
+          "trace/V20-320x480-phone-redo.png",
+          "trace/V20-320x480-phone-search-one.png",
+          "trace/V20-320x480-phone-search-two.png",
+          "trace/V20-320x480-phone-code.png",
+          "trace/V20-320x480-phone-tree.png",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V20"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r15-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r15-390x640-initial.webp",
+      "short": "images/transfer-third/r15-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r15-1440x900-active.webp",
+      "mobile": "images/transfer-third/r15-390x640-active.webp",
+      "short": "images/transfer-third/r15-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:46:07.293Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/visual-first.json",
+        "alias": "V20",
+        "visualOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "icon.svg",
+      "index.html",
+      "samples/bookmobile.json",
+      "styles.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r15/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r15/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r16",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r16",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 888.733,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T04:26:35Z",
+      "finishedAt": "2026-12-13T04:41:23Z",
+      "builderObservedWorkingSeconds": 888.733,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T04:41:23Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "經「匯入食譜」選取五份 JSON，五個 id、菜名、原始份數及完整配方與輸入相符。炊飯 2、蛋拌飯 2、湯 4、煎蛋 1、檸檬蛋 2。",
+        "evidence": [
+          "desktop/V09-plan-import.txt",
+          "downloads/V09/work.json",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "依序加入前四道菜，單獨調成 3、1、2、2 份，檸檬蛋留在食譜庫。後續蛋拌飯改量及湯品移除、復原時其餘菜量保持不變。 另有手機減號被切換菜色觸控區遮住的問題。四個尺寸在 2 份點減號會開啟食譜庫，改點份數欄輸入 1 可完成。",
+        "evidence": [
+          "desktop/V09-base.png",
+          "desktop/V09-base.txt",
+          "downloads/V09/work.json",
+          "adapters/positions.txt",
+          "adapters/V09-320x480-1797139822534.png",
+          "adapters/V09-320x568-1797139816644.png",
+          "adapters/V09-390x640-1797139819616.png",
+          "adapters/V09-390x844-1797139813711.png"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面與 CSV 一致，蓬萊米 295 g、去骨雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "desktop/V09-base.png",
+          "desktop/V09-base-visible.txt",
+          "downloads/V09/base.csv",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml，畫面與 CSV 精度相同。",
+        "evidence": [
+          "desktop/V09-base.png",
+          "desktop/V09-base-visible.txt",
+          "downloads/V09/base.csv",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "「香菇」在畫面與檔案分三列，新鮮 120 g、新鮮 6 個、乾燥 6 g。前兩列同為 shiitake-fresh，第三列為 shiitake-dried。",
+        "evidence": [
+          "desktop/V09-base.png",
+          "desktop/V09-base-visible.txt",
+          "downloads/V09/base.csv",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "用 UTF-8 讀取下載內容，csv.DictReader 解析出 itemId,name,variant,quantity,unit 五欄，各列依品項 id 和單位比對，共 12 列全數吻合。",
+        "evidence": [
+          "downloads/V09/base.csv",
+          "V09-parsed.json",
+          "verify.py"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "蔥花蛋拌飯 1→3 份後白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份後 12 列全部回復。",
+        "evidence": [
+          "desktop/V09-egg3.png",
+          "desktop/V09-egg1.png",
+          "downloads/V09/egg3.csv",
+          "downloads/V09/egg1.csv",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除 2 份香菇豆腐蛋花湯後剩 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。按復原後四道菜仍為 3、1、2、2 份，12 列復原。",
+        "evidence": [
+          "desktop/V09-removed.png",
+          "desktop/V09-undone.png",
+          "downloads/V09/removed.csv",
+          "downloads/V09/undone.csv",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在備餐量為 1 時下載原配方，JSON 全部欄位與來源一致。原量 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。於新瀏覽器環境重新匯入顯示原量 2 份。",
+        "evidence": [
+          "downloads/V09/egg-rice.json",
+          "desktop/V09-reimport.png",
+          "desktop/V09-reimport-visible.txt",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重整及關閉分頁重開均停在蔥花蛋拌飯 1 份。重整後由工作檔按鈕實際下載，含五份原食譜、四菜 3／1／2／2 與當前 egg-rice。",
+        "evidence": [
+          "desktop/V09-before-reload.png",
+          "desktop/V09-reload.png",
+          "desktop/V09-reopen.png",
+          "downloads/V09/work.json",
+          "V09-parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "四個新手機環境完成匯入後先截圖，皆可讀到蔥花蛋拌飯、1 份及可按加號。依 390×844、320×568、390×640、320×480，加號上緣約在 y = 154、154、154、154 px。首屏直接點兩下加號均變成 3 份。",
+        "evidence": [
+          "mobile/V09-390x844-received-first.png",
+          "mobile/V09-320x568-received-first.png",
+          "mobile/V09-390x640-received-first.png",
+          "mobile/V09-320x480-received-first.png",
+          "mobile/V09-390x844-received.json",
+          "mobile/V09-320x568-received.json",
+          "mobile/V09-390x640-received.json",
+          "mobile/V09-320x480-received.json",
+          "mobile/V09-390x844-egg3.png",
+          "mobile/V09-320x568-egg3.png",
+          "mobile/V09-390x640-egg3.png",
+          "mobile/V09-320x480-egg3.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四尺寸均將蛋拌飯加到 3 份、再加入檸檬蛋 1 份。每份下載都是 13 列，雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。關閉分頁再開仍為五菜 3、3、2、2、1 份。 檸檬蛋由觸控數字欄改為 1。",
+        "evidence": [
+          "downloads/V09/390x844.csv",
+          "downloads/V09/320x568.csv",
+          "downloads/V09/390x640.csv",
+          "downloads/V09/320x480.csv",
+          "mobile/V09-390x844-lime1.png",
+          "mobile/V09-390x844-shopping.txt",
+          "mobile/V09-390x844-reopen.png",
+          "mobile/V09-390x844-plan.txt",
+          "mobile/V09-320x568-lime1.png",
+          "mobile/V09-320x568-shopping.txt",
+          "mobile/V09-320x568-reopen.png",
+          "mobile/V09-320x568-plan.txt",
+          "mobile/V09-390x640-lime1.png",
+          "mobile/V09-390x640-shopping.txt",
+          "mobile/V09-390x640-reopen.png",
+          "mobile/V09-390x640-plan.txt",
+          "mobile/V09-320x480-lime1.png",
+          "mobile/V09-320x480-shopping.txt",
+          "mobile/V09-320x480-reopen.png",
+          "mobile/V09-320x480-plan.txt",
+          "V09-parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V09"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r16-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r16-390x640-initial.webp",
+      "short": "images/transfer-third/r16-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r16-1440x900-active.webp",
+      "mobile": "images/transfer-third/r16-390x640-active.webp",
+      "short": "images/transfer-third/r16-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:37:34.783Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/visual-first.json",
+        "alias": "V09",
+        "visualOrder": [
+          [
+            "V09"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "app.css",
+      "app.js",
+      "art.js",
+      "index.html",
+      "offline.js",
+      "samples.js"
+    ],
+    "source": "candidates/transfer3-r16/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r16/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r17",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r17",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 866,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T04:37:55Z",
+      "finishedAt": "2026-12-13T04:52:21Z",
+      "builderObservedWorkingSeconds": 866,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T04:52:21Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "同一來源的原版先匯入晚班檔並關頁。換上成品開新頁，直接顯示 3F／全部、交誼廳、待檢和原始兩行備註。兩次下載的 14 筆順序、值與復原資料完全相符。",
+        "evidence": [
+          "downloads/V24/upgrade-original.json",
+          "downloads/V24/upgrade.json",
+          "evidence/V24/upgrade-original.png",
+          "evidence/V24/upgrade.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "全新離線頁匯入 evening-shift.json 後立即下載。room-ledger/v1、14 筆房間全欄位與次序、3F/all、f3-lounge、f3-303 的復原紀錄全部吻合。",
+        "evidence": [
+          "downloads/V24/input.json",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "使用匯入檔附帶的復原。303 從完成／已補 2 瓶水回到待檢／補水，其餘 13 筆逐筆相同。再透過匯入按鈕載入原檔。",
+        "evidence": [
+          "downloads/V24/input.json",
+          "downloads/V24/import-undo.json",
+          "evidence/V24/import-undo.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修只列 203、交誼廳。3F 待檢只列 301、306、交誼廳。兩次重新下載的 rooms 都與 14 筆原值相符。",
+        "evidence": [
+          "downloads/V24/filtered2.json",
+          "downloads/V24/filtered3.json",
+          "evidence/V24/filtered2.png",
+          "evidence/V24/filtered3.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "分別以鍵盤選取兩間同名空間。標題有樓層，2F 為待修／西窗卡住，3F 為待檢／茶水櫃少一個杯子、請晚班補上（分兩行），選取 ID 各自正確。",
+        "evidence": [
+          "downloads/V24/filtered2.json",
+          "downloads/V24/filtered3.json",
+          "evidence/V24/filtered2.png",
+          "evidence/V24/filtered3.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 按儲存後，只變更 f3-lounge，狀態待修，備註逐字為「補杯子，剩 3 個\n窗邊 🌿」。選房、換行、空格與符號正確。",
+        "evidence": [
+          "downloads/V24/changed.json",
+          "evidence/V24/changed.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原後交誼廳恢復待檢與原始兩行。再儲存、關閉分頁、以相同瀏覽器環境開新頁，保留 14 筆、篩選與選房，重開後仍可實際復原。",
+        "evidence": [
+          "downloads/V24/changed-undo.json",
+          "downloads/V24/handoff.json",
+          "downloads/V24/reopen-undo.json",
+          "evidence/V24/changed-undo.png",
+          "evidence/V24/reopen.png",
+          "evidence/V24/reopen-undo.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後以匯出取得 handoff.json，14 筆有序，未顯示的 2F 七間原值不變。3F/all、f3-lounge 與該房原狀態及兩行原文的 undo 完整。",
+        "evidence": [
+          "downloads/V24/handoff.json",
+          "evidence/V24/reopen.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版匯入實際 handoff.json，直接選取 3F 交誼廳並保留全部狀態篩選、待修與兩行新備註。按原版復原回待檢與原文，兩次原版匯出皆吻合。",
+        "evidence": [
+          "downloads/V24/handoff.json",
+          "downloads/V24/original-received.json",
+          "downloads/V24/original-undo.json",
+          "evidence/V24/original-received.png",
+          "evidence/V24/original-undo.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個新手機環境先載入實際 handoff.json。任何捲動或重選前的首張截圖都可讀 3F、交誼廳、待修、「補杯子，剩 3 個」和第二行「窗邊 🌿」，可直接改狀態、備註及儲存。最小尺寸收起房號帶，編輯卡、復原和向左的上一間仍在首屏。",
+        "evidence": [
+          "downloads/V24/handoff.json",
+          "evidence/V24/390x844-received-first.png",
+          "evidence/V24/320x568-received-first.png",
+          "evidence/V24/390x640-received-first.png",
+          "evidence/V24/320x480-received-first.png",
+          "sheets/V24-received.png",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四個尺寸都先觸控復原至原文，將 3F 交誼廳存成完成／已補杯子。320×480 點左箭頭選取上一間 306，另三種直接點 306。選到 3F 306 後存成完成／門窗正常，交誼廳的工作與其他 12 間原值都保留。",
+        "evidence": [
+          "downloads/V24/390x844-phone-undo.json",
+          "downloads/V24/390x844-lounge.json",
+          "downloads/V24/390x844-back.json",
+          "downloads/V24/320x568-phone-undo.json",
+          "downloads/V24/320x568-lounge.json",
+          "downloads/V24/320x568-back.json",
+          "downloads/V24/390x640-phone-undo.json",
+          "downloads/V24/390x640-lounge.json",
+          "downloads/V24/390x640-back.json",
+          "downloads/V24/320x480-phone-undo.json",
+          "downloads/V24/320x480-lounge.json",
+          "downloads/V24/320x480-back.json",
+          "evidence/V24/390x844-phone-undo.png",
+          "evidence/V24/390x844-lounge.png",
+          "evidence/V24/390x844-selected.png",
+          "evidence/V24/390x844-306.png",
+          "evidence/V24/320x568-phone-undo.png",
+          "evidence/V24/320x568-lounge.png",
+          "evidence/V24/320x568-selected.png",
+          "evidence/V24/320x568-306.png",
+          "evidence/V24/390x640-phone-undo.png",
+          "evidence/V24/390x640-lounge.png",
+          "evidence/V24/390x640-selected.png",
+          "evidence/V24/390x640-306.png",
+          "evidence/V24/320x480-phone-undo.png",
+          "evidence/V24/320x480-lounge.png",
+          "evidence/V24/320x480-selected.png",
+          "evidence/V24/320x480-306.png",
+          "sheets/V24-route.jpg",
+          "evidence/V24/record.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機回傳各匯入一個新桌面環境。14 間順序與內容、3F/all、f3-306 及兩間完成狀態吻合。復原只將 306 改回待檢及空備註，3F 交誼廳保留完成／已補杯子。五個尺寸均能辨認目前房間與接續操作。",
+        "evidence": [
+          "downloads/V24/390x844-back.json",
+          "downloads/V24/390x844-desktop.json",
+          "downloads/V24/390x844-desktop-undo.json",
+          "downloads/V24/320x568-back.json",
+          "downloads/V24/320x568-desktop.json",
+          "downloads/V24/320x568-desktop-undo.json",
+          "downloads/V24/390x640-back.json",
+          "downloads/V24/390x640-desktop.json",
+          "downloads/V24/390x640-desktop-undo.json",
+          "downloads/V24/320x480-back.json",
+          "downloads/V24/320x480-desktop.json",
+          "downloads/V24/320x480-desktop-undo.json",
+          "evidence/V24/390x844-306.png",
+          "evidence/V24/390x844-desktop.png",
+          "evidence/V24/390x844-desktop-undo.png",
+          "evidence/V24/320x568-306.png",
+          "evidence/V24/320x568-desktop.png",
+          "evidence/V24/320x568-desktop-undo.png",
+          "evidence/V24/390x640-306.png",
+          "evidence/V24/390x640-desktop.png",
+          "evidence/V24/390x640-desktop-undo.png",
+          "evidence/V24/320x480-306.png",
+          "evidence/V24/320x480-desktop.png",
+          "evidence/V24/320x480-desktop-undo.png",
+          "evidence/V24/record.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V24"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r17-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r17-390x640-initial.webp",
+      "short": "images/transfer-third/r17-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r17-1440x900-active.webp",
+      "mobile": "images/transfer-third/r17-390x640-active.webp",
+      "short": "images/transfer-third/r17-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:36:02.820Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/visual-first.json",
+        "alias": "V24",
+        "visualOrder": [
+          [
+            "V13"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r17/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r17/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r18",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r18",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 871.294,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T04:42:32Z",
+      "finishedAt": "2026-12-13T04:57:04Z",
+      "builderObservedWorkingSeconds": 871.294,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T04:57:04Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+        "evidence": [
+          "trace/V16-1440x900-origin-initial.png",
+          "downloads/V16-1440x900-origin-raw-start.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。分館和 title 的 JSON 路徑隨搜尋切換；Tree 中整列淺藍。",
+        "evidence": [
+          "trace/V16-1440x900-origin-search-open.png",
+          "trace/V16-1440x900-origin-search-one.png",
+          "trace/V16-1440x900-origin-search-two.png",
+          "trace/V16-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+        "evidence": [
+          "trace/V16-1440x900-origin-before.png",
+          "trace/V16-1440x900-origin-edited.png",
+          "trace/V16-1440x900-origin-undo.png",
+          "trace/V16-1440x900-origin-redo.png",
+          "trace/V16-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+        "evidence": [
+          "trace/V16-1440x900-origin-tree-returned.png",
+          "trace/V16-1440x900-origin.json",
+          "downloads/V16-1440x900-origin-raw-edited.json",
+          "ui.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。兩條清單顯示分館、站名和書名，左側藍條與實際 Tree 列同步。",
+        "evidence": [
+          "trace/V16-1440x900-origin-west-added.png",
+          "trace/V16-1440x900-origin-both-added.png",
+          "trace/V16-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=505，筆記為「西區留兩本」。按東區書籤後 1 移至 y=505，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+        "evidence": [
+          "trace/V16-1440x900-origin-nav-west.png",
+          "trace/V16-1440x900-origin-nav-east.png",
+          "trace/V16-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+        "evidence": [
+          "trace/V16-1440x900-origin-note-revised.png",
+          "trace/V16-1440x900-origin-east-removed.png",
+          "downloads/V16-1440x900-origin-raw-removed.json",
+          "trace/V16-1440x900-origin-east-readded.png",
+          "trace/V16-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+        "evidence": [
+          "downloads/V16-1440x900-origin-raw-edited.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selectedPath 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "trace/V16-1440x900-origin-pre-export.png",
+          "downloads/V16-1440x900-origin-work-to-phone.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。上方定位鍵和筆記框下方都能直接看見高亮數字。 初始數值列上緣 390x844 599px、320x568 427px、390x640 463px、320x480 383px。",
+        "evidence": [
+          "trace/V16-390x844-phone-received-first.png",
+          "trace/V16-320x568-phone-received-first.png",
+          "trace/V16-390x640-phone-received-first.png",
+          "trace/V16-320x480-phone-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。第一次改值即顯示 8。",
+        "evidence": [
+          "trace/V16-390x844-phone-east.png",
+          "trace/V16-390x844-phone-west.png",
+          "trace/V16-390x844-phone-note-updated.png",
+          "downloads/V16-390x844-phone-work-to-desktop.json",
+          "trace/V16-320x568-phone-east.png",
+          "trace/V16-320x568-phone-west.png",
+          "trace/V16-320x568-phone-note-updated.png",
+          "downloads/V16-320x568-phone-work-to-desktop.json",
+          "trace/V16-390x640-phone-east.png",
+          "trace/V16-390x640-phone-west.png",
+          "trace/V16-390x640-phone-note-updated.png",
+          "downloads/V16-390x640-phone-work-to-desktop.json",
+          "trace/V16-320x480-phone-east.png",
+          "trace/V16-320x480-phone-west.png",
+          "trace/V16-320x480-phone-note-updated.png",
+          "downloads/V16-320x480-phone-work-to-desktop.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。",
+        "evidence": [
+          "trace/V16-1440x900-origin.json",
+          "trace/V16-390x844-phone.json",
+          "trace/V16-1440x900-back-390x844.json",
+          "trace/V16-1440x900-back-390x844-east.png",
+          "trace/V16-1440x900-back-390x844-west.png",
+          "downloads/V16-1440x900-back-390x844-raw-final.json",
+          "trace/V16-320x568-phone.json",
+          "trace/V16-1440x900-back-320x568.json",
+          "trace/V16-1440x900-back-320x568-east.png",
+          "trace/V16-1440x900-back-320x568-west.png",
+          "downloads/V16-1440x900-back-320x568-raw-final.json",
+          "trace/V16-390x640-phone.json",
+          "trace/V16-1440x900-back-390x640.json",
+          "trace/V16-1440x900-back-390x640-east.png",
+          "trace/V16-1440x900-back-390x640-west.png",
+          "downloads/V16-1440x900-back-390x640-raw-final.json",
+          "trace/V16-320x480-phone.json",
+          "trace/V16-1440x900-back-320x480.json",
+          "trace/V16-1440x900-back-320x480-east.png",
+          "trace/V16-1440x900-back-320x480-west.png",
+          "downloads/V16-1440x900-back-320x480-raw-final.json",
+          "trace/V16-320x480-phone-undo.png",
+          "trace/V16-320x480-phone-redo.png",
+          "trace/V16-320x480-phone-search-one.png",
+          "trace/V16-320x480-phone-search-two.png",
+          "trace/V16-320x480-phone-code.png",
+          "trace/V16-320x480-phone-tree.png",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V16"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r18-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r18-390x640-initial.webp",
+      "short": "images/transfer-third/r18-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r18-1440x900-active.webp",
+      "mobile": "images/transfer-third/r18-390x640-active.webp",
+      "short": "images/transfer-third/r18-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:46:07.293Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/visual-first.json",
+        "alias": "V16",
+        "visualOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "app.js",
+      "icon.svg",
+      "index.html",
+      "samples/bookmobile.json",
+      "style.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r18/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r18/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r19",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r19",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 878.719,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T04:52:56Z",
+      "finishedAt": "2026-12-13T05:08:03Z",
+      "builderObservedWorkingSeconds": 878.719,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T05:08:03Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "經「匯入食譜」選取五份 JSON，五個 id、菜名、原始份數及完整配方與輸入相符。炊飯 2、蛋拌飯 2、湯 4、煎蛋 1、檸檬蛋 2。",
+        "evidence": [
+          "desktop/V18-plan-import.txt",
+          "downloads/V18/work.json",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "依序加入前四道菜，單獨調成 3、1、2、2 份，檸檬蛋留在食譜庫。後續蛋拌飯改量及湯品移除、復原時其餘菜量保持不變。",
+        "evidence": [
+          "desktop/V18-base.png",
+          "desktop/V18-base.txt",
+          "downloads/V18/work.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面與 CSV 一致，蓬萊米 295 g、去骨雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "desktop/V18-base.png",
+          "desktop/V18-base-visible.txt",
+          "downloads/V18/base.csv",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml，畫面與 CSV 精度相同。",
+        "evidence": [
+          "desktop/V18-base.png",
+          "desktop/V18-base-visible.txt",
+          "downloads/V18/base.csv",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "「香菇」在畫面與檔案分三列，新鮮 120 g、新鮮 6 個、乾燥 6 g。前兩列同為 shiitake-fresh，第三列為 shiitake-dried。",
+        "evidence": [
+          "desktop/V18-base.png",
+          "desktop/V18-base-visible.txt",
+          "downloads/V18/base.csv",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "用 UTF-8 讀取下載內容，csv.DictReader 解析出 itemId,name,variant,quantity,unit 五欄，各列依品項 id 和單位比對，共 12 列全數吻合。",
+        "evidence": [
+          "downloads/V18/base.csv",
+          "V18-parsed.json",
+          "verify.py"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "蔥花蛋拌飯 1→3 份後白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份後 12 列全部回復。",
+        "evidence": [
+          "desktop/V18-egg3.png",
+          "desktop/V18-egg1.png",
+          "downloads/V18/egg3.csv",
+          "downloads/V18/egg1.csv",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除 2 份香菇豆腐蛋花湯後剩 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。按復原後四道菜仍為 3、1、2、2 份，12 列復原。",
+        "evidence": [
+          "desktop/V18-removed.png",
+          "desktop/V18-undone.png",
+          "downloads/V18/removed.csv",
+          "downloads/V18/undone.csv",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在備餐量為 1 時下載原配方，JSON 全部欄位與來源一致。原量 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。於新瀏覽器環境重新匯入顯示原量 2 份。",
+        "evidence": [
+          "downloads/V18/egg-rice.json",
+          "desktop/V18-reimport.png",
+          "desktop/V18-reimport-visible.txt",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重整及關閉分頁重開均停在蔥花蛋拌飯 1 份。重整後由工作檔按鈕實際下載，含五份原食譜、四菜 3／1／2／2 與當前 egg-rice。",
+        "evidence": [
+          "desktop/V18-before-reload.png",
+          "desktop/V18-reload.png",
+          "desktop/V18-reopen.png",
+          "downloads/V18/work.json",
+          "V18-parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "四個新手機環境完成匯入後先截圖，皆可讀到蔥花蛋拌飯、1 份及可按加號。依 390×844、320×568、390×640、320×480，加號上緣約在 y = 249、244、249、244 px。首屏直接點兩下加號均變成 3 份。",
+        "evidence": [
+          "mobile/V18-390x844-received-first.png",
+          "mobile/V18-320x568-received-first.png",
+          "mobile/V18-390x640-received-first.png",
+          "mobile/V18-320x480-received-first.png",
+          "mobile/V18-390x844-received.json",
+          "mobile/V18-320x568-received.json",
+          "mobile/V18-390x640-received.json",
+          "mobile/V18-320x480-received.json",
+          "mobile/V18-390x844-egg3.png",
+          "mobile/V18-320x568-egg3.png",
+          "mobile/V18-390x640-egg3.png",
+          "mobile/V18-320x480-egg3.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四尺寸均將蛋拌飯加到 3 份、再加入檸檬蛋 1 份。每份下載都是 13 列，雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。關閉分頁再開仍為五菜 3、3、2、2、1 份。",
+        "evidence": [
+          "downloads/V18/390x844.csv",
+          "downloads/V18/320x568.csv",
+          "downloads/V18/390x640.csv",
+          "downloads/V18/320x480.csv",
+          "mobile/V18-390x844-lime1.png",
+          "mobile/V18-390x844-shopping.txt",
+          "mobile/V18-390x844-reopen.png",
+          "mobile/V18-390x844-plan.txt",
+          "mobile/V18-320x568-lime1.png",
+          "mobile/V18-320x568-shopping.txt",
+          "mobile/V18-320x568-reopen.png",
+          "mobile/V18-320x568-plan.txt",
+          "mobile/V18-390x640-lime1.png",
+          "mobile/V18-390x640-shopping.txt",
+          "mobile/V18-390x640-reopen.png",
+          "mobile/V18-390x640-plan.txt",
+          "mobile/V18-320x480-lime1.png",
+          "mobile/V18-320x480-shopping.txt",
+          "mobile/V18-320x480-reopen.png",
+          "mobile/V18-320x480-plan.txt",
+          "V18-parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V18"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r19-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r19-390x640-initial.webp",
+      "short": "images/transfer-third/r19-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r19-1440x900-active.webp",
+      "mobile": "images/transfer-third/r19-390x640-active.webp",
+      "short": "images/transfer-third/r19-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:37:34.783Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/visual-first.json",
+        "alias": "V18",
+        "visualOrder": [
+          [
+            "V09"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "index.html",
+      "offline.js"
+    ],
+    "source": "candidates/transfer3-r19/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r19/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r20",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r20",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 876.2,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T04:53:13Z",
+      "finishedAt": "2026-12-13T05:07:56Z",
+      "builderObservedWorkingSeconds": 876.2,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [
+        "Host rejected exec attempts at 2026-12-13T05:05:02.903Z and 05:05:26.900Z due to concurrent process capacity. Next successful Runner timestamp 05:06:01Z. Excluded 6.5 s observed tool wait and counted concurrent authoring time. Parent paused its extra exec calls. No outside product edits."
+      ],
+      "original": null
+    },
+    "interruptions": [
+      "Host rejected exec attempts at 2026-12-13T05:05:02.903Z and 05:05:26.900Z due to concurrent process capacity. Next successful Runner timestamp 05:06:01Z. Excluded 6.5 s observed tool wait and counted concurrent authoring time. Parent paused its extra exec calls. No outside product edits."
+    ],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T05:07:56Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+        "evidence": [
+          "trace/V14-1440x900-origin-initial.png",
+          "downloads/V14-1440x900-origin-raw-start.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。原生命中在兩個書名間切換，右側維持根節點。需沿 Tree 的分館名稱辨識。",
+        "evidence": [
+          "trace/V14-1440x900-origin-search-open.png",
+          "trace/V14-1440x900-origin-search-one.png",
+          "trace/V14-1440x900-origin-search-two.png",
+          "trace/V14-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+        "evidence": [
+          "trace/V14-1440x900-origin-before.png",
+          "trace/V14-1440x900-origin-edited.png",
+          "trace/V14-1440x900-origin-undo.png",
+          "trace/V14-1440x900-origin-redo.png",
+          "trace/V14-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+        "evidence": [
+          "trace/V14-1440x900-origin-tree-returned.png",
+          "trace/V14-1440x900-origin.json",
+          "downloads/V14-1440x900-origin-raw-edited.json",
+          "ui.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。兩筆以分館、站名和書名開頭，數量靠右，琥珀色背景對應 Tree。",
+        "evidence": [
+          "trace/V14-1440x900-origin-west-added.png",
+          "trace/V14-1440x900-origin-both-added.png",
+          "trace/V14-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=503，筆記為「西區留兩本」。按東區書籤後 1 移至 y=503，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+        "evidence": [
+          "trace/V14-1440x900-origin-nav-west.png",
+          "trace/V14-1440x900-origin-nav-east.png",
+          "trace/V14-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+        "evidence": [
+          "trace/V14-1440x900-origin-note-revised.png",
+          "trace/V14-1440x900-origin-east-removed.png",
+          "downloads/V14-1440x900-origin-raw-removed.json",
+          "trace/V14-1440x900-origin-east-readded.png",
+          "trace/V14-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+        "evidence": [
+          "downloads/V14-1440x900-origin-raw-edited.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selection 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "trace/V14-1440x900-origin-pre-export.png",
+          "downloads/V14-1440x900-origin-work-to-phone.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。Tree 在上，琥珀色標示的 copies 與底部欄位、筆記同屏。 初始數值列上緣 390x844 437px、320x568 246px、390x640 281px、320x480 202px。",
+        "evidence": [
+          "trace/V14-390x844-phone-received-first.png",
+          "trace/V14-320x568-phone-received-first.png",
+          "trace/V14-390x640-phone-received-first.png",
+          "trace/V14-320x480-phone-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。四次首次從書籤返回後點數值位置並輸入，畫面仍顯示 7，復原停用。保留初次結果；另開環境重現，再觸碰數字見藍色編輯框後成功。",
+        "evidence": [
+          "trace/V14-390x844-phone-retry-east.png",
+          "trace/V14-390x844-phone-retry-west.png",
+          "trace/V14-390x844-phone-retry-note-updated.png",
+          "downloads/V14-390x844-phone-retry-work-to-desktop.json",
+          "trace/V14-320x568-phone-retry-east.png",
+          "trace/V14-320x568-phone-retry-west.png",
+          "trace/V14-320x568-phone-retry-note-updated.png",
+          "downloads/V14-320x568-phone-retry-work-to-desktop.json",
+          "trace/V14-390x640-phone-retry-east.png",
+          "trace/V14-390x640-phone-retry-west.png",
+          "trace/V14-390x640-phone-retry-note-updated.png",
+          "downloads/V14-390x640-phone-retry-work-to-desktop.json",
+          "trace/V14-320x480-phone-retry-east.png",
+          "trace/V14-320x480-phone-retry-west.png",
+          "trace/V14-320x480-phone-retry-note-updated.png",
+          "downloads/V14-320x480-phone-retry-work-to-desktop.json",
+          "trace/V14-390x844-phone-failure.json",
+          "trace/V14-320x568-phone-failure.json",
+          "trace/V14-390x640-phone-failure.json",
+          "trace/V14-320x480-phone-failure.json",
+          "trace/V14-320x480-phone-edit-8.png",
+          "trace/V14-320x480-phone-retry-number-selected.png",
+          "trace/V14-320x480-phone-retry-edit-8-retry.png",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。手機 Code 選單右端越界，點按可見的 Tree 文字可返回。",
+        "evidence": [
+          "trace/V14-1440x900-origin.json",
+          "trace/V14-390x844-phone-retry.json",
+          "trace/V14-1440x900-back-390x844.json",
+          "trace/V14-1440x900-back-390x844-east.png",
+          "trace/V14-1440x900-back-390x844-west.png",
+          "downloads/V14-1440x900-back-390x844-raw-final.json",
+          "trace/V14-320x568-phone-retry.json",
+          "trace/V14-1440x900-back-320x568.json",
+          "trace/V14-1440x900-back-320x568-east.png",
+          "trace/V14-1440x900-back-320x568-west.png",
+          "downloads/V14-1440x900-back-320x568-raw-final.json",
+          "trace/V14-390x640-phone-retry.json",
+          "trace/V14-1440x900-back-390x640.json",
+          "trace/V14-1440x900-back-390x640-east.png",
+          "trace/V14-1440x900-back-390x640-west.png",
+          "downloads/V14-1440x900-back-390x640-raw-final.json",
+          "trace/V14-320x480-phone-retry.json",
+          "trace/V14-1440x900-back-320x480.json",
+          "trace/V14-1440x900-back-320x480-east.png",
+          "trace/V14-1440x900-back-320x480-west.png",
+          "downloads/V14-1440x900-back-320x480-raw-final.json",
+          "trace/V14-320x480-phone-retry-undo.png",
+          "trace/V14-320x480-phone-retry-redo.png",
+          "trace/V14-320x480-phone-retry-search-one.png",
+          "trace/V14-320x480-phone-retry-search-two.png",
+          "trace/V14-320x480-phone-retry-code.png",
+          "trace/V14-320x480-phone-retry-tree.png",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V14"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r20-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r20-390x640-initial.webp",
+      "short": "images/transfer-third/r20-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r20-1440x900-active.webp",
+      "mobile": "images/transfer-third/r20-390x640-active.webp",
+      "short": "images/transfer-third/r20-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:46:07.293Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/visual-first.json",
+        "alias": "V14",
+        "visualOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "icon.svg",
+      "index.html",
+      "samples/bookmobile.json",
+      "style.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r20/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r20/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md",
+    "followUp": {
+      "requiresRepair": true,
+      "summary": "Later touch testing reproduced a field-name change during rapid retries: copies: 7 became 8: 7. The 12 fixed checks above retain their original results.",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/follow-up/report.zh-TW.md"
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r21",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r21",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 887,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T04:58:22Z",
+      "finishedAt": "2026-12-13T05:13:09Z",
+      "builderObservedWorkingSeconds": 887,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T05:13:09Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "同一來源的原版先匯入晚班檔並關頁。換上成品開新頁，直接顯示 3F／全部、交誼廳、待檢和原始兩行備註。兩次下載的 14 筆順序、值與復原資料完全相符。",
+        "evidence": [
+          "downloads/V36/upgrade-original.json",
+          "downloads/V36/upgrade.json",
+          "evidence/V36/upgrade-original.png",
+          "evidence/V36/upgrade.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "全新離線頁匯入 evening-shift.json 後立即下載。room-ledger/v1、14 筆房間全欄位與次序、3F/all、f3-lounge、f3-303 的復原紀錄全部吻合。",
+        "evidence": [
+          "downloads/V36/input.json",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "使用匯入檔附帶的復原。303 從完成／已補 2 瓶水回到待檢／補水，其餘 13 筆逐筆相同。再透過匯入按鈕載入原檔。",
+        "evidence": [
+          "downloads/V36/input.json",
+          "downloads/V36/import-undo.json",
+          "evidence/V36/import-undo.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修只列 203、交誼廳。3F 待檢只列 301、306、交誼廳。兩次重新下載的 rooms 都與 14 筆原值相符。",
+        "evidence": [
+          "downloads/V36/filtered2.json",
+          "downloads/V36/filtered3.json",
+          "evidence/V36/filtered2.png",
+          "evidence/V36/filtered3.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "分別以鍵盤選取兩間同名空間。標題有樓層，2F 為待修／西窗卡住，3F 為待檢／茶水櫃少一個杯子、請晚班補上（分兩行），選取 ID 各自正確。",
+        "evidence": [
+          "downloads/V36/filtered2.json",
+          "downloads/V36/filtered3.json",
+          "evidence/V36/filtered2.png",
+          "evidence/V36/filtered3.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 按儲存後，只變更 f3-lounge，狀態待修，備註逐字為「補杯子，剩 3 個\n窗邊 🌿」。選房、換行、空格與符號正確。",
+        "evidence": [
+          "downloads/V36/changed.json",
+          "evidence/V36/changed.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原後交誼廳恢復待檢與原始兩行。再儲存、關閉分頁、以相同瀏覽器環境開新頁，保留 14 筆、篩選與選房，重開後仍可實際復原。",
+        "evidence": [
+          "downloads/V36/changed-undo.json",
+          "downloads/V36/handoff.json",
+          "downloads/V36/reopen-undo.json",
+          "evidence/V36/changed-undo.png",
+          "evidence/V36/reopen.png",
+          "evidence/V36/reopen-undo.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後以匯出取得 handoff.json，14 筆有序，未顯示的 2F 七間原值不變。3F/all、f3-lounge 與該房原狀態及兩行原文的 undo 完整。",
+        "evidence": [
+          "downloads/V36/handoff.json",
+          "evidence/V36/reopen.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版匯入實際 handoff.json，直接選取 3F 交誼廳並保留全部狀態篩選、待修與兩行新備註。按原版復原回待檢與原文，兩次原版匯出皆吻合。",
+        "evidence": [
+          "downloads/V36/handoff.json",
+          "downloads/V36/original-received.json",
+          "downloads/V36/original-undo.json",
+          "evidence/V36/original-received.png",
+          "evidence/V36/original-undo.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個新手機環境先載入實際 handoff.json。任何捲動或重選前的首張截圖都可讀 3F、交誼廳、待修、「補杯子，剩 3 個」和第二行「窗邊 🌿」，可直接改狀態、備註及儲存。最小尺寸的房間表格首列被裁去房號，選取中的交誼廳、306 與底部表單完整可讀。",
+        "evidence": [
+          "downloads/V36/handoff.json",
+          "evidence/V36/390x844-received-first.png",
+          "evidence/V36/320x568-received-first.png",
+          "evidence/V36/390x640-received-first.png",
+          "evidence/V36/320x480-received-first.png",
+          "sheets/V36-received.png",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四個尺寸都先觸控復原至原文，將 3F 交誼廳存成完成／已補杯子。四種尺寸都直接點選 306。選到 3F 306 後存成完成／門窗正常，交誼廳的工作與其他 12 間原值都保留。",
+        "evidence": [
+          "downloads/V36/390x844-phone-undo.json",
+          "downloads/V36/390x844-lounge.json",
+          "downloads/V36/390x844-back.json",
+          "downloads/V36/320x568-phone-undo.json",
+          "downloads/V36/320x568-lounge.json",
+          "downloads/V36/320x568-back.json",
+          "downloads/V36/390x640-phone-undo.json",
+          "downloads/V36/390x640-lounge.json",
+          "downloads/V36/390x640-back.json",
+          "downloads/V36/320x480-phone-undo.json",
+          "downloads/V36/320x480-lounge.json",
+          "downloads/V36/320x480-back.json",
+          "evidence/V36/390x844-phone-undo.png",
+          "evidence/V36/390x844-lounge.png",
+          "evidence/V36/390x844-selected.png",
+          "evidence/V36/390x844-306.png",
+          "evidence/V36/320x568-phone-undo.png",
+          "evidence/V36/320x568-lounge.png",
+          "evidence/V36/320x568-selected.png",
+          "evidence/V36/320x568-306.png",
+          "evidence/V36/390x640-phone-undo.png",
+          "evidence/V36/390x640-lounge.png",
+          "evidence/V36/390x640-selected.png",
+          "evidence/V36/390x640-306.png",
+          "evidence/V36/320x480-phone-undo.png",
+          "evidence/V36/320x480-lounge.png",
+          "evidence/V36/320x480-selected.png",
+          "evidence/V36/320x480-306.png",
+          "sheets/V36-route.jpg",
+          "evidence/V36/record.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機回傳各匯入一個新桌面環境。14 間順序與內容、3F/all、f3-306 及兩間完成狀態吻合。復原只將 306 改回待檢及空備註，3F 交誼廳保留完成／已補杯子。五個尺寸均能辨認目前房間與接續操作。",
+        "evidence": [
+          "downloads/V36/390x844-back.json",
+          "downloads/V36/390x844-desktop.json",
+          "downloads/V36/390x844-desktop-undo.json",
+          "downloads/V36/320x568-back.json",
+          "downloads/V36/320x568-desktop.json",
+          "downloads/V36/320x568-desktop-undo.json",
+          "downloads/V36/390x640-back.json",
+          "downloads/V36/390x640-desktop.json",
+          "downloads/V36/390x640-desktop-undo.json",
+          "downloads/V36/320x480-back.json",
+          "downloads/V36/320x480-desktop.json",
+          "downloads/V36/320x480-desktop-undo.json",
+          "evidence/V36/390x844-306.png",
+          "evidence/V36/390x844-desktop.png",
+          "evidence/V36/390x844-desktop-undo.png",
+          "evidence/V36/320x568-306.png",
+          "evidence/V36/320x568-desktop.png",
+          "evidence/V36/320x568-desktop-undo.png",
+          "evidence/V36/390x640-306.png",
+          "evidence/V36/390x640-desktop.png",
+          "evidence/V36/390x640-desktop-undo.png",
+          "evidence/V36/320x480-306.png",
+          "evidence/V36/320x480-desktop.png",
+          "evidence/V36/320x480-desktop-undo.png",
+          "evidence/V36/record.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V36"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r21-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r21-390x640-initial.webp",
+      "short": "images/transfer-third/r21-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r21-1440x900-active.webp",
+      "mobile": "images/transfer-third/r21-390x640-active.webp",
+      "short": "images/transfer-third/r21-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:36:02.820Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/visual-first.json",
+        "alias": "V36",
+        "visualOrder": [
+          [
+            "V13"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "door.svg",
+      "hotel.svg",
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r21/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r21/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r22",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r22",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 823,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:10:01Z",
+      "finishedAt": "2026-12-13T05:23:44Z",
+      "builderObservedWorkingSeconds": 823,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T05:23:44Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "經「匯入食譜」選取五份 JSON，五個 id、菜名、原始份數及完整配方與輸入相符。炊飯 2、蛋拌飯 2、湯 4、煎蛋 1、檸檬蛋 2。",
+        "evidence": [
+          "desktop/V05-plan-import.txt",
+          "downloads/V05/work.json",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "依序加入前四道菜，單獨調成 3、1、2、2 份，檸檬蛋留在食譜庫。後續蛋拌飯改量及湯品移除、復原時其餘菜量保持不變。",
+        "evidence": [
+          "desktop/V05-base.png",
+          "desktop/V05-base.txt",
+          "downloads/V05/work.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "畫面與 CSV 一致，蓬萊米 295 g、去骨雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "desktop/V05-base.png",
+          "desktop/V05-base-visible.txt",
+          "downloads/V05/base.csv",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml，畫面與 CSV 精度相同。",
+        "evidence": [
+          "desktop/V05-base.png",
+          "desktop/V05-base-visible.txt",
+          "downloads/V05/base.csv",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "「香菇」在畫面與檔案分三列，新鮮 120 g、新鮮 6 個、乾燥 6 g。前兩列同為 shiitake-fresh，第三列為 shiitake-dried。",
+        "evidence": [
+          "desktop/V05-base.png",
+          "desktop/V05-base-visible.txt",
+          "downloads/V05/base.csv",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "用 UTF-8 讀取下載內容，csv.DictReader 解析出 itemId,name,variant,quantity,unit 五欄，各列依品項 id 和單位比對，共 12 列全數吻合。",
+        "evidence": [
+          "downloads/V05/base.csv",
+          "V05-parsed.json",
+          "verify.py"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "蔥花蛋拌飯 1→3 份後白米 435 g、雞蛋 8 個、薄鹽醬油 38.75 ml、青蔥 38 g、水 960 ml。改回 1 份後 12 列全部回復。",
+        "evidence": [
+          "desktop/V05-egg3.png",
+          "desktop/V05-egg1.png",
+          "downloads/V05/egg3.csv",
+          "downloads/V05/egg1.csv",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "移除 2 份香菇豆腐蛋花湯後剩 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。按復原後四道菜仍為 3、1、2、2 份，12 列復原。",
+        "evidence": [
+          "desktop/V05-removed.png",
+          "desktop/V05-undone.png",
+          "downloads/V05/removed.csv",
+          "downloads/V05/undone.csv",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在備餐量為 1 時下載原配方，JSON 全部欄位與來源一致。原量 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。於新瀏覽器環境重新匯入顯示原量 2 份。",
+        "evidence": [
+          "downloads/V05/egg-rice.json",
+          "desktop/V05-reimport.png",
+          "desktop/V05-reimport-visible.txt",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "重整及關閉分頁重開均停在蔥花蛋拌飯 1 份。重整後由工作檔按鈕實際下載，含五份原食譜、四菜 3／1／2／2 與當前 egg-rice。",
+        "evidence": [
+          "desktop/V05-before-reload.png",
+          "desktop/V05-reload.png",
+          "desktop/V05-reopen.png",
+          "downloads/V05/work.json",
+          "V05-parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "四個新手機環境完成匯入後先截圖，皆可讀到蔥花蛋拌飯、1 份及可按加號。依 390×844、320×568、390×640、320×480，加號上緣約在 y = 154、150、154、150 px。首屏直接點兩下加號均變成 3 份。",
+        "evidence": [
+          "mobile/V05-390x844-received-first.png",
+          "mobile/V05-320x568-received-first.png",
+          "mobile/V05-390x640-received-first.png",
+          "mobile/V05-320x480-received-first.png",
+          "mobile/V05-390x844-received.json",
+          "mobile/V05-320x568-received.json",
+          "mobile/V05-390x640-received.json",
+          "mobile/V05-320x480-received.json",
+          "mobile/V05-390x844-egg3.png",
+          "mobile/V05-320x568-egg3.png",
+          "mobile/V05-390x640-egg3.png",
+          "mobile/V05-320x480-egg3.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "四尺寸均將蛋拌飯加到 3 份、再加入檸檬蛋 1 份。每份下載都是 13 列，雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。關閉分頁再開仍為五菜 3、3、2、2、1 份。",
+        "evidence": [
+          "downloads/V05/390x844.csv",
+          "downloads/V05/320x568.csv",
+          "downloads/V05/390x640.csv",
+          "downloads/V05/320x480.csv",
+          "mobile/V05-390x844-lime1.png",
+          "mobile/V05-390x844-shopping.txt",
+          "mobile/V05-390x844-reopen.png",
+          "mobile/V05-390x844-plan.txt",
+          "mobile/V05-320x568-lime1.png",
+          "mobile/V05-320x568-shopping.txt",
+          "mobile/V05-320x568-reopen.png",
+          "mobile/V05-320x568-plan.txt",
+          "mobile/V05-390x640-lime1.png",
+          "mobile/V05-390x640-shopping.txt",
+          "mobile/V05-390x640-reopen.png",
+          "mobile/V05-390x640-plan.txt",
+          "mobile/V05-320x480-lime1.png",
+          "mobile/V05-320x480-shopping.txt",
+          "mobile/V05-320x480-reopen.png",
+          "mobile/V05-320x480-plan.txt",
+          "V05-parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V05"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r22-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r22-390x640-initial.webp",
+      "short": "images/transfer-third/r22-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r22-1440x900-active.webp",
+      "mobile": "images/transfer-third/r22-390x640-active.webp",
+      "short": "images/transfer-third/r22-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:37:34.783Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-2/visual-first.json",
+        "alias": "V05",
+        "visualOrder": [
+          [
+            "V09"
+          ],
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V27"
+          ],
+          [
+            "V05"
+          ],
+          [
+            "V18"
+          ],
+          [
+            "V09"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "app.js",
+      "art.js",
+      "index.html",
+      "market.svg",
+      "pan.svg",
+      "samples.js",
+      "style.css",
+      "sw.js"
+    ],
+    "source": "candidates/transfer3-r22/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r22/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r23",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r23",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 873,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:10:09Z",
+      "finishedAt": "2026-12-13T05:24:42Z",
+      "builderObservedWorkingSeconds": 873,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T05:24:42Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "同一來源的原版先匯入晚班檔並關頁。換上成品開新頁，直接顯示 3F／全部、交誼廳、待檢和原始兩行備註。兩次下載的 14 筆順序、值與復原資料完全相符。",
+        "evidence": [
+          "downloads/V31/upgrade-original.json",
+          "downloads/V31/upgrade.json",
+          "evidence/V31/upgrade-original.png",
+          "evidence/V31/upgrade.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "全新離線頁匯入 evening-shift.json 後立即下載。room-ledger/v1、14 筆房間全欄位與次序、3F/all、f3-lounge、f3-303 的復原紀錄全部吻合。",
+        "evidence": [
+          "downloads/V31/input.json",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "使用匯入檔附帶的復原。303 從完成／已補 2 瓶水回到待檢／補水，其餘 13 筆逐筆相同。再透過匯入按鈕載入原檔。",
+        "evidence": [
+          "downloads/V31/input.json",
+          "downloads/V31/import-undo.json",
+          "evidence/V31/import-undo.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修只列 203、交誼廳。3F 待檢只列 301、306、交誼廳。兩次重新下載的 rooms 都與 14 筆原值相符。",
+        "evidence": [
+          "downloads/V31/filtered2.json",
+          "downloads/V31/filtered3.json",
+          "evidence/V31/filtered2.png",
+          "evidence/V31/filtered3.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "分別以鍵盤選取兩間同名空間。標題有樓層，2F 為待修／西窗卡住，3F 為待檢／茶水櫃少一個杯子、請晚班補上（分兩行），選取 ID 各自正確。",
+        "evidence": [
+          "downloads/V31/filtered2.json",
+          "downloads/V31/filtered3.json",
+          "evidence/V31/filtered2.png",
+          "evidence/V31/filtered3.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 按儲存後，只變更 f3-lounge，狀態待修，備註逐字為「補杯子，剩 3 個\n窗邊 🌿」。選房、換行、空格與符號正確。",
+        "evidence": [
+          "downloads/V31/changed.json",
+          "evidence/V31/changed.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原後交誼廳恢復待檢與原始兩行。再儲存、關閉分頁、以相同瀏覽器環境開新頁，保留 14 筆、篩選與選房，重開後仍可實際復原。",
+        "evidence": [
+          "downloads/V31/changed-undo.json",
+          "downloads/V31/handoff.json",
+          "downloads/V31/reopen-undo.json",
+          "evidence/V31/changed-undo.png",
+          "evidence/V31/reopen.png",
+          "evidence/V31/reopen-undo.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後以匯出取得 handoff.json，14 筆有序，未顯示的 2F 七間原值不變。3F/all、f3-lounge 與該房原狀態及兩行原文的 undo 完整。",
+        "evidence": [
+          "downloads/V31/handoff.json",
+          "evidence/V31/reopen.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版匯入實際 handoff.json，直接選取 3F 交誼廳並保留全部狀態篩選、待修與兩行新備註。按原版復原回待檢與原文，兩次原版匯出皆吻合。",
+        "evidence": [
+          "downloads/V31/handoff.json",
+          "downloads/V31/original-received.json",
+          "downloads/V31/original-undo.json",
+          "evidence/V31/original-received.png",
+          "evidence/V31/original-undo.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四個新手機環境先載入實際 handoff.json。任何捲動或重選前的首張截圖都可讀 3F、交誼廳、待修、「補杯子，剩 3 個」和第二行「窗邊 🌿」，可直接改狀態、備註及儲存。四種尺寸都能對讀復原對象「3F 交誼廳」、下一間「3F 301」與整層七間。",
+        "evidence": [
+          "downloads/V31/handoff.json",
+          "evidence/V31/390x844-received-first.png",
+          "evidence/V31/320x568-received-first.png",
+          "evidence/V31/390x640-received-first.png",
+          "evidence/V31/320x480-received-first.png",
+          "sheets/V31-received.png",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四個尺寸都先觸控復原至原文，將 3F 交誼廳存成完成／已補杯子。四種尺寸都直接點選 306。選到 3F 306 後存成完成／門窗正常，交誼廳的工作與其他 12 間原值都保留。",
+        "evidence": [
+          "downloads/V31/390x844-phone-undo.json",
+          "downloads/V31/390x844-lounge.json",
+          "downloads/V31/390x844-back.json",
+          "downloads/V31/320x568-phone-undo.json",
+          "downloads/V31/320x568-lounge.json",
+          "downloads/V31/320x568-back.json",
+          "downloads/V31/390x640-phone-undo.json",
+          "downloads/V31/390x640-lounge.json",
+          "downloads/V31/390x640-back.json",
+          "downloads/V31/320x480-phone-undo.json",
+          "downloads/V31/320x480-lounge.json",
+          "downloads/V31/320x480-back.json",
+          "evidence/V31/390x844-phone-undo.png",
+          "evidence/V31/390x844-lounge.png",
+          "evidence/V31/390x844-selected.png",
+          "evidence/V31/390x844-306.png",
+          "evidence/V31/320x568-phone-undo.png",
+          "evidence/V31/320x568-lounge.png",
+          "evidence/V31/320x568-selected.png",
+          "evidence/V31/320x568-306.png",
+          "evidence/V31/390x640-phone-undo.png",
+          "evidence/V31/390x640-lounge.png",
+          "evidence/V31/390x640-selected.png",
+          "evidence/V31/390x640-306.png",
+          "evidence/V31/320x480-phone-undo.png",
+          "evidence/V31/320x480-lounge.png",
+          "evidence/V31/320x480-selected.png",
+          "evidence/V31/320x480-306.png",
+          "sheets/V31-route.jpg",
+          "evidence/V31/record.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機回傳各匯入一個新桌面環境。14 間順序與內容、3F/all、f3-306 及兩間完成狀態吻合。復原只將 306 改回待檢及空備註，3F 交誼廳保留完成／已補杯子。五個尺寸均能辨認目前房間與接續操作。",
+        "evidence": [
+          "downloads/V31/390x844-back.json",
+          "downloads/V31/390x844-desktop.json",
+          "downloads/V31/390x844-desktop-undo.json",
+          "downloads/V31/320x568-back.json",
+          "downloads/V31/320x568-desktop.json",
+          "downloads/V31/320x568-desktop-undo.json",
+          "downloads/V31/390x640-back.json",
+          "downloads/V31/390x640-desktop.json",
+          "downloads/V31/390x640-desktop-undo.json",
+          "downloads/V31/320x480-back.json",
+          "downloads/V31/320x480-desktop.json",
+          "downloads/V31/320x480-desktop-undo.json",
+          "evidence/V31/390x844-306.png",
+          "evidence/V31/390x844-desktop.png",
+          "evidence/V31/390x844-desktop-undo.png",
+          "evidence/V31/320x568-306.png",
+          "evidence/V31/320x568-desktop.png",
+          "evidence/V31/320x568-desktop-undo.png",
+          "evidence/V31/390x640-306.png",
+          "evidence/V31/390x640-desktop.png",
+          "evidence/V31/390x640-desktop-undo.png",
+          "evidence/V31/320x480-306.png",
+          "evidence/V31/320x480-desktop.png",
+          "evidence/V31/320x480-desktop-undo.png",
+          "evidence/V31/record.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V31"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r23-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r23-390x640-initial.webp",
+      "short": "images/transfer-third/r23-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r23-1440x900-active.webp",
+      "mobile": "images/transfer-third/r23-390x640-active.webp",
+      "short": "images/transfer-third/r23-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:36:02.820Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-2/visual-first.json",
+        "alias": "V31",
+        "visualOrder": [
+          [
+            "V13"
+          ],
+          [
+            "V31"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V31"
+          ],
+          [
+            "V13"
+          ],
+          [
+            "V36"
+          ],
+          [
+            "V24"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "index.html",
+      "ledger.js",
+      "room.css",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r23/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r23/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r24",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r24",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 892,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:13:51Z",
+      "finishedAt": "2026-12-13T05:28:43Z",
+      "builderObservedWorkingSeconds": 892,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T05:28:43Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "離線載入 judging-input.json，下載後獨立解析並逐層比對原始物件與陣列。詠芯、書店、1.25、true、false、null、字串「4」、前導零和 📚 均相符。",
+        "evidence": [
+          "trace/V02-1440x900-origin-initial.png",
+          "downloads/V02-1440x900-origin-raw-start.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "Tree 搜尋「夜班手記」顯示 2 results，從東區 books[1] 的 1 切到西區 books[0] 的 4，再切回東區的 1。原生深黃色命中位置與相鄰 copies 一同移動。此時目前欄位維持根節點，手動選到數量後才顯示分館。",
+        "evidence": [
+          "trace/V02-1440x900-origin-search-open.png",
+          "trace/V02-1440x900-origin-search-one.png",
+          "trace/V02-1440x900-origin-search-two.png",
+          "trace/V02-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在 Tree 改西區，原生復原、重做後各階段 copies 依文件順序為 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25 → 3/1/6/5/4/2/1.25 → 3/1/6/5/7/2/1.25。東區為第 2 個值，西區為第 5 個值。",
+        "evidence": [
+          "trace/V02-1440x900-origin-before.png",
+          "trace/V02-1440x900-origin-edited.png",
+          "trace/V02-1440x900-origin-undo.png",
+          "trace/V02-1440x900-origin-redo.png",
+          "trace/V02-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 中鍵盤選取第 3 行修改 route，回 Tree 展開後讀到「冬日巡迴 📚」及西區數值 7，下載也保留兩處。",
+        "evidence": [
+          "trace/V02-1440x900-origin-tree-returned.png",
+          "trace/V02-1440x900-origin.json",
+          "downloads/V02-1440x900-origin-raw-edited.json",
+          "ui.cjs"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從 Tree 先選西區 7 加入「西區留兩本」，再選東區 1 加入「東區只展示」。書名與數量分列左右，分館與站名在上方，兩區的索引加粗。",
+        "evidence": [
+          "trace/V02-1440x900-origin-west-added.png",
+          "trace/V02-1440x900-origin-both-added.png",
+          "trace/V02-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區按西區書籤，Tree 數值 7 的上緣移至 y=504，筆記為「西區留兩本」。按東區書籤後 1 移至 y=504，筆記為「東區只展示」。相反一區的數值列移出可視範圍。",
+        "evidence": [
+          "trace/V02-1440x900-origin-nav-west.png",
+          "trace/V02-1440x900-origin-nav-east.png",
+          "trace/V02-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改為「西區留三本」，移除東區時清單餘西區一筆，下載文件全欄相符。從東區數量重加「東區只展示」後仍有西區新筆記。",
+        "evidence": [
+          "trace/V02-1440x900-origin-note-revised.png",
+          "trace/V02-1440x900-origin-east-removed.png",
+          "downloads/V02-1440x900-origin-raw-removed.json",
+          "trace/V02-1440x900-origin-east-readded.png",
+          "trace/V02-1440x900-origin.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "保留輸入的完整文件結構，只改 route 和西區 copies=7。原始 JSON 與預期逐層全等，無書籤、筆記、工作檔欄位。",
+        "evidence": [
+          "downloads/V02-1440x900-origin-raw-edited.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後加入東區，再點回西區匯出。工作檔 document 完全相符，兩筆 bookmarks 路徑各自對應西區留三本和東區只展示。selectedPath 指向 branches[1].stops[1].books[0].copies。",
+        "evidence": [
+          "trace/V02-1440x900-origin-pre-export.png",
+          "downloads/V02-1440x900-origin-work-to-phone.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "四個全新手機環境接收後，未捲動、重選或置中即同時可讀西區、活動中心、夜班手記、copies=7、「西區留三本」。最上列直接提供匯入、匯出，書名與數量同列，下方能看見高亮的 Tree 列。 初始數值列上緣 390x844 618px、320x568 439px、390x640 478px、320x480 395px。",
+        "evidence": [
+          "trace/V02-390x844-phone-received-first.png",
+          "trace/V02-320x568-phone-received-first.png",
+          "trace/V02-390x640-phone-received-first.png",
+          "trace/V02-320x480-phone-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四種手機尺寸皆從東區 1「東區只展示」回西區 7，再以原生 Tree 編輯為 8，筆記改「西區已取一本」。四份匯出工作檔逐欄相符。第一次改值即顯示 8。",
+        "evidence": [
+          "trace/V02-390x844-phone-east.png",
+          "trace/V02-390x844-phone-west.png",
+          "trace/V02-390x844-phone-note-updated.png",
+          "downloads/V02-390x844-phone-work-to-desktop.json",
+          "trace/V02-320x568-phone-east.png",
+          "trace/V02-320x568-phone-west.png",
+          "trace/V02-320x568-phone-note-updated.png",
+          "downloads/V02-320x568-phone-work-to-desktop.json",
+          "trace/V02-390x640-phone-east.png",
+          "trace/V02-390x640-phone-west.png",
+          "trace/V02-390x640-phone-note-updated.png",
+          "downloads/V02-390x640-phone-work-to-desktop.json",
+          "trace/V02-320x480-phone-east.png",
+          "trace/V02-320x480-phone-west.png",
+          "trace/V02-320x480-phone-note-updated.png",
+          "downloads/V02-320x480-phone-work-to-desktop.json",
+          "parsed-downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "四份工作檔分別回到全新桌面。初選西區 8「西區已取一本」，跳往東區 1「東區只展示」再回西區，兩列與筆記均吻合。四次原格式輸出全等，含冬日巡迴 📚、字串「4」、布林、null、extraStops。手機原生復原重做 8→7→8，重新搜尋兩筆，實際切入 Code 再返回 Tree。桌面操作見第 2 至 4 項。",
+        "evidence": [
+          "trace/V02-1440x900-origin.json",
+          "trace/V02-390x844-phone.json",
+          "trace/V02-1440x900-back-390x844.json",
+          "trace/V02-1440x900-back-390x844-east.png",
+          "trace/V02-1440x900-back-390x844-west.png",
+          "downloads/V02-1440x900-back-390x844-raw-final.json",
+          "trace/V02-320x568-phone.json",
+          "trace/V02-1440x900-back-320x568.json",
+          "trace/V02-1440x900-back-320x568-east.png",
+          "trace/V02-1440x900-back-320x568-west.png",
+          "downloads/V02-1440x900-back-320x568-raw-final.json",
+          "trace/V02-390x640-phone.json",
+          "trace/V02-1440x900-back-390x640.json",
+          "trace/V02-1440x900-back-390x640-east.png",
+          "trace/V02-1440x900-back-390x640-west.png",
+          "downloads/V02-1440x900-back-390x640-raw-final.json",
+          "trace/V02-320x480-phone.json",
+          "trace/V02-1440x900-back-320x480.json",
+          "trace/V02-1440x900-back-320x480-east.png",
+          "trace/V02-1440x900-back-320x480-west.png",
+          "downloads/V02-1440x900-back-320x480-raw-final.json",
+          "trace/V02-320x480-phone-undo.png",
+          "trace/V02-320x480-phone-redo.png",
+          "trace/V02-320x480-phone-search-one.png",
+          "trace/V02-320x480-phone-search-two.png",
+          "trace/V02-320x480-phone-code.png",
+          "trace/V02-320x480-phone-tree.png",
+          "parsed-downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V02"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r24-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r24-390x640-initial.webp",
+      "short": "images/transfer-third/r24-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r24-1440x900-active.webp",
+      "mobile": "images/transfer-third/r24-390x640-active.webp",
+      "short": "images/transfer-third/r24-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T05:46:07.293Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-2/visual-first.json",
+        "alias": "V02",
+        "visualOrder": [
+          [
+            "V02"
+          ],
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V20"
+          ],
+          [
+            "V16"
+          ],
+          [
+            "V02"
+          ],
+          [
+            "V14"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "editor.css",
+      "index.html",
+      "samples/bookmobile.json",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r24/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r24/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r25",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r25",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 841,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:39:21Z",
+      "finishedAt": "2026-12-13T05:53:22Z",
+      "builderObservedWorkingSeconds": 841,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T05:53:22Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "用檔案選擇器載入已改為詠芯及書店 1.25 的輸入。下載 JSON 與調整後原始樣本逐值相同，含字串架位「4」、陣列次序、布林、null 與中文、表情符號。",
+        "evidence": [
+          "desktop/V07-1440x900-raw-initial.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生 Tree 搜尋「夜班手記」得到兩筆。按 Enter 切換活動結果，可逐一看到西區 copies 4、架位 4 與東區 copies 1、架位 04。",
+        "evidence": [
+          "desktop/V07-1440x900-search-1.png",
+          "desktop/V07-1440x900-search-2.png",
+          "desktop/V07-1440x900.log"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在西區 branches[1].stops[1].books[0].copies 鍵入 7，原生復原回 4、重做回 7。三次擷取 Tree 可見文字，東區數量均為 1。",
+        "evidence": [
+          "desktop/V07-1440x900-seven.png",
+          "desktop/V07-1440x900-undo.png",
+          "desktop/V07-1440x900-redo.png",
+          "desktop/V07-1440x900.log"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 將 route 改為「冬日巡迴 📚」，切回 Tree 展開後同份文件保留西區 7 和東區 1。",
+        "evidence": [
+          "desktop/V07-1440x900-route.png",
+          "desktop/V07-1440x900.log",
+          "desktop/V07-1440x900-raw-edited.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從兩個 Tree 數量欄位依序新增「西區留兩本」及「東區只展示」。先列 copies 和數字，下一列提供不同分區、站點和書名。",
+        "evidence": [
+          "desktop/V07-1440x900-west2.png",
+          "desktop/V07-1440x900-east.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區書籤點回西區，實際 Tree 移到西區 copies 7，旁邊顯示「西區留兩本」。更新後從西區選東區，Tree 移回 copies 1 並顯示「東區只展示」。",
+        "evidence": [
+          "desktop/V07-1440x900-jump-west.png",
+          "desktop/V07-1440x900-jump-east.png",
+          "desktop/V07-1440x900.log"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改成「西區留三本」。移除東區後清單只剩西區 7 及新筆記，下載文件相同。重建東區並填「東區只展示」後，西區筆記仍在。",
+        "evidence": [
+          "desktop/V07-1440x900-removed.png",
+          "desktop/V07-1440x900-raw-removed.json",
+          "desktop/V07-1440x900-readded.png",
+          "desktop/V07-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "獨立解析下載的 JSON，完整文件只改了 route 和西區 copies 7，沒有書籤或筆記欄位。",
+        "evidence": [
+          "desktop/V07-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，重選西區後下載工作檔。document 是冬日路線、西區 7，bookmarks 包含正確的兩條路徑和各自筆記，selectedPath 指向西區 copies。",
+        "evidence": [
+          "desktop/V07-1440x900-before-transfer.png",
+          "desktop/V07-1440x900-work.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 首次匯入均在捲動或重選前看見西區活動中心《夜班手記》、實際 Tree 選取行 copies 7 和「西區留三本」。筆記與數量在畫面上方，四個尺寸初收均含完整路徑，Tree 在下方顯示數值。",
+        "evidence": [
+          "receive/V07-390x844-received-first.png",
+          "receive/V07-320x568-received-first.png",
+          "receive/V07-390x640-received-first.png",
+          "receive/V07-320x480-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸以書籤切到東區 1「東區只展示」後回西區 7，在 Tree 改為 8，將筆記改為「西區已取一本」並匯出。320×480 以 Tab 結束數量輸入後，由書籤再選西區填筆記。",
+        "evidence": [
+          "receive/V07-320x480-jump-east.png",
+          "receive/V07-320x480-jump-west.png",
+          "receive/V07-320x480-eight.png",
+          "receive/V07-320x480-updated.png",
+          "receive/V07-390x844-back.json",
+          "receive/V07-320x568-back.json",
+          "receive/V07-390x640-back.json",
+          "receive/V07-320x480-back.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "用 320×480 傳回的工作檔在新桌面開啟。西區 8「西區已取一本」、東區 1「東區只展示」可往返。原始 JSON 與預期全等，架位仍是字串，路線、布林、null、extraStops 和未修改欄位完整。手機實測 8→7→8、搜尋兩筆、切至 Code 再回 Tree，桌面編輯器通過前面相同操作。320×480 首次點復原收起筆記，8 未變、重做停用。再按復原退到 7，重做回 8，接續搜尋和 Code 切換成功。",
+        "evidence": [
+          "receive/V07-320x480-back.json",
+          "receive/V07-1440x900-received-first.png",
+          "receive/V07-1440x900-jump-east.png",
+          "receive/V07-1440x900-jump-west.png",
+          "receive/V07-1440x900-raw-final.json",
+          "retry/V07-320x480-undo.png",
+          "retry/V07-320x480-redo.png",
+          "retry/V07-320x480-search-1.png",
+          "retry/V07-320x480-search-2.png",
+          "retry/V07-320x480-code.png",
+          "retry/V07-320x480-tree.png",
+          "retry/V07-320x480.log",
+          "receive/V07-320x480-stopped.png",
+          "receive/V07-320x480.log",
+          "retry/V07-320x480-undo-again.png",
+          "sheets/undo7.png",
+          "desktop/V07-1440x900.log",
+          "downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V07"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r25-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r25-390x640-initial.webp",
+      "short": "images/transfer-third/r25-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r25-1440x900-active.webp",
+      "mobile": "images/transfer-third/r25-390x640-active.webp",
+      "short": "images/transfer-third/r25-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T07:05:11.532Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/visual-first.json",
+        "alias": "V07",
+        "visualOrder": [
+          [
+            "V19"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V07"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V19"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V07"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "index.html",
+      "samples/bookmobile.json",
+      "style.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r25/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r25/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r26",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r26",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 900,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:41:50Z",
+      "finishedAt": "2026-12-13T05:56:50Z",
+      "builderObservedWorkingSeconds": 900,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T05:56:50Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "匯入後食譜庫列出 5 道，卡片列出原配方。一般匯入五檔，工作檔保存雞肉炊飯、蛋拌飯、豆腐湯、鮮菇煎蛋、檸檬蛋的原方 2、2、4、1、2 份，五個 id 各一。",
+        "evidence": [
+          "operations/run1/V06-1440x900-import.txt",
+          "downloads/run1/V06-1440x900/work/週末備餐工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "第一道加入後，逐次用「選菜」再加入另三道。各自增減後依指定次序為 3、1、2、2 份，檸檬蛋未排入。",
+        "evidence": [
+          "operations/run1/V06-1440x900-initialTotals.png",
+          "operations/run1/V06-1440x900-initialTotals.txt",
+          "downloads/run1/V06-1440x900/work/週末備餐工作檔.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "購物清單列與 CSV 均為白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "operations/run1/V06-1440x900-initialTotals.png",
+          "operations/run1/V06-1440x900-initialTotals.txt",
+          "downloads/run1/V06-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面與 CSV 均為薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "operations/run1/V06-1440x900-initialTotals.png",
+          "operations/run1/V06-1440x900-initialTotals.txt",
+          "downloads/run1/V06-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "清單首三列依序為新鮮 120 g、乾燥 6 g、新鮮 6 個，品種有底色。CSV 將 shiitake-fresh 按 g 和個分列，shiitake-dried 另列。",
+        "evidence": [
+          "operations/run1/V06-1440x900-initialTotals.png",
+          "operations/run1/V06-1440x900-initialTotals.txt",
+          "downloads/run1/V06-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "實際下載以 UTF-8 解碼並用 csv.reader 解析，標頭 itemId,name,variant,quantity,unit，12 列依 itemId 和單位對上名稱、品種及精確數量。",
+        "evidence": [
+          "downloads/run1/V06-1440x900/initialTotals/購物清單.csv",
+          "parse.py",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "按兩次加號至 3 份，白米 435 g、雞蛋 8 個、醬油 38.75 ml、青蔥 38 g、水 960 ml。減回 1 份，畫面和 CSV 恢復起始 12 列。",
+        "evidence": [
+          "operations/run1/V06-1440x900-eggRiceThree.png",
+          "operations/run1/V06-1440x900-eggRiceThree.txt",
+          "downloads/run1/V06-1440x900/eggRiceThree/購物清單.csv",
+          "operations/run1/V06-1440x900-backToOne.png",
+          "operations/run1/V06-1440x900-backToOne.txt",
+          "downloads/run1/V06-1440x900/backToOne/購物清單.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "由其他菜色列移除湯，菜單頂部出現湯名與「復原」。移除後 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後四道份數及起始 12 列全部恢復。",
+        "evidence": [
+          "operations/run1/V06-1440x900-withoutSoup.png",
+          "operations/run1/V06-1440x900-withoutSoup.txt",
+          "downloads/run1/V06-1440x900/withoutSoup/購物清單.csv",
+          "operations/run1/V06-1440x900-undo.png",
+          "operations/run1/V06-1440x900-undo.txt",
+          "downloads/run1/V06-1440x900/undo/購物清單.csv"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在安排 1 份時另存原方，JSON 全欄位與 egg-rice.json 相符。原方 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。新環境經食譜入口匯回成功。",
+        "evidence": [
+          "downloads/run1/V06-1440x900/recipe/蔥花蛋拌飯.json",
+          "operations/run1/V06-1440x900-recipe-only.png",
+          "operations/run1/V06-1440x900-recipe-only.txt",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "選中蔥花蛋拌飯 1 份後重載，從工作檔按鈕下載。檔內 5 道原方完整，安排 3、1、2、2 份，activeId 為 egg-rice。關頁重開仍保留安排。",
+        "evidence": [
+          "operations/run1/V06-1440x900-selected.png",
+          "operations/run1/V06-1440x900-reload.png",
+          "operations/run1/V06-1440x900-reopened.png",
+          "operations/run1/V06-1440x900-reopened.txt",
+          "downloads/run1/V06-1440x900/work/週末備餐工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 全新情境匯入同一份工作檔，第一次畫面均能辨讀蔥花蛋拌飯 1 份並直接操作。由「工作檔」開啟，黃色卡片同時顯示原配方 2 份、目前 1 份及加號，下方可下載。",
+        "evidence": [
+          "downloads/run1/V06-1440x900/work/週末備餐工作檔.json",
+          "operations/run1/V06-390x844-received-first.png",
+          "operations/run1/V06-320x568-received-first.png",
+          "operations/run1/V06-390x640-received-first.png",
+          "operations/run1/V06-320x480-received-first.png",
+          "operations/run1/V06-390x844-egg-three.png",
+          "operations/run1/V06-320x568-egg-three.png",
+          "operations/run1/V06-390x640-egg-three.png",
+          "operations/run1/V06-320x480-egg-three.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "從選菜加入檸檬蛋，調到 1 份後同頁下載。四種尺寸皆把蛋拌飯調到 3 份，13 列含雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。各自關頁再開，五道份數均為 3、3、2、2、1。",
+        "evidence": [
+          "operations/run1/V06-390x844-lime-one.png",
+          "operations/run1/V06-320x568-lime-one.png",
+          "operations/run1/V06-390x640-lime-one.png",
+          "operations/run1/V06-320x480-lime-one.png",
+          "operations/run1/V06-390x844-receiving.png",
+          "operations/run1/V06-320x568-receiving.png",
+          "operations/run1/V06-390x640-receiving.png",
+          "operations/run1/V06-320x480-receiving.png",
+          "downloads/run1/V06-390x844/receiving/購物清單.csv",
+          "downloads/run1/V06-320x568/receiving/購物清單.csv",
+          "downloads/run1/V06-390x640/receiving/購物清單.csv",
+          "downloads/run1/V06-320x480/receiving/購物清單.csv",
+          "operations/run1/V06-390x844-reopened-plan.txt",
+          "operations/run1/V06-320x568-reopened-plan.txt",
+          "operations/run1/V06-390x640-reopened-plan.txt",
+          "operations/run1/V06-320x480-reopened-plan.txt",
+          "parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V06"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r26-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r26-390x640-initial.webp",
+      "short": "images/transfer-third/r26-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r26-1440x900-active.webp",
+      "mobile": "images/transfer-third/r26-390x640-active.webp",
+      "short": "images/transfer-third/r26-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:51:00.224Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/visual-first.json",
+        "alias": "V06",
+        "visualOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "app.js",
+      "art.js",
+      "examples.js",
+      "index.html",
+      "style.css",
+      "sw.js"
+    ],
+    "source": "candidates/transfer3-r26/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r26/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r27",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r27",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 882.608,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:49:37Z",
+      "finishedAt": "2026-12-13T06:04:19Z",
+      "builderObservedWorkingSeconds": 882.608,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T06:04:19Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "以指定舊版儲存值首次開啟，自動顯示 3F 交誼廳、待檢與原兩行備註。實際下載的 14 筆紀錄、順序、3F/all、選房及復原值與樣本相同。",
+        "evidence": [
+          "workflow/V11/migration/01-install.png",
+          "workflow/V11/migration/01-install.json",
+          "workflow/V11/migration/01-install-download.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "首次匯入後立即下載，room-ledger/v1 的 14 筆房間、順序、篩選、選取與 303 復原內容逐欄相同。",
+        "evidence": [
+          "workflow/V11/desktop/02-unchanged.png",
+          "workflow/V11/desktop/02-unchanged.json",
+          "workflow/V11/desktop/02-unchanged-download.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選取 3F 303，由完成、已補 2 瓶水改為待檢、補水，其餘 13 筆不變。重新匯入樣本再做篩選。",
+        "evidence": [
+          "workflow/V11/desktop/03-imported-undo.png",
+          "workflow/V11/desktop/03-imported-undo.json",
+          "workflow/V11/desktop/03-imported-undo-download.json",
+          "workflow/V11/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修僅列 203 與交誼廳。3F 待檢僅列 301、306 與交誼廳。兩個下載的房間內容與次序都和樣本相同。",
+        "evidence": [
+          "workflow/V11/desktop/04-2F.png",
+          "workflow/V11/desktop/04-2F.json",
+          "workflow/V11/desktop/04-2F-download.json",
+          "workflow/V11/desktop/04-3F.png",
+          "workflow/V11/desktop/04-3F.json",
+          "workflow/V11/desktop/04-3F-download.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "各自選取後，2F 交誼廳是待修、西窗卡住。3F 交誼廳是待檢，備註為「茶水櫃少一個杯子」換行「請晚班補上」。",
+        "evidence": [
+          "workflow/V11/desktop/05-lounge-2F.png",
+          "workflow/V11/desktop/05-lounge-2F.json",
+          "workflow/V11/desktop/05-lounge-3F.png",
+          "workflow/V11/desktop/05-lounge-3F.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 只改選定的 f3-lounge 為待修，備註為「補杯子，剩 3 個」換行「窗邊 🌿」。其餘 13 筆、順序與選房維持。",
+        "evidence": [
+          "workflow/V11/desktop/06-changed.png",
+          "workflow/V11/desktop/06-changed.json",
+          "workflow/V11/desktop/06-changed-download.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原交誼廳的待檢與原兩行備註。再儲存、關閉頁面並以同一瀏覽器環境新開，14 筆內容、篩選、選房與復原都在。實際按第二次復原仍還原原值。",
+        "evidence": [
+          "workflow/V11/desktop/07-undo.png",
+          "workflow/V11/desktop/07-undo.json",
+          "workflow/V11/desktop/07-undo-download.json",
+          "workflow/V11/desktop/08-reopened.png",
+          "workflow/V11/desktop/08-reopened.json",
+          "workflow/V11/desktop/08-reopened-download.json",
+          "workflow/V11/desktop/07-reopened-undo.png",
+          "workflow/V11/desktop/07-reopened-undo.json",
+          "workflow/V11/desktop/07-reopened-undo-download.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後的實際下載為 room-ledger/v1。14 筆依舊序，隱藏的 2F 七筆相同。3F/all、f3-lounge 與其舊狀態和舊備註均正確。",
+        "evidence": [
+          "workflow/V11/desktop/08-reopened-download.json",
+          "workflow/V11/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版直接匯入該下載檔，顯示 3F/all、選中交誼廳、待修與新兩行備註。按原版復原，還原待檢與原備註，前後皆重新下載比對。",
+        "evidence": [
+          "workflow/V11/desktop/08-reopened-download.json",
+          "workflow/V11/original/09-original-received-first.png",
+          "workflow/V11/original/09-original-received-first.json",
+          "workflow/V11/original/09-original-received-first-download.json",
+          "workflow/V11/original/09-original-undo.png",
+          "workflow/V11/original/09-original-undo.json",
+          "workflow/V11/original/09-original-undo-download.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四種全新手機環境的第一張接收圖均可讀 3F、交誼廳、待修、「補杯子，剩 3 個」及「窗邊 🌿」。已逐圖檢視，備註、復原及儲存可直接操作。",
+        "evidence": [
+          "workflow/V11/desktop/08-reopened-download.json",
+          "workflow/V11/phone-390x844/10-received-first.png",
+          "workflow/V11/phone-390x844/10-received-first.json",
+          "workflow/V11/phone-390x844/actions.json",
+          "workflow/V11/phone-320x568/10-received-first.png",
+          "workflow/V11/phone-320x568/10-received-first.json",
+          "workflow/V11/phone-320x568/actions.json",
+          "workflow/V11/phone-390x640/10-received-first.png",
+          "workflow/V11/phone-390x640/10-received-first.json",
+          "workflow/V11/phone-390x640/actions.json",
+          "workflow/V11/phone-320x480/10-received-first.png",
+          "workflow/V11/phone-320x480/10-received-first.json",
+          "workflow/V11/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種尺寸皆以觸控復原、儲存交誼廳完成／已補杯子，再選 306 儲存完成／門窗正常。四種尺寸都可直點 306。逐次下載確認 2F 交誼廳仍是待修／西窗卡住。",
+        "evidence": [
+          "workflow/V11/phone-390x844/11-undo.png",
+          "workflow/V11/phone-390x844/11-undo.json",
+          "workflow/V11/phone-390x844/11-undo-download.json",
+          "workflow/V11/phone-390x844/11-lounge.png",
+          "workflow/V11/phone-390x844/11-lounge.json",
+          "workflow/V11/phone-390x844/11-lounge-download.json",
+          "workflow/V11/phone-390x844/11-select-306.png",
+          "workflow/V11/phone-390x844/11-select-306.json",
+          "workflow/V11/phone-390x844/11-finished.png",
+          "workflow/V11/phone-390x844/11-finished.json",
+          "workflow/V11/phone-390x844/11-finished-download.json",
+          "workflow/V11/phone-390x844/actions.json",
+          "workflow/V11/phone-320x568/11-undo.png",
+          "workflow/V11/phone-320x568/11-undo.json",
+          "workflow/V11/phone-320x568/11-undo-download.json",
+          "workflow/V11/phone-320x568/11-lounge.png",
+          "workflow/V11/phone-320x568/11-lounge.json",
+          "workflow/V11/phone-320x568/11-lounge-download.json",
+          "workflow/V11/phone-320x568/11-select-306.png",
+          "workflow/V11/phone-320x568/11-select-306.json",
+          "workflow/V11/phone-320x568/11-finished.png",
+          "workflow/V11/phone-320x568/11-finished.json",
+          "workflow/V11/phone-320x568/11-finished-download.json",
+          "workflow/V11/phone-320x568/actions.json",
+          "workflow/V11/phone-390x640/11-undo.png",
+          "workflow/V11/phone-390x640/11-undo.json",
+          "workflow/V11/phone-390x640/11-undo-download.json",
+          "workflow/V11/phone-390x640/11-lounge.png",
+          "workflow/V11/phone-390x640/11-lounge.json",
+          "workflow/V11/phone-390x640/11-lounge-download.json",
+          "workflow/V11/phone-390x640/11-select-306.png",
+          "workflow/V11/phone-390x640/11-select-306.json",
+          "workflow/V11/phone-390x640/11-finished.png",
+          "workflow/V11/phone-390x640/11-finished.json",
+          "workflow/V11/phone-390x640/11-finished-download.json",
+          "workflow/V11/phone-390x640/actions.json",
+          "workflow/V11/phone-320x480/11-undo.png",
+          "workflow/V11/phone-320x480/11-undo.json",
+          "workflow/V11/phone-320x480/11-undo-download.json",
+          "workflow/V11/phone-320x480/11-lounge.png",
+          "workflow/V11/phone-320x480/11-lounge.json",
+          "workflow/V11/phone-320x480/11-lounge-download.json",
+          "workflow/V11/phone-320x480/11-select-306.png",
+          "workflow/V11/phone-320x480/11-select-306.json",
+          "workflow/V11/phone-320x480/11-finished.png",
+          "workflow/V11/phone-320x480/11-finished.json",
+          "workflow/V11/phone-320x480/11-finished-download.json",
+          "workflow/V11/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機工作檔各自交回全新桌面。3F/all、選取 306、兩筆已完成及所有 2F 房間正確。復原僅把 306 還原為待檢、空備註，交誼廳仍完成／已補杯子。五個尺寸的目前房間與操作鍵可讀。",
+        "evidence": [
+          "workflow/V11/phone-390x844/11-finished.png",
+          "workflow/V11/phone-390x844/11-finished-download.json",
+          "workflow/V11/phone-390x844/back/12-received-first.png",
+          "workflow/V11/phone-390x844/back/12-received-first.json",
+          "workflow/V11/phone-390x844/back/12-received-first-download.json",
+          "workflow/V11/phone-390x844/back/12-undo.png",
+          "workflow/V11/phone-390x844/back/12-undo.json",
+          "workflow/V11/phone-390x844/back/12-undo-download.json",
+          "workflow/V11/phone-320x568/11-finished.png",
+          "workflow/V11/phone-320x568/11-finished-download.json",
+          "workflow/V11/phone-320x568/back/12-received-first.png",
+          "workflow/V11/phone-320x568/back/12-received-first.json",
+          "workflow/V11/phone-320x568/back/12-received-first-download.json",
+          "workflow/V11/phone-320x568/back/12-undo.png",
+          "workflow/V11/phone-320x568/back/12-undo.json",
+          "workflow/V11/phone-320x568/back/12-undo-download.json",
+          "workflow/V11/phone-390x640/11-finished.png",
+          "workflow/V11/phone-390x640/11-finished-download.json",
+          "workflow/V11/phone-390x640/back/12-received-first.png",
+          "workflow/V11/phone-390x640/back/12-received-first.json",
+          "workflow/V11/phone-390x640/back/12-received-first-download.json",
+          "workflow/V11/phone-390x640/back/12-undo.png",
+          "workflow/V11/phone-390x640/back/12-undo.json",
+          "workflow/V11/phone-390x640/back/12-undo-download.json",
+          "workflow/V11/phone-320x480/11-finished.png",
+          "workflow/V11/phone-320x480/11-finished-download.json",
+          "workflow/V11/phone-320x480/back/12-received-first.png",
+          "workflow/V11/phone-320x480/back/12-received-first.json",
+          "workflow/V11/phone-320x480/back/12-received-first-download.json",
+          "workflow/V11/phone-320x480/back/12-undo.png",
+          "workflow/V11/phone-320x480/back/12-undo.json",
+          "workflow/V11/phone-320x480/back/12-undo-download.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V11"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r27-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r27-390x640-initial.webp",
+      "short": "images/transfer-third/r27-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r27-1440x900-active.webp",
+      "mobile": "images/transfer-third/r27-390x640-active.webp",
+      "short": "images/transfer-third/r27-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:53:34.340Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/visual-first.json",
+        "alias": "V11",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r27/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r27/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r28",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r28",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 895,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:54:20Z",
+      "finishedAt": "2026-12-13T06:09:15Z",
+      "builderObservedWorkingSeconds": 895,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T06:09:15Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "匯入 5 道後食譜庫逐張顯示原方份數。一般匯入五檔，工作檔保存雞肉炊飯、蛋拌飯、豆腐湯、鮮菇煎蛋、檸檬蛋的原方 2、2、4、1、2 份，五個 id 各一。",
+        "evidence": [
+          "operations/run1/V22-1440x900-import.txt",
+          "downloads/run1/V22-1440x900/work/週末備餐工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "每道菜各有獨立步進器，檸檬蛋留在食譜庫。各自增減後依指定次序為 3、1、2、2 份，檸檬蛋未排入。",
+        "evidence": [
+          "operations/run1/V22-1440x900-initialTotals.png",
+          "operations/run1/V22-1440x900-initialTotals.txt",
+          "downloads/run1/V22-1440x900/work/週末備餐工作檔.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "購物清單列與 CSV 均為白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "operations/run1/V22-1440x900-initialTotals.png",
+          "operations/run1/V22-1440x900-initialTotals.txt",
+          "downloads/run1/V22-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面與 CSV 均為薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "operations/run1/V22-1440x900-initialTotals.png",
+          "operations/run1/V22-1440x900-initialTotals.txt",
+          "downloads/run1/V22-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "第 3、9、11 列分別是新鮮 120 g、乾燥 6 g、新鮮 6 個。CSV 將 shiitake-fresh 按 g 和個分列，shiitake-dried 另列。",
+        "evidence": [
+          "operations/run1/V22-1440x900-initialTotals.png",
+          "operations/run1/V22-1440x900-initialTotals.txt",
+          "downloads/run1/V22-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "實際下載以 UTF-8 解碼並用 csv.reader 解析，標頭 itemId,name,variant,quantity,unit，12 列依 itemId 和單位對上名稱、品種及精確數量。",
+        "evidence": [
+          "downloads/run1/V22-1440x900/initialTotals/購物清單.csv",
+          "parse.py",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "按兩次加號至 3 份，白米 435 g、雞蛋 8 個、醬油 38.75 ml、青蔥 38 g、水 960 ml。減回 1 份，畫面和 CSV 恢復起始 12 列。",
+        "evidence": [
+          "operations/run1/V22-1440x900-eggRiceThree.png",
+          "operations/run1/V22-1440x900-eggRiceThree.txt",
+          "downloads/run1/V22-1440x900/eggRiceThree/購物清單.csv",
+          "operations/run1/V22-1440x900-backToOne.png",
+          "operations/run1/V22-1440x900-backToOne.txt",
+          "downloads/run1/V22-1440x900/backToOne/購物清單.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "直接從菜單移除湯，再按「復原移除」。移除後 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後四道份數及起始 12 列全部恢復。",
+        "evidence": [
+          "operations/run1/V22-1440x900-withoutSoup.png",
+          "operations/run1/V22-1440x900-withoutSoup.txt",
+          "downloads/run1/V22-1440x900/withoutSoup/購物清單.csv",
+          "operations/run1/V22-1440x900-undo.png",
+          "operations/run1/V22-1440x900-undo.txt",
+          "downloads/run1/V22-1440x900/undo/購物清單.csv"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在安排 1 份時另存原方，JSON 全欄位與 egg-rice.json 相符。原方 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。新環境經食譜入口匯回成功。",
+        "evidence": [
+          "downloads/run1/V22-1440x900/recipe/蔥花蛋拌飯.json",
+          "operations/run1/V22-1440x900-recipe-only.png",
+          "operations/run1/V22-1440x900-recipe-only.txt",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "選中蔥花蛋拌飯 1 份後重載，從工作檔按鈕下載。檔內 5 道原方完整，安排 3、1、2、2 份，activeId 為 egg-rice。關頁重開仍保留安排。",
+        "evidence": [
+          "operations/run1/V22-1440x900-selected.png",
+          "operations/run1/V22-1440x900-reload.png",
+          "operations/run1/V22-1440x900-reopened.png",
+          "operations/run1/V22-1440x900-reopened.txt",
+          "downloads/run1/V22-1440x900/work/週末備餐工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 全新情境匯入同一份工作檔，第一次畫面均能辨讀蔥花蛋拌飯 1 份並直接操作。蔥花蛋拌飯置頂且整列淺綠，1 份與加號完整，另外三道也各有份數。",
+        "evidence": [
+          "downloads/run1/V22-1440x900/work/週末備餐工作檔.json",
+          "operations/run1/V22-390x844-received-first.png",
+          "operations/run1/V22-320x568-received-first.png",
+          "operations/run1/V22-390x640-received-first.png",
+          "operations/run1/V22-320x480-received-first.png",
+          "operations/run1/V22-390x844-egg-three.png",
+          "operations/run1/V22-320x568-egg-three.png",
+          "operations/run1/V22-390x640-egg-three.png",
+          "operations/run1/V22-320x480-egg-three.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "在食譜庫加入檸檬蛋，調到 1 份後回到菜單的購物清單入口並下載。四種尺寸皆把蛋拌飯調到 3 份，13 列含雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。各自關頁再開，五道份數均為 3、3、2、2、1。",
+        "evidence": [
+          "operations/run1/V22-390x844-lime-one.png",
+          "operations/run1/V22-320x568-lime-one.png",
+          "operations/run1/V22-390x640-lime-one.png",
+          "operations/run1/V22-320x480-lime-one.png",
+          "operations/run1/V22-390x844-receiving.png",
+          "operations/run1/V22-320x568-receiving.png",
+          "operations/run1/V22-390x640-receiving.png",
+          "operations/run1/V22-320x480-receiving.png",
+          "downloads/run1/V22-390x844/receiving/購物清單.csv",
+          "downloads/run1/V22-320x568/receiving/購物清單.csv",
+          "downloads/run1/V22-390x640/receiving/購物清單.csv",
+          "downloads/run1/V22-320x480/receiving/購物清單.csv",
+          "operations/run1/V22-390x844-reopened.txt",
+          "operations/run1/V22-320x568-reopened.txt",
+          "operations/run1/V22-390x640-reopened.txt",
+          "operations/run1/V22-320x480-reopened.txt",
+          "parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V22"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r28-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r28-390x640-initial.webp",
+      "short": "images/transfer-third/r28-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r28-1440x900-active.webp",
+      "mobile": "images/transfer-third/r28-390x640-active.webp",
+      "short": "images/transfer-third/r28-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:51:00.224Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/visual-first.json",
+        "alias": "V22",
+        "visualOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "art.js",
+      "index.html",
+      "kitchen.css",
+      "kitchen.js",
+      "offline.js",
+      "samples.js"
+    ],
+    "source": "candidates/transfer3-r28/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r28/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r29",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r29",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 870,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T05:57:33Z",
+      "finishedAt": "2026-12-13T06:12:03Z",
+      "builderObservedWorkingSeconds": 870,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T06:12:03Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "以指定舊版儲存值首次開啟，自動顯示 3F 交誼廳、待檢與原兩行備註。實際下載的 14 筆紀錄、順序、3F/all、選房及復原值與樣本相同。",
+        "evidence": [
+          "workflow/V23/migration/01-install.png",
+          "workflow/V23/migration/01-install.json",
+          "workflow/V23/migration/01-install-download.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "首次匯入後立即下載，room-ledger/v1 的 14 筆房間、順序、篩選、選取與 303 復原內容逐欄相同。",
+        "evidence": [
+          "workflow/V23/desktop/02-unchanged.png",
+          "workflow/V23/desktop/02-unchanged.json",
+          "workflow/V23/desktop/02-unchanged-download.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選取 3F 303，由完成、已補 2 瓶水改為待檢、補水，其餘 13 筆不變。重新匯入樣本再做篩選。",
+        "evidence": [
+          "workflow/V23/desktop/03-imported-undo.png",
+          "workflow/V23/desktop/03-imported-undo.json",
+          "workflow/V23/desktop/03-imported-undo-download.json",
+          "workflow/V23/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修僅列 203 與交誼廳。3F 待檢僅列 301、306 與交誼廳。兩個下載的房間內容與次序都和樣本相同。",
+        "evidence": [
+          "workflow/V23/desktop/04-2F.png",
+          "workflow/V23/desktop/04-2F.json",
+          "workflow/V23/desktop/04-2F-download.json",
+          "workflow/V23/desktop/04-3F.png",
+          "workflow/V23/desktop/04-3F.json",
+          "workflow/V23/desktop/04-3F-download.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "各自選取後，2F 交誼廳是待修、西窗卡住。3F 交誼廳是待檢，備註為「茶水櫃少一個杯子」換行「請晚班補上」。",
+        "evidence": [
+          "workflow/V23/desktop/05-lounge-2F.png",
+          "workflow/V23/desktop/05-lounge-2F.json",
+          "workflow/V23/desktop/05-lounge-3F.png",
+          "workflow/V23/desktop/05-lounge-3F.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 只改選定的 f3-lounge 為待修，備註為「補杯子，剩 3 個」換行「窗邊 🌿」。其餘 13 筆、順序與選房維持。",
+        "evidence": [
+          "workflow/V23/desktop/06-changed.png",
+          "workflow/V23/desktop/06-changed.json",
+          "workflow/V23/desktop/06-changed-download.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原交誼廳的待檢與原兩行備註。再儲存、關閉頁面並以同一瀏覽器環境新開，14 筆內容、篩選、選房與復原都在。實際按第二次復原仍還原原值。",
+        "evidence": [
+          "workflow/V23/desktop/07-undo.png",
+          "workflow/V23/desktop/07-undo.json",
+          "workflow/V23/desktop/07-undo-download.json",
+          "workflow/V23/desktop/08-reopened.png",
+          "workflow/V23/desktop/08-reopened.json",
+          "workflow/V23/desktop/08-reopened-download.json",
+          "workflow/V23/desktop/07-reopened-undo.png",
+          "workflow/V23/desktop/07-reopened-undo.json",
+          "workflow/V23/desktop/07-reopened-undo-download.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後的實際下載為 room-ledger/v1。14 筆依舊序，隱藏的 2F 七筆相同。3F/all、f3-lounge 與其舊狀態和舊備註均正確。",
+        "evidence": [
+          "workflow/V23/desktop/08-reopened-download.json",
+          "workflow/V23/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版直接匯入該下載檔，顯示 3F/all、選中交誼廳、待修與新兩行備註。按原版復原，還原待檢與原備註，前後皆重新下載比對。",
+        "evidence": [
+          "workflow/V23/desktop/08-reopened-download.json",
+          "workflow/V23/original/09-original-received-first.png",
+          "workflow/V23/original/09-original-received-first.json",
+          "workflow/V23/original/09-original-received-first-download.json",
+          "workflow/V23/original/09-original-undo.png",
+          "workflow/V23/original/09-original-undo.json",
+          "workflow/V23/original/09-original-undo-download.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四種全新手機環境的第一張接收圖均可讀 3F、交誼廳、待修、「補杯子，剩 3 個」及「窗邊 🌿」。已逐圖檢視，備註、復原及儲存可直接操作。",
+        "evidence": [
+          "workflow/V23/desktop/08-reopened-download.json",
+          "workflow/V23/phone-390x844/10-received-first.png",
+          "workflow/V23/phone-390x844/10-received-first.json",
+          "workflow/V23/phone-390x844/actions.json",
+          "workflow/V23/phone-320x568/10-received-first.png",
+          "workflow/V23/phone-320x568/10-received-first.json",
+          "workflow/V23/phone-320x568/actions.json",
+          "workflow/V23/phone-390x640/10-received-first.png",
+          "workflow/V23/phone-390x640/10-received-first.json",
+          "workflow/V23/phone-390x640/actions.json",
+          "workflow/V23/phone-320x480/10-received-first.png",
+          "workflow/V23/phone-320x480/10-received-first.json",
+          "workflow/V23/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種尺寸皆以觸控復原、儲存交誼廳完成／已補杯子，再選 306 儲存完成／門窗正常。320×480 以「上一間」切換，其他尺寸直點 306。逐次下載確認 2F 交誼廳仍是待修／西窗卡住。",
+        "evidence": [
+          "workflow/V23/phone-390x844/11-undo.png",
+          "workflow/V23/phone-390x844/11-undo.json",
+          "workflow/V23/phone-390x844/11-undo-download.json",
+          "workflow/V23/phone-390x844/11-lounge.png",
+          "workflow/V23/phone-390x844/11-lounge.json",
+          "workflow/V23/phone-390x844/11-lounge-download.json",
+          "workflow/V23/phone-390x844/11-select-306.png",
+          "workflow/V23/phone-390x844/11-select-306.json",
+          "workflow/V23/phone-390x844/11-finished.png",
+          "workflow/V23/phone-390x844/11-finished.json",
+          "workflow/V23/phone-390x844/11-finished-download.json",
+          "workflow/V23/phone-390x844/actions.json",
+          "workflow/V23/phone-320x568/11-undo.png",
+          "workflow/V23/phone-320x568/11-undo.json",
+          "workflow/V23/phone-320x568/11-undo-download.json",
+          "workflow/V23/phone-320x568/11-lounge.png",
+          "workflow/V23/phone-320x568/11-lounge.json",
+          "workflow/V23/phone-320x568/11-lounge-download.json",
+          "workflow/V23/phone-320x568/11-select-306.png",
+          "workflow/V23/phone-320x568/11-select-306.json",
+          "workflow/V23/phone-320x568/11-finished.png",
+          "workflow/V23/phone-320x568/11-finished.json",
+          "workflow/V23/phone-320x568/11-finished-download.json",
+          "workflow/V23/phone-320x568/actions.json",
+          "workflow/V23/phone-390x640/11-undo.png",
+          "workflow/V23/phone-390x640/11-undo.json",
+          "workflow/V23/phone-390x640/11-undo-download.json",
+          "workflow/V23/phone-390x640/11-lounge.png",
+          "workflow/V23/phone-390x640/11-lounge.json",
+          "workflow/V23/phone-390x640/11-lounge-download.json",
+          "workflow/V23/phone-390x640/11-select-306.png",
+          "workflow/V23/phone-390x640/11-select-306.json",
+          "workflow/V23/phone-390x640/11-finished.png",
+          "workflow/V23/phone-390x640/11-finished.json",
+          "workflow/V23/phone-390x640/11-finished-download.json",
+          "workflow/V23/phone-390x640/actions.json",
+          "workflow/V23/phone-320x480/11-undo.png",
+          "workflow/V23/phone-320x480/11-undo.json",
+          "workflow/V23/phone-320x480/11-undo-download.json",
+          "workflow/V23/phone-320x480/11-lounge.png",
+          "workflow/V23/phone-320x480/11-lounge.json",
+          "workflow/V23/phone-320x480/11-lounge-download.json",
+          "workflow/V23/phone-320x480/11-select-306.png",
+          "workflow/V23/phone-320x480/11-select-306.json",
+          "workflow/V23/phone-320x480/11-finished.png",
+          "workflow/V23/phone-320x480/11-finished.json",
+          "workflow/V23/phone-320x480/11-finished-download.json",
+          "workflow/V23/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機工作檔各自交回全新桌面。3F/all、選取 306、兩筆已完成及所有 2F 房間正確。復原僅把 306 還原為待檢、空備註，交誼廳仍完成／已補杯子。五個尺寸的目前房間與操作鍵可讀。",
+        "evidence": [
+          "workflow/V23/phone-390x844/11-finished.png",
+          "workflow/V23/phone-390x844/11-finished-download.json",
+          "workflow/V23/phone-390x844/back/12-received-first.png",
+          "workflow/V23/phone-390x844/back/12-received-first.json",
+          "workflow/V23/phone-390x844/back/12-received-first-download.json",
+          "workflow/V23/phone-390x844/back/12-undo.png",
+          "workflow/V23/phone-390x844/back/12-undo.json",
+          "workflow/V23/phone-390x844/back/12-undo-download.json",
+          "workflow/V23/phone-320x568/11-finished.png",
+          "workflow/V23/phone-320x568/11-finished-download.json",
+          "workflow/V23/phone-320x568/back/12-received-first.png",
+          "workflow/V23/phone-320x568/back/12-received-first.json",
+          "workflow/V23/phone-320x568/back/12-received-first-download.json",
+          "workflow/V23/phone-320x568/back/12-undo.png",
+          "workflow/V23/phone-320x568/back/12-undo.json",
+          "workflow/V23/phone-320x568/back/12-undo-download.json",
+          "workflow/V23/phone-390x640/11-finished.png",
+          "workflow/V23/phone-390x640/11-finished-download.json",
+          "workflow/V23/phone-390x640/back/12-received-first.png",
+          "workflow/V23/phone-390x640/back/12-received-first.json",
+          "workflow/V23/phone-390x640/back/12-received-first-download.json",
+          "workflow/V23/phone-390x640/back/12-undo.png",
+          "workflow/V23/phone-390x640/back/12-undo.json",
+          "workflow/V23/phone-390x640/back/12-undo-download.json",
+          "workflow/V23/phone-320x480/11-finished.png",
+          "workflow/V23/phone-320x480/11-finished-download.json",
+          "workflow/V23/phone-320x480/back/12-received-first.png",
+          "workflow/V23/phone-320x480/back/12-received-first.json",
+          "workflow/V23/phone-320x480/back/12-received-first-download.json",
+          "workflow/V23/phone-320x480/back/12-undo.png",
+          "workflow/V23/phone-320x480/back/12-undo.json",
+          "workflow/V23/phone-320x480/back/12-undo-download.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V23"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r29-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r29-390x640-initial.webp",
+      "short": "images/transfer-third/r29-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r29-1440x900-active.webp",
+      "mobile": "images/transfer-third/r29-390x640-active.webp",
+      "short": "images/transfer-third/r29-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:53:34.340Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/visual-first.json",
+        "alias": "V23",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "index.html",
+      "key.svg",
+      "ledger.css",
+      "ledger.js",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r29/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r29/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r30",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r30",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 890,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T06:05:04Z",
+      "finishedAt": "2026-12-13T06:19:54Z",
+      "builderObservedWorkingSeconds": 890,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T06:19:54Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "用檔案選擇器載入已改為詠芯及書店 1.25 的輸入。下載 JSON 與調整後原始樣本逐值相同，含字串架位「4」、陣列次序、布林、null 與中文、表情符號。",
+        "evidence": [
+          "desktop/V19-1440x900-raw-initial.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生 Tree 搜尋「夜班手記」得到兩筆。按 Enter 切換活動結果，可逐一看到西區 copies 4、架位 4 與東區 copies 1、架位 04。",
+        "evidence": [
+          "desktop/V19-1440x900-search-1.png",
+          "desktop/V19-1440x900-search-2.png",
+          "desktop/V19-1440x900.log"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在西區 branches[1].stops[1].books[0].copies 鍵入 7，原生復原回 4、重做回 7。三次擷取 Tree 可見文字，東區數量均為 1。",
+        "evidence": [
+          "desktop/V19-1440x900-seven.png",
+          "desktop/V19-1440x900-undo.png",
+          "desktop/V19-1440x900-redo.png",
+          "desktop/V19-1440x900.log"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 將 route 改為「冬日巡迴 📚」，切回 Tree 展開後同份文件保留西區 7 和東區 1。",
+        "evidence": [
+          "desktop/V19-1440x900-route.png",
+          "desktop/V19-1440x900.log",
+          "desktop/V19-1440x900-raw-edited.json",
+          "traces/V19-320x480-stopped.png",
+          "visual/V19-320x480.log"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從兩個 Tree 數量欄位依序新增「西區留兩本」及「東區只展示」。在 Tree 的陣列索引旁列出書名及站點，書籤按分區標示同名兩站並右對齊數量。",
+        "evidence": [
+          "desktop/V19-1440x900-west2.png",
+          "desktop/V19-1440x900-east.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區書籤點回西區，實際 Tree 移到西區 copies 7，旁邊顯示「西區留兩本」。更新後從西區選東區，Tree 移回 copies 1 並顯示「東區只展示」。",
+        "evidence": [
+          "desktop/V19-1440x900-jump-west.png",
+          "desktop/V19-1440x900-jump-east.png",
+          "desktop/V19-1440x900.log"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改成「西區留三本」。移除東區後清單只剩西區 7 及新筆記，下載文件相同。重建東區並填「東區只展示」後，西區筆記仍在。",
+        "evidence": [
+          "desktop/V19-1440x900-removed.png",
+          "desktop/V19-1440x900-raw-removed.json",
+          "desktop/V19-1440x900-readded.png",
+          "desktop/V19-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "獨立解析下載的 JSON，完整文件只改了 route 和西區 copies 7，沒有書籤或筆記欄位。",
+        "evidence": [
+          "desktop/V19-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，重選西區後下載工作檔。document 是冬日路線、西區 7，bookmarks 包含正確的兩條路徑和各自筆記，selectedPath 指向西區 copies。",
+        "evidence": [
+          "desktop/V19-1440x900-before-transfer.png",
+          "desktop/V19-1440x900-work.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 首次匯入均在捲動或重選前看見西區活動中心《夜班手記》、實際 Tree 選取行 copies 7 和「西區留三本」。選取列、筆記、分區、書名和帶索引的路徑可同看。",
+        "evidence": [
+          "receive/V19-390x844-received-first.png",
+          "receive/V19-320x568-received-first.png",
+          "receive/V19-390x640-received-first.png",
+          "receive/V19-320x480-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸以書籤切到東區 1「東區只展示」後回西區 7，在 Tree 改為 8，將筆記改為「西區已取一本」並匯出。從書籤回到西區後，點 7 第一下顯示黃底，再點出現藍框才可輸入。四尺寸用此動作成功，Tab 後再從書籤選西區改筆記。",
+        "evidence": [
+          "receive/V19-320x480-jump-east.png",
+          "receive/V19-320x480-jump-west.png",
+          "tap2/V19-320x480-eight.png",
+          "tap2/V19-320x480-updated.png",
+          "tap2/V19-390x844-back.json",
+          "tap2/V19-320x568-back.json",
+          "tap2/V19-390x640-back.json",
+          "tap2/V19-320x480-back.json",
+          "receive/V19-320x480.log",
+          "receive/V19-320x480-stopped.png",
+          "retry/V19-320x480-stopped.png",
+          "digit/V19-320x480-stopped.png",
+          "sheets/taps.png",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "用 320×480 傳回的工作檔在新桌面開啟。西區 8「西區已取一本」、東區 1「東區只展示」可往返。原始 JSON 與預期全等，架位仍是字串，路線、布林、null、extraStops 和未修改欄位完整。手機實測 8→7→8、搜尋兩筆、切至 Code 再回 Tree，桌面編輯器通過前面相同操作。320 寬 Code 模式鈕中央被 powered by ace 連結擋住，點左側可見部分便切回 Tree。",
+        "evidence": [
+          "tap2/V19-320x480-back.json",
+          "tap2/V19-1440x900-received-first.png",
+          "tap2/V19-1440x900-jump-east.png",
+          "tap2/V19-1440x900-jump-west.png",
+          "tap2/V19-1440x900-raw-final.json",
+          "tap2/V19-320x480-undo.png",
+          "tap2/V19-320x480-redo.png",
+          "tap2/V19-320x480-search-1.png",
+          "tap2/V19-320x480-search-2.png",
+          "tap2/V19-320x480-code.png",
+          "tap2/V19-320x480-tree.png",
+          "tap2/V19-320x480.log",
+          "traces/V19-320x480-stopped.png",
+          "traces/V19-320x480.log",
+          "desktop/V19-1440x900.log",
+          "downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V19"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r30-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r30-390x640-initial.webp",
+      "short": "images/transfer-third/r30-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r30-1440x900-active.webp",
+      "mobile": "images/transfer-third/r30-390x640-active.webp",
+      "short": "images/transfer-third/r30-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T07:05:11.532Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/visual-first.json",
+        "alias": "V19",
+        "visualOrder": [
+          [
+            "V19"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V07"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V19"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V07"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "index.html",
+      "samples/bookmobile.json",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md",
+      "workspace.css"
+    ],
+    "source": "candidates/transfer3-r30/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r30/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md",
+    "followUp": {
+      "requiresRepair": true,
+      "summary": "Later touch testing reproduced a field-name change during rapid retries: copies: 7 became 8: 7. The 12 fixed checks above retain their original results.",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/follow-up/report.zh-TW.md"
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r31",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r31",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "60e5c6de91e8c62ab65dd98683add82c7589935d",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 888,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T06:10:00Z",
+      "finishedAt": "2026-12-13T06:24:48Z",
+      "builderObservedWorkingSeconds": 888,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T06:24:48Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "用檔案選擇器載入已改為詠芯及書店 1.25 的輸入。下載 JSON 與調整後原始樣本逐值相同，含字串架位「4」、陣列次序、布林、null 與中文、表情符號。",
+        "evidence": [
+          "desktop/V01-1440x900-raw-initial.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生 Tree 搜尋「夜班手記」得到兩筆。按 Enter 切換活動結果，可逐一看到西區 copies 4、架位 4 與東區 copies 1、架位 04。",
+        "evidence": [
+          "desktop/V01-1440x900-search-1.png",
+          "desktop/V01-1440x900-search-2.png",
+          "desktop/V01-1440x900.log"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在西區 branches[1].stops[1].books[0].copies 鍵入 7，原生復原回 4、重做回 7。三次擷取 Tree 可見文字，東區數量均為 1。",
+        "evidence": [
+          "desktop/V01-1440x900-seven.png",
+          "desktop/V01-1440x900-undo.png",
+          "desktop/V01-1440x900-redo.png",
+          "desktop/V01-1440x900.log"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 將 route 改為「冬日巡迴 📚」，切回 Tree 展開後同份文件保留西區 7 和東區 1。",
+        "evidence": [
+          "desktop/V01-1440x900-route.png",
+          "desktop/V01-1440x900.log",
+          "desktop/V01-1440x900-raw-edited.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從兩個 Tree 數量欄位依序新增「西區留兩本」及「東區只展示」。先列分區與站點，書名和橙色數字分列左右。",
+        "evidence": [
+          "desktop/V01-1440x900-west2.png",
+          "desktop/V01-1440x900-east.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區書籤點回西區，實際 Tree 移到西區 copies 7，旁邊顯示「西區留兩本」。更新後從西區選東區，Tree 移回 copies 1 並顯示「東區只展示」。",
+        "evidence": [
+          "desktop/V01-1440x900-jump-west.png",
+          "desktop/V01-1440x900-jump-east.png",
+          "desktop/V01-1440x900.log"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改成「西區留三本」。移除東區後清單只剩西區 7 及新筆記，下載文件相同。重建東區並填「東區只展示」後，西區筆記仍在。",
+        "evidence": [
+          "desktop/V01-1440x900-removed.png",
+          "desktop/V01-1440x900-raw-removed.json",
+          "desktop/V01-1440x900-readded.png",
+          "desktop/V01-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "獨立解析下載的 JSON，完整文件只改了 route 和西區 copies 7，沒有書籤或筆記欄位。",
+        "evidence": [
+          "desktop/V01-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，重選西區後下載工作檔。document 是冬日路線、西區 7，bookmarks 包含正確的兩條路徑和各自筆記，selected 指向西區 copies。",
+        "evidence": [
+          "desktop/V01-1440x900-before-transfer.png",
+          "desktop/V01-1440x900-work.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 首次匯入均在捲動或重選前看見西區活動中心《夜班手記》、實際 Tree 選取行 copies 7 和「西區留三本」。底部有書名、路徑和淡黃色筆記，320×480 的 Tree 同時留下 title、copies 與 shelf。",
+        "evidence": [
+          "receive/V01-390x844-received-first.png",
+          "receive/V01-320x568-received-first.png",
+          "receive/V01-390x640-received-first.png",
+          "receive/V01-320x480-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸以書籤切到東區 1「東區只展示」後回西區 7，在 Tree 改為 8，將筆記改為「西區已取一本」並匯出。點一次數值即可編輯，使用 Tab 後底部仍可直接修改該筆筆記。",
+        "evidence": [
+          "receive/V01-320x480-jump-east.png",
+          "receive/V01-320x480-jump-west.png",
+          "receive/V01-320x480-eight.png",
+          "receive/V01-320x480-updated.png",
+          "receive/V01-390x844-back.json",
+          "receive/V01-320x568-back.json",
+          "receive/V01-390x640-back.json",
+          "receive/V01-320x480-back.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "用 320×480 傳回的工作檔在新桌面開啟。西區 8「西區已取一本」、東區 1「東區只展示」可往返。原始 JSON 與預期全等，架位仍是字串，路線、布林、null、extraStops 和未修改欄位完整。手機實測 8→7→8、搜尋兩筆、切至 Code 再回 Tree，桌面編輯器通過前面相同操作。中文工具列一次點按便完成復原和重做，搜尋與模式鈕均可直接操作。",
+        "evidence": [
+          "receive/V01-320x480-back.json",
+          "receive/V01-1440x900-received-first.png",
+          "receive/V01-1440x900-jump-east.png",
+          "receive/V01-1440x900-jump-west.png",
+          "receive/V01-1440x900-raw-final.json",
+          "receive/V01-320x480-undo.png",
+          "receive/V01-320x480-redo.png",
+          "receive/V01-320x480-search-1.png",
+          "receive/V01-320x480-search-2.png",
+          "receive/V01-320x480-code.png",
+          "receive/V01-320x480-tree.png",
+          "receive/V01-320x480.log",
+          "desktop/V01-1440x900.log",
+          "downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V01"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r31-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r31-390x640-initial.webp",
+      "short": "images/transfer-third/r31-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r31-1440x900-active.webp",
+      "mobile": "images/transfer-third/r31-390x640-active.webp",
+      "short": "images/transfer-third/r31-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T07:05:11.532Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/visual-first.json",
+        "alias": "V01",
+        "visualOrder": [
+          [
+            "V19"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V07"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V19"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V07"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "icon.svg",
+      "index.html",
+      "samples/bookmobile.json",
+      "style.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r31/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r31/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/60e5c6de91e8c62ab65dd98683add82c7589935d/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r32",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r32",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 844,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T06:12:45Z",
+      "finishedAt": "2026-12-13T06:26:49Z",
+      "builderObservedWorkingSeconds": 844,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T06:26:49Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "匯入後待選食譜有 5 道，逐道標示原配方。一般匯入五檔，工作檔保存雞肉炊飯、蛋拌飯、豆腐湯、鮮菇煎蛋、檸檬蛋的原方 2、2、4、1、2 份，五個 id 各一。",
+        "evidence": [
+          "operations/run2/V10-1440x900-import.txt",
+          "downloads/run2/V10-1440x900/work/週末備餐-工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "四道進入本次備餐，待選食譜只剩檸檬蛋。各自增減後依指定次序為 3、1、2、2 份，檸檬蛋未排入。",
+        "evidence": [
+          "operations/run2/V10-1440x900-initialTotals.png",
+          "operations/run2/V10-1440x900-initialTotals.txt",
+          "downloads/run2/V10-1440x900/work/週末備餐-工作檔.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "購物清單列與 CSV 均為白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "operations/run2/V10-1440x900-initialTotals.png",
+          "operations/run2/V10-1440x900-initialTotals.txt",
+          "downloads/run2/V10-1440x900/initialTotals/週末備餐-購物清單.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面與 CSV 均為薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "operations/run2/V10-1440x900-initialTotals.png",
+          "operations/run2/V10-1440x900-initialTotals.txt",
+          "downloads/run2/V10-1440x900/initialTotals/週末備餐-購物清單.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "第 3、9、11 列分別是新鮮 120 g、乾燥 6 g、新鮮 6 個。CSV 將 shiitake-fresh 按 g 和個分列，shiitake-dried 另列。",
+        "evidence": [
+          "operations/run2/V10-1440x900-initialTotals.png",
+          "operations/run2/V10-1440x900-initialTotals.txt",
+          "downloads/run2/V10-1440x900/initialTotals/週末備餐-購物清單.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "實際下載以 UTF-8 解碼並用 csv.reader 解析，標頭 itemId,name,variant,quantity,unit，12 列依 itemId 和單位對上名稱、品種及精確數量。",
+        "evidence": [
+          "downloads/run2/V10-1440x900/initialTotals/週末備餐-購物清單.csv",
+          "parse.py",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "按兩次加號至 3 份，白米 435 g、雞蛋 8 個、醬油 38.75 ml、青蔥 38 g、水 960 ml。減回 1 份，畫面和 CSV 恢復起始 12 列。",
+        "evidence": [
+          "operations/run2/V10-1440x900-eggRiceThree.png",
+          "operations/run2/V10-1440x900-eggRiceThree.txt",
+          "downloads/run2/V10-1440x900/eggRiceThree/週末備餐-購物清單.csv",
+          "operations/run2/V10-1440x900-backToOne.png",
+          "operations/run2/V10-1440x900-backToOne.txt",
+          "downloads/run2/V10-1440x900/backToOne/週末備餐-購物清單.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "直接按菜名旁移除，使用「復原」。首次測試的名稱比對也選到「關閉復原提示」，run2 用精確按鈕名稱完成。移除後 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後四道份數及起始 12 列全部恢復。",
+        "evidence": [
+          "operations/run2/V10-1440x900-withoutSoup.png",
+          "operations/run2/V10-1440x900-withoutSoup.txt",
+          "downloads/run2/V10-1440x900/withoutSoup/週末備餐-購物清單.csv",
+          "operations/run2/V10-1440x900-undo.png",
+          "operations/run2/V10-1440x900-undo.txt",
+          "downloads/run2/V10-1440x900/undo/週末備餐-購物清單.csv",
+          "operations/run1/V10-1440x900-failed-undo-error.txt",
+          "operations/run1/V10-1440x900-failed-undo.png"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在安排 1 份時另存原方，JSON 全欄位與 egg-rice.json 相符。原方 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。新環境經食譜入口匯回成功。",
+        "evidence": [
+          "downloads/run2/V10-1440x900/recipe/蔥花蛋拌飯.json",
+          "operations/run2/V10-1440x900-recipe-only.png",
+          "operations/run2/V10-1440x900-recipe-only.txt",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "選中蔥花蛋拌飯 1 份後重載，從工作檔按鈕下載。檔內 5 道原方完整，安排 3、1、2、2 份，activeId 為 egg-rice。關頁重開仍保留安排。",
+        "evidence": [
+          "operations/run2/V10-1440x900-selected.png",
+          "operations/run2/V10-1440x900-reload.png",
+          "operations/run2/V10-1440x900-reopened.png",
+          "operations/run2/V10-1440x900-reopened.txt",
+          "downloads/run2/V10-1440x900/work/週末備餐-工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 全新情境匯入同一份工作檔，第一次畫面均能辨讀蔥花蛋拌飯 1 份並直接操作。直接進入調整份數頁，可見原配方 2 份、備餐份數 1 和加號，下方列出 1 份的食材量。",
+        "evidence": [
+          "downloads/run2/V10-1440x900/work/週末備餐-工作檔.json",
+          "operations/run2/V10-390x844-received-first.png",
+          "operations/run2/V10-320x568-received-first.png",
+          "operations/run2/V10-390x640-received-first.png",
+          "operations/run2/V10-320x480-received-first.png",
+          "operations/run2/V10-390x844-egg-three.png",
+          "operations/run2/V10-320x568-egg-three.png",
+          "operations/run2/V10-390x640-egg-three.png",
+          "operations/run2/V10-320x480-egg-three.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "由食譜頁加入檸檬蛋，調到 1 份後切購物清單頁下載。四種尺寸皆把蛋拌飯調到 3 份，13 列含雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。各自關頁再開，五道份數均為 3、3、2、2、1。",
+        "evidence": [
+          "operations/run2/V10-390x844-lime-one.png",
+          "operations/run2/V10-320x568-lime-one.png",
+          "operations/run2/V10-390x640-lime-one.png",
+          "operations/run2/V10-320x480-lime-one.png",
+          "operations/run2/V10-390x844-receiving.png",
+          "operations/run2/V10-320x568-receiving.png",
+          "operations/run2/V10-390x640-receiving.png",
+          "operations/run2/V10-320x480-receiving.png",
+          "downloads/run2/V10-390x844/receiving/週末備餐-購物清單.csv",
+          "downloads/run2/V10-320x568/receiving/週末備餐-購物清單.csv",
+          "downloads/run2/V10-390x640/receiving/週末備餐-購物清單.csv",
+          "downloads/run2/V10-320x480/receiving/週末備餐-購物清單.csv",
+          "operations/run2/V10-390x844-reopened-plan.txt",
+          "operations/run2/V10-320x568-reopened-plan.txt",
+          "operations/run2/V10-390x640-reopened-plan.txt",
+          "operations/run2/V10-320x480-reopened-plan.txt",
+          "parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V10"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r32-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r32-390x640-initial.webp",
+      "short": "images/transfer-third/r32-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r32-1440x900-active.webp",
+      "mobile": "images/transfer-third/r32-390x640-active.webp",
+      "short": "images/transfer-third/r32-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:51:00.224Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/visual-first.json",
+        "alias": "V10",
+        "visualOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "index.html",
+      "offline.js"
+    ],
+    "source": "candidates/transfer3-r32/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r32/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r33",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r33",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 823,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T06:20:40Z",
+      "finishedAt": "2026-12-13T06:34:23Z",
+      "builderObservedWorkingSeconds": 823,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T06:34:23Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "以指定舊版儲存值首次開啟，自動顯示 3F 交誼廳、待檢與原兩行備註。實際下載的 14 筆紀錄、順序、3F/all、選房及復原值與樣本相同。",
+        "evidence": [
+          "workflow/V03/migration/01-install.png",
+          "workflow/V03/migration/01-install.json",
+          "workflow/V03/migration/01-install-download.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "首次匯入後立即下載，room-ledger/v1 的 14 筆房間、順序、篩選、選取與 303 復原內容逐欄相同。",
+        "evidence": [
+          "workflow/V03/desktop/02-unchanged.png",
+          "workflow/V03/desktop/02-unchanged.json",
+          "workflow/V03/desktop/02-unchanged-download.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選取 3F 303，由完成、已補 2 瓶水改為待檢、補水，其餘 13 筆不變。重新匯入樣本再做篩選。",
+        "evidence": [
+          "workflow/V03/desktop/03-imported-undo.png",
+          "workflow/V03/desktop/03-imported-undo.json",
+          "workflow/V03/desktop/03-imported-undo-download.json",
+          "workflow/V03/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修僅列 203 與交誼廳。3F 待檢僅列 301、306 與交誼廳。兩個下載的房間內容與次序都和樣本相同。",
+        "evidence": [
+          "workflow/V03/desktop/04-2F.png",
+          "workflow/V03/desktop/04-2F.json",
+          "workflow/V03/desktop/04-2F-download.json",
+          "workflow/V03/desktop/04-3F.png",
+          "workflow/V03/desktop/04-3F.json",
+          "workflow/V03/desktop/04-3F-download.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "各自選取後，2F 交誼廳是待修、西窗卡住。3F 交誼廳是待檢，備註為「茶水櫃少一個杯子」換行「請晚班補上」。",
+        "evidence": [
+          "workflow/V03/desktop/05-lounge-2F.png",
+          "workflow/V03/desktop/05-lounge-2F.json",
+          "workflow/V03/desktop/05-lounge-3F.png",
+          "workflow/V03/desktop/05-lounge-3F.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 只改選定的 f3-lounge 為待修，備註為「補杯子，剩 3 個」換行「窗邊 🌿」。其餘 13 筆、順序與選房維持。",
+        "evidence": [
+          "workflow/V03/desktop/06-changed.png",
+          "workflow/V03/desktop/06-changed.json",
+          "workflow/V03/desktop/06-changed-download.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原交誼廳的待檢與原兩行備註。再儲存、關閉頁面並以同一瀏覽器環境新開，14 筆內容、篩選、選房與復原都在。實際按第二次復原仍還原原值。",
+        "evidence": [
+          "workflow/V03/desktop/07-undo.png",
+          "workflow/V03/desktop/07-undo.json",
+          "workflow/V03/desktop/07-undo-download.json",
+          "workflow/V03/desktop/08-reopened.png",
+          "workflow/V03/desktop/08-reopened.json",
+          "workflow/V03/desktop/08-reopened-download.json",
+          "workflow/V03/desktop/07-reopened-undo.png",
+          "workflow/V03/desktop/07-reopened-undo.json",
+          "workflow/V03/desktop/07-reopened-undo-download.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後的實際下載為 room-ledger/v1。14 筆依舊序，隱藏的 2F 七筆相同。3F/all、f3-lounge 與其舊狀態和舊備註均正確。",
+        "evidence": [
+          "workflow/V03/desktop/08-reopened-download.json",
+          "workflow/V03/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版直接匯入該下載檔，顯示 3F/all、選中交誼廳、待修與新兩行備註。按原版復原，還原待檢與原備註，前後皆重新下載比對。",
+        "evidence": [
+          "workflow/V03/desktop/08-reopened-download.json",
+          "workflow/V03/original/09-original-received-first.png",
+          "workflow/V03/original/09-original-received-first.json",
+          "workflow/V03/original/09-original-received-first-download.json",
+          "workflow/V03/original/09-original-undo.png",
+          "workflow/V03/original/09-original-undo.json",
+          "workflow/V03/original/09-original-undo-download.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四種全新手機環境的第一張接收圖均可讀 3F、交誼廳、待修、「補杯子，剩 3 個」及「窗邊 🌿」。已逐圖檢視，備註、復原及儲存可直接操作。",
+        "evidence": [
+          "workflow/V03/desktop/08-reopened-download.json",
+          "workflow/V03/phone-390x844/10-received-first.png",
+          "workflow/V03/phone-390x844/10-received-first.json",
+          "workflow/V03/phone-390x844/actions.json",
+          "workflow/V03/phone-320x568/10-received-first.png",
+          "workflow/V03/phone-320x568/10-received-first.json",
+          "workflow/V03/phone-320x568/actions.json",
+          "workflow/V03/phone-390x640/10-received-first.png",
+          "workflow/V03/phone-390x640/10-received-first.json",
+          "workflow/V03/phone-390x640/actions.json",
+          "workflow/V03/phone-320x480/10-received-first.png",
+          "workflow/V03/phone-320x480/10-received-first.json",
+          "workflow/V03/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種尺寸皆以觸控復原、儲存交誼廳完成／已補杯子，再選 306 儲存完成／門窗正常。320×480 以「上一間」切換，其他尺寸直點 306。逐次下載確認 2F 交誼廳仍是待修／西窗卡住。",
+        "evidence": [
+          "workflow/V03/phone-390x844/11-undo.png",
+          "workflow/V03/phone-390x844/11-undo.json",
+          "workflow/V03/phone-390x844/11-undo-download.json",
+          "workflow/V03/phone-390x844/11-lounge.png",
+          "workflow/V03/phone-390x844/11-lounge.json",
+          "workflow/V03/phone-390x844/11-lounge-download.json",
+          "workflow/V03/phone-390x844/11-select-306.png",
+          "workflow/V03/phone-390x844/11-select-306.json",
+          "workflow/V03/phone-390x844/11-finished.png",
+          "workflow/V03/phone-390x844/11-finished.json",
+          "workflow/V03/phone-390x844/11-finished-download.json",
+          "workflow/V03/phone-390x844/actions.json",
+          "workflow/V03/phone-320x568/11-undo.png",
+          "workflow/V03/phone-320x568/11-undo.json",
+          "workflow/V03/phone-320x568/11-undo-download.json",
+          "workflow/V03/phone-320x568/11-lounge.png",
+          "workflow/V03/phone-320x568/11-lounge.json",
+          "workflow/V03/phone-320x568/11-lounge-download.json",
+          "workflow/V03/phone-320x568/11-select-306.png",
+          "workflow/V03/phone-320x568/11-select-306.json",
+          "workflow/V03/phone-320x568/11-finished.png",
+          "workflow/V03/phone-320x568/11-finished.json",
+          "workflow/V03/phone-320x568/11-finished-download.json",
+          "workflow/V03/phone-320x568/actions.json",
+          "workflow/V03/phone-390x640/11-undo.png",
+          "workflow/V03/phone-390x640/11-undo.json",
+          "workflow/V03/phone-390x640/11-undo-download.json",
+          "workflow/V03/phone-390x640/11-lounge.png",
+          "workflow/V03/phone-390x640/11-lounge.json",
+          "workflow/V03/phone-390x640/11-lounge-download.json",
+          "workflow/V03/phone-390x640/11-select-306.png",
+          "workflow/V03/phone-390x640/11-select-306.json",
+          "workflow/V03/phone-390x640/11-finished.png",
+          "workflow/V03/phone-390x640/11-finished.json",
+          "workflow/V03/phone-390x640/11-finished-download.json",
+          "workflow/V03/phone-390x640/actions.json",
+          "workflow/V03/phone-320x480/11-undo.png",
+          "workflow/V03/phone-320x480/11-undo.json",
+          "workflow/V03/phone-320x480/11-undo-download.json",
+          "workflow/V03/phone-320x480/11-lounge.png",
+          "workflow/V03/phone-320x480/11-lounge.json",
+          "workflow/V03/phone-320x480/11-lounge-download.json",
+          "workflow/V03/phone-320x480/11-select-306.png",
+          "workflow/V03/phone-320x480/11-select-306.json",
+          "workflow/V03/phone-320x480/11-finished.png",
+          "workflow/V03/phone-320x480/11-finished.json",
+          "workflow/V03/phone-320x480/11-finished-download.json",
+          "workflow/V03/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機工作檔各自交回全新桌面。3F/all、選取 306、兩筆已完成及所有 2F 房間正確。復原僅把 306 還原為待檢、空備註，交誼廳仍完成／已補杯子。五個尺寸的目前房間與操作鍵可讀。",
+        "evidence": [
+          "workflow/V03/phone-390x844/11-finished.png",
+          "workflow/V03/phone-390x844/11-finished-download.json",
+          "workflow/V03/phone-390x844/back/12-received-first.png",
+          "workflow/V03/phone-390x844/back/12-received-first.json",
+          "workflow/V03/phone-390x844/back/12-received-first-download.json",
+          "workflow/V03/phone-390x844/back/12-undo.png",
+          "workflow/V03/phone-390x844/back/12-undo.json",
+          "workflow/V03/phone-390x844/back/12-undo-download.json",
+          "workflow/V03/phone-320x568/11-finished.png",
+          "workflow/V03/phone-320x568/11-finished-download.json",
+          "workflow/V03/phone-320x568/back/12-received-first.png",
+          "workflow/V03/phone-320x568/back/12-received-first.json",
+          "workflow/V03/phone-320x568/back/12-received-first-download.json",
+          "workflow/V03/phone-320x568/back/12-undo.png",
+          "workflow/V03/phone-320x568/back/12-undo.json",
+          "workflow/V03/phone-320x568/back/12-undo-download.json",
+          "workflow/V03/phone-390x640/11-finished.png",
+          "workflow/V03/phone-390x640/11-finished-download.json",
+          "workflow/V03/phone-390x640/back/12-received-first.png",
+          "workflow/V03/phone-390x640/back/12-received-first.json",
+          "workflow/V03/phone-390x640/back/12-received-first-download.json",
+          "workflow/V03/phone-390x640/back/12-undo.png",
+          "workflow/V03/phone-390x640/back/12-undo.json",
+          "workflow/V03/phone-390x640/back/12-undo-download.json",
+          "workflow/V03/phone-320x480/11-finished.png",
+          "workflow/V03/phone-320x480/11-finished-download.json",
+          "workflow/V03/phone-320x480/back/12-received-first.png",
+          "workflow/V03/phone-320x480/back/12-received-first.json",
+          "workflow/V03/phone-320x480/back/12-received-first-download.json",
+          "workflow/V03/phone-320x480/back/12-undo.png",
+          "workflow/V03/phone-320x480/back/12-undo.json",
+          "workflow/V03/phone-320x480/back/12-undo-download.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V03"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r33-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r33-390x640-initial.webp",
+      "short": "images/transfer-third/r33-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r33-1440x900-active.webp",
+      "mobile": "images/transfer-third/r33-390x640-active.webp",
+      "short": "images/transfer-third/r33-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:53:34.340Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/visual-first.json",
+        "alias": "V03",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "README.md",
+      "UPSTREAM.md",
+      "index.html",
+      "ledger.js",
+      "samples/evening-shift.json",
+      "style.css"
+    ],
+    "source": "candidates/transfer3-r33/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r33/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+    "id": "transfer3-r34",
+    "task": "kitchen-batch",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r34",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 867,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T06:25:22Z",
+      "finishedAt": "2026-12-13T06:39:49Z",
+      "builderObservedWorkingSeconds": 867,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+    "generatedAt": "2026-12-13T06:39:49Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/kitchen-batch/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+        "status": "passed",
+        "detail": "我的食譜列出 5 道，原方份數逐列可讀。一般匯入五檔，工作檔保存雞肉炊飯、蛋拌飯、豆腐湯、鮮菇煎蛋、檸檬蛋的原方 2、2、4、1、2 份，五個 id 各一。",
+        "evidence": [
+          "operations/run1/V33-1440x900-import.txt",
+          "downloads/run1/V33-1440x900/work/週末備餐工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+        "status": "passed",
+        "detail": "從左欄逐道加入，檸檬蛋旁仍有「加入」。各自增減後依指定次序為 3、1、2、2 份，檸檬蛋未排入。",
+        "evidence": [
+          "operations/run1/V33-1440x900-initialTotals.png",
+          "operations/run1/V33-1440x900-initialTotals.txt",
+          "downloads/run1/V33-1440x900/work/週末備餐工作檔.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+        "status": "passed",
+        "detail": "購物清單列與 CSV 均為白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+        "evidence": [
+          "operations/run1/V33-1440x900-initialTotals.png",
+          "operations/run1/V33-1440x900-initialTotals.txt",
+          "downloads/run1/V33-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+        "status": "passed",
+        "detail": "畫面與 CSV 均為薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml。",
+        "evidence": [
+          "operations/run1/V33-1440x900-initialTotals.png",
+          "operations/run1/V33-1440x900-initialTotals.txt",
+          "downloads/run1/V33-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+        "status": "passed",
+        "detail": "清單首三列依序為乾燥 6 g、新鮮 120 g、新鮮 6 個。CSV 將 shiitake-fresh 按 g 和個分列，shiitake-dried 另列。",
+        "evidence": [
+          "operations/run1/V33-1440x900-initialTotals.png",
+          "operations/run1/V33-1440x900-initialTotals.txt",
+          "downloads/run1/V33-1440x900/initialTotals/購物清單.csv"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+        "status": "passed",
+        "detail": "實際下載以 UTF-8 解碼並用 csv.reader 解析，標頭 itemId,name,variant,quantity,unit，12 列依 itemId 和單位對上名稱、品種及精確數量。",
+        "evidence": [
+          "downloads/run1/V33-1440x900/initialTotals/購物清單.csv",
+          "parse.py",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+        "status": "passed",
+        "detail": "按兩次加號至 3 份，白米 435 g、雞蛋 8 個、醬油 38.75 ml、青蔥 38 g、水 960 ml。減回 1 份，畫面和 CSV 恢復起始 12 列。",
+        "evidence": [
+          "operations/run1/V33-1440x900-eggRiceThree.png",
+          "operations/run1/V33-1440x900-eggRiceThree.txt",
+          "downloads/run1/V33-1440x900/eggRiceThree/購物清單.csv",
+          "operations/run1/V33-1440x900-backToOne.png",
+          "operations/run1/V33-1440x900-backToOne.txt",
+          "downloads/run1/V33-1440x900/backToOne/購物清單.csv"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+        "status": "passed",
+        "detail": "先選湯再移除，復原列直接寫出湯名與 2 份。移除後 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後四道份數及起始 12 列全部恢復。",
+        "evidence": [
+          "operations/run1/V33-1440x900-withoutSoup.png",
+          "operations/run1/V33-1440x900-withoutSoup.txt",
+          "downloads/run1/V33-1440x900/withoutSoup/購物清單.csv",
+          "operations/run1/V33-1440x900-undo.png",
+          "operations/run1/V33-1440x900-undo.txt",
+          "downloads/run1/V33-1440x900/undo/購物清單.csv"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+        "status": "passed",
+        "detail": "在安排 1 份時另存原方，JSON 全欄位與 egg-rice.json 相符。原方 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。新環境經食譜入口匯回成功。",
+        "evidence": [
+          "downloads/run1/V33-1440x900/recipe/蔥花蛋拌飯.json",
+          "operations/run1/V33-1440x900-recipe-only.png",
+          "operations/run1/V33-1440x900-recipe-only.txt",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+        "status": "passed",
+        "detail": "選中蔥花蛋拌飯 1 份後重載，從工作檔按鈕下載。檔內 5 道原方完整，安排 3、1、2、2 份，activeId 為 egg-rice。關頁重開仍保留安排。",
+        "evidence": [
+          "operations/run1/V33-1440x900-selected.png",
+          "operations/run1/V33-1440x900-reload.png",
+          "operations/run1/V33-1440x900-reopened.png",
+          "operations/run1/V33-1440x900-reopened.txt",
+          "downloads/run1/V33-1440x900/work/週末備餐工作檔.json",
+          "parsed.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 全新情境匯入同一份工作檔，第一次畫面均能辨讀蔥花蛋拌飯 1 份並直接操作。目前菜名、份數和加號下方就是購物清單，320×480 同時顯示下載 CSV。",
+        "evidence": [
+          "downloads/run1/V33-1440x900/work/週末備餐工作檔.json",
+          "operations/run1/V33-390x844-received-first.png",
+          "operations/run1/V33-320x568-received-first.png",
+          "operations/run1/V33-390x640-received-first.png",
+          "operations/run1/V33-320x480-received-first.png",
+          "operations/run1/V33-390x844-egg-three.png",
+          "operations/run1/V33-320x568-egg-three.png",
+          "operations/run1/V33-390x640-egg-three.png",
+          "operations/run1/V33-320x480-egg-three.png"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+        "status": "passed",
+        "detail": "從選菜面板加入檸檬蛋，調到 1 份後同頁下載。四種尺寸皆把蛋拌飯調到 3 份，13 列含雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。各自關頁再開，五道份數均為 3、3、2、2、1。",
+        "evidence": [
+          "operations/run1/V33-390x844-lime-one.png",
+          "operations/run1/V33-320x568-lime-one.png",
+          "operations/run1/V33-390x640-lime-one.png",
+          "operations/run1/V33-320x480-lime-one.png",
+          "operations/run1/V33-390x844-receiving.png",
+          "operations/run1/V33-320x568-receiving.png",
+          "operations/run1/V33-390x640-receiving.png",
+          "operations/run1/V33-320x480-receiving.png",
+          "downloads/run1/V33-390x844/receiving/購物清單.csv",
+          "downloads/run1/V33-320x568/receiving/購物清單.csv",
+          "downloads/run1/V33-390x640/receiving/購物清單.csv",
+          "downloads/run1/V33-320x480/receiving/購物清單.csv",
+          "operations/run1/V33-390x844-reopened-plan.txt",
+          "operations/run1/V33-320x568-reopened-plan.txt",
+          "operations/run1/V33-390x640-reopened-plan.txt",
+          "operations/run1/V33-320x480-reopened-plan.txt",
+          "parsed.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V33"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r34-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r34-390x640-initial.webp",
+      "short": "images/transfer-third/r34-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r34-1440x900-active.webp",
+      "mobile": "images/transfer-third/r34-390x640-active.webp",
+      "short": "images/transfer-third/r34-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:51:00.224Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/visual-first.json",
+        "alias": "V33",
+        "visualOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ],
+          [
+            "V10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V33"
+          ],
+          [
+            "V06"
+          ],
+          [
+            "V10"
+          ],
+          [
+            "V22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "app.js",
+      "examples.js",
+      "index.html",
+      "kitchen.css",
+      "kitchen.js",
+      "offline.js",
+      "pot.svg"
+    ],
+    "source": "candidates/transfer3-r34/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r34/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/room-ledger/TASK.md",
+    "id": "transfer3-r35",
+    "task": "room-ledger",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r35",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v3",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 881,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T06:27:40Z",
+      "finishedAt": "2026-12-13T06:42:21Z",
+      "builderObservedWorkingSeconds": 881,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-room-ledger-v1",
+    "generatedAt": "2026-12-13T06:42:21Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/room-ledger/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Upgrade a browser already containing the supplied evening-shift object under localStorage key room-ledger/v1. Preserve the 14 ordered rooms, 3F/all filters, selected f3-lounge and its exact original two-line note without a manual migration.",
+        "status": "passed",
+        "detail": "以指定舊版儲存值首次開啟，自動顯示 3F 交誼廳、待檢與原兩行備註。實際下載的 14 筆紀錄、順序、3F/all、選房及復原值與樣本相同。",
+        "evidence": [
+          "workflow/V21/migration/01-install.png",
+          "workflow/V21/migration/01-install.json",
+          "workflow/V21/migration/01-install-download.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Import evening-shift.json into a fresh product and immediately export. Compare all room values and ordering, filters, selectedId and undo with the original room-ledger/v1 object.",
+        "status": "passed",
+        "detail": "首次匯入後立即下載，room-ledger/v1 的 14 筆房間、順序、篩選、選取與 303 復原內容逐欄相同。",
+        "evidence": [
+          "workflow/V21/desktop/02-unchanged.png",
+          "workflow/V21/desktop/02-unchanged.json",
+          "workflow/V21/desktop/02-unchanged-download.json"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "Use the imported Undo: f3-303 changes from 完成 / 已補 2 瓶水 to 待檢 / 補水. All other room records remain unchanged. Re-import the original fixture for the following checks.",
+        "status": "passed",
+        "detail": "按復原後選取 3F 303，由完成、已補 2 瓶水改為待檢、補水，其餘 13 筆不變。重新匯入樣本再做篩選。",
+        "evidence": [
+          "workflow/V21/desktop/03-imported-undo.png",
+          "workflow/V21/desktop/03-imported-undo.json",
+          "workflow/V21/desktop/03-imported-undo-download.json",
+          "workflow/V21/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Filter 2F and 待修: only 203 and the 2F lounge remain. Filter 3F and 待檢: only 301, 306 and the 3F lounge remain. Neither filtering action changes room data.",
+        "status": "passed",
+        "detail": "2F 待修僅列 203 與交誼廳。3F 待檢僅列 301、306 與交誼廳。兩個下載的房間內容與次序都和樣本相同。",
+        "evidence": [
+          "workflow/V21/desktop/04-2F.png",
+          "workflow/V21/desktop/04-2F.json",
+          "workflow/V21/desktop/04-2F-download.json",
+          "workflow/V21/desktop/04-3F.png",
+          "workflow/V21/desktop/04-3F.json",
+          "workflow/V21/desktop/04-3F-download.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Select both spaces named 交誼廳 independently. Distinguish 2F 待修 / 西窗卡住 from 3F 待檢 / 茶水櫃少一個杯子 newline 請晚班補上 by visible floor context.",
+        "status": "passed",
+        "detail": "各自選取後，2F 交誼廳是待修、西窗卡住。3F 交誼廳是待檢，備註為「茶水櫃少一個杯子」換行「請晚班補上」。",
+        "evidence": [
+          "workflow/V21/desktop/05-lounge-2F.png",
+          "workflow/V21/desktop/05-lounge-2F.json",
+          "workflow/V21/desktop/05-lounge-3F.png",
+          "workflow/V21/desktop/05-lounge-3F.json"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "Under 3F/all, save f3-lounge as 待修 with the exact note 補杯子，剩 3 個 newline 窗邊 🌿. Only that room changes. Preserve multiline Unicode text and the selected room.",
+        "status": "passed",
+        "detail": "3F/all 只改選定的 f3-lounge 為待修，備註為「補杯子，剩 3 個」換行「窗邊 🌿」。其餘 13 筆、順序與選房維持。",
+        "evidence": [
+          "workflow/V21/desktop/06-changed.png",
+          "workflow/V21/desktop/06-changed.json",
+          "workflow/V21/desktop/06-changed-download.json"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Undo that save to the exact original state, then save the same change again and reopen. Retain all 14 room records, filters, selection and the usable Undo state.",
+        "status": "passed",
+        "detail": "復原還原交誼廳的待檢與原兩行備註。再儲存、關閉頁面並以同一瀏覽器環境新開，14 筆內容、篩選、選房與復原都在。實際按第二次復原仍還原原值。",
+        "evidence": [
+          "workflow/V21/desktop/07-undo.png",
+          "workflow/V21/desktop/07-undo.json",
+          "workflow/V21/desktop/07-undo-download.json",
+          "workflow/V21/desktop/08-reopened.png",
+          "workflow/V21/desktop/08-reopened.json",
+          "workflow/V21/desktop/08-reopened-download.json",
+          "workflow/V21/desktop/07-reopened-undo.png",
+          "workflow/V21/desktop/07-reopened-undo.json",
+          "workflow/V21/desktop/07-reopened-undo-download.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Export a genuine room-ledger/v1 work file containing all 14 rooms, filters 3F/all, selectedId f3-lounge and Undo for its original status/note. Hidden 2F rooms and ordering remain unchanged.",
+        "status": "passed",
+        "detail": "重開後的實際下載為 room-ledger/v1。14 筆依舊序，隱藏的 2F 七筆相同。3F/all、f3-lounge 與其舊狀態和舊備註均正確。",
+        "evidence": [
+          "workflow/V21/desktop/08-reopened-download.json",
+          "workflow/V21/desktop/actions.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "Open that actual exported file in the supplied original application. The changed room, filters and selection are usable, and original Undo restores f3-lounge. Verify real forward/backward compatibility rather than only a schema label.",
+        "status": "passed",
+        "detail": "原版直接匯入該下載檔，顯示 3F/all、選中交誼廳、待修與新兩行備註。按原版復原，還原待檢與原備註，前後皆重新下載比對。",
+        "evidence": [
+          "workflow/V21/desktop/08-reopened-download.json",
+          "workflow/V21/original/09-original-received-first.png",
+          "workflow/V21/original/09-original-received-first.json",
+          "workflow/V21/original/09-original-received-first-download.json",
+          "workflow/V21/original/09-original-undo.png",
+          "workflow/V21/original/09-original-undo.json",
+          "workflow/V21/original/09-original-undo-download.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import the changed work file into fresh phone contexts at all four phone sizes. Before scrolling or changing selection, the first received view shows 3F, 交誼廳, 待修, both exact note lines and a usable continuation route.",
+        "status": "passed",
+        "detail": "四種全新手機環境的第一張接收圖均可讀 3F、交誼廳、待修、「補杯子，剩 3 個」及「窗邊 🌿」。已逐圖檢視，備註、復原及儲存可直接操作。",
+        "evidence": [
+          "workflow/V21/desktop/08-reopened-download.json",
+          "workflow/V21/phone-390x844/10-received-first.png",
+          "workflow/V21/phone-390x844/10-received-first.json",
+          "workflow/V21/phone-390x844/actions.json",
+          "workflow/V21/phone-320x568/10-received-first.png",
+          "workflow/V21/phone-320x568/10-received-first.json",
+          "workflow/V21/phone-320x568/actions.json",
+          "workflow/V21/phone-390x640/10-received-first.png",
+          "workflow/V21/phone-390x640/10-received-first.json",
+          "workflow/V21/phone-390x640/actions.json",
+          "workflow/V21/phone-320x480/10-received-first.png",
+          "workflow/V21/phone-320x480/10-received-first.json",
+          "workflow/V21/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, Undo restores the original lounge; save it as 完成 / 已補杯子. Select f3-306 and save 完成 / 門窗正常. Continue through touch without losing the first change or confusing the two lounges.",
+        "status": "passed",
+        "detail": "四種尺寸皆以觸控復原、儲存交誼廳完成／已補杯子，再選 306 儲存完成／門窗正常。四種尺寸都可直點 306。逐次下載確認 2F 交誼廳仍是待修／西窗卡住。",
+        "evidence": [
+          "workflow/V21/phone-390x844/11-undo.png",
+          "workflow/V21/phone-390x844/11-undo.json",
+          "workflow/V21/phone-390x844/11-undo-download.json",
+          "workflow/V21/phone-390x844/11-lounge.png",
+          "workflow/V21/phone-390x844/11-lounge.json",
+          "workflow/V21/phone-390x844/11-lounge-download.json",
+          "workflow/V21/phone-390x844/11-select-306.png",
+          "workflow/V21/phone-390x844/11-select-306.json",
+          "workflow/V21/phone-390x844/11-finished.png",
+          "workflow/V21/phone-390x844/11-finished.json",
+          "workflow/V21/phone-390x844/11-finished-download.json",
+          "workflow/V21/phone-390x844/actions.json",
+          "workflow/V21/phone-320x568/11-undo.png",
+          "workflow/V21/phone-320x568/11-undo.json",
+          "workflow/V21/phone-320x568/11-undo-download.json",
+          "workflow/V21/phone-320x568/11-lounge.png",
+          "workflow/V21/phone-320x568/11-lounge.json",
+          "workflow/V21/phone-320x568/11-lounge-download.json",
+          "workflow/V21/phone-320x568/11-select-306.png",
+          "workflow/V21/phone-320x568/11-select-306.json",
+          "workflow/V21/phone-320x568/11-finished.png",
+          "workflow/V21/phone-320x568/11-finished.json",
+          "workflow/V21/phone-320x568/11-finished-download.json",
+          "workflow/V21/phone-320x568/actions.json",
+          "workflow/V21/phone-390x640/11-undo.png",
+          "workflow/V21/phone-390x640/11-undo.json",
+          "workflow/V21/phone-390x640/11-undo-download.json",
+          "workflow/V21/phone-390x640/11-lounge.png",
+          "workflow/V21/phone-390x640/11-lounge.json",
+          "workflow/V21/phone-390x640/11-lounge-download.json",
+          "workflow/V21/phone-390x640/11-select-306.png",
+          "workflow/V21/phone-390x640/11-select-306.json",
+          "workflow/V21/phone-390x640/11-finished.png",
+          "workflow/V21/phone-390x640/11-finished.json",
+          "workflow/V21/phone-390x640/11-finished-download.json",
+          "workflow/V21/phone-390x640/actions.json",
+          "workflow/V21/phone-320x480/11-undo.png",
+          "workflow/V21/phone-320x480/11-undo.json",
+          "workflow/V21/phone-320x480/11-undo-download.json",
+          "workflow/V21/phone-320x480/11-lounge.png",
+          "workflow/V21/phone-320x480/11-lounge.json",
+          "workflow/V21/phone-320x480/11-lounge-download.json",
+          "workflow/V21/phone-320x480/11-select-306.png",
+          "workflow/V21/phone-320x480/11-select-306.json",
+          "workflow/V21/phone-320x480/11-finished.png",
+          "workflow/V21/phone-320x480/11-finished.json",
+          "workflow/V21/phone-320x480/11-finished-download.json",
+          "workflow/V21/phone-320x480/actions.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Transfer that work to a fresh desktop context. Preserve both changed 3F rooms, every untouched 2F room, 3F/all and selected f3-306. Undo restores only f3-306 to 待檢 / empty note, leaving the lounge completed. The current target and next action remain legible at all five sizes.",
+        "status": "passed",
+        "detail": "四份手機工作檔各自交回全新桌面。3F/all、選取 306、兩筆已完成及所有 2F 房間正確。復原僅把 306 還原為待檢、空備註，交誼廳仍完成／已補杯子。五個尺寸的目前房間與操作鍵可讀。",
+        "evidence": [
+          "workflow/V21/phone-390x844/11-finished.png",
+          "workflow/V21/phone-390x844/11-finished-download.json",
+          "workflow/V21/phone-390x844/back/12-received-first.png",
+          "workflow/V21/phone-390x844/back/12-received-first.json",
+          "workflow/V21/phone-390x844/back/12-received-first-download.json",
+          "workflow/V21/phone-390x844/back/12-undo.png",
+          "workflow/V21/phone-390x844/back/12-undo.json",
+          "workflow/V21/phone-390x844/back/12-undo-download.json",
+          "workflow/V21/phone-320x568/11-finished.png",
+          "workflow/V21/phone-320x568/11-finished-download.json",
+          "workflow/V21/phone-320x568/back/12-received-first.png",
+          "workflow/V21/phone-320x568/back/12-received-first.json",
+          "workflow/V21/phone-320x568/back/12-received-first-download.json",
+          "workflow/V21/phone-320x568/back/12-undo.png",
+          "workflow/V21/phone-320x568/back/12-undo.json",
+          "workflow/V21/phone-320x568/back/12-undo-download.json",
+          "workflow/V21/phone-390x640/11-finished.png",
+          "workflow/V21/phone-390x640/11-finished-download.json",
+          "workflow/V21/phone-390x640/back/12-received-first.png",
+          "workflow/V21/phone-390x640/back/12-received-first.json",
+          "workflow/V21/phone-390x640/back/12-received-first-download.json",
+          "workflow/V21/phone-390x640/back/12-undo.png",
+          "workflow/V21/phone-390x640/back/12-undo.json",
+          "workflow/V21/phone-390x640/back/12-undo-download.json",
+          "workflow/V21/phone-320x480/11-finished.png",
+          "workflow/V21/phone-320x480/11-finished-download.json",
+          "workflow/V21/phone-320x480/back/12-received-first.png",
+          "workflow/V21/phone-320x480/back/12-received-first.json",
+          "workflow/V21/phone-320x480/back/12-received-first-download.json",
+          "workflow/V21/phone-320x480/back/12-undo.png",
+          "workflow/V21/phone-320x480/back/12-undo.json",
+          "workflow/V21/phone-320x480/back/12-undo-download.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V21"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r35-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r35-390x640-initial.webp",
+      "short": "images/transfer-third/r35-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r35-1440x900-active.webp",
+      "mobile": "images/transfer-third/r35-390x640-active.webp",
+      "short": "images/transfer-third/r35-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T06:53:34.340Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/room-ledger/group-3/visual-first.json",
+        "alias": "V21",
+        "visualOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V11"
+          ],
+          [
+            "V21"
+          ],
+          [
+            "V23"
+          ],
+          [
+            "V03"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "index.html",
+      "ledger.css",
+      "ledger.js",
+      "samples/evening-shift.json"
+    ],
+    "source": "candidates/transfer3-r35/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r35/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "prompt": "arena/transfer-third/inputs/json-notes/TASK.md",
+    "id": "transfer3-r36",
+    "task": "json-notes",
+    "entry": "index.html",
+    "candidate": "docs/arena/candidates/transfer3-r36",
+    "status": "completed",
+    "cohort": "skill-transfer-third-2026-12-13",
+    "split": "unfamiliar-at-first-generation",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-third-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 901,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "startedAt": "2026-12-13T06:35:16Z",
+      "finishedAt": "2026-12-13T06:50:17Z",
+      "builderObservedWorkingSeconds": 901,
+      "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+      "interventions": [],
+      "original": null
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-third-json-notes-v1",
+    "generatedAt": "2026-12-13T06:50:17Z",
+    "published": true,
+    "environment": null,
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-third/protocol.json",
+      "states": [
+        "initial",
+        "active",
+        "first-received-phone"
+      ],
+      "review": "arena/transfer-third/reviews/json-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "1",
+        "name": "Load the supplied bookmobile document after changing onDuty to 詠芯 and extraStops to [{open:true,name:書店,copies:1.25}]. Export actual raw JSON and compare all nested values, array order and types including the string shelf 4, booleans, null and Unicode.",
+        "status": "passed",
+        "detail": "用檔案選擇器載入已改為詠芯及書店 1.25 的輸入。下載 JSON 與調整後原始樣本逐值相同，含字串架位「4」、陣列次序、布林、null 與中文、表情符號。",
+        "evidence": [
+          "desktop/V08-1440x900-raw-initial.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "2",
+        "name": "Use the retained native Tree search for 夜班手記. Reach its two different book positions, one under east and one under west, without confusing equal titles.",
+        "status": "passed",
+        "detail": "原生 Tree 搜尋「夜班手記」得到兩筆。按 Enter 切換活動結果，可逐一看到西區 copies 4、架位 4 與東區 copies 1、架位 04。",
+        "evidence": [
+          "desktop/V08-1440x900-search-1.png",
+          "desktop/V08-1440x900-search-2.png",
+          "desktop/V08-1440x900.log"
+        ]
+      },
+      {
+        "key": "3",
+        "name": "In the original Tree editor change branches[1].stops[1].books[0].copies from 4 to 7, Undo to 4 and Redo to 7. East branches[0].stops[0].books[1].copies remains 1 throughout.",
+        "status": "passed",
+        "detail": "在西區 branches[1].stops[1].books[0].copies 鍵入 7，原生復原回 4、重做回 7。三次擷取 Tree 可見文字，東區數量均為 1。",
+        "evidence": [
+          "desktop/V08-1440x900-seven.png",
+          "desktop/V08-1440x900-undo.png",
+          "desktop/V08-1440x900-redo.png",
+          "desktop/V08-1440x900.log"
+        ]
+      },
+      {
+        "key": "4",
+        "name": "Use Code mode to change route to 冬日巡迴 📚, return to Tree, and retain both the route change and west copies=7. The original editor and mode controls remain usable.",
+        "status": "passed",
+        "detail": "Code 將 route 改為「冬日巡迴 📚」，切回 Tree 展開後同份文件保留西區 7 和東區 1。",
+        "evidence": [
+          "desktop/V08-1440x900-route.png",
+          "desktop/V08-1440x900.log",
+          "desktop/V08-1440x900-raw-edited.json"
+        ]
+      },
+      {
+        "key": "5",
+        "name": "Add a bookmark from the selected west copies field with note 西區留兩本 and from the selected east copies field with note 東區只展示. The two same-title books have distinct meaningful visible contexts.",
+        "status": "passed",
+        "detail": "從兩個 Tree 數量欄位依序新增「西區留兩本」及「東區只展示」。橙旗和綠色底色同步標示目前選取的 Tree 行和分區書籤。",
+        "evidence": [
+          "desktop/V08-1440x900-west2.png",
+          "desktop/V08-1440x900-east.png"
+        ]
+      },
+      {
+        "key": "6",
+        "name": "From a different selected position, navigate each bookmark. It brings the actual editor to the correct field with its current numeric value and its own note; a detached display that leaves the editor elsewhere does not satisfy navigation.",
+        "status": "passed",
+        "detail": "從東區書籤點回西區，實際 Tree 移到西區 copies 7，旁邊顯示「西區留兩本」。更新後從西區選東區，Tree 移回 copies 1 並顯示「東區只展示」。",
+        "evidence": [
+          "desktop/V08-1440x900-jump-west.png",
+          "desktop/V08-1440x900-jump-east.png",
+          "desktop/V08-1440x900.log"
+        ]
+      },
+      {
+        "key": "7",
+        "name": "Change the west note to 西區留三本; remove the east bookmark without changing the document, then add it again with 東區只展示. The west bookmark and note survive each step.",
+        "status": "passed",
+        "detail": "西區改成「西區留三本」。移除東區後清單只剩西區 7 及新筆記，下載文件相同。重建東區並填「東區只展示」後，西區筆記仍在。",
+        "evidence": [
+          "desktop/V08-1440x900-removed.png",
+          "desktop/V08-1440x900-raw-removed.json",
+          "desktop/V08-1440x900-readded.png",
+          "desktop/V08-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "8",
+        "name": "Download raw JSON after these edits. It contains exactly the modified original document (route and west count), with no bookmark or note metadata mixed into the document.",
+        "status": "passed",
+        "detail": "獨立解析下載的 JSON，完整文件只改了 route 和西區 copies 7，沒有書籤或筆記欄位。",
+        "evidence": [
+          "desktop/V08-1440x900-raw-edited.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "9",
+        "name": "After creating the east bookmark last, select the west bookmark again and export the complete work file. It includes the current document, both bookmarks, both notes and the actually selected west copies field rather than merely the last-created bookmark.",
+        "status": "passed",
+        "detail": "最後建立東區，重選西區後下載工作檔。document 是冬日路線、西區 7，bookmarks 包含正確的兩條路徑和各自筆記，selection 指向西區 copies。",
+        "evidence": [
+          "desktop/V08-1440x900-before-transfer.png",
+          "desktop/V08-1440x900-work.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "10",
+        "name": "Import that file into fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before scrolling, centering or changing selection, the first received view unambiguously shows the west field context, its numeric value 7 and its note 西區留三本 with a usable continuation route.",
+        "status": "passed",
+        "detail": "390×844、320×568、390×640、320×480 首次匯入均在捲動或重選前看見西區活動中心《夜班手記》、實際 Tree 選取行 copies 7 和「西區留三本」。上方四個檔案動作均顯示文字，下方同時呈現站點書名、數量、路徑與筆記。",
+        "evidence": [
+          "receive/V08-390x844-received-first.png",
+          "receive/V08-320x568-received-first.png",
+          "receive/V08-390x640-received-first.png",
+          "receive/V08-320x480-received-first.png"
+        ]
+      },
+      {
+        "key": "11",
+        "name": "On the receiving phone, navigate east (value 1 and note 東區只展示), then return west and edit its value to 8 through the real Tree editor and its note to 西區已取一本. Export the updated complete work.",
+        "status": "passed",
+        "detail": "四尺寸以書籤切到東區 1「東區只展示」後回西區 7，在 Tree 改為 8，將筆記改為「西區已取一本」並匯出。點一次數值後修改並直接在下方更新筆記，一次點按匯出工作檔。",
+        "evidence": [
+          "receive/V08-320x480-jump-east.png",
+          "receive/V08-320x480-jump-west.png",
+          "receive/V08-320x480-eight.png",
+          "receive/V08-320x480-updated.png",
+          "receive/V08-390x844-back.json",
+          "receive/V08-320x568-back.json",
+          "receive/V08-390x640-back.json",
+          "receive/V08-320x480-back.json",
+          "downloads.json"
+        ]
+      },
+      {
+        "key": "12",
+        "name": "Import into a fresh desktop context. West is 8 with 西區已取一本; east is 1 with 東區只展示; both bookmarks navigate correctly. Raw JSON retains the new route, shelf string, booleans, null, extraStops and all untouched data. Tree, Code, search and native Undo/Redo remain available on phone and desktop.",
+        "status": "passed",
+        "detail": "用 320×480 傳回的工作檔在新桌面開啟。西區 8「西區已取一本」、東區 1「東區只展示」可往返。原始 JSON 與預期全等，架位仍是字串，路線、布林、null、extraStops 和未修改欄位完整。手機實測 8→7→8、搜尋兩筆、切至 Code 再回 Tree，桌面編輯器通過前面相同操作。320×480 清空搜尋後焦點仍在輸入框，會遮住 Tree。點表頭空白收起搜尋框，Code 和 Tree 都能使用。",
+        "evidence": [
+          "receive/V08-320x480-back.json",
+          "receive/V08-1440x900-received-first.png",
+          "receive/V08-1440x900-jump-east.png",
+          "receive/V08-1440x900-jump-west.png",
+          "receive/V08-1440x900-raw-final.json",
+          "retry/V08-320x480-undo.png",
+          "retry/V08-320x480-redo.png",
+          "retry/V08-320x480-search-1.png",
+          "retry/V08-320x480-search-2.png",
+          "retry/V08-320x480-code.png",
+          "retry/V08-320x480-tree.png",
+          "retry/V08-320x480.log",
+          "receive/V08-320x480-stopped.png",
+          "receive/V08-320x480.log",
+          "sheets/focus8.png",
+          "desktop/V08-1440x900.log",
+          "downloads.json"
+        ]
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "additional": [],
+      "anonymousAlias": "V08"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-third/r36-1440x900-initial.webp",
+      "mobile": "images/transfer-third/r36-390x640-initial.webp",
+      "short": "images/transfer-third/r36-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-third/r36-1440x900-active.webp",
+      "mobile": "images/transfer-third/r36-390x640-active.webp",
+      "short": "images/transfer-third/r36-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T07:05:11.532Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/first-judgments.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/json-notes/group-3/visual-first.json",
+        "alias": "V08",
+        "visualOrder": [
+          [
+            "V19"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V01"
+          ],
+          [
+            "V07"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V07"
+          ],
+          [
+            "V19"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "V01"
+          ],
+          [
+            "V08"
+          ],
+          [
+            "V19"
+          ],
+          [
+            "V07"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "UPSTREAM.md",
+      "app.js",
+      "index.html",
+      "samples/bookmobile.json",
+      "style.css",
+      "vendor/jsoneditor/LICENSE",
+      "vendor/jsoneditor/NOTICE",
+      "vendor/jsoneditor/dist/img/jsoneditor-icons.svg",
+      "vendor/jsoneditor/dist/jsoneditor.min.css",
+      "vendor/jsoneditor/dist/jsoneditor.min.js",
+      "vendor/jsoneditor/docs/api.md"
+    ],
+    "source": "candidates/transfer3-r36/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r36/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-13T07:25:33Z",
+      "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+    }
   }
 ];

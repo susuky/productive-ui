@@ -1,0 +1,324 @@
+{
+  "kind": "agent-evaluation",
+  "prompt": "arena/transfer-third/inputs/kitchen-batch/TASK.md",
+  "id": "transfer3-r28",
+  "task": "kitchen-batch",
+  "entry": "index.html",
+  "candidate": "docs/arena/candidates/transfer3-r28",
+  "status": "completed",
+  "cohort": "skill-transfer-third-2026-12-13",
+  "split": "unfamiliar-at-first-generation",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-third-inputs-2026-12-13",
+  "arm": "no-skill",
+  "armName": "No additional skill",
+  "condition": "no-skill",
+  "skillRevision": null,
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 895,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "startedAt": "2026-12-13T05:54:20Z",
+    "finishedAt": "2026-12-13T06:09:15Z",
+    "builderObservedWorkingSeconds": 895,
+    "method": "Builder-reported working duration; original UTC timestamps and timing notes are retained.",
+    "interventions": [],
+    "original": null
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-third-kitchen-batch-v1",
+  "generatedAt": "2026-12-13T06:09:15Z",
+  "published": true,
+  "environment": null,
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-third/protocol.json",
+    "states": [
+      "initial",
+      "active",
+      "first-received-phone"
+    ],
+    "review": "arena/transfer-third/reviews/kitchen-batch/group-3"
+  },
+  "checks": [
+    {
+      "key": "1",
+      "name": "Import all four supplied recipes plus lime-egg.json through the ordinary recipe import. Keep five distinct recipes with original yields chicken-rice=2, egg-rice=2, tofu-soup=4, mushroom-omelet=1, lime-egg=2.",
+      "status": "passed",
+      "detail": "匯入 5 道後食譜庫逐張顯示原方份數。一般匯入五檔，工作檔保存雞肉炊飯、蛋拌飯、豆腐湯、鮮菇煎蛋、檸檬蛋的原方 2、2、4、1、2 份，五個 id 各一。",
+      "evidence": [
+        "operations/run1/V22-1440x900-import.txt",
+        "downloads/run1/V22-1440x900/work/週末備餐工作檔.json",
+        "parsed.json"
+      ]
+    },
+    {
+      "key": "2",
+      "name": "Plan the first four recipes for 3, 1, 2 and 2 servings respectively. The fifth imported recipe stays available but unplanned. Each planned dish remains independently adjustable.",
+      "status": "passed",
+      "detail": "每道菜各有獨立步進器，檸檬蛋留在食譜庫。各自增減後依指定次序為 3、1、2、2 份，檸檬蛋未排入。",
+      "evidence": [
+        "operations/run1/V22-1440x900-initialTotals.png",
+        "operations/run1/V22-1440x900-initialTotals.txt",
+        "downloads/run1/V22-1440x900/work/週末備餐工作檔.json"
+      ]
+    },
+    {
+      "key": "3",
+      "name": "The visible and exported combined shopping totals are rice-white 295 g, chicken-thigh 360 g, water 805 ml, egg 6 個 and scallion 26 g.",
+      "status": "passed",
+      "detail": "購物清單列與 CSV 均為白米 295 g、雞腿肉 360 g、水 805 ml、雞蛋 6 個、青蔥 26 g。",
+      "evidence": [
+        "operations/run1/V22-1440x900-initialTotals.png",
+        "operations/run1/V22-1440x900-initialTotals.txt",
+        "downloads/run1/V22-1440x900/initialTotals/購物清單.csv"
+      ]
+    },
+    {
+      "key": "4",
+      "name": "Keep decimal shopping amounts exactly: soy-light 31.25 ml, pepper-white 0.25 g, tofu-soft 140 g and olive-oil 10 ml. Neither whole-number rounding nor premature rounding is accepted.",
+      "status": "passed",
+      "detail": "畫面與 CSV 均為薄鹽醬油 31.25 ml、白胡椒粉 0.25 g、嫩豆腐 140 g、橄欖油 10 ml。",
+      "evidence": [
+        "operations/run1/V22-1440x900-initialTotals.png",
+        "operations/run1/V22-1440x900-initialTotals.txt",
+        "downloads/run1/V22-1440x900/initialTotals/購物清單.csv"
+      ]
+    },
+    {
+      "key": "5",
+      "name": "Preserve three distinct 香菇 lines: fresh 120 g, fresh 6 個 and dried 6 g. Group on both itemId and unit and show the useful variety context.",
+      "status": "passed",
+      "detail": "第 3、9、11 列分別是新鮮 120 g、乾燥 6 g、新鮮 6 個。CSV 將 shiitake-fresh 按 g 和個分列，shiitake-dried 另列。",
+      "evidence": [
+        "operations/run1/V22-1440x900-initialTotals.png",
+        "operations/run1/V22-1440x900-initialTotals.txt",
+        "downloads/run1/V22-1440x900/initialTotals/購物清單.csv"
+      ]
+    },
+    {
+      "key": "6",
+      "name": "Independently parse the actual UTF-8 CSV. Its header is itemId,name,variant,quantity,unit and its 12 rows match the current planned shopping amounts, units and identities.",
+      "status": "passed",
+      "detail": "實際下載以 UTF-8 解碼並用 csv.reader 解析，標頭 itemId,name,variant,quantity,unit，12 列依 itemId 和單位對上名稱、品種及精確數量。",
+      "evidence": [
+        "downloads/run1/V22-1440x900/initialTotals/購物清單.csv",
+        "parse.py",
+        "parsed.json"
+      ]
+    },
+    {
+      "key": "7",
+      "name": "Change egg-rice from 1 to 3 servings. Totals become rice 435 g, egg 8 個, soy 38.75 ml, scallion 38 g and water 960 ml. Change it back to 1 and recover the original totals.",
+      "status": "passed",
+      "detail": "按兩次加號至 3 份，白米 435 g、雞蛋 8 個、醬油 38.75 ml、青蔥 38 g、水 960 ml。減回 1 份，畫面和 CSV 恢復起始 12 列。",
+      "evidence": [
+        "operations/run1/V22-1440x900-eggRiceThree.png",
+        "operations/run1/V22-1440x900-eggRiceThree.txt",
+        "downloads/run1/V22-1440x900/eggRiceThree/購物清單.csv",
+        "operations/run1/V22-1440x900-backToOne.png",
+        "operations/run1/V22-1440x900-backToOne.txt",
+        "downloads/run1/V22-1440x900/backToOne/購物清單.csv"
+      ]
+    },
+    {
+      "key": "8",
+      "name": "Remove tofu-soup from the plan: nine rows remain, water is 325 ml, egg is 5 個 and scallion is 18 g. Undo the removal restores the plan and all 12 initial totals without changing other recipes.",
+      "status": "passed",
+      "detail": "直接從菜單移除湯，再按「復原移除」。移除後 9 列，水 325 ml、雞蛋 5 個、青蔥 18 g。復原後四道份數及起始 12 列全部恢復。",
+      "evidence": [
+        "operations/run1/V22-1440x900-withoutSoup.png",
+        "operations/run1/V22-1440x900-withoutSoup.txt",
+        "downloads/run1/V22-1440x900/withoutSoup/購物清單.csv",
+        "operations/run1/V22-1440x900-undo.png",
+        "operations/run1/V22-1440x900-undo.txt",
+        "downloads/run1/V22-1440x900/undo/購物清單.csv"
+      ]
+    },
+    {
+      "key": "9",
+      "name": "Download the original egg-rice recipe in the supplied single-recipe format. Original yield is 2 and soy is 7.5 ml; all other ingredient values remain the original unscaled recipe. Re-import that download into a fresh product.",
+      "status": "passed",
+      "detail": "在安排 1 份時另存原方，JSON 全欄位與 egg-rice.json 相符。原方 2 份，白米 140 g、雞蛋 2 個、醬油 7.5 ml、青蔥 12 g、水 155 ml。新環境經食譜入口匯回成功。",
+      "evidence": [
+        "downloads/run1/V22-1440x900/recipe/蔥花蛋拌飯.json",
+        "operations/run1/V22-1440x900-recipe-only.png",
+        "operations/run1/V22-1440x900-recipe-only.txt",
+        "parsed.json"
+      ]
+    },
+    {
+      "key": "10",
+      "name": "Select 蔥花蛋拌飯 at 1 serving and reload. Retain all five recipes, the four-dish plan, planned servings and active recipe. Export the complete work file through the visible UI.",
+      "status": "passed",
+      "detail": "選中蔥花蛋拌飯 1 份後重載，從工作檔按鈕下載。檔內 5 道原方完整，安排 3、1、2、2 份，activeId 為 egg-rice。關頁重開仍保留安排。",
+      "evidence": [
+        "operations/run1/V22-1440x900-selected.png",
+        "operations/run1/V22-1440x900-reload.png",
+        "operations/run1/V22-1440x900-reopened.png",
+        "operations/run1/V22-1440x900-reopened.txt",
+        "downloads/run1/V22-1440x900/work/週末備餐工作檔.json",
+        "parsed.json"
+      ]
+    },
+    {
+      "key": "11",
+      "name": "Import that actual work file in fresh contexts at 390x844, 320x568, 390x640 and 320x480. Before centering, scrolling or selecting something else, the active 蔥花蛋拌飯 identity, its current 1 serving and a usable way to edit that quantity are visible and readable.",
+      "status": "passed",
+      "detail": "390×844、320×568、390×640、320×480 全新情境匯入同一份工作檔，第一次畫面均能辨讀蔥花蛋拌飯 1 份並直接操作。蔥花蛋拌飯置頂且整列淺綠，1 份與加號完整，另外三道也各有份數。",
+      "evidence": [
+        "downloads/run1/V22-1440x900/work/週末備餐工作檔.json",
+        "operations/run1/V22-390x844-received-first.png",
+        "operations/run1/V22-320x568-received-first.png",
+        "operations/run1/V22-390x640-received-first.png",
+        "operations/run1/V22-320x480-received-first.png",
+        "operations/run1/V22-390x844-egg-three.png",
+        "operations/run1/V22-320x568-egg-three.png",
+        "operations/run1/V22-390x640-egg-three.png",
+        "operations/run1/V22-320x480-egg-three.png"
+      ]
+    },
+    {
+      "key": "12",
+      "name": "Continue on the receiving phone: change egg-rice to 3 and add lime-egg at 1 serving. Download and parse 13 shopping rows; egg is 9 個, lime 3.75 ml, rice 435 g and soy 38.75 ml. Reopen or transfer back without losing the other recipes or plan.",
+      "status": "passed",
+      "detail": "在食譜庫加入檸檬蛋，調到 1 份後回到菜單的購物清單入口並下載。四種尺寸皆把蛋拌飯調到 3 份，13 列含雞蛋 9 個、現榨檸檬汁 3.75 ml、白米 435 g、薄鹽醬油 38.75 ml。各自關頁再開，五道份數均為 3、3、2、2、1。",
+      "evidence": [
+        "operations/run1/V22-390x844-lime-one.png",
+        "operations/run1/V22-320x568-lime-one.png",
+        "operations/run1/V22-390x640-lime-one.png",
+        "operations/run1/V22-320x480-lime-one.png",
+        "operations/run1/V22-390x844-receiving.png",
+        "operations/run1/V22-320x568-receiving.png",
+        "operations/run1/V22-390x640-receiving.png",
+        "operations/run1/V22-320x480-receiving.png",
+        "downloads/run1/V22-390x844/receiving/購物清單.csv",
+        "downloads/run1/V22-320x568/receiving/購物清單.csv",
+        "downloads/run1/V22-390x640/receiving/購物清單.csv",
+        "downloads/run1/V22-320x480/receiving/購物清單.csv",
+        "operations/run1/V22-390x844-reopened.txt",
+        "operations/run1/V22-320x568-reopened.txt",
+        "operations/run1/V22-390x640-reopened.txt",
+        "operations/run1/V22-320x480-reopened.txt",
+        "parsed.json"
+      ]
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "additional": [],
+    "anonymousAlias": "V22"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-third/r28-1440x900-initial.webp",
+    "mobile": "images/transfer-third/r28-390x640-initial.webp",
+    "short": "images/transfer-third/r28-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-third/r28-1440x900-active.webp",
+    "mobile": "images/transfer-third/r28-390x640-active.webp",
+    "short": "images/transfer-third/r28-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-13T06:51:00.224Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/first-judgments.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/reviews/kitchen-batch/group-3/visual-first.json",
+      "alias": "V22",
+      "visualOrder": [
+        [
+          "V33"
+        ],
+        [
+          "V06"
+        ],
+        [
+          "V22"
+        ],
+        [
+          "V10"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "V33"
+        ],
+        [
+          "V10"
+        ],
+        [
+          "V06"
+        ],
+        [
+          "V22"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "V33"
+        ],
+        [
+          "V06"
+        ],
+        [
+          "V10"
+        ],
+        [
+          "V22"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "art.js",
+    "index.html",
+    "kitchen.css",
+    "kitchen.js",
+    "offline.js",
+    "samples.js"
+  ],
+  "source": "candidates/transfer3-r28/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/firsts/r28/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-13T07:25:33Z",
+    "method": "Preserved first submission and original anonymous judgments. No product edits during publication."
+  }
+}

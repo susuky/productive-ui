@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>書車資料 · JSONEditor</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/jsoneditor/dist/jsoneditor.min.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/jsoneditor/dist/jsoneditor.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="open-icon" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8z"/></symbol>
+  <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="import-icon" viewBox="0 0 24 24"><path d="M14 4h6v16h-6M3 12h12M10 7l5 5-5 5"/></symbol>
+  <symbol id="export-icon" viewBox="0 0 24 24"><path d="M10 4H4v16h6m11-8H9m7-5 5 5-5 5"/></symbol>
+  <symbol id="pin-icon" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5z"/></symbol>
+  <symbol id="target-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></symbol>
+  <symbol id="close-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="down-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="tick-icon" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</svg>
+<header>
+  <img width="32" height="32" alt="" src="icon.svg">
+  <strong id="filename">bookmobile.json</strong>
+  <span id="saved" role="status"></span>
+  <nav aria-label="檔案">
+    <div class="group">
+      <button class="narrow" aria-expanded="false" aria-controls="json-menu">JSON<svg><use href="#down-icon"/></svg></button>
+      <div id="json-menu" class="menu">
+        <button id="open"><svg><use href="#open-icon"/></svg>載入 JSON</button>
+        <button id="download"><svg><use href="#download-icon"/></svg>下載 JSON</button>
+      </div>
+    </div>
+    <div class="group">
+      <button class="narrow primary" aria-expanded="false" aria-controls="work-menu">工作檔<svg><use href="#down-icon"/></svg></button>
+      <div id="work-menu" class="menu">
+        <button id="import" title="開啟文件、書籤和筆記"><svg><use href="#import-icon"/></svg>匯入工作檔</button>
+        <button id="export" class="primary" title="帶走文件、書籤、筆記和目前欄位"><svg><use href="#export-icon"/></svg>匯出工作檔</button>
+      </div>
+    </div>
+  </nav>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <input type="file" id="work-file" accept=".json,application/json" hidden>
+</header>
+<main>
+  <section id="editor" aria-label="JSON 編輯器"></section>
+  <aside aria-label="欄位與書籤">
+    <section class="current" aria-label="目前欄位">
+      <div class="actions">
+        <h2 class="wide">目前欄位</h2>
+        <button id="show-list" class="narrow" aria-expanded="false" aria-controls="bookmarks">書籤 <span class="count">0</span><svg><use href="#down-icon"/></svg></button>
+        <button id="locate" title="在 Tree 定位目前欄位"><svg><use href="#target-icon"/></svg>定位</button>
+        <button id="toggle" class="primary"><svg><use href="#pin-icon"/></svg><span>加入書籤</span></button>
+      </div>
+      <div id="info"></div>
+      <div class="note-header">
+        <label for="note">筆記</label>
+        <span id="note-state" role="status"></span>
+      </div>
+      <textarea id="note" rows="3" placeholder="寫下筆記會自動加入書籤"></textarea>
+    </section>
+    <section id="bookmarks" aria-label="書籤清單">
+      <div class="list-header"><h2><svg><use href="#pin-icon"/></svg>書籤 <span class="count">0</span></h2>
+        <button class="narrow" id="close-list" aria-label="關閉書籤清單"><svg><use href="#close-icon"/></svg></button>
+      </div>
+      <div id="list"></div>
+      <p id="empty">在 Tree 點選欄位，再按「加入書籤」。</p>
+    </section>
+  </aside>
+</main>
+<div id="message" role="alert" hidden><span></span><button id="restore" hidden>復原</button><button id="dismiss" title="關閉訊息" aria-label="關閉訊息"><svg><use href="#close-icon"/></svg></button></div>
+</body>
+</html>
