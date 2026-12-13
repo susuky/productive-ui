@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>海風展館 · 巡點記錄</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <svg class="brand" aria-hidden="true" viewBox="0 0 40 40">
+    <path fill="#00665d" d="M20 1C10 1 3.5 8 3.5 17c0 9 11 19 16.5 22 5.5-3 16.5-13 16.5-22C36.5 8 30 1 20 1Z"/>
+    <circle cx="22.5" cy="12" r="4.1" fill="#ffcb6b"/>
+    <path d="M9 19q4-4 11 0t11 0M12.5 25q3-3 8 0t7 0" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round"/>
+  </svg>
+  <h1>海風展館<span>巡點記錄</span></h1>
+  <span id="sync" role="status"><i data-icon="saved"></i>已儲存於本機</span>
+  <div class="actions">
+    <button class="quiet wide" id="import" type="button"><i data-icon="import"></i>匯入交接檔</button>
+    <div class="dropdown">
+      <button id="transfer" aria-expanded="false" aria-controls="files"><i class="wide" data-icon="export"></i><span class="wide">匯出</span><span class="small">交接</span><i data-icon="chevron"></i></button>
+      <div id="files" hidden>
+        <button id="receive" class="small"><i data-icon="import"></i>匯入交接檔</button>
+        <button id="json"><i data-icon="export"></i>匯出交接檔 <b>JSON</b></button>
+        <button id="csv"><i data-icon="table"></i>匯出全部巡點 <b>CSV</b></button>
+      </div>
+    </div>
+    <button id="add" class="primary"><i data-icon="plus"></i><span>新增<span class="wide">巡點</span></span></button>
+  </div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</header>
+<div id="problem" hidden role="alert"><span></span><button id="retry">重試儲存</button></div>
+<main>
+  <section class="workspace" aria-label="展館地圖">
+    <div id="map" aria-label="展館平面圖" role="region"></div>
+    <div class="maptools">
+      <button id="home" title="全館" aria-label="全館"><i data-icon="fit"></i><span>全館</span></button>
+      <div id="zoom"></div>
+    </div>
+    <div class="readout">
+      <i data-icon="target"></i>
+      <output id="position">點選地圖查看座標</output>
+      <button id="here" hidden>在此新增</button>
+      <button id="exact" hidden>輸入座標</button>
+      <button id="clear" hidden title="清除選點" aria-label="清除選點"><i data-icon="close"></i></button>
+    </div>
+  </section>
+  <section class="sidebar" aria-labelledby="heading">
+    <div class="list-head">
+      <h2 id="heading">巡點清單</h2>
+      <output id="progress"></output>
+      <div class="history">
+        <button id="undo" aria-label="復原" title="復原" class="quiet"><i data-icon="undo"></i></button>
+        <button id="redo" aria-label="重做" title="重做" class="quiet"><i data-icon="redo"></i></button>
+      </div>
+      <button id="expand" class="quiet small" aria-label="展開清單" aria-expanded="false"><i data-icon="up"></i></button>
+      <div class="track"><div id="bar"></div></div>
+    </div>
+    <div id="body">
+      <div id="empty">
+        <svg viewBox="0 0 160 118" aria-hidden="true" class="scene">
+          <path d="m13 67 44-15 46 14 45-14v42l-45 16-46-14-44 15Z" fill="#d6e8e2"/>
+          <path d="m13 58 44-15 46 14 45-14v42l-45 16-46-14-44 15Z" stroke="#34635e" stroke-width="2" stroke-linejoin="round" fill="#fbfcf8"/>
+          <path d="m57 44 45 14v42L57 86Z" fill="#e5f2ed"/>
+          <path d="M57 44v42m46-29v43" stroke="#5f9187" stroke-width="1.5"/>
+          <path d="M26 83q0-16 18-15t26 8 13-7m21 6q23 5 28-11" fill="none" stroke="#237c74" stroke-dasharray="4 4" stroke-width="2"/>
+          <circle cx="26" cy="83" r="4" fill="#f6af49" stroke="#614930" stroke-width="1.5"/>
+          <ellipse cx="84" cy="67" rx="12" ry="3" fill="#c2dfd7"/>
+          <path d="M84 65S61 43 61 31a23 23 0 1 1 46 0c0 12-23 34-23 34Z" fill="#08776b" stroke="#124d48" stroke-width="2"/>
+          <path d="m75 31 6 6 12-13" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/>
+          <path d="M31 44V32m-6 6h12m88-20v12m-6-6h12" stroke-width="3" stroke="#df9744" stroke-linecap="round"/>
+        </svg>
+        <h3>新增第一個巡點</h3>
+        <p>點選圖上的位置，記下巡查內容。</p>
+        <button id="sample" class="quiet">載入範例 <i data-icon="arrow"></i></button>
+      </div>
+      <ol id="points"></ol>
+    </div>
+  </section>
+</main>
+<div id="status" role="status" class="visually-hidden"></div>
+<div id="notice" hidden><span></span><button id="revert">復原</button><button id="dismiss" title="關閉" aria-label="關閉"><i data-icon="close"></i></button></div>
+<dialog id="editor" aria-labelledby="edit-title">
+  <form id="record" novalidate>
+    <div class="dialog-title"><h2 id="edit-title">新增巡點</h2><button type="button" class="quiet" aria-label="取消編輯" data-close><i data-icon="close"></i></button></div>
+    <label>名稱<input id="name" name="name" placeholder="例：西入口" required autocomplete="off" autofocus></label>
+    <div class="xy">
+      <label>X 座標<input id="x" name="x" type="number" step="any" min="0" max="900" required inputmode="decimal"></label>
+      <label>Y 座標<input id="y" name="y" type="number" step="any" min="0" max="600" required inputmode="decimal"></label>
+    </div>
+    <label>備註<textarea id="note" name="note" rows="3" placeholder="記下檢查結果或待辦事項"></textarea></label>
+    <label class="toggle"><input id="done" type="checkbox">已完成</label>
+    <div id="error" role="alert" hidden></div>
+    <footer><button type="button" data-close>取消</button><button class="primary" id="save">儲存巡點</button></footer>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="prompt">
+  <h2 id="prompt">匯入交接檔</h2>
+  <p id="message"></p>
+  <footer><button data-close id="cancelImport">取消</button><button class="primary" id="replace">確認匯入</button></footer>
+</dialog>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
