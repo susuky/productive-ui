@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+    <title>Markdown Editor</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="lib/material-icons.css">
+    <link rel="stylesheet" href="lib/base16-light.css">
+    <link rel="stylesheet" href="codemirror/lib/codemirror.css">
+    <link rel="stylesheet" href="lib/default.css">
+    <link rel="stylesheet" href="lib/github-markdown.css">
+    <link rel="stylesheet" href="lib/spell-checker.min.css">
+    <link rel="stylesheet" href="lib/sweetalert.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="versions.css">
+  </head>
+  <body id="toplevel">
+    <nav id="navbar" aria-label="Document tools">
+      <div id="navcontent">
+        <a id="logo" href="https://github.com/jbt/markdown-editor" aria-label="Markdown Editor on GitHub" title="Markdown Editor on GitHub">
+          <b aria-hidden="true">#</b><span id="title">Markdown Editor</span>
+        </a>
+        <button id="openbutton" title="Open from Disk" aria-label="Open from Disk" onclick="document.getElementById('fileInput').click()"><i class="material-icons" aria-hidden="true">folder_open</i><span>Open</span></button>
+        <input id="fileInput" type="file" hidden accept=".md,.mdown,.txt,.markdown,.json">
+        <button id="savebutton" title="Download" aria-label="Download" onclick="showMenu()"><i class="material-icons" aria-hidden="true">file_download</i><span>Download</span></button>
+        <button id="browsersavebutton" title="Browser Save (Ctrl+S)" aria-label="Browser Save" onclick="saveInBrowser()"><i class="material-icons" aria-hidden="true">save</i><span>Browser Save</span></button>
+        <div id="tools">
+          <button id="morebutton" aria-label="More tools" title="More tools" aria-expanded="false" aria-controls="moretools"><i class="material-icons" aria-hidden="true">more_horiz</i></button>
+          <div id="moretools">
+            <button id="sharebutton" title="Generate Shareable Link" aria-label="Generate Shareable Link" onclick="updateHash()"><i class="material-icons" aria-hidden="true">share</i><span>Share</span></button>
+            <button id="spellbutton" title="Spell Check" aria-label="Spell Check" aria-pressed="true" class="selected" onclick="toggleSpellCheck(this)"><i class="material-icons" aria-hidden="true">spellcheck</i><span>Spell Check</span></button>
+            <button id="nightbutton" title="Night Mode" aria-label="Night Mode" aria-pressed="false" onclick="toggleNightMode(this)"><i class="material-icons" aria-hidden="true">invert_colors</i><span>Night Mode</span></button>
+          </div>
+        </div>
+        <button id="readbutton" title="Reading Mode" aria-label="Reading Mode" aria-pressed="false" onclick="toggleReadMode(this)"><i class="material-icons" aria-hidden="true">chrome_reader_mode</i><span>Preview</span></button>
+        <button id="versions-button" aria-haspopup="dialog" aria-controls="versions"><i class="material-icons" aria-hidden="true">history</i>Versions<span id="version-count"></span></button>
+      </div>
+    </nav>
+    <main>
+      <div id="in"><form><textarea id="code"># New Document</textarea></form></div>
+      <article id="out" class="markdown-body" aria-label="Preview"></article>
+    </main>
+    <dialog id="menu" aria-labelledby="download-title">
+      <header><h2 id="download-title">Download</h2><button id="close-menu" class="icon" aria-label="Close"><i class="material-icons" aria-hidden="true">close</i></button></header>
+      <button id="saveas-markdown"><i class="material-icons" aria-hidden="true">description</i>Markdown <small>.md</small></button>
+      <button id="saveas-html"><i class="material-icons" aria-hidden="true">code</i>HTML <small>.html</small></button>
+      <button id="saveas-json"><i class="material-icons" aria-hidden="true">history</i>Draft and versions <small>.json</small></button>
+    </dialog>
+    <dialog id="versions" aria-labelledby="versions-title">
+      <header>
+        <h2 id="versions-title">Versions</h2>
+        <button id="show-list" class="icon" aria-label="Back to versions"><i class="material-icons" aria-hidden="true">arrow_back</i></button>
+        <form id="new-version">
+          <input type="text" id="version-name" placeholder="Version name" aria-label="Version name" required autocomplete="off">
+          <button class="primary" id="save-version" type="submit">Save version</button>
+        </form>
+        <button class="icon" aria-label="Close versions" id="close-versions"><i class="material-icons" aria-hidden="true">close</i></button>
+      </header>
+      <div id="version-error" role="alert" hidden></div>
+      <div id="version-workspace">
+        <div id="version-list" aria-label="Saved versions"></div>
+        <section id="comparison" aria-label="Compare with current draft">
+          <div class="direction"><strong id="compared-version"></strong><i class="material-icons" aria-hidden="true">arrow_forward</i><span>Current draft</span></div>
+          <div id="summary" role="status"></div>
+          <div id="diff" tabindex="0" aria-label="Line comparison"></div>
+        </section>
+        <div id="empty-list">
+          <i class="material-icons" aria-hidden="true">history</i>
+          <h3>No versions yet</h3>
+          <p>Name the current draft to keep a copy in this browser.</p>
+        </div>
+      </div>
+      <footer>
+        <button id="import-versions"><i class="material-icons" aria-hidden="true">file_upload</i>Import JSON</button>
+        <input id="transfer-file" type="file" accept=".json,application/json" hidden>
+        <button id="export-versions"><i class="material-icons" aria-hidden="true">file_download</i>Export JSON</button>
+        <button class="primary" id="restore-version"><i class="material-icons" aria-hidden="true">restore</i>Restore version</button>
+      </footer>
+    </dialog>
+    <dialog id="replace-document" aria-labelledby="replace-title" aria-describedby="replace-explanation">
+      <form method="dialog">
+        <h2 id="replace-title">Replace draft and versions?</h2>
+        <p id="replace-explanation"></p>
+        <footer>
+          <button value="cancel" autofocus>Cancel</button>
+          <button class="primary" value="replace">Replace</button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="feedback" role="status" hidden><span></span><button type="button" hidden>Undo</button></div>
+    <script src="lib/markdown-it.js"></script>
+    <script src="lib/katex/katex.min.js"></script>
+    <script src="lib/markdown-it-footnote.js"></script>
+    <script src="lib/highlight.pack.js"></script>
+    <script src="lib/emojify.js"></script>
+    <script src="codemirror/lib/codemirror.js"></script>
+    <script src="codemirror/overlay.js"></script>
+    <script src="codemirror/xml/xml.js"></script>
+    <script src="codemirror/markdown/markdown.js"></script>
+    <script src="codemirror/gfm/gfm.js"></script>
+    <script src="codemirror/javascript/javascript.js"></script>
+    <script src="codemirror/css/css.js"></script>
+    <script src="codemirror/htmlmixed/htmlmixed.js"></script>
+    <script src="codemirror/lib/util/continuelist.js"></script>
+    <script src="lib/spell-checker.min.js"></script>
+    <script src="lib/rawinflate.js"></script>
+    <script src="lib/rawdeflate.js"></script>
+    <script src="lib/sweetalert.min.js"></script>
+    <script src="index.js"></script>
+    <script src="compare.js"></script>
+    <script src="versions.js"></script>
+  </body>
+</html>

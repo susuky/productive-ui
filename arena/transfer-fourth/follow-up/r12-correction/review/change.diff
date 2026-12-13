@@ -1,0 +1,13 @@
+--- before/app.js
+
++++ after/app.js
+
+@@ -168,6 +168,7 @@
+
+       marker=L.marker(place(p),{icon:markerIcon,autoPanOnFocus:false}).addTo(map);
+       markers.set(p.id,marker);
+       marker.on('click',()=>select(p.id,false));
++      marker.on('dblclick',()=>select(p.id,false));
+       marker.getElement().addEventListener('keydown',e=>{
+         if(e.key==='Enter'||e.key===' ') {
+           e.preventDefault();e.stopPropagation();
