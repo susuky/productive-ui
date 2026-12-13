@@ -28,7 +28,7 @@ try{
  await reopened.goto(savedUrl);
  const path=await download(reopened,'Save workspace (.json)','edited.json'),data=JSON.parse(await readFile(path,'utf8'));
  assert.deepEqual(data,reloaded);
- const restoredBrowser=await browser.newContext({viewport:{width,height},hasTouch:width<600,storageState:await context.storageState()});
+ const restoredBrowser=await browser.newContext({viewport:{width,height},hasTouch:width<600,storageState:await context.storageState({indexedDB:true})});
  const tab=await restoredBrowser.newPage();tab.setDefaultTimeout(7000);tab.on('pageerror',e=>r.errors.push(e.message));
  await tab.goto(savedUrl);
  await press(tab,'Resume 1 draft');
@@ -168,6 +168,86 @@ try{
   assert.deepEqual(await get(a,'immediate-reload'),{...original,sessions:withEdit(held,'s4',{title:'Repaired chairs'}),history:[...history,held]});
   assert.deepEqual(r.errors,[]);await c.close();
   r.checks.push('Adjacent mouse and Enter submissions preserve both saves and both undo steps on the same or different sessions. Saving an already synced form adds no undo step.');
+ }
+ if(width===1440){
+  r.sharedSessionDrafts=[];
+  for(const action of ['close','save','discard','revert']){
+   const c=await browser.newContext({viewport:{width,height}}),pages=await Promise.all([0,1,2].map(()=>c.newPage())),[a,b,z]=pages;
+   for(const page of pages){page.setDefaultTimeout(7000);page.on('pageerror',e=>r.errors.push(e.message));await page.goto(url)}
+   const get=async suffix=>JSON.parse(await readFile(await download(z,'Save workspace (.json)','shared-fields-'+action+'-'+suffix+'.json'),'utf8'));
+   await Promise.all([press(a,'Edit Toasters & kettles'),press(b,'Edit Toasters & kettles')]);await b.locator('#session-details summary').click();
+   await a.getByLabel('Starts',{exact:true}).fill('09:14');await a.keyboard.press('Tab');
+   await b.getByLabel('Workbench',{exact:true}).fill('Bench B');await b.keyboard.press('Tab');
+   assert.deepEqual(await get('pending'),{...original,sessionDrafts:[['s1',{start:'09:14',station:'Bench B'}]]});
+   const expected=structuredClone(original),draft={start:'09:14',station:'Bench B'};
+   if(action==='save'){await press(b,'Save');expected.history.push(original.sessions);expected.sessions.find(s=>s.id==='s1').station='Bench B';delete draft.station}
+   if(action==='discard'){await press(a,'Discard');await a.getByRole('dialog').waitFor({state:'hidden'});delete draft.start}
+   if(action==='revert'){await a.getByLabel('Starts',{exact:true}).fill('09:30');await a.keyboard.press('Tab');delete draft.start}
+   for(const page of [a,b])if(await page.locator('#editor').isVisible()){await press(page,'Close editor and keep draft');await page.getByRole('dialog').waitFor({state:'hidden'})}
+   await z.reload();assert.deepEqual(await get('reopened'),{...expected,sessionDrafts:[['s1',draft]]});
+   await press(z,'Resume draft for Toasters & kettles');
+   assert.equal(await z.getByLabel('Starts',{exact:true}).inputValue(),draft.start||'09:30');
+   if(!await z.getByLabel('Workbench',{exact:true}).isVisible())await z.locator('#session-details summary').click();
+   assert.equal(await z.getByLabel('Workbench',{exact:true}).inputValue(),'Bench B');
+   await press(z,'Save');const final=structuredClone(expected);final.history.push(expected.sessions);Object.assign(final.sessions.find(s=>s.id==='s1'),draft);
+   assert.deepEqual(await get('saved'),final);r.sharedSessionDrafts.push({action,passed:true});await c.close();
+  }
+  r.checks.push('Different unfinished fields in two editors of the same session survive close, one save, one discard and returning a field to its original value.');
+  r.resumedFields=[];
+  for(const mode of ['discard','revert','edit-again','note-discard','note-edit-again','note-replace','retype','note-retype']){
+   const c=await browser.newContext({viewport:{width,height}}),pages=await Promise.all([0,1,2].map(()=>c.newPage())),[a,b,z]=pages;
+   for(const page of pages){page.setDefaultTimeout(7000);page.on('pageerror',e=>r.errors.push(e.message));await page.goto(url)}
+   const get=async suffix=>JSON.parse(await readFile(await download(z,'Save workspace (.json)','resumed-'+mode+'-'+suffix+'.json'),'utf8'));
+   const session=original.sessions.find(s=>s.id==='s1'),note=mode.startsWith('note-'),edited=mode.endsWith('edit-again')||mode==='note-replace';
+   const draft='HOLD\n交接',local='  桌 7\n  café  ',field=note?'Handover notes':'Session notes';
+   const enter=(page,label,value)=>page.getByLabel(label,{exact:true}).fill(value);
+   const text=page=>page.getByLabel(field,{exact:true});
+   if(mode.endsWith('retype')){
+    const current=structuredClone(original);
+    for(const notes of [draft,'FINAL']){
+     await press(b,'Edit notes for '+session.title);await enter(b,'Handover notes',notes);await press(b,'Save note');
+     current.history.push(structuredClone(current.sessions));current.sessions.find(s=>s.id===session.id).notes=notes;
+    }
+    await press(a,(note?'Edit notes for ':'Edit ')+session.title);
+    if(!note)await a.locator('#session-details summary').click();
+    assert.equal(await text(a).inputValue(),'FINAL');await text(a).fill(draft);
+    await press(b,'Resume 1 draft');assert.equal(await text(b).inputValue(),draft);await text(b).fill(local);
+    await press(b,'Discard');await b.getByRole('dialog').waitFor({state:'hidden'});
+    assert.deepEqual(await get('withdrawn'),current);assert.equal(await text(a).inputValue(),draft);
+    await press(a,note?'Save note':'Save');
+    const saved=structuredClone(current);saved.history.push(current.sessions);saved.sessions.find(s=>s.id===session.id).notes=draft;
+    assert.deepEqual(await get('saved'),saved);await press(a,'Undo last change');assert.deepEqual(await get('undo'),current);
+    r.resumedFields.push({mode,passed:true});await c.close();continue;
+   }
+   await press(a,(note?'Edit notes for ':'Edit ')+session.title);
+   if(!note){await enter(a,'Starts','09:15');await a.locator('#session-details summary').click()}
+   await text(a).fill(draft);
+   const pending=note?{noteDrafts:[['s1',draft]]}:{sessionDrafts:[['s1',{start:'09:15',notes:draft}]]};
+   assert.deepEqual(await get('first'),{...original,...pending});
+   await press(b,'Resume 1 draft');assert.equal(await text(b).inputValue(),draft);
+   if(!note){assert.equal(await b.locator('#start').inputValue(),'09:15');await enter(b,'Workbench','Bench B')}
+   if(mode==='note-replace'){
+    await press(a,'Close notes');await a.getByRole('dialog').waitFor({state:'hidden'});await press(a,'Resume 1 draft');
+   }
+   if(edited)await text(b).fill(local);
+   if(mode==='revert'){
+    await enter(a,'Starts',session.start);await text(a).fill(session.notes);await press(a,'Close editor and keep draft');
+   }else await press(a,'Discard');
+   await a.getByRole('dialog').waitFor({state:'hidden'});
+   const patch={...(!note?{station:'Bench B'}:{}),...(edited?{notes:local}:{})};
+   const remaining=note?{noteDrafts:edited?[['s1',local]]:[]}:{sessionDrafts:[['s1',patch]]};
+   assert.deepEqual(await get('withdrawn'),{...original,...remaining});
+   if(!note)assert.equal(await b.locator('#start').inputValue(),session.start);
+   assert.equal(await text(b).inputValue(),edited?local:session.notes);
+   await press(b,note?'Save note':'Save');
+   const expected=structuredClone(original);
+   if(Object.keys(patch).length){expected.history.push(original.sessions);Object.assign(expected.sessions.find(s=>s.id==='s1'),patch)}
+   await z.reload();assert.deepEqual(await get('saved'),expected);
+   if(Object.keys(patch).length){await press(b,'Undo last change');assert.deepEqual(await get('undo'),original)}
+   r.resumedFields.push({mode,passed:true});await c.close();
+  }
+  assert.deepEqual(r.errors,[]);
+  r.checks.push('Resumed fields follow a discard or a return to the saved value. Later input in the receiving tab stays in its draft and saves independently.');
  }
  if(width===320){
   const title='Chairs, stools & small fixes',hold='HOLD / 保留獨立便箋';r.draftChoices=[];
