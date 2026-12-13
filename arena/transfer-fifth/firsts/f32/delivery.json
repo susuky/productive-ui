@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-13T18:18:52Z",
+  "endedAt": "2026-12-13T18:32:55Z",
+  "observedWorkingSeconds": 843,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS node --check site/log.js. The Node test server served the local static files under /test/log/ to headless Chromium. No external page requests or runtime errors occurred during the checked paths.",
+    "PASS output/check.cjs (output/check-3.log). Sample 18.000 kWh over two days yielded 9.000 kWh/day without a high flag. The 41.000 kWh day was flagged. Tested meter-local ordering, unsorted records, identical meter names and times, local DST, first row, minute precision, flat/drop/high/low, and positive median normalization.",
+    "PASS add, backfill, edit with live preview, deletion, meter/time move, undo, cancel, duplicate ID and timestamp handling, empty logs, storage reload, replacement confirmation/cancellation, invalid import, original JSON structure and six-column CSV with quoted multiline content.",
+    "PASS Playwright touch at 320 and 390 CSS pixels. Checked menu, filtering, opening both readings of a flagged interval, editing, undo, new meters, import, long notes and no page-width overflow.",
+    "PASS output/screens.cjs (output/screens.log). Captured table/editor screenshots at 320, 390, 768, 880 and 1280 pixels. Sample rows fit the page width at each size. Inspected selected screenshots including the narrow editor and filtered view.",
+    "PASS output/stored.cjs (output/stored-1.log). Preloaded meter-log-v1 with 121 rows. Verified original storage on reload, offline edits and undo, sticky headings, same-name meters with long IDs and keyboard navigation at 1280, 320 and 390 pixels."
+  ],
+  "failures": [
+    "The first screenshot output retrieval used an invalid read_process byte limit. Reading the output with a smaller limit succeeded.",
+    "Manual review found an initial 0.633 kWh/day display for 1.267 kWh over two days. Changed daily-rate rounding and added a passing 0.634 regression check before submission."
+  ],
+  "interruptions": [],
+  "unfinished": [],
+  "interventions": []
+}

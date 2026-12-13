@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11223a">
+<link rel="icon" href="data:,">
+<title>Fitline · Assembly clearance</title>
+<link href="style.css" rel="stylesheet">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap flex">
+ <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 4h10v5H8v16h5v5H3zM31 4H21v5h5v16h-5v5h10z" fill="#85beff"/><path d="M12 15h10v4H12z" fill="white"/></svg>Fitline</div>
+ <nav aria-label="Assembly files" class="flex">
+  <button data-act="new" data-i="plus">New</button>
+  <button data-act="open" data-i="folder">Open</button>
+  <button data-act="import" data-i="in">Import</button>
+  <button data-act="export" data-i="out">Export</button>
+ </nav>
+ <input type="file" id="file" hidden accept=".json,application/json">
+</div></header>
+<main class="wrap">
+ <div class="heading flex">
+  <div class="identity"><button data-act="rename" aria-label="Edit assembly name and ID"><h1 id="title"></h1><span data-i="pen"></span></button><code id="aid"></code></div>
+  <div class="actions flex"><button class="secondary" data-act="compare" data-i="compare">Compare</button><button class="primary" data-act="save" data-i="save">Save<span class="wide">&nbsp;version</span></button></div>
+ </div>
+ <div class="overview surface">
+  <section id="result" aria-labelledby="gap-title">
+   <div class="flex result-head">
+    <h2 id="gap-title">Gap range</h2><span id="condition"></span>
+    <div class="seg" aria-label="Result unit" role="group"><button data-unit="mm" aria-label="Show results in mm">mm</button><button data-unit="µm" aria-label="Show results in µm">µm</button></div>
+   </div>
+   <div id="metrics" aria-live="polite" aria-atomic="true"></div>
+   <div id="gauge" aria-hidden="true"></div>
+   <div id="pinned" hidden></div>
+  </section>
+  <section id="impact" aria-labelledby="rank-title">
+   <div class="flex"><h2 id="rank-title">Range contributors</h2><span id="width"></span><button data-act="expand" id="expand" aria-label="Show all contributors" aria-expanded="false" data-i="down"></button></div>
+   <div id="ranks"></div>
+  </section>
+ </div>
+ <section class="surface stack" aria-labelledby="dimensions">
+  <div class="flex toolbar">
+   <h2 id="dimensions">Dimensions</h2><span id="count"></span>
+   <div class="history flex"><button data-act="undo" data-i="undo" aria-label="Undo" title="Undo (Ctrl Z)"></button><button data-act="redo" data-i="redo" aria-label="Redo" title="Redo (Ctrl Shift Z)"></button></div>
+   <button data-act="add" class="add" data-i="plus">Add<span class="wide">&nbsp;dimension</span></button>
+  </div>
+  <div class="columns grid"><span>Part / ID</span><span>Direction</span><span>Nominal</span><span>Lower</span><span>Upper</span><span>Unit</span><span id="span-label"></span></div>
+  <div id="rows"></div>
+ </section>
+ <footer class="flex"><span id="draft"></span><button data-act="help" data-i="info">How it works</button></footer>
+</main>
+<div id="compact" hidden></div>
+<dialog id="modal" aria-labelledby="modal-title">
+ <div class="dialog-head flex"><h2 id="modal-title"></h2><button data-act="close" data-i="close" aria-label="Close"></button></div>
+ <div id="body"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

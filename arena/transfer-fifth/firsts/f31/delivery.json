@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-13T18:17:21Z",
+  "endedAt": "2026-12-13T18:31:44Z",
+  "observedWorkingSeconds": 863,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Node syntax check passed. The static page, JS and CSS loaded from a nested HTTP path with no remote requests or uncaught page errors in the browser runs.",
+    "Screenshot and lint pass on Chromium at 1440x900, 390x844 and 320x700. Inspected the layouts, edited states, pinned comparison, short dialog and failure screenshots. Evidence in output/final and output/*.png.",
+    "Playwright passed at 1440, 390 and 320 CSS px with touch on both phones. Fixture gap min 0.115, nominal 0.200, max 0.305 mm. Checked contributor ordering, direction, display and row unit conversions, undo/redo, keyboard shortcuts, creation, edits, reordering, removal and recovery. See output/check-final.txt.",
+    "Changed a subtracted upper deviation and saw min -0.010, nominal 0.200, max 0.305 mm. Verified two saved versions, working vs saved and saved vs saved comparisons, live pin, refresh and reopening. Contact, interference, clearance and crossing zero checked.",
+    "Round-tripped original and mixed-unit JSON, imported the downloaded JSON in a fresh context, checked CSV columns and escaped UTF-8 values with commas and double quotes, and recovered from malformed JSON and duplicate IDs. Example exports in output/320-export.json and output/320-export.csv.",
+    "Extra checks passed for duplicate long labels, tied ranks, one-sided deviations with nominal outside the interval, width and scale labels at ten widths from 320 to 1440, short 320x378 dialog access, fractional µm rejection, prior valid draft preservation and simulated local storage write failure. See output/extra-final.txt."
+  ],
+  "failures": [
+    "The first guide screenshot launch exited early. Re-ran through the output/browser launcher for the installed Chromium. The first successful pass flagged heavy text weights, adjusted before final checks.",
+    "First Playwright run stopped at a file chooser wait after a dialog had closed. Cleared stale dialog controls and scoped the test to the visible navigation import. Original run in output/check-first.txt and output/1440-failure.png.",
+    "An initial attempt to create the extra test script had a JavaScript syntax error in the command wrapper before execution. Corrected and ran the script.",
+    "Narrow comparison labels wrapped mid-word on the first inspection. Shortened the headings to Base and Trial and rechecked at 320 px."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "notes": "Self-review only under the independent work order. No external workers or image generation. No measured queue interval was deducted. The local draft and named versions belong to this browser and path. JSON carries one editable drawing and CSV includes the calculated results."
+}
