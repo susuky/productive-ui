@@ -1,0 +1,14 @@
+COMMAND ["node", "cases.cjs"]
+COMMAND ["node", "visible.cjs", "^visible-AB-as-esc$"]
+visible-AB-as-esc 1440 15 checks   
+visible-AB-as-esc 320 15 checks   
+visible-AB-as-esc 390 15 checks   
+COMMAND ["node", "direct.cjs", "^direct-compact-coast$"]
+direct-compact-coast 1440 23 checks   
+direct-compact-coast 320 23 checks   
+direct-compact-coast 390 23 checks   
+COMMAND ["/usr/bin/python3", "render2.py"]
+svg 20 palette 0 errors []
+COMMAND ["node", "contexts.cjs"]
+files 24
+finished 24

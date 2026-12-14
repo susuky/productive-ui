@@ -1,0 +1,99 @@
+{
+  "startedAt": "2026-12-14T06:03:05.388549+00:00",
+  "completedAt": "2026-12-14T06:03:20.432350+00:00",
+  "source": "public prepare-replay.py --version v27",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "cases.cjs"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "visible.cjs",
+        "^visible-AB-as-esc$"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "direct.cjs",
+        "^direct-compact-coast$"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "render2.py"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "contexts.cjs"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "flows": [
+    {
+      "path": "runs/direct-compact-coast/1440/data.json",
+      "checks": 23,
+      "failedChecks": [],
+      "stop": null,
+      "errors": [],
+      "downloads": 2
+    },
+    {
+      "path": "runs/direct-compact-coast/320/data.json",
+      "checks": 23,
+      "failedChecks": [],
+      "stop": null,
+      "errors": [],
+      "downloads": 2
+    },
+    {
+      "path": "runs/direct-compact-coast/390/data.json",
+      "checks": 23,
+      "failedChecks": [],
+      "stop": null,
+      "errors": [],
+      "downloads": 2
+    },
+    {
+      "path": "runs/visible-AB-as-esc/1440/data.json",
+      "checks": 15,
+      "failedChecks": [],
+      "stop": null,
+      "errors": [],
+      "downloads": 4
+    },
+    {
+      "path": "runs/visible-AB-as-esc/320/data.json",
+      "checks": 15,
+      "failedChecks": [],
+      "stop": null,
+      "errors": [],
+      "downloads": 4
+    },
+    {
+      "path": "runs/visible-AB-as-esc/390/data.json",
+      "checks": 15,
+      "failedChecks": [],
+      "stop": null,
+      "errors": [],
+      "downloads": 4
+    }
+  ],
+  "nativeDownloads": 18,
+  "svgReadbacks": 20,
+  "svgIssues": [],
+  "freshContextEdits": 24,
+  "freshIssues": []
+}
