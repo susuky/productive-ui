@@ -52,6 +52,8 @@ python3 arena/development-ablation-v9/recompute.py
 
 ## 開啟原始成品與重播
 
+已從 Git 提交 bc06280979567c99216b781d2583957a4dffa062 分題取出乾淨副本，再執行公開 prepare-replay 命令。三個原版與六個首次成品，共九個入口都在 Chromium 159 正常啟動，頁面與本機資源請求無錯誤；每件保留起始畫面與控制項記錄，見 [實際重播入口觀察](publication-check/result.json)。測試用副本已清除。
+
 每份 firsts 的 site 都保留當時成品。prepare-replay 會建立原版、兩件匿名成品、普通需求、原始判讀材料和一份可操作的評審副本：
 
 ```bash
