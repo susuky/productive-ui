@@ -172,6 +172,7 @@ function adjust(target,amount,absolute=false){
   const changed=edits.map(item=>{
     const next={...item}
     for(const k of ['start','end'])if(target===k||target==='both'||target==='all')next[k]=absolute?amount:next[k]+amount
+    if(target==='both'||target==='all')VTT.shiftPayload(next,next.start-item.start)
     return next
   })
   if(edits.every((old,i)=>old.start===changed[i].start && old.end===changed[i].end))return
@@ -355,6 +356,7 @@ function restore(text){
   for(const item of [p,...p.history]){
     const t=item.track
     if(!Array.isArray(t.cues)||!Array.isArray(t.extras)||typeof t.header!=='string'||typeof t.name!=='string'||(t.cues.length&&!t.cues[t.selected]))throw Error('Choose a Subtitle Studio project.')
+    VTT.restoreTrack(t)
     for(const c of t.cues){VTT.check(c);if(typeof c.text!=='string')throw Error('Invalid caption text.');VTT.restoreCue(c)}
   }
   return p

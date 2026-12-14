@@ -37,3 +37,22 @@ A single instantaneous touch jump in the first replay suppressed Chromium's next
 The question and answer came from the app's separate print actions and Chromium's A4 print rendering. Each PDF is one page. The question contains the initial diagram and blank answer lines. The solution shows the cut and rearranged figures, dimensions and reasoning. The student copy includes the actual moves, answer and note.
 
 Putting the grid before the written explanation kept the figure visible while cutting on the short phone. The coordinate labels follow the numbered-grid approach of [Geoboard](https://www.mathlearningcenter.org/apps/geoboard). The opening and cut states had no axe or rendered audit findings across the four viewports, and no document overflow under either 200% text enlargement mode. The workspace meter used #workspace, #pieces button and h2.
+
+## Saved lessons and cancellation checks on 15 December 2026
+
+Two independent tabs exposed a data-loss case: after one tab saved a triangle, saving a note on the parallelogram in the other tab replaced the triangle's moves, answer and explanation with an older copy. Saving now reads the other lessons before writing the notebook. Changing lessons and importing a project also use the latest saved destination.
+
+The maintained [construction regression](https://github.com/susuky/productive-ui/blob/main/scripts/work-products/geom-test.mjs) opens two tabs on different lessons, interleaves their edits, reloads both, switches lessons, cancels and accepts a JSON replacement, and uses Reset and Undo. The construction, answer and note on the other lesson remain available. The full construction check passed at 1440 × 900, 390 × 844, 390 × 610 and 320 × 568.
+
+An independent review then found that **Escape** during a held drag left the drag active. Releasing the pointer still saved the move. The corrected check cuts the parallelogram at x = 4, drags B seven units right, presses Escape while still holding the pointer, then releases it. The piece returns to its original position and the saved step count stays at one. A subsequent normal drag completes the rectangle, saves the second step and survives reload.
+
+A further independent pass found two related incomplete-gesture cases: Reset on an otherwise empty notebook retained its first cut point, and Enter during a held cut left a new endpoint after release. A successful arrow-key move also retained the held pointer preview. Reset now clears the pending gesture; completing a cut or move ends that gesture. The focused replay checks a fresh two-point cut after Reset, Enter followed by release, and an arrow-key commit followed by release and reload, with the displayed position matching the saved construction.
+
+The independent review also exercised different lessons in separate tabs, offline continuation, JSON transfer, keyboard construction and short touch screens at 320 × 480 and 390 × 560. Calculations from the displayed vertices retained areas 35, 24 and 24 for the three lessons. The existing question, solution and student print paths retained their intended content.
+
+From the repository root:
+
+```sh
+WORK_PRODUCTS_OUTPUT_DIR=.artifacts/area-check node scripts/work-products/geom-test.mjs
+WORK_PRODUCTS_OUTPUT_DIR=.artifacts/area-cancel-check node scripts/work-products/geom-test.mjs --cancel-drag
+```
