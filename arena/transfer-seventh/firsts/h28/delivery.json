@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-14T06:03:48.825Z",
+  "endedAt": "2026-12-14T06:18:24.265Z",
+  "observedWorkingSeconds": 875.44,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS output/journey.mjs, journey.log. Chromium en-US, DPR 1, CSS 1440x900. Desktop keyboard-only lookup, pairing, rejection, allocation, filtering, downloaded JSON/CSV, undo after reload and redo after another reload.",
+    "PASS Enter selecting a unique result preserves an existing $1.00 draft with no submission. Missing source/target, zero, negative, blank, incomplete or malformed decimal, over invoice and over receipt amounts rejected without growing history.",
+    "PASS PAY-901 split 40013 and 9987 cents, PAY-902 added 7513 cents to INV-2402. Partial/Full filters showed one row on each side. Both native downloads still included all three allocations. Compared complete original fields, Unicode, quotes, line breaks and exact CSV cents.",
+    "PASS fresh CSS 320x480 Chromium context isMobile/hasTouch, DPR 1. Opened actual handoff.json, undid last allocation, allocated $23.10, edited an older amount, removed a match, reloaded, undid removal and exported resumed.json. Bad history import and cancelled replacement preserved state.",
+    "PASS fresh CSS 390x640 Chromium context isMobile/hasTouch, DPR 1. Reopened resumed.json, compared re-export, undid edit, found both Ari Lee projects, paid INV-2403 using PAY-903 plus PAY-905. Taps included inner edges and labels.",
+    "PASS output/recovery.mjs, recovery.log. Simulated quota failure then retry, filtered selections and draft after reload, accent-insensitive search, exact untouched neighbor, one cent plus remainder on the same pair, status filters and repeat undo across reopen.",
+    "PASS output/audit.mjs, audit.log. Rendered checks on all three sizes at initial, selected, committed and editor states, phone file menus, and 200% text with enlarged and fixed root. No automated findings on final pass. Axe ran at normal text size on the same controls. Local HTTP nested path, outside requests blocked, no page errors.",
+    "PASS final run of journey, audit and recovery exited 0. Temporary HTTP servers and headless browsers closed by the runners."
+  ],
+  "interventions": [],
+  "firstFailures": [
+    "Initial visual inspection found a detached balance label on desktop and too little space for phone candidates. Repositioned labels and hid inactive phone amount controls. See output/first/notes.txt.",
+    "Initial axe label-content-name-mismatch on custom button names, 23.55 px menu width at 320 with enlarged text, and a split save label on desktop at 200%. Used native control text and reflowed the header. See output/first/ audit files and status-wrap.png.",
+    "First keyboard journey unexpectedly allocated $1.00 on the Enter selecting the only invoice. Captured in output/first/keyboard.log. Consumed Enter in search before focus transfer and repeated the identical test successfully."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "timingNote": "Runner UTC elapsed. No separately measured queue duration was deducted."
+}

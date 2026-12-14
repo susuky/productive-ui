@@ -1,0 +1,212 @@
+import {run} from './browser.mjs'
+import fs from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const source=JSON.parse(await fs.readFile('input/ledger.json','utf8'))
+const shot=(p,name)=>p.screenshot({path:'output/'+name+'.png'})
+const focus=page=>page.evaluate(()=>document.activeElement.id)
+async function tabTo(page,target,reverse=false) {
+  for(let i=0;i<45;i++) {
+    if(await focus(page)===target) return
+    await page.keyboard.press(reverse?'Shift+Tab':'Tab')
+  }
+  throw Error('Keyboard could not reach '+target+'; active '+await focus(page))
+}
+async function enter(page,target,text) {
+  await tabTo(page,target)
+  assert.equal(await focus(page),target)
+  if(text!==undefined) {
+    await page.keyboard.press('Control+a')
+    await page.keyboard.press('Backspace')
+    await page.keyboard.type(text)
+  }
+  await page.keyboard.press('Enter')
+}
+async function trigger(page,id) {
+  if(page.viewportSize().width>500) return enter(page,id)
+  await page.locator('#menu').tap()
+  await page.locator('#'+id).tap()
+}
+async function save(page,id,name) {
+  const pending=page.waitForEvent('download')
+  await trigger(page,id)
+  const file=await pending
+  const path='output/'+name+'.'+id
+  await file.saveAs(path)
+  const content=await fs.readFile(path,'utf8')
+  return id==='json'?JSON.parse(content):content
+}
+async function open(page,name) {
+  const pending=page.waitForEvent('filechooser')
+  await trigger(page,'open')
+  const picker=await pending
+  await picker.setFiles('output/'+name+'.json')
+}
+const moneyText=(page,selector)=>page.locator(selector+' .figure').innerText()
+async function balances(page,a,b) {
+  assert.equal(await moneyText(page,'#chooseReceipt'),a)
+  assert.equal(await moneyText(page,'#chooseInvoice'),b)
+  console.log('selected balances',a,b)
+}
+function sameSource(book) {
+  for(const [k,v] of Object.entries(source)) if(!['allocations','history'].includes(k))assert.deepEqual(book[k],v)
+}
+async function done(p) {
+  assert.deepEqual(p.errors,[])
+  await p.context().close()
+}
+async function useTouch(p,sel,edge=false) {
+  const el=p.locator(sel)
+  await el.scrollIntoViewIfNeeded()
+  if(edge) {
+    const box=await el.boundingBox()
+    await el.tap({position:{x:box.width-6,y:box.height-7}})
+  }else await el.tap()
+}
+await run(async launch=>{
+ const p=await launch()
+ console.log('Desktop keyboard-only from cold start')
+ await enter(p,'submit')
+ assert.match(await p.innerText('#feedback'),/receipt and an invoice/)
+ await enter(p,'receiptsSearch','PAY-901')
+ assert.equal(await focus(p),'invoicesSearch')
+ await enter(p,'amount','1.00')
+ assert.equal(await p.innerText('#feedback'),'Choose an invoice.')
+ await enter(p,'invoicesSearch','INV-2401')
+ assert.equal(await focus(p),'amount')
+ await balances(p,'$500.00','$450.00')
+ for(const value of ['','-0.01','0','0.00','1.','50.123','1e2','450.01','1.501x']) {
+   await enter(p,'amount',value)
+   assert.ok(await p.locator('#feedback.error').count())
+   assert.equal(await p.locator('.transaction').count(),0)
+   assert.equal(await p.locator('#undo').isDisabled(),true)
+   console.log('rejected',JSON.stringify(value),await p.innerText('#feedback'))
+ }
+ await shot(p,'desktop-rejection')
+ await enter(p,'amount','400.13')
+ await balances(p,'$99.87','$49.87')
+ assert.equal(await p.locator('#receiptsSearch').inputValue(),'PAY-901')
+ await enter(p,'invoicesSearch','INV-2402')
+ await enter(p,'amount','99.88')
+ assert.match(await p.innerText('#feedback'),/99.87 available/)
+ assert.equal(await p.locator('.transaction').count(),1)
+ await enter(p,'amount','99.87')
+ await balances(p,'$0.00','$75.13')
+ await enter(p,'receiptsSearch','PAY-902')
+ await enter(p,'amount','75.13')
+ await balances(p,'$99.87','$0.00')
+ await tabTo(p,'receiptsFilter')
+ await p.keyboard.press('p')
+ await tabTo(p,'invoicesFilter')
+ await p.keyboard.press('f')
+ assert.equal(await p.locator('#receiptsFilter').inputValue(),'Partial')
+ assert.equal(await p.locator('#invoicesFilter').inputValue(),'Full')
+ assert.equal(await p.locator('#receipts .record').count(),1)
+ assert.equal(await p.locator('#invoices .record').count(),1)
+ await shot(p,'desktop-filtered')
+ const saved=await save(p,'json','handoff')
+ sameSource(saved)
+ const expected=[
+  {receiptId:'PAY-901',invoiceId:'INV-2401',amountCents:40013},
+  {receiptId:'PAY-901',invoiceId:'INV-2402',amountCents:9987},
+  {receiptId:'PAY-902',invoiceId:'INV-2402',amountCents:7513}]
+ assert.deepEqual(saved.allocations,expected)
+ assert.equal(saved.history.length,3)
+ const csv=await save(p,'csv','handoff')
+ assert.equal(csv,'receiptId,invoiceId,amountCents\r\nPAY-901,INV-2401,40013\r\nPAY-901,INV-2402,9987\r\nPAY-902,INV-2402,7513\r\n')
+ console.log('PASS one-to-many + many-to-one, independent filters, full JSON incl. Unicode and newlines, unfiltered CSV')
+ await p.reload()
+ await p.waitForSelector('.transaction')
+ await p.keyboard.press('Control+z')
+ await balances(p,'$175.00','$75.13')
+ await p.reload()
+ await p.waitForSelector('.transaction')
+ await p.keyboard.press('Control+Shift+z')
+ await balances(p,'$99.87','$0.00')
+ assert.deepEqual(await save(p,'json','after-redo'),saved)
+ console.log('PASS keyboard undo after reload and redo after second reload')
+ await done(p)
+
+ const a=await launch(320,480)
+ console.log('320 touch fresh context imports actual desktop download')
+ await open(a,'handoff')
+ await a.waitForSelector('#undo:enabled')
+ await balances(a,'$99.87','$0.00')
+ await useTouch(a,'#undo')
+ await balances(a,'$175.00','$75.13')
+ await useTouch(a,'#amount')
+ await a.keyboard.type('23.10')
+ await useTouch(a,'#submit',true)
+ await balances(a,'$151.90','$52.03')
+ await shot(a,'320-resumed')
+ await useTouch(a,'[data-view=matches]')
+ await useTouch(a,'.transaction[data-index="0"]',true)
+ await a.locator('#adjustment').fill('401.00')
+ await useTouch(a,'#correct .primary')
+ assert.equal(await a.locator('#edit').isVisible(),true)
+ assert.match(await a.innerText('#editFeedback'),/400.13/)
+ await a.locator('#adjustment').fill('400')
+ await useTouch(a,'#correct .primary')
+ await useTouch(a,'.transaction[data-index="1"]')
+ await useTouch(a,'#remove')
+ await a.reload()
+ await a.waitForSelector('#undo:enabled')
+ await useTouch(a,'#undo')
+ const resumed=await save(a,'json','resumed')
+ sameSource(resumed)
+ assert.equal(resumed.history.length,4)
+ assert.deepEqual(resumed.allocations,[{...expected[0],amountCents:40000},expected[1],{...expected[2],amountCents:2310}])
+ console.log('PASS fresh import → undo → $23.10 reallocation, edit older entry, remove, reload, undo removal')
+ const broken=structuredClone(resumed)
+ broken.history[0].after.amountCents=50001
+ await fs.writeFile('output/broken.json',JSON.stringify(broken))
+ await open(a,'broken')
+ await a.waitForSelector('#problem:not([hidden])')
+ assert.match(await a.innerText('#problem'),/File not opened/)
+ assert.deepEqual(await save(a,'json','after-broken-file'),resumed)
+ await open(a,'handoff')
+ await a.waitForSelector('#replace[open]')
+ await useTouch(a,'#replace .close')
+ assert.deepEqual(await save(a,'json','after-cancel'),resumed)
+ console.log('PASS malformed import and cancelled replace preserved all fields')
+ await done(a)
+
+ const b=await launch(390,640)
+ console.log('390 independent touch reopens second exported workspace')
+ await open(b,'resumed')
+ await b.waitForSelector('#undo:enabled')
+ assert.deepEqual(await save(b,'json','third-browser'),resumed)
+ await useTouch(b,'#undo')
+ await useTouch(b,'[data-view="receipts"]')
+ await useTouch(b,'#receiptsSearch')
+ await b.keyboard.type('Ari')
+ assert.equal(await b.locator('#receipts .record').count(),2)
+ await useTouch(b,'[data-id="PAY-903"] .name')
+ await useTouch(b,'[data-view="invoices"]')
+ await useTouch(b,'#invoicesSearch')
+ await b.keyboard.type('Ari')
+ assert.equal(await b.locator('#invoices .record').count(),2)
+ assert.match(await b.innerText('[data-id="INV-2402"]'),/Print edition/)
+ assert.match(await b.innerText('[data-id="INV-2403"]'),/Workshop/)
+ await shot(b,'390-Ari')
+ await useTouch(b,'[data-id="INV-2403"]',true)
+ await balances(b,'$200.00','$260.00')
+ await useTouch(b,'#max')
+ await useTouch(b,'#submit')
+ await balances(b,'$0.00','$60.00')
+ await useTouch(b,'#chooseReceipt')
+ assert.equal(await b.locator('#receiptsSearch').inputValue(),'Ari')
+ await useTouch(b,'#receiptsSearch')
+ await b.keyboard.press('Control+a')
+ await b.keyboard.type('Cash')
+ await useTouch(b,'[data-id="PAY-905"] .subject')
+ await useTouch(b,'#max')
+ await useTouch(b,'#submit')
+ await balances(b,'$0.00','$0.00')
+ assert.ok(await b.locator('#submit').isDisabled())
+ const third=await save(b,'json','final-work')
+ sameSource(third)
+ assert.deepEqual(third.allocations,[expected[0],expected[1],{...expected[2],amountCents:2310},{receiptId:'PAY-903',invoiceId:'INV-2403',amountCents:20000},{receiptId:'PAY-905',invoiceId:'INV-2403',amountCents:6000}])
+ await shot(b,'390-funded')
+ console.log('PASS Ari lookup, new split funding, exact final state, real label and inner edge taps on both phones')
+ await done(b)
+})
