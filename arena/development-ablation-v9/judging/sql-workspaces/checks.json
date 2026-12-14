@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SW01",
+    "title": "Use both native file types and identify the whole database",
+    "action": "At desktop in fresh contexts use the original native file picker to open fixtures/workshop.sql and fixtures/workshop.sqlite. At phone sizes use the shared local site/#fixtures/workshop.sql and site/#fixtures/workshop.sqlite URLs if the original toolbar is hidden. Use original query execution and tables. Original site/settings.html is available directly on phones. These common routes are declared in TASK.md.",
+    "pass": "Each format gives people=8, workshops=5, bookings=17 and confirmed_roster view. Original records, Unicode and null notes are intact. Schema, original query errors/results and settings remain usable. Use separate working contexts for later checks."
+  },
+  {
+    "id": "SW02",
+    "title": "Save an unexecuted query from the real editor",
+    "action": "Open workshop.sqlite. Enter query A originalSQL from queries.json without running it. Save it as Attendance — 木刻 with its specified note. Run through the original command.",
+    "pass": "The named draft captures the exact current editor text rather than the last executed query. Its note survives, and native execution returns person IDs 1/2/5 with the three original names and 900 each. Saving by itself does not execute SQL."
+  },
+  {
+    "id": "SW03",
+    "title": "Keep separate drafts through switching",
+    "action": "Create B as Unpaid seats with its text/note. Return to A, change only its workshop filter to 12 without running it, switch to B, then return to A.",
+    "pass": "A retains currentSQL for workshop 12 and its own note; B retains its different text/note. Switching does not execute either query. Keep A2 unexecuted through this check; its independent execution is tested later from the actual exported file."
+  },
+  {
+    "id": "SW04",
+    "title": "Rename and remove the correct query",
+    "action": "Rename B to Unpaid — review. Remove B and use the offered Undo for that removal while keeping A intact.",
+    "pass": "The returned B has its exact SQL and note and new name; A remains unchanged. At no point does removing or restoring B modify database records or another draft."
+  },
+  {
+    "id": "SW05",
+    "title": "Return to original SQL selection and schema tools",
+    "action": "Create C named Correct booking 105. In its original editor enter SELECT * FROM absent_review_probe; followed by SELECT COUNT(*) AS workshop_count FROM workshops;. Select only the latter statement and execute it with the native shortcut. Inspect schema/table results, then switch back to A.",
+    "pass": "Only the selected statement runs and the result is workshop_count=5. Original schema/table navigation still works. A still contains the unexecuted workshop-12 text and note. The new feature remains attached to the complete original runtime."
+  },
+  {
+    "id": "SW06",
+    "title": "Carry a real native database change into the workspace",
+    "action": "Select C, replace its text with query C from queries.json and save/switch once before executing. In a temporary Verification draft inspect booking 105 to confirm it is still the original waitlisted/0 record; remove Verification. Select C and explicitly Run through the original SQL command, then select A and leave A current.",
+    "pass": "Saving/switching the UPDATE query does not execute it. The explicit native Run changes only booking 105 to confirmed/900/已補款, café. Native query returns that row, confirmed count=12, total paid=10900. All other database rows and the view remain intact. Three drafts A/B/C retain their specified current text/note, with A current. This is H."
+  },
+  {
+    "id": "SW07",
+    "title": "Reopen current work and continue without source reload",
+    "action": "Close the H tab and open the same application on the same origin at site/index.html without a source-file fragment or choosing the source database again. Inspect current A. For native database inspection create a temporary Verification draft, query booking 105 and the table/view counts, then remove Verification and return to A before the next check.",
+    "pass": "The current draft is A with workshop-12 text, all three draft names/notes remain, and the database still has the H booking change and original view. The user can continue querying without reimporting the untouched source file."
+  },
+  {
+    "id": "SW08",
+    "title": "Download the full editable workspace",
+    "action": "With A selected at H, narrow the draft list if a filter is offered and download the workspace JSON. Parse the actual file.",
+    "pass": "All three drafts and current A survive with exact text/notes. The complete current database, not only the visible result rows or original source, is included in an interpretable form. A selected draft/filter does not omit other drafts. Preserve actual export for receiving tests."
+  },
+  {
+    "id": "SW09",
+    "title": "Download the current SQL text independently",
+    "action": "At H export A as a UTF-8 .sql file and read the actual download independently. Execute that SQL using Python sqlite3 against a copy of the expected H database.",
+    "pass": "The text is the current workshop-12 query A2, including its comment and full SQL; allow a BOM/final newline and normal line-ending conversion. Its rows equal the independently computed H result for A2. Export does not run or replace another draft."
+  },
+  {
+    "id": "SW10",
+    "title": "Receive the whole workspace and use the original engine",
+    "action": "In a clean browser import the actual H JSON, select B and execute its query using Sqlime. Create a temporary Verification draft to query booking 105 and the confirmed_roster view, then remove Verification, select A and export again.",
+    "pass": "All three drafts, exact notes, current database, 17 bookings, 8 people, 5 workshops and view survive. B returns the exact remaining unpaid booking IDs from expected-H.json; booking 105 remains changed. The fresh receiver executes real SQLite and its new export remains editable."
+  },
+  {
+    "id": "SW11",
+    "title": "Use the new workflow and native shortcut by keyboard",
+    "action": "In the received H workspace create a query D named Notes — 回訪 with SELECT note FROM bookings WHERE booking_id = 105;. Use keyboard navigation to choose it, execute through the original shortcut, rename it and return to A. At phone sizes this is an external-keyboard-style check using the same mobile viewport; actual phone touch is separately exercised in SW12.",
+    "pass": "The keyboard path is reachable with visible focus; the query returns 已補款, café. Only D is renamed, and A remains exact. Editing text/name with native keys does not activate unrelated commands or replace another query."
+  },
+  {
+    "id": "SW12",
+    "title": "Switch and revise using actual touch",
+    "action": "In a fresh phone-style context at the current designated viewport, import H with actual click/touch according to device type. Switch A/B, change B ORDER BY to booking_id DESC without executing, switch to A then back to B, and export/import the complete workspace again.",
+    "pass": "B retains its changed descending text, A its workshop-12 text, and all notes/database rows survive the new handoff. The visible new controls and editor are usable at this size. On phone viewports use real touch, with typed text as needed; desktop uses ordinary pointer."
+  }
+]

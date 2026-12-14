@@ -1,0 +1,592 @@
+{
+  "parsedUTC": "2026-12-14T14:34:42.029653+00:00",
+  "sqlite": "3.51.1",
+  "checks": {
+    "01-sql": {
+      "file": "core/G18-390/01-sql/workshop.sql.sqlime.json",
+      "database": "workshop.sql",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "original",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 11
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 9,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "waitlisted",
+        "paid_twd": 0,
+        "note": null
+      },
+      "totalPaid": 10000,
+      "current": "",
+      "drafts": [
+        {
+          "name": "",
+          "note": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ]
+    },
+    "01-sqlite": {
+      "file": "core/G18-390/01-sqlite/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "original",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 11
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 9,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "waitlisted",
+        "paid_twd": 0,
+        "note": null
+      },
+      "totalPaid": 10000,
+      "current": "",
+      "drafts": [
+        {
+          "name": "",
+          "note": "",
+          "sql": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ]
+    },
+    "02-save": {
+      "file": "core/G18-390/02-save/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "original",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 11
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 9,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "waitlisted",
+        "paid_twd": 0,
+        "note": null
+      },
+      "totalPaid": 10000,
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true
+    },
+    "03-drafts": {
+      "file": "core/G18-390/03-drafts/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "original",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 11
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 9,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "waitlisted",
+        "paid_twd": 0,
+        "note": null
+      },
+      "totalPaid": 10000,
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid seats",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true
+    },
+    "04-restored": {
+      "file": "core/G18-390/04-restored/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "original",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 11
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 9,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "waitlisted",
+        "paid_twd": 0,
+        "note": null
+      },
+      "totalPaid": 10000,
+      "current": "Unpaid — review",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true
+    },
+    "06-H": {
+      "file": "core/G18-390/06-H/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "H",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 8,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "confirmed",
+        "paid_twd": 900,
+        "note": "已補款, café"
+      },
+      "totalPaid": 10900,
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+        },
+        {
+          "name": "Correct booking 105",
+          "note": "",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true,
+      "rosterView": [
+        {
+          "type": "view",
+          "name": "confirmed_roster",
+          "sql": "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+        }
+      ]
+    },
+    "07-reopen": {
+      "file": "core/G18-390/07-reopen/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "H",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 8,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "confirmed",
+        "paid_twd": 900,
+        "note": "已補款, café"
+      },
+      "totalPaid": 10900,
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+        },
+        {
+          "name": "Correct booking 105",
+          "note": "",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true,
+      "rosterView": [
+        {
+          "type": "view",
+          "name": "confirmed_roster",
+          "sql": "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+        }
+      ]
+    },
+    "08-H": {
+      "file": "core/G18-390/08-H/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "H",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 8,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "confirmed",
+        "paid_twd": 900,
+        "note": "已補款, café"
+      },
+      "totalPaid": 10900,
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+        },
+        {
+          "name": "Correct booking 105",
+          "note": "",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true,
+      "rosterView": [
+        {
+          "type": "view",
+          "name": "confirmed_roster",
+          "sql": "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+        }
+      ]
+    },
+    "09-SQL": {
+      "file": "core/G18-390/09-SQL/Attendance — 木刻.sql",
+      "text": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "exact": true,
+      "executedOn": "workshop.sqlite read-only source copied to :memory: and updated via query C",
+      "rows": [
+        {
+          "person_id": 3,
+          "name": "Inés Vidal",
+          "paid_twd": 1250
+        },
+        {
+          "person_id": 4,
+          "name": "Mina Shah",
+          "paid_twd": 1250
+        },
+        {
+          "person_id": 8,
+          "name": "Eli O'Neil",
+          "paid_twd": 1250
+        }
+      ],
+      "rowsExact": true
+    },
+    "10-reexport": {
+      "file": "core/G18-390/10-reexport/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "H",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 8,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "confirmed",
+        "paid_twd": 900,
+        "note": "已補款, café"
+      },
+      "totalPaid": 10900,
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+        },
+        {
+          "name": "Correct booking 105",
+          "note": "",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true,
+      "rosterView": [
+        {
+          "type": "view",
+          "name": "confirmed_roster",
+          "sql": "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+        }
+      ]
+    },
+    "11-after": {
+      "file": "core/G18-390/11-after/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "H",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 8,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "confirmed",
+        "paid_twd": 900,
+        "note": "已補款, café"
+      },
+      "totalPaid": 10900,
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+        },
+        {
+          "name": "Correct booking 105",
+          "note": "",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        },
+        {
+          "name": "Notes — 回訪 105",
+          "note": "",
+          "sql": "SELECT note FROM bookings WHERE booking_id = 105;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true,
+      "rosterView": [
+        {
+          "type": "view",
+          "name": "confirmed_roster",
+          "sql": "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+        }
+      ]
+    },
+    "12-desc": {
+      "file": "core/G18-390/12-desc/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "H",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 8,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "confirmed",
+        "paid_twd": 900,
+        "note": "已補款, café"
+      },
+      "totalPaid": 10900,
+      "current": "Unpaid — review",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;"
+        },
+        {
+          "name": "Correct booking 105",
+          "note": "",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true,
+      "rosterView": [
+        {
+          "type": "view",
+          "name": "confirmed_roster",
+          "sql": "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+        }
+      ]
+    },
+    "12-reexport": {
+      "file": "core/G18-390/12-reexport/workshop.sqlite.sqlime.json",
+      "database": "workshop.sqlite",
+      "format": "sqlime",
+      "version": 1,
+      "expectedState": "H",
+      "rows": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "allRowsIncludingViewAndNulls": true,
+      "differentRows": {},
+      "nullNotes": 8,
+      "booking105": {
+        "booking_id": 105,
+        "person_id": 4,
+        "workshop_id": 11,
+        "booked_on": "2026-11-29",
+        "status": "confirmed",
+        "paid_twd": 900,
+        "note": "已補款, café"
+      },
+      "totalPaid": 10900,
+      "current": "Unpaid — review",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "note": "Morning roster, \"blue\"\n待確認",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+        },
+        {
+          "name": "Unpaid — review",
+          "note": "Call back, après lunch.",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;"
+        },
+        {
+          "name": "Correct booking 105",
+          "note": "",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+        }
+      ],
+      "draftsExact": true,
+      "currentExact": true,
+      "rosterView": [
+        {
+          "type": "view",
+          "name": "confirmed_roster",
+          "sql": "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+        }
+      ]
+    }
+  }
+}

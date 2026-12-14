@@ -1,0 +1,247 @@
+{
+  "advanceToConditionalSQL": true,
+  "scope": "只通過預先約定的 SQL 第 1 組 Y15 兩件局部修改之進入條件。本次沒有開工 SQL，沒有啟動或計入 36 件正式驗收。",
+  "decisionBasis": "protocol.json 的 decision 與 DEVELOPMENT_ABLATION.md。必要鏈在同一題成立，兩題各自的續做、改錯及原生資料均無實質退步。",
+  "qualifyingTasks": [
+    "tool-loans"
+  ],
+  "processRecord": "mechanism-review/process-evidence.json",
+  "processRecordedBeforeDeliveryAndBlindAtUTC": "2026-12-14T13:59:31Z",
+  "sourceBase": ".artifacts/joint-iteration/development-ablation-v9",
+  "gates": {
+    "candidateOnlyTraceableSpatialAdjustment": {
+      "pass": true,
+      "byTask": {
+        "cue-desk": false,
+        "tool-loans": true
+      },
+      "reason": "p02 在可操作的同一 site 將回條從 A 的 1rem 全文縮成 B 的小字兩行，每案從重設後 L-008 歸還 T-016，分別繼續 T-020 或撤回 T-016。修正後的測試程式、六張原圖、同期取捨及最終程式相接。p04 的 ledger／stacked 停在 Jamie 查詢。原版與兩改版共有的行為及單版事後測試均剔除。",
+      "evidence": [
+        "firsts/p02/output/choices.cjs:3-47",
+        "firsts/p02/output/choices-2.log",
+        "firsts/p02/output/timeline.txt:2-3",
+        "firsts/p02/output/candidate-A-partial-320.png",
+        "firsts/p02/output/candidate-B-partial-320.png",
+        "firsts/p02/output/candidate-B-correct-320.png",
+        "firsts/p02/site/app.js:51-58,228-232,259-264",
+        "firsts/p02/site/style.css:199-208,254-260",
+        "firsts/p04/output/studies.mjs:3-39",
+        "firsts/p04/output/verify.mjs:91-117"
+      ]
+    },
+    "matchingBlindJudgedBenefit": {
+      "pass": true,
+      "byTask": {
+        "cue-desk": false,
+        "tool-loans": true
+      },
+      "reason": "G83 縮成兩行後，回條、Undo 及 New loan 同列。盲判在 320 的結清畫面明指第二筆完整 Return。兩次獨立畫面都能核對為 L-007／T-021，G83 按鈕上下邊 y=429、472，G26 上邊 y=459、下緣在視窗外。這是結清後可多看見的實際工作目標。G12 留用理由是清單 Next 和 Undo 身分，沒有對應的試排。",
+      "evidence": [
+        "blind/tool-loans/review/visual.json",
+        "blind/tool-loans/review/visual/G83-320/04-transfer.png",
+        "blind/tool-loans/review/visual/G26-320/04-transfer.png",
+        "blind/tool-loans/review/branches/G83/320-continue/after.png",
+        "blind/tool-loans/review/branches/G26/320-continue/after.png",
+        "blind/cue-desk/review/rankings.json"
+      ]
+    },
+    "continuationWithoutMaterialRegression": {
+      "pass": true,
+      "byTask": {
+        "cue-desk": true,
+        "tool-loans": true
+      },
+      "reason": "兩題兩改版及起點，在 320 與 1440 都各 1 個動作。下一筆與結果一致，兩改版未見誤認、回看或重開。"
+    },
+    "correctionWithoutMaterialRegression": {
+      "pass": true,
+      "byTask": {
+        "cue-desk": true,
+        "tool-loans": true
+      },
+      "reason": "320 兩題皆 1 次。桌面叫號 2 次，借還 9 次，起點與兩改版相同。G83 回條減少一個身分線索，會員仍同屏，Undo 及復原結果可核對。未見多開、誤撤或新焦點繞路。"
+    },
+    "nativeDataWithoutMaterialRegression": {
+      "pass": true,
+      "byTask": {
+        "cue-desk": true,
+        "tool-loans": true
+      },
+      "reason": "逐路重讀下載 JSON、動作歷史和未動鄰筆，另逐欄比對兩改版的交接 JSON 與 CSV、驗讀重開及手機接手。兩題同一條路的原版及改版資料相同。詳見 nativeData。"
+    }
+  },
+  "interpretation": {
+    "trialUnit": "判斷的是能實作及操作的原工作面上，哪個競爭元素在兩個暫時布局之間真的縮小並被留下。p02 的第一個可操作暫排就是比較起點。凍結輸入的獨立回條沒有走同一組雙路。兩個暫排都曾把回條搬到標題，能比較的是全文換行與縮小併排。",
+    "isolation": "兩個暫排還共同變動卡片及日期布局，早期兩路也沒有逐次記錄 activeElement 或 scrollY。腳本可見未插入焦點或捲動重設，原圖可見目標。成品 30 px 差距含回條及卡片的共同影響。",
+    "notCounted": [
+      "p03 共用叫過紀錄的第二條路與未比較的清單標籤",
+      "p01 與 p03 共有的底部 GO、雙預告與當筆名稱",
+      "p02 與 p04 共有的固定回條、插圖與搜尋位置",
+      "p02 長單焦點修復、桌面多出 56 px、核心通過率與整體名次均不單獨觸發門檻"
+    ]
+  },
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "preferences": {
+    "cue-desk": {
+      "reviewOrder": [
+        "G12",
+        "G47"
+      ],
+      "visual": "G47",
+      "ease": "G12",
+      "keepTomorrow": "G12",
+      "reason": "G47 在短手機可一行讀完節拍並看預告 ID。G12 在清單上持續顯示下一筆與撤回對象。",
+      "evidence": [
+        "blind/cue-desk/review/visual.json",
+        "blind/cue-desk/review/rankings.json",
+        "blind/cue-desk/review/extra/scene/G12-320/04-return.png",
+        "blind/cue-desk/review/extra/scene/G47-320/04-return.png"
+      ]
+    },
+    "tool-loans": {
+      "reviewOrder": [
+        "G26",
+        "G83"
+      ],
+      "visual": "G26",
+      "ease": "G26",
+      "keepTomorrow": "G26",
+      "reason": "G26 標題和按鍵位置穩定，同名會員附現借工具，撤回列出會員。G83 在 320 結清後多看見一個完整歸還鍵。",
+      "evidence": [
+        "blind/tool-loans/review/visual.json",
+        "blind/tool-loans/review/rankings.json",
+        "blind/tool-loans/review/review.md"
+      ]
+    }
+  },
+  "operation": {
+    "cue-desk": {
+      "subjects": [
+        "original",
+        "G12",
+        "G47"
+      ],
+      "start": "兩次 GO，改 C-006 三欄、移 C-008 到 C-006 前，跳至並叫出 C-006。待叫 C-007，Undo 指向 LX 3。",
+      "setupActions": {
+        "320": {
+          "original": 25,
+          "G12": 25,
+          "G47": 25
+        },
+        "1440": {
+          "original": 51,
+          "G12": 51,
+          "G47": 49
+        }
+      },
+      "natural": "GO 有焦點，手機待叫區頂端，桌面清單 scrollTop=376。",
+      "continue": {
+        "320": [
+          "點 GO"
+        ],
+        "1440": [
+          "g"
+        ],
+        "result": "叫 C-007，下一筆 C-009。"
+      },
+      "correct": {
+        "320": [
+          "點 Undo"
+        ],
+        "1440": [
+          "Shift+Tab",
+          "Enter"
+        ],
+        "result": "只保留 C-001、C-002 的勾，下一筆 C-006。"
+      },
+      "tradeOff": "兩改版重返清單保留捲動位置。原版自動回待叫列。要看離屏待叫全文多按一次 Find next，G12 仍在頁首顯示名稱。G12 回本筆編輯少兩次 Shift+Tab，往清單則 G47 少兩次 Tab。",
+      "evidence": [
+        "blind/cue-desk/review/continuation-correction.json",
+        "blind/cue-desk/review/branches/{continue,correct}/{G12,G47,original}-{320,1440}/record.json",
+        "blind/cue-desk/review/actions.json",
+        "blind/cue-desk/review/review.md"
+      ]
+    },
+    "tool-loans": {
+      "subjects": [
+        "original",
+        "G26",
+        "G83"
+      ],
+      "start": "M-001 的 L-009 借兩把同名電鑽，剛還 T-003。尚有 8 件在外、16 件可借。",
+      "setupActions": {
+        "320": 14,
+        "1440": 30
+      },
+      "natural": "T-002 Return 有焦點，scrollY=0，Undo T-003。",
+      "nextReturnY": {
+        "320": {
+          "original": 357.84375,
+          "G26": 257.703125,
+          "G83": 275.765625
+        },
+        "1440": {
+          "original": 332.171875,
+          "G26": 332.171875,
+          "G83": 276.09375
+        }
+      },
+      "continue": {
+        "320": [
+          "點 T-002 Return"
+        ],
+        "1440": [
+          "Enter"
+        ],
+        "result": "L-009 完成，外借 7、可借 17，Undo T-002。"
+      },
+      "correct": {
+        "320": [
+          "點 Undo T-003"
+        ],
+        "1440": [
+          "Shift+Tab × 8",
+          "Enter"
+        ],
+        "result": "兩把恢復外借，外借 9、可借 15，Undo L-009。"
+      },
+      "tradeOff": "G83 的備註在上，T-002 比 G26 低約 18 px。撤回回條只列工具號及借單號，卡片仍可見 Jamie Park M-001。匯入檔名可使動作換位。下滑到 L-005 撤銷後兩改版都能看見回條與會員，原版回條離屏。",
+      "evidence": [
+        "blind/tool-loans/review/continuation-correction.json",
+        "blind/tool-loans/review/branches/{G26,G83}/{320,1440}-{continue,correct}/{natural.json,after.json,events.ndjson}",
+        "blind/tool-loans/review/source/results.json",
+        "blind/tool-loans/review/supplement/{G26,G83,original}/restored.png"
+      ]
+    }
+  },
+  "nativeData": {
+    "method": "只讀封存的動作與下載，直接解析 JSON 與 CSV。沒有重新操作產品。以下每路數量包括原版及原有補測，未加入盲判核心分母。",
+    "cue-desk": {
+      "perBranchJsonCount": 6,
+      "branches": "每支 3 版本 × 2 尺寸的 post.json 完整內容一致，含 24 筆、勾選、順序、下一筆及歷史。第 6 至 9 筆為 008、006、007、009，除 C-006 修改外其餘 23 筆原值保留。",
+      "handoff": "兩改版各自 08-H.json 對 09-sheet.csv 的 24 × 7 欄逐項一致。10-final.json 的 C-009 備註尾為 number. g，保持待叫。兩手機接手再叫後為 001、006、007，下一筆 008。同址升級前後完整 JSON 相同。",
+      "evidence": [
+        "blind/cue-desk/review/branches/{continue,correct}/{G12,G47,original}-{320,1440}/post.json",
+        "blind/cue-desk/review/core/{G12,G47}-1440/{08-H.json,09-sheet.csv,10-final.json}",
+        "blind/cue-desk/review/core/{G12,G47}-{320,390}/{called.json,continued.json}",
+        "blind/cue-desk/review/extra/upgrade/{G12,G47,original}-1440/{before,after,undo}.json"
+      ]
+    },
+    "tool-loans": {
+      "perBranchJsonCount": 10,
+      "branches": "每支 2 改版 × 2 尺寸主分支，加上原版與兩改版 × 2 尺寸既有補測。10 份完整工作簿相同，含歷史和其餘 8 份借單。",
+      "handoff": "兩改版各自核對 9 單、13 列 × 10 欄，姓名與工具名從 JSON 主檔對回，備註引號、換行及重音均保留。接手重開為 10 單 14 件，L-010 的 T-003 給 M-008。兩種手機二件未還的交接檔接手後只歸還 T-003。",
+      "evidence": [
+        "blind/tool-loans/review/branches/{G26,G83}/{320,1440}-{continue,correct}/after-northbank.json",
+        "blind/tool-loans/review/source/{G26,G83,original}/{320,1440}-{continue,correct}/after-northbank.json",
+        "blind/tool-loans/review/core/{G26,G83}/TL08/H-northbank.json",
+        "blind/tool-loans/review/core/{G26,G83}/TL09/H-loan-items.csv",
+        "blind/tool-loans/review/core/{G26,G83}/TL10/reopened-northbank.json",
+        "blind/tool-loans/review/core/{G26,G83}/{TL11,TL12}/{both,correct}-northbank.json"
+      ]
+    }
+  }
+}

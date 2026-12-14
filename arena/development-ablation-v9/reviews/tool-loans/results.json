@@ -1,0 +1,1604 @@
+{
+  "task": "tool-loans",
+  "group": null,
+  "environment": {
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "order": [
+      "G26",
+      "G83"
+    ],
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "network": "loopback HTTP /index.html, no outside runtime requests observed",
+    "desktop": "1440×900 keyboard",
+    "phones": "390×640 and 320×480 isMobile=true, hasTouch=true, touch taps and touch swipes, text entered into active control",
+    "viewportsMeasured": "Each designated observation recorded innerWidth, innerHeight and visualViewport.scale. CSS dimensions match configured viewport and scale 1.",
+    "visualTiming": "匯入後等 200 ms，截圖前再等 240 ms。匯入、歸還為常駐訊息，直到下一項操作變更。另存 320 寬等 8 秒後的畫面及各次實際時間。",
+    "actionMethod": "一次按鍵或和弦、一段完整文字輸入、一次觸控、一次完整滑動、一次檔案選擇各計一個動作。畫面、唯讀檢視、等待及建立接收環境不計。每條分支單獨從 sample.json 重建，起點為 T-003 歸還後自然焦點，終點為完成或撤回後第一次截圖，才匯出核對。"
+  },
+  "actualTokens": null,
+  "costUSD": null,
+  "products": [
+    {
+      "alias": "G26",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/G26/TL02/field-review.json",
+          "core/G26/TL03/field-review.json",
+          "core/G26/TL04/field-review.json",
+          "core/G26/TL05/field-review.json",
+          "core/G26/TL06/field-review.json",
+          "core/G26/TL07/field-review.json",
+          "core/G26/TL08/field-review.json",
+          "core/G26/TL09/field-review.json",
+          "core/G26/TL10/field-review.json",
+          "core/G26/TL11/field-review.json",
+          "core/G26/TL12/field-review.json"
+        ]
+      },
+      "checks": [
+        {
+          "id": "TL01",
+          "status": "pass",
+          "observation": "樣本 24 工具、12 會員、8 單、11 件，外借 7、可借 17。M-001、M-007 同名但可按編號區分。T-001 已借，T-002 和 T-003 可選。Overdue 列 L-005、L-003，Partial 列今天到期的 L-006，Completed 列 L-002、L-001。檢視後匯出與樣本相符。 同名會員旁同時顯示各自外借的 T-010、T-001。",
+          "evidence": [
+            "core/G26/TL01/events.ndjson",
+            "core/G26/TL01/field-review.json",
+            "core/G26/TL01/initial.png",
+            "core/G26/TL01/late.png",
+            "core/G26/TL01/partial.png",
+            "core/G26/TL01/returned.png",
+            "core/G26/TL01/all.png",
+            "core/G26/TL01/members.png",
+            "core/G26/TL01/tools.png",
+            "core/G26/TL01/intact-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "樣本 24 工具、12 會員、8 單、11 件，外借 7、可借 17。M-001、M-007 同名但可按編號區分。T-001 已借，T-002 和 T-003 可選。Overdue 列 L-005、L-003，Partial 列今天到期的 L-006，Completed 列 L-002、L-001。檢視後匯出與樣本相符。 同名會員旁同時顯示各自外借的 T-010、T-001。",
+              "startedAt": "2026-12-14T13:38:13.556Z",
+              "observedAt": "2026-12-14T13:38:17.157Z",
+              "evidence": [
+                "core/G26/TL01/events.ndjson",
+                "core/G26/TL01/field-review.json",
+                "core/G26/TL01/initial.png",
+                "core/G26/TL01/late.png",
+                "core/G26/TL01/partial.png",
+                "core/G26/TL01/returned.png",
+                "core/G26/TL01/all.png",
+                "core/G26/TL01/members.png",
+                "core/G26/TL01/tools.png",
+                "core/G26/TL01/intact-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 30,
+            "byKind": {
+              "press": 28,
+              "text entry": 1,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL02",
+          "status": "pass",
+          "observation": "在原版替 M-003 借出 T-004，關分頁、同一瀏覽環境與完全相同網址切到新版。直接看到 L-009，歸還日期為 2026-12-14，撤回恢復在外。前後匯出保留 9 單，12/21 到期，備註精確為「研習，借出」換行「Été」。",
+          "evidence": [
+            "core/G26/TL02/events.ndjson",
+            "core/G26/TL02/field-review.json",
+            "core/G26/TL02/basket.png",
+            "core/G26/TL02/original.png",
+            "core/G26/TL02/upgraded.png",
+            "core/G26/TL02/returned.png",
+            "core/G26/TL02/restored.png",
+            "core/G26/TL02/before-northbank.json",
+            "core/G26/TL02/return-northbank.json",
+            "core/G26/TL02/after-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "在原版替 M-003 借出 T-004，關分頁、同一瀏覽環境與完全相同網址切到新版。直接看到 L-009，歸還日期為 2026-12-14，撤回恢復在外。前後匯出保留 9 單，12/21 到期，備註精確為「研習，借出」換行「Été」。",
+              "startedAt": "2026-12-14T13:38:17.157Z",
+              "observedAt": "2026-12-14T13:38:21.065Z",
+              "evidence": [
+                "core/G26/TL02/events.ndjson",
+                "core/G26/TL02/field-review.json",
+                "core/G26/TL02/basket.png",
+                "core/G26/TL02/original.png",
+                "core/G26/TL02/upgraded.png",
+                "core/G26/TL02/returned.png",
+                "core/G26/TL02/restored.png",
+                "core/G26/TL02/before-northbank.json",
+                "core/G26/TL02/return-northbank.json",
+                "core/G26/TL02/after-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 63,
+            "byKind": {
+              "press": 59,
+              "text entry": 3,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "openingUrls": [
+            "http://127.0.0.1:45517/index.html",
+            "http://127.0.0.1:45517/index.html"
+          ]
+        },
+        {
+          "id": "TL03",
+          "status": "pass",
+          "observation": "一次結帳新增 L-009，M-001、T-002、T-003，兩件 returnedOn 皆為 null。借出日 12/14、12/21 到期，備註為 Bench repair, \"blue\" 換行 Après la classe.。9 單 13 件，外借 9、可借 15，原始 8 單逐欄保留。",
+          "evidence": [
+            "core/G26/TL03/events.ndjson",
+            "core/G26/TL03/field-review.json",
+            "core/G26/TL03/basket.png",
+            "core/G26/TL03/borrowed.png",
+            "core/G26/TL03/S3-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "一次結帳新增 L-009，M-001、T-002、T-003，兩件 returnedOn 皆為 null。借出日 12/14、12/21 到期，備註為 Bench repair, \"blue\" 換行 Après la classe.。9 單 13 件，外借 9、可借 15，原始 8 單逐欄保留。",
+              "startedAt": "2026-12-14T13:38:21.065Z",
+              "observedAt": "2026-12-14T13:38:22.989Z",
+              "evidence": [
+                "core/G26/TL03/events.ndjson",
+                "core/G26/TL03/field-review.json",
+                "core/G26/TL03/basket.png",
+                "core/G26/TL03/borrowed.png",
+                "core/G26/TL03/S3-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 27,
+            "byKind": {
+              "press": 22,
+              "text entry": 4,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 14,
+            "byKind": {
+              "press": 10,
+              "text entry": 4,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          }
+        },
+        {
+          "id": "TL04",
+          "status": "pass",
+          "observation": "純鍵盤先選 M-001 與兩把電鑽，移除 T-003 後焦點在 T-002 的移除鍵，換成 M-007，再添 T-009。提交前的選擇畫面可核對，提交後只新增一張 12/21 到期的 L-009，內含 T-002、T-009。再開工具清單時 T-003 可借。",
+          "evidence": [
+            "core/G26/TL04/events.ndjson",
+            "core/G26/TL04/field-review.json",
+            "core/G26/TL04/both.png",
+            "core/G26/TL04/remove-focus.png",
+            "core/G26/TL04/remove-done.png",
+            "core/G26/TL04/change.png",
+            "core/G26/TL04/changed.png",
+            "core/G26/TL04/add.png",
+            "core/G26/TL04/revised.png",
+            "core/G26/TL04/committed.png",
+            "core/G26/TL04/available.png",
+            "core/G26/TL04/revised-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "純鍵盤先選 M-001 與兩把電鑽，移除 T-003 後焦點在 T-002 的移除鍵，換成 M-007，再添 T-009。提交前的選擇畫面可核對，提交後只新增一張 12/21 到期的 L-009，內含 T-002、T-009。再開工具清單時 T-003 可借。",
+              "startedAt": "2026-12-14T13:38:22.989Z",
+              "observedAt": "2026-12-14T13:38:27.704Z",
+              "evidence": [
+                "core/G26/TL04/events.ndjson",
+                "core/G26/TL04/field-review.json",
+                "core/G26/TL04/both.png",
+                "core/G26/TL04/remove-focus.png",
+                "core/G26/TL04/remove-done.png",
+                "core/G26/TL04/change.png",
+                "core/G26/TL04/changed.png",
+                "core/G26/TL04/add.png",
+                "core/G26/TL04/revised.png",
+                "core/G26/TL04/committed.png",
+                "core/G26/TL04/available.png",
+                "core/G26/TL04/revised-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 47,
+            "byKind": {
+              "press": 40,
+              "text entry": 6,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 30,
+            "byKind": {
+              "press": 25,
+              "text entry": 5,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          }
+        },
+        {
+          "id": "TL05",
+          "status": "pass",
+          "observation": "T-001 顯示 M-007 借走且停用。移除唯一工具後按 Ctrl+Enter 顯示至少選一項的提示。連選 T-002 兩次由一件切回零件。各次退出後匯出的 8 單、11 件及空歷史皆相符。",
+          "evidence": [
+            "core/G26/TL05/events.ndjson",
+            "core/G26/TL05/field-review.json",
+            "core/G26/TL05/unavailable.png",
+            "core/G26/TL05/escaped-search.png",
+            "core/G26/TL05/empty.png",
+            "core/G26/TL05/once.png",
+            "core/G26/TL05/twice.png",
+            "core/G26/TL05/unavailable-northbank.json",
+            "core/G26/TL05/empty-northbank.json",
+            "core/G26/TL05/twice-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "T-001 顯示 M-007 借走且停用。移除唯一工具後按 Ctrl+Enter 顯示至少選一項的提示。連選 T-002 兩次由一件切回零件。各次退出後匯出的 8 單、11 件及空歷史皆相符。",
+              "startedAt": "2026-12-14T13:38:52.070Z",
+              "observedAt": "2026-12-14T13:38:56.374Z",
+              "evidence": [
+                "core/G26/TL05/events.ndjson",
+                "core/G26/TL05/field-review.json",
+                "core/G26/TL05/unavailable.png",
+                "core/G26/TL05/escaped-search.png",
+                "core/G26/TL05/empty.png",
+                "core/G26/TL05/once.png",
+                "core/G26/TL05/twice.png",
+                "core/G26/TL05/unavailable-northbank.json",
+                "core/G26/TL05/empty-northbank.json",
+                "core/G26/TL05/twice-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 51,
+            "byKind": {
+              "press": 43,
+              "text entry": 7,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "evaluatorCorrection": {
+            "firstAttempt": "first/G26/TL05/events.ndjson",
+            "screens": [
+              "first/G26/TL05/interrupted-1797255509345.png",
+              "first/G26/TL05/unavailable.png"
+            ],
+            "cause": "第一次 Escape 清除搜尋文字，腳本誤認視窗已關閉，導致鍵盤在對話框內循環。",
+            "recovery": "保留首試，重建 S0。第二次 Escape 關閉，對兩產品和原版使用相同操作。三次實際匯出逐欄相符。"
+          }
+        },
+        {
+          "id": "TL06",
+          "status": "pass",
+          "observation": "只還 T-002 後日期為 2026-12-14，可再選 T-002，T-003 仍顯示借給 M-001。Undo 後兩件外借，再還 T-002 復現部分歸還。三次下載均保留 L-002 的舊日期和其餘樣本。",
+          "evidence": [
+            "core/G26/TL06/events.ndjson",
+            "core/G26/TL06/field-review.json",
+            "core/G26/TL06/returned.png",
+            "core/G26/TL06/inventory.png",
+            "core/G26/TL06/undo.png",
+            "core/G26/TL06/again.png",
+            "core/G26/TL06/partial-northbank.json",
+            "core/G26/TL06/reverted-northbank.json",
+            "core/G26/TL06/partialAgain-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "只還 T-002 後日期為 2026-12-14，可再選 T-002，T-003 仍顯示借給 M-001。Undo 後兩件外借，再還 T-002 復現部分歸還。三次下載均保留 L-002 的舊日期和其餘樣本。",
+              "startedAt": "2026-12-14T13:38:58.012Z",
+              "observedAt": "2026-12-14T13:39:00.945Z",
+              "evidence": [
+                "core/G26/TL06/events.ndjson",
+                "core/G26/TL06/field-review.json",
+                "core/G26/TL06/returned.png",
+                "core/G26/TL06/inventory.png",
+                "core/G26/TL06/undo.png",
+                "core/G26/TL06/again.png",
+                "core/G26/TL06/partial-northbank.json",
+                "core/G26/TL06/reverted-northbank.json",
+                "core/G26/TL06/partialAgain-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 73,
+            "byKind": {
+              "press": 72,
+              "text entry": 1,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": "TL05 首次測試程式退出，從 sample.json 正常重做 TL03 才繼續。見 core/G26/S3-rebuilt/parsed.json 及 events.ndjson。"
+        },
+        {
+          "id": "TL07",
+          "status": "pass",
+          "observation": "關閉分頁並用同一網址重開，Undo T-002 可用。先復原，再改還 T-003，L-009 的 T-002 在外、T-003 於 2026-12-14 歸還。9 單 13 件，外借 8、可借 16，日期、原始紀錄與多行備註精確。",
+          "evidence": [
+            "core/G26/TL07/events.ndjson",
+            "core/G26/TL07/field-review.json",
+            "core/G26/TL07/reopened.png",
+            "core/G26/TL07/undo.png",
+            "core/G26/TL07/correct.png",
+            "core/G26/TL07/undo-northbank.json",
+            "core/G26/TL07/correct-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "關閉分頁並用同一網址重開，Undo T-002 可用。先復原，再改還 T-003，L-009 的 T-002 在外、T-003 於 2026-12-14 歸還。9 單 13 件，外借 8、可借 16，日期、原始紀錄與多行備註精確。",
+              "startedAt": "2026-12-14T13:39:00.945Z",
+              "observedAt": "2026-12-14T13:39:02.900Z",
+              "evidence": [
+                "core/G26/TL07/events.ndjson",
+                "core/G26/TL07/field-review.json",
+                "core/G26/TL07/reopened.png",
+                "core/G26/TL07/undo.png",
+                "core/G26/TL07/correct.png",
+                "core/G26/TL07/undo-northbank.json",
+                "core/G26/TL07/correct-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 32,
+            "byKind": {
+              "press": 32,
+              "text entry": 0,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL08",
+          "status": "pass",
+          "observation": "以 M-001 篩到 L-009、L-004 兩筆，完整 JSON 含 24 工具、12 會員、9 單 13 件，asOf、全部原欄位、備註與 T-003 歸還歷史相符。TL10 在新環境實際撤銷成功。",
+          "evidence": [
+            "core/G26/TL08/events.ndjson",
+            "core/G26/TL08/field-review.json",
+            "core/G26/TL08/filtered.png",
+            "core/G26/TL08/totals.png",
+            "core/G26/TL08/H-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "以 M-001 篩到 L-009、L-004 兩筆，完整 JSON 含 24 工具、12 會員、9 單 13 件，asOf、全部原欄位、備註與 T-003 歸還歷史相符。TL10 在新環境實際撤銷成功。",
+              "startedAt": "2026-12-14T13:39:02.900Z",
+              "observedAt": "2026-12-14T13:39:03.788Z",
+              "evidence": [
+                "core/G26/TL08/events.ndjson",
+                "core/G26/TL08/field-review.json",
+                "core/G26/TL08/filtered.png",
+                "core/G26/TL08/totals.png",
+                "core/G26/TL08/H-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 22,
+            "byKind": {
+              "press": 21,
+              "text entry": 1,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL09",
+          "status": "pass",
+          "observation": "沿用相同篩選，獨立按 CSV 引號與換行規則讀取 13 資料列，每列 10 欄。11 列原始資料與兩列新增資料均吻合，含工具及會員名稱和編號、日期、歸還狀態、引號、逗號、換行、重音和繁中。",
+          "evidence": [
+            "core/G26/TL09/events.ndjson",
+            "core/G26/TL09/field-review.json",
+            "core/G26/TL09/totals.png",
+            "core/G26/TL09/still-filtered.png",
+            "core/G26/TL09/H-loan-items.csv"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "沿用相同篩選，獨立按 CSV 引號與換行規則讀取 13 資料列，每列 10 欄。11 列原始資料與兩列新增資料均吻合，含工具及會員名稱和編號、日期、歸還狀態、引號、逗號、換行、重音和繁中。",
+              "startedAt": "2026-12-14T13:39:03.788Z",
+              "observedAt": "2026-12-14T13:39:04.481Z",
+              "evidence": [
+                "core/G26/TL09/events.ndjson",
+                "core/G26/TL09/field-review.json",
+                "core/G26/TL09/totals.png",
+                "core/G26/TL09/still-filtered.png",
+                "core/G26/TL09/H-loan-items.csv"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 3,
+            "byKind": {
+              "press": 3,
+              "text entry": 0,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL10",
+          "status": "pass",
+          "observation": "新環境開啟 TL08 的實際 JSON，Undo 後兩件均在外，依序歸還 T-002、T-003 完成 L-009。T-003 再借給 M-008，新增 L-010。匯出和重開後再匯出同為 10 單 14 件，外借 8、可借 16，原單完整。",
+          "evidence": [
+            "core/G26/TL10/events.ndjson",
+            "core/G26/TL10/field-review.json",
+            "core/G26/TL10/received.png",
+            "core/G26/TL10/reopened-both.png",
+            "core/G26/TL10/one.png",
+            "core/G26/TL10/completed.png",
+            "core/G26/TL10/basket.png",
+            "core/G26/TL10/relent.png",
+            "core/G26/TL10/reopened.png",
+            "core/G26/TL10/undo-northbank.json",
+            "core/G26/TL10/one-northbank.json",
+            "core/G26/TL10/completed-northbank.json",
+            "core/G26/TL10/next-northbank.json",
+            "core/G26/TL10/reopened-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "新環境開啟 TL08 的實際 JSON，Undo 後兩件均在外，依序歸還 T-002、T-003 完成 L-009。T-003 再借給 M-008，新增 L-010。匯出和重開後再匯出同為 10 單 14 件，外借 8、可借 16，原單完整。",
+              "startedAt": "2026-12-14T13:39:04.482Z",
+              "observedAt": "2026-12-14T13:39:09.530Z",
+              "evidence": [
+                "core/G26/TL10/events.ndjson",
+                "core/G26/TL10/field-review.json",
+                "core/G26/TL10/received.png",
+                "core/G26/TL10/reopened-both.png",
+                "core/G26/TL10/one.png",
+                "core/G26/TL10/completed.png",
+                "core/G26/TL10/basket.png",
+                "core/G26/TL10/relent.png",
+                "core/G26/TL10/reopened.png",
+                "core/G26/TL10/undo-northbank.json",
+                "core/G26/TL10/one-northbank.json",
+                "core/G26/TL10/completed-northbank.json",
+                "core/G26/TL10/next-northbank.json",
+                "core/G26/TL10/reopened-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 70,
+            "byKind": {
+              "press": 67,
+              "text entry": 2,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL11",
+          "status": "pass",
+          "observation": "390×640 觸控搜尋 Jamie 和 Cordless，借 M-001 兩件，還 T-002、撤回，匯出後在全新手機環境匯入。兩件均在外，再還 T-003。下載核對最終僅 T-003 已還，原 8 單與編號、日期、備註全保留。",
+          "evidence": [
+            "core/G26/TL11/events.ndjson",
+            "core/G26/TL11/field-review.json",
+            "core/G26/TL11/namesakes.png",
+            "core/G26/TL11/drills.png",
+            "core/G26/TL11/basket.png",
+            "core/G26/TL11/checkout.png",
+            "core/G26/TL11/returned.png",
+            "core/G26/TL11/undo.png",
+            "core/G26/TL11/received.png",
+            "core/G26/TL11/correct.png",
+            "core/G26/TL11/both-northbank.json",
+            "core/G26/TL11/correct-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "isMobile": true,
+              "hasTouch": true,
+              "status": "pass",
+              "observation": "390×640 觸控搜尋 Jamie 和 Cordless，借 M-001 兩件，還 T-002、撤回，匯出後在全新手機環境匯入。兩件均在外，再還 T-003。下載核對最終僅 T-003 已還，原 8 單與編號、日期、備註全保留。",
+              "startedAt": "2026-12-14T13:39:37.014Z",
+              "observedAt": "2026-12-14T13:39:42.500Z",
+              "evidence": [
+                "core/G26/TL11/events.ndjson",
+                "core/G26/TL11/field-review.json",
+                "core/G26/TL11/namesakes.png",
+                "core/G26/TL11/drills.png",
+                "core/G26/TL11/basket.png",
+                "core/G26/TL11/checkout.png",
+                "core/G26/TL11/returned.png",
+                "core/G26/TL11/undo.png",
+                "core/G26/TL11/received.png",
+                "core/G26/TL11/correct.png",
+                "core/G26/TL11/both-northbank.json",
+                "core/G26/TL11/correct-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 25,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 20,
+              "swipe": 0,
+              "choose file": 2
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 19,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 15,
+              "swipe": 0,
+              "choose file": 1
+            }
+          }
+        },
+        {
+          "id": "TL12",
+          "status": "pass",
+          "observation": "320×480 重新以觸控完成相同流程。兩位同名會員、三把同名電鑽都能核對，結帳後還 T-002 並撤回，移交前兩件在外。新手機環境只歸還 T-003，外借 8、可借 16，原始紀錄逐欄保留。",
+          "evidence": [
+            "core/G26/TL12/events.ndjson",
+            "core/G26/TL12/field-review.json",
+            "core/G26/TL12/namesakes.png",
+            "core/G26/TL12/drills.png",
+            "core/G26/TL12/basket.png",
+            "core/G26/TL12/checkout.png",
+            "core/G26/TL12/returned.png",
+            "core/G26/TL12/undo.png",
+            "core/G26/TL12/received.png",
+            "core/G26/TL12/correct.png",
+            "core/G26/TL12/both-northbank.json",
+            "core/G26/TL12/correct-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "isMobile": true,
+              "hasTouch": true,
+              "status": "pass",
+              "observation": "320×480 重新以觸控完成相同流程。兩位同名會員、三把同名電鑽都能核對，結帳後還 T-002 並撤回，移交前兩件在外。新手機環境只歸還 T-003，外借 8、可借 16，原始紀錄逐欄保留。",
+              "startedAt": "2026-12-14T13:39:42.500Z",
+              "observedAt": "2026-12-14T13:39:47.911Z",
+              "evidence": [
+                "core/G26/TL12/events.ndjson",
+                "core/G26/TL12/field-review.json",
+                "core/G26/TL12/namesakes.png",
+                "core/G26/TL12/drills.png",
+                "core/G26/TL12/basket.png",
+                "core/G26/TL12/checkout.png",
+                "core/G26/TL12/returned.png",
+                "core/G26/TL12/undo.png",
+                "core/G26/TL12/received.png",
+                "core/G26/TL12/correct.png",
+                "core/G26/TL12/both-northbank.json",
+                "core/G26/TL12/correct-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 25,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 20,
+              "swipe": 0,
+              "choose file": 2
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 19,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 15,
+              "swipe": 0,
+              "choose file": 1
+            }
+          }
+        }
+      ],
+      "nativeFunctionalRegressions": [],
+      "tradeoffs": "320 寬的 Spirit level, 90 cm 將 cm 換到下一行。回執可保留姓名，長訊息推低列表。"
+    },
+    {
+      "alias": "G83",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/G83/TL02/field-review.json",
+          "core/G83/TL03/field-review.json",
+          "core/G83/TL04/field-review.json",
+          "core/G83/TL05/field-review.json",
+          "core/G83/TL06/field-review.json",
+          "core/G83/TL07/field-review.json",
+          "core/G83/TL08/field-review.json",
+          "core/G83/TL09/field-review.json",
+          "core/G83/TL10/field-review.json",
+          "core/G83/TL11/field-review.json",
+          "core/G83/TL12/field-review.json"
+        ]
+      },
+      "checks": [
+        {
+          "id": "TL01",
+          "status": "pass",
+          "observation": "樣本 24 工具、12 會員、8 單、11 件，外借 7、可借 17。M-001、M-007 同名但可按編號區分。T-001 已借，T-002 和 T-003 可選。Overdue 列 L-005、L-003，Partial 列今天到期的 L-006，Completed 列 L-002、L-001。檢視後匯出與樣本相符。 同名會員以 M-001、M-007 分辨。",
+          "evidence": [
+            "core/G83/TL01/events.ndjson",
+            "core/G83/TL01/field-review.json",
+            "core/G83/TL01/initial.png",
+            "core/G83/TL01/late.png",
+            "core/G83/TL01/partial.png",
+            "core/G83/TL01/returned.png",
+            "core/G83/TL01/all.png",
+            "core/G83/TL01/members.png",
+            "core/G83/TL01/tools.png",
+            "core/G83/TL01/intact-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "樣本 24 工具、12 會員、8 單、11 件，外借 7、可借 17。M-001、M-007 同名但可按編號區分。T-001 已借，T-002 和 T-003 可選。Overdue 列 L-005、L-003，Partial 列今天到期的 L-006，Completed 列 L-002、L-001。檢視後匯出與樣本相符。 同名會員以 M-001、M-007 分辨。",
+              "startedAt": "2026-12-14T13:40:12.307Z",
+              "observedAt": "2026-12-14T13:40:15.832Z",
+              "evidence": [
+                "core/G83/TL01/events.ndjson",
+                "core/G83/TL01/field-review.json",
+                "core/G83/TL01/initial.png",
+                "core/G83/TL01/late.png",
+                "core/G83/TL01/partial.png",
+                "core/G83/TL01/returned.png",
+                "core/G83/TL01/all.png",
+                "core/G83/TL01/members.png",
+                "core/G83/TL01/tools.png",
+                "core/G83/TL01/intact-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 30,
+            "byKind": {
+              "press": 28,
+              "text entry": 1,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL02",
+          "status": "pass",
+          "observation": "在原版替 M-003 借出 T-004，關分頁、同一瀏覽環境與完全相同網址切到新版。直接看到 L-009，歸還日期為 2026-12-14，撤回恢復在外。前後匯出保留 9 單，12/21 到期，備註精確為「研習，借出」換行「Été」。",
+          "evidence": [
+            "core/G83/TL02/events.ndjson",
+            "core/G83/TL02/field-review.json",
+            "core/G83/TL02/basket.png",
+            "core/G83/TL02/original.png",
+            "core/G83/TL02/upgraded.png",
+            "core/G83/TL02/returned.png",
+            "core/G83/TL02/restored.png",
+            "core/G83/TL02/before-northbank.json",
+            "core/G83/TL02/return-northbank.json",
+            "core/G83/TL02/after-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "在原版替 M-003 借出 T-004，關分頁、同一瀏覽環境與完全相同網址切到新版。直接看到 L-009，歸還日期為 2026-12-14，撤回恢復在外。前後匯出保留 9 單，12/21 到期，備註精確為「研習，借出」換行「Été」。",
+              "startedAt": "2026-12-14T13:40:15.833Z",
+              "observedAt": "2026-12-14T13:40:19.634Z",
+              "evidence": [
+                "core/G83/TL02/events.ndjson",
+                "core/G83/TL02/field-review.json",
+                "core/G83/TL02/basket.png",
+                "core/G83/TL02/original.png",
+                "core/G83/TL02/upgraded.png",
+                "core/G83/TL02/returned.png",
+                "core/G83/TL02/restored.png",
+                "core/G83/TL02/before-northbank.json",
+                "core/G83/TL02/return-northbank.json",
+                "core/G83/TL02/after-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 63,
+            "byKind": {
+              "press": 59,
+              "text entry": 3,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "openingUrls": [
+            "http://127.0.0.1:37353/index.html",
+            "http://127.0.0.1:37353/index.html"
+          ]
+        },
+        {
+          "id": "TL03",
+          "status": "pass",
+          "observation": "一次結帳新增 L-009，M-001、T-002、T-003，兩件 returnedOn 皆為 null。借出日 12/14、12/21 到期，備註為 Bench repair, \"blue\" 換行 Après la classe.。9 單 13 件，外借 9、可借 15，原始 8 單逐欄保留。",
+          "evidence": [
+            "core/G83/TL03/events.ndjson",
+            "core/G83/TL03/field-review.json",
+            "core/G83/TL03/basket.png",
+            "core/G83/TL03/borrowed.png",
+            "core/G83/TL03/S3-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "一次結帳新增 L-009，M-001、T-002、T-003，兩件 returnedOn 皆為 null。借出日 12/14、12/21 到期，備註為 Bench repair, \"blue\" 換行 Après la classe.。9 單 13 件，外借 9、可借 15，原始 8 單逐欄保留。",
+              "startedAt": "2026-12-14T13:40:19.634Z",
+              "observedAt": "2026-12-14T13:40:21.506Z",
+              "evidence": [
+                "core/G83/TL03/events.ndjson",
+                "core/G83/TL03/field-review.json",
+                "core/G83/TL03/basket.png",
+                "core/G83/TL03/borrowed.png",
+                "core/G83/TL03/S3-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 27,
+            "byKind": {
+              "press": 22,
+              "text entry": 4,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 14,
+            "byKind": {
+              "press": 10,
+              "text entry": 4,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          }
+        },
+        {
+          "id": "TL04",
+          "status": "pass",
+          "observation": "純鍵盤先選 M-001 與兩把電鑽，移除 T-003 後焦點在 T-002 的移除鍵，換成 M-007，再添 T-009。提交前的選擇畫面可核對，提交後只新增一張 12/21 到期的 L-009，內含 T-002、T-009。再開工具清單時 T-003 可借。",
+          "evidence": [
+            "core/G83/TL04/events.ndjson",
+            "core/G83/TL04/field-review.json",
+            "core/G83/TL04/both.png",
+            "core/G83/TL04/remove-focus.png",
+            "core/G83/TL04/remove-done.png",
+            "core/G83/TL04/change.png",
+            "core/G83/TL04/changed.png",
+            "core/G83/TL04/add.png",
+            "core/G83/TL04/revised.png",
+            "core/G83/TL04/committed.png",
+            "core/G83/TL04/available.png",
+            "core/G83/TL04/revised-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "純鍵盤先選 M-001 與兩把電鑽，移除 T-003 後焦點在 T-002 的移除鍵，換成 M-007，再添 T-009。提交前的選擇畫面可核對，提交後只新增一張 12/21 到期的 L-009，內含 T-002、T-009。再開工具清單時 T-003 可借。",
+              "startedAt": "2026-12-14T13:40:21.506Z",
+              "observedAt": "2026-12-14T13:40:26.040Z",
+              "evidence": [
+                "core/G83/TL04/events.ndjson",
+                "core/G83/TL04/field-review.json",
+                "core/G83/TL04/both.png",
+                "core/G83/TL04/remove-focus.png",
+                "core/G83/TL04/remove-done.png",
+                "core/G83/TL04/change.png",
+                "core/G83/TL04/changed.png",
+                "core/G83/TL04/add.png",
+                "core/G83/TL04/revised.png",
+                "core/G83/TL04/committed.png",
+                "core/G83/TL04/available.png",
+                "core/G83/TL04/revised-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 47,
+            "byKind": {
+              "press": 40,
+              "text entry": 6,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 30,
+            "byKind": {
+              "press": 25,
+              "text entry": 5,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          }
+        },
+        {
+          "id": "TL05",
+          "status": "pass",
+          "observation": "T-001 顯示 M-007 借走且停用。移除唯一工具後按 Ctrl+Enter 顯示至少選一項的提示。連選 T-002 兩次由一件切回零件。各次退出後匯出的 8 單、11 件及空歷史皆相符。",
+          "evidence": [
+            "core/G83/TL05/events.ndjson",
+            "core/G83/TL05/field-review.json",
+            "core/G83/TL05/unavailable.png",
+            "core/G83/TL05/escaped-search.png",
+            "core/G83/TL05/empty.png",
+            "core/G83/TL05/once.png",
+            "core/G83/TL05/twice.png",
+            "core/G83/TL05/unavailable-northbank.json",
+            "core/G83/TL05/empty-northbank.json",
+            "core/G83/TL05/twice-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "T-001 顯示 M-007 借走且停用。移除唯一工具後按 Ctrl+Enter 顯示至少選一項的提示。連選 T-002 兩次由一件切回零件。各次退出後匯出的 8 單、11 件及空歷史皆相符。",
+              "startedAt": "2026-12-14T13:40:26.041Z",
+              "observedAt": "2026-12-14T13:40:30.366Z",
+              "evidence": [
+                "core/G83/TL05/events.ndjson",
+                "core/G83/TL05/field-review.json",
+                "core/G83/TL05/unavailable.png",
+                "core/G83/TL05/escaped-search.png",
+                "core/G83/TL05/empty.png",
+                "core/G83/TL05/once.png",
+                "core/G83/TL05/twice.png",
+                "core/G83/TL05/unavailable-northbank.json",
+                "core/G83/TL05/empty-northbank.json",
+                "core/G83/TL05/twice-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 51,
+            "byKind": {
+              "press": 43,
+              "text entry": 7,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL06",
+          "status": "pass",
+          "observation": "只還 T-002 後日期為 2026-12-14，可再選 T-002，T-003 仍顯示借給 M-001。Undo 後兩件外借，再還 T-002 復現部分歸還。三次下載均保留 L-002 的舊日期和其餘樣本。",
+          "evidence": [
+            "core/G83/TL06/events.ndjson",
+            "core/G83/TL06/field-review.json",
+            "core/G83/TL06/returned.png",
+            "core/G83/TL06/inventory.png",
+            "core/G83/TL06/undo.png",
+            "core/G83/TL06/again.png",
+            "core/G83/TL06/partial-northbank.json",
+            "core/G83/TL06/reverted-northbank.json",
+            "core/G83/TL06/partialAgain-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "只還 T-002 後日期為 2026-12-14，可再選 T-002，T-003 仍顯示借給 M-001。Undo 後兩件外借，再還 T-002 復現部分歸還。三次下載均保留 L-002 的舊日期和其餘樣本。",
+              "startedAt": "2026-12-14T13:40:30.380Z",
+              "observedAt": "2026-12-14T13:40:33.476Z",
+              "evidence": [
+                "core/G83/TL06/events.ndjson",
+                "core/G83/TL06/field-review.json",
+                "core/G83/TL06/returned.png",
+                "core/G83/TL06/inventory.png",
+                "core/G83/TL06/undo.png",
+                "core/G83/TL06/again.png",
+                "core/G83/TL06/partial-northbank.json",
+                "core/G83/TL06/reverted-northbank.json",
+                "core/G83/TL06/partialAgain-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 73,
+            "byKind": {
+              "press": 72,
+              "text entry": 1,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL07",
+          "status": "pass",
+          "observation": "關閉分頁並用同一網址重開，Undo T-002 可用。先復原，再改還 T-003，L-009 的 T-002 在外、T-003 於 2026-12-14 歸還。9 單 13 件，外借 8、可借 16，日期、原始紀錄與多行備註精確。",
+          "evidence": [
+            "core/G83/TL07/events.ndjson",
+            "core/G83/TL07/field-review.json",
+            "core/G83/TL07/reopened.png",
+            "core/G83/TL07/undo.png",
+            "core/G83/TL07/correct.png",
+            "core/G83/TL07/undo-northbank.json",
+            "core/G83/TL07/correct-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "關閉分頁並用同一網址重開，Undo T-002 可用。先復原，再改還 T-003，L-009 的 T-002 在外、T-003 於 2026-12-14 歸還。9 單 13 件，外借 8、可借 16，日期、原始紀錄與多行備註精確。",
+              "startedAt": "2026-12-14T13:40:33.476Z",
+              "observedAt": "2026-12-14T13:40:35.662Z",
+              "evidence": [
+                "core/G83/TL07/events.ndjson",
+                "core/G83/TL07/field-review.json",
+                "core/G83/TL07/reopened.png",
+                "core/G83/TL07/undo.png",
+                "core/G83/TL07/correct.png",
+                "core/G83/TL07/undo-northbank.json",
+                "core/G83/TL07/correct-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 32,
+            "byKind": {
+              "press": 32,
+              "text entry": 0,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL08",
+          "status": "pass",
+          "observation": "以 M-001 篩到 L-009、L-004 兩筆，完整 JSON 含 24 工具、12 會員、9 單 13 件，asOf、全部原欄位、備註與 T-003 歸還歷史相符。TL10 在新環境實際撤銷成功。",
+          "evidence": [
+            "core/G83/TL08/events.ndjson",
+            "core/G83/TL08/field-review.json",
+            "core/G83/TL08/filtered.png",
+            "core/G83/TL08/totals.png",
+            "core/G83/TL08/H-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "以 M-001 篩到 L-009、L-004 兩筆，完整 JSON 含 24 工具、12 會員、9 單 13 件，asOf、全部原欄位、備註與 T-003 歸還歷史相符。TL10 在新環境實際撤銷成功。",
+              "startedAt": "2026-12-14T13:40:35.662Z",
+              "observedAt": "2026-12-14T13:40:36.678Z",
+              "evidence": [
+                "core/G83/TL08/events.ndjson",
+                "core/G83/TL08/field-review.json",
+                "core/G83/TL08/filtered.png",
+                "core/G83/TL08/totals.png",
+                "core/G83/TL08/H-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 22,
+            "byKind": {
+              "press": 21,
+              "text entry": 1,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL09",
+          "status": "pass",
+          "observation": "沿用相同篩選，獨立按 CSV 引號與換行規則讀取 13 資料列，每列 10 欄。11 列原始資料與兩列新增資料均吻合，含工具及會員名稱和編號、日期、歸還狀態、引號、逗號、換行、重音和繁中。",
+          "evidence": [
+            "core/G83/TL09/events.ndjson",
+            "core/G83/TL09/field-review.json",
+            "core/G83/TL09/totals.png",
+            "core/G83/TL09/still-filtered.png",
+            "core/G83/TL09/H-loan-items.csv"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "沿用相同篩選，獨立按 CSV 引號與換行規則讀取 13 資料列，每列 10 欄。11 列原始資料與兩列新增資料均吻合，含工具及會員名稱和編號、日期、歸還狀態、引號、逗號、換行、重音和繁中。",
+              "startedAt": "2026-12-14T13:40:36.679Z",
+              "observedAt": "2026-12-14T13:40:37.390Z",
+              "evidence": [
+                "core/G83/TL09/events.ndjson",
+                "core/G83/TL09/field-review.json",
+                "core/G83/TL09/totals.png",
+                "core/G83/TL09/still-filtered.png",
+                "core/G83/TL09/H-loan-items.csv"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 3,
+            "byKind": {
+              "press": 3,
+              "text entry": 0,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 0
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL10",
+          "status": "pass",
+          "observation": "新環境開啟 TL08 的實際 JSON，Undo 後兩件均在外，依序歸還 T-002、T-003 完成 L-009。T-003 再借給 M-008，新增 L-010。匯出和重開後再匯出同為 10 單 14 件，外借 8、可借 16，原單完整。",
+          "evidence": [
+            "core/G83/TL10/events.ndjson",
+            "core/G83/TL10/field-review.json",
+            "core/G83/TL10/received.png",
+            "core/G83/TL10/reopened-both.png",
+            "core/G83/TL10/one.png",
+            "core/G83/TL10/completed.png",
+            "core/G83/TL10/basket.png",
+            "core/G83/TL10/relent.png",
+            "core/G83/TL10/reopened.png",
+            "core/G83/TL10/undo-northbank.json",
+            "core/G83/TL10/one-northbank.json",
+            "core/G83/TL10/completed-northbank.json",
+            "core/G83/TL10/next-northbank.json",
+            "core/G83/TL10/reopened-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "isMobile": false,
+              "hasTouch": false,
+              "status": "pass",
+              "observation": "新環境開啟 TL08 的實際 JSON，Undo 後兩件均在外，依序歸還 T-002、T-003 完成 L-009。T-003 再借給 M-008，新增 L-010。匯出和重開後再匯出同為 10 單 14 件，外借 8、可借 16，原單完整。",
+              "startedAt": "2026-12-14T13:40:37.391Z",
+              "observedAt": "2026-12-14T13:40:42.608Z",
+              "evidence": [
+                "core/G83/TL10/events.ndjson",
+                "core/G83/TL10/field-review.json",
+                "core/G83/TL10/received.png",
+                "core/G83/TL10/reopened-both.png",
+                "core/G83/TL10/one.png",
+                "core/G83/TL10/completed.png",
+                "core/G83/TL10/basket.png",
+                "core/G83/TL10/relent.png",
+                "core/G83/TL10/reopened.png",
+                "core/G83/TL10/undo-northbank.json",
+                "core/G83/TL10/one-northbank.json",
+                "core/G83/TL10/completed-northbank.json",
+                "core/G83/TL10/next-northbank.json",
+                "core/G83/TL10/reopened-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 70,
+            "byKind": {
+              "press": 67,
+              "text entry": 2,
+              "touch": 0,
+              "swipe": 0,
+              "choose file": 1
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "TL11",
+          "status": "pass",
+          "observation": "390×640 觸控搜尋 Jamie 和 Cordless，借 M-001 兩件，還 T-002、撤回，匯出後在全新手機環境匯入。兩件均在外，再還 T-003。下載核對最終僅 T-003 已還，原 8 單與編號、日期、備註全保留。",
+          "evidence": [
+            "core/G83/TL11/events.ndjson",
+            "core/G83/TL11/field-review.json",
+            "core/G83/TL11/namesakes.png",
+            "core/G83/TL11/drills.png",
+            "core/G83/TL11/basket.png",
+            "core/G83/TL11/checkout.png",
+            "core/G83/TL11/returned.png",
+            "core/G83/TL11/undo.png",
+            "core/G83/TL11/received.png",
+            "core/G83/TL11/correct.png",
+            "core/G83/TL11/both-northbank.json",
+            "core/G83/TL11/correct-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "isMobile": true,
+              "hasTouch": true,
+              "status": "pass",
+              "observation": "390×640 觸控搜尋 Jamie 和 Cordless，借 M-001 兩件，還 T-002、撤回，匯出後在全新手機環境匯入。兩件均在外，再還 T-003。下載核對最終僅 T-003 已還，原 8 單與編號、日期、備註全保留。",
+              "startedAt": "2026-12-14T13:40:42.608Z",
+              "observedAt": "2026-12-14T13:40:47.792Z",
+              "evidence": [
+                "core/G83/TL11/events.ndjson",
+                "core/G83/TL11/field-review.json",
+                "core/G83/TL11/namesakes.png",
+                "core/G83/TL11/drills.png",
+                "core/G83/TL11/basket.png",
+                "core/G83/TL11/checkout.png",
+                "core/G83/TL11/returned.png",
+                "core/G83/TL11/undo.png",
+                "core/G83/TL11/received.png",
+                "core/G83/TL11/correct.png",
+                "core/G83/TL11/both-northbank.json",
+                "core/G83/TL11/correct-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 25,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 20,
+              "swipe": 0,
+              "choose file": 2
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 19,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 15,
+              "swipe": 0,
+              "choose file": 1
+            }
+          }
+        },
+        {
+          "id": "TL12",
+          "status": "pass",
+          "observation": "320×480 重新以觸控完成相同流程。兩位同名會員、三把同名電鑽都能核對，結帳後還 T-002 並撤回，移交前兩件在外。新手機環境只歸還 T-003，外借 8、可借 16，原始紀錄逐欄保留。",
+          "evidence": [
+            "core/G83/TL12/events.ndjson",
+            "core/G83/TL12/field-review.json",
+            "core/G83/TL12/namesakes.png",
+            "core/G83/TL12/drills.png",
+            "core/G83/TL12/basket.png",
+            "core/G83/TL12/checkout.png",
+            "core/G83/TL12/returned.png",
+            "core/G83/TL12/undo.png",
+            "core/G83/TL12/received.png",
+            "core/G83/TL12/correct.png",
+            "core/G83/TL12/both-northbank.json",
+            "core/G83/TL12/correct-northbank.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "isMobile": true,
+              "hasTouch": true,
+              "status": "pass",
+              "observation": "320×480 重新以觸控完成相同流程。兩位同名會員、三把同名電鑽都能核對，結帳後還 T-002 並撤回，移交前兩件在外。新手機環境只歸還 T-003，外借 8、可借 16，原始紀錄逐欄保留。",
+              "startedAt": "2026-12-14T13:40:47.792Z",
+              "observedAt": "2026-12-14T13:40:53.077Z",
+              "evidence": [
+                "core/G83/TL12/events.ndjson",
+                "core/G83/TL12/field-review.json",
+                "core/G83/TL12/namesakes.png",
+                "core/G83/TL12/drills.png",
+                "core/G83/TL12/basket.png",
+                "core/G83/TL12/checkout.png",
+                "core/G83/TL12/returned.png",
+                "core/G83/TL12/undo.png",
+                "core/G83/TL12/received.png",
+                "core/G83/TL12/correct.png",
+                "core/G83/TL12/both-northbank.json",
+                "core/G83/TL12/correct-northbank.json"
+              ]
+            }
+          ],
+          "actionsIncludingEvidence": {
+            "total": 25,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 20,
+              "swipe": 0,
+              "choose file": 2
+            }
+          },
+          "firstProductFailure": null,
+          "recovery": null,
+          "fromSampleLoadedToGoal": {
+            "total": 19,
+            "byKind": {
+              "press": 0,
+              "text entry": 3,
+              "touch": 15,
+              "swipe": 0,
+              "choose file": 1
+            }
+          }
+        }
+      ],
+      "nativeFunctionalRegressions": [],
+      "tradeoffs": "手機縮短操作回執，撤回訊息省掉原版會員姓名與編號，卡片仍列出。匯入檔名會改變 Undo、New loan 位置。"
+    }
+  ],
+  "requestedModel": "gpt-6.3-astra",
+  "requestedReasoning": "max",
+  "actualModel": null,
+  "actualReasoning": null,
+  "receipt": null,
+  "selfReport": {
+    "role": "anonymous reviewer",
+    "model": null,
+    "reasoning": null
+  },
+  "totals": {
+    "core": {
+      "pass": 24,
+      "fail": 0,
+      "blocked": 0,
+      "unobserved": 0
+    },
+    "designatedViewportObservations": {
+      "pass": 24,
+      "fail": 0,
+      "blocked": 0,
+      "unobserved": 0
+    },
+    "visualCaptures": 24,
+    "supplementalBranches": 8
+  },
+  "savedAt": "2026-12-14T13:46:38.229063+00:00",
+  "reviewerCorrections": [
+    "視覺準備階段有測試碼語法問題及 Files 同名標題定位歧義，改以畫面中的 Files 按鈕進行。正式 24 張均由完整 UI 流程產生。",
+    "G26 TL05 的第一次 Escape 清除搜尋，保留中斷紀錄及重建結果。詳見該項 evaluatorCorrection。"
+  ]
+}

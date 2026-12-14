@@ -1,0 +1,337 @@
+{
+  "task": "sql-workspaces",
+  "phase": "visual",
+  "order": [
+    "G18",
+    "G61"
+  ],
+  "tiers": [
+    [
+      "G61"
+    ],
+    [
+      "G18"
+    ]
+  ],
+  "reason": "小手機上最難辨識的是資料值被截斷。G61 在 320 首次開檔就逐列完整配對欄位與 email，其他查詢仍用對齊表格。儲存提示跟著檔名、筆數與展開控制各自清楚。G18 在資料精簡時可多看幾行，尤其 390 的初始表格較好。",
+  "by_viewport": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "tiers": [
+        [
+          "G61"
+        ],
+        [
+          "G18"
+        ]
+      ],
+      "reason": "側欄、筆記和編輯區幾乎相同。G61 把儲存狀態放回檔名旁，筆數加粗，展開有邊框；G18 右邊的儲存回饋混在結果工具裡。"
+    },
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "tiers": [
+        [
+          "G18"
+        ],
+        [
+          "G61"
+        ]
+      ],
+      "reason": "首景 G18 能完整列出八筆含 email，G61 改為逐筆標籤，首屏只看完四筆。兩版後三景都可見完整 SQL、筆記和主要操作，G18 更緊湊。"
+    },
+    {
+      "viewport": [
+        320,
+        480
+      ],
+      "tiers": [
+        [
+          "G61"
+        ],
+        [
+          "G18"
+        ]
+      ],
+      "reason": "首景 G18 的 email 右側被截掉，G61 每筆辨識完整。第二、三景兩版的查詢名稱、黃色筆記及 11／12 都清晰。G61 的筆數、展開及 Run 更醒目；第四景 G18 能看完整五筆，G61 僅三筆及下一筆局部。"
+    }
+  ],
+  "actions": [
+    "桌面 G18 用頁首 open file，手機 G18 經 Workspace，G61 用開場 open file。從系統檔案選擇開啟 fixtures/workshop.sqlite。",
+    "在原編輯器輸入 SQL，點標題填寫名稱與筆記，儲存後 Run。G18 桌面多開過 Save as，空白名稱未儲存，取消後確認原稿。",
+    "透過 + New 建立第二筆，手機先點 Queries。切回第一筆修改 SQL，往返兩筆，保持未執行。",
+    "Workspace 匯出原檔，各自另開全新環境後經 Workspace 匯入，選 Unpaid seats，再 Run。"
+  ],
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "browser": "Google Chrome 152.0.7977.82",
+  "touch": "390x640, 320x480 isMobile and hasTouch",
+  "first_attempts": [
+    {
+      "alias": "G18",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 2,
+      "observation": "將已存標題旁的 Save as 當成再次儲存，開出副本對話框。原畫面 Run 受阻，空白名稱送出留在表單，取消後原稿完整。",
+      "status": "recovered",
+      "cause": "reviewer action",
+      "evidence": "visual/G18-1440-2.png"
+    }
+  ],
+  "frames": "visual/observations.json",
+  "downloads": "visual/downloads.json",
+  "actual_model": null,
+  "actual_effort": null,
+  "actual_tokens": null,
+  "actual_cost": null,
+  "utc": "2026-12-14T14:25:57.050134+00:00",
+  "captures": [
+    {
+      "alias": "G18",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 1,
+      "file": "visual/G18-1440-1.png",
+      "utc": "2026-12-14T14:22:28.748Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 2,
+      "file": "visual/G18-1440-2.png",
+      "utc": "2026-12-14T14:23:15.843Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 3,
+      "file": "visual/G18-1440-3.png",
+      "utc": "2026-12-14T14:23:18.229Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 4,
+      "file": "visual/G18-1440-4.png",
+      "utc": "2026-12-14T14:23:45.309Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 1,
+      "file": "visual/G18-390-1.png",
+      "utc": "2026-12-14T14:24:13.979Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 2,
+      "file": "visual/G18-390-2.png",
+      "utc": "2026-12-14T14:24:15.989Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 3,
+      "file": "visual/G18-390-3.png",
+      "utc": "2026-12-14T14:24:19.100Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 4,
+      "file": "visual/G18-390-4.png",
+      "utc": "2026-12-14T14:24:22.246Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 1,
+      "file": "visual/G18-320-1.png",
+      "utc": "2026-12-14T14:24:24.078Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 2,
+      "file": "visual/G18-320-2.png",
+      "utc": "2026-12-14T14:24:26.054Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 3,
+      "file": "visual/G18-320-3.png",
+      "utc": "2026-12-14T14:24:29.238Z"
+    },
+    {
+      "alias": "G18",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 4,
+      "file": "visual/G18-320-4.png",
+      "utc": "2026-12-14T14:24:32.313Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 1,
+      "file": "visual/G61-1440-1.png",
+      "utc": "2026-12-14T14:24:53.529Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 2,
+      "file": "visual/G61-1440-2.png",
+      "utc": "2026-12-14T14:24:55.406Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 3,
+      "file": "visual/G61-1440-3.png",
+      "utc": "2026-12-14T14:24:57.685Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        1440,
+        900
+      ],
+      "step": 4,
+      "file": "visual/G61-1440-4.png",
+      "utc": "2026-12-14T14:25:00.581Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 1,
+      "file": "visual/G61-390-1.png",
+      "utc": "2026-12-14T14:25:02.292Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 2,
+      "file": "visual/G61-390-2.png",
+      "utc": "2026-12-14T14:25:04.233Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 3,
+      "file": "visual/G61-390-3.png",
+      "utc": "2026-12-14T14:25:07.320Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        390,
+        640
+      ],
+      "step": 4,
+      "file": "visual/G61-390-4.png",
+      "utc": "2026-12-14T14:25:10.483Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 1,
+      "file": "visual/G61-320-1.png",
+      "utc": "2026-12-14T14:25:12.171Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 2,
+      "file": "visual/G61-320-2.png",
+      "utc": "2026-12-14T14:25:14.133Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 3,
+      "file": "visual/G61-320-3.png",
+      "utc": "2026-12-14T14:25:17.257Z"
+    },
+    {
+      "alias": "G61",
+      "viewport": [
+        320,
+        480
+      ],
+      "step": 4,
+      "file": "visual/G61-320-4.png",
+      "utc": "2026-12-14T14:25:20.384Z"
+    }
+  ]
+}

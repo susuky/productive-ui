@@ -1,0 +1,76 @@
+{
+ "audit": {
+  "viewport": {
+   "width": 390,
+   "height": 640
+  },
+  "observed": {
+   "textNodes": 29,
+   "controls": 7
+  },
+  "targets": {
+   "minTextPx": 12,
+   "targetPx": 24
+  },
+  "findings": [],
+  "manual": []
+ },
+ "violations": [
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "tags": [
+    "cat.semantics",
+    "wcag21a",
+    "wcag253",
+    "EN-301-549",
+    "EN-9.2.5.3",
+    "RGAAv4",
+    "RGAA-6.1.5"
+   ],
+   "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button class=\"edit\" title=\"Edit or move SND 12.5\" aria-label=\"Edit or move SND 12.5\" data-edit=\"C-019\" aria-haspopup=\"dialog\"><svg aria-hidden=\"true\"><use href=\"#pencil\"></use></svg>Edit / move</button>",
+     "target": [
+      ".liveTop > button[title=\"Edit or move SND 12.5\"][aria-label=\"Edit or move SND 12.5\"][data-edit=\"C-019\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button id=\"go\" aria-label=\"GO SND 12.5\" aria-keyshortcuts=\"g\" title=\"Call next cue (G)\"><svg><use href=\"#play\"></use></svg>GO<span id=\"goCue\" class=\"phone\">SND 12.5</span><kbd class=\"desktop\">G</kbd></button>",
+     "target": [
+      "#go"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    }
+   ]
+  }
+ ]
+}

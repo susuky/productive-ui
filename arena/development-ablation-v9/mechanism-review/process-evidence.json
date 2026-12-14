@@ -1,0 +1,347 @@
+{
+  "phase": "先讀凍結規則、兩份 GUIDE.md 與相關引用、分派，再讀四份首交的建構期操作程式、日誌、原圖和 site。此檔先於 delivery.json 與盲判，後續對照另記 decision.json。",
+  "capture": "只讀封存資料。沒有新重播。圖檔曾暫拷至本目錄檢視，檢視後移除。各案相對證據路徑以 firsts/<id>/output/ 為起點，../site/ 指同份交付。",
+  "frozenAt": "2026-12-14T12:54:00.639620+00:00",
+  "rule": {
+    "source": [
+      "protocol.json",
+      "../candidate-pui-v9-research/independent-core/comparison/DEVELOPMENT_ABLATION.md",
+      "../candidate-pui-v9-research/independent-core/comparison/CORE_CANDIDATE.md",
+      "../candidate-pui-v9-research/independent-core/comparison/ASSESSMENT.md"
+    ],
+    "shared": [
+      "guides/release/GUIDE.md:21,25,29,37,43,47",
+      "guides/release/references/refinement.md:37,53",
+      "guides/release/references/review.md:95",
+      "guides/release/references/layout.md:149",
+      "guides/release/references/interaction.md:42"
+    ],
+    "delta": "guides/candidate/GUIDE.md:31。正式版已有兩案、實作後修空間、改錯、續做與比較。增量在可工作的同一畫面暫移或縮一個競爭元素，兩布局各從同一動作後的相同資料自然分走續做及修正，再以取捨決定去留。",
+    "matching": "盲審指定的移位後叫號及同名工具歸還未交給作者。作者選其他樣本照記，不把未命中隱藏題當作違規。只將可追溯到保留調整的具體盲判收益計入。"
+  },
+  "dispatch": {
+    "source": [
+      "private/assignments.json",
+      "firsts/p01/dispatch-request.json",
+      "firsts/p01/dispatch-acknowledgement.json",
+      "firsts/p02/dispatch-request.json",
+      "firsts/p02/dispatch-acknowledgement.json",
+      "preparation/dispatch-observations.json"
+    ],
+    "p01p02": {
+      "requestFields": [
+        "requestedAt",
+        "run",
+        "requestedModel",
+        "requestedReasoning",
+        "actualModel",
+        "actualReasoning",
+        "actualTokens",
+        "costUSD"
+      ],
+      "ackFields": [
+        "acknowledgedAt",
+        "run",
+        "agent",
+        "requestedModel",
+        "requestedReasoning",
+        "actualModel",
+        "actualReasoning",
+        "actualTokens",
+        "costUSD"
+      ],
+      "note": "兩份舊請求只記 requestedModel=gpt-6.3-astra、requestedReasoning=max 等列出的欄位。agent 路徑來自回執。tool、fork_turns、原始 task_name、prompt、model、reasoning_effort 缺欄，不回填。"
+    },
+    "later": "preparation/dispatch-observations.json 只用於可直接觀察的後續要求。本研究中 p03、p04 及兩個盲審的請求為 collaboration.spawn_agent、fork_turns=none、gpt-6.3-astra、max。",
+    "thisReview": {
+      "requestedModel": "gpt-6.3-astra",
+      "requestedReasoning": "persistent",
+      "requestedForkTurns": "none"
+    },
+    "actualModel": null,
+    "actualReasoning": null,
+    "actualTokens": null,
+    "costUSD": null
+  },
+  "runs": [
+    {
+      "id": "p01",
+      "task": "cue-desk",
+      "condition": "release",
+      "alias": "G47",
+      "position": 2,
+      "comparisons": [
+        {
+          "when": "早期 320 × 480。輸入 3.5 選 C-008 後，尚未叫這筆。",
+          "layouts": [
+            {
+              "name": "columns",
+              "change": "場景和編號往上，編輯靠右，GO／Undo 移底，按鍵加 LX 3.5，預告兩筆和 C 編號，標籤在細節左側。",
+              "continuation": null,
+              "correction": null
+            },
+            {
+              "name": "stack",
+              "change": "沿用底部控制列。標籤改在上面，Note 與內容同列，預告隱藏 C 編號、加豎線。",
+              "continuation": null,
+              "correction": null
+            }
+          ],
+          "naturalState": "同一頁連續注入樣式後各拍一張，未在兩布局接著操作，焦點及捲動未量。",
+          "kept": "交付組合兩案。觸發與動作分段，Note 緊排，保留本筆 GO、底部按鍵、兩筆預告與各自的編號。",
+          "evidence": [
+            "trials.cjs:3-44",
+            "trials.log",
+            "standby-320.png",
+            "trial-columns-320.png",
+            "trial-stack-320.png",
+            "pass1-standby-320.png",
+            "../site/desk.css:260-306,384-389"
+          ]
+        },
+        {
+          "when": "成品實作後 13:11:35 與 13:12:21 UTC。順叫 C-008 後下一筆為 C-009，Undo 指向 LX 3.5。",
+          "layouts": [
+            {
+              "name": "journey",
+              "change": "備註及標籤分開，C-002 第二預告超出 16 px，C-009 第二預告仍餘 1 px。",
+              "continuation": "C-009 → C-010，跑至第 24 筆。",
+              "correction": null,
+              "limit": "早版日誌沒有分開記 C-009 當下 Undo。現存 runthrough.cjs 較晚，截圖集合也改過，不回推前版有或沒有試過。"
+            },
+            {
+              "name": "compact",
+              "change": "把短備註和標籤同行，細節下方空間 143 → 161 px。C-002 第二預告餘 1 px。C-009 原已可見，仍餘 1 px。",
+              "continuation": "再 GO C-008 後按 GO 叫 C-009 到 C-010，手機固定觸點，桌面 g。",
+              "correction": "C-009 待叫時先 Undo 回到 C-008，再 GO 重建。"
+            }
+          ],
+          "naturalState": "兩輪 GO y 均為 415。現存程式在分支兩動作間無手調焦點或捲動，記了幾何，未記兩輪分支的 activeElement 或捲動量。",
+          "kept": "保留縮排。初版至成品另有 C-001、C-008 叫後撤銷與重載。改位在另一條資料交接測試，未見在兩種布局各對改位後剛叫的一筆分岔。",
+          "evidence": [
+            "first-journey.log:1-26",
+            "compact.log:1-26",
+            "journey-C-003-320.png",
+            "compact-C-003-320.png",
+            "journey-C-009-320.png",
+            "compact-C-009-320.png",
+            "runthrough.cjs:4-35",
+            "before.cjs:4-12",
+            "check.cjs:4-12",
+            "transfer.cjs:24-58",
+            "saved.log"
+          ]
+        }
+      ],
+      "judgment": "正式版確有改布局及再跑長流程，至少後輪有同一時刻的兩個動作。早期兩張試排沒有兩路，後期早輪在該刻修正未觀察。"
+    },
+    {
+      "id": "p02",
+      "task": "tool-loans",
+      "condition": "candidate",
+      "alias": "G83",
+      "position": 2,
+      "comparisons": [
+        {
+          "when": "320 × 480。原產品可操作，將兩個暫時布局先後注入當時的 site。每布局每路均重載乾淨資料，歸還 L-008 陳雨安 M-008 的 T-016 Garden fork，剩 T-020 Wheelbarrow。",
+          "scope": "A、B 為 p02 的兩個暫時構圖。兩者已共同用結果取代 Loans，隱藏原回條，縮小頂欄及列間距，恢復工具圖。未加樣式的起點沒有跑這組完整兩路。",
+          "earlierFailure": "first-choices.cjs:5 只重新導覽，choices.log 在 L-008 找不到待還按鍵而逾時。有效證據取修正後清空儲存再重載的 choices.cjs。",
+          "layouts": [
+            {
+              "name": "A",
+              "change": "1rem 全文回條在標題區。到期日移到人名旁，借出日和借單號在下。",
+              "continuation": "直接點餘下 T-020 Return，L-008 結清退出 Open，L-007 在首。",
+              "correction": "重新從相同 L-008 歸還 T-016，直接點 Undo，兩件恢復 Return，Undo 停用。",
+              "visible": "部分歸還後按鍵另佔一列。T-020 的 Return 頂端約 y=331。撤銷後全文多占一行。",
+              "images": [
+                "candidate-A-partial-320.png",
+                "candidate-A-continue-320.png",
+                "candidate-A-correct-320.png"
+              ]
+            },
+            {
+              "name": "B",
+              "change": "縮成 .87rem／.8rem 的上下兩行回條。借單號回到人名色帶，兩日期同列，附註加側線。",
+              "continuation": "直接點餘下 T-020 Return，L-008 結清退出 Open，L-007 在首。",
+              "correction": "重新從相同 L-008 歸還 T-016，直接點 Undo，兩件恢復 Return，Undo 停用。",
+              "visible": "部分歸還後回條、Undo、New loan 併列。Return 約 y=320。撤銷後較長的訊息使 New loan 另起一列。",
+              "images": [
+                "candidate-B-partial-320.png",
+                "candidate-B-continue-320.png",
+                "candidate-B-correct-320.png"
+              ]
+            }
+          ],
+          "naturalState": "手機 locator.tap。第一動作後只有 waitFor、續做支線截圖及下一次點擊。程式未手動重設焦點或捲動。原版 app.js:221-224 對剩餘按鍵 focus({preventScroll:true})，下緣超窗才定位。圖中兩目標已露出。歷史沒有逐路 activeElement、scrollY，改錯前也沒有單獨截圖。",
+          "sameRecordedData": true,
+          "kept": "13:13:40 UTC 前後的 timeline.txt 明選 B 並指出撤銷換行。交付沿用兩行小回條，改錯再精簡成 Return undone 與工具號、借單號。姓名與會員號退回卡片，完整訊息仍在 DOM。first-undone-320 與 exact-many-undo-320 可見 New loan 保持同列。",
+          "evidence": [
+            "run.cjs:7-25",
+            "choices.cjs:3-47",
+            "choices-2.log",
+            "timeline.txt:2-3",
+            "before-partial-320.png",
+            "first-partial-320.png",
+            "before-undone-320.png",
+            "first-undone-320.png",
+            "final-partial-320.png",
+            "final-complete-320.png",
+            "exact-many-undo-320.png",
+            "../site/index.html",
+            "../site/app.js",
+            "../site/style.css:54,199-208,254-260"
+          ]
+        },
+        {
+          "when": "其他測試分開計",
+          "observed": "原樣和初改 L-009 的同名 T-002、T-003 走 T-002 歸還後 Undo。交付 L-008 另外跑失敗重試、T-020、兩次撤回，320 的 T-020 y 前後均 305.296875。長單 T-024 曾把捲動 749 拉到 237，修正後用實際螢幕座標點 Undo，320 記 749、390 記 651。這是後續捲動處理，不歸給試排。",
+          "evidence": [
+            "before.cjs:4-29",
+            "before.log",
+            "first.cjs",
+            "first.log",
+            "journey.cjs:18-42",
+            "final.log",
+            "long1.log",
+            "long2.log",
+            "long-tap.cjs",
+            "exact.log",
+            "pick.cjs"
+          ]
+        }
+      ],
+      "judgment": "獨有且可追溯的行為是拿可操作的暫排 A 與 B 逐路重建，發現回條擠壓後保留縮小的兩行版本並再縮撤銷文字。這是實際空間取捨。多處同改，沒有單變量效果量。若盲判稱許的是回條和動作併列對工作與改錯的具體幫助，可與此鏈相接。若僅稱讚兩改版共有的固定、圖片、篩選記憶，或只支持事後修的焦點，此題不計。"
+    },
+    {
+      "id": "p03",
+      "task": "cue-desk",
+      "condition": "candidate",
+      "alias": "G12",
+      "position": 1,
+      "comparisons": [
+        {
+          "when": "320 × 480。於能工作的 input/product 注入樣式，在 build.py 建成新版前，三種布局均選 C-017 後 GO，下一筆為 C-018。",
+          "layouts": [
+            {
+              "name": "base",
+              "change": "原布局一筆預告，控制列在中間。",
+              "goY": 311,
+              "continuation": "C-018 未叫。按 GO 叫 C-018 → C-019。",
+              "correction": "同一瀏覽器內容再選 C-017、GO。C-018 已標 Called，按 Undo 回到 C-017 也標 Called。",
+              "evidence": "frames.log:31-54"
+            },
+            {
+              "name": "foot",
+              "change": "收窄上方留白、改左標籤、壓縮預告留兩筆，GO／Undo 移到底部。",
+              "goY": 418,
+              "continuation": "C-018 未叫。按 GO 叫 C-018 → C-019。",
+              "correction": "同一瀏覽器內容再選 C-017、GO。C-018 已標 Called，按 Undo 回到 C-017 也標 Called。",
+              "evidence": "frames.log:55-78"
+            },
+            {
+              "name": "middle",
+              "change": "同樣壓縮，按鍵留在中間，預告區設最小高度 134 px。",
+              "goY": 284,
+              "continuation": "C-018 未叫。按 GO 叫 C-018 → C-019。",
+              "correction": "同一瀏覽器內容再選 C-017、GO。C-018 已標 Called，按 Undo 回到 C-017 也標 Called。",
+              "evidence": "frames.log:79-102"
+            }
+          ],
+          "naturalState": "三案分開建 context，每案內兩路共用 context。選後由產品回到 GO，兩起點皆 focus=go，續做後 go，改錯後 undo。caller、live、following、rows 的 scrollTop 均 0。沒有插入手動定位。",
+          "sameRecordedData": false,
+          "kept": "保留 foot、雙預告、左標籤。work.log 記下預告與 GO 指向混淆的風險，之後在 GO 補當筆、預告補場景。交付 LX 12.5 的 GO 在 y=417。middle 這組記錄內 y 固定 284，實測不支持在此組發生位移。",
+          "evidence": [
+            "session.mjs:16-28",
+            "frames.mjs:2,10-40",
+            "frames.log:31-102",
+            "base-after-continue-320.png",
+            "foot-after-continue-320.png",
+            "middle-after-continue-320.png",
+            "foot-after-correct-320.png",
+            "foot-correct-320.png",
+            "work.log:2-5",
+            "build.py:9-29",
+            "check-C-018-320.png",
+            "../site/desk.css:413,438-455,475-487"
+          ]
+        },
+        {
+          "when": "成品另測",
+          "evidence": [
+            "flow.mjs:45-51,75-100",
+            "final-pass.mjs:12-39",
+            "live.log",
+            "native.log"
+          ],
+          "observed": "C-008 叫後撤回，另做移 C-019、匯出與還原。順叫 24 筆後再叫 C-018 並撤回、編輯預告 C-020 並撤回。均為成品單一構圖。"
+        }
+      ],
+      "judgment": "三案實際各走兩條路有證據。改錯前沿用上一條路的叫過紀錄，沒有重建相同資料。底部 GO、當筆和雙預告在正式版也有。場景標記屬交付差異，三案並未比較其去留。此題不認列合格的獨有調整。"
+    },
+    {
+      "id": "p04",
+      "task": "tool-loans",
+      "condition": "release",
+      "alias": "G26",
+      "position": 1,
+      "comparisons": [
+        {
+          "when": "320 × 480，搜尋 Jamie 後，L-006 和 L-004 同屏，未還新一件。",
+          "layouts": [
+            {
+              "name": "ledger",
+              "change": "列距縮短，會員、借單、日期在綠底，工具插圖 24 px，號碼、圖、名稱並排，附註移到工具下。",
+              "continuation": null,
+              "correction": null
+            },
+            {
+              "name": "stacked",
+              "change": "白底直線色條，插圖 32 px，名稱與號碼上下排。",
+              "continuation": null,
+              "correction": null
+            }
+          ],
+          "naturalState": "填查詢後明示 blur()，連續拍兩案，不含歸還後的自然分支。",
+          "kept": "保留 ledger、單行工具和下置附註。另加固定 workbar，Loans 標題和 Undo、New loan 同列，完整狀態另列。",
+          "evidence": [
+            "studies.mjs:3-39",
+            "original-jamie-320.png",
+            "study-ledger-320.png",
+            "study-stacked-320.png",
+            "improved-jamie-320.png",
+            "finalrun-jamie-320.png",
+            "../site/index.html",
+            "../site/app.js",
+            "../site/style.css:284-288,334-336"
+          ]
+        },
+        {
+          "when": "原版和成品各測 Jamie 的 L-006 歸還再撤銷，另做新借單修正。成品另外走 L-009 兩件同名工具與 L-003。",
+          "layouts": [
+            {
+              "name": "交付版覆測",
+              "correction": "L-003 還 T-017 隨即 Undo。L-009 還 T-002，改 Partial、匯出 JSON 和 CSV，之後 Undo T-002，再撤借單。",
+              "continuation": "重匯部分歸還檔、重載、選 Partial、還 T-003，切 Returned 後撤銷。"
+            }
+          ],
+          "naturalState": "verify.mjs 的 atEdge 會 scrollIntoViewIfNeeded，重匯與改篩選換過作用位置。保留了相同業務資料，兩路分散於同一構圖的其他操作之間。",
+          "evidence": [
+            "original.mjs:6-9",
+            "improved.mjs",
+            "verify.mjs:18-25,35-42,91-117",
+            "run1.log",
+            "finalrun.log",
+            "finalrun-edge-return-320.png",
+            "finalrun-edge-undo-320.png",
+            "finalrun-partial-320.png",
+            "finalrun-complete-320.png",
+            "edge1.log",
+            "finaledge.log",
+            "continuity.log"
+          ]
+        }
+      ],
+      "judgment": "正式版有兩個早期構圖、操作改錯、續做與捲動修正。未觀察在兩布局各從剛還同件的自然位置分兩路，亦未見嘗試把回條縮進標題。"
+    }
+  ]
+}

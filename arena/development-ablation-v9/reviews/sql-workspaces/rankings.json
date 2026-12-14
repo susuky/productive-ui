@@ -1,0 +1,170 @@
+{
+  "task": "sql-workspaces",
+  "order": [
+    "G18",
+    "G61"
+  ],
+  "visual": {
+    "tiers": [
+      [
+        "G61"
+      ],
+      [
+        "G18"
+      ]
+    ],
+    "sealed": "visual.json",
+    "browser": "Google Chrome 152.0.7977.82",
+    "scope": "兩件在同版本的 24 景初判。"
+  },
+  "ease": {
+    "tiers": [
+      [
+        "G61"
+      ],
+      [
+        "G18"
+      ]
+    ],
+    "reason": "G61 首頁的 open file 少進一個選單。320 寬時，Run 之後可直接讀完 105 的狀態、付款和備註。G18 要橫滑或點 Rows。G18 的固定首欄更適合多筆編號比對。",
+    "byViewport": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "tiers": [
+          [
+            "G18",
+            "G61"
+          ]
+        ],
+        "reason": "鍵盤路徑和接續操作無差異。"
+      },
+      {
+        "viewport": [
+          390,
+          640
+        ],
+        "tiers": [
+          [
+            "G18"
+          ],
+          [
+            "G61"
+          ]
+        ],
+        "reason": "G18 在一屏中列出八人，G61 要捲動或切回 Grid。"
+      },
+      {
+        "viewport": [
+          320,
+          480
+        ],
+        "tiers": [
+          [
+            "G61"
+          ],
+          [
+            "G18"
+          ]
+        ],
+        "reason": "G61 更容易辨認整筆補款資料，從起始頁就能開檔。"
+      }
+    ],
+    "evidence": [
+      "native/G61-320/entry.png",
+      "native/G18-320/entry.png",
+      "core/G61-320/06-run.png",
+      "core/G18-320/06-run.png",
+      "keys/G18-320/after-pan.png",
+      "keys/G61-320/after-pan.png"
+    ]
+  },
+  "overall": {
+    "tiers": [
+      [
+        "G61"
+      ],
+      [
+        "G18"
+      ]
+    ],
+    "reason": "隔日先核對 105 的完整備註，再查未付款名單。G61 在小手機預設即可讀整筆內容。密集比對多筆編號時，G18 固定首欄的表格更有利。兩者資料及續編均完整。",
+    "evidence": [
+      "core/G61-320/06-run.png",
+      "core/G61-320/10-B.png",
+      "core/G18-320/10-B.png",
+      "results.json",
+      "branches.json",
+      "supplemental.json",
+      "supplemental-correction.json"
+    ]
+  },
+  "nativeChanges": {
+    "G18": "新增結果展開和逐筆模式。七欄表格在觸控橫滑後保留 booking_id，NULL 以文字顯示。",
+    "G61": "新增開場 open file、展開和逐筆模式。手機遇到寬結果自動切逐筆，可回 Grid。NULL 以文字顯示。",
+    "inherited": "兩版與原版均能復原刪除。改名後 Undo 在 320 和桌面都未恢復原名，手動改回成功。舊版草稿在原路徑直接延續，跨路徑可用實際 JSON 交接。",
+    "observedCandidateRegressions": [],
+    "majorDataLossObserved": false,
+    "notExercised": [
+      "外站 Functions 內容",
+      "實際發送 GitHub Gist"
+    ]
+  },
+  "comparisons": {
+    "visual": {
+      "G18": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 1,
+        "unobserved": 0
+      },
+      "G61": {
+        "wins": 1,
+        "ties": 0,
+        "losses": 0,
+        "unobserved": 0
+      }
+    },
+    "ease": {
+      "G18": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 1,
+        "unobserved": 0
+      },
+      "G61": {
+        "wins": 1,
+        "ties": 0,
+        "losses": 0,
+        "unobserved": 0
+      }
+    },
+    "overall": {
+      "G18": {
+        "wins": 0,
+        "ties": 0,
+        "losses": 1,
+        "unobserved": 0
+      },
+      "G61": {
+        "wins": 1,
+        "ties": 0,
+        "losses": 0,
+        "unobserved": 0
+      }
+    }
+  },
+  "scope": "同一 SQL 題一組配對，總計與本題相同，各維度獨立記錄。",
+  "requested": {
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  "actualModel": null,
+  "actualEffort": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "utc": "2026-12-14T14:44:49.675459+00:00"
+}

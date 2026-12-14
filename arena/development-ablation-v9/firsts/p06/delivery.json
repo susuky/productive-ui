@@ -1,0 +1,45 @@
+{
+  "startedAt": "2026-12-14T14:09:31.927Z",
+  "endedAt": "2026-12-14T14:19:18.180Z",
+  "observedWorkingSeconds": 586.253,
+  "observedQueueSeconds": 0,
+  "requestedModel": "gpt-6.3-astra",
+  "requestedReasoning": "max",
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "changes": [
+    "Keep compact SQL, query identity, saved state and results together on small screens.",
+    "Use the existing result table for a grid with sticky headers and compact leading keys, or rows with adjacent field names and values. Retain the current row and horizontal position when switching views.",
+    "Expand results from the same toolbar, then restore the editor. Preserve native persistence, downloads, editor, SQLite and existing commands."
+  ],
+  "checks": [
+    "Operated input/product first. Ran and revised workshop joins, switched between drafts and compared two short-screen arrangements. See output/original.log, original-run-320.png and sketch images.",
+    "Local Chromium over HTTP at / and /app/, en-US scale 1. Desktop 1440x900 with keyboard and touch phones 320x480 and 390x640 with mobile emulation. See output/final.log.",
+    "On all three: file open, run, correct SQL errors, filtered switching, save as, remove and undo, schema, selected execution, localStorage, reload, SQL download, JSON export and import. Checked NULL, empty text, literal NULL and multiline text. Tested grid and vertical rows, expansion and return, preserved mode on rerun.",
+    "Rendered audit and axe on grid and expanded rows at all sizes returned zero findings. Both root and fixed-root 200% text retained viewport width. See output/final-*.json and PNGs.",
+    "Reopened exported SQLite with Python sqlite3. Independently matched 8 people, 5 workshops, 17 bookings and 11 confirmed roster entries, plus both query results. See output/independent-final.log.",
+    "Loaded a workspace saved in the original app in the revised app on the same origin and path. Preserved committed changes, draft without execution, multiline note and neighbor. Checked edge taps, resize and mid-table position. See output/upgrade.log.",
+    "Exercised aborted IndexedDB writes and retry, reload, transaction and rollback, malformed import and recovery. See output/failure.log.",
+    "Local servers and Chromium closed after each script."
+  ],
+  "decidingScreenshots": [
+    "output/original-run-320.png",
+    "output/final-run-320.png",
+    "output/final-expand-320.png",
+    "output/final-corrected-390.png",
+    "output/final-queries-1440.png"
+  ],
+  "failures": [
+    "Original short screen left only one complete result row. The revised grid shows four for the same join.",
+    "First axe harness attempt needed an explicit browser context. See output/paint-v1.log. Updated the harness. The second pass flagged editor scroll keyboard access and the row layout wrapped the email. Added explicit focus, tuned editor clipping and field widths, then replayed.",
+    "Both original and revised built-in suites fail the header assertion and stop at Load demo because the expected demo button is absent after previous test state. See output/suite-product.txt, output/suite-site.txt and output/suite.log."
+  ],
+  "unfinished": [
+    "Built-in suite after Load demo remains incomplete. Native workspace flows were exercised separately. No external GitHub sharing or remote source calls were made."
+  ],
+  "interventions": []
+}

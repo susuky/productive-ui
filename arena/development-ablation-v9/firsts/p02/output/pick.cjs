@@ -1,0 +1,22 @@
+const {run}=require('./run.cjs');
+const label=process.argv[2];
+run(async({page,tap,shot,loc,phone,assert})=>{
+ await tap('#newLoan');
+ await loc('#find').fill('Jamie');
+ await tap(loc('.option').last());
+ await loc('#find').fill('drill');
+ await tap(loc('.option').nth(1));
+ await tap('#member');
+ await loc('#find').fill('Jamie');
+ await tap(loc('.option').first());
+ await shot(label+'-member-change');
+ console.log('member change',await loc('#borrower').innerText(), 'tool filter',JSON.stringify(await loc('#find').inputValue()));
+ await loc('#find').fill('');
+ await tap(loc('.option').last());
+ let pos=await loc('#results').evaluate(n=>n.scrollTop);
+ await tap('#review');
+ await loc('#note').fill("Check before handover");
+ await tap('#asset');
+ console.log('picker scroll before and after',pos,await loc('#results').evaluate(n=>n.scrollTop));
+ await shot(label+'-reopen-tools');
+});

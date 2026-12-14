@@ -1,0 +1,115 @@
+{
+  "task": "sql-workspaces",
+  "scope": "獨立匿名視覺評閱，依手機上的日常編輯、檢視和切換畫面判斷。",
+  "order": [
+    "G18",
+    "G61"
+  ],
+  "viewports": [
+    "1440x900",
+    "390x640",
+    "320x480"
+  ],
+  "states": [
+    "1-opened",
+    "2-attendance",
+    "3-returned",
+    "4-imported"
+  ],
+  "captured": 24,
+  "blocked": [],
+  "unobserved": [],
+  "nativeWorkspaceDownloads": 6,
+  "requested": {
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  "actualHost": {
+    "model": null,
+    "effort": null,
+    "tokens": null,
+    "cost": null
+  },
+  "preference": {
+    "visualQuality": "G61",
+    "hierarchyReadability": "G61",
+    "overall": "G61",
+    "compactTableComparison": "G18"
+  },
+  "observations": [
+    {
+      "layer": "visualQuality",
+      "preference": "G61",
+      "evidence": [
+        "G18/320x480/2-attendance.png",
+        "G61/320x480/2-attendance.png",
+        "G18/390x640/4-imported.png",
+        "G61/390x640/4-imported.png"
+      ],
+      "why": "G61 用藍色集中標示可操作項目，深色數字配淺色交錯列，結果工具的展開按鈕有清楚外框。G18 的數字、操作圖示與文字都用藍色，表格分隔線更明顯，密集時容易對欄。"
+    },
+    {
+      "layer": "hierarchyReadability",
+      "preference": "G61",
+      "evidence": [
+        "G18/320x480/3-returned.png",
+        "G61/320x480/3-returned.png",
+        "G18/1440x900/2-attendance.png",
+        "G61/1440x900/2-attendance.png"
+      ],
+      "why": "G61 把 Saved locally 放在資料庫名旁或下方。切回條件為 12 的查詢時，Run 下方只留執行提示。執行後，粗體筆數、較淡的毫秒資訊與右側顯示控制各自成組。G18 把儲存提示夾在結果和顯示控制之間，窄螢幕尤其擠。"
+    },
+    {
+      "layer": "mobileReadability",
+      "preference": "G61",
+      "evidence": [
+        "G18/320x480/1-opened.png",
+        "G61/320x480/1-opened.png"
+      ],
+      "why": "320 寬時 G18 的初始表格寬 390 px，email 欄末端超出可見區。G61 把欄名和值排成一組，前兩筆地址都能直接讀完。代價是每筆重複三個欄名與額外序號。"
+    },
+    {
+      "layer": "compactTableComparison",
+      "preference": "G18",
+      "evidence": [
+        "G18/390x640/1-opened.png",
+        "G61/390x640/1-opened.png",
+        "G18/320x480/4-imported.png",
+        "G61/320x480/4-imported.png"
+      ],
+      "why": "390 寬的初始畫面 G18 一次讀到 8 人和完整電子郵件，G61 有 4 筆完整資料及第 5 筆開頭。320 寬的 Unpaid seats 畫面，G18 可看到 104 至 115 共 5 筆完整結果，G61 可看到 104 至 109 共 3 筆和 112 的開頭。"
+    },
+    {
+      "layer": "editor",
+      "preference": "tie",
+      "evidence": [
+        "G18/320x480/2-attendance.png",
+        "G61/320x480/2-attendance.png",
+        "G18/390x640/3-returned.png",
+        "G61/390x640/3-returned.png"
+      ],
+      "why": "兩組均保留完整中英混合查詢名、黃色備註、SQL 和 Run。窄版四行 SQL 可讀，切回後條件 12 與插入點都在畫面內。"
+    },
+    {
+      "layer": "desktop",
+      "preference": "G61",
+      "evidence": [
+        "G18/1440x900/1-opened.png",
+        "G61/1440x900/1-opened.png",
+        "G18/1440x900/3-returned.png",
+        "G61/1440x900/3-returned.png",
+        "G18/1440x900/4-imported.png",
+        "G61/1440x900/4-imported.png"
+      ],
+      "why": "桌面版的清單、選中狀態和編輯器相近。G61 頂部的儲存提示位置穩定，結果列的粗體筆數更易辨認。G18 表格外框貼合內容，右側留白較連貫。"
+    }
+  ],
+  "decision": "小手機先看能否讀完整欄值，並迅速辨識儲存、執行與結果狀態，因此整體選 G61。若工作重點是同時比對多筆名單，G18 在 390 寬的初始資料和 320 寬的未付款結果更好。",
+  "measurementNote": "可見筆數以原始 PNG 肉眼讀值為準。G61 手機初始畫面的逐筆版型保留隱藏表頭，自動幾何計數排除了首筆。390 和 320 寬的截圖分別可讀到 4 和 2 筆完整資料。",
+  "evidence": {
+    "imagePattern": "{alias}/{viewport}/{state}.png",
+    "actionPattern": "{alias}/{viewport}/actions.json",
+    "environment": "environment.json"
+  },
+  "recordedAt": "2026-12-14T14:46:52.523Z"
+}

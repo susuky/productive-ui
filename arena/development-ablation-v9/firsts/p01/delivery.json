@@ -1,0 +1,40 @@
+{
+  "startedAt": "2026-12-14T13:05:24.705Z",
+  "actualModel": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "changes": [
+    "Pinned GO and Undo beneath a single scrolling phone cue list. GO now names its exact cue. Both following cues keep IDs and edit controls. The sheet keeps its scroll position across a return to the same cue.",
+    "Exposed failed local saves on phones and adjusted control names, focus return and enlarged text layout. Kept the native JSON, CSV, history and localStorage contract."
+  ],
+  "checks": [
+    "Operated input/product before edits on Chromium en-US scale 1 with 1440x900 keyboard and 390x640 / 320x480 isMobile + hasTouch. Used local HTTP at root and /stage/. See output/before.log and output/trial-columns-320.png vs output/trial-stack-320.png.",
+    "All 24 cues, repeat on an already called cue, end, undo and reload. Both phones held GO in place and showed both available previews without scrolling through the original show. output/compact.log",
+    "Touch at the inner edges of GO and the second preview edit control. Keyboard g, / and Escape. Filter, preserve list position, edit, reorder, unchanged save, undo and reload. Download all records under a filter, parse native JSON and CSV and compare full records. Reopen exported show, reject invalid JSON and recover a failed local write through download. output/saved.log",
+    "Reloaded a session from the original product into the changed product under the same origin/path. Compared full saved data and undid history on all three screens. output/compatibility.log",
+    "Rendered audit and axe on calling, editing and cue sheet for all three screens. Rendered audit at 200% with and without root enlargement. No final findings. output/audit-final.log",
+    "All test browser instances and loopback servers closed by the test runner."
+  ],
+  "failures": [
+    "Original 320x480 hid preview two and shifted GO from y=311 to 329.8125 after a longer note. Replayed with GO fixed at y=415. output/before.log and output/check.log.",
+    "First enlarged layouts overlapped and axe reported label-content-name-mismatch. Reflowed controls and corrected labels. output/audit-first.log",
+    "First full pass had up to 17px overflow on 320x480. Tightened short-screen note and preview layout and replayed. output/first-journey.log",
+    "The first storage simulation deleted the setter instead of restoring it. Corrected the test and replayed. output/one.log"
+  ],
+  "unfinished": [],
+  "interventions": [],
+  "decidingScreens": [
+    "output/compact-start-320.png",
+    "output/complete-next-390.png",
+    "output/complete-corrected-320.png",
+    "output/complete-long-320.png",
+    "output/complete-next-1440.png"
+  ],
+  "queueNote": "One command reported queued. No isolated queue duration was available, so no time deducted.",
+  "endedAt": "2026-12-14T13:15:06.100Z",
+  "observedWorkingSeconds": 581.395,
+  "observedQueueSeconds": 0,
+  "elapsedSeconds": 581.395
+}

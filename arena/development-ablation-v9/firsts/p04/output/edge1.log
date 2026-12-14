@@ -1,0 +1,51 @@
+2026-12-14T13:27:49.970Z low [ 320, 320, 320 ]
+2026-12-14T13:27:50.381Z short [ 320, 320, 320 ]
+2026-12-14T13:27:51.047Z taken [ 320, 304, 0 ]
+Concurrent unavailable tool removed and corrected, second tab read new loan
+2026-12-14T13:27:51.808Z long [ 320, undefined, 0 ]
+2026-12-14T13:27:52.191Z after-long [ 320, undefined, 0 ]
+2026-12-14T13:27:52.569Z error [ 320, undefined, 0 ]
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    asOf: '2026-12-14',
+    assets: [
+      {
+        id: 'T-001',
+...
+    ],
++   history: [
++     {
++       assetId: 'TAG-0000000000000001',
++       loanId: 'NORTHBANK-2026-001',
++       type: 'return'
++     }
++   ],
+-   history: [],
+    loans: [
+      {
+        borrowedOn: '2026-12-13',
+        dueOn: '2026-12-20',
+        id: 'NORTHBANK-2026-001',
+...
+            assetId: 'TAG-0000000000000001',
++           returnedOn: '2026-12-14'
+-           returnedOn: null
+          },
+          {
+            assetId: 'T-020',
+            returnedOn: null
+          }
+
+    at file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/development-ablation-v9/runs/p04/output/edge.mjs:43:27
+    at async run (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/development-ablation-v9/runs/p04/output/session.mjs:24:2)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/development-ablation-v9/runs/p04/output/edge.mjs:6:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

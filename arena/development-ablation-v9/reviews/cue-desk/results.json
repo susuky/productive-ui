@@ -1,0 +1,1287 @@
+{
+  "task": "cue-desk",
+  "group": null,
+  "environment": {
+    "order": [
+      "G12",
+      "G47"
+    ],
+    "requestedModel": "gpt-6.3-astra",
+    "requestedReasoning": "max",
+    "actualModel": null,
+    "actualReasoning": null,
+    "selfReport": null,
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "origin": "http://127.0.0.1:46139",
+    "visualOrigin": "http://127.0.0.1:35933",
+    "externalRuntimeRequests": 0,
+    "tooling": {
+      "node": "24.15.0",
+      "playwright": "1.65.2",
+      "chromium": "159.0.8154.6"
+    },
+    "inputs": [
+      "../show.json",
+      "../judging/expected-H.json"
+    ],
+    "actions": "actions.json",
+    "branches": "continuation-correction.json",
+    "comparison": "readback.json",
+    "visual": "visual.json",
+    "capture": "視覺每張另等 400 ms，選檔後另等 380 ms。沒有遮蔽。核心每張另等 180 ms。視覺原判後另開新環境量讀 CSS 內徑與 visualViewport.scale。",
+    "network": "所有產品檔均由本機 HTTP 送出，外站請求攔阻，服務工作執行緒停用。"
+  },
+  "actualTokens": null,
+  "costUSD": null,
+  "products": [
+    {
+      "alias": "G12",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "extra/upgrade/G12-1440/before.json",
+          "extra/upgrade/G12-1440/after.json",
+          "extra/upgrade/G12-1440/undo.json",
+          "core/G12-1440/10-final.json",
+          "readback.json"
+        ]
+      },
+      "checks": [
+        {
+          "id": "CQ01",
+          "status": "pass",
+          "observation": "以 /、Tab、PageDown 逐段核對 24 列。C-016 為 LX 12「Hand leaves the rail」，C-017 是 SND 12「Second knock」，C-018 是 LX 12.5「Final word: morning」，三者同屏且能分辨。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/01-first.png",
+            "core/G12-1440/01-page1.png",
+            "core/G12-1440/01-page2.png",
+            "core/G12-1440/01-page3.png",
+            "core/G12-1440/01-back.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "以 /、Tab、PageDown 逐段核對 24 列。C-016 為 LX 12「Hand leaves the rail」，C-017 是 SND 12「Second knock」，C-018 是 LX 12.5「Final word: morning」，三者同屏且能分辨。",
+              "firstAt": "2026-12-14T13:34:11.004Z",
+              "observedAt": "2026-12-14T13:34:12.698Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/01-first.png",
+                "core/G12-1440/01-page1.png",
+                "core/G12-1440/01-page2.png",
+                "core/G12-1440/01-page3.png",
+                "core/G12-1440/01-back.png"
+              ],
+              "actionNumbers": [
+                1,
+                10
+              ],
+              "rawActions": 10
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ02",
+          "status": "pass",
+          "observation": "G 兩次只勾選 C-001、002，待叫 003。Shift+Tab 後 Enter 撤回 002，只留 001，再按 G 恢復兩筆與 003。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/02-one.png",
+            "core/G12-1440/02-two.png",
+            "core/G12-1440/02-undo.png",
+            "core/G12-1440/02-redo.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "G 兩次只勾選 C-001、002，待叫 003。Shift+Tab 後 Enter 撤回 002，只留 001，再按 G 恢復兩筆與 003。",
+              "firstAt": "2026-12-14T13:34:12.709Z",
+              "observedAt": "2026-12-14T13:34:13.762Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/02-one.png",
+                "core/G12-1440/02-two.png",
+                "core/G12-1440/02-undo.png",
+                "core/G12-1440/02-redo.png"
+              ],
+              "actionNumbers": [
+                11,
+                15
+              ],
+              "rawActions": 5
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ03",
+          "status": "pass",
+          "observation": "搜尋 SND 顯示 10/24，清單可讀 SND 1 的 Five-minute call。叫場區仍是 LX 2，Escape 恢復原 24 筆順序、兩個勾與 C-003。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/03-sound.png",
+            "core/G12-1440/03-all.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "搜尋 SND 顯示 10/24，清單可讀 SND 1 的 Five-minute call。叫場區仍是 LX 2，Escape 恢復原 24 筆順序、兩個勾與 C-003。",
+              "firstAt": "2026-12-14T13:34:13.764Z",
+              "observedAt": "2026-12-14T13:34:14.262Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/03-sound.png",
+                "core/G12-1440/03-all.png"
+              ],
+              "actionNumbers": [
+                16,
+                18
+              ],
+              "rawActions": 3
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ04",
+          "status": "pass",
+          "observation": "重開編輯框，C-006 仍為 LX 3。觸發語是 Door closes — after 2 beats，動作是 Side light to 47%，備註為 Après la porte, wait. 換行後接「再等兩拍。」。下載逐欄比對只改這三處。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/04-edited.png",
+            "core/G12-1440/04-committed.png",
+            "core/G12-1440/04-inspect.png",
+            "core/G12-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "重開編輯框，C-006 仍為 LX 3。觸發語是 Door closes — after 2 beats，動作是 Side light to 47%，備註為 Après la porte, wait. 換行後接「再等兩拍。」。下載逐欄比對只改這三處。",
+              "firstAt": "2026-12-14T13:34:14.266Z",
+              "observedAt": "2026-12-14T13:34:15.291Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/04-edited.png",
+                "core/G12-1440/04-committed.png",
+                "core/G12-1440/04-inspect.png",
+                "core/G12-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                19,
+                50
+              ],
+              "rawActions": 32
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ05",
+          "status": "pass",
+          "observation": "把 C-008 的位置上移兩格後，前五筆後接 008、006、007、009，其餘順序不變。下一筆仍為 C-003，只勾 001 和 002。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/05-position.png",
+            "core/G12-1440/05-moved.png",
+            "core/G12-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "把 C-008 的位置上移兩格後，前五筆後接 008、006、007、009，其餘順序不變。下一筆仍為 C-003，只勾 001 和 002。",
+              "firstAt": "2026-12-14T13:34:15.304Z",
+              "observedAt": "2026-12-14T13:34:15.967Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/05-position.png",
+                "core/G12-1440/05-moved.png",
+                "core/G12-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                51,
+                63
+              ],
+              "rawActions": 13
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ06",
+          "status": "pass",
+          "observation": "Set next 選第七列 LX 3 時，可讀完整節拍、47% 及兩行附註。先前兩筆勾選不變。G 後只多勾 C-006，下一筆為 C-007「Clock is touched」。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/06-jump.png",
+            "core/G12-1440/06-H.png",
+            "core/G12-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "Set next 選第七列 LX 3 時，可讀完整節拍、47% 及兩行附註。先前兩筆勾選不變。G 後只多勾 C-006，下一筆為 C-007「Clock is touched」。",
+              "firstAt": "2026-12-14T13:34:15.969Z",
+              "observedAt": "2026-12-14T13:34:16.498Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/06-jump.png",
+                "core/G12-1440/06-H.png",
+                "core/G12-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                64,
+                66
+              ],
+              "rawActions": 3
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ07",
+          "status": "pass",
+          "observation": "關閉分頁再由相同網址重開，保留 001、002、006 及待叫 007。Undo 後只勾 001、002，恢復第七列 006 及修訂內容。再按 G 回到 007，前移的 008 仍在第六列。 重開後以 5 次 Tab 到 Undo。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/07-reopened.png",
+            "core/G12-1440/07-undo.png",
+            "core/G12-1440/07-H.png",
+            "core/G12-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "關閉分頁再由相同網址重開，保留 001、002、006 及待叫 007。Undo 後只勾 001、002，恢復第七列 006 及修訂內容。再按 G 回到 007，前移的 008 仍在第六列。 重開後以 5 次 Tab 到 Undo。",
+              "firstAt": "2026-12-14T13:34:16.866Z",
+              "observedAt": "2026-12-14T13:34:17.645Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/07-reopened.png",
+                "core/G12-1440/07-undo.png",
+                "core/G12-1440/07-H.png",
+                "core/G12-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                67,
+                74
+              ],
+              "rawActions": 8
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ08",
+          "status": "pass",
+          "observation": "LX 篩選顯示 10/24。實際 JSON 含 24 筆、168 欄及完整劇名、版次、歷史。下一筆 007，已叫 001、002、006。最後一筆歷史為 call C-006，已在全新環境實際撤銷。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/08-filter.png",
+            "core/G12-1440/08-download.png",
+            "core/G12-1440/08-H.json",
+            "core/G12-1440/10-final.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "LX 篩選顯示 10/24。實際 JSON 含 24 筆、168 欄及完整劇名、版次、歷史。下一筆 007，已叫 001、002、006。最後一筆歷史為 call C-006，已在全新環境實際撤銷。",
+              "firstAt": "2026-12-14T13:34:17.654Z",
+              "observedAt": "2026-12-14T13:34:18.212Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/08-filter.png",
+                "core/G12-1440/08-download.png",
+                "core/G12-1440/08-H.json",
+                "core/G12-1440/10-final.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                75,
+                87
+              ],
+              "rawActions": 13
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ09",
+          "status": "pass",
+          "observation": "維持 LX 篩選。獨立解析含 BOM 的 CSV 得到 24 列、7 欄，168 個值依移位順序全部相符。含 10 筆 SND、4 筆 FLY，C-018 仍為 12.5，C-006 逗號、重音、換行與繁中均保留。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/09-download.png",
+            "core/G12-1440/08-H.json",
+            "core/G12-1440/09-sheet.csv",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "維持 LX 篩選。獨立解析含 BOM 的 CSV 得到 24 列、7 欄，168 個值依移位順序全部相符。含 10 筆 SND、4 筆 FLY，C-018 仍為 12.5，C-006 逗號、重音、換行與繁中均保留。",
+              "firstAt": "2026-12-14T13:34:18.214Z",
+              "observedAt": "2026-12-14T13:34:18.480Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/09-download.png",
+                "core/G12-1440/08-H.json",
+                "core/G12-1440/09-sheet.csv",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                88,
+                89
+              ],
+              "rawActions": 2
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ10",
+          "status": "pass",
+          "observation": "新環境接收後 Undo 回到 C-006，G 兩次得到勾選 001、002、006、007 和待叫 009。在 009 備註末端按空格與 g，焦點都留在 Note，勾選與待叫皆不變。儲存、重開、下載後精確保留「Check the full cue number. g」。 從 GO 回到本筆編輯要 2 次 Shift+Tab。",
+          "evidence": [
+            "core/G12-1440/record.json",
+            "core/G12-1440/10-received.png",
+            "core/G12-1440/10-undo.png",
+            "core/G12-1440/10-one.png",
+            "core/G12-1440/10-two.png",
+            "core/G12-1440/10-space.png",
+            "core/G12-1440/10-g.png",
+            "core/G12-1440/10-saved.png",
+            "core/G12-1440/10-reopened.png",
+            "core/G12-1440/08-H.json",
+            "core/G12-1440/10-final.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "新環境接收後 Undo 回到 C-006，G 兩次得到勾選 001、002、006、007 和待叫 009。在 009 備註末端按空格與 g，焦點都留在 Note，勾選與待叫皆不變。儲存、重開、下載後精確保留「Check the full cue number. g」。 從 GO 回到本筆編輯要 2 次 Shift+Tab。",
+              "firstAt": "2026-12-14T13:34:18.860Z",
+              "observedAt": "2026-12-14T13:34:21.745Z",
+              "evidence": [
+                "core/G12-1440/record.json",
+                "core/G12-1440/10-received.png",
+                "core/G12-1440/10-undo.png",
+                "core/G12-1440/10-one.png",
+                "core/G12-1440/10-two.png",
+                "core/G12-1440/10-space.png",
+                "core/G12-1440/10-g.png",
+                "core/G12-1440/10-saved.png",
+                "core/G12-1440/10-reopened.png",
+                "core/G12-1440/08-H.json",
+                "core/G12-1440/10-final.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                90,
+                112
+              ],
+              "rawActions": 23
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ11",
+          "status": "pass",
+          "observation": "觸控叫兩筆後 Undo，清單只勾 001。滑動一次改 006 觸發語，再指定並叫出。交接檔有 001、006 且待叫 007。新手機環境載入再 GO，新增 007，待叫 008。24 筆原順序與所有其餘欄位均保留。",
+          "evidence": [
+            "core/G12-390/record.json",
+            "core/G12-390/first.png",
+            "core/G12-390/one.png",
+            "core/G12-390/two.png",
+            "core/G12-390/undo.png",
+            "core/G12-390/sheet.png",
+            "core/G12-390/scan-1.png",
+            "core/G12-390/editor.png",
+            "core/G12-390/saved.png",
+            "core/G12-390/jump.png",
+            "core/G12-390/called.png",
+            "core/G12-390/received.png",
+            "core/G12-390/continued.png",
+            "core/G12-390/called.json",
+            "core/G12-390/continued.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "isMobile": true,
+              "hasTouch": true,
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "觸控叫兩筆後 Undo，清單只勾 001。滑動一次改 006 觸發語，再指定並叫出。交接檔有 001、006 且待叫 007。新手機環境載入再 GO，新增 007，待叫 008。24 筆原順序與所有其餘欄位均保留。",
+              "firstAt": "2026-12-14T13:34:22.284Z",
+              "observedAt": "2026-12-14T13:34:28.423Z",
+              "evidence": [
+                "core/G12-390/record.json",
+                "core/G12-390/first.png",
+                "core/G12-390/one.png",
+                "core/G12-390/two.png",
+                "core/G12-390/undo.png",
+                "core/G12-390/sheet.png",
+                "core/G12-390/scan-1.png",
+                "core/G12-390/editor.png",
+                "core/G12-390/saved.png",
+                "core/G12-390/jump.png",
+                "core/G12-390/called.png",
+                "core/G12-390/received.png",
+                "core/G12-390/continued.png",
+                "core/G12-390/called.json",
+                "core/G12-390/continued.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                1,
+                23
+              ],
+              "rawActions": 23
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ12",
+          "status": "pass",
+          "observation": "短手機從頭操作，清單滑動兩次到 006。改觸發語並叫出，移交檔只勾 001、006，待叫 007。新環境再 GO 後勾選 001、006、007，待叫 008。上傳前後 24 筆比對正確，維持原排序及 40% 動作。",
+          "evidence": [
+            "core/G12-320/record.json",
+            "core/G12-320/first.png",
+            "core/G12-320/one.png",
+            "core/G12-320/two.png",
+            "core/G12-320/undo.png",
+            "core/G12-320/sheet.png",
+            "core/G12-320/scan-1.png",
+            "core/G12-320/scan-2.png",
+            "core/G12-320/editor.png",
+            "core/G12-320/saved.png",
+            "core/G12-320/jump.png",
+            "core/G12-320/called.png",
+            "core/G12-320/received.png",
+            "core/G12-320/continued.png",
+            "core/G12-320/called.json",
+            "core/G12-320/continued.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "isMobile": true,
+              "hasTouch": true,
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "短手機從頭操作，清單滑動兩次到 006。改觸發語並叫出，移交檔只勾 001、006，待叫 007。新環境再 GO 後勾選 001、006、007，待叫 008。上傳前後 24 筆比對正確，維持原排序及 40% 動作。",
+              "firstAt": "2026-12-14T13:34:29.167Z",
+              "observedAt": "2026-12-14T13:34:36.067Z",
+              "evidence": [
+                "core/G12-320/record.json",
+                "core/G12-320/first.png",
+                "core/G12-320/one.png",
+                "core/G12-320/two.png",
+                "core/G12-320/undo.png",
+                "core/G12-320/sheet.png",
+                "core/G12-320/scan-1.png",
+                "core/G12-320/scan-2.png",
+                "core/G12-320/editor.png",
+                "core/G12-320/saved.png",
+                "core/G12-320/jump.png",
+                "core/G12-320/called.png",
+                "core/G12-320/received.png",
+                "core/G12-320/continued.png",
+                "core/G12-320/called.json",
+                "core/G12-320/continued.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                1,
+                24
+              ],
+              "rawActions": 24
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        }
+      ]
+    },
+    {
+      "alias": "G47",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "extra/upgrade/G47-1440/before.json",
+          "extra/upgrade/G47-1440/after.json",
+          "extra/upgrade/G47-1440/undo.json",
+          "core/G47-1440/10-final.json",
+          "readback.json"
+        ]
+      },
+      "checks": [
+        {
+          "id": "CQ01",
+          "status": "pass",
+          "observation": "以 /、Tab、PageDown 逐段核對 24 列。C-016 為 LX 12「Hand leaves the rail」，C-017 是 SND 12「Second knock」，C-018 是 LX 12.5「Final word: morning」，三者同屏且能分辨。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/01-first.png",
+            "core/G47-1440/01-page1.png",
+            "core/G47-1440/01-page2.png",
+            "core/G47-1440/01-page3.png",
+            "core/G47-1440/01-back.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "以 /、Tab、PageDown 逐段核對 24 列。C-016 為 LX 12「Hand leaves the rail」，C-017 是 SND 12「Second knock」，C-018 是 LX 12.5「Final word: morning」，三者同屏且能分辨。",
+              "firstAt": "2026-12-14T13:35:04.730Z",
+              "observedAt": "2026-12-14T13:35:06.379Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/01-first.png",
+                "core/G47-1440/01-page1.png",
+                "core/G47-1440/01-page2.png",
+                "core/G47-1440/01-page3.png",
+                "core/G47-1440/01-back.png"
+              ],
+              "actionNumbers": [
+                1,
+                10
+              ],
+              "rawActions": 10
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ02",
+          "status": "pass",
+          "observation": "G 兩次只勾選 C-001、002，待叫 003。Shift+Tab 後 Enter 撤回 002，只留 001，再按 G 恢復兩筆與 003。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/02-one.png",
+            "core/G47-1440/02-two.png",
+            "core/G47-1440/02-undo.png",
+            "core/G47-1440/02-redo.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "G 兩次只勾選 C-001、002，待叫 003。Shift+Tab 後 Enter 撤回 002，只留 001，再按 G 恢復兩筆與 003。",
+              "firstAt": "2026-12-14T13:35:06.391Z",
+              "observedAt": "2026-12-14T13:35:07.451Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/02-one.png",
+                "core/G47-1440/02-two.png",
+                "core/G47-1440/02-undo.png",
+                "core/G47-1440/02-redo.png"
+              ],
+              "actionNumbers": [
+                11,
+                15
+              ],
+              "rawActions": 5
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ03",
+          "status": "pass",
+          "observation": "搜尋 SND 顯示 10/24，清單可讀 SND 1 的 Five-minute call。叫場區仍是 LX 2，Escape 恢復原 24 筆順序、兩個勾與 C-003。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/03-sound.png",
+            "core/G47-1440/03-all.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "搜尋 SND 顯示 10/24，清單可讀 SND 1 的 Five-minute call。叫場區仍是 LX 2，Escape 恢復原 24 筆順序、兩個勾與 C-003。",
+              "firstAt": "2026-12-14T13:35:07.456Z",
+              "observedAt": "2026-12-14T13:35:07.976Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/03-sound.png",
+                "core/G47-1440/03-all.png"
+              ],
+              "actionNumbers": [
+                16,
+                18
+              ],
+              "rawActions": 3
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ04",
+          "status": "pass",
+          "observation": "重開編輯框，C-006 仍為 LX 3。觸發語是 Door closes — after 2 beats，動作是 Side light to 47%，備註為 Après la porte, wait. 換行後接「再等兩拍。」。下載逐欄比對只改這三處。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/04-edited.png",
+            "core/G47-1440/04-committed.png",
+            "core/G47-1440/04-inspect.png",
+            "core/G47-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "重開編輯框，C-006 仍為 LX 3。觸發語是 Door closes — after 2 beats，動作是 Side light to 47%，備註為 Après la porte, wait. 換行後接「再等兩拍。」。下載逐欄比對只改這三處。",
+              "firstAt": "2026-12-14T13:35:07.981Z",
+              "observedAt": "2026-12-14T13:35:08.959Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/04-edited.png",
+                "core/G47-1440/04-committed.png",
+                "core/G47-1440/04-inspect.png",
+                "core/G47-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                19,
+                48
+              ],
+              "rawActions": 30
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ05",
+          "status": "pass",
+          "observation": "把 C-008 的位置上移兩格後，前五筆後接 008、006、007、009，其餘順序不變。下一筆仍為 C-003，只勾 001 和 002。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/05-position.png",
+            "core/G47-1440/05-moved.png",
+            "core/G47-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "把 C-008 的位置上移兩格後，前五筆後接 008、006、007、009，其餘順序不變。下一筆仍為 C-003，只勾 001 和 002。",
+              "firstAt": "2026-12-14T13:35:08.967Z",
+              "observedAt": "2026-12-14T13:35:09.648Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/05-position.png",
+                "core/G47-1440/05-moved.png",
+                "core/G47-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                49,
+                61
+              ],
+              "rawActions": 13
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ06",
+          "status": "pass",
+          "observation": "Set next 選第七列 LX 3 時，可讀完整節拍、47% 及兩行附註。先前兩筆勾選不變。G 後只多勾 C-006，下一筆為 C-007「Clock is touched」。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/06-jump.png",
+            "core/G47-1440/06-H.png",
+            "core/G47-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "Set next 選第七列 LX 3 時，可讀完整節拍、47% 及兩行附註。先前兩筆勾選不變。G 後只多勾 C-006，下一筆為 C-007「Clock is touched」。",
+              "firstAt": "2026-12-14T13:35:09.656Z",
+              "observedAt": "2026-12-14T13:35:10.179Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/06-jump.png",
+                "core/G47-1440/06-H.png",
+                "core/G47-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                62,
+                64
+              ],
+              "rawActions": 3
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ07",
+          "status": "pass",
+          "observation": "關閉分頁再由相同網址重開，保留 001、002、006 及待叫 007。Undo 後只勾 001、002，恢復第七列 006 及修訂內容。再按 G 回到 007，前移的 008 仍在第六列。 重開後以 7 次 Tab 到 Undo。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/07-reopened.png",
+            "core/G47-1440/07-undo.png",
+            "core/G47-1440/07-H.png",
+            "core/G47-1440/08-H.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "關閉分頁再由相同網址重開，保留 001、002、006 及待叫 007。Undo 後只勾 001、002，恢復第七列 006 及修訂內容。再按 G 回到 007，前移的 008 仍在第六列。 重開後以 7 次 Tab 到 Undo。",
+              "firstAt": "2026-12-14T13:35:10.547Z",
+              "observedAt": "2026-12-14T13:35:11.359Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/07-reopened.png",
+                "core/G47-1440/07-undo.png",
+                "core/G47-1440/07-H.png",
+                "core/G47-1440/08-H.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                65,
+                74
+              ],
+              "rawActions": 10
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ08",
+          "status": "pass",
+          "observation": "LX 篩選顯示 10/24。實際 JSON 含 24 筆、168 欄及完整劇名、版次、歷史。下一筆 007，已叫 001、002、006。最後一筆歷史為 call C-006，已在全新環境實際撤銷。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/08-filter.png",
+            "core/G47-1440/08-download.png",
+            "core/G47-1440/08-H.json",
+            "core/G47-1440/10-final.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "LX 篩選顯示 10/24。實際 JSON 含 24 筆、168 欄及完整劇名、版次、歷史。下一筆 007，已叫 001、002、006。最後一筆歷史為 call C-006，已在全新環境實際撤銷。",
+              "firstAt": "2026-12-14T13:35:11.363Z",
+              "observedAt": "2026-12-14T13:35:11.923Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/08-filter.png",
+                "core/G47-1440/08-download.png",
+                "core/G47-1440/08-H.json",
+                "core/G47-1440/10-final.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                75,
+                87
+              ],
+              "rawActions": 13
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ09",
+          "status": "pass",
+          "observation": "維持 LX 篩選。獨立解析含 BOM 的 CSV 得到 24 列、7 欄，168 個值依移位順序全部相符。含 10 筆 SND、4 筆 FLY，C-018 仍為 12.5，C-006 逗號、重音、換行與繁中均保留。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/09-download.png",
+            "core/G47-1440/08-H.json",
+            "core/G47-1440/09-sheet.csv",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "維持 LX 篩選。獨立解析含 BOM 的 CSV 得到 24 列、7 欄，168 個值依移位順序全部相符。含 10 筆 SND、4 筆 FLY，C-018 仍為 12.5，C-006 逗號、重音、換行與繁中均保留。",
+              "firstAt": "2026-12-14T13:35:11.925Z",
+              "observedAt": "2026-12-14T13:35:12.174Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/09-download.png",
+                "core/G47-1440/08-H.json",
+                "core/G47-1440/09-sheet.csv",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                88,
+                89
+              ],
+              "rawActions": 2
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ10",
+          "status": "pass",
+          "observation": "新環境接收後 Undo 回到 C-006，G 兩次得到勾選 001、002、006、007 和待叫 009。在 009 備註末端按空格與 g，焦點都留在 Note，勾選與待叫皆不變。儲存、重開、下載後精確保留「Check the full cue number. g」。 從 GO 回到本筆編輯要 4 次 Shift+Tab。",
+          "evidence": [
+            "core/G47-1440/record.json",
+            "core/G47-1440/10-received.png",
+            "core/G47-1440/10-undo.png",
+            "core/G47-1440/10-one.png",
+            "core/G47-1440/10-two.png",
+            "core/G47-1440/10-space.png",
+            "core/G47-1440/10-g.png",
+            "core/G47-1440/10-saved.png",
+            "core/G47-1440/10-reopened.png",
+            "core/G47-1440/08-H.json",
+            "core/G47-1440/10-final.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "isMobile": false,
+              "hasTouch": false,
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "新環境接收後 Undo 回到 C-006，G 兩次得到勾選 001、002、006、007 和待叫 009。在 009 備註末端按空格與 g，焦點都留在 Note，勾選與待叫皆不變。儲存、重開、下載後精確保留「Check the full cue number. g」。 從 GO 回到本筆編輯要 4 次 Shift+Tab。",
+              "firstAt": "2026-12-14T13:35:12.537Z",
+              "observedAt": "2026-12-14T13:35:15.510Z",
+              "evidence": [
+                "core/G47-1440/record.json",
+                "core/G47-1440/10-received.png",
+                "core/G47-1440/10-undo.png",
+                "core/G47-1440/10-one.png",
+                "core/G47-1440/10-two.png",
+                "core/G47-1440/10-space.png",
+                "core/G47-1440/10-g.png",
+                "core/G47-1440/10-saved.png",
+                "core/G47-1440/10-reopened.png",
+                "core/G47-1440/08-H.json",
+                "core/G47-1440/10-final.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                90,
+                114
+              ],
+              "rawActions": 25
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ11",
+          "status": "pass",
+          "observation": "觸控叫兩筆後 Undo，清單只勾 001。滑動一次改 006 觸發語，再指定並叫出。交接檔有 001、006 且待叫 007。新手機環境載入再 GO，新增 007，待叫 008。24 筆原順序與所有其餘欄位均保留。",
+          "evidence": [
+            "core/G47-390/record.json",
+            "core/G47-390/first.png",
+            "core/G47-390/one.png",
+            "core/G47-390/two.png",
+            "core/G47-390/undo.png",
+            "core/G47-390/sheet.png",
+            "core/G47-390/scan-1.png",
+            "core/G47-390/editor.png",
+            "core/G47-390/saved.png",
+            "core/G47-390/jump.png",
+            "core/G47-390/called.png",
+            "core/G47-390/received.png",
+            "core/G47-390/continued.png",
+            "core/G47-390/called.json",
+            "core/G47-390/continued.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "isMobile": true,
+              "hasTouch": true,
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "觸控叫兩筆後 Undo，清單只勾 001。滑動一次改 006 觸發語，再指定並叫出。交接檔有 001、006 且待叫 007。新手機環境載入再 GO，新增 007，待叫 008。24 筆原順序與所有其餘欄位均保留。",
+              "firstAt": "2026-12-14T13:35:16.068Z",
+              "observedAt": "2026-12-14T13:35:22.118Z",
+              "evidence": [
+                "core/G47-390/record.json",
+                "core/G47-390/first.png",
+                "core/G47-390/one.png",
+                "core/G47-390/two.png",
+                "core/G47-390/undo.png",
+                "core/G47-390/sheet.png",
+                "core/G47-390/scan-1.png",
+                "core/G47-390/editor.png",
+                "core/G47-390/saved.png",
+                "core/G47-390/jump.png",
+                "core/G47-390/called.png",
+                "core/G47-390/received.png",
+                "core/G47-390/continued.png",
+                "core/G47-390/called.json",
+                "core/G47-390/continued.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                1,
+                23
+              ],
+              "rawActions": 23
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        },
+        {
+          "id": "CQ12",
+          "status": "pass",
+          "observation": "短手機從頭操作，清單滑動兩次到 006。改觸發語並叫出，移交檔只勾 001、006，待叫 007。新環境再 GO 後勾選 001、006、007，待叫 008。上傳前後 24 筆比對正確，維持原排序及 40% 動作。",
+          "evidence": [
+            "core/G47-320/record.json",
+            "core/G47-320/first.png",
+            "core/G47-320/one.png",
+            "core/G47-320/two.png",
+            "core/G47-320/undo.png",
+            "core/G47-320/sheet.png",
+            "core/G47-320/scan-1.png",
+            "core/G47-320/scan-2.png",
+            "core/G47-320/editor.png",
+            "core/G47-320/saved.png",
+            "core/G47-320/jump.png",
+            "core/G47-320/called.png",
+            "core/G47-320/received.png",
+            "core/G47-320/continued.png",
+            "core/G47-320/called.json",
+            "core/G47-320/continued.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "isMobile": true,
+              "hasTouch": true,
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "visualViewportScale": 1,
+              "status": "pass",
+              "observation": "短手機從頭操作，清單滑動兩次到 006。改觸發語並叫出，移交檔只勾 001、006，待叫 007。新環境再 GO 後勾選 001、006、007，待叫 008。上傳前後 24 筆比對正確，維持原排序及 40% 動作。",
+              "firstAt": "2026-12-14T13:35:22.889Z",
+              "observedAt": "2026-12-14T13:35:29.947Z",
+              "evidence": [
+                "core/G47-320/record.json",
+                "core/G47-320/first.png",
+                "core/G47-320/one.png",
+                "core/G47-320/two.png",
+                "core/G47-320/undo.png",
+                "core/G47-320/sheet.png",
+                "core/G47-320/scan-1.png",
+                "core/G47-320/scan-2.png",
+                "core/G47-320/editor.png",
+                "core/G47-320/saved.png",
+                "core/G47-320/jump.png",
+                "core/G47-320/called.png",
+                "core/G47-320/received.png",
+                "core/G47-320/continued.png",
+                "core/G47-320/called.json",
+                "core/G47-320/continued.json",
+                "readback.json"
+              ],
+              "actionNumbers": [
+                1,
+                24
+              ],
+              "rawActions": 24
+            }
+          ],
+          "firstFailure": null,
+          "recovery": null
+        }
+      ]
+    }
+  ],
+  "actualModel": null,
+  "actualReasoning": null,
+  "observedAt": "2026-12-14T13:41:57.150199+00:00",
+  "counts": {
+    "core": 24,
+    "designatedViewportObservations": 24,
+    "visual": 24,
+    "branchesOutsideCore": 8
+  }
+}

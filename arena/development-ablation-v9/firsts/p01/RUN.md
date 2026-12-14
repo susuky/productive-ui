@@ -1,0 +1,7 @@
+# Work order
+
+Record runner UTC at your first workspace read. Read input/TASK.md and guide/SKILL.md. Work only in this run. The complete existing application is copied to site/; input/product is the unchanged starting product. Operate it before making the requested improvement. Preserve all existing functions, records, local storage compatibility, native files, source and licenses. Keep this to the requested working surface. Do not inspect other runs, parent research, hidden checks, earlier judgments or another guide. Do not involve other agents.
+
+Keep site/index.html as the entry. Serve locally over HTTP, including at a subpath, with all runtime dependencies local. Use desktop keyboard at 1440×900 and touch at 390×640 and 320×480, en-US and device scale 1, isMobile/hasTouch on phones. Keep your ordinary development evidence and deciding screenshots in output/. Retain the first actual failures and unfinished work. Do not manufacture process evidence afterward.
+
+Aim for 600 working seconds, including checks. Record actual UTC elapsed time, deducting only observed queue time separately. No paid APIs, model routes, downloaded models, GPU work, checksums, commits, publishing, new work cards or changes outside this run. Stop your servers and browsers. Submit once as delivery.json with startedAt, endedAt, observedWorkingSeconds, observedQueueSeconds, actualTokens:null, costUSD:null, entry:"site/index.html", httpRoot:"site", actual checks, failures, unfinished, interventions. Stop modifying the run after submission.

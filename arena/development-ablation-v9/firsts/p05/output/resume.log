@@ -1,0 +1,48 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.fill: Timeout 4000ms exceeded.
+Call log:
+[2m  - waiting for locator('#editor')[22m
+[2m    - locator resolved to <sqlime-editor id="editor" tabindex="0" role="textbox" autocorrect="off" spellcheck="false" autocapitalize="off" aria-multiline="true" class="sqlime-editor" aria-label="SQL editor" contenteditable="plaintext-only">select booking_id, note, paid_twd, status, worksh…</sqlime-editor>[22m
+[2m    - fill("select 1234 as id, 42 as total")[22m
+[2m  - attempting fill action[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m      - waiting 100ms[22m
+[2m    8 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m      - waiting 500ms[22m
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/development-ablation-v9/runs/p05/output/resume.mjs:16:10
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/development-ablation-v9/runs/p05/output/browser.mjs:28:3)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/development-ablation-v9/runs/p05/output/resume.mjs:4:1 {
+  log: [
+    "  - waiting for locator('#editor')",
+    '    - locator resolved to <sqlime-editor id="editor" tabindex="0" role="textbox" autocorrect="off" spellcheck="false" autocapitalize="off" aria-multiline="true" class="sqlime-editor" aria-label="SQL editor" contenteditable="plaintext-only">select booking_id, note, paid_twd, status, worksh…</sqlime-editor>',
+    '    - fill("select 1234 as id, 42 as total")',
+    '  - attempting fill action',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '      - waiting 100ms',
+    '    8 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '      - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

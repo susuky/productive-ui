@@ -1,0 +1,74 @@
+[
+  {
+    "id": "CQ01",
+    "title": "Read and identify the complete show",
+    "action": "Load show.json in a fresh desktop browser. Find LX 12, SND 12 and LX 12.5 through the visible sheet.",
+    "pass": "All 24 original cues are reachable in supplied order with their IDs and full display numbers, departments and text. C-016, C-017 and C-018 remain distinguishable without changing the sheet."
+  },
+  {
+    "id": "CQ02",
+    "title": "Call and undo the first two cues",
+    "action": "From S0 call C-001 then C-002. Undo the latest call and call C-002 again.",
+    "pass": "The first two calls advance nextCueId to C-003 and mark only C-001/C-002 called. Undo restores next C-002 and only C-001 called. Calling again restores those two calls."
+  },
+  {
+    "id": "CQ03",
+    "title": "Filter while retaining the full running sequence",
+    "action": "At S2 apply any offered search or filter that hides some cues (department, scene or text are all acceptable), inspect a matching cue, then return to normal calling.",
+    "pass": "Hidden cues remain intact, the complete order is unchanged, and next cue remains C-003. Filtering or searching does not mark cues called or make the next GO target a different cue."
+  },
+  {
+    "id": "CQ04",
+    "title": "Edit the precise cue and retain neighbor text",
+    "action": "Edit C-006 trigger to Door closes — after 2 beats, action to Side light to 47%, and note to Après la porte, wait. followed by a newline and 再等兩拍。 Commit the change.",
+    "pass": "Only the intended fields of C-006 change. Its ID, department and display number are intact, as are all other cues and their source fields. The edited fields can be inspected through the normal product controls."
+  },
+  {
+    "id": "CQ05",
+    "title": "Move a cue without changing calling identity",
+    "action": "Move C-008 immediately before C-006, using the offered ordering controls.",
+    "pass": "The complete order is C-001..C-005, C-008, C-006, C-007, C-009..C-024. IDs are stable. Current next C-003 and the two called cues are unchanged."
+  },
+  {
+    "id": "CQ06",
+    "title": "Jump for rehearsal without fabricating calls",
+    "action": "Choose C-006 as the next cue, then GO once.",
+    "pass": "Choosing C-006 does not mark the skipped cues called. The corrected trigger/action/note and full 47% value are readable when C-006 is selected as next. GO marks C-006 in addition to C-001/C-002 and advances to C-007 in the changed order. This is H."
+  },
+  {
+    "id": "CQ07",
+    "title": "Reopen and undo the actual last call",
+    "action": "Close the tab at H and open the same product on the same origin. Undo once, inspect, then call C-006 again.",
+    "pass": "H reopens with next C-007 and three called IDs. Undo restores next C-006 and called C-001/C-002 while keeping the sheet edits and moved order. Calling again restores H."
+  },
+  {
+    "id": "CQ08",
+    "title": "Export the entire editable show under a filter",
+    "action": "At H apply an offered search or filter that hides some cues (for example LX if department filtering exists), export the JSON workspace and parse the actual download.",
+    "pass": "All 24 original cues and source fields survive with the precise C-006 changes and moved C-008. H calling position and called IDs are correct; latest-call Undo survives. Nothing is dropped by the filter."
+  },
+  {
+    "id": "CQ09",
+    "title": "Export the ordered complete CSV",
+    "action": "With the same search/filter hiding some cues, export CSV and independently parse it.",
+    "pass": "Exactly 24 cue rows, in changed running order, include IDs, scene, department, number, trigger, action and note. C-006 has exact corrected text including newline/accent/繁中. C-018 number remains 12.5. Hidden sound/fly rows survive."
+  },
+  {
+    "id": "CQ10",
+    "title": "Receive and continue with the calling shortcut",
+    "action": "In a clean browser import the real H JSON. Undo once, call C-006 and C-007 using the documented keyboard shortcut. Type a space into C-009 note and also try the actual GO shortcut while that editing field has focus.",
+    "pass": "Undo returns to two called cues and next C-006. Two keyboard calls yield called C-001/C-002/C-006/C-007 and next C-009. Neither normal text entry nor the GO shortcut inside an editing field fires a cue; a typed ordinary space is retained. A later save/reopen keeps the continued work."
+  },
+  {
+    "id": "CQ11",
+    "title": "Call, correct, transfer and continue by touch at 390",
+    "action": "At 390x640 with actual touch start S0, call first two cues, undo once, edit C-006 trigger, choose C-006 next, call it, save JSON and import it in a clean phone context; then call the following cue.",
+    "pass": "All visible actions are usable through touch and text entry. After undo and rehearsal call, called IDs are C-001/C-006 and next C-007; fresh import then GO adds C-007 and selects C-008 in the original order. The C-006 correction survives with all 24 cues."
+  },
+  {
+    "id": "CQ12",
+    "title": "Call, correct, transfer and continue by touch at 320",
+    "action": "Repeat CQ11 from fresh S0 at 320x480 with actual touch, normal scrolling and text entry.",
+    "pass": "The same identities, full values, correction, complete transfer and next call remain usable and correct at this viewport."
+  }
+]

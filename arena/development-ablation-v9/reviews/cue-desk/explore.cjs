@@ -1,0 +1,4 @@
+const {run,file,save,now,base}=require('./common.cjs')
+run(async start=>{let [id,w,tag]=process.argv.slice(2);let events=[],p=await start(id,Number(w),events);const snap=async n=>{await p.screenshot({path:file(tag+n+'.png')});let a=await p.locator('body').ariaSnapshot();console.log(a.slice(0,550),a.match(/.*C-006.*\n.*\n.*\n.*\n.*\n.*/)?.[0],a.slice(-1100))};const b=(x,root=p)=>root.getByRole('button',{name:x,exact:typeof x==='string'}),act=async l=>Number(w)<1000?l.tap():l.click()
+try{if(+w<1000)await act(b('Files'));let [ch]=await Promise.all([p.waitForEvent('filechooser'),act(b(/open/i))]);await ch.setFiles(base+'/show.json');await p.waitForTimeout(170);await act(b(/^GO/));await act(b(/^GO/));await p.waitForTimeout(200);if(+w<1000)await act(b('Cue sheet'));await snap('go')
+let a=p.getByRole('article',{name:/C-006/});await act(b(/edit/i,a));await p.waitForTimeout(200);await snap('edit')}catch(e){console.log(String(e));await snap('issue')}})

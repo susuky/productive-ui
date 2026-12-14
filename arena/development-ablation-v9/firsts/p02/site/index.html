@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Loans · Northbank Tool Library</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="sample.js" defer></script>
+  <script src="marks.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#ffce64" d="M20 1 39 12v20L20 43 1 32V12z"/><path fill="#113f35" d="M10 31V13l5-3 10 13V12l5 3v16l-5 3-10-13v13z"/></svg>
+        <span>Northbank <span>Tool Library</span></span>
+      </div>
+      <time id="asOf"></time>
+      <button id="filesButton"><span data-icon="folder"></span>Files</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar title">
+      <h1>Loans</h1>
+      <p role="status" id="message"></p>
+      <button id="undo" disabled><span data-icon="undo"></span>Undo</button>
+      <button id="newLoan" class="primary" title="New loan (Alt+N)"><span data-icon="plus"></span>New loan</button>
+    </div>
+    <div class="filters">
+      <nav aria-label="Loan status"></nav>
+      <select id="status" aria-label="Loan status"></select>
+      <label class="searchField"><span data-icon="search"></span><input id="search" type="search" aria-label="Search loans" placeholder="Tool, member, ID or note" autocomplete="off"></label>
+    </div>
+    <table aria-label="Loans">
+      <thead><tr><th>Member</th><th>Loan</th><th>Due back</th><th>Note</th><th>Tools</th></tr></thead>
+      <tbody id="loans"></tbody>
+    </table>
+    <div id="empty" hidden><p>No matching loans.</p><button id="reset">Show all loans</button></div>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="bar dialogHead">
+      <h2 id="editTitle">Choose member</h2>
+      <button class="plain" id="cancel">Cancel</button>
+    </div>
+    <div id="identity" hidden>
+      <span id="borrower"></span>
+      <button class="plain" id="member" aria-label="Change member">Change</button>
+    </div>
+    <div id="picker">
+      <label class="searchField">
+        <span data-icon="search"></span>
+        <input type="search" id="find" placeholder="Member name or ID" aria-label="Member name or ID" enterkeyhint="search" autocomplete="off" autofocus>
+      </label>
+      <div id="results"></div>
+      <div id="tray" class="actions" hidden>
+        <span id="selected" role="status"></span>
+        <button id="review" class="primary" disabled>Review loan<span data-icon="arrow"></span></button>
+      </div>
+    </div>
+    <form id="checkout" hidden>
+      <div class="reviewDetails">
+        <div class="bar">
+          <h3 id="basketTitle">Basket</h3>
+          <button type="button" id="asset" class="plain"><span data-icon="plus"></span>Add tools</button>
+        </div>
+        <div id="basket" aria-labelledby="basketTitle" role="group"></div>
+        <div class="dates">
+          <label>Borrowed<input id="borrowed" type="date" required></label>
+          <label>Due date<input id="due" type="date" required></label>
+        </div>
+        <label>Note<textarea id="note" rows="2" placeholder="Optional"></textarea></label>
+      </div>
+      <div class="actions">
+        <p id="editError" role="alert"></p>
+        <button class="primary" id="submitLoan" disabled>Check out</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="files" aria-labelledby="fileTitle">
+    <div class="bar dialogHead">
+      <h2 id="fileTitle">Files</h2>
+      <button class="plain" data-close>Close</button>
+    </div>
+    <div class="fileOptions">
+      <p id="totals"></p>
+      <button id="exportWork"><span data-icon="down"></span>Export workspace (JSON)</button>
+      <button id="exportRows"><span data-icon="down"></span>Export all loan items (CSV)</button>
+      <button id="importWork"><span data-icon="up"></span>Import workspace (JSON)</button>
+      <small>Import replaces this library, including the Undo history.</small>
+      <input id="upload" type="file" accept=".json,application/json" hidden>
+      <p role="alert" id="fileError"></p>
+    </div>
+  </dialog>
+</body>
+</html>
