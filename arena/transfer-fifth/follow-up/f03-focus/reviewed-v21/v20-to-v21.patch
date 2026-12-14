@@ -1,0 +1,36 @@
+--- a/packages/svgcanvas/core/event.js
++++ b/packages/svgcanvas/core/event.js
+@@ -745,7 +745,10 @@
+           t = svgCanvas.getMouseTarget(evt)
+           if (t.tagName === 'a' && t.childNodes.length === 1) t = t.firstChild
+           if (evt.shiftKey || svgCanvas.additiveSelection) {
+-            if (tempJustSelected !== t) svgCanvas.removeFromSelection([t])
++            if (tempJustSelected !== t) {
++              svgCanvas.removeFromSelection([t])
++              svgCanvas.call('selected', svgCanvas.getSelectedElements())
++            }
+           } else if (selectedElements[0].nodeName === 'path' && !selectedElements[1]) {
+             svgCanvas.pathActions.select(selectedElements[0])
+           }
+@@ -769,8 +772,8 @@
+           }
+         }
+       }
+-      if (mouseUpMode === 'multiselect' && selectedElements.some(Boolean)) {
+-        svgCanvas.call('selected', selectedElements)
++      if (mouseUpMode === 'multiselect') {
++        svgCanvas.call('selected', svgCanvas.getSelectedElements())
+       }
+       return
+     case 'zoom': {
+--- a/packages/svgcanvas/core/text-actions.js
++++ b/packages/svgcanvas/core/text-actions.js
+@@ -413,7 +413,7 @@
+     // }
+ 
+     if (
+-      evt.target !== this.#curtext &&
++      !this.#curtext.contains(evt.target) &&
+       mouseX < this.#lastX + 2 &&
+       mouseX > this.#lastX - 2 &&
+       mouseY < this.#lastY + 2 &&
