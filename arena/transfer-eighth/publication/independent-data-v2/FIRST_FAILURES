@@ -1,0 +1,11 @@
+# 第八輪發布資料重查的首個阻擋項
+
+2026-12-14 14:38 UTC 先檢查 Git 索引，4,859 個來源與證據路徑中有 48 個 Sqlime 交付及公開檔案僅在工作目錄。再把原始輸入納入，版本 cb4ce6382f 共缺少 50 個路徑。
+
+- 範圍涵蓋 inputs/sql-workspaces/product、12 個 firsts/iNN/site 和 12 個 docs/arena/candidates/eighth-iNN，每處缺 js/sqlite/sqlite3.js 和 js/sqlite/sqlite3.wasm。上游 .gitignore 第 2、3 行有相應規則。
+- 取該版本 i03 的 Git 封存副本，Chromium 390 × 640 開啟 index.html#fixtures/workshop.sqlite。原始入口載入 sqlite3.js 收到 404，回報 sqlite3InitModule is not defined。相同條件讀取本機 i03 則顯示 8 列。操作輸出與全部路徑見 sql-publication-readback.json。
+- 請由發布者把這 25 處各兩個既有檔案明確納入 Git，保留原始 .gitignore 及所有評測檔。從將發布的版本重新匯出這些目錄，用原頁面及資料庫驗收。此審查限寫本目錄，未異動來源或索引。
+
+次要觀察為 Y15、Y19 各三尺寸的 firstSettleMs 與 reviewedSettleMs 為 null。原始等待值保留在兩批紀錄中，詳 review.md。原評分、首交與公開圖選擇維持不變。
+
+本次執行過程中，首次使用絕對工作目錄遭拒，改用專案預設目錄。影像工具拒讀多連結圖檔，改從專案讀取原 PNG。一次程序額度已滿與一次過長參數未啟動命令，確認後分開儲存初判。初次比較決策時，獨立判斷多出的上游保存項已與共同七項分列。

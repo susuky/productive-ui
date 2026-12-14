@@ -1,0 +1,9 @@
+{
+  "baseRevision": "cb4ce6382f3fa522920b086e0fe39f9339952e72",
+  "changedAt": "2026-12-14T14:39:29.895458+00:00",
+  "file": "docs/arena/arena.js",
+  "before": "if(value==null||value===''||Array.isArray(value)&&!value.length)return '';",
+  "after": "if(value==null||value===''||typeof value==='object'&&!Object.keys(value).length)return '';",
+  "reason": "Skip empty objects and arrays while preserving every nonempty history and source.",
+  "firstFailure": "../independent-ui-v2/results.json"
+}
