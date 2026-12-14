@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-14T17:22:52Z",
+  "endedAt": "2026-12-14T17:37:35Z",
+  "observedWorkingSeconds": 883,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, exercised the original search and draft filter, missing placeholder rejection, draft, approval, undo, redo, reload, clear, save copy, French import and visitor pack with guest and story. Original mobile editor opened and canceled. Passed in output/before.log.",
+    "Node 24.15.0, Playwright 1.65.2 and Chromium 159.0.8154.6 headless with --disable-gpu, en-US and scale 1. Phones used mobile and touch. Service workers and requests to other origins were blocked. Served site at a nested /museum/ path on a temporary 127.0.0.1 origin per run. Browsers closed and local servers stopped.",
+    "Actual CSS dimensions were 1440x900, 390x640 and 320x480. No document overflow. Eight unfinished rows fit in the desktop list. Reviewed screenshots including phone list, validation and completion. Output in output/final-inspect.log and output/*.png.",
+    "Desktop keyboard actions passed for navigation and focus, empty and repeated placeholder rejection, invalid draft, reordered placeholders, pending text across reload, cancel, filters, clear, undo and redo, catalog round trip, consecutive approval of all five unfinished French messages, completion and reload. Checked every exported string against status and reloaded both languages in the separate visitor guide, using three stops, guest, floor, progress, stories and navigation. See output/final-keyboard.log.",
+    "Both phone sizes passed touch checks for skip and back, token insertion, blocked incorrect approval, draft and clear, undo and redo, list search and status, pending text after reload, all 20 Chinese entries approved, downloads, French import, unapproved English fallback, and loading a downloaded pack in the visitor guide. See output/final-touch.log.",
+    "Restored a legacy current-v1 catalog with repeated tokens and extra metadata. Checked keyboard insertion, copy preservation, pending edits excluded from visitor strings, canceling import, native text undo and redo, and all 20 supplied messages at 320x480. Passed in output/custom-3.log. Three steps of native typing, three saved edits undone and redone, and redo reset after a new change passed in output/history.log."
+  ],
+  "failures": [
+    "output/inspect.log retains the initial 3500 ms timeout waiting for the collapsed phone list to become visible on load. Switched the harness to wait for attached rows, then explicitly tapped to open the list. Passed on repeat.",
+    "output/custom.log retains the incorrect test assumption that a single native undo would remove three typed characters. Chromium undid one at a time. The multistep sequence passed in output/history.log.",
+    "output/custom-2.log records a real native text redo failure when the last undo restored the original text. Fixed shortcut routing and reran the text and catalog history checks successfully."
+  ],
+  "interventions": [],
+  "notes": "The editor defaults to unfinished drafts and empty entries in catalog order. Approving or saving a draft advances to the next match. Pending edits and selection are remembered separately from committed catalog data. Undo history is in-session. The supplied catalogs, independent visitor guide and license are unchanged."
+}

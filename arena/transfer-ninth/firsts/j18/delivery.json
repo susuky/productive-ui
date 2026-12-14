@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-14T17:06:23.952Z",
+  "endedAt": "2026-12-14T17:21:46.847Z",
+  "observedWorkingSeconds": 922.895,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before changes, native box, preview, basic and hash, copy and undo/redo passed on desktop. Initial phone taps after a drag timed out on both sizes. A second tap opened the original panel. See original.log and native-probe.log.",
+    "Used Node 24.15.0, Playwright 1.65.2, Chromium 159 headless with --disable-gpu, en-US, scale 1, blocked service workers and outside requests. CSS viewports 1440x900, 390x640 and 320x480. Touch and mobile emulation on phones. Served under /mounted/asciiflow/ on loopback.",
+    "return0.log retains both post-drag phone timeouts and desktop rename timeout. After fixes, return1.log passed drawing by touch/mouse, editing, live undo and redo, reload, dark mode, Cart & Items.svg and desktop keyboard navigation, setting changes, download and Escape.",
+    "final.log passed all three sizes for blank state, API clipboard example, native text copy, preview, download and reopening of extended, basic with hash and wide XML-sensitive drawings. All nine downloaded documents parsed with matching rows, embedded font loaded, selectable first row, no clipped row bounds.",
+    "settings1.log passed 24 combinations per viewport and persistence after reload. Full multiline selection matched input. Measured drift from mixed-width characters in settings0.log was corrected with positioned text runs. The tested column is now within 0.01 px.",
+    "interaction.log passed Open API mouse selection and Ctrl+C on desktop, two-axis scrolling on desktop and touch phones, then fit and return to unchanged drawing.",
+    "shared0.log recorded a shared phone preview exceeding 480 px. shared1.log passed both phones with backticks after reducing the shared header. The desktop run timed out with an empty input. shared2.log passed on desktop with explicit canvas focus and a nonempty fixture assertion.",
+    "Temporary HTTP servers and browsers were closed by the check scripts. The editable client and build recipe are in output/."
+  ],
+  "interventions": [],
+  "notes": "Export uses committed drawing text, dark ink on white, an embedded Source Code Pro font with its OFL, and the drawing name. The soft time target was exceeded during final checks. Queued responses did not expose a separate measured queue duration, so no time was deducted. An unavailable fontTools probe was replaced with Chromium text metrics."
+}

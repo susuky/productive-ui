@@ -1,0 +1,20 @@
+320 simulated local storage failure, edit stays in memory and clears shortage, retry, reload passed
+invalid edit kept plan; Escape preserved redo; changed branch cleared redo
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.tap: Error: strict mode violation: locator('dialog [data-do=close]') resolved to 2 elements:
+    1) <button type="button" data-do="close" aria-label="Close" class="plain square">…</button> aka getByRole('button', { name: 'Close' })
+    2) <button type="button" class="plain" data-do="close">Cancel</button> aka getByRole('button', { name: 'Cancel' })
+
+Call log:
+[2m  - waiting for locator('dialog [data-do=close]')[22m
+
+    at tap (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j19/output/edges.cjs:10:20)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j19/output/edges.cjs:46:8
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j19/output/browser.cjs:21:2) {
+  log: [ "  - waiting for locator('dialog [data-do=close]')" ]
+}
+
+Node.js v24.15.0
