@@ -1,0 +1,78 @@
+{
+  "verdict": "pass",
+  "at": "2026-12-14T22:56:14.471787+00:00",
+  "sourceRevision": "a0c3a94bc68653648a543d02d6f2328c47797728",
+  "reviewedDelta": "scripts/verify-recall.mjs +3 lines at audit, await current .meaning animations",
+  "thresholdsChanged": false,
+  "selectorExcluded": false,
+  "settings": {
+    "minTextPx": 14,
+    "targetPx": 24,
+    "overflowTolerancePx": 1,
+    "axeViolationsAllowed": 0,
+    "auditFindingsAllowed": 0
+  },
+  "command": "node scripts/verify-recall.mjs",
+  "unset": [
+    "RECALL_EVIDENCE_DIR",
+    "RECALL_CAPTURE"
+  ],
+  "syntaxExit": 0,
+  "exit": 0,
+  "independent": [
+    {
+      "motion": "no-preference",
+      "node": [
+        ".meaning"
+      ],
+      "opacity": 1,
+      "axe": {
+        "fgColor": "#0d1b36",
+        "bgColor": "#ffe6a0",
+        "contrastRatio": 13.91,
+        "fontSize": "17.1pt (22.74px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+      },
+      "violations": []
+    },
+    {
+      "motion": "reduce",
+      "node": [
+        ".meaning"
+      ],
+      "opacity": 1,
+      "axe": {
+        "fgColor": "#0d1b36",
+        "bgColor": "#ffe6a0",
+        "contrastRatio": 13.91,
+        "fontSize": "17.1pt (22.74px)",
+        "fontWeight": "normal",
+        "expectedContrastRatio": "4.5:1"
+      },
+      "violations": []
+    }
+  ],
+  "originalCI": {
+    "run": 49406852131,
+    "case": "review-390",
+    "rule": "color-contrast",
+    "target": ".meaning"
+  },
+  "pairedObservation": {
+    "source": "research/publication/joint-release/recall-motion-audit/motion-probe.json",
+    "before": {
+      "opacity": "0.178299",
+      "time": 16.740000025229573
+    },
+    "contrast": 1.43,
+    "after": {
+      "opacity": "1",
+      "violations": []
+    }
+  },
+  "evidence": [
+    "recall-verifier.log",
+    "recall-observed.json"
+  ]
+}

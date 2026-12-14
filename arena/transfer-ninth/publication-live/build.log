@@ -1,0 +1,63 @@
+a0c3a94bc68653648a543d02d6f2328c47797728
+v24.15.0
+11.12.1
+{
+  "run": "j12",
+  "task": "svg",
+  "output": "/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/live-acceptance-work/rebuild",
+  "entry": "site/index.html",
+  "commands": [
+    [
+      "npm",
+      "install",
+      "--prefix",
+      "input/inputs/asciiflow-deps",
+      "--ignore-scripts",
+      "--package-lock=false",
+      "--no-audit",
+      "--no-fund"
+    ],
+    [
+      "node",
+      "output/asciiflow-build.mjs"
+    ]
+  ]
+}
+patching file client/controller.ts
+patching file client/toolbar.tsx
+patching file client/layer.ts
+patching file client/app.tsx
+{
+  "run": "j12",
+  "output": "/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/live-acceptance-work/rebuild",
+  "correction": "follow-up/j12/correction.patch",
+  "review": "follow-up/j12/independent/review.md",
+  "build": "BUILD.md"
+}
+# Editable first submission j12
+
+Read TASK.md for the original request and input/ for all starting data, original applications and supplied reference material. FIRST_DELIVERY.json contains the builder’s first report. Independent judgments and the unmodified submission remain in the study.
+
+The original editable source and build recipe keep their recorded directory layout. The common dependency manifest restores the versions supplied to the builders. Run the following commands from this directory; the build writes site/.
+
+```sh
+npm install --prefix input/inputs/asciiflow-deps --ignore-scripts --package-lock=false --no-audit --no-fund
+node output/asciiflow-build.mjs
+```
+
+Serve the workspace from this directory:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000/site/. Edit the copied source, rebuild when applicable, and keep your own output separate from the recorded first submission.
+
+The study used Node 24.15.0 and Chromium 159.0.8154.6. ASCIIFlow and Source Code Pro retain their original licenses; Productive UI contributions are covered by LICENSE-Productive-UI.txt.
++ npm install --prefix input/inputs/asciiflow-deps --ignore-scripts --package-lock=false --no-audit --no-fund
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+
+added 46 packages in 5s
++ node output/asciiflow-build.mjs
+Built ASCIIFlow from output/asciiflow-upstream into site
+1.7M	site/
