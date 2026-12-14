@@ -1,0 +1,51 @@
+	<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+		<defs>
+			<path id="proof-pin-icon" d="m14 3 7 7M15 4l-6 5-4 1 9 9 1-4 5-6M3 21l6.5-6.5"/>
+			<g id="proof-split-icon"><path d="M9 4H3v16h6M15 4h6v16h-6M12 2v20"/></g>
+		</defs>
+	</svg>
+	<div id="proof-status" role="status"></div>
+	<dialog id="proof" aria-label="Before and after comparison">
+		<header>
+			<button type="button" id="proof-back" title="Back to editor (Esc)" aria-label="Back to editor">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Editor</span>
+			</button>
+			<div id="proof-modes" role="group" aria-label="View artwork">
+				<button type="button" data-view="before">Before</button>
+				<button type="button" data-view="split"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#proof-split-icon"/></svg>Split</button>
+				<button type="button" data-view="after">After</button>
+			</div>
+			<button type="button" id="proof-replace" title="Pin the current artwork as the new Before">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#proof-pin-icon"/></svg>Replace before
+			</button>
+		</header>
+		<main id="proof-stage">
+			<div id="proof-art">
+				<div class="proof-legend" aria-hidden="true"><span>Before</span><span>After</span></div>
+				<canvas id="proof-image" aria-label="Artwork"></canvas>
+				<div id="proof-divider" role="slider" tabindex="0" aria-label="Split position" aria-valuemin="0" aria-valuemax="100" aria-orientation="horizontal">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg>
+					<output aria-hidden="true"></output>
+				</div>
+			</div>
+		</main>
+		<footer>
+			<div class="proof-meta"><strong id="proof-name"></strong><span id="proof-size"></span></div>
+			<button id="proof-project" type="button" title="Save layers, Before and split together in one editable miniPaint JSON file">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Save comparison
+			</button>
+			<button id="proof-png" type="button" title="Download the split at original size without guides">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>Export split PNG
+			</button>
+		</footer>
+		<div id="proof-message" role="status"></div>
+		<dialog id="proof-question" aria-labelledby="proof-prompt">
+			<h2 id="proof-prompt">Replace before?</h2>
+			<p>The current visible artwork will replace your pinned image.</p>
+			<form method="dialog">
+				<button value="cancel" autofocus>Cancel</button>
+				<button value="replace">Replace before</button>
+			</form>
+		</dialog>
+	</dialog>
+	<script src="comparison.js"></script>

@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,23)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,24)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -50,6 +50,10 @@ if args.version=="v11":
             folder=f"layout2-{label}-{width}"
             (old_files/folder).mkdir()
             shutil.copy2(HERE/"output/v11/native"/folder/"translated.svg",old_files/folder/"translated.svg")
+if args.version=="v23":
+    for folder in ["files","runs","shots"]:(review/folder).mkdir()
+    for name in ["clean-1440-old.svg","orig-1440-upstream.svg",*[f"lines-{w}-restored.svg" for w in [1440,390,320]]]:
+        shutil.copy2(HERE/review_name/"files"/name,review/"files"/name)
 changed=[]
 replacements=[
  ("../../../../v5-input-research/svg-edit/prepared/build/dist/editor","../original"),
@@ -130,6 +134,8 @@ elif args.version=="v21":
  command="cd review\nnode unit-button.cjs native-unit\n/usr/bin/python3 render.py native-unit\nnode new-chromium.cjs native-unit\n# The unit draft disables the pointer decrement while ArrowDown still decrements.\n# Full recorded contract: bash replay.sh"
 elif args.version=="v22":
  command="cd review\nbash rerun.sh alpha 1440 390 320\n# Fractional opacity truncation remains a recorded failure.\n# Upstream control: bash rerun.sh upstream 1440"
+elif args.version=="v23":
+ command="cd review\nnode freshhit.cjs\n# Legacy multiline glyph hits still insert into the wrong line.\n# Compact and native controls: node hit.cjs"
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")

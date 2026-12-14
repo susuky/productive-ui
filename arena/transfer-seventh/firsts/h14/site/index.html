@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Field Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h8a1 1 0 0 1 1 1v3M3 19l3-8h16l-3 9H4z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16m-16 6h16M10 9v12"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 1 1 0 12h-3M9 5l-5 5 5 5" transform="translate(0 -2)"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="seek" viewBox="0 0 24 24"><path d="M5 4v16M19 5 9 12l10 7z"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 11-11q2-2 4 0l1 1q2 2 0 4L9 20l-6 1zM14 6l5 5"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="move" viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <h1><svg class="brand" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9"/><path d="M6 15v4m5-9v14m6-19v24m6-18v12m5-9v6"/></svg>Field Notes</h1>
+    <div class="actions">
+      <button id="open" aria-label="Open session" title="Open session"><svg><use href="#folder"/></svg><span>Open<span class="wide"> session</span></span></button>
+      <button id="csv" aria-label="Export CSV" title="Export all regions as CSV"><svg><use href="#sheet"/></svg><span><span class="wide">Export </span>CSV</span></button>
+      <button id="save" class="primary" aria-label="Save session" title="Download full JSON session"><svg><use href="#download"/></svg><span>Save<span class="wide"> session</span></span></button>
+    </div>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel track" aria-labelledby="session-title">
+    <div class="bar track-head">
+      <div class="identity"><h2 id="session-title"></h2><span id="summary"></span></div>
+      <audio id="recording" aria-label="Full recording" controls src="recording.wav" preload="auto"></audio>
+    </div>
+    <div id="waveform" role="group" aria-label="Recording waveform">
+      <div id="ruler"></div>
+      <canvas id="peaks" aria-hidden="true"></canvas>
+      <div id="bands"></div>
+      <div id="playhead"></div>
+      <div id="handles" hidden>
+        <button id="start-handle" class="handle edge" data-drag="start" aria-label="Adjust region start" title="Drag start or use left and right arrows"><i></i></button>
+        <button id="move-handle" class="handle" data-drag="move" aria-label="Move whole region" title="Drag region or use left and right arrows"><svg><use href="#move"/></svg></button>
+        <button id="end-handle" class="handle edge" data-drag="end" aria-label="Adjust region end" title="Drag end or use left and right arrows"><i></i></button>
+      </div>
+    </div>
+    <div class="bar transport">
+      <div class="selection">
+        <span id="current-id" class="badge"></span>
+        <div class="selected-name"><strong id="current-name"></strong><span id="current-time" class="digits"></span></div>
+      </div>
+      <div class="actions">
+        <button id="preview" class="primary" aria-label="Preview selected region"><svg><use href="#play"/></svg><span>Preview</span></button>
+        <button id="edit-selected" class="compact" aria-label="Edit selected region"><svg><use href="#pencil"/></svg></button>
+        <button id="undo" aria-label="Undo" title="Undo"><svg><use href="#back"/></svg><span class="wide">Undo</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <section id="list" class="panel" aria-label="Regions">
+      <div class="bar list-head">
+        <h2>Regions <span id="count"></span></h2>
+        <label class="filter"><svg><use href="#search"/></svg>
+          <input id="find" type="search" aria-label="Find a region" placeholder="Find a region" autocomplete="off">
+        </label>
+        <button id="add" aria-label="Add region"><svg><use href="#plus"/></svg>Add<span class="wide">region</span></button>
+      </div>
+      <div id="regions"></div>
+    </section>
+    <section id="editor" class="panel" aria-labelledby="edit-title">
+      <form id="form" novalidate>
+        <div class="bar form-head"><h2 id="edit-title">Edit region</h2><span id="draft"></span></div>
+        <label>Label<input id="label" required autocomplete="off"></label>
+        <div class="times">
+          <label>Start (ms)<input id="start" type="number" min="0" step="1" inputmode="numeric" required></label>
+          <label>End (ms)<input id="end" type="number" min="1" step="1" inputmode="numeric" required></label>
+        </div>
+        <label>Note<textarea id="note" rows="3"></textarea></label>
+        <div id="tags"></div>
+        <p role="alert" id="error"></p>
+        <div class="actions"><button id="cancel" type="button">Cancel</button><button type="submit" class="primary">Save region</button></div>
+      </form>
+    </section>
+  </div>
+</main>
+<div role="status" id="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

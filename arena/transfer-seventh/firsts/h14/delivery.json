@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-14T03:37:34Z",
+  "endedAt": "2026-12-14T03:52:27Z",
+  "observedWorkingSeconds": 893,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Starter before changes (output/starter.log, starter-*.png, starter-session.json): opened input/session.json via file chooser, played and paused, sought R03 at 9.2 s, added R06, deleted it, undid deletion, edited R02 and downloaded its JSON with both history entries. Upgraded that existing field-notes:v1 unchanged, reloaded, undid the legacy edit, retained earlier add.",
+    "Final Playwright Chromium checks in output/verified.log, output/workflow.cjs. Served /field/ over a single loopback HTTP origin with outside requests blocked, locale en-US, device scale 1. Observed CSS 1440x900, 390x640 and 320x480, matching document widths; phones isMobile/hasTouch with one touch point. Desktop Tab, Enter, Space, typing, arrow edits in 1 ms increments, undo and mouse drag. Both phones used taps and CDP touchStart, multiple touchMove and touchEnd or touchCancel. All three passed full playback, seeking, row/marker selection, preserved-length moves into overlap, both endpoint drags, crossed-start rejection, gesture cancellation, filter and draft persistence after navigation and reload.",
+    "R03 previews in the final run began and ended at 4455–6962 ms (desktop), 4433–6954 ms (390), 4455–6996 ms (320). Invalid equal, reversed, above-20000, fractional and blank ends left session/history unchanged. Corrected to 5001–6702 ms, preserved tags, labels, unrelated records and recording metadata. Saved full JSON and CSV with one filtered row visible. All five included, with comma, double quote, Unicode and embedded newline tests. All three reloaded, undid, imported the real downloaded file in new contexts, undid its last correction and edited again. Add, delete, reload and undo order passed.",
+    "Cross-device workflow (output/transfer-final.log): real desktop download to fresh 320, fresh desktop, fresh 390 contexts in succession. Each imported preceding download, undid its latest edit, edited R02 and downloaded again.",
+    "Edge checks (output/edge3.log): 320 touch clamped a 1900 ms region to both recording boundaries, rejected end crossing, restored both moves, retained new draft on selection switch, cancelled it, deleted all, reloaded and undid all five. Desktop rejected -1, accepted 0–1 ms and undid it.",
+    "Visual review: inspected desktop and phone screenshots, adjusted narrow selection name, editor error scroll and desktop list height. Supplied screenshot lint on all three sizes passed after reducing heavy grouping and mobile weight (output/lint-final.log). Earlier startup failed due to ruler called before session setup, fixed (output/layout.log, layout-debug.log). Initial keyboard Undo was disabled after waveform adjustments, fixed and rerun (output/workflow1.log, verified.log). Initial screenshot helper launches failed with a long Chromium socket path; shorter temporary path in the same output directory passed (output/chrome.log, lint-final.log).",
+    "Remaining timing issue (output/edge.log, edge2.log, rapid.log): on 320, tapping Undo about 100 ms after the crossed-end swipe produced pointerdown/up without a click in Chromium. The next tap worked. With 600 ms before Undo, both taps worked. No independent reviewer was involved per work order. All temporary browser and local server runs ended."
+  ],
+  "interventions": []
+}

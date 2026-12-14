@@ -1,0 +1,62 @@
+viewport [width,height,scrollWidth,touchPoints] [ 320, 480, 320, 1 ]
+pointerdown move-handle 52.453125 233.796875
+pointerup waveform 1 233.796875
+pointerdown move-handle 36 233.796875
+pointerup waveform 319 233.796875
+pointerdown  297 278.015625
+pointerup waveform 100 278.015625
+history before undo [ 0, 18100 ]
+pointerdown undo 293 360.7900085449219
+pointerup undo 293 360.7900085449219
+click undo 293 361
+after tap #undo 1
+pointerdown undo 293 360.7900085449219
+pointerup undo 293 360.7900085449219
+click undo 293 361
+after tap #undo 0
+PASS 320 touch: clamped 0–1900 and 18100–20000, rejected crossing end, restored with two undo operations
+pointerdown add 276.79998779296875 426.7900085449219
+pointerup add 276.79998779296875 426.7900085449219
+click add 277 427
+after tap #add 0
+pointerdown  93.52999877929688 149.7899932861328
+pointerup  93.52999877929688 149.7899932861328
+click  94 150
+after tap .band[data-id=R02] .marker 0
+pointerdown add 276.79998779296875 426.7900085449219
+pointerup add 276.79998779296875 426.7900085449219
+click add 277 427
+after tap #add 0
+pointerdown cancel 153.42999267578125 445.6199951171875
+pointerup cancel 153.42999267578125 445.6199951171875
+click cancel 153 446
+after tap #cancel 0
+PASS 320 add draft after selection switch and explicit cancel
+pointerdown  296.5 365.7900085449219
+pointerup  296.5 365.7900085449219
+click  297 366
+after tap article[data-id=R01] .delete 1
+pointerdown  296.5 365.7900085449219
+pointerup  296.5 365.7900085449219
+click  297 366
+after tap article[data-id=R02] .delete 2
+pointerdown  296.5 365.7900085449219
+pointerup  296.5 365.7900085449219
+click  297 366
+after tap article[data-id=R03] .delete 3
+pointerdown  296.5 370.70001220703125
+pointerup  296.5 370.70001220703125
+click  297 371
+after tap article[data-id=R04] .delete 4
+pointerdown  296.5 409.70001220703125
+pointerup  296.5 409.70001220703125
+click  297 410
+after tap article[data-id=R05] .delete 5
+after tap #undo 4
+after tap #undo 3
+after tap #undo 2
+after tap #undo 1
+after tap #undo 0
+PASS deleted all, reloaded, undid all five, original session recovered exactly
+viewport [width,height,scrollWidth,touchPoints] [ 1440, 900, 1440, 0 ]
+PASS keyboard invalid -1, valid 0–1 ms, undo

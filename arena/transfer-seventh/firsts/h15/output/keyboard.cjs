@@ -1,0 +1,27 @@
+const {run,keyTo,readState,sameState,proofCut,openByMenu}=require('./check.cjs'),assert=require('node:assert/strict');
+run(async open=>{
+  const m=await open(390);
+  await m.choose(()=>m.click('#proof-open'),'input/fixtures/harbor.png');
+  await m.shot('controls');
+  console.log('Pressure right vs toolbar right',await m.page.evaluate(()=>['pressure','action_attributes'].map(id=>document.getElementById(id).getBoundingClientRect().right)));
+  await m.ctx.close();
+  const h=await open(1440),{page:p,pause}=h;
+  const key=k=>p.keyboard.press(k);
+  await openByMenu(h,'input/fixtures/harbor-draft.json');
+  console.log('Tab to pin',await keyTo(p,'proof-pin'));
+  const state=await readState(p);
+  await key('Enter');await key('Enter');await pause();
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'proof-divider');
+  await key('Shift+ArrowRight');
+  assert.equal(await proofCut(p),130);
+  await key('Tab');
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'proof-project');
+  let [download]=await Promise.all([p.waitForEvent('download'),key('Space')]);
+  await download.saveAs('output/keyboard-save.json');
+  await key('Tab');
+  [download]=await Promise.all([p.waitForEvent('download'),key('Enter')]);
+  await download.saveAs('output/keyboard-split.png');
+  await key('Escape');await pause();
+  console.log('Keyboard-only native file picker, pin, compare, adjust split, save, export, escape',await sameState(p,state));
+  console.log('Outside',h.outside,'errors',h.errors);
+});

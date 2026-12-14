@@ -1,0 +1,23 @@
+--- a/src/editor/panels/BottomPanel.js
++++ b/src/editor/panels/BottomPanel.js
+@@ -155,7 +155,7 @@
+    * @type {module}
+    */
+   handleOpacity (evt) {
+-    const val = Number.parseInt(evt.currentTarget.value.split('%')[0])
++    const val = Number.parseFloat(evt.currentTarget.value.split('%')[0])
+     this.editor.svgCanvas.setOpacity(val / 100)
+   }
+ 
+--- a/packages/svgcanvas/core/svg-exec.js
++++ b/packages/svgcanvas/core/svg-exec.js
+@@ -277,7 +277,8 @@
+           }
+           // Properly parse attribute value if it is a number!
+           if (!isNaN(attrVal) && !isNaN(parseFloat(attrVal))) {
+-            attrVal = shortFloat(attrVal)
++            const opacity = ['opacity', 'fill-opacity', 'stroke-opacity', 'stop-opacity', 'flood-opacity'].includes(attr.localName)
++            if (!opacity) attrVal = shortFloat(attrVal)
+           } else if (unitRe.test(attrVal)) {
+             attrVal = shortFloat(attrVal) + unit
+           }
