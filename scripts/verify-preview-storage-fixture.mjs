@@ -7,7 +7,7 @@ const site=resolve(process.argv[2]);
 const server=createServer(async(req,res)=>{try{let p=resolve(site,'.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!p.startsWith(site+sep))throw Error('path');if((await stat(p)).isDirectory())p=resolve(p,'index.html');res.setHeader('content-type',extname(p)==='.html'?'text/html':'text/javascript');res.end(await readFile(p))}catch{res.statusCode=404;res.end('Not found')}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
 const checks=[];
 try {
  const context=await browser.newContext();
