@@ -1,0 +1,31 @@
+shared1 v24.15.0 1.65.2 159.0.8154.6
+1440 CSS [ 1440, 900, 1440, 1440, 1, 'en-US', { w: 10, h: 21 } ]
+390 CSS [ 390, 640, 390, 390, 1, 'en-US', { w: 10, h: 21 } ]
+320 CSS [ 320, 480, 320, 320, 1, 'en-US', { w: 10, h: 21 } ]
+1440 { x: 336, y: 70, width: 768, height: 78 } { x: 969.984375, y: 70, width: 134.015625, height: 34 }
+320 { x: 13, y: 91, width: 294, height: 368.984375 } { x: 191.125, y: 92, width: 115.875, height: 40 }
+390 { x: 13, y: 91, width: 364, height: 407 } { x: 250.984375, y: 92, width: 126.015625, height: 40 }
+320 OK
+390 OK
+1440 FAIL locator.click: Timeout 4000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('download-svg')[22m
+[2m    - locator resolved to <button disabled class="i" data-testid="download-svg">download SVG</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    8 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 500ms[22m
+
+    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j18/output/check.cjs:33:52)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j18/output/shared.cjs:20:61
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j18/output/check.cjs:50:5
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j18/output/check.cjs:23:3) []

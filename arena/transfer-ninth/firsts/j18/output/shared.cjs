@@ -1,0 +1,23 @@
+const run=require('./check.cjs');
+run(async({page,width,act,button,paste,fixture,committed,assert,shot})=>{
+ await page.locator('canvas').focus(); await paste(fixture);
+ const before=await committed();assert.ok(before.includes('API'), 'API paste did not populate drawing');
+ await act(button('file-button'));
+ await act(page.getByRole('button',{name:'share',exact:true}));
+ const link=await page.evaluate(()=>navigator.clipboard.readText());
+ assert.ok(link.startsWith(page.url().split('#')[0]+'#/share/'));
+ await page.goto(link);
+ await page.getByText('fork',{exact:true}).first().waitFor();
+ await act(button('export-button'));
+ await act(button('svg-button'));
+ const s=button('svg-preview');
+ assert.equal((await s.locator('text').allTextContents()).join('\n'),before);
+ console.log(width,await button('export-dialog').boundingBox(),await button('download-svg').boundingBox());
+ await act(page.getByRole('button',{name:/wrap/}));
+ await act(page.getByRole('option',{name:/backticks/}));
+ await shot('preview');
+ assert.ok(await button('export-dialog').evaluate(e=>e.getBoundingClientRect().bottom<=innerHeight&&document.documentElement.scrollWidth<=innerWidth));
+ const [d]=await Promise.all([page.waitForEvent('download'),act(button('download-svg'))]);
+ assert.ok(d.suggestedFilename().endsWith('.svg'));
+ assert.ok(await button('export-dialog').evaluate(e=>e.clientWidth>=e.scrollWidth-1));
+},process.argv[2],[[1440,900]]);

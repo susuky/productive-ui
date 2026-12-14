@@ -1,0 +1,67 @@
+require('./harness.cjs')(async ({page,catalog,download,assert,dimensions})=>{
+  const p=await page();
+  const key=k=>p.keyboard.press(k);
+  const snapshot=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('gallery-desk/current-v1')));
+  const zh=catalog('zh-Hant');
+  const old={...zh,project:'Museum Archive',publisher:'Archive',entries:zh.entries.map(e=>({...e,credits:['Editor 1'],version:12}))};
+  old.entries[1].target='舊翻譯 {guest} 和 {guest}';
+  old.entries[1].source='Welcome {guest}, see {guest}.';
+  old.entries[1].status='draft';
+  old.entries[2].status='approved';
+  old.entries[2].target='先前核准';
+  await p.evaluate(legacy=>{
+    localStorage.removeItem('gallery-desk/review-v1');
+    localStorage.setItem('gallery-desk/current-v1',JSON.stringify(legacy));
+  },old);
+  await p.reload();await p.waitForSelector('#target');
+  assert.deepEqual(await snapshot(),old);
+  assert.equal(await p.locator('.item').count(),7);
+  assert.equal(await p.inputValue('#target'),'舊翻譯 {guest} 和 {guest}');
+  await p.fill('#target','歡迎 {guest}，再見');
+  await key('Control+Enter');
+  assert.equal(await p.textContent('#problem'),'Missing {guest}');
+  assert.deepEqual(await snapshot(),old);
+  await key('Shift+Tab');await key('Shift+Tab');await key('Enter');
+  assert.equal(await p.inputValue('#target'),'歡迎 {guest}，再見{guest}');
+  await key('Control+Enter');
+  old.entries[1].target='歡迎 {guest}，再見{guest}';
+  old.entries[1].status='approved';
+  assert.deepEqual(await download(p,'#copy'),old);
+  await p.fill('#search','先前核准');
+  assert.equal(await p.textContent('#showAll'),'Search all statuses');
+  await p.click('#showAll');assert.equal(await p.textContent('#key'),'guide.intro');
+  await p.fill('#target','我在修改');
+  await p.fill('#search','我在修改');await key('Enter');
+  assert.equal(await p.inputValue('#target'),'我在修改');
+  p.once('dialog',d=>d.accept());
+  const pack=await download(p,'#publish');
+  assert.equal(pack.strings['guide.intro'],'先前核准');
+  p.once('dialog',d=>d.dismiss());
+  await p.setInputFiles('#file','site/catalogs/fr.json');
+  await p.waitForTimeout(100);
+  assert.deepEqual(await snapshot(),old);
+  await p.click('#cancel');
+  assert.equal(await p.inputValue('#target'),'先前核准');
+  await p.fill('#search','');await p.selectOption('#filter','unfinished');
+  assert.equal(await p.textContent('#key'),'tour.progress');
+  await p.locator('#target').focus();
+  const saved=await p.inputValue('#target');
+  await p.keyboard.type('c');
+  await key('Control+z');
+  assert.equal(await p.inputValue('#target'),saved);
+  console.log('Legacy storage, repeated slots, keyboard insertion, metadata, pending text search, canceled import, saved-only pack, native undo pass');
+  await key('Control+Shift+z');
+  console.log('Native redo after undo',await p.inputValue('#target'));assert.equal(await p.inputValue('#target'),saved+'c');
+  const phone=await page(320,480);
+  await phone.locator('#queue').tap();await phone.selectOption('#filter','all');await phone.locator('.item').first().tap();
+  for(let i=0;i<20;i++){
+    const metrics=await phone.evaluate(()=>{
+      const item=document.querySelector('#key');
+      const bottom=document.querySelector('.actions').getBoundingClientRect().top;
+      const target=document.querySelector('#target').getBoundingClientRect().bottom;
+      return [item.textContent,item.scrollWidth-item.clientWidth,Math.round(bottom-target),document.documentElement.scrollWidth];
+    });
+    console.log(metrics); assert.equal(metrics[1],0);assert.equal(metrics[3],320);
+    await phone.locator('#next').tap();
+  }
+});
