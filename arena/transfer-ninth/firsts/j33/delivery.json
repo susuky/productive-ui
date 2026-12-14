@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-14T19:15:18Z",
+  "endedAt": "2026-12-14T19:40:50Z",
+  "observedWorkingSeconds": 1532,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before implementation, exercised native box creation and touch freeform drawing, undo, API example paste, export preview, copy and setting changes. Observed the original narrow wrap menu overflow and line-wrapped action labels. See output/baseline.log.",
+    "Ran offline at a nested HTTP path in headless Chromium 159 with GPU disabled and service workers blocked, en-US and device scale 1. Actual CSS viewports were 1440x900, 390x640, 320x480. Phones used isMobile and hasTouch.",
+    "Keyboard navigation and touch walkthroughs covered empty state, fit and actual size, settings correction, clipboard parity, native downloads at all three sizes, reopening XML, loaded embedded font, matching all rows and preserved data and settings after reload. See output/walk-final.log.",
+    "Desktop matched 24 export configurations with native text preview, including whitespace, XML-sensitive text and Unicode. Selected API by mouse in preview and reopened SVG, copied the label, returned to edit and tested undo/redo. See output/select-final.log.",
+    "Rendered and axe checks on export controls in text, SVG and dark SVG states showed no final findings. Repeated rendered checks with both modes of 200% text. At 320px enlarged controls scroll vertically. See output/audit-final.log.",
+    "All 28 upstream browser regressions passed, using the installed playwright/test entry point. Temporary local servers and headless browsers shut down on completion. See output/regression-final.log."
+  ],
+  "interventions": [
+    "WebCodex connection timeouts occurred during setup, composition checks and observations. Existing jobs were reconciled. No independently measured queue time was deducted.",
+    "The platform interrupted this agent during layout refinement. The parent resumed the same build and requested a status check. The interruption and reconnect time are included in elapsed seconds, exceeding the 900 second soft target."
+  ],
+  "failures": [
+    "Initial walkthrough ran ahead of the stylesheet rebuild, retained in output/unpainted. Earlier axe reports flagged accessible-name mismatches and the narrow toolbar crowded controls. Corrected and reran.",
+    "Initial selection test exposed Ctrl+Z intercepted at the closed export trigger. Original failure in output/select.log. Restored command shortcuts and replayed successfully."
+  ],
+  "notes": "Export > SVG previews selectable lines on white paper and downloads the same SVG with the embedded Source Code Pro font and license. Uses the native committed layer and existing export formatter. Rebuild via node output/asciiflow-build.mjs. Complete editable source and dependencies remain under output/."
+}

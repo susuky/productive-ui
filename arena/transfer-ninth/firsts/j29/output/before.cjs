@@ -1,0 +1,20 @@
+require('./support.cjs')(async ({visit,download,home,assert})=>{
+  const p=await visit();
+  const txt=q=>p.locator(q).textContent();
+  console.log('Original',await txt('#project'),await txt('#count'));
+  await p.selectOption('#filter','draft'); await p.fill('#search','guide.');
+  await p.click('#rows button');await p.fill('#target','歡迎！');await p.click('button.primary');
+  assert.match(await txt('#problem'),/guest/);
+  await p.fill('#target','歡迎，{guest}！');await p.click('button.primary');
+  assert.equal(await p.locator('#rows li').count(),0);
+  await p.click('#undo');assert.match(await txt('#rows'),/嗨/);await p.click('#redo');await p.reload();
+  await p.getByText('歡迎，{guest}！',{exact:true}).waitFor();
+  const zh=await download(p,'#copy');assert.equal(zh.data.entries[1].target,'歡迎，{guest}！');
+  const pack=await download(p,'#publish');assert.equal(pack.data.strings['guide.intro'],'Three objects from a working harbor.');
+  await p.setInputFiles('#file','site/catalogs/fr.json'); await p.getByText('Beacon House · fr').waitFor();
+  await p.setInputFiles('#file',zh.file);await p.getByText('歡迎，{guest}！',{exact:true}).waitFor();
+  await p.goto(home+'guide/');await p.getByText('Welcome, Ari!').waitFor();
+  await p.setInputFiles('#file',pack.file); await p.getByText('歡迎，Ari！').waitFor();
+  await p.fill('#guest','Maya');await p.click('#next');await p.click('#more');assert.equal(await txt('#hello'),'歡迎，Maya！');
+  console.log('Passed original draft search, missing slot, approval, undo/redo, reload, catalog JSON roundtrip, French file, approved + fallback pack, guide visitor name/next/story',await txt('#story'));
+});

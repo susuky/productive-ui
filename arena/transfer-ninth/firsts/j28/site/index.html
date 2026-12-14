@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed Room · Warp planner</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header id="bar">
+  <div class="frame tools">
+    <div class="brand"><img src="mark.svg" width="36" height="36" alt=""><span>Reed Room</span></div>
+    <button id="plans" data-act="plans" aria-label="Plans, new or import"><i data-icon="folder"></i>Plans<i data-icon="down"></i></button>
+    <span class="save" id="save" role="status"></span>
+    <div class="spacer"></div>
+    <button data-act="undo" id="undo" class="square" aria-label="Undo" disabled><i data-icon="undo"></i></button>
+    <button data-act="redo" id="redo" class="square" aria-label="Redo" disabled><i data-icon="redo"></i></button>
+    <span class="rule"></span>
+    <button id="download" data-act="download" class="outline" aria-label="Export JSON, download editable plan" title="Download editable plan JSON"><i data-icon="download"></i><span>Export JSON</span></button>
+    <button data-act="sheet" id="sheet" class="primary" aria-label="Winding sheet"><i data-icon="print"></i><span>Winding</span> Sheet</button>
+  </div>
+</header>
+<main class="frame">
+  <div id="writeFailure" hidden role="alert">Not saved on this device. <button class="outline" data-act="retry">Retry save</button></div>
+  <div id="error" hidden role="alert"></div>
+  <div class="workspace">
+    <div class="design">
+      <div class="head">
+        <h1><button id="rename" data-act="rename" aria-label="Rename plan"><span id="planName"></span><i data-icon="pencil"></i></button></h1>
+        <div class="switch" role="group" aria-label="Warp preview">
+          <button data-act="full" id="full" aria-pressed="true">Full warp</button>
+          <button data-act="unit" id="unit" aria-pressed="false">1 repeat</button>
+        </div>
+      </div>
+      <div class="sample">
+        <canvas id="fabric" role="img" aria-label="Warp preview"></canvas>
+        <div id="ruler" aria-hidden="true"></div>
+      </div>
+      <dl class="summary" id="summary"></dl>
+    </div>
+    <section class="editor" aria-label="Plan editor">
+      <div class="tabs" role="group" aria-label="Edit plan">
+        <button data-act="stripes" id="stripes" aria-pressed="true"><i data-icon="stripes"></i>Stripes</button>
+        <button data-act="setup" id="setup" aria-pressed="false"><i data-icon="tune"></i>Setup</button>
+        <button data-act="stock" id="stock" aria-pressed="false">Stock<span id="shortCount"></span></button>
+      </div>
+      <div id="sequence">
+        <div class="repeat">
+          <div><strong>Repeats</strong> <span id="perRepeat"></span></div>
+          <div id="repeatBox"></div>
+        </div>
+        <div class="columns"><span>Yarn</span><span>Ends</span></div>
+        <ol id="list" aria-label="Stripes from left to right"></ol>
+        <button class="outline" data-act="add" id="add"><i data-icon="plus"></i>Add stripe</button>
+      </div>
+      <div id="settings" hidden></div>
+    </section>
+    <section id="yarns" aria-labelledby="stockTitle"></section>
+  </div>
+</main>
+<div id="status" role="status"></div>
+<dialog id="popup" aria-labelledby="dialogTitle"></dialog>
+<div id="paper"></div>
+</body>
+</html>
