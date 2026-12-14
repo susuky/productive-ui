@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Prepare a recorded SVG correction version in a new replay directory."""
 from pathlib import Path
-import argparse,json,shutil,tarfile,tempfile
+import argparse,json,shutil,tarfile,tempfile,subprocess
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,28)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,29)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -40,6 +40,21 @@ shutil.copy2(ROOT/"arena/transfer-fifth/inputs/svg-palettes/samples/harbor.svg",
 (dest/"helpers").mkdir()
 shutil.copy2(HERE/"replay-support/editor.cjs",dest/"helpers/editor.cjs")
 for source in HERE.glob("*.svg"):shutil.copy2(source,dest/source.name)
+# Restore older recorded screenshots from the revision that already contains them.
+media=json.loads((HERE/"historical-review-screens.json").read_text())
+screens={x["path"] for x in media["screens"] if x["path"].startswith(review_name+"/")}
+if screens:
+    prefix=media["location"]+"/"
+    command=["git","archive",media["revision"],"--",prefix+review_name]
+    proc=subprocess.Popen(command,cwd=ROOT,stdout=subprocess.PIPE)
+    with tarfile.open(fileobj=proc.stdout,mode="r|") as archive:
+        for member in archive:
+            relative=member.name.removeprefix(prefix)
+            if member.isfile() and relative in screens:
+                out=dest/"recorded-review"/Path(relative).relative_to(review_name)
+                out.parent.mkdir(parents=True,exist_ok=True)
+                with archive.extractfile(member) as source,out.open("wb") as target:shutil.copyfileobj(source,target)
+    if proc.wait():raise RuntimeError("Recorded screenshots could not be restored.")
 review=dest/"review";review.mkdir()
 if args.version=="v27":shutil.copytree(HERE/review_name/"inputs",review/"inputs")
 if args.version=="v11":
@@ -89,6 +104,7 @@ for source in (HERE/review_name).iterdir():
  if text!=original:changed.append(source.name)
 record={"version":args.version,"recordedReview":str((HERE/review_name).relative_to(ROOT)),
  "recordedSite":str(site.relative_to(ROOT)),"recordedSnapshot":str((site.parent/"snapshot.tar.xz").relative_to(ROOT)) if (site.parent/"snapshot.tar.xz").is_file() else None,"preparedDirectory":str(dest),
+ "restoredRecordedScreenshots":len(screens),"recordedScreenshotsRevision":media["revision"] if screens else None,
  "modifiedPreparedScriptPaths":changed,"sourceChange":"Only copied helper, fixture and version entry paths change. Original scripts, judgments, outputs and product files are retained."}
 (dest/"preparation.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
 if args.version=="v1":
@@ -147,5 +163,5 @@ elif args.version=="v27":
  command="cd review\nnode cases.cjs\nnode visible.cjs '^visible-AB-as-esc$'\nnode direct.cjs '^direct-compact-coast$'\n/usr/bin/python3 render2.py\nnode contexts.cjs\n# Complete original contract and retained first attempts: see independent-v27/review.md."
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
-(dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")
+(dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+". Older screenshots are restored in recorded-review/ from the recorded Git revision.\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")
 print(json.dumps(record,ensure_ascii=False))

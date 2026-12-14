@@ -1,0 +1,66 @@
+{
+  "startedAt": "2026-12-14T06:50:15Z",
+  "endedAt": "2026-12-14T07:05:00Z",
+  "observedWorkingSeconds": 885,
+  "observedQueueSeconds": 0,
+  "timingNote": "Transient queued responses did not report an independently measurable queue interval. No elapsed time was deducted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "changes": [
+    "site/index.html",
+    "site/compare.css",
+    "site/compare.js"
+  ],
+  "checks": [
+    {
+      "check": "Baseline and layout",
+      "result": "Read supplied native editor and preserved full source, dist and MIT plus bundled license notices. Reviewed baseline, native dialogs, editing and comparison screenshots in output/. Initial phone views exposed clipped menu labels and toast overlap, corrected with scrollable menus, visible paging controls, modal stacking and touch targets.",
+      "evidence": "output/baseline.log, output/pass1.log, output/mobile1.log"
+    },
+    {
+      "check": "Desktop file chooser, first full run",
+      "result": "Initial desktop wait for filechooser timed out. Preserved the error and screenshot. Registered the Playwright filechooser listener at page setup. Desktop rerun and final full run completed.",
+      "evidence": "output/flow1.log, output/flow1-fail-1440.png, output/flow2.log, output/checked.log"
+    },
+    {
+      "check": "Keyboard and mouse at 1440x900, actual CSS viewports 390x640 and 320x480 with touch and mobile mode",
+      "result": "All three passed at en-US, scale 1 on a local nested HTTP path with external requests blocked. Opened layered harbor-draft.json through File, pinned existing stroke, painted, undid, dragged with redo available, redid, toggled layer visibility, switched full views and dragged to x=82. Compared tool, layer, zoom, serialized editable project, history entries and cursor before and after review. No changes. Downloaded split PNGs were 240x160 with zero mismatched RGBA channels. Native File Export PNG matched the complete current image.",
+      "evidence": "output/checked.log, output/workflows.cjs, output/checked-320-proof.png, output/checked-390-proof.png, output/checked-1440-proof.png"
+    },
+    {
+      "check": "Portable project in fresh contexts",
+      "result": "All three passed. Opened comparison JSON via native File Open or Open comparison, restored the baseline and x=82 split, made another real brush edit, compared the resulting PNG, replaced the pin and undid the edit. Phone pickers also recovered from selecting an ordinary JSON in Open comparison.",
+      "evidence": "output/checked.log, output/checked-320-plain-as-proof.png"
+    },
+    {
+      "check": "Native editable round trip",
+      "result": "All three passed. Reopened native Save As JSON in the untouched supplied input/product in separate browser contexts, compared all layers, selected layer and rendered pixels, then painted again.",
+      "evidence": "output/standard.log"
+    },
+    {
+      "check": "Editable PNG and nonfixture illustration",
+      "result": "All three passed. Opened harbor.png, painted before pinning and edited the same brush layer again, selected the base image and Select tool at 150% zoom and returned without state changes. PNG seams at x=157 for the sample and x=285 for a 473x267 illustration matched at every pixel.",
+      "evidence": "output/checked-extra.log"
+    },
+    {
+      "check": "Transparency and hidden layer",
+      "result": "All three passed. Turned on native transparency, hid the base, exported at x=148, verified all RGBA values, restored the comparison in fresh contexts and showed the layer again.",
+      "evidence": "output/alpha1.log"
+    },
+    {
+      "check": "Keyboard-only desktop review",
+      "result": "Passed File Open navigation, Tab and Shift+Tab, Space and Enter for modes, Shift+Arrow and Arrow movement, download with zero RGBA errors at x=93 and Escape return with unchanged state. Home and End verified in the main flow.",
+      "evidence": "output/keyboard1.log"
+    }
+  ],
+  "decisions": [
+    "The named comparison JSON extends the native project with a lossless pinned PNG, divider fraction and transparency setting. File Save As remains ordinary miniPaint JSON.",
+    "The review recomposites visible artwork on entry and keeps pointer and keyboard events local while open. It fits the before image to current canvas bounds for split view if dimensions change."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": [],
+  "review": "Self-reviewed with Playwright and Chromium. No independent reviewers. Browser and temporary HTTP server cleanup ran at test completion."
+}

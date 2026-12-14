@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Field Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v1M3 19l2.4-8H22l-2.3 8a1 1 0 0 1-1 .8H4a1 1 0 0 1-1-.8Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 13 8-13 8Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h3v14H6zm9 0h3v14h-3z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-preview" viewBox="0 0 24 24"><path d="M3 5v14M21 5v14"/><path fill="currentColor" d="m9 6.5 8 5.5-8 5.5Z"/></symbol>
+  <symbol id="i-seek" viewBox="0 0 24 24"><path d="M3 12h12m-5-5 5 5-5 5m9-14v18"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8l-5-5L4 15ZM13 6l5 5"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10l.3 7m3.7-7-.3 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9Z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+</svg>
+<header>
+  <div class="wrap mast">
+    <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#136654"/><path d="M6 14v4m5-9v14m5-18v22m5-16v10m5-7v4" stroke="#e1fcac" stroke-width="2.4" stroke-linecap="round"/></svg>Field Notes</h1>
+    <span class="saved"><svg class="icon"><use href="#i-check"/></svg>Saved locally</span>
+    <nav aria-label="Session files">
+      <button id="open" aria-label="Open session" title="Open session JSON"><svg class="icon"><use href="#i-open"/></svg><span>Open session</span></button>
+      <button id="csv" aria-label="Export CSV" title="Export all regions as CSV"><svg class="icon"><use href="#i-table"/></svg><span><span class="wide">Export </span>CSV</span></button>
+      <button id="save" class="solid" aria-label="Save session" title="Save complete session as JSON"><svg class="icon"><use href="#i-save"/></svg><span>Save<span class="wide"> session</span></span></button>
+    </nav>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+</header>
+<main class="wrap">
+  <div class="project">
+    <h2 id="session-title"></h2>
+    <div id="meta"></div>
+  </div>
+  <section id="deck" aria-label="Recording waveform">
+    <div id="overview" hidden>
+      <canvas aria-hidden="true"></canvas><span id="window"></span>
+    </div>
+    <div id="waveform" aria-label="Waveform editor" role="group">
+      <canvas id="peaks" aria-hidden="true"></canvas>
+      <div id="timeline" role="slider" tabindex="0" aria-label="Recording position" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="0"></div>
+      <div id="bands"></div>
+      <div id="selection" hidden>
+        <div id="move" role="slider" tabindex="0" data-drag="move" aria-label="Move region" aria-describedby="key-help"><span class="grip"></span></div>
+        <div id="left" role="slider" tabindex="0" data-drag="start" aria-label="Adjust start" aria-describedby="key-help"><span></span></div>
+        <div id="right" role="slider" tabindex="0" data-drag="end" aria-label="Adjust end" aria-describedby="key-help"><span></span></div>
+      </div>
+      <div id="cursor" aria-hidden="true"></div>
+      <div id="readout" hidden></div>
+    </div>
+    <span id="key-help" class="sr">Drag or use left and right arrows for one millisecond. Shift moves by 100 milliseconds. Home and End move to the limits.</span>
+    <div class="transport">
+      <button id="rewind" title="Return to start" aria-label="Return to start"><svg class="icon"><use href="#i-start"/></svg></button>
+      <button id="play" title="Play recording (Space)" aria-label="Play recording"><svg class="icon"><use href="#i-play"/></svg></button>
+      <button id="time" title="Audio controls" aria-label="Audio controls" popovertarget="native"><span id="clock">00:00.000</span><span class="total"> / 00:20.000</span><svg class="icon"><use href="#i-down"/></svg></button>
+      <div id="native" popover><audio id="recording" controls src="recording.wav" preload="auto"></audio></div>
+      <span id="active-detail"></span>
+      <button id="preview"><svg class="icon"><use href="#i-preview"/></svg><span id="preview-name">Preview</span></button>
+      <div class="zoom">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <select id="zoom" aria-label="Waveform time window" title="Waveform time window">
+          <option value="20000">20 s</option><option value="10000">10 s</option><option value="5000">5 s</option><option value="2000">2 s</option><option value="1000">1 s</option><option value="500">0.5 s</option>
+        </select>
+        <svg class="icon"><use href="#i-down"/></svg>
+      </div>
+    </div>
+  </section>
+  <section class="regions" aria-labelledby="regions-title">
+    <div class="tools">
+      <h2 id="regions-title">Regions <span id="summary"></span></h2>
+      <label class="search">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <input id="find" type="search" aria-label="Find a region" placeholder="Find a region" autocomplete="off">
+      </label>
+      <button id="undo" aria-label="Undo" title="Undo (Ctrl or ⌘ + Z)"><svg class="icon"><use href="#i-undo"/></svg><span>Undo</span></button>
+      <button id="add" class="solid" aria-label="Add region"><svg class="icon"><use href="#i-plus"/></svg><span>Add<span class="wide"> region</span></span></button>
+    </div>
+    <div class="sheet">
+      <div class="headings" aria-hidden="true"><span>Region</span><span>Start (ms)</span><span>End (ms)</span><span>Note</span><span>Tag</span><span></span></div>
+      <div id="regions"></div>
+    </div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="form" novalidate>
+      <div class="dialog-top">
+        <h2 id="edit-title">Edit region</h2>
+        <button id="close" type="button" aria-label="Close and keep draft" title="Close and keep draft (Esc)"><svg class="icon"><use href="#i-x"/></svg></button>
+      </div>
+      <label>Label<input id="label" required autocomplete="off"></label>
+      <div class="times">
+        <label>Start (ms)<input id="start" type="number" inputmode="numeric" min="0" max="19999" step="1" required></label>
+        <label>End (ms)<input id="end" type="number" inputmode="numeric" min="1" max="20000" step="1" required></label>
+      </div>
+      <label>Note<textarea id="note" rows="3"></textarea></label>
+      <p role="alert" id="error"></p>
+      <div class="actions"><button id="cancel" type="button">Cancel</button><button class="solid" type="submit">Save region</button></div>
+    </form>
+  </dialog>
+</main>
+<script src="app.js" defer></script>
+<script src="waveform.js" defer></script>
+</body>
+</html>
