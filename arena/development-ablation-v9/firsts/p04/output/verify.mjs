@@ -1,0 +1,123 @@
+import {run} from './session.mjs'
+import {readFile} from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const prefix=process.argv[2]
+const original=JSON.parse((await readFile('input/product/sample.js','utf8')).replace(/^const sample = /,''))
+await run('site',async session=>{
+const tests=await Promise.allSettled([[320,480],[390,640],[1440,900]].map(async([w,h])=>{
+const phone=w!==1440
+const {p,snap,act,url}=await session(w,h,w===390?'/':'/library/')
+const shot=async name=>{await p.waitForTimeout(phone?290:40);await snap(prefix+'-'+name)}
+const loc=s=>p.locator(s)
+const op=id=>'.option:has-text("'+id+'")'
+const ret=id=>'.return[aria-label*="'+id+'"]'
+const press=key=>p.keyboard.press(key)
+const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('northbank:'+location.pathname)))
+const wait=async msg=>p.waitForFunction(msg=>document.querySelector('#message').textContent.includes(msg),msg)
+const failOnce=()=>p.evaluate(()=>{const save=Storage.prototype.setItem;Storage.prototype.setItem=function(){Storage.prototype.setItem=save;throw new DOMException('Quota exceeded','QuotaExceededError')}})
+const atEdge=async(selector)=>{
+ if(!phone)return act(selector)
+ const control=loc(selector)
+ await control.scrollIntoViewIfNeeded()
+ const box=await control.boundingBox()
+ await control.tap({position:{x:box.width-4,y:box.height/2}})
+}
+const select=async v=>phone?p.selectOption('#status',v):act('[data-view='+v+']')
+const download=async id=>{
+ const promise=p.waitForEvent('download')
+ await act(id)
+ const file=await promise;const target='output/'+prefix+'-'+w+'-'+file.suggestedFilename()
+ await file.saveAs(target);return target
+}
+try{
+console.log(new Date(),w,'cold',url)
+await p.fill('#search','Jamie');assert.equal(await loc('#loans tr').count(),2);await shot('jamie')
+await p.fill('#search','');await select('all')
+await p.evaluate(()=>scrollTo(0,document.body.scrollHeight))
+await atEdge(ret('T-017'));await wait('T-017 returned')
+assert.equal((await read()).loans.find(x=>x.id==='L-003').items[0].returnedOn,original.asOf)
+await shot('edge-return')
+await act('#undo');await wait('Return undone')
+assert.deepEqual(await read(),original)
+await shot('edge-undo')
+await select('current')
+if(phone)await act('#newLoan');else await press('Alt+n')
+await p.fill('#find','Jamie')
+assert.ok((await loc(op('M-007')).innerText()).includes('T-001'))
+if(phone)await loc(op('M-001')+' .optionName').tap()
+else{await press('ArrowDown');await press('Enter')}
+assert.match(await loc('#borrower').innerText(),/M-001/)
+await p.fill('#find','drill')
+assert.ok(await loc(op('T-001')).isDisabled())
+if(phone){await atEdge(op('T-002'));await loc(op('T-003')+' .tag').tap()}
+else{await press('ArrowDown');await press('Enter');await press('ArrowDown');await press('Enter')}
+await shot('selected')
+await act('#member')
+assert.equal(await p.inputValue('#find'),'Jamie')
+await act(op('M-007'))
+assert.match(await loc('#borrower').innerText(),/M-007/)
+assert.equal(await p.inputValue('#find'),'drill')
+assert.equal(await loc('.option[aria-pressed=true]').count(),2)
+await p.fill('#find','')
+await loc('#results').evaluate(el=>el.scrollTop=el.scrollHeight)
+const pos=await loc('#results').evaluate(el=>el.scrollTop)
+await atEdge(op('T-024'))
+if(phone)await act('#review');else await press('Control+Enter')
+await p.fill('#borrowed','2026-12-12')
+await p.fill('#due','2026-12-19')
+const note='重測, "A"\nCase & charger'
+await p.fill('#note',note)
+await act('#asset')
+assert.ok(Math.abs(await loc('#results').evaluate(el=>el.scrollTop)-pos)<3)
+await shot('resume')
+await atEdge(op('T-024'));await act('#review')
+await act('#member');await act('#cancel')
+assert.equal(await p.inputValue('#note'),note)
+assert.equal(await p.inputValue('#due'),'2026-12-19')
+assert.equal(await p.inputValue('#borrowed'),'2026-12-12')
+assert.equal(await loc('#basket .item').count(),2)
+await shot('review')
+await failOnce();await act('#submitLoan');await p.waitForSelector('#editError:not(:empty)')
+assert.deepEqual(await read(),original)
+await shot('failed-save')
+if(phone)await act('#submitLoan');else await press('Control+Enter')
+await wait('L-009')
+const work=await read()
+assert.deepEqual(work.loans[0],{id:'L-009',memberId:'M-007',borrowedOn:'2026-12-12',dueOn:'2026-12-19',note,items:['T-002','T-003'].map(assetId=>({assetId,returnedOn:null}))})
+assert.deepEqual(work.loans.slice(1),original.loans)
+await shot('committed')
+await p.reload()
+assert.deepEqual(await read(),work)
+await atEdge(ret('T-002'));await wait('1 still out')
+await select('partial');assert.equal(await loc('#loans tr').count(),2)
+await shot('partial')
+await act('#filesButton')
+const workspace=await download('#exportWork')
+const csv=await download('#exportRows')
+const exported=JSON.parse(await readFile(workspace,'utf8'))
+assert.deepEqual(exported,await read())
+assert.deepEqual(exported.loans.slice(1),original.loans)
+const rows=await readFile(csv,'utf8')
+assert.ok(rows.includes('"L-009","M-007","Jamie Park","T-002","Cordless drill","2026-12-12","2026-12-19","Returned","2026-12-14","重測, ""A""\nCase & charger"'))
+assert.ok(rows.includes('花園整地，週日歸還。'))
+assert.equal(rows.split('\r\n').length,15)
+await act('[data-close]');await act('#undo');await wait('Return undone')
+assert.deepEqual(await read(),work)
+await act('#undo');await wait('Checkout undone');assert.deepEqual(await read(),original)
+await act('#filesButton');await p.setInputFiles('#upload',{name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{}')})
+await p.waitForSelector('#fileError:not(:empty)');assert.deepEqual(await read(),original)
+await p.setInputFiles('#upload',workspace);await wait('Imported')
+await p.reload();assert.deepEqual(await read(),exported)
+await select('partial')
+await atEdge(ret('T-003'));await wait('complete')
+await select('returned')
+assert.equal(await loc('[data-loan=L-009] .returned').count(),2)
+await shot('complete')
+await act('#undo');await wait('Return undone')
+assert.deepEqual(await read(),exported)
+console.log(new Date(),w,'PASS edge return/undo, member and basket corrections, scroll, notes, dates, quota retry, reload, partial/complete, downloads, rejected and restored import')
+}catch(e){await shot('first-error');console.error(w,e);throw e}
+finally{await p.context().close()}
+}))
+if(tests.some(t=>t.status==='rejected'))process.exitCode=1
+})

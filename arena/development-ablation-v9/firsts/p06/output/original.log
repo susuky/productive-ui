@@ -1,0 +1,76 @@
+2026-12-14T14:11:05.399Z workshop.sqlite
+Workspace ▾
+Queries ▾
+Bookings · woodcut
+Save as
+Check both Alex Lin reservations against the original roster before sending confirmations.
+SELECT person_id, name, email, status, paid_twd, note
+FROM people JOIN bookings USING(person_id)
+WHERE workshop_id = 11
+ORDER BY booking_id;
+run 
+ share
+ tables
+ .sql
+✓ Saved locally
+5 rows, took 1 ms
+person_id	name	email	status	paid_twd	note
+2	Alex Lin	alex.n@lantern.example	confirmed	900	Left-handed, aisle seat
+5	Alex Lin	alex.r@lantern.example	confirmed	900	
+1	林若晴	ruo@lantern.example	confirmed	900	自備圍裙
+7	Noé Martin	noe@lantern.example	cancelled	0	Moved to book arts
+4	Mina Shah	mina@lantern.example	waitlisted	0	
+[
+  [
+    'editor',
+    {
+      x: 0,
+      y: 154.4375,
+      width: 320,
+      height: 156.3125,
+      top: 154.4375,
+      right: 320,
+      bottom: 310.75,
+      left: 0
+    }
+  ],
+  [
+    'result',
+    {
+      x: 0,
+      y: 397.4375,
+      width: 320,
+      height: 193.875,
+      top: 397.4375,
+      right: 320,
+      bottom: 591.3125,
+      left: 0
+    }
+  ],
+  [
+    'current-note',
+    {
+      x: 0,
+      y: 101.25,
+      width: 320,
+      height: 53.1875,
+      top: 101.25,
+      right: 320,
+      bottom: 154.4375,
+      left: 0
+    }
+  ],
+  [
+    'execute',
+    {
+      x: 7,
+      y: 314.75,
+      width: 106.015625,
+      height: 42,
+      top: 314.75,
+      right: 113.015625,
+      bottom: 356.75,
+      left: 7
+    }
+  ]
+]

@@ -1,0 +1,39 @@
+before [
+  'workshop.sqlite\n' +
+    'Workspace ▾\n' +
+    'Queries ▾\n' +
+    'Woodcut · workshop 11\n' +
+    'Save as\n' +
+    'Check both Alex Lin bookings before emailing the list.\n' +
+    'SELECT w.title, p.name, p.email, b.status, b.paid_twd, b.note\n' +
+    'FROM bookings b JOIN people p USING(person_id) JOIN workshops w USING(workshop_id)\n' +
+    'WHERE b.workshop_id = 11\n' +
+    'ORDER BY b.booking_id;\n' +
+    'run \n' +
+    ' share\n' +
+    ' tables\n' +
+    ' .sql\n' +
+    '✓ Saved locally\n' +
+    '5 rows, took 1 ms\n' +
+    'title\tname\temail\tstatus\tpaid_twd\tnote\n' +
+    '木刻版畫\tAlex Lin\talex.n@lantern.example\tconfirmed\t900\tLeft-handed, aisle seat\n' +
+    '木刻版畫\tAlex Lin\talex.r@lantern.example\tconfirmed\t900\t\n' +
+    '木刻版畫\t林若晴\truo@lantern.example\tconfirmed\t900\t自備圍裙\n' +
+    '木刻版畫\tNoé Martin\tnoe@lantern.example\tcancelled\t0\tMoved to book arts\n' +
+    '木刻版畫\tMina Shah\tmina@lantern.example\twaitlisted\t0\t',
+  {
+    x: 0,
+    y: 433.125,
+    width: 320,
+    height: 193.875,
+    top: 433.125,
+    right: 320,
+    bottom: 627,
+    left: 0
+  },
+  786
+]
+after reload SELECT w.title, p.name, p.email, b.status, b.paid_twd, b.note
+FROM bookings b JOIN people p USING(person_id) JOIN workshops w USING(workshop_id)
+WHERE b.workshop_id = 11
+ORDER BY b.booking_id;

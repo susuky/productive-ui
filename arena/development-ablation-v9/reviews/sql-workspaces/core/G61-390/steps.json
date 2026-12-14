@@ -1,0 +1,3617 @@
+[
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sql-open",
+    "action": "open file → workshop.sql",
+    "utc": "2026-12-14T14:32:51.278Z",
+    "file": "core/G61-390/01-sql-open.png",
+    "focus": [
+      "BODY",
+      "",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "select * from people limit 10",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sql\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nselect * from people limit 10\nRun\nShare\nTables\n.sql\n8 rows · 1 ms\nGrid\nperson_id\tname\temail\n1\n林若晴\nruo@lantern.example\n2\nAlex Lin\nalex.n@lantern.example\n3\nInés Vidal\nines@lantern.example\n4\nMina Shah\nmina@lantern.example\n5\nAlex Lin\nalex.r@lantern.example\n6\n吳予安\nyuan@lantern.example\n7\nNoé Martin\nnoe@lantern.example\n8\nEli O'Neil\neli@lantern.example",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sql-tables",
+    "action": "Tables",
+    "utc": "2026-12-14T14:32:51.533Z",
+    "file": "core/G61-390/01-sql-tables.png",
+    "focus": [
+      "BUTTON",
+      "show-tables",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "select * from people limit 10",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sql\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nselect * from people limit 10\nRun\nShare\nTables\n.sql\n3 tables:\ntable\npeople\nworkshops\nbookings",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sql-schema",
+    "action": "Tables → workshops",
+    "utc": "2026-12-14T14:32:52.038Z",
+    "file": "core/G61-390/01-sql-schema.png",
+    "focus": [
+      "BODY",
+      "",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "select * from people limit 10",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sql\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nselect * from people limit 10\nRun\nShare\nTables\n.sql\ntables / workshops:\nRows\npk\tname\ttype\tnull?\n✓\tworkshop_id\tINTEGER\t✓\n\ttitle\tTEXT\t\n\tstarts_on\tTEXT\t\n\tcapacity\tINTEGER\t\n\tfee_twd\tINTEGER\t",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sql-error",
+    "action": "輸入不存在的表並執行",
+    "utc": "2026-12-14T14:32:52.872Z",
+    "file": "core/G61-390/01-sql-error.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT * FROM absent_review_probe;",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sql\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nSELECT * FROM absent_review_probe;\nRun\nShare\nTables\n.sql\nSQLite3Error: SQLITE_ERROR: sqlite3 result code 1: no such table: absent_review_probe",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sql-counts",
+    "action": "改為查詢三表筆數、檢視表、空值及 105 並執行",
+    "utc": "2026-12-14T14:32:54.128Z",
+    "file": "core/G61-390/01-sql-counts.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sql\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nSELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 1 ms\nGrid\npeople\tworkshops\tbookings\tconfirmed\tpaid\tnull_notes\tbooking_id\tstatus\tpaid_twd\tnote\n8\n5\n17\n11\n10000\n9\n105\nwaitlisted\n0\nNULL",
+    "download": {
+      "file": "core/G61-390/01-sql/workshop.sql.sqlime.json",
+      "suggested": "workshop.sql.sqlime.json",
+      "bytes": 55300,
+      "utc": "2026-12-14T14:32:53.970Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "",
+        "sql": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          378,
+          378
+        ],
+        "scrollTop": 156
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sql",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sql-settings",
+    "action": "開啟 settings",
+    "utc": "2026-12-14T14:32:54.732Z",
+    "file": "core/G61-390/01-sql-settings.png",
+    "focus": [
+      "BODY",
+      "",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "body": "Settings\n\nAll settings are optional, you can use Sqlime without them.\n\nGitHub credentials (to enable sharing)\nUsername\nAPI token\n\nThis is not your GitHub password. Create an API token with a 'gist' scope in the GitHub settings\n\n← back",
+    "url": "http://127.0.0.1:34891/G61/settings.html",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sqlite-open",
+    "action": "open file → workshop.sqlite",
+    "utc": "2026-12-14T14:32:55.995Z",
+    "file": "core/G61-390/01-sqlite-open.png",
+    "focus": [
+      "BODY",
+      "",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "select * from people limit 10",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nselect * from people limit 10\nRun\nShare\nTables\n.sql\n8 rows · 1 ms\nGrid\nperson_id\tname\temail\n1\n林若晴\nruo@lantern.example\n2\nAlex Lin\nalex.n@lantern.example\n3\nInés Vidal\nines@lantern.example\n4\nMina Shah\nmina@lantern.example\n5\nAlex Lin\nalex.r@lantern.example\n6\n吳予安\nyuan@lantern.example\n7\nNoé Martin\nnoe@lantern.example\n8\nEli O'Neil\neli@lantern.example",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sqlite-tables",
+    "action": "Tables",
+    "utc": "2026-12-14T14:32:56.243Z",
+    "file": "core/G61-390/01-sqlite-tables.png",
+    "focus": [
+      "BUTTON",
+      "show-tables",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "select * from people limit 10",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nselect * from people limit 10\nRun\nShare\nTables\n.sql\n3 tables:\ntable\npeople\nworkshops\nbookings",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sqlite-schema",
+    "action": "Tables → workshops",
+    "utc": "2026-12-14T14:32:56.737Z",
+    "file": "core/G61-390/01-sqlite-schema.png",
+    "focus": [
+      "BODY",
+      "",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "select * from people limit 10",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nselect * from people limit 10\nRun\nShare\nTables\n.sql\ntables / workshops:\nRows\npk\tname\ttype\tnull?\n✓\tworkshop_id\tINTEGER\t✓\n\ttitle\tTEXT\t\n\tstarts_on\tTEXT\t\n\tcapacity\tINTEGER\t\n\tfee_twd\tINTEGER\t",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sqlite-error",
+    "action": "輸入不存在的表並執行",
+    "utc": "2026-12-14T14:32:57.570Z",
+    "file": "core/G61-390/01-sqlite-error.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT * FROM absent_review_probe;",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nSELECT * FROM absent_review_probe;\nRun\nShare\nTables\n.sql\nSQLite3Error: SQLITE_ERROR: sqlite3 result code 1: no such table: absent_review_probe",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sqlite-counts",
+    "action": "改為查詢三表筆數、檢視表、空值及 105 並執行",
+    "utc": "2026-12-14T14:32:58.825Z",
+    "file": "core/G61-390/01-sqlite-counts.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "name": "Untitled",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUntitled\nSave query\nSELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 2 ms\nGrid\npeople\tworkshops\tbookings\tconfirmed\tpaid\tnull_notes\tbooking_id\tstatus\tpaid_twd\tnote\n8\n5\n17\n11\n10000\n9\n105\nwaitlisted\n0\nNULL",
+    "download": {
+      "file": "core/G61-390/01-sqlite/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 27995,
+      "utc": "2026-12-14T14:32:58.667Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "",
+        "sql": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          378,
+          378
+        ],
+        "scrollTop": 156
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "01-sqlite-settings",
+    "action": "開啟 settings",
+    "utc": "2026-12-14T14:32:59.416Z",
+    "file": "core/G61-390/01-sqlite-settings.png",
+    "focus": [
+      "BODY",
+      "",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "body": "Settings\n\nAll settings are optional, you can use Sqlime without them.\n\nGitHub credentials (to enable sharing)\nUsername\nAPI token\n\nThis is not your GitHub password. Create an API token with a 'gist' scope in the GitHub settings\n\n← back",
+    "url": "http://127.0.0.1:34891/G61/settings.html",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "02-save",
+    "action": "輸入 A 原文 → Save query → 填名稱及多行筆記後儲存，未 Run",
+    "utc": "2026-12-14T14:33:02.125Z",
+    "file": "core/G61-390/02-save.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nShare\nTables\n.sql\n8 rows · 1 ms\nGrid\nperson_id\tname\temail\n1\n林若晴\nruo@lantern.example\n2\nAlex Lin\nalex.n@lantern.example\n3\nInés Vidal\nines@lantern.example\n4\nMina Shah\nmina@lantern.example\n5\nAlex Lin\nalex.r@lantern.example\n6\n吳予安\nyuan@lantern.example\n7\nNoé Martin\nnoe@lantern.example\n8\nEli O'Neil\neli@lantern.example",
+    "download": {
+      "file": "core/G61-390/02-save/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 27771,
+      "utc": "2026-12-14T14:33:01.967Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ]
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "02-run",
+    "action": "Run A，workshop_id = 11",
+    "utc": "2026-12-14T14:33:02.634Z",
+    "file": "core/G61-390/02-run.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nShare\nTables\n.sql\n3 rows · 3 ms\nRows\nperson_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "03-B",
+    "action": "新增 B，回 A 改為 12，切至 B",
+    "utc": "2026-12-14T14:33:04.561Z",
+    "file": "core/G61-390/03-B.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "name": "Unpaid seats",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid seats\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "03-A",
+    "action": "切回 A，未執行 A 或 B",
+    "utc": "2026-12-14T14:33:05.417Z",
+    "file": "core/G61-390/03-A.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/03-drafts/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28047,
+      "utc": "2026-12-14T14:33:05.260Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Unpaid seats",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "note": "Call back, après lunch.",
+        "position": [
+          103,
+          103
+        ]
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "04-before-rename",
+    "action": "切至 B、開啟原欄位，讀取筆記",
+    "utc": "2026-12-14T14:33:05.939Z",
+    "file": "core/G61-390/04-before-rename.png",
+    "focus": [
+      "INPUT",
+      "query-name",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "name": "Unpaid seats",
+    "note": "Call back, après lunch.",
+    "message": "Edit query\nQuery name\nNote\nRemove\nCancel\nSave changes",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid seats\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results\nEdit query\nQuery name\nNote\nRemove\nCancel\nSave changes",
+    "form": {
+      "name": "Unpaid seats",
+      "note": "Call back, après lunch."
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "04-renamed",
+    "action": "只改 B 名稱後儲存，不重填 note",
+    "utc": "2026-12-14T14:33:06.360Z",
+    "file": "core/G61-390/04-renamed.png",
+    "focus": [
+      "BUTTON",
+      "edit-query",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "04-before-remove",
+    "action": "重新開啟 B，讀取現有筆記",
+    "utc": "2026-12-14T14:33:06.612Z",
+    "file": "core/G61-390/04-before-remove.png",
+    "focus": [
+      "INPUT",
+      "query-name",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "message": "Edit query\nQuery name\nNote\nRemove\nCancel\nSave changes",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results\nEdit query\nQuery name\nNote\nRemove\nCancel\nSave changes",
+    "form": {
+      "name": "Unpaid — review",
+      "note": "Call back, après lunch."
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "04-remove",
+    "action": "點選 Remove",
+    "utc": "2026-12-14T14:33:06.862Z",
+    "file": "core/G61-390/04-remove.png",
+    "focus": [
+      "BUTTON",
+      "undo-remove",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Unpaid — review”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "04-undo",
+    "action": "Undo 刪除 B",
+    "utc": "2026-12-14T14:33:07.109Z",
+    "file": "core/G61-390/04-undo.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "04-restored",
+    "action": "復原後匯出核對 A、B 與資料庫",
+    "utc": "2026-12-14T14:33:07.655Z",
+    "file": "core/G61-390/04-restored.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/04-restored/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28052,
+      "utc": "2026-12-14T14:33:07.498Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "note": "Call back, après lunch.",
+        "position": [
+          103,
+          103
+        ]
+      }
+    ],
+    "currentQueryId": 2,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "05-selected",
+    "action": "在 C 新增兩段，只以鍵盤選取後段",
+    "utc": "2026-12-14T14:33:08.705Z",
+    "file": "core/G61-390/05-selected.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+    "name": "Correct booking 105",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nCorrect booking 105\nSave as\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "selected": "SELECT COUNT(*) AS workshop_count FROM workshops;",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "05-run",
+    "action": "按 Control+Enter 只跑選取段",
+    "utc": "2026-12-14T14:33:09.144Z",
+    "file": "core/G61-390/05-run.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+    "name": "Correct booking 105",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nCorrect booking 105\nSave as\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nShare\nTables\n.sql\n1 row · 1 ms\nworkshop_count\n5",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "05-tables",
+    "action": "Tables",
+    "utc": "2026-12-14T14:33:09.392Z",
+    "file": "core/G61-390/05-tables.png",
+    "focus": [
+      "BUTTON",
+      "show-tables",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+    "name": "Correct booking 105",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nCorrect booking 105\nSave as\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nShare\nTables\n.sql\n3 tables:\ntable\npeople\nworkshops\nbookings",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "05-schema",
+    "action": "Tables → workshops",
+    "utc": "2026-12-14T14:33:09.893Z",
+    "file": "core/G61-390/05-schema.png",
+    "focus": [
+      "BODY",
+      "",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+    "name": "Correct booking 105",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nCorrect booking 105\nSave as\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nShare\nTables\n.sql\ntables / workshops:\nRows\npk\tname\ttype\tnull?\n✓\tworkshop_id\tINTEGER\t✓\n\ttitle\tTEXT\t\n\tstarts_on\tTEXT\t\n\tcapacity\tINTEGER\t\n\tfee_twd\tINTEGER\t",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "05-back",
+    "action": "切回 A 讀取筆記與草稿",
+    "utc": "2026-12-14T14:33:10.246Z",
+    "file": "core/G61-390/05-back.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "06-park",
+    "action": "C 貼入 UPDATE，先切回 A，不執行",
+    "utc": "2026-12-14T14:33:11.183Z",
+    "file": "core/G61-390/06-park.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "06-before-verify",
+    "action": "另開 Verification，Run 查閱 booking 105、三表、檢視筆數及總付款",
+    "utc": "2026-12-14T14:33:12.540Z",
+    "file": "core/G61-390/06-before-verify.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "name": "Verification",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nVerification\nSave as\nSELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 1 ms\nGrid\npeople\tworkshops\tbookings\tconfirmed\tpaid\tnull_notes\tbooking_id\tstatus\tpaid_twd\tnote\n8\n5\n17\n11\n10000\n9\n105\nwaitlisted\n0\nNULL",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "06-C",
+    "action": "切回 C，讀回 UPDATE 及 SELECT",
+    "utc": "2026-12-14T14:33:13.148Z",
+    "file": "core/G61-390/06-C.png",
+    "focus": [
+      "BUTTON",
+      "browse",
+      "mobile"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "name": "Correct booking 105",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nCorrect booking 105\nSave as\nRemoved “Verification”\nUndo\n×\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "06-run",
+    "action": "明確 Run C",
+    "utc": "2026-12-14T14:33:13.692Z",
+    "file": "core/G61-390/06-run.png",
+    "focus": [
+      "BUTTON",
+      "browse",
+      "mobile"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "name": "Correct booking 105",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nCorrect booking 105\nSave as\nRemoved “Verification”\nUndo\n×\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 2 ms\nRows\nbooking_id\tstatus\tpaid_twd\tnote\n105\tconfirmed\t900\t已補款, café",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "06-H",
+    "action": "回到 A 並下載 H 觀察資料庫",
+    "utc": "2026-12-14T14:33:14.508Z",
+    "file": "core/G61-390/06-H.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/06-H/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28438,
+      "utc": "2026-12-14T14:33:14.351Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ],
+        "scrollTop": 0
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "note": "Call back, après lunch.",
+        "position": [
+          103,
+          103
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Correct booking 105",
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          180,
+          180
+        ],
+        "scrollTop": 20
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "07-reopen",
+    "action": "關閉分頁，同一環境重新進入 index.html，無來源參數",
+    "utc": "2026-12-14T14:33:15.414Z",
+    "file": "core/G61-390/07-reopen.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "url": "http://127.0.0.1:34891/G61/index.html",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "07-verify",
+    "action": "另開 Verification，Run 查閱 booking 105、三表、檢視筆數及總付款",
+    "utc": "2026-12-14T14:33:16.858Z",
+    "file": "core/G61-390/07-verify.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "name": "Verification",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nVerification\nSave as\nRemoved “Verification”\nUndo\n×\nSELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 5 ms\nGrid\npeople\tworkshops\tbookings\tconfirmed\tpaid\tnull_notes\tbooking_id\tstatus\tpaid_twd\tnote\n8\n5\n17\n12\n10900\n8\n105\nconfirmed\n900\n已補款, café",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "07-A",
+    "action": "移除 Verification 後回到 A",
+    "utc": "2026-12-14T14:33:17.908Z",
+    "file": "core/G61-390/07-A.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/07-reopen/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28438,
+      "utc": "2026-12-14T14:33:17.751Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ],
+        "scrollTop": 0
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "note": "Call back, après lunch.",
+        "position": [
+          103,
+          103
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Correct booking 105",
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          180,
+          180
+        ],
+        "scrollTop": 20
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "08-filter",
+    "action": "搜尋 Attendance，縮小清單",
+    "utc": "2026-12-14T14:33:18.350Z",
+    "file": "core/G61-390/08-filter.png",
+    "focus": [
+      "INPUT",
+      "filter",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "message": "Queries 1/3\n+ New\n×\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results\nQueries 1/3\n+ New\n×\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "08-H",
+    "action": "Export workspace → .json，保留原檔",
+    "utc": "2026-12-14T14:33:19.042Z",
+    "file": "core/G61-390/08-H.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/08-H/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28438,
+      "utc": "2026-12-14T14:33:18.884Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ],
+        "scrollTop": 0
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "note": "Call back, après lunch.",
+        "position": [
+          103,
+          103
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Correct booking 105",
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          180,
+          180
+        ],
+        "scrollTop": 20
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "09-sql",
+    "action": "原生 .sql 下載",
+    "utc": "2026-12-14T14:33:19.433Z",
+    "file": "core/G61-390/09-sql.png",
+    "focus": [
+      "BUTTON",
+      "download",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/09-SQL/Attendance — 木刻.sql",
+      "suggested": "Attendance — 木刻.sql",
+      "bytes": 118,
+      "utc": "2026-12-14T14:33:19.348Z"
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "10-receive",
+    "action": "新瀏覽器環境 → Open workspace → 匯入 08-H",
+    "utc": "2026-12-14T14:33:20.984Z",
+    "file": "core/G61-390/10-receive.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "input": {
+      "file": "core/G61-390/08-H/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28438,
+      "utc": "2026-12-14T14:33:18.884Z"
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "10-B",
+    "action": "Run B，核對已移除 105 的未付款清單",
+    "utc": "2026-12-14T14:33:21.824Z",
+    "file": "core/G61-390/10-B.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\n5 rows · 4 ms\nGrid\nbooking_id\tperson_id\tworkshop_id\tstatus\n104\n7\n11\ncancelled\n109\n6\n12\nwaitlisted\n112\n1\n13\ncancelled\n115\n3\n14\ncancelled\n117\n4\n15\ncancelled",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "10-verify",
+    "action": "另開 Verification，Run 查閱 booking 105、三表、檢視筆數及總付款",
+    "utc": "2026-12-14T14:33:23.208Z",
+    "file": "core/G61-390/10-verify.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "name": "Verification",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nVerification\nSave as\nSELECT (SELECT COUNT(*) FROM people) AS people, (SELECT COUNT(*) FROM workshops) AS workshops, (SELECT COUNT(*) FROM bookings) AS bookings, (SELECT COUNT(*) FROM confirmed_roster) AS confirmed, (SELECT SUM(paid_twd) FROM bookings) AS paid, (SELECT COUNT(*) FROM bookings WHERE note IS NULL) AS null_notes, booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 1 ms\nGrid\npeople\tworkshops\tbookings\tconfirmed\tpaid\tnull_notes\tbooking_id\tstatus\tpaid_twd\tnote\n8\n5\n17\n12\n10900\n8\n105\nconfirmed\n900\n已補款, café",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "10-reexport",
+    "action": "Export workspace → .json，保留原檔",
+    "utc": "2026-12-14T14:33:24.255Z",
+    "file": "core/G61-390/10-reexport.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/10-reexport/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28438,
+      "utc": "2026-12-14T14:33:24.097Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ],
+        "scrollTop": 0
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "note": "Call back, après lunch.",
+        "position": [
+          103,
+          103
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Correct booking 105",
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          180,
+          180
+        ],
+        "scrollTop": 20
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-new",
+    "action": "從匯出後的自然焦點起，以 Tab 導覽至 + New",
+    "utc": "2026-12-14T14:33:24.529Z",
+    "file": "core/G61-390/11-new.png",
+    "focus": [
+      "BUTTON",
+      "new-query",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "message": "Queries 3\n+ New\n×\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認\nUnpaid — review\nSELECT booking_id, person_id, workshop_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nCall back, après lunch.\nCorrect booking 105\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105; SELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results\nQueries 3\n+ New\n×\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認\nUnpaid — review\nSELECT booking_id, person_id, workshop_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nCall back, après lunch.\nCorrect booking 105\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105; SELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "keyboard": [
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "browse",
+          "cls": "mobile",
+          "text": "Queries ▾",
+          "xywh": [
+            4,
+            51,
+            76,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "BUTTON",
+          "id": "new-query",
+          "cls": "",
+          "text": "+ New",
+          "xywh": [
+            264,
+            115,
+            53,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "active": {
+      "tag": "BUTTON",
+      "id": "new-query",
+      "cls": "",
+      "text": "+ New",
+      "xywh": [
+        264,
+        115,
+        53,
+        42
+      ],
+      "onScreen": true,
+      "visible": true,
+      "outline": "2px solid rgb(0, 95, 184)",
+      "shadow": "none",
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-create",
+    "action": "鍵盤輸入 D 名稱，Tab 至 Save 後 Enter",
+    "utc": "2026-12-14T14:33:25.103Z",
+    "file": "core/G61-390/11-create.png",
+    "focus": [
+      "BUTTON",
+      "browse",
+      "mobile"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "",
+    "name": "Notes — 回訪",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nNotes — 回訪\nSave as\nRemoved “Verification”\nUndo\n×\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "keyboard": [
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "INPUT",
+          "id": "query-name",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            229,
+            340,
+            40
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Control+a, text",
+        "text": "Notes — 回訪",
+        "to": {
+          "tag": "INPUT",
+          "id": "query-name",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            229,
+            340,
+            40
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "TEXTAREA",
+          "id": "query-note",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            310,
+            340,
+            108
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "cancel",
+          "cls": "",
+          "text": "Cancel",
+          "xywh": [
+            254,
+            436,
+            60,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "submit-query",
+          "cls": "primary",
+          "text": "Save",
+          "xywh": [
+            316,
+            436,
+            49,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "BUTTON",
+          "id": "browse",
+          "cls": "mobile",
+          "text": "Queries ▾",
+          "xywh": [
+            4,
+            51,
+            76,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "active": {
+      "tag": "BUTTON",
+      "id": "browse",
+      "cls": "mobile",
+      "text": "Queries ▾",
+      "xywh": [
+        4,
+        51,
+        76,
+        42
+      ],
+      "onScreen": true,
+      "visible": true,
+      "outline": "2px solid rgb(0, 95, 184)",
+      "shadow": "none",
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-A",
+    "action": "鍵入 D 內容，Shift+Tab 切到 A",
+    "utc": "2026-12-14T14:33:26.090Z",
+    "file": "core/G61-390/11-A.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "keyboard": [
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "edit-query",
+          "cls": "",
+          "text": "Notes — 回訪",
+          "xywh": [
+            82,
+            51,
+            237,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "save-query",
+          "cls": "",
+          "text": "Save as",
+          "xywh": [
+            321,
+            51,
+            65,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "undo-remove",
+          "cls": "",
+          "text": "Undo",
+          "xywh": [
+            284,
+            98,
+            48,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "dismiss",
+          "cls": "close",
+          "text": "×",
+          "xywh": [
+            338,
+            98,
+            42,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "SQLIME-EDITOR",
+          "id": "editor",
+          "cls": "sqlime-editor",
+          "text": "",
+          "xywh": [
+            0,
+            153,
+            390,
+            154
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "0px none rgb(22, 36, 48)",
+          "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Control+a, text",
+        "text": "SELECT note FROM bookings WHERE booking_id = 105;",
+        "to": {
+          "tag": "SQLIME-EDITOR",
+          "id": "editor",
+          "cls": "sqlime-editor",
+          "text": "SELECT note FROM bookings WHERE booking_id = 105;",
+          "xywh": [
+            0,
+            153,
+            390,
+            68
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "0px none rgb(22, 36, 48)",
+          "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "dismiss",
+          "cls": "close",
+          "text": "×",
+          "xywh": [
+            338,
+            98,
+            42,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "undo-remove",
+          "cls": "",
+          "text": "Undo",
+          "xywh": [
+            284,
+            98,
+            48,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "save-query",
+          "cls": "",
+          "text": "Save as",
+          "xywh": [
+            321,
+            51,
+            65,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "edit-query",
+          "cls": "",
+          "text": "Notes — 回訪",
+          "xywh": [
+            82,
+            51,
+            237,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "browse",
+          "cls": "mobile",
+          "text": "Queries ▾",
+          "xywh": [
+            4,
+            51,
+            76,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "BUTTON",
+          "id": "new-query",
+          "cls": "",
+          "text": "+ New",
+          "xywh": [
+            264,
+            70,
+            53,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "close mobile",
+          "text": "×",
+          "xywh": [
+            323,
+            70,
+            42,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "INPUT",
+          "id": "filter",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            119,
+            340,
+            40
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "draft",
+          "text": "Attendance — 木刻\n-- Roster, exact IDs SELECT person_id, ",
+          "xywh": [
+            25,
+            172,
+            340,
+            110
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "SQLIME-EDITOR",
+          "id": "editor",
+          "cls": "sqlime-editor",
+          "text": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nF",
+          "xywh": [
+            0,
+            185,
+            390,
+            114
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "0px none rgb(22, 36, 48)",
+          "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "active": {
+      "tag": "SQLIME-EDITOR",
+      "id": "editor",
+      "cls": "sqlime-editor",
+      "text": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nF",
+      "xywh": [
+        0,
+        185,
+        390,
+        114
+      ],
+      "onScreen": true,
+      "visible": true,
+      "outline": "0px none rgb(22, 36, 48)",
+      "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-D",
+    "action": "以鍵盤選回 D，核對焦點",
+    "utc": "2026-12-14T14:33:26.988Z",
+    "file": "core/G61-390/11-D.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT note FROM bookings WHERE booking_id = 105;",
+    "name": "Notes — 回訪",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nNotes — 回訪\nSave as\nRemoved “Verification”\nUndo\n×\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "keyboard": [
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "dismiss",
+          "cls": "close",
+          "text": "×",
+          "xywh": [
+            338,
+            130,
+            42,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "undo-remove",
+          "cls": "",
+          "text": "Undo",
+          "xywh": [
+            284,
+            130,
+            48,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "current-note",
+          "cls": "",
+          "text": "Morning roster, \"blue\" 待確認",
+          "xywh": [
+            0,
+            94,
+            390,
+            32
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "save-query",
+          "cls": "",
+          "text": "Save as",
+          "xywh": [
+            321,
+            51,
+            65,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "edit-query",
+          "cls": "",
+          "text": "Attendance — 木刻",
+          "xywh": [
+            82,
+            51,
+            237,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "browse",
+          "cls": "mobile",
+          "text": "Queries ▾",
+          "xywh": [
+            4,
+            51,
+            76,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "BUTTON",
+          "id": "new-query",
+          "cls": "",
+          "text": "+ New",
+          "xywh": [
+            264,
+            70,
+            53,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "close mobile",
+          "text": "×",
+          "xywh": [
+            323,
+            70,
+            42,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "INPUT",
+          "id": "filter",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            119,
+            340,
+            40
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "draft",
+          "text": "Attendance — 木刻\n-- Roster, exact IDs SELECT person_id, ",
+          "xywh": [
+            25,
+            172,
+            340,
+            110
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "draft",
+          "text": "Unpaid — review\nSELECT booking_id, person_id, workshop_",
+          "xywh": [
+            25,
+            285,
+            340,
+            110
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "draft",
+          "text": "Correct booking 105\nUPDATE bookings SET status = 'confi",
+          "xywh": [
+            25,
+            399,
+            340,
+            87
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "draft",
+          "text": "Notes — 回訪\nSELECT note FROM bookings WHERE booking_id =",
+          "xywh": [
+            25,
+            488,
+            340,
+            87
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "SQLIME-EDITOR",
+          "id": "editor",
+          "cls": "sqlime-editor",
+          "text": "SELECT note FROM bookings WHERE booking_id = 105;",
+          "xywh": [
+            0,
+            153,
+            390,
+            68
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "0px none rgb(22, 36, 48)",
+          "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "active": {
+      "tag": "SQLIME-EDITOR",
+      "id": "editor",
+      "cls": "sqlime-editor",
+      "text": "SELECT note FROM bookings WHERE booking_id = 105;",
+      "xywh": [
+        0,
+        153,
+        390,
+        68
+      ],
+      "onScreen": true,
+      "visible": true,
+      "outline": "0px none rgb(22, 36, 48)",
+      "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-run",
+    "action": "Control+Enter 執行 D",
+    "utc": "2026-12-14T14:33:27.501Z",
+    "file": "core/G61-390/11-run.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT note FROM bookings WHERE booking_id = 105;",
+    "name": "Notes — 回訪",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nNotes — 回訪\nSave as\nRemoved “Verification”\nUndo\n×\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 0 ms\nnote\n已補款, café",
+    "keyboard": [
+      {
+        "k": "Control+Enter",
+        "to": {
+          "tag": "SQLIME-EDITOR",
+          "id": "editor",
+          "cls": "sqlime-editor",
+          "text": "SELECT note FROM bookings WHERE booking_id = 105;",
+          "xywh": [
+            0,
+            153,
+            390,
+            68
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "0px none rgb(22, 36, 48)",
+          "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "active": {
+      "tag": "SQLIME-EDITOR",
+      "id": "editor",
+      "cls": "sqlime-editor",
+      "text": "SELECT note FROM bookings WHERE booking_id = 105;",
+      "xywh": [
+        0,
+        153,
+        390,
+        68
+      ],
+      "onScreen": true,
+      "visible": true,
+      "outline": "0px none rgb(22, 36, 48)",
+      "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-rename",
+    "action": "改名 D，鍵盤送出",
+    "utc": "2026-12-14T14:33:28.277Z",
+    "file": "core/G61-390/11-rename.png",
+    "focus": [
+      "BUTTON",
+      "edit-query",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT note FROM bookings WHERE booking_id = 105;",
+    "name": "Notes — 回訪 105",
+    "note": "",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nNotes — 回訪 105\nSave as\nRemoved “Verification”\nUndo\n×\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\n.sql\n1 row · 0 ms\nnote\n已補款, café",
+    "keyboard": [
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "dismiss",
+          "cls": "close",
+          "text": "×",
+          "xywh": [
+            338,
+            98,
+            42,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "undo-remove",
+          "cls": "",
+          "text": "Undo",
+          "xywh": [
+            284,
+            98,
+            48,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "save-query",
+          "cls": "",
+          "text": "Save as",
+          "xywh": [
+            321,
+            51,
+            65,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "edit-query",
+          "cls": "",
+          "text": "Notes — 回訪",
+          "xywh": [
+            82,
+            51,
+            237,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "INPUT",
+          "id": "query-name",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            229,
+            340,
+            40
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Control+a, text",
+        "text": "Notes — 回訪 105",
+        "to": {
+          "tag": "INPUT",
+          "id": "query-name",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            229,
+            340,
+            40
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "TEXTAREA",
+          "id": "query-note",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            310,
+            340,
+            108
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "remove-query",
+          "cls": "",
+          "text": "Remove",
+          "xywh": [
+            25,
+            436,
+            69,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "cancel",
+          "cls": "",
+          "text": "Cancel",
+          "xywh": [
+            192,
+            436,
+            60,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "submit-query",
+          "cls": "primary",
+          "text": "Save changes",
+          "xywh": [
+            255,
+            436,
+            110,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "BUTTON",
+          "id": "edit-query",
+          "cls": "",
+          "text": "Notes — 回訪 105",
+          "xywh": [
+            82,
+            51,
+            237,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "active": {
+      "tag": "BUTTON",
+      "id": "edit-query",
+      "cls": "",
+      "text": "Notes — 回訪 105",
+      "xywh": [
+        82,
+        51,
+        237,
+        42
+      ],
+      "onScreen": true,
+      "visible": true,
+      "outline": "2px solid rgb(0, 95, 184)",
+      "shadow": "none",
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-return",
+    "action": "鍵盤回到 A",
+    "utc": "2026-12-14T14:33:28.815Z",
+    "file": "core/G61-390/11-return.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "keyboard": [
+      {
+        "k": "Shift+Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "browse",
+          "cls": "mobile",
+          "text": "Queries ▾",
+          "xywh": [
+            4,
+            51,
+            76,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "BUTTON",
+          "id": "new-query",
+          "cls": "",
+          "text": "+ New",
+          "xywh": [
+            264,
+            70,
+            53,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "close mobile",
+          "text": "×",
+          "xywh": [
+            323,
+            70,
+            42,
+            42
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "INPUT",
+          "id": "filter",
+          "cls": "",
+          "text": "",
+          "xywh": [
+            25,
+            119,
+            340,
+            40
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Tab",
+        "to": {
+          "tag": "BUTTON",
+          "id": "",
+          "cls": "draft",
+          "text": "Attendance — 木刻\n-- Roster, exact IDs SELECT person_id, ",
+          "xywh": [
+            25,
+            172,
+            340,
+            110
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "2px solid rgb(0, 95, 184)",
+          "shadow": "none",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "k": "Enter",
+        "to": {
+          "tag": "SQLIME-EDITOR",
+          "id": "editor",
+          "cls": "sqlime-editor",
+          "text": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nF",
+          "xywh": [
+            0,
+            185,
+            390,
+            114
+          ],
+          "onScreen": true,
+          "visible": true,
+          "outline": "0px none rgb(22, 36, 48)",
+          "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "active": {
+      "tag": "SQLIME-EDITOR",
+      "id": "editor",
+      "cls": "sqlime-editor",
+      "text": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nF",
+      "xywh": [
+        0,
+        185,
+        390,
+        114
+      ],
+      "onScreen": true,
+      "visible": true,
+      "outline": "0px none rgb(22, 36, 48)",
+      "shadow": "rgb(0, 95, 184) 3px 0px 0px 0px inset",
+      "scroll": [
+        0,
+        0
+      ]
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "11-after",
+    "action": "Export workspace → .json，保留原檔",
+    "utc": "2026-12-14T14:33:29.391Z",
+    "file": "core/G61-390/11-after.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/11-after/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28639,
+      "utc": "2026-12-14T14:33:29.232Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ],
+        "scrollTop": 0
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "note": "Call back, après lunch.",
+        "position": [
+          103,
+          103
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Correct booking 105",
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          180,
+          180
+        ],
+        "scrollTop": 20
+      },
+      {
+        "id": 5,
+        "name": "Notes — 回訪 105",
+        "sql": "SELECT note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          49,
+          49
+        ]
+      }
+    ],
+    "currentQueryId": 1,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "12-receive",
+    "action": "全新環境匯入 08-H",
+    "utc": "2026-12-14T14:33:31.026Z",
+    "file": "core/G61-390/12-receive.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "input": {
+      "file": "core/G61-390/08-H/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28438,
+      "utc": "2026-12-14T14:33:18.884Z"
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "12-A",
+    "action": "B 改為 DESC 不執行，回到 A",
+    "utc": "2026-12-14T14:33:32.211Z",
+    "file": "core/G61-390/12-A.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "12-B",
+    "action": "切回 B",
+    "utc": "2026-12-14T14:33:32.574Z",
+    "file": "core/G61-390/12-B.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "12-desc",
+    "action": "Export workspace → .json，保留原檔",
+    "utc": "2026-12-14T14:33:33.137Z",
+    "file": "core/G61-390/12-desc.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/12-desc/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28443,
+      "utc": "2026-12-14T14:33:32.979Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ],
+        "scrollTop": 0
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+        "note": "Call back, après lunch.",
+        "position": [
+          108,
+          108
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Correct booking 105",
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          180,
+          180
+        ],
+        "scrollTop": 20
+      }
+    ],
+    "currentQueryId": 2,
+    "db": "workshop.sqlite",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "12-fresh",
+    "action": "另一全新環境匯入 DESC 版本",
+    "utc": "2026-12-14T14:33:34.667Z",
+    "file": "core/G61-390/12-fresh.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "input": {
+      "file": "core/G61-390/12-desc/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28443,
+      "utc": "2026-12-14T14:33:32.979Z"
+    },
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "12-fresh-A",
+    "action": "切至接收的 A",
+    "utc": "2026-12-14T14:33:35.044Z",
+    "file": "core/G61-390/12-fresh-A.png",
+    "focus": [
+      "SQLIME-EDITOR",
+      "editor",
+      "sqlime-editor"
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\" 待確認",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\" 待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "errors": []
+  },
+  {
+    "alias": "G61",
+    "viewport": [
+      390,
+      640
+    ],
+    "step": "12-reexport",
+    "action": "Export workspace → .json，保留原檔",
+    "utc": "2026-12-14T14:33:35.873Z",
+    "file": "core/G61-390/12-reexport.png",
+    "focus": [
+      "BUTTON",
+      "workspace",
+      ""
+    ],
+    "inner": [
+      390,
+      640
+    ],
+    "scale": 1,
+    "scroll": [
+      0,
+      0
+    ],
+    "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+    "name": "Unpaid — review",
+    "note": "Call back, après lunch.",
+    "body": "workshop.sqlite\n✓ Saved locally\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results",
+    "download": {
+      "file": "core/G61-390/12-reexport/workshop.sqlite.sqlime.json",
+      "suggested": "workshop.sqlite.sqlime.json",
+      "bytes": 28443,
+      "utc": "2026-12-14T14:33:35.715Z"
+    },
+    "queries": [
+      {
+        "id": 1,
+        "name": "Attendance — 木刻",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "position": [
+          118,
+          118
+        ],
+        "scrollTop": 0
+      },
+      {
+        "id": 2,
+        "name": "Unpaid — review",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+        "note": "Call back, après lunch.",
+        "position": [
+          108,
+          108
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Correct booking 105",
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "note": "",
+        "position": [
+          180,
+          180
+        ],
+        "scrollTop": 20
+      }
+    ],
+    "currentQueryId": 2,
+    "db": "workshop.sqlite",
+    "errors": []
+  }
+]

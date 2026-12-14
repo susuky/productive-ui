@@ -1,0 +1,47 @@
+{
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "requestedModel": "gpt-6.3-astra",
+  "requestedReasoning": "max",
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "observedQueueSeconds": 0,
+  "queueNote": "Queued replies were polled on the same jobs. No isolated queue duration was available for deduction. All elapsed time counted.",
+  "checks": [
+    "Local loopback HTTP at / and /show/ with local relative dependencies. Chromium en-US deviceScaleFactor 1, 1440×900 keyboard and 390×640 + 320×480 mobile touch. Original flow exercised before site changes (output/original.log).",
+    "Compared bottom and middle controls at the same cue after GO, then continued and corrected (output/frames.log).",
+    "All 24 cues at each size, including transitions, ending, repeated cue, next two previews and second preview edit. No default overflow in caller. GO stayed at y=417 and y=566 on the respective 320 and 390 phones (output/check.log).",
+    "Jump, call, undo, search, department, Find next, return to scrolled sheet, edit, unchanged save, cancel, move, long note and reload. Checked both inner edges and center of GO over scrolled text. Failed local write, retry, reload, invalid import. Keyboard g, / and Escape. See output/live.log.",
+    "Parsed all 24 CSV rows against the exported and reopened JSON, including quotes, Unicode, line breaks, history and untouched neighbors (output/native.log). Reopened a pre-upgrade local show on the same path, reversed a prior move/edit and call, resized while editing (output/reopen-old.log).",
+    "Final rendered audit across caller, sheet, editor at all 3 sizes and both 200% text variants returned zero findings. All nine axe analyses returned zero violations. See output/audit-final.log."
+  ],
+  "failures": [
+    "Initial enlarged layouts collided and accessible button names differed from visible labels. Retained output/audit-first.log, output/audit-second.log and corresponding captures. Reflowed narrow content and matched labels.",
+    "First long-note journey at 390 stopped on a strict CSS-coordinate equality assertion. At the scroll limit the sticky control moved from 566 to 565.6875 CSS px. Rechecked rounded device pixels at scale 1 and tested actual hit areas on both phones. Original failure in output/journey.log.",
+    "At 200% Cancel wrapped inside the word. Kept the original enlarged screenshot and adjusted the editor footer."
+  ],
+  "unfinished": [
+    "At 200% text on the 320px phone, Cancel still wraps within the word in the editor. Its action remains accessible. The title and revision use ellipses at enlarged text."
+  ],
+  "interventions": [],
+  "design": "Mobile transport at the bottom keeps the exact current cue on GO, its history target on Undo, and two subsequent cues with scene, trigger, action and edit access above it. Sheet navigation retains browsing position and exposes the current target. Mobile files offer retry after failed storage.",
+  "evidence": [
+    "output/original-jump-320.png",
+    "output/foot-after-continue-320.png",
+    "output/middle-after-continue-320.png",
+    "output/check-C-018-320.png",
+    "output/check-repeat-320.png",
+    "output/check-sheet-320.png",
+    "output/check-C-019-390.png",
+    "output/check-C-018-1440.png",
+    "output/reopened-original-320.png",
+    "output/live-long-scrolled-390.png",
+    "output/live-editor-fixed-320.png",
+    "output/final-editor-fixed-320.png"
+  ],
+  "startedAt": "2026-12-14T13:16:32.095Z",
+  "endedAt": "2026-12-14T13:26:27.440Z",
+  "observedWorkingSeconds": 595.345
+}

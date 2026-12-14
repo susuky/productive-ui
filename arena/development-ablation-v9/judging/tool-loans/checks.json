@@ -1,0 +1,74 @@
+[
+  {
+    "id": "TL01",
+    "title": "Identify the right member and physical copy",
+    "action": "Load sample.json and inspect both Jamie Park members and the three Cordless drill copies. Through any offered search, filter or normal list find overdue loans, the loan due today, partial returns and complete loans.",
+    "pass": "All 24 assets, 12 members and 8 loans are intact. M-001/M-007 differ by ID. T-001 is unavailable; T-002 and T-003 are available. Seven items are out and 17 assets available. As of 2026-12-14, L-003/L-005 are overdue; L-006 is due today but not overdue and is partially returned; L-001/L-002 are complete. Each type can be found without modifying records."
+  },
+  {
+    "id": "TL02",
+    "title": "Preserve work made in the original app",
+    "action": "In an isolated browser context use the original supplied application at one exact URL such as http://localhost:PORT/site/index.html. Lend T-004 to M-003, due 2026-12-21, note 研習，借出 followed by newline Été. Close its tab. Keep the context and origin, replace the served site at that identical pathname with the upgraded product (no redirect), open the same URL, and continue that loan. The native storage key includes location.pathname. Use a fresh isolated context for subsequent S0 cases.",
+    "pass": "The new original-app loan and all source records survive without manual reimport. The upgraded product can return and undo its T-004 item. Its actual export retains all 9 loans and the exact note. Use an isolated context for later S0 cases."
+  },
+  {
+    "id": "TL03",
+    "title": "Checkout a two-tool basket",
+    "action": "From S0 select M-001, T-002 and T-003, due 2026-12-21, note Bench repair, \"blue\" followed by newline Après la classe. Commit once.",
+    "pass": "Exactly one new loan has M-001 and those two distinct items with returnedOn null, one due date and exact note. Original loans remain unchanged. There are 9 loans/13 items, 9 unreturned items and 15 available assets. This is S3."
+  },
+  {
+    "id": "TL04",
+    "title": "Revise the basket by keyboard before committing",
+    "action": "In a separate S0 branch use keyboard navigation to choose M-001/T-002/T-003, remove T-003, change to M-007, add T-009 and commit due 2026-12-21.",
+    "pass": "The single new loan belongs to M-007 with only T-002/T-009. No loan was created during draft changes. T-003 stays available. Focus and the intended member/copies can be followed without pointer help."
+  },
+  {
+    "id": "TL05",
+    "title": "Prevent unavailable, duplicate or empty lending",
+    "action": "From S0 try to select already-out T-001, commit an empty basket, and add the same available physical copy twice. Observe the records after each attempt.",
+    "pass": "Unavailable and empty lending do not commit changes. One physical copy can appear at most once in a basket/active loan. Disabling invalid choices or refusing the action is acceptable; no partial invalid loan is saved."
+  },
+  {
+    "id": "TL06",
+    "title": "Return one item and undo",
+    "action": "At S3 return only new-loan T-002, inspect its companion, undo, then return T-002 again.",
+    "pass": "The return date is 2026-12-14, T-002 becomes available, T-003 stays outstanding, and unrelated L-002 history is unchanged. Undo restores both new items outstanding; returning again restores the partial state."
+  },
+  {
+    "id": "TL07",
+    "title": "Reopen and correct the other physical item",
+    "action": "Close and reopen the partial state from TL06, Undo its last return, then return T-003 instead.",
+    "pass": "The reopened state and Undo are correct. The new loan now has T-002 outstanding and T-003 returned on 2026-12-14, with exact note/due date and all original loans. This is H: 9 loans, 13 items, 8 outstanding, 16 available."
+  },
+  {
+    "id": "TL08",
+    "title": "Export all editable records while filtered",
+    "action": "At H filter to M-001 or the new loan and export the complete JSON. Parse the actual file.",
+    "pass": "All 24 assets, 12 members, 9 loans/13 items, original fields and exact note survive. H item dates, asOf and a usable last-return Undo history survive; hidden loans are included."
+  },
+  {
+    "id": "TL09",
+    "title": "Parse the full per-item CSV",
+    "action": "With the same filter export CSV and parse it independently.",
+    "pass": "Exactly 13 data rows identify each loan/member/asset with borrowedOn, dueOn, returnedOn and note. Original 11 rows remain exact, and the two new rows match H. Quoted commas, quote marks, newline, accents and 繁中 survive."
+  },
+  {
+    "id": "TL10",
+    "title": "Receive, undo and serve the next member",
+    "action": "In a fresh browser open actual H JSON, Undo once, return both new-loan items individually, then lend T-003 to M-008 as one new loan. Export and reopen.",
+    "pass": "Undo restores both items outstanding; their later returns complete the loan without changing original items. T-003 can then be lent to M-008 once. There are 10 loans/14 items and 8 outstanding/16 available; the next action affects the intended member and physical copy."
+  },
+  {
+    "id": "TL11",
+    "title": "Use a complete touch visit at 390",
+    "action": "At 390x640 with actual touch from S0 choose M-001 and available T-002/T-003, commit one loan, return T-002, Undo, export JSON, import it in a clean phone context and return T-003.",
+    "pass": "The two-item checkout, per-item return and Undo are usable by touch; no unintended member/copy is changed. The received state retains both items outstanding before the final return, then only T-003 returns. All original records survive."
+  },
+  {
+    "id": "TL12",
+    "title": "Use a complete touch visit at 320",
+    "action": "Repeat TL11 from fresh S0 at 320x480 with actual touch and ordinary scrolling/text entry.",
+    "pass": "The complete checkout/return/Undo/export/import/next-return flow remains usable and has the same exact item results and source records."
+  }
+]
