@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-14T05:16:35.322Z",
+  "endedAt": "2026-12-14T05:31:23.643Z",
+  "observedWorkingSeconds": 888.321,
+  "observedQueueSeconds": 0,
+  "queueNote": "One notes job reported queued without a separate dequeue timestamp. No time was deducted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, operated the original app with open, play, pause, seek, add, delete, undo, edit, filter and save. The real saved file supplied upgrade state. See output/starter.log and output/legacy.json.",
+    "Compared two 320x480 arrangements using touch before implementation. See output/arrangements.log and output/notes.md.",
+    "Chromium en-US, scale 1 on loopback HTTP at a nested path. Observed CSS 1440x900, 390x640 and 320x480. Original local state, undo, redo, Tab/Enter and arrow adjustments passed. Output in output/third-operate.log.",
+    "Touch start/move/end and cancel via Chromium Input on both phone profiles. R03 move +31 px followed by start -25 and end +19 produced expected 9549–13407 ms at 390 and 9638–14150 ms at 320. Crossing invalid endpoint and cancellation left prior records intact. Phone preview stopped at 10129 ms and regular playback continued past it.",
+    "Desktop mouse overlap, invalid/equal/reversed/outside/fractional inputs, both preview boundaries, filtered downloads and clean import passed. Undo and further edit on 320 followed by a second actual import on clean desktop retained complete data. Python CSV parsing matched every field of all five records including quotes, newlines and Unicode. See output/third-csv.log.",
+    "Browser Back, draft continuation, no-op save with redo, 0 and 20000 ms clamping, failed import, simulated storage failure and retry, overlapping Bell selection by touch and open draft reload passed in output/more.log.",
+    "Final rendered audit and axe reported no findings on selection and draft states for all three sizes. Both text enlargement modes showed no page overflow or rendered audit findings. See output/third.log and associated screenshots and JSON."
+  ],
+  "failures": [
+    "First immediate Edit tap after rapid touch movement was suppressed on both phone sizes. Corrected and replayed successfully. See output/first-operate.log, debug logs and subsequent runs.",
+    "Initial desktop editor stole focus and enlarged phone labels overlapped. An intermediate numeric treatment flagged text contrast. Final screenshots and keyboard and audit runs show corrections.",
+    "CSV test filename initially shadowed the Python csv module. Renamed to read_csv.py and reran successfully.",
+    "One optional public reference example was inaccessible. The Audacity documentation was available."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": []
+}

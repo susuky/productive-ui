@@ -1,0 +1,83 @@
+{
+  "startedAt": "2026-12-14T05:17:56.296Z",
+  "endedAt": "2026-12-14T05:32:15.788Z",
+  "observedWorkingSeconds": 859.492,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Local host and input",
+      "outcome": "Pass. Nested /editor/ path on 127.0.0.1 with all other requests blocked, en-US and device scale 1. Measured 1440×900 desktop, 390×640 and 320×480 mobile CSS and visual viewports. Both phones used isMobile and hasTouch with taps, file chooser events and Chromium touchStart/Move/End. No blocked requests or page errors in final runs.",
+      "evidence": [
+        "output/host.cjs",
+        "output/final.log",
+        "output/final-keyboard-pixels.log"
+      ]
+    },
+    {
+      "name": "Pin, edit, inspect and return",
+      "outcome": "Pass at all three sizes. Opened harbor.png via File → Open → Open File, painted, pinned, painted again, switched Before / After / Split, dragged, downloaded, resumed, undid and redid, hid and showed the layer, and tested cancel and confirm when replacing Before. Compared the pinned and current canvases and the editor tool, selected layer, canvas bounds, zoom, layer state and history before and after review.",
+      "evidence": [
+        "output/flows.cjs",
+        "output/final.log",
+        "output/final/"
+      ]
+    },
+    {
+      "name": "Pixel comparison",
+      "outcome": "Pass. 240×160 client PNG at x=78 matched Before and After on the respective sides with zero pixel differences on every viewport. Native File → Export matched the complete current image. Hiding the brush layer restored the original artwork.",
+      "evidence": [
+        "output/final-pixels.log",
+        "output/pixels.py"
+      ]
+    },
+    {
+      "name": "Project portability and ordinary miniPaint",
+      "outcome": "Pass. Save project and native File → Save As produced matching layered JSON with a separate comparison field. Fresh contexts reopened the pinned image and split and accepted more painting. Unmodified supplied miniPaint reopened File → Save As at all three sizes, reproduced the original current PNG, retained the selected layer and accepted another brush stroke.",
+      "evidence": [
+        "output/final-stock.log",
+        "output/stock.cjs",
+        "output/final.log"
+      ]
+    },
+    {
+      "name": "Keyboard and layered draft",
+      "outcome": "Pass. Desktop Tab and arrow-key menus opened harbor-draft.json. Space pinned, Home/End, arrows, Shift+arrow and PageDown moved the slider. Tab and Shift+Tab reached the controls. Editor shortcuts during review left the document unchanged. Escape restored focus, Select and the selected image layer. Ctrl+Z/Y worked after closing. Keyboard export while viewing Before used the remembered x=215 with zero pixel differences.",
+      "evidence": [
+        "output/final-keyboard.log",
+        "output/final-keyboard-pixels.log"
+      ]
+    },
+    {
+      "name": "Other artwork, zoom and screen changes",
+      "outcome": "Pass. Used harbor-draft.json on the small phone at 150% and a local 1154×695 JPEG at 44% on the larger phone and 150% on desktop. Pixel mismatches were zero at x=170 and x=820 respectively. Reopened and edited across fresh 320→1440, 1440→320 and 320→390 contexts and checked the selection, pinned image and remembered split.",
+      "evidence": [
+        "output/extra.log",
+        "output/extra-pixels.log",
+        "output/cross.log"
+      ]
+    },
+    {
+      "name": "Retained earlier failures and corrections",
+      "outcome": "The initial baseline script waited on Open instead of its Open File child and timed out at each size. The corrected path passed. The initial desktop keyboard check timed out waiting for the chooser. Registering its listener before key navigation resolved it. Initial mobile screenshots showed overlapping success notices and tight control spacing, adjusted and rechecked. A process-output read with a 35-second wait exceeded the connector limit and was retried on the same process at 25 seconds.",
+      "evidence": [
+        "output/baseline.log",
+        "output/baseline-open.log",
+        "output/trial-keyboard.log",
+        "output/key-open.log",
+        "output/trial/320-pin.png",
+        "output/final/320-pin.png"
+      ]
+    },
+    {
+      "name": "Source and shutdown",
+      "outcome": "Pass. Node syntax check succeeded. Compared the supplied product and site. Only index.html differs and src/css/proof.css and src/js/proof.js were added. Upstream source, bundles, local assets and licenses remain available. Test processes ended after browser and local HTTP server cleanup."
+    }
+  ],
+  "interventions": [],
+  "unfinished": [],
+  "interruptions": []
+}

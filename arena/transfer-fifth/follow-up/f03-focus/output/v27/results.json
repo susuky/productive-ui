@@ -1,0 +1,103 @@
+{
+  "version": "v27",
+  "observedAt": "2026-12-14T05:33:47.423393+00:00",
+  "評估": "作者回歸驗證通過，交由新的獨立審查者按完整原需求操作。",
+  "browser": "Chromium 159.0.8154.6",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "輸入": "桌面滑鼠、手機 Chromium isMobile/hasTouch 觸控，原生鍵盤與組字，真正的 filechooser 和 download。",
+  "passed": 96,
+  "total": 96,
+  "groups": {
+    "final-reproduction": {
+      "項目": "原始雙點重現與滑鼠對照",
+      "passed": 7,
+      "total": 7,
+      "records": "final-reproduction/results.json",
+      "nativeSVG": 0
+    },
+    "final-text": {
+      "項目": "三來源多行文字、下載及重開",
+      "passed": 39,
+      "total": 39,
+      "records": "final-text/results.json",
+      "nativeSVG": 57
+    },
+    "final-gestures": {
+      "項目": "游標邊界、跨行拖選、三連點、輸入法",
+      "passed": 18,
+      "total": 18,
+      "records": "final-gestures/results.json",
+      "nativeSVG": 9
+    },
+    "final-shapes": {
+      "項目": "繪圖、移動、套色、多選與重開",
+      "passed": 18,
+      "total": 18,
+      "records": "final-shapes/results.json",
+      "nativeSVG": 18
+    },
+    "menu-fixed": {
+      "項目": "桌面立即另存",
+      "passed": 4,
+      "total": 4,
+      "records": "menu-fixed/results.json",
+      "nativeSVG": 4
+    },
+    "menu-explicit": {
+      "項目": "桌面明確 Escape 後另存",
+      "passed": 4,
+      "total": 4,
+      "records": "menu-explicit/results.json",
+      "nativeSVG": 4
+    },
+    "final-burst": {
+      "項目": "連續五次儲存與續編",
+      "passed": 6,
+      "total": 6,
+      "records": "final-burst/results.json",
+      "nativeSVG": 18
+    }
+  },
+  "nativeDownloads": 110,
+  "independentReadback": {
+    "candidate": 110,
+    "upstream": 1,
+    "passed": 111,
+    "renderer": "Rsvg 2.58 / Cairo, 96 DPI",
+    "records": "final-readback.json"
+  },
+  "checks": {
+    "syntax": 4,
+    "standard": true,
+    "unitTests": 49,
+    "offlineBuild": true,
+    "execution": "build-execution.json",
+    "patch": "touch-word.patch",
+    "before": "before/",
+    "dryRun": "patch-dry-run.log"
+  },
+  "初次失敗與修正前對照": {
+    "baseline": "凍結 v26 手機 0/4，滑鼠對照 3/3。",
+    "gestures-1": "14/18，窄字游標攔截放開或第二次觸控。",
+    "shapes-1": "17/18，測具再按主選單造成畫布被選單擋住。",
+    "matrix-menu-first.log": "開檔後立即另存，下載事件未到達。",
+    "matrix": "34/37，桌面原生來源未下載，兩組依賴來源而失敗，另兩組重開未執行。",
+    "menu-baseline": "v26 及只修文字版桌面 Open → Escape → Save As 各 0/4。Elix 舊關閉動作影響快速重開，詳見 menu-timing.json。",
+    "legacy.log": "上游原生下載後讀取空控制代碼的 name，縮排檔可解析。",
+    "standard-pre.log": "新增測試物件換行，已修正。"
+  },
+  "report": "report.md"
+}

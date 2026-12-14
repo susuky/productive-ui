@@ -1,0 +1,199 @@
+--- a/packages/svgcanvas/core/text-actions.js
++++ b/packages/svgcanvas/core/text-actions.js
+@@ -119,6 +119,7 @@
+       this.#cursor = document.createElementNS(NS.SVG, 'line')
+       assignAttributes(this.#cursor, {
+         id: 'text_cursor',
++        'pointer-events': 'none',
+         stroke: '#333',
+         'stroke-width': 1
+       })
+--- a/packages/svgcanvas/core/touch.js
++++ b/packages/svgcanvas/core/touch.js
+@@ -1,51 +1,71 @@
+-// http://ross.posterous.com/2008/08/19/iphone-touch-events-in-javascript/
+-/**
+- *
+- * @param {Event} ev
+- * @returns {void}
+- */
+-const touchHandler = (ev) => {
+-  ev.preventDefault()
+-  const { changedTouches } = ev
+-  const first = changedTouches[0]
++// The canvas cancels native compatibility mouse events to handle drags.
++// Restore click counts on editable SVG text only, after the usual mouseup
++// has resolved the actual insertion point, including positioned tspans.
++const mouseTypes = { touchstart: 'mousedown', touchmove: 'mousemove', touchend: 'mouseup' }
++const tapInterval = 350
++const tapDistance = 8
+ 
+-  let type = ''
+-  switch (ev.type) {
+-    case 'touchstart': type = 'mousedown'; break
+-    case 'touchmove': type = 'mousemove'; break
+-    case 'touchend': type = 'mouseup'; break
+-    default: return
++export const init = (svgCanvas) => {
++  let start
++  let previous
++  const reset = () => { previous = start = null }
++
++  const touchHandler = (ev) => {
++    ev.preventDefault()
++    const type = mouseTypes[ev.type]
++    if (!type || ev.changedTouches.length !== 1 || ev.touches?.length > 1) {
++      reset()
++      return
++    }
++
++    const { target, screenX, screenY, clientX, clientY } = ev.changedTouches[0]
++    const dispatch = (type, detail = 1) => target.dispatchEvent(new MouseEvent(type, {
++      bubbles: true,
++      cancelable: true,
++      view: window,
++      detail,
++      screenX,
++      screenY,
++      clientX,
++      clientY,
++      ctrlKey: ev.ctrlKey,
++      altKey: ev.altKey,
++      shiftKey: ev.shiftKey,
++      metaKey: ev.metaKey
++    }))
++
++    if (ev.type === 'touchstart') {
++      start = ev.timeStamp
++    } else if (ev.type === 'touchmove') {
++      reset()
++    }
++    dispatch(type)
++    if (ev.type !== 'touchend') return
++
++    if (start == null || ev.timeStamp - start > tapInterval ||
++        !target.closest('text') || svgCanvas.getCurrentMode() !== 'textedit') {
++      reset()
++      return
++    }
++    const input = document.activeElement
++    const offset = input.selectionStart
++    if (offset !== input.selectionEnd) {
++      reset()
++      return
++    }
++    // Two taps on opposite sides of one glyph place two different carets.
++    const repeated = previous?.target === target && previous.offset === offset &&
++      start - previous.time <= tapInterval &&
++      Math.hypot(clientX - previous.x, clientY - previous.y) <= tapDistance
++    const detail = repeated ? previous.detail + 1 : 1
++    previous = detail === 3 ? null : { target, offset, detail, time: ev.timeStamp, x: clientX, y: clientY }
++    start = null
++    for (const type of ['keydown', 'input', 'blur']) input.addEventListener(type, reset, { once: true })
++    dispatch('click', detail)
++    if (detail === 2) dispatch('dblclick', detail)
+   }
+ 
+-  const { screenX, screenY, clientX, clientY } = first
+-  const simulatedEvent = new MouseEvent(type, {
+-    // Event interface
+-    bubbles: true,
+-    cancelable: true,
+-    // UIEvent interface
+-    view: window,
+-    detail: 1, // click count
+-    // MouseEvent interface (customized)
+-    screenX,
+-    screenY,
+-    clientX,
+-    clientY,
+-    // Preserve keyboard modifiers from the original touch interaction.
+-    ctrlKey: ev.ctrlKey,
+-    altKey: ev.altKey,
+-    shiftKey: ev.shiftKey,
+-    metaKey: ev.metaKey,
+-    button: 0, // main button (usually left)
+-    relatedTarget: null
+-  })
+-  if (changedTouches.length < 2) {
+-    first.target.dispatchEvent(simulatedEvent)
++  for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) {
++    svgCanvas.svgroot.addEventListener(type, touchHandler)
+   }
+ }
+-
+-export const init = (svgCanvas) => {
+-  svgCanvas.svgroot.addEventListener('touchstart', touchHandler)
+-  svgCanvas.svgroot.addEventListener('touchmove', touchHandler)
+-  svgCanvas.svgroot.addEventListener('touchend', touchHandler)
+-  svgCanvas.svgroot.addEventListener('touchcancel', touchHandler)
+-}
+--- a/tests/unit/touch.test.js
++++ b/tests/unit/touch.test.js
+@@ -17,6 +17,7 @@
+   global.MouseEvent = class extends Event {
+     constructor (type, init = {}) {
+       super(type, init)
++      this.detail = init.detail
+       this.clientX = init.clientX
+       this.clientY = init.clientY
+       this.screenX = init.screenX
+@@ -121,4 +122,58 @@
+     expect(preventDefault).toHaveBeenCalled()
+     expect(mouseCount).toBe(0)
+   })
++
++  it('counts completed text taps after mouseup and bubbles word and select-all gestures from tspans', () => {
++    const svgroot = createSvgRoot()
++    initTouch({ svgroot, getCurrentMode: () => 'textedit' })
++    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text')
++    const span = document.createElementNS(text.namespaceURI, 'tspan')
++    text.append(span)
++    const input = document.createElement('input')
++    input.value = 'orchard'
++    document.body.append(input)
++    input.focus()
++    const received = []
++    for (const type of ['mouseup', 'click', 'dblclick']) {
++      text.addEventListener(type, ev => received.push([type, ev.detail]))
++    }
++    const send = (type, timeStamp, x = 25) => svgroot.dispatch(type, {
++      type,
++      timeStamp,
++      preventDefault: vi.fn(),
++      changedTouches: [{ target: span, clientX: x, clientY: 30 }]
++    })
++    const tap = (t, x) => {
++      send('touchstart', t, x)
++      send('touchend', t + 30, x)
++    }
++    try {
++      tap(10)
++      tap(100, 27)
++      tap(200)
++      expect(received).toEqual([
++        ['mouseup', 1], ['click', 1],
++        ['mouseup', 1], ['click', 2], ['dblclick', 2],
++        ['mouseup', 1], ['click', 3]
++      ])
++      received.length = 0
++      tap(300)
++      input.setSelectionRange(2, 2)
++      tap(400)
++      input.dispatchEvent(new Event('input'))
++      tap(500)
++      send('touchstart', 600)
++      send('touchmove', 610, 45)
++      send('touchend', 620)
++      tap(700)
++      send('touchstart', 800)
++      send('touchcancel', 820)
++      tap(900)
++      tap(1000, 70)
++      tap(1700, 70)
++      expect(received.filter(([type]) => type !== 'mouseup')).toEqual(Array(7).fill(['click', 1]))
++    } finally {
++      input.remove()
++    }
++  })
+ })
