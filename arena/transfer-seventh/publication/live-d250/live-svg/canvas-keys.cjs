@@ -1,0 +1,5 @@
+const {S,storage,server,launchFallback,open,openFile,wait,keys,focus,shot,palette,prefs,shape,snapshot,draw,control,swatch}=require('./exercise.cjs')
+;(async()=>{let {srv,url}=await server('svg'),b=await launchFallback(),a=[],p=await open(b,0,url.replace('127.0.0.1','svg-review.invalid'),S,a);
+ try{await prefs(p,0,a,2,false);await openFile(p,0,a,S+'/marina.svg');await palette(p,0,a);await shape(p,0,a,'pier');await control(p,0,a,'#palette-multi');await shape(p,0,a,'beacon');
+ let show=async n=>{let info=await snapshot(p,a,n);console.log(n,info.focus,info.drawing.selection,info.drawing.shapes.map(s=>s.fill))};await show('canvas-keys-0');await keys(p,a,'Tab');await show('canvas-keys-1');await control(p,0,a,p.getByRole('button',{name:'Fill with #000000',exact:true}),false);await show('canvas-keys-2');await keys(p,a,'Enter');await show('canvas-keys-3');await keys(p,a,'Control+z');await show('canvas-keys-4')}
+ finally{storage(S,'canvas-keys',a);await b.close();srv.close()}})().catch(e=>{console.error(e);process.exitCode=1})
