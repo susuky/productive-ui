@@ -1,6 +1,0 @@
-- Illustrators pin a working state and inspect changes on desktop (1440 × 900) or by touch (390 × 640 and 320 × 480).
-- The artwork leads. Pin in the menu bar, draw on the original canvas, then drag on the enlarged proof. Secondary actions sit by the edges.
-- Keep the native menus, tools and layer controls. Bring Layers above the fold and let the phone menu scroll sideways.
-- The same editor opens a quiet full-window viewing surface for the client, with a single sharp movable boundary.
-- Reuse the host Arial text, 400/600 weights, charcoal toolbars and green selected control. Use only the artist's rendered work as imagery.
-- A thumbnail confirms the pin. Views change instantly. The divider follows input one pixel at a time. Show save feedback and an actionable import failure without changing the document.

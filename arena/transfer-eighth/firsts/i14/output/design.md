@@ -1,7 +1,0 @@
-# Counter decisions
-
-The original desk at /northbank/ (input/product) let me tab to the second Jamie Park, pick T-003, add “For Peña” and 取件 on a separate line, lend, return, undo and filter. Its saved object is in legacy.json. The original disabled T-001 and showed both loans when filtering M-007. Retain that physical-copy check, date controls, ID search and JSON shape.
-
-[Square POS cart](https://squareup.com/help/us/en/article/8238-build-your-customer-s-cart-in-the-square-retail-pos-app), official documented state, describes an item tap directly adding to a cart and retaining multi-selection until review. Each copy here gets one selectable row, with instant correction beside its tag. [Linear display options](https://linear.app/docs/display-options), official documented list state, keeps selected properties such as IDs with individual issues and totals with each group. Keep member and copy IDs visible across views, and compute filter counts from the same set of matched loans.
-
-At 320×480 I compared one row per tool with two bins per row. Both use the same M-007 and all four matches for “drill”. Touch-correct T-002 to T-004 with T-003 retained. The grid saved a row, but column-aligned tags and the room to show who has T-001 favor the list. Use the tool's physical tag for a consistent cross-check from search to review to return. Reuse the color of a yellow tool handle on the tags. See choice.png.

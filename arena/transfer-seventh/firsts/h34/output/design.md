@@ -1,5 +1,0 @@
-The documented [VS Code comparison](https://code.visualstudio.com/docs/sourcecontrol/staging-commits#review-changes-with-the-diff-editor) keeps simultaneous sources on wide screens and switches inline as width decreases. Here the two ledger lists sit abreast on desktop. On phones the active list shares a surface with the selected records. Only the documentation was inspected. Initial Vesper reference lookup was unavailable.
-
-The 320 × 480 trials use the same PAY-903 → INV-2403 selection and $170.07 entry. Joined makes the two balances immediate neighbors and retains clear navigation. Keep that, add separate scroll space so the next item is never covered, and use a single bank slip for both endpoints. In split.png, the first selection competes with the browse control.
-
-An exploratory fontTools metadata probe failed with ModuleNotFoundError. Use the original unmodified Ubuntu Sans variable font and license as supplied by the locally installed Ubuntu package. Inspect actual rendering in Chromium.
