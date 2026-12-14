@@ -129,18 +129,21 @@ function renderSetup(run){
 $('#run-select').innerHTML=reports.map((r,i)=>'<option value="'+i+'">'+esc(r.id+' · '+label(r))+'</option>').join('');
 $('#run-select').disabled=reports.length===0;
 $('#run-count').textContent=runs.filter(r=>r.summary).length+' rendered evaluations · '+reports.filter(r=>!r.summary).length+' unrendered attempts';
+const runArm=run=>run.arm==='fixture-baseline'?'no-skill':run.arm;
+function matchingRun(task,arm){return reports.findIndex(run=>run.task===task&&runArm(run)===arm)}
 function selectRun(index,show=true){
- const run=reports[index];if(!run)return;
+ const run=reports[index];if(!run){$('#run-select').selectedIndex=-1;render(null);return}
  $('#run-select').value=String(index);render(run);
  if(show){
-  const arm=run.arm==='fixture-baseline'?'no-skill':run.arm;
+  const arm=runArm(run);
   if([...$('#prepare-arm').options].some(o=>o.value===arm))$('#prepare-arm').value=arm;
   setTask(run.task);const url=new URL(location.href);url.searchParams.set('run',run.id);url.searchParams.set('task',run.task);url.searchParams.set('arm',$('#prepare-arm').value);url.searchParams.set('view','results');history.replaceState(null,'',url)}
  if(show)setView('results',false);
 }
 $('#run-select').onchange=e=>selectRun(Number(e.target.value));
 const params=new URLSearchParams(location.search);
-const initial=Math.max(0,reports.findIndex(r=>r.id===(params.get('run')||'queue-v08-no-skill-1')));
+const linkedRun=reports.find(r=>r.id===params.get('run'));
+const initial=linkedRun?reports.indexOf(linkedRun):params.has('task')||params.has('arm')?matchingRun(params.get('task')||'queue',params.get('arm')||'no-skill'):reports.findIndex(r=>r.id==='queue-v08-no-skill-1');
 if(reports.length)selectRun(initial,false);else render(null);
 if(batch){
  $('#batch-results').innerHTML='<div class="batch-heading"><h2>Queue repair · 4 Dec 2026</h2><a href="v08/results.json">All original attempts</a></div><table class="batch-table"><thead><tr><th>Skill</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th></tr></thead><tbody>'+batch.rows.map(row=>'<tr><th scope="row">'+esc(row.name)+'</th>'+row.trials.map(t=>'<td>'+(t.summary?'<a href="runs/'+esc(t.id)+'.json" data-run="'+esc(t.id)+'">'+t.summary.passed+'/'+t.summary.total+'</a>':'<a class="trial-status" href="v08/results.json" data-attempt="'+esc(t.id)+'">Unavailable</a>')+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="batch-note">Frozen skill inputs · 11 task checks per trial · queue-v1.4.5. <a href="v08/starting-point/">Starting app</a> · <a href="v08/protocol.md">Conditions and preserved earlier evaluations</a>. Current source versions are listed in Skills.</p>';
@@ -179,10 +182,14 @@ function prepareCommand(update=true){
  $('#prepare-command').textContent='node scripts/arena-run.mjs prepare --task '+task+' --arm '+arm+' --id '+id+' --cohort '+task+'-local';
  $('#evaluate-command').textContent=sixthTransfer(task)?'cat arena/transfer-sixth/judging/'+task.slice(6)+'/REVIEW.md':fifthTransfer(task)?'cat arena/transfer-fifth/judging/'+task+'/REVIEW.md':matureExtension(task)?'cat arena/mature-extension/judging/'+task+'/REVIEW.md':fourthTransfer(task)?'cat arena/transfer-fourth/judging/'+task+'/REVIEW.md':thirdTransfer(task)?'cat arena/transfer-third/judging/'+task+'/REVIEW.md':secondTransfer(task)?'cat arena/transfer-second/judging/'+task+'/REVIEW.md':transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
  $('#copy-status').textContent='';
- if(update){const url=new URL(location.href);url.searchParams.set('arm',arm);url.searchParams.set('task',task);history.replaceState(null,'',url)}
+ if(update){
+  const index=matchingRun(task,arm);selectRun(index,false);
+  const url=new URL(location.href);url.searchParams.set('arm',arm);url.searchParams.set('task',task);
+  if(index<0)url.searchParams.delete('run');else url.searchParams.set('run',reports[index].id);
+  history.replaceState(null,'',url);
+ }
 }
-const linkedRun=reports.find(r=>r.id===params.get('run'));
-const linkedArm=params.get('arm')||linkedRun?.arm;
+const linkedArm=linkedRun?runArm(linkedRun):params.get('arm');
 if([...$('#prepare-arm').options].some(o=>o.value===linkedArm))$('#prepare-arm').value=linkedArm;
 function setTask(task){
  if(!Object.hasOwn(prompts,task))return;
@@ -195,7 +202,7 @@ setTask(linkedRun?.task||params.get('task')||'queue');
 prepareCommand(false);
 $('#blind-task').onchange=$('#prepare-task').onchange=e=>{
  setTask(e.target.value);
- const url=new URL(location.href);url.searchParams.set('task',e.target.value);url.searchParams.delete('run');history.replaceState(null,'',url);
+ prepareCommand();
  if(e.target.id==='blind-task')newPair();
 };
 $('#copy-prepare').onclick=async()=>{try{await navigator.clipboard.writeText($('#prepare-command').textContent);$('#copy-status').textContent='Command copied.'}catch{$('#copy-status').textContent='Select the command above and copy it.'}};

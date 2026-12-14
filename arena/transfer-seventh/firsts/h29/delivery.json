@@ -1,0 +1,55 @@
+{
+  "startedAt": "2026-12-14T06:18:24Z",
+  "endedAt": "2026-12-14T06:33:10Z",
+  "observedWorkingSeconds": 886,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Original workflows before implementation",
+      "outcome": "passed",
+      "evidence": "output/starter.log",
+      "observed": "Opened the supplied sample, played and paused, sought R03, added, edited, deleted, undid, filtered, edited, downloaded 6 records and reloaded with 3 history entries."
+    },
+    {
+      "name": "CSS viewport and local runtime",
+      "outcome": "passed",
+      "evidence": "output/latest-layout.log",
+      "observed": "en-US Chromium at 1440x900, 390x640 and 320x480 CSS pixels with DPR 1. Both phones had touch enabled. No horizontal overflow, outside request or page error observed."
+    },
+    {
+      "name": "Desktop keyboard, session continuity and exports",
+      "outcome": "passed",
+      "evidence": "output/latest-keyboard.log",
+      "observed": "Restored the edited starter session and undid its last edit. Keyboard navigation, seek, full playback, precision adjustments, draft retention and Ctrl+Z passed. Saved JSON and CSV with one result visible. Opened actual portable.json in a fresh context, undid, edited, reloaded and undid again."
+    },
+    {
+      "name": "CSV quoting",
+      "outcome": "passed",
+      "evidence": "output/csv.log",
+      "observed": "All 5 fields of 6 rows in regions.csv matched portable.json including quotes, commas, newlines and Unicode."
+    },
+    {
+      "name": "Phone gestures and preview",
+      "outcome": "passed",
+      "evidence": "output/latest-touch.log",
+      "observed": "On both phones, touchStart, moves and touchEnd moved R03 while preserving 1300 ms, then changed both endpoints independently. Live list matched readout. Cancellation left session unchanged. Reload and undo worked. Preview stopped at 10994 ms on 390 and 11098 ms on 320. Add, edit, delete and undo passed."
+    },
+    {
+      "name": "Same-origin upgrade, mouse bounds, overlap and mobile transfer",
+      "outcome": "passed",
+      "evidence": "output/latest-edges.log",
+      "observed": "Opened original and upgraded entry on one origin. Undid legacy edit, rejected invalid forms and a crossed endpoint, moved to both recording limits, overlapped regions, saved a 1 ms region, restored deletion. Opened actual draft-transfer.json in a clean 320px context, edited and undid."
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "firstFailures": [
+    "First visual inspection of overlap showed partially obscured IDs (output/overlap-before.png). Adjusted placement and verified in output/portable-open.png. The row previously showed committed times during a drag. It now follows the live waveform readout and passed mid-gesture assertions."
+  ],
+  "unfinished": [],
+  "evidence": "output/README.md"
+}

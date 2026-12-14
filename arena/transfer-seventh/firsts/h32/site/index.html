@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#f5f6f4">
+ <title>Field Notes</title>
+ <link rel="icon" href="icon.svg">
+ <link rel="stylesheet" href="style.css">
+ <script defer src="app.js"></script>
+</head>
+<body>
+ <header>
+  <div class="wrap bar">
+   <h1><img src="icon.svg" width="32" height="32" alt=""> Field Notes</h1>
+   <div class="history">
+    <button id="undo" class="quiet" aria-label="Undo" aria-keyshortcuts="Control+z Meta+z" disabled><i data-icon="undo"></i><span>Undo</span></button>
+    <button id="redo" class="quiet" aria-label="Redo" aria-keyshortcuts="Control+Shift+z Meta+Shift+z" disabled><i data-icon="redo"></i></button>
+   </div>
+   <div class="files">
+    <button id="files" aria-controls="commands" aria-expanded="false">File<i data-icon="down"></i></button>
+    <div id="commands">
+     <button id="open"><i data-icon="folder"></i>Open session</button>
+     <button id="csv"><i data-icon="table"></i>Export CSV</button>
+     <button id="save" class="primary"><i data-icon="download"></i>Save session</button>
+    </div>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+   </div>
+  </div>
+ </header>
+ <main class="wrap">
+  <section aria-labelledby="session-title">
+   <div class="heading"><h2 id="session-title"></h2><span id="summary"></span></div>
+   <div id="deck">
+    <div class="display">
+     <div id="waveform" role="group" aria-label="Recording waveform">
+      <canvas id="peaks" aria-hidden="true"></canvas>
+      <div id="bands"></div>
+      <div id="selection" hidden></div>
+      <div id="playhead" aria-hidden="true"></div>
+      <div id="targets" role="group" aria-label="Adjust region" hidden>
+       <div id="trim-start" role="slider" tabindex="0" data-handle="start"><i data-icon="leftGrip"></i></div>
+       <div id="move" role="slider" tabindex="0" data-handle="move"><i data-icon="move"></i></div>
+       <div id="trim-end" role="slider" tabindex="0" data-handle="end"><i data-icon="rightGrip"></i></div>
+      </div>
+      <div id="markers"></div>
+     </div>
+     <div class="timeline">
+      <div id="ruler" aria-hidden="true"></div>
+      <input id="seek" type="range" aria-label="Seek recording" min="0" max="20000" value="0" step="1">
+     </div>
+    </div>
+    <div class="transport">
+     <div class="playback">
+      <button id="play" class="round" aria-label="Play recording" title="Play recording (Space)"><i data-icon="play"></i></button>
+      <div class="readout"><span id="time">0:00.000</span> <span class="length">/ <span id="duration">0:20</span></span></div>
+      <button id="audio-options" aria-label="Audio controls" aria-expanded="false" aria-controls="native" title="Audio controls"><i data-icon="audio"></i></button>
+     </div>
+     <div id="active">
+      <button id="detail" title="Edit region"><span id="active-id"></span><span id="active-name"></span><span id="active-time"></span><span class="sr">Edit region</span><i data-icon="edit"></i></button>
+      <button id="preview"><i data-icon="preview"></i><span>Preview</span></button>
+     </div>
+    </div>
+    <div id="native" hidden><audio id="recording" aria-label="Full recording" controls src="recording.wav" preload="auto"></audio></div>
+   </div>
+  </section>
+  <section aria-labelledby="region-heading">
+   <div class="tools">
+    <h2 id="region-heading">Regions <span id="count"></span></h2>
+    <label class="search"><i data-icon="search"></i><input id="find" aria-label="Find a region" type="search" placeholder="Find a region" autocomplete="off"></label>
+    <button id="add" class="primary"><i data-icon="add"></i><span>Add region</span></button>
+   </div>
+   <div id="ledger">
+    <div class="columns" aria-hidden="true"><span>ID</span><span>Region</span><span>Start (ms)</span><span>End (ms)</span><span>Duration</span><span>Note</span><span></span></div>
+    <div id="regions"></div>
+   </div>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+ </main>
+ <dialog id="editor" aria-labelledby="edit-title">
+  <form id="form" novalidate>
+   <div class="dialog-title"><h2 id="edit-title">Edit region</h2><button class="quiet" aria-label="Close and keep draft" title="Close and keep draft" id="close" type="button"><i data-icon="close"></i></button></div>
+   <label>Label<input id="label" required></label>
+   <div class="limits">
+    <label>Start (ms)<input id="start" type="number" min="0" max="19999" step="1" inputmode="numeric" required></label>
+    <label>End (ms)<input id="end" type="number" min="1" max="20000" step="1" inputmode="numeric" required></label>
+   </div>
+   <label>Note<textarea id="note" rows="3"></textarea></label>
+   <p role="alert" id="error"></p>
+   <div class="actions"><span id="draft-state"></span><button id="cancel" type="button">Cancel</button><button type="submit" class="primary">Save region</button></div>
+  </form>
+ </dialog>
+</body>
+</html>

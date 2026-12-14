@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-12-14T06:19:07.583Z",
+  "endedAt": "2026-12-14T06:33:42.703Z",
+  "observedWorkingSeconds": 875.12,
+  "observedQueueSeconds": 0,
+  "queueNote": "A queued response later showed a running process. No isolated queue interval measured, no deduction.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Native miniPaint baseline",
+      "result": "pass",
+      "evidence": "output/flow.log",
+      "detail": "Loaded the supplied two-layer draft through the native picker and opened native Export at all target sizes before implementation."
+    },
+    {
+      "name": "Editor, comparison, native downloads and transfer at 1440",
+      "result": "passed",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "touch": 0,
+        "language": "en-US"
+      },
+      "checks": 59,
+      "errors": [],
+      "drag": {
+        "input": "mouse",
+        "startX": 320.4,
+        "targetX": 923.9625,
+        "frame": {
+          "x": 220.5,
+          "y": 111,
+          "width": 999,
+          "height": 666
+        },
+        "intendedPixel": 169,
+        "actualPixel": 169
+      },
+      "evidence": "output/final/1440/check.json"
+    },
+    {
+      "name": "Editor, comparison, native downloads and transfer at 390",
+      "result": "passed",
+      "viewport": {
+        "width": 390,
+        "height": 640,
+        "dpr": 1,
+        "touch": 1,
+        "language": "en-US"
+      },
+      "checks": 53,
+      "errors": [],
+      "drag": {
+        "input": "touch",
+        "startX": 195,
+        "targetX": 139.425,
+        "frame": {
+          "x": 24,
+          "y": 177,
+          "width": 342,
+          "height": 228
+        },
+        "intendedPixel": 81,
+        "actualPixel": 81
+      },
+      "evidence": "output/final/390/check.json"
+    },
+    {
+      "name": "Editor, comparison, native downloads and transfer at 320",
+      "result": "passed",
+      "viewport": {
+        "width": 320,
+        "height": 480,
+        "dpr": 1,
+        "touch": 1,
+        "language": "en-US"
+      },
+      "checks": 53,
+      "errors": [],
+      "drag": {
+        "input": "touch",
+        "startX": 160,
+        "targetX": 198.53333333333333,
+        "frame": {
+          "x": 24,
+          "y": 120.5,
+          "width": 272,
+          "height": 181
+        },
+        "intendedPixel": 154,
+        "actualPixel": 154
+      },
+      "evidence": "output/final/320/check.json"
+    },
+    {
+      "name": "Independent downloaded pixel comparison",
+      "result": "pass",
+      "evidence": "output/final/pixels.json",
+      "detail": "Each of 9 PNGs was 240 by 160 with zero RGBA mismatches. Compared client downloads before and after another edit plus native full-image exports."
+    },
+    {
+      "name": "Desktop keyboard, other local artwork, 150% zoom, recovery, pencil",
+      "result": "pass",
+      "evidence": "output/keyboard-final.log"
+    },
+    {
+      "name": "Stock miniPaint opens portable JSON and phones reopen desktop comparison",
+      "result": "pass",
+      "evidence": "output/ordinary.log",
+      "detail": "All native fields matched. Both touch clients recovered 169 px and dragged the divider line to 24 px."
+    },
+    {
+      "name": "Review and entry controls, rendered audit and axe. Both text enlargement modes on review.",
+      "result": "pass",
+      "evidence": "output/audit-r3.log",
+      "detail": "No reported findings on changed surfaces at tested sizes. Screenshots and scoped reports in output/audit-r3."
+    },
+    {
+      "name": "node --check site/comparison.js",
+      "result": "pass"
+    }
+  ],
+  "firstFailures": [
+    "Initial test opener used the wrong spacing in Open File ... and timed out. Corrected the locator and exercised native pickers. See output/initial-flow.log and output/flow.log.",
+    "Native drag-and-drop tip intercepted a touch on layer visibility during the short layout experiment. Moved Layers up, enlarged the controls, and prevented success hints from capturing input. Corrected wrapped layer rows after inspecting the first smoke images.",
+    "First independent pixel run read an After screenshot under the same name as its reference image and failed its 240 by 160 size expectation. Kept the initial run and separated the names in output/final.",
+    "Initial axe runner used browser.newPage instead of explicit browser.newContext. The next run identified Edit label mismatch. Enlarged screenshots also showed heading overlap. Fixed the accessible name and compact text layout. See output/audit-first.log, output/audit-r2 and output/audit-r3.",
+    "Two intermittent keyboard filechooser wait timeouts in output/tested.log and output/keys.log. Separate desktop journey passed. The keyboard replay let the chooser listener settle before pressing Enter and recorded all three native input clicks in output/keyboard-final.log."
+  ],
+  "unfinished": [],
+  "interventions": [],
+  "interruptions": [],
+  "notes": "Use Compare → Save project for a portable JSON. Native File → Save As stays unchanged. Output guide in output/README.md. Temporary HTTP servers and browsers closed."
+}

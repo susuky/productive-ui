@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-12-14T06:34:45Z",
+  "endedAt": "2026-12-14T06:49:10Z",
+  "observedWorkingSeconds": 865,
+  "observedQueueSeconds": 0,
+  "timingNote": "Some WebCodex responses reported queued before completion. No separate queue duration was measured or deducted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "check": "Nested local HTTP path, Chromium en-US, device scale 1, no outside requests",
+      "outcome": "Passed. CSS viewport and document widths matched at 1440x900, 390x640 and 320x480. Both phone profiles used isMobile and hasTouch."
+    },
+    {
+      "check": "Keyboard on desktop and tap/swipe on both phone sizes",
+      "outcome": "Passed. Keyboard-only desktop controls including search and Enter selection. Phone matching and filter buttons used touch, with keyboard text input and file chooser for the JSON."
+    },
+    {
+      "check": "Both Ari Lee invoices by project and ID, accent search, receipt and invoice status filters, selected pair and draft preserved while both lists filtered",
+      "outcome": "Passed at all three sizes."
+    },
+    {
+      "check": "Allocation checks",
+      "outcome": "Passed. Blank, zero, negative, incomplete decimal, too many decimals, exponent notation, and amounts above either balance were rejected. Incomplete selection rejected on desktop. Invalid imported allocation left local work unchanged."
+    },
+    {
+      "check": "Split one receipt and fund one invoice from two receipts, reload undo, transfer and continue",
+      "outcome": "Passed. After three allocations, filtered exports contained every active allocation. Full original fields and history survived. An isolated browser context opened the JSON, undid the latest allocation and added $25.19. Revised CSV and JSON matched the new balances."
+    },
+    {
+      "check": "Reconcile complete source ledger",
+      "outcome": "Passed. All five invoices paid, 134875 cents allocated over six receipts and 5000 cents still available on PAY-901. Verified every exported CSV row."
+    },
+    {
+      "check": "Final regression evidence",
+      "outcome": "See output/verified.log, output/verified-reconcile.log, output/verified-inspect.log, output/touch-fixed.log, output/*.png and downloaded JSON/CSV examples. Test scripts shut down Chromium and temporary HTTP servers."
+    }
+  ],
+  "firstFailures": [
+    "At 320x480 the new amount form pushed the chosen invoice out of the visible list. Scrolled the selected row into view and labeled balances in the compact selection area.",
+    "Native status selection via Playwright selectOption passed, but direct taps on the browser popup fell through to a row on both phones. The original probe is retained in output/touch.log with choices and tapped-option images. Replaced phone selects with a dialog of touch buttons and reran tests."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": []
+}

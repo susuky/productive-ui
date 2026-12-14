@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-14T06:41:36Z",
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS Starter operated before product edits on 1440×900. Opened input/session.json, played and paused recording, sought R03 at 9.2 s, added and edited R06, deleted and restored it, downloaded all six while filtering. See output/original.cjs, original.log, starter.json and first/starter.png.",
+    "PASS Browser settings en-US, scale 1, observed 1440×900, 390×640, 320×480 CSS px. Served under /test/field/ on 127.0.0.1 with non-local requests blocked. Original WAV and peaks loaded locally. All test servers and browsers closed after tests.",
+    "PASS Compared two arrangements at 320×480 with R03 corrected to 9375 ms. Kept vertically separated handles so both edges stay on the selected range. See output/first/alternate-320.png and first/corrected-320.png.",
+    "PASS Selected R03, moved it with duration intact, dragged start and end, compared expected and actual milliseconds, all other records and one history addition per change. Used desktop mouse and CDP touchStart, touchMove ×8, touchEnd on both phones, also touchCancel. Verified canceled or inverted ranges leave session records and history unchanged, undo after reload, redo and rejected equal endpoints. See output/gesture2.log and output/cold-*, moved-*, resized-*, invalid-*.",
+    "PASS Started with original field-notes:v1 session and history. Used Tab, Shift+Tab, Enter, Ctrl+Z, redo, arrows, exact edits, draft reload, Escape, search, changing selection and browser Back. Checked focus on edited row. Previewed 9287–10443 ms, observed pause at 10.443 s, continued normal playback beyond the region and sought R02. See output/transfer1.log.",
+    "PASS Downloaded full editable JSON under bell filter. Imported the actual file into a clean 390×640 client, compared all persisted fields, undid an edit, continued pending R02 note and timing, downloaded again and imported in a clean 320×480 client. Tested undo, overlapping add, delete, undo delete and undo add. See output/transfer.json, continued.json, filtered.png and transfer.cjs.",
+    "PASS Parsed actual CSV with Python csv.DictReader and compared six records in order against downloaded JSON including quotes, embedded newlines, commas and Unicode. See output/regions.csv, check-csv.py, check-csv.log.",
+    "PASS Final bundled rendered audits and axe in changed main screen and invalid dialog, at all three sizes. Zero findings in rendered audit at normal and both 2× text modes and zero axe violations at normal sizing. See output/audit2.log and audit2-*.json."
+  ],
+  "firstFailures": [
+    "First screenshot server served the SVG logo with a generic MIME type and the R05 marker wrapped at 320 px. Added image/svg+xml to the test server and sized labels to their contents. First screenshots retained in output/first/.",
+    "Initial axe run required an explicit browser context. Replaced the test runner's browser.newPage with browser.newContext and context.newPage. See output/audit0.log.",
+    "First completed axe run flagged the detail button's accessible name. At 200% the play button shrank to 2 px on phones and audio options clipped at 390 px. Some markers overlapped or disappeared during overlap. Fixed the name and layout and repeated the affected tests. See output/audit1.log, audit2.log and gesture2.log."
+  ],
+  "unfinished": [],
+  "interventions": [],
+  "interruptions": [],
+  "endedAt": "2026-12-14T06:54:24Z",
+  "observedWorkingSeconds": 768
+}
