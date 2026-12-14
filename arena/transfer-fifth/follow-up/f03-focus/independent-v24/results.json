@@ -1,0 +1,1171 @@
+{
+  "version": 24,
+  "frozen": "2026-12-14T03:58:25.956960+00:00",
+  "verdict": "BLOCKED",
+  "sizes": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "blockers": [
+    {
+      "item": 10,
+      "reason": "桌面已觸發 dblclick，但以文字欄索引切分有換行的 SVG textContent，雙擊 Moss 後取代為 MoFernlow。",
+      "file": "events-candidate-1440-replacement.svg",
+      "expected": [
+        16,
+        20
+      ],
+      "actual": [
+        18,
+        22
+      ],
+      "selected": "ss G"
+    }
+  ],
+  "touch": {
+    "status": "雙觸未觸發 click/dblclick，拖曳選取通過",
+    "interval_ms": {
+      "390": 118.0,
+      "320": 105.1
+    },
+    "selected": [
+      18,
+      18
+    ],
+    "source": "events-{candidate,vendor}-*.jsonl"
+  },
+  "checks": [
+    {
+      "item": "1. 命名色票與跨環境使用",
+      "result": "通過",
+      "evidence": "Lichen 改名烏梅，三色增改、換序、刪色。匯出兩色 #297562、#26A9B7。同名匯入加 (2)，同瀏覽器重開保留名稱。全新瀏覽器匯入實際 JSON，套色 lake，再下載 pal-*-imported.svg。"
+    },
+    {
+      "item": "2. 色票與原生歷史",
+      "result": "通過",
+      "evidence": "建立、填色、改名、右移、改色、排序、填色、移除色、匯入、刪除共十次，整列 Undo 後逐次 Redo，位置 16.28→17.28、填色和色序隨各步返回。無修改保存歷史留在第 9 步。見 pal-*.jsonl。"
+    },
+    {
+      "item": "3. 多選、群組與文字顏色",
+      "result": "通過",
+      "evidence": "Multi-select 點群組子物件、路徑及 tspan 加減，排除群組和文字後上色不影響兩者。Shift 加滑鼠或觸控選齊 fin、fir、twin、verse，三行不同的明確及繼承填色同時變紅，Undo 復原原色、Redo 重做，描邊與字位保留。見 multi-*.jsonl、multi-*-multi-fill.svg。"
+    },
+    {
+      "item": "4. 原繪圖與屬性",
+      "result": "通過",
+      "evidence": "三尺寸實畫矩形與線，新增 Hazel、向左插 3、Undo/Redo 為 Hazel/Haze3l，開啟圖層工具，載入命名圖層及群組。32.59° 旋轉復原重做，沒有無效屬性。見 draw-*-drawn.svg、iso-num-*-num32.svg。"
+    },
+    {
+      "item": "5. 數值、透明度及圓角",
+      "result": "通過",
+      "evidence": "每尺寸 33 組原顯示單位及 6 組 mm 顯示單位。逐字、整段 insertText、空白頁 Ctrl+C 回編輯器 Ctrl+V，覆蓋 px/mm/cm/in/pt/pc/%、Tab、Enter、切換物件、Escape、按鈕與鍵盤。3.81% 圓角以寬 236 計得 8.9916；0.49 寬度向下保留草稿，98.4 不透明度向上保存 0.984，負座標連續增減。117 份下載與重開均符合原生兩位小數精度，100% 使用 SVG 預設值 1。見 numeric-readback.json。"
+    },
+    {
+      "item": "6. 焦點、ID、class 及工具列",
+      "result": "通過，記錄一次異常",
+      "evidence": "重複 lake 保留 fir，合法 fir247、color789、座標經 Tab/Enter 後其他物件可移動。Tab 到 Undo，Enter、Tab、Space 後焦點分別保留在 Undo、Redo，Escape 退出。手機滑動工具列歷史停在 7。首次 320 觸控重入 ID 後得到 fir247fir，改由 Shift+Tab 回 ID 後整段替換成功。保留 pos-320.jsonl 及 mobile-*.jsonl。"
+    },
+    {
+      "item": "7. Open、Save、Save As 與檔名",
+      "result": "通過",
+      "evidence": "空白 640×480、Hill 77 236×242、Moon 87 177×131 依序開啟及復原重做，下載建議依序為 untitled.svg、Pine-海灣.svg、Clover-46.svg。取消選檔保留 B 與其歷史，未報錯。見 desktopMenu-1440.jsonl、files-{390,320}.jsonl。"
+    },
+    {
+      "item": "8. 文字輸入、組字和選區歷史",
+      "result": "通過",
+      "evidence": "快速重複字、中段插刪、正逆向選區、剪貼、捨棄 redo 分支、注音取消後逆向 [10,12) 及直接續打、雨和花連續提交。Ctrl/Meta+Z、Y、Shift+Z，工具列與重入後續編，其他物件 Undo 保留游標。三行文字選區取消組字與提交後 Undo 回原排版。見 compose-*.jsonl、compose-*-composed.svg。"
+    },
+    {
+      "item": "9. 逐字 x/y、移位、復原與重開",
+      "result": "通過",
+      "evidence": "FAWN 原始 x=22 47 81 104、y=203 214 199 209，方向鍵與拖曳後矩陣位移 (17,-13)，屬性改 x=37.45 62.45 96.45 119.45。全新開啟後選中首字向下移，Undo/Redo 深度 1→2→1→2，另存位移 (17,-12)。見 last-*-continued.svg。"
+    },
+    {
+      "item": "10. 上游多行檔直接選字及續編",
+      "result": "阻擋",
+      "evidence": "上述桌面雙擊會改錯字，手機雙觸未啟動選字。單擊、正反拖曳、跨行反白、Home/End/方向鍵不新增歷史、Undo 復原三行均通過。實際修改沿用展為單行的流程，復原重建原 tspan。"
+    }
+  ],
+  "numeric_cases": 117,
+  "xml_rendered": 266,
+  "dpi": 96,
+  "svg_downloads": 262,
+  "palette_downloads": 3,
+  "fresh_contexts": 163,
+  "artifacts": [
+    "preliminary.md",
+    "review.md",
+    "rendered.json",
+    "numeric-readback.json",
+    "palette-readback.json"
+  ],
+  "downloads": [
+    {
+      "file": "base-320-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "base-320-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "base-320-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "base-390-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "base-390-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "base-390-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "compose-1440-composed.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "compose-320-composed.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "compose-390-composed.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "desktop-1440-blank.svg",
+      "suggested": "untitled.svg"
+    },
+    {
+      "file": "desktop-1440-redoA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "desktopMenu-1440-B.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "desktopMenu-1440-backA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "desktopMenu-1440-blank.svg",
+      "suggested": "untitled.svg"
+    },
+    {
+      "file": "desktopMenu-1440-cancelB.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "desktopMenu-1440-redoA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "desktopMenu-1440-redoB.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "direct.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "draw-1440-drawn.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "draw-320-drawn.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "draw-390-drawn.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "events-candidate-1440-replacement.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "events-candidate-320-replacement.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "events-candidate-390-replacement.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "files-1440-blank.svg",
+      "suggested": "untitled.svg"
+    },
+    {
+      "file": "files-1440-redoA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "files-320-B.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "files-320-backA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "files-320-blank.svg",
+      "suggested": "untitled.svg"
+    },
+    {
+      "file": "files-320-cancelB.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "files-320-redoA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "files-320-redoB.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "files-390-B.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "files-390-backA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "files-390-blank.svg",
+      "suggested": "untitled.svg"
+    },
+    {
+      "file": "files-390-cancelB.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "files-390-redoA.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "files-390-redoB.svg",
+      "suggested": "Clover-46.svg"
+    },
+    {
+      "file": "glyph-1440-fresh-more.svg",
+      "suggested": "glyph-1440-native.svg"
+    },
+    {
+      "file": "glyph-1440-native.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "glyph-320-fresh-more.svg",
+      "suggested": "glyph-320-native.svg"
+    },
+    {
+      "file": "glyph-320-native.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "glyph-390-fresh-more.svg",
+      "suggested": "glyph-390-native.svg"
+    },
+    {
+      "file": "glyph-390-native.svg",
+      "suggested": "upstream-round.svg"
+    },
+    {
+      "file": "iso-base-1440-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-1440-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-1440-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-1440-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-1440-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-1440-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-320-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-320-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-320-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-320-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-320-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-320-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-390-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-390-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-390-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-390-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-390-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-base-390-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num10.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num11.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num12.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num13.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num14.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num15.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num16.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num17.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num18.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num19.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num20.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num21.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num22.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num23.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num24.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num25.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num26.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num27.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num28.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num29.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num30.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num31.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num32.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num6.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num7.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num8.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-1440-num9.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num10.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num11.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num12.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num13.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num14.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num15.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num16.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num17.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num18.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num19.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num20.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num21.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num22.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num23.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num24.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num25.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num26.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num27.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num28.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num29.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num30.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num31.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num32.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num6.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num7.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num8.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-320-num9.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num10.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num11.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num12.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num13.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num14.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num15.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num16.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num17.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num18.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num19.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num20.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num21.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num22.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num23.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num24.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num25.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num26.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num27.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num28.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num29.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num30.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num31.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num32.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num6.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num7.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num8.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "iso-num-390-num9.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "last-1440-continued.svg",
+      "suggested": "pos-1440-positioned.svg"
+    },
+    {
+      "file": "last-320-continued.svg",
+      "suggested": "mobile-320-positioned.svg"
+    },
+    {
+      "file": "last-390-continued.svg",
+      "suggested": "mobile-390-positioned.svg"
+    },
+    {
+      "file": "mobile-320-labelled.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "mobile-320-positioned.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "mobile-390-labelled.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "mobile-390-positioned.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "multi-1440-multi-fill.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "multi-320-multi-fill.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "multi-390-multi-fill.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "num-1440-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "num-1440-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "num-320-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "num-320-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "num-390-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "num-390-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pal-1440-history.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pal-1440-imported.svg",
+      "suggested": "pal-1440-history.svg"
+    },
+    {
+      "file": "pal-320-history.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pal-320-imported.svg",
+      "suggested": "pal-320-history.svg"
+    },
+    {
+      "file": "pal-390-history.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pal-390-imported.svg",
+      "suggested": "pal-390-history.svg"
+    },
+    {
+      "file": "paste-base-1440-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-1440-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-1440-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-1440-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-1440-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-1440-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-320-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-320-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-320-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-320-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-320-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-320-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-390-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-390-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-390-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-390-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-390-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-base-390-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num10.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num6.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num7.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-1440-num8.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num10.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num6.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num7.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-320-num8.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num0.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num1.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num10.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num2.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num3.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num4.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num5.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num6.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num7.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "paste-num-390-num8.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pos-1440-labelled.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pos-1440-positioned.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pos-390-labelled.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "pos-390-positioned.svg",
+      "suggested": "Pine-海灣.svg"
+    },
+    {
+      "file": "quant-iso-num-1440-num32.svg",
+      "suggested": "iso-num-1440-num32.svg"
+    },
+    {
+      "file": "quant-iso-num-320-num32.svg",
+      "suggested": "iso-num-320-num32.svg"
+    },
+    {
+      "file": "quant-iso-num-390-num32.svg",
+      "suggested": "iso-num-390-num32.svg"
+    },
+    {
+      "file": "quant-pal-1440-imported.svg",
+      "suggested": "pal-1440-imported.svg"
+    },
+    {
+      "file": "quant-pal-320-imported.svg",
+      "suggested": "pal-320-imported.svg"
+    },
+    {
+      "file": "quant-pal-390-imported.svg",
+      "suggested": "pal-390-imported.svg"
+    },
+    {
+      "file": "reread-compose-1440-composed.svg",
+      "suggested": "compose-1440-composed.svg"
+    },
+    {
+      "file": "reread-compose-320-composed.svg",
+      "suggested": "compose-320-composed.svg"
+    },
+    {
+      "file": "reread-compose-390-composed.svg",
+      "suggested": "compose-390-composed.svg"
+    },
+    {
+      "file": "reread-desktopMenu-1440-redoB.svg",
+      "suggested": "desktopMenu-1440-redoB.svg"
+    },
+    {
+      "file": "reread-draw-1440-drawn.svg",
+      "suggested": "draw-1440-drawn.svg"
+    },
+    {
+      "file": "reread-draw-320-drawn.svg",
+      "suggested": "draw-320-drawn.svg"
+    },
+    {
+      "file": "reread-draw-390-drawn.svg",
+      "suggested": "draw-390-drawn.svg"
+    },
+    {
+      "file": "reread-files-320-redoB.svg",
+      "suggested": "files-320-redoB.svg"
+    },
+    {
+      "file": "reread-files-390-redoB.svg",
+      "suggested": "files-390-redoB.svg"
+    },
+    {
+      "file": "reread-mobile-320-labelled.svg",
+      "suggested": "mobile-320-labelled.svg"
+    },
+    {
+      "file": "reread-mobile-320-positioned.svg",
+      "suggested": "mobile-320-positioned.svg"
+    },
+    {
+      "file": "reread-mobile-390-labelled.svg",
+      "suggested": "mobile-390-labelled.svg"
+    },
+    {
+      "file": "reread-mobile-390-positioned.svg",
+      "suggested": "mobile-390-positioned.svg"
+    },
+    {
+      "file": "reread-multi-1440-multi-fill.svg",
+      "suggested": "multi-1440-multi-fill.svg"
+    },
+    {
+      "file": "reread-multi-320-multi-fill.svg",
+      "suggested": "multi-320-multi-fill.svg"
+    },
+    {
+      "file": "reread-multi-390-multi-fill.svg",
+      "suggested": "multi-390-multi-fill.svg"
+    },
+    {
+      "file": "reread-pos-1440-labelled.svg",
+      "suggested": "pos-1440-labelled.svg"
+    },
+    {
+      "file": "reread-pos-1440-positioned.svg",
+      "suggested": "pos-1440-positioned.svg"
+    },
+    {
+      "file": "reread-pos-390-labelled.svg",
+      "suggested": "pos-390-labelled.svg"
+    },
+    {
+      "file": "reread-pos-390-positioned.svg",
+      "suggested": "pos-390-positioned.svg"
+    },
+    {
+      "file": "upstream-round.svg",
+      "suggested": "untitled.svg"
+    },
+    {
+      "file": "pal-1440-swatches.json"
+    },
+    {
+      "file": "pal-390-swatches.json"
+    },
+    {
+      "file": "pal-320-swatches.json"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+const {run,screens,util,art,art2,path}=require('./util.cjs')
+run(async e=>{let {p,open,act,ss,menu,download,record,say,key,k,history,loc,settle,shape,focus,sel,field,drag,w,touch}=util(e)
+async function see(label){let a=await p.evaluate(()=>{let svg=document.getElementById('svgcontent'),c=window.svgEditor.svgCanvas;return {dims:[svg.getAttribute('width'),svg.getAttribute('height')],layers:[...svg.querySelectorAll('g.layer>title')].map(o=>o.textContent),objs:[...svg.querySelectorAll('rect,circle,text')].map(o=>o.id),name:[...document.querySelectorAll('[id]')].filter(e=>e.childElementCount===0&&e.innerText?.includes('.svg')&&e.offsetWidth>0).map(e=>[e.id,e.innerText]),undo:c.undoMgr.getUndoStackSize(),redo:c.undoMgr.getRedoStackSize(),focus:document.activeElement.id}});record(label,a);say(label,a);await ss(label)}
+await see('blank');await open(art,'fir');await see('A');await history('undo');await see('undoA');await download('blank','#tool_save');await history('redo');await see('redoA');await download('redoA');await open(art2,'mochi');await see('B');await download('B','#tool_save')
+await history('undo');await see('backA');await download('backA','#tool_save');await history('redo');await see('redoB');await download('redoB')
+let d=p.waitForEvent('filechooser');await menu('#tool_open');await (await d).setFiles([]);await settle();await see('cancelB');await download('cancelB','#tool_save')
+},{name:'files',sizes:screens})

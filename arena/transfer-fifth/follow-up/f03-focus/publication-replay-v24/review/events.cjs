@@ -1,0 +1,15 @@
+const {run,screens,util,orig}=require('./util.cjs')
+let mode=process.argv[2]||'candidate'
+run(async e=>{let {p,open,act,ss,edit,tx,loc,glyph,point,settle,say,touch,key,k,download,record}=util(e)
+await open("upstream-round.svg",'fir');if(await loc('#tool_open').isVisible())await act('#main_button')
+let events=[];p.on("console",m=>{if(m.text().startsWith("evt24:"))events.push(JSON.parse(m.text().slice(6)))})
+await p.evaluate(()=>{for(let t of "mousedown mouseup click dblclick touchstart touchend touchmove pointerdown pointerup pointercancel beforeinput input keydown keyup".split(' '))window.addEventListener(t,v=>{const a=document.getElementById("text"),q=v.changedTouches?.[0]||v;console.debug('evt24:'+JSON.stringify({t:v.type,ms:v.timeStamp,id:v.target.id,tag:v.target.tagName,x:q.clientX,y:q.clientY,pointer:v.pointerType,key:v.key,detail:v.detail,trusted:v.isTrusted,active:document.activeElement.id,selection:[a.selectionStart,a.selectionEnd,a.selectionDirection],inputType:v.inputType,data:v.data}))},{passive:true,capture:true})})
+await edit('pine3',1);let t=await tx('activate');let g=await glyph('pine2',2,.26)
+await p.waitForTimeout(540)
+if(touch){await point(g);await p.waitForTimeout(96);await point(g)}else await p.mouse.dblclick(g.x,g.y,{delay:28})
+await settle();let a=await tx("selection",'verse',{g});await ss('choice')
+await k.insertText('Fern');let b=await tx('replaced');await ss('after')
+await key('Control+z');let u=await tx('undo');await ss('undo');await key('Control+y');let r=await tx('redo')
+record('events',{events});say([t.field,a.a,a.b,a.field.slice(a.a,a.b),b.field,u.sub.length,r.field]);say(events.filter(v=>['pointerdown','touchstart','touchend','click','dblclick'].includes(v.t)).map(v=>[v.t,Math.round(v.ms),v.id,v.detail]))
+if(mode==='candidate'){let name=await download('replacement');say('file',name)}
+},{name:'events-'+mode,sizes:screens,base:mode==='vendor'?orig:undefined})
