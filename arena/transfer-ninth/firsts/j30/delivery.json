@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-14T19:52:51.229Z",
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before implementation, drew boxes and exercised undo, redo, the native export panel, basic characters and hash wrapping on all three viewports. Pasted the supplied API and copied the formatted result on desktop. Initial immediate touch undo checks failed. Waiting for drag completion before tapping worked. Baseline logs, failure images and before-*.png retained.",
+    "Built from output/asciiflow-upstream with node output/asciiflow-build.mjs using supplied local dependencies and font files. Site served under /diagram/ on loopback with outside requests blocked. Playwright 1.65.2, Node v24.15.0, Chromium 159.0.8154.6 headless --disable-gpu, scale 1, en-US, service workers blocked. Measured CSS sizes and scroll areas 1440x900, 390x640, 320x480. Used mobile touch emulation on both phones.",
+    "output/check-4.log passed all sizes. Started empty, drew and undid/redid, opened previews with keyboard or touch, downloaded and reopened actual SVG files, changed extended to basic + hash, compared SVG rows with text preview and clipboard, closed and edited again, reloaded. Checked SVG namespaces, embedded font loading without external requests, selection ranges, preserved spaces, bounds, and XML-sensitive text. Desktop double-click selected API.",
+    "output/edges-2.log passed all sizes. Checked long and wide diagrams in dark mode, touch pans or wheel at actual size and returning to fit. Exercised all 12 wrapper options on desktop against native text, arrow keys, keyboard download, uncommitted text, and named download System & API.svg. Exercised semicolon, backticks, indent and apostrophe on phones.",
+    "output/share-1.log passed all sizes. Opened a native share link, downloaded triple-quoted SVG from the shared drawing and returned to the editable local drawing for undo/redo.",
+    "output/select-1.log and select-2.log retained. Live undo/redo refreshed the preview. Desktop double-click selected API in the live preview and downloaded document. Mobile-emulated long press and double tap returned an empty selection in both. Long pressing native preformatted text also returned an empty selection in this headless browser. DOM selection ranges succeeded on the downloaded SVG at both phone sizes. Physical phone selection was not verified.",
+    "Initial whitespace rendering failed visual inspection despite matching text. Moved white-space: pre and xml:space to each text row, verified all glyph counts and viewed corrected screenshots. Original failures in output/failed-whitespace. Isolated competing clipboard checks by testing viewports sequentially. Fixed a URL-escaped download filename. Prior attempts retained in output/check-*.log and output/edges-1.log.",
+    "Browsers and loopback servers were closed after each run. No timed-out checks. Initial absolute working directory rejected by runner. Used project-relative path. One read hit the runner process limit and succeeded on retry. No observed queue interval."
+  ],
+  "interventions": [],
+  "notes": "Existing terminal export panel with live text and SVG previews, fit/100% viewing and download. SVG uses one selectable text element per row, the current canvas colors, embedded Source Code Pro Regular and its license. Existing clipboard and text actions retained. No added animation. Screenshots self-reviewed with no independent reviewer. Editable source, build recipe, tests, downloads, screenshots and failure logs are in output/.",
+  "endedAt": "2026-12-14T20:07:39.332Z",
+  "observedWorkingSeconds": 888.103
+}
