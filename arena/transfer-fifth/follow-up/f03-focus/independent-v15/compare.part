@@ -1,0 +1,7 @@
+cases.compare=async({start,same,check,events})=>{
+ for(const [i,[val,finish,how,what]] of [['-4','Enter','type'],['-4','Enter','paste'],['-0.3cm','Enter','type'],['0.5px','ArrowDown','type'],['0.5px','#rect_width #downButton button','type'],['0.5','ArrowDown','type'],['1.5px','ArrowDown','type'],['181','Enter','type','angle'],['-181','Tab','type','angle'],['108','Enter','type','opacity'],['-7','Tab','type','opacity']].entries()){
+ const t=await start();await t.open();await t.shape('brick');const field=what||'rect_width',tag='cmp-'+i,bef=await t.snap(tag+'-before');const draft=await t.edit(field,val,finish,how);const v=await t.snap(tag,true);const row={val,finish,how,field,draft,raw:await t.L('#'+field+' input').inputValue(),attr:v.ob.brick?.a,history:v.undo,opacity:v.ob.brick?.visible[2]}
+ if(!what&&[0,1,2,3,4].includes(i)){const {f}=await t.save(tag);const x=await t.native(tag);const r=await start();await r.open(f,'sloop');const z=await r.snap(tag+'-reopened',true);row.serial=[v,x,z].map(a=>a.ob.brick?.a.width);await r.p.context().close()}
+ events.push({row});check('constraint '+i,what==='opacity'?Number(row.opacity)>=0&&Number(row.opacity)<=1:what==='angle'?!row.attr?.transform||!row.attr.transform.includes('181'):Number(row.attr?.width)>=0,row);await t.p.context().close()
+ }
+}

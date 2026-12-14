@@ -1,0 +1,633 @@
+{
+  "kind": "agent-evaluation",
+  "id": "sixth-g15",
+  "task": "sixth-graph-notes",
+  "studyTask": "graph-notes",
+  "entry": "index.html",
+  "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+  "candidate": "docs/arena/candidates/sixth-g15",
+  "status": "completed",
+  "cohort": "skill-transfer-sixth-2026-12-13",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+  "arm": "productive-ui",
+  "armName": "Productive UI · candidate",
+  "condition": "candidate",
+  "skillRevision": "candidate-pui-v6",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 872.218,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "g15",
+    "startedAt": "2026-12-13T21:35:29.196Z",
+    "endedAt": "2026-12-13T21:50:01.414Z",
+    "elapsedSeconds": 872.218,
+    "workingSeconds": 872.218,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/g15/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+  "generatedAt": "2026-12-13T21:50:01.414Z",
+  "published": true,
+  "environment": {
+    "node": "v24.15.0",
+    "pw": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation · isMobile + hasTouch",
+    "deviceScaleFactor": 1,
+    "locale": "en-US",
+    "serviceWorkers": "block",
+    "runtime": "同源 localhost 供檔，站外全部攔截。觸控手勢以瀏覽器原生 touchStart / touchMove / touchEnd 送出。未改產品狀態或 viewport。"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-sixth/protocol.json",
+    "states": [
+      "original Graphviz example",
+      "same private seven-node graph",
+      "same east selection and note",
+      "same neato rendering",
+      "first received east review"
+    ],
+    "review": "arena/transfer-sixth/reviews/graph-notes/group-2"
+  },
+  "checks": [
+    {
+      "key": "G01",
+      "name": "G01",
+      "status": "passed",
+      "detail": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+      "evidence": [
+        "host-key/Y28/readback.json",
+        "host-key/Y28/before.png",
+        "host-key/Y28/edit.png",
+        "host-key/Y28/undo.png",
+        "host-key/Y28/redo.png",
+        "host-key/Y28/find.png",
+        "host-key/Y28/keyboard-mode.png",
+        "host-key/Y28/vim-edit.png",
+        "host-key/Y28/vim-undo.png"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G02",
+      "name": "G02",
+      "status": "passed",
+      "detail": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+      "evidence": [
+        "core/Y28-1440/01-example.png",
+        "core/Y28-1440/02-dot-graphviz.svg",
+        "core/Y28-1440/readback.json",
+        "core/Y28-390/01-example.png",
+        "core/Y28-390/02-dot-graphviz.svg",
+        "core/Y28-390/readback.json",
+        "core/Y28-320/01-example.png",
+        "core/Y28-320/02-dot-graphviz.svg",
+        "core/Y28-320/readback.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G03",
+      "name": "G03",
+      "status": "passed",
+      "detail": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+      "evidence": [
+        "core/Y28-1440/03-east.png",
+        "core/Y28-1440/trace.json",
+        "core/Y28-390/03-east.png",
+        "core/Y28-390/trace.json",
+        "core/Y28-320/03-east.png",
+        "core/Y28-320/trace.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G04",
+      "name": "G04",
+      "status": "passed",
+      "detail": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖中附 ID、黃點和對應 DOT 亮行，Choose node 可改選。",
+      "evidence": [
+        "core/Y28-1440/04-east-back.png",
+        "core/Y28-1440/04-west-back.png",
+        "core/Y28-1440/04-reselected.png",
+        "core/Y28-390/04-east-back.png",
+        "core/Y28-390/04-west-back.png",
+        "core/Y28-390/04-reselected.png",
+        "core/Y28-320/04-east-back.png",
+        "core/Y28-320/04-west-back.png",
+        "core/Y28-320/04-reselected.png",
+        "navigation/Y28-320/via-list.png"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G05",
+      "name": "G05",
+      "status": "passed",
+      "detail": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+      "evidence": [
+        "core/Y28-1440/05-dot-added.png",
+        "core/Y28-1440/05-dot-rerender.png",
+        "core/Y28-1440/05-dot-undo.png",
+        "core/Y28-1440/05-dot-restored.png",
+        "core/Y28-1440/07-saved-graphviz-review.json",
+        "core/Y28-390/05-dot-added.png",
+        "core/Y28-390/05-dot-rerender.png",
+        "core/Y28-390/05-dot-undo.png",
+        "core/Y28-390/05-dot-restored.png",
+        "core/Y28-390/07-saved-graphviz-review.json",
+        "core/Y28-320/05-dot-added.png",
+        "core/Y28-320/05-dot-rerender.png",
+        "core/Y28-320/05-dot-undo.png",
+        "core/Y28-320/05-dot-restored.png",
+        "core/Y28-320/07-saved-graphviz-review.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G06",
+      "name": "G06",
+      "status": "passed",
+      "detail": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+      "evidence": [
+        "core/Y28-1440/06-pan.png",
+        "core/Y28-1440/06-back.png",
+        "core/Y28-1440/06-raw.png",
+        "core/Y28-1440/06-return.png",
+        "core/Y28-1440/10-json-graphviz.json",
+        "core/Y28-1440/trace.json",
+        "core/Y28-390/06-pan.png",
+        "core/Y28-390/06-back.png",
+        "core/Y28-390/06-raw.png",
+        "core/Y28-390/06-return.png",
+        "core/Y28-390/10-json-graphviz.json",
+        "core/Y28-390/trace.json",
+        "core/Y28-320/06-pan.png",
+        "core/Y28-320/06-back.png",
+        "core/Y28-320/06-raw.png",
+        "core/Y28-320/06-return.png",
+        "core/Y28-320/10-json-graphviz.json",
+        "core/Y28-320/trace.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G07",
+      "name": "G07",
+      "status": "passed",
+      "detail": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+      "evidence": [
+        "core/Y28-1440/07-saved-graphviz-review.json",
+        "core/Y28-1440/07-local-reopen.png",
+        "core/Y28-1440/07-reopened-graphviz-review.json",
+        "core/Y28-390/07-saved-graphviz-review.json",
+        "core/Y28-390/07-local-reopen.png",
+        "core/Y28-390/07-reopened-graphviz-review.json",
+        "core/Y28-320/07-saved-graphviz-review.json",
+        "core/Y28-320/07-local-reopen.png",
+        "core/Y28-320/07-reopened-graphviz-review.json",
+        "extras/Y28/local-file-graphviz-review.json",
+        "extras/Y28/readback.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G08",
+      "name": "G08",
+      "status": "passed",
+      "detail": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 以 DOT ID 為鍵。另用跨尺寸完整連結接收並續編。",
+      "evidence": [
+        "core/Y28-1440/08-file-receiver.png",
+        "core/Y28-1440/08-received-graphviz-review.json",
+        "core/Y28-1440/11-url-opened.png",
+        "core/Y28-1440/11-url-received-graphviz-review.json",
+        "core/Y28-1440/readback.json",
+        "core/Y28-390/08-file-receiver.png",
+        "core/Y28-390/08-received-graphviz-review.json",
+        "core/Y28-390/11-url-opened.png",
+        "core/Y28-390/11-url-received-graphviz-review.json",
+        "core/Y28-390/readback.json",
+        "core/Y28-320/08-file-receiver.png",
+        "core/Y28-320/08-received-graphviz-review.json",
+        "core/Y28-320/11-url-opened.png",
+        "core/Y28-320/11-url-received-graphviz-review.json",
+        "core/Y28-320/readback.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G09",
+      "name": "G09",
+      "status": "passed",
+      "detail": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+      "evidence": [
+        "core/Y28-1440/09-edited.png",
+        "core/Y28-1440/09-west.png",
+        "core/Y28-1440/09-east-back.png",
+        "core/Y28-1440/09-reopened.png",
+        "core/Y28-1440/09-final-graphviz-review.json",
+        "core/Y28-1440/11-url-final-graphviz-review.json",
+        "core/Y28-390/09-edited.png",
+        "core/Y28-390/09-west.png",
+        "core/Y28-390/09-east-back.png",
+        "core/Y28-390/09-reopened.png",
+        "core/Y28-390/09-final-graphviz-review.json",
+        "core/Y28-390/11-url-final-graphviz-review.json",
+        "core/Y28-320/09-edited.png",
+        "core/Y28-320/09-west.png",
+        "core/Y28-320/09-east-back.png",
+        "core/Y28-320/09-reopened.png",
+        "core/Y28-320/09-final-graphviz-review.json",
+        "core/Y28-320/11-url-final-graphviz-review.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G10",
+      "name": "G10",
+      "status": "passed",
+      "detail": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+      "evidence": [
+        "core/Y28-1440/10-svg-graphviz.svg",
+        "core/Y28-1440/10-png-graphviz.png",
+        "core/Y28-1440/10-json-graphviz.json",
+        "core/Y28-1440/10-xdot-graphviz.xdot",
+        "core/Y28-1440/10-plain-graphviz.plain",
+        "core/Y28-1440/10-ps-graphviz.ps",
+        "core/Y28-1440/readback.json",
+        "core/Y28-390/10-svg-graphviz.svg",
+        "core/Y28-390/10-png-graphviz.png",
+        "core/Y28-390/10-json-graphviz.json",
+        "core/Y28-390/10-xdot-graphviz.xdot",
+        "core/Y28-390/10-plain-graphviz.plain",
+        "core/Y28-390/10-ps-graphviz.ps",
+        "core/Y28-390/readback.json",
+        "core/Y28-320/10-svg-graphviz.svg",
+        "core/Y28-320/10-png-graphviz.png",
+        "core/Y28-320/10-json-graphviz.json",
+        "core/Y28-320/10-xdot-graphviz.xdot",
+        "core/Y28-320/10-plain-graphviz.plain",
+        "core/Y28-320/10-ps-graphviz.ps",
+        "core/Y28-320/readback.json",
+        "Y28-outputs.png"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    },
+    {
+      "key": "G11",
+      "name": "G11",
+      "status": "passed",
+      "detail": "Share → Share review → Review link。原宿主點擊路徑先清除片段及舊查詢，把 engine、原生壓縮的編輯器全文及額外 review 寫回 #shareurl，再打開對話框。接收時走原宿主解壓和渲染入口。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+      "evidence": [
+        "first/Y28/judgment.json",
+        "first/Y28/evidence.json",
+        "first/Y28/lines.json",
+        "first/Y28/source.json",
+        "first/Y28/before.png",
+        "first/Y28/share.png",
+        "first/Y28/received.png"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+      "originalJudgment": {
+        "status": "pass",
+        "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。另開 original/index.html 的原 Share，攔到一次 AllOrigins / is.gd，原版回退壓縮網址可在新 context 重開，複製 Ace 全文與原始 DOT 相同。",
+        "evidence": [
+          "core/Y28-1440/share-url.txt",
+          "core/Y28-1440/11-copy.png",
+          "core/Y28-1440/11-url-received-graphviz-review.json",
+          "core/Y28-1440/readback.json",
+          "core/Y28-390/share-url.txt",
+          "core/Y28-390/11-copy.png",
+          "core/Y28-390/11-url-received-graphviz-review.json",
+          "core/Y28-390/readback.json",
+          "core/Y28-320/share-url.txt",
+          "core/Y28-320/11-copy.png",
+          "core/Y28-320/11-url-received-graphviz-review.json",
+          "core/Y28-320/readback.json",
+          "adjacent/Y28/archived-share.json",
+          "adjacent/Y28/readback.json",
+          "extras/Y28/legacy-graphviz-review.json",
+          "adjacent/Y28/original-02-fallback.png",
+          "adjacent/Y28/original-03-opened.png",
+          "adjacent/Y28/original-link-graphviz.svg"
+        ],
+        "source": "reviews/graph-notes/group-2/results.json"
+      },
+      "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    {
+      "key": "G12",
+      "name": "G12",
+      "status": "passed",
+      "detail": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 14 次到 west，Enter 選取，Tab 13 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+      "evidence": [
+        "core/Y28-1440/12-target.png",
+        "core/Y28-1440/12-after-added.png",
+        "core/Y28-1440/12-after-restored.png",
+        "core/Y28-1440/12-final-graphviz-review.json",
+        "core/Y28-1440/trace.json",
+        "core/Y28-390/12-target.png",
+        "core/Y28-390/12-after-added.png",
+        "core/Y28-390/12-after-restored.png",
+        "core/Y28-390/12-final-graphviz-review.json",
+        "core/Y28-390/trace.json",
+        "core/Y28-320/12-target.png",
+        "core/Y28-320/12-after-added.png",
+        "core/Y28-320/12-after-restored.png",
+        "core/Y28-320/12-final-graphviz-review.json",
+        "core/Y28-320/trace.json",
+        "adjacent/Y28/keyboard.json",
+        "adjacent/Y28/kbd-02-focused-west.png",
+        "adjacent/Y28/kbd-graphviz-review.json"
+      ],
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    },
+    {
+      "name": "GraphvizOnline core",
+      "spdx": "BSD-3-Clause",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g15/site/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Y28",
+    "firstFailures": [
+      {
+        "kind": "driver",
+        "phase": "visual desktop",
+        "observation": "Split 選擇器同時命中 html 與 button。",
+        "evidence": [
+          "matched.log",
+          "matched/Y28-1440/blocked.png"
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "kind": "driver",
+        "observation": "限制為 button[data-view]，自起點重做五階段。",
+        "evidence": [
+          "matched-retry/Y28-1440/trace.json"
+        ]
+      }
+    ],
+    "browserErrors": [
+      {
+        "context": "archived original",
+        "message": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+      }
+    ],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": [
+        "core/Y28-1440/readback.json",
+        "core/Y28-390/readback.json",
+        "core/Y28-320/readback.json"
+      ]
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/review.md",
+    "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-sixth/g15-1440x900-initial.webp",
+    "mobile": "images/transfer-sixth/g15-390x640-initial.webp",
+    "short": "images/transfer-sixth/g15-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-sixth/g15-1440x900-active.webp",
+    "mobile": "images/transfer-sixth/g15-390x640-active.webp",
+    "short": "images/transfer-sixth/g15-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T00:07:54.929223+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/visual.json",
+      "alias": "Y28",
+      "visualOrder": [
+        [
+          "Y28"
+        ],
+        [
+          "Y14"
+        ],
+        [
+          "Y34"
+        ],
+        [
+          "Y22"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Y28"
+        ],
+        [
+          "Y34"
+        ],
+        [
+          "Y14"
+        ],
+        [
+          "Y22"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Y28"
+        ],
+        [
+          "Y14"
+        ],
+        [
+          "Y34"
+        ],
+        [
+          "Y22"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "LICENSE-Productive-UI.txt",
+    "README.md",
+    "graph-review.js",
+    "index.html",
+    "main.js",
+    "original/LICENSE",
+    "original/README.md",
+    "original/index.html",
+    "original/main.js",
+    "original/style.css",
+    "original/third-party/ace-builds-1.4.1-LICENSE",
+    "original/third-party/expat-2.7.1-COPYING",
+    "original/third-party/graphviz-13.1.2-LICENSE",
+    "original/third-party/hammerjs-2.0.8-LICENSE.md",
+    "original/third-party/lz-string-1.5.0-LICENSE",
+    "original/third-party/svg-pan-zoom-3.6.1-LICENSE",
+    "original/third-party/viz-3.17.0-LICENSE",
+    "style.css",
+    "third-party/ace-builds-1.4.1-LICENSE",
+    "third-party/expat-2.7.1-COPYING",
+    "third-party/graphviz-13.1.2-LICENSE",
+    "third-party/hammerjs-2.0.8-LICENSE.md",
+    "third-party/lz-string-1.5.0-LICENSE",
+    "third-party/svg-pan-zoom-3.6.1-LICENSE",
+    "third-party/viz-3.17.0-LICENSE"
+  ],
+  "source": "candidates/sixth-g15/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g15/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt",
+      "LICENSE",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g15/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": {
+      "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+      "rewrittenReferences": [
+        {
+          "page": "index.html",
+          "from": "ace/ace.js",
+          "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+        },
+        {
+          "page": "index.html",
+          "from": "lz-string.min.js",
+          "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+        },
+        {
+          "page": "index.html",
+          "from": "viz-global.js",
+          "to": "../../shared/graphviz-ecaf161/viz-global.js"
+        },
+        {
+          "page": "index.html",
+          "from": "svg-pan-zoom.min.js",
+          "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+        },
+        {
+          "page": "index.html",
+          "from": "hammer.min.js",
+          "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+        },
+        {
+          "page": "original/index.html",
+          "from": "ace/ace.js",
+          "to": "../../../shared/graphviz-ecaf161/ace/ace.js"
+        },
+        {
+          "page": "original/index.html",
+          "from": "lz-string.min.js",
+          "to": "../../../shared/graphviz-ecaf161/lz-string.min.js"
+        },
+        {
+          "page": "original/index.html",
+          "from": "viz-global.js",
+          "to": "../../../shared/graphviz-ecaf161/viz-global.js"
+        },
+        {
+          "page": "original/index.html",
+          "from": "svg-pan-zoom.min.js",
+          "to": "../../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+        },
+        {
+          "page": "original/index.html",
+          "from": "hammer.min.js",
+          "to": "../../../shared/graphviz-ecaf161/hammer.min.js"
+        }
+      ],
+      "removedLiveCopies": 768,
+      "removedLiveBytes": 18940704,
+      "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+    }
+  },
+  "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g15/site",
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+}

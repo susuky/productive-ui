@@ -1,0 +1,26 @@
+cases.documents=async({start,same,check})=>{
+ const {open,snap,first,save,native,undo,redo,shape,key}=await start()
+ const info=v=>[v.dim,v.layers,Object.keys(v.ob).filter(n=>!n.startsWith('_')).sort()],doc=async(n,v,expected,as)=>{same(n+' canvas',info(v),info(expected));const {f,orig}=await save(n,as),xml=await native(n);same(n+' filename',orig,expected.file||'drawing.svg');if(xml)same(n+' download',info(xml),info(expected));return f}
+ await open();const A=await snap('A',true);await doc('blank',await undo('blank',true),first,false);await doc('redoA',await redo('redoA'),A,true)
+ await open('Loft.svg','gate');const B=await snap('B',true);await doc('undoB',await undo('undoB'),A,false);const b=await doc('redoB',await redo('redoB'),B,true);await open(null);const c=await snap('cancel',true);same('cancel',[info(c),c.undo,c.redo,c.file],[info(B),B.undo,B.redo,B.file])
+ const r=await start();await r.open(b,'gate');await r.shape('gate');await r.key('ArrowLeft');const after=await r.snap('continue',true);same('continue x',after.ob.gate.a.x,'16');await r.save('continued',false);same('new context x',(await r.native('continued')).ob.gate.a.x,'16')
+}
+cases.mixed=async({start,width,same,check})=>{
+ const t=await start(),{open,a,shape,snap,save,native,undo,redo,sel,toggle,make,color,exp,imp}=t
+ await open();await shape('r2');const orig=await sel('original',['rime']);await make();const {f,obj}=await exp('jade');check('JSON name and colors',JSON.stringify(obj).includes('Jade '+width)&&sw.slice(0,3).every(x=>JSON.stringify(obj).includes(x)),obj)
+ const paintEq=(tag,v,k,col)=>{same(tag+' '+k,paint(v,k),typeof col==='string'?Array(3).fill(rgb(col)):col);same(tag+' layout',layout(v,'rime'),layout(orig,'rime'))}
+ await color(sw[0]);const one=await snap('single-fill',true);paintEq('single fill',one,'fill',sw[0]);paintEq('undo fill',await undo('undo-fill',true),'fill',paint(orig,'fill'));paintEq('redo fill',await redo('redo-fill'),'fill',sw[0])
+ if(!(await w.selection(t.p)).includes('rime'))await shape('r2')
+ await color(sw[1],true);paintEq('single stroke',await snap('single-stroke',true),'stroke',sw[1]);paintEq('undo stroke',await undo('undo-stroke'),'stroke',paint(orig,'stroke'));paintEq('redo stroke',await redo('redo-stroke'),'stroke',sw[1])
+ await shape('brick');await a('#palette-multi')
+ for(const [target,expected] of [['mast',['brick','crew']],['sloop',['brick','crew','sloop']],['r3',['brick','crew','sloop','rime']],['buoy',['brick','sloop','rime']],['r1',['brick','sloop']],['sloop',['brick']]]){await shape(target);await sel('multi-'+target,expected)}
+ await color(sw[2]);const excluded=await snap('excluded',true);same('exclude group/path',bulk(excluded,'fill'),bulk(orig,'fill'));paintEq('exclude text',excluded,'fill',sw[0]);same('include rect',excluded.ob.brick.fill,rgb(sw[2]))
+ for(const id of ['sloop','mast','r2'])await shape(id)
+ await sel('multi-all',['brick','crew','sloop','rime']);await color(sw[2]);const multi=await snap('multi-fill',true);paintEq('multi fill',multi,'fill',sw[2]);same('group and path',bulk(multi,'fill'),Array(3).fill(rgb(sw[2])));const removed=await undo('multi-undo');paintEq('multi undo',removed,'fill',sw[0]);same('multi undo group path',bulk(removed,'fill'),bulk(orig,'fill'));paintEq('multi redo',await redo('multi-redo'),'fill',sw[2])
+ if(await t.L('#palette-multi').getAttribute('aria-pressed')==='true')await a('#palette-multi')
+ await shape('brick');for(const [id,items] of [['buoy',['brick','crew']],['r1',['brick','crew','rime']],['sloop',['brick','crew','rime','sloop']],['mast',['brick','rime','sloop']],['r3',['brick','sloop']],['sloop',['brick']]]){await shape(id,true);await sel('shift-'+id,items)}
+ await color(sw[0],true);const skip=await snap('shift-exclude',true);paintEq('shift exclude',skip,'stroke',sw[1]);same('shift exclude group path',bulk(skip,'stroke'),bulk(orig,'stroke'));for(const id of ['r2','sloop','mast'])await shape(id,true);await sel('shift-all',['brick','rime','crew','sloop']);await color(sw[0],true);const end=await snap('shift-stroke',true);paintEq('shift stroke',end,'stroke',sw[0]);same('shift stroke group path',bulk(end,'stroke'),Array(3).fill(rgb(sw[0])));paintEq('shift undo',await undo('shift-undo'),'stroke',sw[1]);paintEq('shift redo',await redo('shift-redo'),'stroke',sw[0])
+ const first=await save('harbour-color'),v=await native('harbour-color');paintEq('XML fill',v,'fill',sw[2]);paintEq('XML stroke',v,'stroke',sw[0])
+ const x=await start();await x.open(first.f,'brick');const r=await x.snap('reopened',true);paintEq('reopen',r,'fill',sw[2]);paintEq('reopen',r,'stroke',sw[0]);await x.imp(f);const i=await x.snap('import',true);same('colors imported',i.colors,sw.slice(0,3));await x.shape('r1');await x.color(sw[1]);await x.save('repainted');const vx=await x.native('repainted');paintEq('repainted',vx,'fill',sw[1]);paintEq('repainted',vx,'stroke',sw[0]);await x.imp(f);const dup=await x.snap('conflict',true);check('duplicate name import',dup.names.length===3&&new Set(dup.names).size===3,dup.names);await x.toggle(false);await x.shape('r2');await x.key('ArrowRight');const last=await x.snap('after-move',true);check('continued editing',near(last.ob.rime.points[0][0],13),last.ob.rime.points[0])
+}
+

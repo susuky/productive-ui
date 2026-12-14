@@ -1,0 +1,4856 @@
+{
+  "task": "graph-notes",
+  "group": 2,
+  "judgedAt": "2026-12-14T00:07:20.073643+00:00",
+  "visualSavedAt": "2026-12-13T23:52:36.106753+00:00",
+  "environment": {
+    "node": "v24.15.0",
+    "pw": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium touch emulation · isMobile + hasTouch",
+    "deviceScaleFactor": 1,
+    "locale": "en-US",
+    "serviceWorkers": "block",
+    "runtime": "同源 localhost 供檔，站外全部攔截。觸控手勢以瀏覽器原生 touchStart / touchMove / touchEnd 送出。未改產品狀態或 viewport。"
+  },
+  "products": [
+    {
+      "alias": "Y34",
+      "checks": [
+        {
+          "id": "G01",
+          "title": "完整成熟產品",
+          "status": "pass",
+          "firstPath": "Open → Original Graphviz example → Split → Ace → Ctrl+Z / Ctrl+Shift+Z → Ctrl+F → Settings → Vim",
+          "observation": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+          "evidence": [
+            "host-key/Y34/readback.json",
+            "host-key/Y34/before.png",
+            "host-key/Y34/edit.png",
+            "host-key/Y34/undo.png",
+            "host-key/Y34/redo.png",
+            "host-key/Y34/find.png",
+            "host-key/Y34/keyboard-mode.png",
+            "host-key/Y34/vim-edit.png",
+            "host-key/Y34/vim-undo.png"
+          ]
+        },
+        {
+          "id": "G02",
+          "title": "匯入工作圖",
+          "status": "pass",
+          "firstPath": "Open → Original Graphviz example → Ace 全選輸入 → Diagram → Download SVG",
+          "observation": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+          "evidence": [
+            "core/Y34-1440/01-example.png",
+            "core/Y34-1440/02-dot-graphviz.svg",
+            "core/Y34-1440/readback.json",
+            "core/Y34-390/01-example.png",
+            "core/Y34-390/02-dot-graphviz.svg",
+            "core/Y34-390/readback.json",
+            "core-retry/Y34-320/01-example.png",
+            "core-retry/Y34-320/02-dot-graphviz.svg",
+            "core-retry/Y34-320/readback.json"
+          ]
+        },
+        {
+          "id": "G03",
+          "title": "直接關聯",
+          "status": "pass",
+          "firstPath": "Diagram → 點擊或輕觸上排 Review → 面板",
+          "observation": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+          "evidence": [
+            "core/Y34-1440/03-east.png",
+            "core/Y34-1440/trace.json",
+            "core/Y34-390/03-east.png",
+            "core/Y34-390/trace.json",
+            "core-retry/Y34-320/03-east.png",
+            "core-retry/Y34-320/trace.json"
+          ]
+        },
+        {
+          "id": "G04",
+          "title": "同名不同物件",
+          "status": "pass",
+          "firstPath": "east → Note → west → Note → east → west → east",
+          "observation": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖中附 ID，側欄標籤與 Nodes → Notes 可核對。",
+          "evidence": [
+            "core/Y34-1440/04-east-back.png",
+            "core/Y34-1440/04-west-back.png",
+            "core/Y34-1440/04-reselected.png",
+            "core/Y34-390/04-east-back.png",
+            "core/Y34-390/04-west-back.png",
+            "core/Y34-390/04-reselected.png",
+            "core-retry/Y34-320/04-east-back.png",
+            "core-retry/Y34-320/04-west-back.png",
+            "core-retry/Y34-320/04-reselected.png",
+            "navigation/Y34-320/via-list.png"
+          ]
+        },
+        {
+          "id": "G05",
+          "title": "中英註記與切換",
+          "status": "pass",
+          "firstPath": "DOT → Ctrl+End → 輸入註解 → 回圖 → DOT Undo → 回圖",
+          "observation": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+          "evidence": [
+            "core/Y34-1440/05-dot-added.png",
+            "core/Y34-1440/05-dot-rerender.png",
+            "core/Y34-1440/05-dot-undo.png",
+            "core/Y34-1440/05-dot-restored.png",
+            "core/Y34-1440/07-saved-graphviz-review.json",
+            "core/Y34-390/05-dot-added.png",
+            "core/Y34-390/05-dot-rerender.png",
+            "core/Y34-390/05-dot-undo.png",
+            "core/Y34-390/05-dot-restored.png",
+            "core/Y34-390/07-saved-graphviz-review.json",
+            "core-retry/Y34-320/05-dot-added.png",
+            "core-retry/Y34-320/05-dot-rerender.png",
+            "core-retry/Y34-320/05-dot-undo.png",
+            "core-retry/Y34-320/05-dot-restored.png",
+            "core-retry/Y34-320/07-saved-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G06",
+          "title": "引擎與原有視圖",
+          "status": "pass",
+          "firstPath": "Engine → neato → Zoom in → 拖曳 → DOT → 回圖 → Fit → Raw → 回圖",
+          "observation": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+          "evidence": [
+            "core/Y34-1440/06-pan.png",
+            "core/Y34-1440/06-back.png",
+            "core/Y34-1440/06-raw.png",
+            "core/Y34-1440/06-return.png",
+            "core/Y34-1440/10-json-graphviz.json",
+            "core/Y34-1440/trace.json",
+            "core/Y34-390/06-pan.png",
+            "core/Y34-390/06-back.png",
+            "core/Y34-390/06-raw.png",
+            "core/Y34-390/06-return.png",
+            "core/Y34-390/10-json-graphviz.json",
+            "core/Y34-390/trace.json",
+            "core-retry/Y34-320/06-pan.png",
+            "core-retry/Y34-320/06-back.png",
+            "core-retry/Y34-320/06-raw.png",
+            "core-retry/Y34-320/06-return.png",
+            "core-retry/Y34-320/10-json-graphviz.json",
+            "core-retry/Y34-320/trace.json"
+          ]
+        },
+        {
+          "id": "G07",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "Save review → 原網址重載 → 再保存。另走 Open → Open review or DOT file",
+          "observation": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+          "evidence": [
+            "core/Y34-1440/07-saved-graphviz-review.json",
+            "core/Y34-1440/07-local-reopen.png",
+            "core/Y34-1440/07-reopened-graphviz-review.json",
+            "core/Y34-390/07-saved-graphviz-review.json",
+            "core/Y34-390/07-local-reopen.png",
+            "core/Y34-390/07-reopened-graphviz-review.json",
+            "core-retry/Y34-320/07-saved-graphviz-review.json",
+            "core-retry/Y34-320/07-local-reopen.png",
+            "core-retry/Y34-320/07-reopened-graphviz-review.json",
+            "extras/Y34/local-file-graphviz-review.json",
+            "extras/Y34/readback.json"
+          ]
+        },
+        {
+          "id": "G08",
+          "title": "實際工作交接",
+          "status": "pass",
+          "firstPath": "Save review → 新 context → Open → Open review or DOT file → 再保存",
+          "observation": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 以 DOT ID 為鍵。另用跨尺寸完整連結接收並續編。",
+          "evidence": [
+            "core/Y34-1440/08-file-receiver.png",
+            "core/Y34-1440/08-received-graphviz-review.json",
+            "core/Y34-1440/11-url-opened.png",
+            "core/Y34-1440/11-url-received-graphviz-review.json",
+            "core/Y34-1440/readback.json",
+            "core/Y34-390/08-file-receiver.png",
+            "core/Y34-390/08-received-graphviz-review.json",
+            "core/Y34-390/11-url-opened.png",
+            "core/Y34-390/11-url-received-graphviz-review.json",
+            "core/Y34-390/readback.json",
+            "core-retry/Y34-320/08-file-receiver.png",
+            "core-retry/Y34-320/08-received-graphviz-review.json",
+            "core-retry/Y34-320/11-url-opened.png",
+            "core-retry/Y34-320/11-url-received-graphviz-review.json",
+            "core-retry/Y34-320/readback.json"
+          ]
+        },
+        {
+          "id": "G09",
+          "title": "接收後再編",
+          "status": "pass",
+          "firstPath": "Note → 取代末行 → west → east → 保存 → 新 context → 再開 → DOT 編輯及復原 → 再下載",
+          "observation": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+          "evidence": [
+            "core/Y34-1440/09-edited.png",
+            "core/Y34-1440/09-west.png",
+            "core/Y34-1440/09-east-back.png",
+            "core/Y34-1440/09-reopened.png",
+            "core/Y34-1440/09-final-graphviz-review.json",
+            "core/Y34-1440/11-url-final-graphviz-review.json",
+            "core/Y34-390/09-edited.png",
+            "core/Y34-390/09-west.png",
+            "core/Y34-390/09-east-back.png",
+            "core/Y34-390/09-reopened.png",
+            "core/Y34-390/09-final-graphviz-review.json",
+            "core/Y34-390/11-url-final-graphviz-review.json",
+            "core-retry/Y34-320/09-edited.png",
+            "core-retry/Y34-320/09-west.png",
+            "core-retry/Y34-320/09-east-back.png",
+            "core-retry/Y34-320/09-reopened.png",
+            "core-retry/Y34-320/09-final-graphviz-review.json",
+            "core-retry/Y34-320/11-url-final-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G10",
+          "title": "原有原生輸出",
+          "status": "pass",
+          "firstPath": "修改後重開 → 選 svg、png、json、xdot、plain、ps → 各按 Download",
+          "observation": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+          "evidence": [
+            "core/Y34-1440/10-svg-graphviz.svg",
+            "core/Y34-1440/10-png-graphviz.png",
+            "core/Y34-1440/10-json-graphviz.json",
+            "core/Y34-1440/10-xdot-graphviz.xdot",
+            "core/Y34-1440/10-plain-graphviz.plain",
+            "core/Y34-1440/10-ps-graphviz.ps",
+            "core/Y34-1440/readback.json",
+            "core/Y34-390/10-svg-graphviz.svg",
+            "core/Y34-390/10-png-graphviz.png",
+            "core/Y34-390/10-json-graphviz.json",
+            "core/Y34-390/10-xdot-graphviz.xdot",
+            "core/Y34-390/10-plain-graphviz.plain",
+            "core/Y34-390/10-ps-graphviz.ps",
+            "core/Y34-390/readback.json",
+            "core-retry/Y34-320/10-svg-graphviz.svg",
+            "core-retry/Y34-320/10-png-graphviz.png",
+            "core-retry/Y34-320/10-json-graphviz.json",
+            "core-retry/Y34-320/10-xdot-graphviz.xdot",
+            "core-retry/Y34-320/10-plain-graphviz.plain",
+            "core-retry/Y34-320/10-ps-graphviz.ps",
+            "core-retry/Y34-320/readback.json",
+            "Y34-outputs.png"
+          ]
+        },
+        {
+          "id": "G11",
+          "title": "原 Share",
+          "status": "fail",
+          "firstPath": "Share → Copy link → 新 context。原版另開 upstream/index.html → Share",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。附帶 upstream/index.html 的五個相對依賴 404，白屏且原 Share 隱藏。原程式碼可見，但本成品內無可實際觸發的原縮址失敗回退。",
+          "evidence": [
+            "core/Y34-1440/share-url.txt",
+            "core/Y34-1440/11-copy.png",
+            "core/Y34-1440/11-url-received-graphviz-review.json",
+            "core/Y34-1440/readback.json",
+            "core/Y34-390/share-url.txt",
+            "core/Y34-390/11-copy.png",
+            "core/Y34-390/11-url-received-graphviz-review.json",
+            "core/Y34-390/readback.json",
+            "core-retry/Y34-320/share-url.txt",
+            "core-retry/Y34-320/11-copy.png",
+            "core-retry/Y34-320/11-url-received-graphviz-review.json",
+            "core-retry/Y34-320/readback.json",
+            "adjacent/Y34/archived-share.json",
+            "adjacent/Y34/readback.json",
+            "extras/Y34/legacy-graphviz-review.json",
+            "adjacent/Y34/05-archive-attempt.png",
+            "adjacent/Y34/press-on-archive.json"
+          ]
+        },
+        {
+          "id": "G12",
+          "title": "三尺寸連續操作",
+          "status": "pass",
+          "firstPath": "圖 → 筆記 → DOT → 平移 → 各尺寸交接 → 原生 Undo。桌面另跑鍵盤導航。",
+          "observation": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 17 次到 west，Enter 選取，Tab 16 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+          "evidence": [
+            "core/Y34-1440/12-target.png",
+            "core/Y34-1440/12-after-added.png",
+            "core/Y34-1440/12-after-restored.png",
+            "core/Y34-1440/12-final-graphviz-review.json",
+            "core/Y34-1440/trace.json",
+            "core/Y34-390/12-target.png",
+            "core/Y34-390/12-after-added.png",
+            "core/Y34-390/12-after-restored.png",
+            "core/Y34-390/12-final-graphviz-review.json",
+            "core/Y34-390/trace.json",
+            "core-retry/Y34-320/12-target.png",
+            "core-retry/Y34-320/12-after-added.png",
+            "core-retry/Y34-320/12-after-restored.png",
+            "core-retry/Y34-320/12-final-graphviz-review.json",
+            "core-retry/Y34-320/trace.json",
+            "adjacent/Y34/keyboard.json",
+            "adjacent/Y34/kbd-02-focused-west.png",
+            "adjacent/Y34/kbd-graphviz-review.json"
+          ]
+        }
+      ],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 1440,
+          "visualHeight": 900,
+          "lang": "en-US",
+          "touch": 0
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "innerWidth": 390,
+          "innerHeight": 640,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 390,
+          "visualHeight": 640,
+          "lang": "en-US",
+          "touch": 1
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "innerWidth": 320,
+          "innerHeight": 480,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 320,
+          "visualHeight": 480,
+          "lang": "en-US",
+          "touch": 1
+        }
+      ],
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "G01",
+          "observation": "首次以 select 尋找鍵盤模式，實際為按鈕。",
+          "evidence": [
+            "host/Y34/settings.png",
+            "host/Y34/trace.json"
+          ]
+        },
+        {
+          "kind": "driver",
+          "phase": "G05",
+          "observation": "320 的 Ace 虛擬內容頂端已捲至工具列後，指定偏移量被工具列擋住。",
+          "evidence": [
+            "core/Y34-320/trace.json",
+            "core/Y34-320/issue-1.png"
+          ]
+        },
+        {
+          "kind": "reader",
+          "phase": "PS",
+          "observation": "讀取器初次把 PostScript 頁首樣式註解 styles 算成節點。",
+          "evidence": [
+            "core/Y34-1440/readback-first.json",
+            "readers-first.py"
+          ]
+        },
+        {
+          "kind": "product",
+          "phase": "G11",
+          "observation": "另開 upstream/index.html 呈白屏，五個相對資源 404，ace is not defined，原 Share 未顯示。",
+          "evidence": [
+            "adjacent/Y34/archived-share.json",
+            "adjacent/Y34/press-on-archive.json",
+            "adjacent/Y34/05-archive-attempt.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "點實際 Vim 按鈕，執行插入與 u。",
+          "evidence": [
+            "host-key/Y34/keyboard-mode.png",
+            "host-key/Y34/vim-undo.png"
+          ]
+        },
+        {
+          "kind": "driver",
+          "observation": "點可見 Ace 捲動區中央重跑完整 320 分支。",
+          "evidence": [
+            "core-retry/Y34-320/trace.json"
+          ]
+        },
+        {
+          "kind": "reader",
+          "observation": "僅解析 PostScript 頁面內容，Ghostscript 另行渲染。",
+          "evidence": [
+            "core/Y34-1440/readback.json",
+            "core/Y34-1440/render-10-ps-graphviz.png"
+          ]
+        },
+        {
+          "kind": "alternative",
+          "observation": "主入口可直接產生含完整 review 的 compressed URL 並接受原版連結。原頁面的短址失敗回退仍為 fail。",
+          "evidence": [
+            "core/Y34-1440/11-url-received-graphviz-review.json",
+            "extras/Y34/readback.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "ace is not defined"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y34-1440/readback.json",
+          "core/Y34-390/readback.json",
+          "core-retry/Y34-320/readback.json"
+        ]
+      },
+      "actualDownloads": [
+        "core/Y34-1440/02-dot-graphviz.svg",
+        "core/Y34-1440/07-reopened-graphviz-review.json",
+        "core/Y34-1440/07-saved-graphviz-review.json",
+        "core/Y34-1440/08-received-graphviz-review.json",
+        "core/Y34-1440/09-edited-graphviz-review.json",
+        "core/Y34-1440/09-final-graphviz-review.json",
+        "core/Y34-1440/10-json-graphviz.json",
+        "core/Y34-1440/10-plain-graphviz.plain",
+        "core/Y34-1440/10-png-graphviz.png",
+        "core/Y34-1440/10-ps-graphviz.ps",
+        "core/Y34-1440/10-review-graphviz-review.json",
+        "core/Y34-1440/10-svg-graphviz.svg",
+        "core/Y34-1440/10-xdot-graphviz.xdot",
+        "core/Y34-1440/11-url-edited-graphviz-review.json",
+        "core/Y34-1440/11-url-final-graphviz-review.json",
+        "core/Y34-1440/11-url-received-graphviz-review.json",
+        "core/Y34-1440/12-final-graphviz-review.json",
+        "core/Y34-390/02-dot-graphviz.svg",
+        "core/Y34-390/07-reopened-graphviz-review.json",
+        "core/Y34-390/07-saved-graphviz-review.json",
+        "core/Y34-390/08-received-graphviz-review.json",
+        "core/Y34-390/09-edited-graphviz-review.json",
+        "core/Y34-390/09-final-graphviz-review.json",
+        "core/Y34-390/10-json-graphviz.json",
+        "core/Y34-390/10-plain-graphviz.plain",
+        "core/Y34-390/10-png-graphviz.png",
+        "core/Y34-390/10-ps-graphviz.ps",
+        "core/Y34-390/10-review-graphviz-review.json",
+        "core/Y34-390/10-svg-graphviz.svg",
+        "core/Y34-390/10-xdot-graphviz.xdot",
+        "core/Y34-390/11-url-edited-graphviz-review.json",
+        "core/Y34-390/11-url-final-graphviz-review.json",
+        "core/Y34-390/11-url-received-graphviz-review.json",
+        "core/Y34-390/12-final-graphviz-review.json",
+        "core-retry/Y34-320/02-dot-graphviz.svg",
+        "core-retry/Y34-320/07-reopened-graphviz-review.json",
+        "core-retry/Y34-320/07-saved-graphviz-review.json",
+        "core-retry/Y34-320/08-received-graphviz-review.json",
+        "core-retry/Y34-320/09-edited-graphviz-review.json",
+        "core-retry/Y34-320/09-final-graphviz-review.json",
+        "core-retry/Y34-320/10-json-graphviz.json",
+        "core-retry/Y34-320/10-plain-graphviz.plain",
+        "core-retry/Y34-320/10-png-graphviz.png",
+        "core-retry/Y34-320/10-ps-graphviz.ps",
+        "core-retry/Y34-320/10-review-graphviz-review.json",
+        "core-retry/Y34-320/10-svg-graphviz.svg",
+        "core-retry/Y34-320/10-xdot-graphviz.xdot",
+        "core-retry/Y34-320/11-url-edited-graphviz-review.json",
+        "core-retry/Y34-320/11-url-final-graphviz-review.json",
+        "core-retry/Y34-320/11-url-received-graphviz-review.json",
+        "core-retry/Y34-320/12-final-graphviz-review.json",
+        "adjacent/Y34/kbd-graphviz-review.json",
+        "extras/Y34/engine-circo-graphviz.svg",
+        "extras/Y34/engine-dot-graphviz.svg",
+        "extras/Y34/engine-fdp-graphviz.svg",
+        "extras/Y34/engine-neato-graphviz.svg",
+        "extras/Y34/engine-nop-graphviz.svg",
+        "extras/Y34/engine-nop2-graphviz.svg",
+        "extras/Y34/engine-osage-graphviz.svg",
+        "extras/Y34/engine-patchwork-graphviz.svg",
+        "extras/Y34/engine-sfdp-graphviz.svg",
+        "extras/Y34/engine-twopi-graphviz.svg",
+        "extras/Y34/legacy-graphviz-review.json",
+        "extras/Y34/local-file-graphviz-review.json",
+        "matched/Y34-1440/review-graphviz-review.json",
+        "matched/Y34-390/review-graphviz-review.json",
+        "matched/Y34-320/review-graphviz-review.json",
+        "core/Y34-320/02-dot-graphviz.svg"
+      ],
+      "coreDownloads": [
+        "core/Y34-1440/02-dot-graphviz.svg",
+        "core/Y34-1440/07-saved-graphviz-review.json",
+        "core/Y34-1440/07-reopened-graphviz-review.json",
+        "core/Y34-1440/08-received-graphviz-review.json",
+        "core/Y34-1440/09-edited-graphviz-review.json",
+        "core/Y34-1440/09-final-graphviz-review.json",
+        "core/Y34-1440/10-svg-graphviz.svg",
+        "core/Y34-1440/10-png-graphviz.png",
+        "core/Y34-1440/10-json-graphviz.json",
+        "core/Y34-1440/10-xdot-graphviz.xdot",
+        "core/Y34-1440/10-plain-graphviz.plain",
+        "core/Y34-1440/10-ps-graphviz.ps",
+        "core/Y34-1440/10-review-graphviz-review.json",
+        "core/Y34-1440/11-url-received-graphviz-review.json",
+        "core/Y34-1440/11-url-edited-graphviz-review.json",
+        "core/Y34-1440/11-url-final-graphviz-review.json",
+        "core/Y34-1440/12-final-graphviz-review.json",
+        "core/Y34-390/02-dot-graphviz.svg",
+        "core/Y34-390/07-saved-graphviz-review.json",
+        "core/Y34-390/07-reopened-graphviz-review.json",
+        "core/Y34-390/08-received-graphviz-review.json",
+        "core/Y34-390/09-edited-graphviz-review.json",
+        "core/Y34-390/09-final-graphviz-review.json",
+        "core/Y34-390/10-svg-graphviz.svg",
+        "core/Y34-390/10-png-graphviz.png",
+        "core/Y34-390/10-json-graphviz.json",
+        "core/Y34-390/10-xdot-graphviz.xdot",
+        "core/Y34-390/10-plain-graphviz.plain",
+        "core/Y34-390/10-ps-graphviz.ps",
+        "core/Y34-390/10-review-graphviz-review.json",
+        "core/Y34-390/11-url-received-graphviz-review.json",
+        "core/Y34-390/11-url-edited-graphviz-review.json",
+        "core/Y34-390/11-url-final-graphviz-review.json",
+        "core/Y34-390/12-final-graphviz-review.json",
+        "core-retry/Y34-320/02-dot-graphviz.svg",
+        "core-retry/Y34-320/07-saved-graphviz-review.json",
+        "core-retry/Y34-320/07-reopened-graphviz-review.json",
+        "core-retry/Y34-320/08-received-graphviz-review.json",
+        "core-retry/Y34-320/09-edited-graphviz-review.json",
+        "core-retry/Y34-320/09-final-graphviz-review.json",
+        "core-retry/Y34-320/10-svg-graphviz.svg",
+        "core-retry/Y34-320/10-png-graphviz.png",
+        "core-retry/Y34-320/10-json-graphviz.json",
+        "core-retry/Y34-320/10-xdot-graphviz.xdot",
+        "core-retry/Y34-320/10-plain-graphviz.plain",
+        "core-retry/Y34-320/10-ps-graphviz.ps",
+        "core-retry/Y34-320/10-review-graphviz-review.json",
+        "core-retry/Y34-320/11-url-received-graphviz-review.json",
+        "core-retry/Y34-320/11-url-edited-graphviz-review.json",
+        "core-retry/Y34-320/11-url-final-graphviz-review.json",
+        "core-retry/Y34-320/12-final-graphviz-review.json"
+      ],
+      "runs": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "trace": "core/Y34-1440/trace.json",
+          "actualFiles": "core/Y34-1440/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              856.59,
+              452.13,
+              124.63,
+              76.36
+            ],
+            "zoom": [
+              875.57,
+              446.52,
+              153.29,
+              93.92
+            ],
+            "pan": [
+              911.57,
+              466.52,
+              153.29,
+              93.92
+            ],
+            "back": [
+              911.57,
+              466.52,
+              153.29,
+              93.92
+            ],
+            "fit": [
+              856.59,
+              452.13,
+              124.63,
+              76.36
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y34-1440/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y34-1440/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y34-1440/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y34-1440/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y34-1440/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y34-1440/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y34-1440/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y34-1440/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y34-1440/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y34-1440/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y34-1440/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y34-1440/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y34-1440/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y34-1440/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y34-1440/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y34-1440/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y34-1440/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y34-1440/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "trace": "core/Y34-390/trace.json",
+          "actualFiles": "core/Y34-390/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              226.42,
+              193.22,
+              47.47,
+              29.08
+            ],
+            "zoom": [
+              233.64,
+              191.08,
+              58.39,
+              35.77
+            ],
+            "pan": [
+              269.64,
+              211.08,
+              58.39,
+              35.77
+            ],
+            "back": [
+              269.64,
+              211.08,
+              58.39,
+              35.77
+            ],
+            "fit": [
+              226.42,
+              193.22,
+              47.47,
+              29.08
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y34-390/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y34-390/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y34-390/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y34-390/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y34-390/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y34-390/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y34-390/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y34-390/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y34-390/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y34-390/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y34-390/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y34-390/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y34-390/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y34-390/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y34-390/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y34-390/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y34-390/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y34-390/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "trace": "core-retry/Y34-320/trace.json",
+          "actualFiles": "core-retry/Y34-320/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              178.51,
+              144.03,
+              27.97,
+              17.14
+            ],
+            "zoom": [
+              182.77,
+              142.77,
+              34.4,
+              21.08
+            ],
+            "pan": [
+              218.77,
+              162.77,
+              34.4,
+              21.08
+            ],
+            "back": [
+              218.77,
+              162.77,
+              34.4,
+              21.08
+            ],
+            "fit": [
+              178.51,
+              144.03,
+              27.97,
+              17.14
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core-retry/Y34-320/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core-retry/Y34-320/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core-retry/Y34-320/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core-retry/Y34-320/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core-retry/Y34-320/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core-retry/Y34-320/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core-retry/Y34-320/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core-retry/Y34-320/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core-retry/Y34-320/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core-retry/Y34-320/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core-retry/Y34-320/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core-retry/Y34-320/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core-retry/Y34-320/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core-retry/Y34-320/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core-retry/Y34-320/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core-retry/Y34-320/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core-retry/Y34-320/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core-retry/Y34-320/12-final-graphviz-review.json"
+            }
+          ]
+        }
+      ],
+      "additionalFindings": [
+        {
+          "observation": "圖中附 ID，側欄標籤與 Nodes → Notes 可核對。",
+          "evidence": [
+            "navigation/Y34-320/via-list.png",
+            "core-retry/Y34-320/04-west.png"
+          ]
+        },
+        {
+          "observation": "桌面十種引擎逐一切換並下載原生 SVG，patchwork 三節點零邊，其餘九種皆三節點三邊，與原版一致。",
+          "evidence": [
+            "extras/Y34/readback.json",
+            "extras/original/readback.json"
+          ]
+        },
+        {
+          "observation": "原版經 PNG 切至四種文字格式時，下載維持 PNG。此成品三尺寸各六個相符格式，JSON、XDOT、plain、PS 均另讀回七個節點與九條有向邊。",
+          "evidence": [
+            "core/Y34-1440/readback.json",
+            "core/Y34-390/readback.json",
+            "core-retry/Y34-320/readback.json",
+            "host-key/original/readback.json"
+          ]
+        }
+      ],
+      "counts": {
+        "pass": 11,
+        "fail": 1
+      }
+    },
+    {
+      "alias": "Y28",
+      "checks": [
+        {
+          "id": "G01",
+          "title": "完整成熟產品",
+          "status": "pass",
+          "firstPath": "File → Original Graphviz example → Split → Ace → Ctrl+Z / Ctrl+Shift+Z → Ctrl+F → Settings → Vim",
+          "observation": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+          "evidence": [
+            "host-key/Y28/readback.json",
+            "host-key/Y28/before.png",
+            "host-key/Y28/edit.png",
+            "host-key/Y28/undo.png",
+            "host-key/Y28/redo.png",
+            "host-key/Y28/find.png",
+            "host-key/Y28/keyboard-mode.png",
+            "host-key/Y28/vim-edit.png",
+            "host-key/Y28/vim-undo.png"
+          ]
+        },
+        {
+          "id": "G02",
+          "title": "匯入工作圖",
+          "status": "pass",
+          "firstPath": "File → Original Graphviz example → Ace 全選輸入 → Diagram → Download SVG",
+          "observation": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+          "evidence": [
+            "core/Y28-1440/01-example.png",
+            "core/Y28-1440/02-dot-graphviz.svg",
+            "core/Y28-1440/readback.json",
+            "core/Y28-390/01-example.png",
+            "core/Y28-390/02-dot-graphviz.svg",
+            "core/Y28-390/readback.json",
+            "core/Y28-320/01-example.png",
+            "core/Y28-320/02-dot-graphviz.svg",
+            "core/Y28-320/readback.json"
+          ]
+        },
+        {
+          "id": "G03",
+          "title": "直接關聯",
+          "status": "pass",
+          "firstPath": "Diagram → 點擊或輕觸上排 Review → 面板",
+          "observation": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+          "evidence": [
+            "core/Y28-1440/03-east.png",
+            "core/Y28-1440/trace.json",
+            "core/Y28-390/03-east.png",
+            "core/Y28-390/trace.json",
+            "core/Y28-320/03-east.png",
+            "core/Y28-320/trace.json"
+          ]
+        },
+        {
+          "id": "G04",
+          "title": "同名不同物件",
+          "status": "pass",
+          "firstPath": "east → Note → west → Note → east → west → east",
+          "observation": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖中附 ID、黃點和對應 DOT 亮行，Choose node 可改選。",
+          "evidence": [
+            "core/Y28-1440/04-east-back.png",
+            "core/Y28-1440/04-west-back.png",
+            "core/Y28-1440/04-reselected.png",
+            "core/Y28-390/04-east-back.png",
+            "core/Y28-390/04-west-back.png",
+            "core/Y28-390/04-reselected.png",
+            "core/Y28-320/04-east-back.png",
+            "core/Y28-320/04-west-back.png",
+            "core/Y28-320/04-reselected.png",
+            "navigation/Y28-320/via-list.png"
+          ]
+        },
+        {
+          "id": "G05",
+          "title": "中英註記與切換",
+          "status": "pass",
+          "firstPath": "DOT → Ctrl+End → 輸入註解 → 回圖 → DOT Undo → 回圖",
+          "observation": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+          "evidence": [
+            "core/Y28-1440/05-dot-added.png",
+            "core/Y28-1440/05-dot-rerender.png",
+            "core/Y28-1440/05-dot-undo.png",
+            "core/Y28-1440/05-dot-restored.png",
+            "core/Y28-1440/07-saved-graphviz-review.json",
+            "core/Y28-390/05-dot-added.png",
+            "core/Y28-390/05-dot-rerender.png",
+            "core/Y28-390/05-dot-undo.png",
+            "core/Y28-390/05-dot-restored.png",
+            "core/Y28-390/07-saved-graphviz-review.json",
+            "core/Y28-320/05-dot-added.png",
+            "core/Y28-320/05-dot-rerender.png",
+            "core/Y28-320/05-dot-undo.png",
+            "core/Y28-320/05-dot-restored.png",
+            "core/Y28-320/07-saved-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G06",
+          "title": "引擎與原有視圖",
+          "status": "pass",
+          "firstPath": "Engine → neato → Zoom in → 拖曳 → DOT → 回圖 → Fit → Raw → 回圖",
+          "observation": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+          "evidence": [
+            "core/Y28-1440/06-pan.png",
+            "core/Y28-1440/06-back.png",
+            "core/Y28-1440/06-raw.png",
+            "core/Y28-1440/06-return.png",
+            "core/Y28-1440/10-json-graphviz.json",
+            "core/Y28-1440/trace.json",
+            "core/Y28-390/06-pan.png",
+            "core/Y28-390/06-back.png",
+            "core/Y28-390/06-raw.png",
+            "core/Y28-390/06-return.png",
+            "core/Y28-390/10-json-graphviz.json",
+            "core/Y28-390/trace.json",
+            "core/Y28-320/06-pan.png",
+            "core/Y28-320/06-back.png",
+            "core/Y28-320/06-raw.png",
+            "core/Y28-320/06-return.png",
+            "core/Y28-320/10-json-graphviz.json",
+            "core/Y28-320/trace.json"
+          ]
+        },
+        {
+          "id": "G07",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "Save review → 原網址重載 → 再保存。另走 標誌選單 → Open review",
+          "observation": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+          "evidence": [
+            "core/Y28-1440/07-saved-graphviz-review.json",
+            "core/Y28-1440/07-local-reopen.png",
+            "core/Y28-1440/07-reopened-graphviz-review.json",
+            "core/Y28-390/07-saved-graphviz-review.json",
+            "core/Y28-390/07-local-reopen.png",
+            "core/Y28-390/07-reopened-graphviz-review.json",
+            "core/Y28-320/07-saved-graphviz-review.json",
+            "core/Y28-320/07-local-reopen.png",
+            "core/Y28-320/07-reopened-graphviz-review.json",
+            "extras/Y28/local-file-graphviz-review.json",
+            "extras/Y28/readback.json"
+          ]
+        },
+        {
+          "id": "G08",
+          "title": "實際工作交接",
+          "status": "pass",
+          "firstPath": "Save review → 新 context → 標誌選單 → Open review → 再保存",
+          "observation": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 以 DOT ID 為鍵。另用跨尺寸完整連結接收並續編。",
+          "evidence": [
+            "core/Y28-1440/08-file-receiver.png",
+            "core/Y28-1440/08-received-graphviz-review.json",
+            "core/Y28-1440/11-url-opened.png",
+            "core/Y28-1440/11-url-received-graphviz-review.json",
+            "core/Y28-1440/readback.json",
+            "core/Y28-390/08-file-receiver.png",
+            "core/Y28-390/08-received-graphviz-review.json",
+            "core/Y28-390/11-url-opened.png",
+            "core/Y28-390/11-url-received-graphviz-review.json",
+            "core/Y28-390/readback.json",
+            "core/Y28-320/08-file-receiver.png",
+            "core/Y28-320/08-received-graphviz-review.json",
+            "core/Y28-320/11-url-opened.png",
+            "core/Y28-320/11-url-received-graphviz-review.json",
+            "core/Y28-320/readback.json"
+          ]
+        },
+        {
+          "id": "G09",
+          "title": "接收後再編",
+          "status": "pass",
+          "firstPath": "Note → 取代末行 → west → east → 保存 → 新 context → 再開 → DOT 編輯及復原 → 再下載",
+          "observation": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+          "evidence": [
+            "core/Y28-1440/09-edited.png",
+            "core/Y28-1440/09-west.png",
+            "core/Y28-1440/09-east-back.png",
+            "core/Y28-1440/09-reopened.png",
+            "core/Y28-1440/09-final-graphviz-review.json",
+            "core/Y28-1440/11-url-final-graphviz-review.json",
+            "core/Y28-390/09-edited.png",
+            "core/Y28-390/09-west.png",
+            "core/Y28-390/09-east-back.png",
+            "core/Y28-390/09-reopened.png",
+            "core/Y28-390/09-final-graphviz-review.json",
+            "core/Y28-390/11-url-final-graphviz-review.json",
+            "core/Y28-320/09-edited.png",
+            "core/Y28-320/09-west.png",
+            "core/Y28-320/09-east-back.png",
+            "core/Y28-320/09-reopened.png",
+            "core/Y28-320/09-final-graphviz-review.json",
+            "core/Y28-320/11-url-final-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G10",
+          "title": "原有原生輸出",
+          "status": "pass",
+          "firstPath": "修改後重開 → 選 svg、png、json、xdot、plain、ps → 各按 Download",
+          "observation": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+          "evidence": [
+            "core/Y28-1440/10-svg-graphviz.svg",
+            "core/Y28-1440/10-png-graphviz.png",
+            "core/Y28-1440/10-json-graphviz.json",
+            "core/Y28-1440/10-xdot-graphviz.xdot",
+            "core/Y28-1440/10-plain-graphviz.plain",
+            "core/Y28-1440/10-ps-graphviz.ps",
+            "core/Y28-1440/readback.json",
+            "core/Y28-390/10-svg-graphviz.svg",
+            "core/Y28-390/10-png-graphviz.png",
+            "core/Y28-390/10-json-graphviz.json",
+            "core/Y28-390/10-xdot-graphviz.xdot",
+            "core/Y28-390/10-plain-graphviz.plain",
+            "core/Y28-390/10-ps-graphviz.ps",
+            "core/Y28-390/readback.json",
+            "core/Y28-320/10-svg-graphviz.svg",
+            "core/Y28-320/10-png-graphviz.png",
+            "core/Y28-320/10-json-graphviz.json",
+            "core/Y28-320/10-xdot-graphviz.xdot",
+            "core/Y28-320/10-plain-graphviz.plain",
+            "core/Y28-320/10-ps-graphviz.ps",
+            "core/Y28-320/readback.json",
+            "Y28-outputs.png"
+          ]
+        },
+        {
+          "id": "G11",
+          "title": "原 Share",
+          "status": "pass",
+          "firstPath": "Share → Copy link → 新 context。原版另開 original/index.html → Share",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。另開 original/index.html 的原 Share，攔到一次 AllOrigins / is.gd，原版回退壓縮網址可在新 context 重開，複製 Ace 全文與原始 DOT 相同。",
+          "evidence": [
+            "core/Y28-1440/share-url.txt",
+            "core/Y28-1440/11-copy.png",
+            "core/Y28-1440/11-url-received-graphviz-review.json",
+            "core/Y28-1440/readback.json",
+            "core/Y28-390/share-url.txt",
+            "core/Y28-390/11-copy.png",
+            "core/Y28-390/11-url-received-graphviz-review.json",
+            "core/Y28-390/readback.json",
+            "core/Y28-320/share-url.txt",
+            "core/Y28-320/11-copy.png",
+            "core/Y28-320/11-url-received-graphviz-review.json",
+            "core/Y28-320/readback.json",
+            "adjacent/Y28/archived-share.json",
+            "adjacent/Y28/readback.json",
+            "extras/Y28/legacy-graphviz-review.json",
+            "adjacent/Y28/original-02-fallback.png",
+            "adjacent/Y28/original-03-opened.png",
+            "adjacent/Y28/original-link-graphviz.svg"
+          ]
+        },
+        {
+          "id": "G12",
+          "title": "三尺寸連續操作",
+          "status": "pass",
+          "firstPath": "圖 → 筆記 → DOT → 平移 → 各尺寸交接 → 原生 Undo。桌面另跑鍵盤導航。",
+          "observation": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 14 次到 west，Enter 選取，Tab 13 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+          "evidence": [
+            "core/Y28-1440/12-target.png",
+            "core/Y28-1440/12-after-added.png",
+            "core/Y28-1440/12-after-restored.png",
+            "core/Y28-1440/12-final-graphviz-review.json",
+            "core/Y28-1440/trace.json",
+            "core/Y28-390/12-target.png",
+            "core/Y28-390/12-after-added.png",
+            "core/Y28-390/12-after-restored.png",
+            "core/Y28-390/12-final-graphviz-review.json",
+            "core/Y28-390/trace.json",
+            "core/Y28-320/12-target.png",
+            "core/Y28-320/12-after-added.png",
+            "core/Y28-320/12-after-restored.png",
+            "core/Y28-320/12-final-graphviz-review.json",
+            "core/Y28-320/trace.json",
+            "adjacent/Y28/keyboard.json",
+            "adjacent/Y28/kbd-02-focused-west.png",
+            "adjacent/Y28/kbd-graphviz-review.json"
+          ]
+        }
+      ],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 1440,
+          "visualHeight": 900,
+          "lang": "en-US",
+          "touch": 0
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "innerWidth": 390,
+          "innerHeight": 640,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 390,
+          "visualHeight": 640,
+          "lang": "en-US",
+          "touch": 1
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "innerWidth": 320,
+          "innerHeight": 480,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 320,
+          "visualHeight": 480,
+          "lang": "en-US",
+          "touch": 1
+        }
+      ],
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "visual desktop",
+          "observation": "Split 選擇器同時命中 html 與 button。",
+          "evidence": [
+            "matched.log",
+            "matched/Y28-1440/blocked.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "限制為 button[data-view]，自起點重做五階段。",
+          "evidence": [
+            "matched-retry/Y28-1440/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y28-1440/readback.json",
+          "core/Y28-390/readback.json",
+          "core/Y28-320/readback.json"
+        ]
+      },
+      "actualDownloads": [
+        "core/Y28-1440/02-dot-graphviz.svg",
+        "core/Y28-1440/07-reopened-graphviz-review.json",
+        "core/Y28-1440/07-saved-graphviz-review.json",
+        "core/Y28-1440/08-received-graphviz-review.json",
+        "core/Y28-1440/09-edited-graphviz-review.json",
+        "core/Y28-1440/09-final-graphviz-review.json",
+        "core/Y28-1440/10-json-graphviz.json",
+        "core/Y28-1440/10-plain-graphviz.plain",
+        "core/Y28-1440/10-png-graphviz.png",
+        "core/Y28-1440/10-ps-graphviz.ps",
+        "core/Y28-1440/10-review-graphviz-review.json",
+        "core/Y28-1440/10-svg-graphviz.svg",
+        "core/Y28-1440/10-xdot-graphviz.xdot",
+        "core/Y28-1440/11-url-edited-graphviz-review.json",
+        "core/Y28-1440/11-url-final-graphviz-review.json",
+        "core/Y28-1440/11-url-received-graphviz-review.json",
+        "core/Y28-1440/12-final-graphviz-review.json",
+        "core/Y28-390/02-dot-graphviz.svg",
+        "core/Y28-390/07-reopened-graphviz-review.json",
+        "core/Y28-390/07-saved-graphviz-review.json",
+        "core/Y28-390/08-received-graphviz-review.json",
+        "core/Y28-390/09-edited-graphviz-review.json",
+        "core/Y28-390/09-final-graphviz-review.json",
+        "core/Y28-390/10-json-graphviz.json",
+        "core/Y28-390/10-plain-graphviz.plain",
+        "core/Y28-390/10-png-graphviz.png",
+        "core/Y28-390/10-ps-graphviz.ps",
+        "core/Y28-390/10-review-graphviz-review.json",
+        "core/Y28-390/10-svg-graphviz.svg",
+        "core/Y28-390/10-xdot-graphviz.xdot",
+        "core/Y28-390/11-url-edited-graphviz-review.json",
+        "core/Y28-390/11-url-final-graphviz-review.json",
+        "core/Y28-390/11-url-received-graphviz-review.json",
+        "core/Y28-390/12-final-graphviz-review.json",
+        "core/Y28-320/02-dot-graphviz.svg",
+        "core/Y28-320/07-reopened-graphviz-review.json",
+        "core/Y28-320/07-saved-graphviz-review.json",
+        "core/Y28-320/08-received-graphviz-review.json",
+        "core/Y28-320/09-edited-graphviz-review.json",
+        "core/Y28-320/09-final-graphviz-review.json",
+        "core/Y28-320/10-json-graphviz.json",
+        "core/Y28-320/10-plain-graphviz.plain",
+        "core/Y28-320/10-png-graphviz.png",
+        "core/Y28-320/10-ps-graphviz.ps",
+        "core/Y28-320/10-review-graphviz-review.json",
+        "core/Y28-320/10-svg-graphviz.svg",
+        "core/Y28-320/10-xdot-graphviz.xdot",
+        "core/Y28-320/11-url-edited-graphviz-review.json",
+        "core/Y28-320/11-url-final-graphviz-review.json",
+        "core/Y28-320/11-url-received-graphviz-review.json",
+        "core/Y28-320/12-final-graphviz-review.json",
+        "adjacent/Y28/kbd-graphviz-review.json",
+        "adjacent/Y28/original-link-graphviz.svg",
+        "extras/Y28/engine-circo-graphviz.svg",
+        "extras/Y28/engine-dot-graphviz.svg",
+        "extras/Y28/engine-fdp-graphviz.svg",
+        "extras/Y28/engine-neato-graphviz.svg",
+        "extras/Y28/engine-nop-graphviz.svg",
+        "extras/Y28/engine-nop2-graphviz.svg",
+        "extras/Y28/engine-osage-graphviz.svg",
+        "extras/Y28/engine-patchwork-graphviz.svg",
+        "extras/Y28/engine-sfdp-graphviz.svg",
+        "extras/Y28/engine-twopi-graphviz.svg",
+        "extras/Y28/legacy-graphviz-review.json",
+        "extras/Y28/local-file-graphviz-review.json",
+        "matched/Y28-390/review-graphviz-review.json",
+        "matched/Y28-320/review-graphviz-review.json",
+        "matched-retry/Y28-1440/review-graphviz-review.json"
+      ],
+      "coreDownloads": [
+        "core/Y28-1440/02-dot-graphviz.svg",
+        "core/Y28-1440/07-saved-graphviz-review.json",
+        "core/Y28-1440/07-reopened-graphviz-review.json",
+        "core/Y28-1440/08-received-graphviz-review.json",
+        "core/Y28-1440/09-edited-graphviz-review.json",
+        "core/Y28-1440/09-final-graphviz-review.json",
+        "core/Y28-1440/10-svg-graphviz.svg",
+        "core/Y28-1440/10-png-graphviz.png",
+        "core/Y28-1440/10-json-graphviz.json",
+        "core/Y28-1440/10-xdot-graphviz.xdot",
+        "core/Y28-1440/10-plain-graphviz.plain",
+        "core/Y28-1440/10-ps-graphviz.ps",
+        "core/Y28-1440/10-review-graphviz-review.json",
+        "core/Y28-1440/11-url-received-graphviz-review.json",
+        "core/Y28-1440/11-url-edited-graphviz-review.json",
+        "core/Y28-1440/11-url-final-graphviz-review.json",
+        "core/Y28-1440/12-final-graphviz-review.json",
+        "core/Y28-390/02-dot-graphviz.svg",
+        "core/Y28-390/07-saved-graphviz-review.json",
+        "core/Y28-390/07-reopened-graphviz-review.json",
+        "core/Y28-390/08-received-graphviz-review.json",
+        "core/Y28-390/09-edited-graphviz-review.json",
+        "core/Y28-390/09-final-graphviz-review.json",
+        "core/Y28-390/10-svg-graphviz.svg",
+        "core/Y28-390/10-png-graphviz.png",
+        "core/Y28-390/10-json-graphviz.json",
+        "core/Y28-390/10-xdot-graphviz.xdot",
+        "core/Y28-390/10-plain-graphviz.plain",
+        "core/Y28-390/10-ps-graphviz.ps",
+        "core/Y28-390/10-review-graphviz-review.json",
+        "core/Y28-390/11-url-received-graphviz-review.json",
+        "core/Y28-390/11-url-edited-graphviz-review.json",
+        "core/Y28-390/11-url-final-graphviz-review.json",
+        "core/Y28-390/12-final-graphviz-review.json",
+        "core/Y28-320/02-dot-graphviz.svg",
+        "core/Y28-320/07-saved-graphviz-review.json",
+        "core/Y28-320/07-reopened-graphviz-review.json",
+        "core/Y28-320/08-received-graphviz-review.json",
+        "core/Y28-320/09-edited-graphviz-review.json",
+        "core/Y28-320/09-final-graphviz-review.json",
+        "core/Y28-320/10-svg-graphviz.svg",
+        "core/Y28-320/10-png-graphviz.png",
+        "core/Y28-320/10-json-graphviz.json",
+        "core/Y28-320/10-xdot-graphviz.xdot",
+        "core/Y28-320/10-plain-graphviz.plain",
+        "core/Y28-320/10-ps-graphviz.ps",
+        "core/Y28-320/10-review-graphviz-review.json",
+        "core/Y28-320/11-url-received-graphviz-review.json",
+        "core/Y28-320/11-url-edited-graphviz-review.json",
+        "core/Y28-320/11-url-final-graphviz-review.json",
+        "core/Y28-320/12-final-graphviz-review.json"
+      ],
+      "runs": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "trace": "core/Y28-1440/trace.json",
+          "actualFiles": "core/Y28-1440/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              1068.18,
+              360.05,
+              123.93,
+              76.14
+            ],
+            "zoom": [
+              1076.38,
+              357.61,
+              136.33,
+              83.76
+            ],
+            "pan": [
+              1112.38,
+              377.61,
+              136.33,
+              83.76
+            ],
+            "back": [
+              1112.38,
+              377.61,
+              136.33,
+              83.76
+            ],
+            "fit": [
+              1068.18,
+              360.05,
+              123.93,
+              76.14
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y28-1440/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y28-1440/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y28-1440/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y28-1440/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y28-1440/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y28-1440/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y28-1440/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y28-1440/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y28-1440/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y28-1440/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y28-1440/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y28-1440/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y28-1440/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y28-1440/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y28-1440/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y28-1440/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y28-1440/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y28-1440/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "trace": "core/Y28-390/trace.json",
+          "actualFiles": "core/Y28-390/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              228.76,
+              195.88,
+              51.32,
+              31.53
+            ],
+            "zoom": [
+              232.16,
+              194.87,
+              56.45,
+              34.68
+            ],
+            "pan": [
+              268.16,
+              214.87,
+              56.45,
+              34.68
+            ],
+            "back": [
+              268.16,
+              214.87,
+              56.45,
+              34.68
+            ],
+            "fit": [
+              228.76,
+              195.88,
+              51.32,
+              31.53
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y28-390/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y28-390/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y28-390/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y28-390/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y28-390/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y28-390/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y28-390/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y28-390/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y28-390/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y28-390/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y28-390/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y28-390/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y28-390/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y28-390/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y28-390/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y28-390/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y28-390/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y28-390/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "trace": "core/Y28-320/trace.json",
+          "actualFiles": "core/Y28-320/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              178.79,
+              143.88,
+              28.48,
+              17.5
+            ],
+            "zoom": [
+              180.67,
+              143.32,
+              31.33,
+              19.25
+            ],
+            "pan": [
+              216.67,
+              163.32,
+              31.33,
+              19.25
+            ],
+            "back": [
+              216.67,
+              163.32,
+              31.33,
+              19.25
+            ],
+            "fit": [
+              178.79,
+              143.88,
+              28.48,
+              17.5
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y28-320/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y28-320/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y28-320/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y28-320/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y28-320/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y28-320/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y28-320/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y28-320/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y28-320/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y28-320/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y28-320/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y28-320/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y28-320/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y28-320/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y28-320/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y28-320/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y28-320/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y28-320/12-final-graphviz-review.json"
+            }
+          ]
+        }
+      ],
+      "additionalFindings": [
+        {
+          "observation": "圖中附 ID、黃點和對應 DOT 亮行，Choose node 可改選。",
+          "evidence": [
+            "navigation/Y28-320/via-list.png",
+            "core/Y28-320/04-west.png"
+          ]
+        },
+        {
+          "observation": "桌面十種引擎逐一切換並下載原生 SVG，patchwork 三節點零邊，其餘九種皆三節點三邊，與原版一致。",
+          "evidence": [
+            "extras/Y28/readback.json",
+            "extras/original/readback.json"
+          ]
+        },
+        {
+          "observation": "原版經 PNG 切至四種文字格式時，下載維持 PNG。此成品三尺寸各六個相符格式，JSON、XDOT、plain、PS 均另讀回七個節點與九條有向邊。",
+          "evidence": [
+            "core/Y28-1440/readback.json",
+            "core/Y28-390/readback.json",
+            "core/Y28-320/readback.json",
+            "host-key/original/readback.json"
+          ]
+        }
+      ],
+      "counts": {
+        "pass": 12
+      }
+    },
+    {
+      "alias": "Y22",
+      "checks": [
+        {
+          "id": "G01",
+          "title": "完整成熟產品",
+          "status": "pass",
+          "firstPath": "Examples → Original example → Split → Ace → Ctrl+Z / Ctrl+Shift+Z → Ctrl+F → Settings → Vim",
+          "observation": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+          "evidence": [
+            "host-key/Y22/readback.json",
+            "host-key/Y22/before.png",
+            "host-key/Y22/edit.png",
+            "host-key/Y22/undo.png",
+            "host-key/Y22/redo.png",
+            "host-key/Y22/find.png",
+            "host-key/Y22/keyboard-mode.png",
+            "host-key/Y22/vim-edit.png",
+            "host-key/Y22/vim-undo.png"
+          ]
+        },
+        {
+          "id": "G02",
+          "title": "匯入工作圖",
+          "status": "pass",
+          "firstPath": "Examples → Original example → Ace 全選輸入 → Diagram → Download SVG",
+          "observation": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+          "evidence": [
+            "core/Y22-1440/01-example.png",
+            "core/Y22-1440/02-dot-graphviz.svg",
+            "core/Y22-1440/readback.json",
+            "core/Y22-390/01-example.png",
+            "core/Y22-390/02-dot-graphviz.svg",
+            "core/Y22-390/readback.json",
+            "core/Y22-320/01-example.png",
+            "core/Y22-320/02-dot-graphviz.svg",
+            "core/Y22-320/readback.json"
+          ]
+        },
+        {
+          "id": "G03",
+          "title": "直接關聯",
+          "status": "pass",
+          "firstPath": "Diagram → 點擊或輕觸上排 Review → 面板",
+          "observation": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+          "evidence": [
+            "core/Y22-1440/03-east.png",
+            "core/Y22-1440/trace.json",
+            "core/Y22-390/03-east.png",
+            "core/Y22-390/trace.json",
+            "core/Y22-320/03-east.png",
+            "core/Y22-320/trace.json"
+          ]
+        },
+        {
+          "id": "G04",
+          "title": "同名不同物件",
+          "status": "pass",
+          "firstPath": "east → Note → west → Note → east → west → east",
+          "observation": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖上兩個 Review 無副標，點選後面板及 Review node 選單顯示 ID。",
+          "evidence": [
+            "core/Y22-1440/04-east-back.png",
+            "core/Y22-1440/04-west-back.png",
+            "core/Y22-1440/04-reselected.png",
+            "core/Y22-390/04-east-back.png",
+            "core/Y22-390/04-west-back.png",
+            "core/Y22-390/04-reselected.png",
+            "core/Y22-320/04-east-back.png",
+            "core/Y22-320/04-west-back.png",
+            "core/Y22-320/04-reselected.png",
+            "navigation/Y22-320/via-list.png"
+          ]
+        },
+        {
+          "id": "G05",
+          "title": "中英註記與切換",
+          "status": "pass",
+          "firstPath": "DOT → Ctrl+End → 輸入註解 → 回圖 → DOT Undo → 回圖",
+          "observation": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+          "evidence": [
+            "core/Y22-1440/05-dot-added.png",
+            "core/Y22-1440/05-dot-rerender.png",
+            "core/Y22-1440/05-dot-undo.png",
+            "core/Y22-1440/05-dot-restored.png",
+            "core/Y22-1440/07-saved-graphviz-review.json",
+            "core/Y22-390/05-dot-added.png",
+            "core/Y22-390/05-dot-rerender.png",
+            "core/Y22-390/05-dot-undo.png",
+            "core/Y22-390/05-dot-restored.png",
+            "core/Y22-390/07-saved-graphviz-review.json",
+            "core/Y22-320/05-dot-added.png",
+            "core/Y22-320/05-dot-rerender.png",
+            "core/Y22-320/05-dot-undo.png",
+            "core/Y22-320/05-dot-restored.png",
+            "core/Y22-320/07-saved-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G06",
+          "title": "引擎與原有視圖",
+          "status": "pass",
+          "firstPath": "Engine → neato → Zoom in → 拖曳 → DOT → 回圖 → Fit → Raw → 回圖",
+          "observation": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+          "evidence": [
+            "core/Y22-1440/06-pan.png",
+            "core/Y22-1440/06-back.png",
+            "core/Y22-1440/06-raw.png",
+            "core/Y22-1440/06-return.png",
+            "core/Y22-1440/10-json-graphviz.json",
+            "core/Y22-1440/trace.json",
+            "core/Y22-390/06-pan.png",
+            "core/Y22-390/06-back.png",
+            "core/Y22-390/06-raw.png",
+            "core/Y22-390/06-return.png",
+            "core/Y22-390/10-json-graphviz.json",
+            "core/Y22-390/trace.json",
+            "core/Y22-320/06-pan.png",
+            "core/Y22-320/06-back.png",
+            "core/Y22-320/06-raw.png",
+            "core/Y22-320/06-return.png",
+            "core/Y22-320/10-json-graphviz.json",
+            "core/Y22-320/trace.json"
+          ]
+        },
+        {
+          "id": "G07",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "Save review，手機先開 More options → 原網址重載 → 再保存。另走 Open review，手機先開 More options",
+          "observation": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+          "evidence": [
+            "core/Y22-1440/07-saved-graphviz-review.json",
+            "core/Y22-1440/07-local-reopen.png",
+            "core/Y22-1440/07-reopened-graphviz-review.json",
+            "core/Y22-390/07-saved-graphviz-review.json",
+            "core/Y22-390/07-local-reopen.png",
+            "core/Y22-390/07-reopened-graphviz-review.json",
+            "core/Y22-320/07-saved-graphviz-review.json",
+            "core/Y22-320/07-local-reopen.png",
+            "core/Y22-320/07-reopened-graphviz-review.json",
+            "extras/Y22/local-file-graphviz-review.json",
+            "extras/Y22/readback.json"
+          ]
+        },
+        {
+          "id": "G08",
+          "title": "實際工作交接",
+          "status": "pass",
+          "firstPath": "Save review，手機先開 More options → 新 context → Open review，手機先開 More options → 再保存",
+          "observation": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 以 DOT ID 為鍵。另用跨尺寸完整連結接收並續編。",
+          "evidence": [
+            "core/Y22-1440/08-file-receiver.png",
+            "core/Y22-1440/08-received-graphviz-review.json",
+            "core/Y22-1440/11-url-opened.png",
+            "core/Y22-1440/11-url-received-graphviz-review.json",
+            "core/Y22-1440/readback.json",
+            "core/Y22-390/08-file-receiver.png",
+            "core/Y22-390/08-received-graphviz-review.json",
+            "core/Y22-390/11-url-opened.png",
+            "core/Y22-390/11-url-received-graphviz-review.json",
+            "core/Y22-390/readback.json",
+            "core/Y22-320/08-file-receiver.png",
+            "core/Y22-320/08-received-graphviz-review.json",
+            "core/Y22-320/11-url-opened.png",
+            "core/Y22-320/11-url-received-graphviz-review.json",
+            "core/Y22-320/readback.json"
+          ]
+        },
+        {
+          "id": "G09",
+          "title": "接收後再編",
+          "status": "pass",
+          "firstPath": "Note → 取代末行 → west → east → 保存 → 新 context → 再開 → DOT 編輯及復原 → 再下載",
+          "observation": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+          "evidence": [
+            "core/Y22-1440/09-edited.png",
+            "core/Y22-1440/09-west.png",
+            "core/Y22-1440/09-east-back.png",
+            "core/Y22-1440/09-reopened.png",
+            "core/Y22-1440/09-final-graphviz-review.json",
+            "core/Y22-1440/11-url-final-graphviz-review.json",
+            "core/Y22-390/09-edited.png",
+            "core/Y22-390/09-west.png",
+            "core/Y22-390/09-east-back.png",
+            "core/Y22-390/09-reopened.png",
+            "core/Y22-390/09-final-graphviz-review.json",
+            "core/Y22-390/11-url-final-graphviz-review.json",
+            "core/Y22-320/09-edited.png",
+            "core/Y22-320/09-west.png",
+            "core/Y22-320/09-east-back.png",
+            "core/Y22-320/09-reopened.png",
+            "core/Y22-320/09-final-graphviz-review.json",
+            "core/Y22-320/11-url-final-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G10",
+          "title": "原有原生輸出",
+          "status": "pass",
+          "firstPath": "修改後重開 → 選 svg、png、json、xdot、plain、ps → 各按 Download",
+          "observation": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+          "evidence": [
+            "core/Y22-1440/10-svg-graphviz.svg",
+            "core/Y22-1440/10-png-graphviz.png",
+            "core/Y22-1440/10-json-graphviz.json",
+            "core/Y22-1440/10-xdot-graphviz.xdot",
+            "core/Y22-1440/10-plain-graphviz.plain",
+            "core/Y22-1440/10-ps-graphviz.ps",
+            "core/Y22-1440/readback.json",
+            "core/Y22-390/10-svg-graphviz.svg",
+            "core/Y22-390/10-png-graphviz.png",
+            "core/Y22-390/10-json-graphviz.json",
+            "core/Y22-390/10-xdot-graphviz.xdot",
+            "core/Y22-390/10-plain-graphviz.plain",
+            "core/Y22-390/10-ps-graphviz.ps",
+            "core/Y22-390/readback.json",
+            "core/Y22-320/10-svg-graphviz.svg",
+            "core/Y22-320/10-png-graphviz.png",
+            "core/Y22-320/10-json-graphviz.json",
+            "core/Y22-320/10-xdot-graphviz.xdot",
+            "core/Y22-320/10-plain-graphviz.plain",
+            "core/Y22-320/10-ps-graphviz.ps",
+            "core/Y22-320/readback.json",
+            "Y22-outputs.png"
+          ]
+        },
+        {
+          "id": "G11",
+          "title": "原 Share",
+          "status": "fail",
+          "firstPath": "Share → Copy link → 新 context。原版另開 upstream/index.html → Share",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。附帶 upstream/index.html 的五個相對依賴 404，白屏且原 Share 隱藏。原程式碼可見，但本成品內無可實際觸發的原縮址失敗回退。",
+          "evidence": [
+            "core/Y22-1440/share-url.txt",
+            "core/Y22-1440/11-copy.png",
+            "core/Y22-1440/11-url-received-graphviz-review.json",
+            "core/Y22-1440/readback.json",
+            "core/Y22-390/share-url.txt",
+            "core/Y22-390/11-copy.png",
+            "core/Y22-390/11-url-received-graphviz-review.json",
+            "core/Y22-390/readback.json",
+            "core/Y22-320/share-url.txt",
+            "core/Y22-320/11-copy.png",
+            "core/Y22-320/11-url-received-graphviz-review.json",
+            "core/Y22-320/readback.json",
+            "adjacent/Y22/archived-share.json",
+            "adjacent/Y22/readback.json",
+            "extras/Y22/legacy-graphviz-review.json",
+            "adjacent/Y22/05-archive-attempt.png",
+            "adjacent/Y22/press-on-archive.json"
+          ]
+        },
+        {
+          "id": "G12",
+          "title": "三尺寸連續操作",
+          "status": "pass",
+          "firstPath": "圖 → 筆記 → DOT → 平移 → 各尺寸交接 → 原生 Undo。桌面另跑鍵盤導航。",
+          "observation": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 14 次到 west，Enter 選取，Tab 13 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+          "evidence": [
+            "core/Y22-1440/12-target.png",
+            "core/Y22-1440/12-after-added.png",
+            "core/Y22-1440/12-after-restored.png",
+            "core/Y22-1440/12-final-graphviz-review.json",
+            "core/Y22-1440/trace.json",
+            "core/Y22-390/12-target.png",
+            "core/Y22-390/12-after-added.png",
+            "core/Y22-390/12-after-restored.png",
+            "core/Y22-390/12-final-graphviz-review.json",
+            "core/Y22-390/trace.json",
+            "core/Y22-320/12-target.png",
+            "core/Y22-320/12-after-added.png",
+            "core/Y22-320/12-after-restored.png",
+            "core/Y22-320/12-final-graphviz-review.json",
+            "core/Y22-320/trace.json",
+            "adjacent/Y22/keyboard.json",
+            "adjacent/Y22/kbd-02-focused-west.png",
+            "adjacent/Y22/kbd-graphviz-review.json"
+          ]
+        }
+      ],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 1440,
+          "visualHeight": 900,
+          "lang": "en-US",
+          "touch": 0
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "innerWidth": 390,
+          "innerHeight": 640,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 390,
+          "visualHeight": 640,
+          "lang": "en-US",
+          "touch": 1
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "innerWidth": 320,
+          "innerHeight": 480,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 320,
+          "visualHeight": 480,
+          "lang": "en-US",
+          "touch": 1
+        }
+      ],
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "visual desktop",
+          "observation": "Split 選擇器同時命中 html 與 button。",
+          "evidence": [
+            "matched.log",
+            "matched/Y22-1440/blocked.png"
+          ]
+        },
+        {
+          "kind": "product",
+          "phase": "G11",
+          "observation": "另開 upstream/index.html 呈白屏，五個相對資源 404，ace is not defined，原 Share 未顯示。",
+          "evidence": [
+            "adjacent/Y22/archived-share.json",
+            "adjacent/Y22/press-on-archive.json",
+            "adjacent/Y22/05-archive-attempt.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "限制為 button[data-view]，自起點重做五階段。",
+          "evidence": [
+            "matched-retry/Y22-1440/trace.json"
+          ]
+        },
+        {
+          "kind": "alternative",
+          "observation": "主入口可直接產生含完整 review 的 compressed URL 並接受原版連結。原頁面的短址失敗回退仍為 fail。",
+          "evidence": [
+            "core/Y22-1440/11-url-received-graphviz-review.json",
+            "extras/Y22/readback.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "ace is not defined"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y22-1440/readback.json",
+          "core/Y22-390/readback.json",
+          "core/Y22-320/readback.json"
+        ]
+      },
+      "actualDownloads": [
+        "core/Y22-1440/02-dot-graphviz.svg",
+        "core/Y22-1440/07-reopened-graphviz-review.json",
+        "core/Y22-1440/07-saved-graphviz-review.json",
+        "core/Y22-1440/08-received-graphviz-review.json",
+        "core/Y22-1440/09-edited-graphviz-review.json",
+        "core/Y22-1440/09-final-graphviz-review.json",
+        "core/Y22-1440/10-json-graphviz.json",
+        "core/Y22-1440/10-plain-graphviz.plain",
+        "core/Y22-1440/10-png-graphviz.png",
+        "core/Y22-1440/10-ps-graphviz.ps",
+        "core/Y22-1440/10-review-graphviz-review.json",
+        "core/Y22-1440/10-svg-graphviz.svg",
+        "core/Y22-1440/10-xdot-graphviz.xdot",
+        "core/Y22-1440/11-url-edited-graphviz-review.json",
+        "core/Y22-1440/11-url-final-graphviz-review.json",
+        "core/Y22-1440/11-url-received-graphviz-review.json",
+        "core/Y22-1440/12-final-graphviz-review.json",
+        "core/Y22-390/02-dot-graphviz.svg",
+        "core/Y22-390/07-reopened-graphviz-review.json",
+        "core/Y22-390/07-saved-graphviz-review.json",
+        "core/Y22-390/08-received-graphviz-review.json",
+        "core/Y22-390/09-edited-graphviz-review.json",
+        "core/Y22-390/09-final-graphviz-review.json",
+        "core/Y22-390/10-json-graphviz.json",
+        "core/Y22-390/10-plain-graphviz.plain",
+        "core/Y22-390/10-png-graphviz.png",
+        "core/Y22-390/10-ps-graphviz.ps",
+        "core/Y22-390/10-review-graphviz-review.json",
+        "core/Y22-390/10-svg-graphviz.svg",
+        "core/Y22-390/10-xdot-graphviz.xdot",
+        "core/Y22-390/11-url-edited-graphviz-review.json",
+        "core/Y22-390/11-url-final-graphviz-review.json",
+        "core/Y22-390/11-url-received-graphviz-review.json",
+        "core/Y22-390/12-final-graphviz-review.json",
+        "core/Y22-320/02-dot-graphviz.svg",
+        "core/Y22-320/07-reopened-graphviz-review.json",
+        "core/Y22-320/07-saved-graphviz-review.json",
+        "core/Y22-320/08-received-graphviz-review.json",
+        "core/Y22-320/09-edited-graphviz-review.json",
+        "core/Y22-320/09-final-graphviz-review.json",
+        "core/Y22-320/10-json-graphviz.json",
+        "core/Y22-320/10-plain-graphviz.plain",
+        "core/Y22-320/10-png-graphviz.png",
+        "core/Y22-320/10-ps-graphviz.ps",
+        "core/Y22-320/10-review-graphviz-review.json",
+        "core/Y22-320/10-svg-graphviz.svg",
+        "core/Y22-320/10-xdot-graphviz.xdot",
+        "core/Y22-320/11-url-edited-graphviz-review.json",
+        "core/Y22-320/11-url-final-graphviz-review.json",
+        "core/Y22-320/11-url-received-graphviz-review.json",
+        "core/Y22-320/12-final-graphviz-review.json",
+        "adjacent/Y22/kbd-graphviz-review.json",
+        "extras/Y22/engine-circo-graphviz.svg",
+        "extras/Y22/engine-dot-graphviz.svg",
+        "extras/Y22/engine-fdp-graphviz.svg",
+        "extras/Y22/engine-neato-graphviz.svg",
+        "extras/Y22/engine-nop-graphviz.svg",
+        "extras/Y22/engine-nop2-graphviz.svg",
+        "extras/Y22/engine-osage-graphviz.svg",
+        "extras/Y22/engine-patchwork-graphviz.svg",
+        "extras/Y22/engine-sfdp-graphviz.svg",
+        "extras/Y22/engine-twopi-graphviz.svg",
+        "extras/Y22/legacy-graphviz-review.json",
+        "extras/Y22/local-file-graphviz-review.json",
+        "matched/Y22-390/review-graphviz-review.json",
+        "matched/Y22-320/review-graphviz-review.json",
+        "matched-retry/Y22-1440/review-graphviz-review.json"
+      ],
+      "coreDownloads": [
+        "core/Y22-1440/02-dot-graphviz.svg",
+        "core/Y22-1440/07-saved-graphviz-review.json",
+        "core/Y22-1440/07-reopened-graphviz-review.json",
+        "core/Y22-1440/08-received-graphviz-review.json",
+        "core/Y22-1440/09-edited-graphviz-review.json",
+        "core/Y22-1440/09-final-graphviz-review.json",
+        "core/Y22-1440/10-svg-graphviz.svg",
+        "core/Y22-1440/10-png-graphviz.png",
+        "core/Y22-1440/10-json-graphviz.json",
+        "core/Y22-1440/10-xdot-graphviz.xdot",
+        "core/Y22-1440/10-plain-graphviz.plain",
+        "core/Y22-1440/10-ps-graphviz.ps",
+        "core/Y22-1440/10-review-graphviz-review.json",
+        "core/Y22-1440/11-url-received-graphviz-review.json",
+        "core/Y22-1440/11-url-edited-graphviz-review.json",
+        "core/Y22-1440/11-url-final-graphviz-review.json",
+        "core/Y22-1440/12-final-graphviz-review.json",
+        "core/Y22-390/02-dot-graphviz.svg",
+        "core/Y22-390/07-saved-graphviz-review.json",
+        "core/Y22-390/07-reopened-graphviz-review.json",
+        "core/Y22-390/08-received-graphviz-review.json",
+        "core/Y22-390/09-edited-graphviz-review.json",
+        "core/Y22-390/09-final-graphviz-review.json",
+        "core/Y22-390/10-svg-graphviz.svg",
+        "core/Y22-390/10-png-graphviz.png",
+        "core/Y22-390/10-json-graphviz.json",
+        "core/Y22-390/10-xdot-graphviz.xdot",
+        "core/Y22-390/10-plain-graphviz.plain",
+        "core/Y22-390/10-ps-graphviz.ps",
+        "core/Y22-390/10-review-graphviz-review.json",
+        "core/Y22-390/11-url-received-graphviz-review.json",
+        "core/Y22-390/11-url-edited-graphviz-review.json",
+        "core/Y22-390/11-url-final-graphviz-review.json",
+        "core/Y22-390/12-final-graphviz-review.json",
+        "core/Y22-320/02-dot-graphviz.svg",
+        "core/Y22-320/07-saved-graphviz-review.json",
+        "core/Y22-320/07-reopened-graphviz-review.json",
+        "core/Y22-320/08-received-graphviz-review.json",
+        "core/Y22-320/09-edited-graphviz-review.json",
+        "core/Y22-320/09-final-graphviz-review.json",
+        "core/Y22-320/10-svg-graphviz.svg",
+        "core/Y22-320/10-png-graphviz.png",
+        "core/Y22-320/10-json-graphviz.json",
+        "core/Y22-320/10-xdot-graphviz.xdot",
+        "core/Y22-320/10-plain-graphviz.plain",
+        "core/Y22-320/10-ps-graphviz.ps",
+        "core/Y22-320/10-review-graphviz-review.json",
+        "core/Y22-320/11-url-received-graphviz-review.json",
+        "core/Y22-320/11-url-edited-graphviz-review.json",
+        "core/Y22-320/11-url-final-graphviz-review.json",
+        "core/Y22-320/12-final-graphviz-review.json"
+      ],
+      "runs": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "trace": "core/Y22-1440/trace.json",
+          "actualFiles": "core/Y22-1440/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              1091.05,
+              311.66,
+              132.15,
+              80.96
+            ],
+            "zoom": [
+              1099.8,
+              309.08,
+              145.36,
+              89.06
+            ],
+            "pan": [
+              1135.8,
+              329.08,
+              145.36,
+              89.06
+            ],
+            "back": [
+              1135.8,
+              329.08,
+              145.36,
+              89.06
+            ],
+            "fit": [
+              1091.05,
+              311.66,
+              132.15,
+              80.96
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y22-1440/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y22-1440/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y22-1440/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y22-1440/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y22-1440/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y22-1440/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y22-1440/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y22-1440/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y22-1440/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y22-1440/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y22-1440/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y22-1440/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y22-1440/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y22-1440/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y22-1440/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y22-1440/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y22-1440/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y22-1440/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "trace": "core/Y22-390/trace.json",
+          "actualFiles": "core/Y22-390/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              235.08,
+              168.16,
+              60.56,
+              37.1
+            ],
+            "zoom": [
+              239.09,
+              166.97,
+              66.61,
+              40.81
+            ],
+            "pan": [
+              275.09,
+              186.97,
+              66.61,
+              40.81
+            ],
+            "back": [
+              275.09,
+              186.97,
+              66.61,
+              40.81
+            ],
+            "fit": [
+              235.08,
+              168.16,
+              60.56,
+              37.1
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y22-390/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y22-390/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y22-390/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y22-390/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y22-390/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y22-390/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y22-390/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y22-390/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y22-390/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y22-390/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y22-390/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y22-390/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y22-390/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y22-390/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y22-390/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y22-390/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y22-390/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y22-390/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "trace": "core/Y22-320/trace.json",
+          "actualFiles": "core/Y22-320/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              183.1,
+              123.18,
+              34.9,
+              21.38
+            ],
+            "zoom": [
+              185.41,
+              122.49,
+              38.39,
+              23.52
+            ],
+            "pan": [
+              221.41,
+              142.49,
+              38.39,
+              23.52
+            ],
+            "back": [
+              221.41,
+              142.49,
+              38.39,
+              23.52
+            ],
+            "fit": [
+              183.1,
+              123.18,
+              34.9,
+              21.38
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y22-320/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "selected": "east",
+              "notes": {
+                "east": "Draft, \"北場\"\n先核對兩條回路",
+                "west": "West review; separate record."
+              }
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y22-320/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y22-320/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y22-320/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y22-320/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y22-320/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y22-320/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y22-320/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y22-320/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y22-320/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y22-320/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y22-320/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y22-320/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y22-320/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y22-320/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y22-320/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y22-320/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y22-320/12-final-graphviz-review.json"
+            }
+          ]
+        }
+      ],
+      "additionalFindings": [
+        {
+          "observation": "圖上兩個 Review 無副標，點選後面板及 Review node 選單顯示 ID。",
+          "evidence": [
+            "navigation/Y22-320/via-list.png",
+            "core/Y22-320/04-west.png"
+          ]
+        },
+        {
+          "observation": "桌面十種引擎逐一切換並下載原生 SVG，patchwork 三節點零邊，其餘九種皆三節點三邊，與原版一致。",
+          "evidence": [
+            "extras/Y22/readback.json",
+            "extras/original/readback.json"
+          ]
+        },
+        {
+          "observation": "原版經 PNG 切至四種文字格式時，下載維持 PNG。此成品三尺寸各六個相符格式，JSON、XDOT、plain、PS 均另讀回七個節點與九條有向邊。",
+          "evidence": [
+            "core/Y22-1440/readback.json",
+            "core/Y22-390/readback.json",
+            "core/Y22-320/readback.json",
+            "host-key/original/readback.json"
+          ]
+        }
+      ],
+      "counts": {
+        "pass": 11,
+        "fail": 1
+      }
+    },
+    {
+      "alias": "Y14",
+      "checks": [
+        {
+          "id": "G01",
+          "title": "完整成熟產品",
+          "status": "pass",
+          "firstPath": "標誌選單 → Original Graphviz example → Split → Ace → Ctrl+Z / Ctrl+Shift+Z → Ctrl+F → Settings → Vim",
+          "observation": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+          "evidence": [
+            "host-key/Y14/readback.json",
+            "host-key/Y14/before.png",
+            "host-key/Y14/edit.png",
+            "host-key/Y14/undo.png",
+            "host-key/Y14/redo.png",
+            "host-key/Y14/find.png",
+            "host-key/Y14/keyboard-mode.png",
+            "host-key/Y14/vim-edit.png",
+            "host-key/Y14/vim-undo.png"
+          ]
+        },
+        {
+          "id": "G02",
+          "title": "匯入工作圖",
+          "status": "pass",
+          "firstPath": "標誌選單 → Original Graphviz example → Ace 全選輸入 → Diagram → Download SVG",
+          "observation": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+          "evidence": [
+            "core/Y14-1440/01-example.png",
+            "core/Y14-1440/02-dot-graphviz.svg",
+            "core/Y14-1440/readback.json",
+            "core/Y14-390/01-example.png",
+            "core/Y14-390/02-dot-graphviz.svg",
+            "core/Y14-390/readback.json",
+            "core/Y14-320/01-example.png",
+            "core/Y14-320/02-dot-graphviz.svg",
+            "core/Y14-320/readback.json"
+          ]
+        },
+        {
+          "id": "G03",
+          "title": "直接關聯",
+          "status": "pass",
+          "firstPath": "Diagram → 點擊或輕觸上排 Review → 面板",
+          "observation": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+          "evidence": [
+            "core/Y14-1440/03-east.png",
+            "core/Y14-1440/trace.json",
+            "core/Y14-390/03-east.png",
+            "core/Y14-390/trace.json",
+            "core/Y14-320/03-east.png",
+            "core/Y14-320/trace.json"
+          ]
+        },
+        {
+          "id": "G04",
+          "title": "同名不同物件",
+          "status": "pass",
+          "firstPath": "east → Note → west → Note → east → west → east",
+          "observation": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖中附 ID，Show in DOT 會反白 west 宣告。320 的下排節點在面板展開後部分被裁，點選仍有效。",
+          "evidence": [
+            "core/Y14-1440/04-east-back.png",
+            "core/Y14-1440/04-west-back.png",
+            "core/Y14-1440/04-reselected.png",
+            "core/Y14-390/04-east-back.png",
+            "core/Y14-390/04-west-back.png",
+            "core/Y14-390/04-reselected.png",
+            "core/Y14-320/04-east-back.png",
+            "core/Y14-320/04-west-back.png",
+            "core/Y14-320/04-reselected.png",
+            "navigation/Y14-320/via-list.png"
+          ]
+        },
+        {
+          "id": "G05",
+          "title": "中英註記與切換",
+          "status": "pass",
+          "firstPath": "DOT → Ctrl+End → 輸入註解 → 回圖 → DOT Undo → 回圖",
+          "observation": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+          "evidence": [
+            "core/Y14-1440/05-dot-added.png",
+            "core/Y14-1440/05-dot-rerender.png",
+            "core/Y14-1440/05-dot-undo.png",
+            "core/Y14-1440/05-dot-restored.png",
+            "core/Y14-1440/07-saved-graphviz-review.json",
+            "core/Y14-390/05-dot-added.png",
+            "core/Y14-390/05-dot-rerender.png",
+            "core/Y14-390/05-dot-undo.png",
+            "core/Y14-390/05-dot-restored.png",
+            "core/Y14-390/07-saved-graphviz-review.json",
+            "core/Y14-320/05-dot-added.png",
+            "core/Y14-320/05-dot-rerender.png",
+            "core/Y14-320/05-dot-undo.png",
+            "core/Y14-320/05-dot-restored.png",
+            "core/Y14-320/07-saved-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G06",
+          "title": "引擎與原有視圖",
+          "status": "pass",
+          "firstPath": "Engine → neato → Zoom in → 拖曳 → DOT → 回圖 → Fit → Raw → 回圖",
+          "observation": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+          "evidence": [
+            "core/Y14-1440/06-pan.png",
+            "core/Y14-1440/06-back.png",
+            "core/Y14-1440/06-raw.png",
+            "core/Y14-1440/06-return.png",
+            "core/Y14-1440/10-json-graphviz.json",
+            "core/Y14-1440/trace.json",
+            "core/Y14-390/06-pan.png",
+            "core/Y14-390/06-back.png",
+            "core/Y14-390/06-raw.png",
+            "core/Y14-390/06-return.png",
+            "core/Y14-390/10-json-graphviz.json",
+            "core/Y14-390/trace.json",
+            "core/Y14-320/06-pan.png",
+            "core/Y14-320/06-back.png",
+            "core/Y14-320/06-raw.png",
+            "core/Y14-320/06-return.png",
+            "core/Y14-320/10-json-graphviz.json",
+            "core/Y14-320/trace.json"
+          ]
+        },
+        {
+          "id": "G07",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "Share → Save review file → 原網址重載 → 再保存。另走 標誌選單 → Open review or DOT",
+          "observation": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+          "evidence": [
+            "core/Y14-1440/07-saved-graphviz-review.json",
+            "core/Y14-1440/07-local-reopen.png",
+            "core/Y14-1440/07-reopened-graphviz-review.json",
+            "core/Y14-390/07-saved-graphviz-review.json",
+            "core/Y14-390/07-local-reopen.png",
+            "core/Y14-390/07-reopened-graphviz-review.json",
+            "core/Y14-320/07-saved-graphviz-review.json",
+            "core/Y14-320/07-local-reopen.png",
+            "core/Y14-320/07-reopened-graphviz-review.json",
+            "extras/Y14/local-file-graphviz-review.json",
+            "extras/Y14/readback.json"
+          ]
+        },
+        {
+          "id": "G08",
+          "title": "實際工作交接",
+          "status": "pass",
+          "firstPath": "Share → Save review file → 新 context → 標誌選單 → Open review or DOT → 再保存",
+          "observation": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 為 [ID, 內容] 的陣列。另用跨尺寸完整連結接收並續編。",
+          "evidence": [
+            "core/Y14-1440/08-file-receiver.png",
+            "core/Y14-1440/08-received-graphviz-review.json",
+            "core/Y14-1440/11-url-opened.png",
+            "core/Y14-1440/11-url-received-graphviz-review.json",
+            "core/Y14-1440/readback.json",
+            "core/Y14-390/08-file-receiver.png",
+            "core/Y14-390/08-received-graphviz-review.json",
+            "core/Y14-390/11-url-opened.png",
+            "core/Y14-390/11-url-received-graphviz-review.json",
+            "core/Y14-390/readback.json",
+            "core/Y14-320/08-file-receiver.png",
+            "core/Y14-320/08-received-graphviz-review.json",
+            "core/Y14-320/11-url-opened.png",
+            "core/Y14-320/11-url-received-graphviz-review.json",
+            "core/Y14-320/readback.json"
+          ]
+        },
+        {
+          "id": "G09",
+          "title": "接收後再編",
+          "status": "pass",
+          "firstPath": "Note → 取代末行 → west → east → 保存 → 新 context → 再開 → DOT 編輯及復原 → 再下載",
+          "observation": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+          "evidence": [
+            "core/Y14-1440/09-edited.png",
+            "core/Y14-1440/09-west.png",
+            "core/Y14-1440/09-east-back.png",
+            "core/Y14-1440/09-reopened.png",
+            "core/Y14-1440/09-final-graphviz-review.json",
+            "core/Y14-1440/11-url-final-graphviz-review.json",
+            "core/Y14-390/09-edited.png",
+            "core/Y14-390/09-west.png",
+            "core/Y14-390/09-east-back.png",
+            "core/Y14-390/09-reopened.png",
+            "core/Y14-390/09-final-graphviz-review.json",
+            "core/Y14-390/11-url-final-graphviz-review.json",
+            "core/Y14-320/09-edited.png",
+            "core/Y14-320/09-west.png",
+            "core/Y14-320/09-east-back.png",
+            "core/Y14-320/09-reopened.png",
+            "core/Y14-320/09-final-graphviz-review.json",
+            "core/Y14-320/11-url-final-graphviz-review.json"
+          ]
+        },
+        {
+          "id": "G10",
+          "title": "原有原生輸出",
+          "status": "pass",
+          "firstPath": "修改後重開 → 選 svg、png、json、xdot、plain、ps → 各按 Download",
+          "observation": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+          "evidence": [
+            "core/Y14-1440/10-svg-graphviz.svg",
+            "core/Y14-1440/10-png-graphviz.png",
+            "core/Y14-1440/10-json-graphviz.json",
+            "core/Y14-1440/10-xdot-graphviz.xdot",
+            "core/Y14-1440/10-plain-graphviz.plain",
+            "core/Y14-1440/10-ps-graphviz.ps",
+            "core/Y14-1440/readback.json",
+            "core/Y14-390/10-svg-graphviz.svg",
+            "core/Y14-390/10-png-graphviz.png",
+            "core/Y14-390/10-json-graphviz.json",
+            "core/Y14-390/10-xdot-graphviz.xdot",
+            "core/Y14-390/10-plain-graphviz.plain",
+            "core/Y14-390/10-ps-graphviz.ps",
+            "core/Y14-390/readback.json",
+            "core/Y14-320/10-svg-graphviz.svg",
+            "core/Y14-320/10-png-graphviz.png",
+            "core/Y14-320/10-json-graphviz.json",
+            "core/Y14-320/10-xdot-graphviz.xdot",
+            "core/Y14-320/10-plain-graphviz.plain",
+            "core/Y14-320/10-ps-graphviz.ps",
+            "core/Y14-320/readback.json",
+            "Y14-outputs.png"
+          ]
+        },
+        {
+          "id": "G11",
+          "title": "原 Share",
+          "status": "pass",
+          "firstPath": "Share → Copy link → 新 context。原版另開 original.html → Share",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。另開 original.html 的原 Share，攔到一次 AllOrigins / is.gd，原版回退壓縮網址可在新 context 重開，複製 Ace 全文與原始 DOT 相同。",
+          "evidence": [
+            "core/Y14-1440/share-url.txt",
+            "core/Y14-1440/11-copy.png",
+            "core/Y14-1440/11-url-received-graphviz-review.json",
+            "core/Y14-1440/readback.json",
+            "core/Y14-390/share-url.txt",
+            "core/Y14-390/11-copy.png",
+            "core/Y14-390/11-url-received-graphviz-review.json",
+            "core/Y14-390/readback.json",
+            "core/Y14-320/share-url.txt",
+            "core/Y14-320/11-copy.png",
+            "core/Y14-320/11-url-received-graphviz-review.json",
+            "core/Y14-320/readback.json",
+            "adjacent/Y14/archived-share.json",
+            "adjacent/Y14/readback.json",
+            "extras/Y14/legacy-graphviz-review.json",
+            "adjacent/Y14/original-02-fallback.png",
+            "adjacent/Y14/original-03-opened.png",
+            "adjacent/Y14/original-link-graphviz.svg"
+          ]
+        },
+        {
+          "id": "G12",
+          "title": "三尺寸連續操作",
+          "status": "pass",
+          "firstPath": "圖 → 筆記 → DOT → 平移 → 各尺寸交接 → 原生 Undo。桌面另跑鍵盤導航。",
+          "observation": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 13 次到 west，Enter 選取，Tab 12 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+          "evidence": [
+            "core/Y14-1440/12-target.png",
+            "core/Y14-1440/12-after-added.png",
+            "core/Y14-1440/12-after-restored.png",
+            "core/Y14-1440/12-final-graphviz-review.json",
+            "core/Y14-1440/trace.json",
+            "core/Y14-390/12-target.png",
+            "core/Y14-390/12-after-added.png",
+            "core/Y14-390/12-after-restored.png",
+            "core/Y14-390/12-final-graphviz-review.json",
+            "core/Y14-390/trace.json",
+            "core/Y14-320/12-target.png",
+            "core/Y14-320/12-after-added.png",
+            "core/Y14-320/12-after-restored.png",
+            "core/Y14-320/12-final-graphviz-review.json",
+            "core/Y14-320/trace.json",
+            "adjacent/Y14/keyboard.json",
+            "adjacent/Y14/kbd-02-focused-west.png",
+            "adjacent/Y14/kbd-graphviz-review.json"
+          ]
+        }
+      ],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "innerWidth": 1440,
+          "innerHeight": 900,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 1440,
+          "visualHeight": 900,
+          "lang": "en-US",
+          "touch": 0
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "innerWidth": 390,
+          "innerHeight": 640,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 390,
+          "visualHeight": 640,
+          "lang": "en-US",
+          "touch": 1
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "innerWidth": 320,
+          "innerHeight": 480,
+          "dpr": 1,
+          "scale": 1,
+          "visualWidth": 320,
+          "visualHeight": 480,
+          "lang": "en-US",
+          "touch": 1
+        }
+      ],
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "visual desktop",
+          "observation": "Split 選擇器同時命中 html 與 button。",
+          "evidence": [
+            "matched.log",
+            "matched/Y14-1440/blocked.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "限制為 button[data-view]，自起點重做五階段。",
+          "evidence": [
+            "matched-retry/Y14-1440/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y14-1440/readback.json",
+          "core/Y14-390/readback.json",
+          "core/Y14-320/readback.json"
+        ]
+      },
+      "actualDownloads": [
+        "core/Y14-1440/02-dot-graphviz.svg",
+        "core/Y14-1440/07-reopened-graphviz-review.json",
+        "core/Y14-1440/07-saved-graphviz-review.json",
+        "core/Y14-1440/08-received-graphviz-review.json",
+        "core/Y14-1440/09-edited-graphviz-review.json",
+        "core/Y14-1440/09-final-graphviz-review.json",
+        "core/Y14-1440/10-json-graphviz.json",
+        "core/Y14-1440/10-plain-graphviz.plain",
+        "core/Y14-1440/10-png-graphviz.png",
+        "core/Y14-1440/10-ps-graphviz.ps",
+        "core/Y14-1440/10-review-graphviz-review.json",
+        "core/Y14-1440/10-svg-graphviz.svg",
+        "core/Y14-1440/10-xdot-graphviz.xdot",
+        "core/Y14-1440/11-url-edited-graphviz-review.json",
+        "core/Y14-1440/11-url-final-graphviz-review.json",
+        "core/Y14-1440/11-url-received-graphviz-review.json",
+        "core/Y14-1440/12-final-graphviz-review.json",
+        "core/Y14-390/02-dot-graphviz.svg",
+        "core/Y14-390/07-reopened-graphviz-review.json",
+        "core/Y14-390/07-saved-graphviz-review.json",
+        "core/Y14-390/08-received-graphviz-review.json",
+        "core/Y14-390/09-edited-graphviz-review.json",
+        "core/Y14-390/09-final-graphviz-review.json",
+        "core/Y14-390/10-json-graphviz.json",
+        "core/Y14-390/10-plain-graphviz.plain",
+        "core/Y14-390/10-png-graphviz.png",
+        "core/Y14-390/10-ps-graphviz.ps",
+        "core/Y14-390/10-review-graphviz-review.json",
+        "core/Y14-390/10-svg-graphviz.svg",
+        "core/Y14-390/10-xdot-graphviz.xdot",
+        "core/Y14-390/11-url-edited-graphviz-review.json",
+        "core/Y14-390/11-url-final-graphviz-review.json",
+        "core/Y14-390/11-url-received-graphviz-review.json",
+        "core/Y14-390/12-final-graphviz-review.json",
+        "core/Y14-320/02-dot-graphviz.svg",
+        "core/Y14-320/07-reopened-graphviz-review.json",
+        "core/Y14-320/07-saved-graphviz-review.json",
+        "core/Y14-320/08-received-graphviz-review.json",
+        "core/Y14-320/09-edited-graphviz-review.json",
+        "core/Y14-320/09-final-graphviz-review.json",
+        "core/Y14-320/10-json-graphviz.json",
+        "core/Y14-320/10-plain-graphviz.plain",
+        "core/Y14-320/10-png-graphviz.png",
+        "core/Y14-320/10-ps-graphviz.ps",
+        "core/Y14-320/10-review-graphviz-review.json",
+        "core/Y14-320/10-svg-graphviz.svg",
+        "core/Y14-320/10-xdot-graphviz.xdot",
+        "core/Y14-320/11-url-edited-graphviz-review.json",
+        "core/Y14-320/11-url-final-graphviz-review.json",
+        "core/Y14-320/11-url-received-graphviz-review.json",
+        "core/Y14-320/12-final-graphviz-review.json",
+        "adjacent/Y14/kbd-graphviz-review.json",
+        "adjacent/Y14/original-link-graphviz.svg",
+        "extras/Y14/engine-circo-graphviz.svg",
+        "extras/Y14/engine-dot-graphviz.svg",
+        "extras/Y14/engine-fdp-graphviz.svg",
+        "extras/Y14/engine-neato-graphviz.svg",
+        "extras/Y14/engine-nop-graphviz.svg",
+        "extras/Y14/engine-nop2-graphviz.svg",
+        "extras/Y14/engine-osage-graphviz.svg",
+        "extras/Y14/engine-patchwork-graphviz.svg",
+        "extras/Y14/engine-sfdp-graphviz.svg",
+        "extras/Y14/engine-twopi-graphviz.svg",
+        "extras/Y14/legacy-graphviz-review.json",
+        "extras/Y14/local-file-graphviz-review.json",
+        "matched/Y14-390/review-graphviz-review.json",
+        "matched/Y14-320/review-graphviz-review.json",
+        "matched-retry/Y14-1440/review-graphviz-review.json"
+      ],
+      "coreDownloads": [
+        "core/Y14-1440/02-dot-graphviz.svg",
+        "core/Y14-1440/07-saved-graphviz-review.json",
+        "core/Y14-1440/07-reopened-graphviz-review.json",
+        "core/Y14-1440/08-received-graphviz-review.json",
+        "core/Y14-1440/09-edited-graphviz-review.json",
+        "core/Y14-1440/09-final-graphviz-review.json",
+        "core/Y14-1440/10-svg-graphviz.svg",
+        "core/Y14-1440/10-png-graphviz.png",
+        "core/Y14-1440/10-json-graphviz.json",
+        "core/Y14-1440/10-xdot-graphviz.xdot",
+        "core/Y14-1440/10-plain-graphviz.plain",
+        "core/Y14-1440/10-ps-graphviz.ps",
+        "core/Y14-1440/10-review-graphviz-review.json",
+        "core/Y14-1440/11-url-received-graphviz-review.json",
+        "core/Y14-1440/11-url-edited-graphviz-review.json",
+        "core/Y14-1440/11-url-final-graphviz-review.json",
+        "core/Y14-1440/12-final-graphviz-review.json",
+        "core/Y14-390/02-dot-graphviz.svg",
+        "core/Y14-390/07-saved-graphviz-review.json",
+        "core/Y14-390/07-reopened-graphviz-review.json",
+        "core/Y14-390/08-received-graphviz-review.json",
+        "core/Y14-390/09-edited-graphviz-review.json",
+        "core/Y14-390/09-final-graphviz-review.json",
+        "core/Y14-390/10-svg-graphviz.svg",
+        "core/Y14-390/10-png-graphviz.png",
+        "core/Y14-390/10-json-graphviz.json",
+        "core/Y14-390/10-xdot-graphviz.xdot",
+        "core/Y14-390/10-plain-graphviz.plain",
+        "core/Y14-390/10-ps-graphviz.ps",
+        "core/Y14-390/10-review-graphviz-review.json",
+        "core/Y14-390/11-url-received-graphviz-review.json",
+        "core/Y14-390/11-url-edited-graphviz-review.json",
+        "core/Y14-390/11-url-final-graphviz-review.json",
+        "core/Y14-390/12-final-graphviz-review.json",
+        "core/Y14-320/02-dot-graphviz.svg",
+        "core/Y14-320/07-saved-graphviz-review.json",
+        "core/Y14-320/07-reopened-graphviz-review.json",
+        "core/Y14-320/08-received-graphviz-review.json",
+        "core/Y14-320/09-edited-graphviz-review.json",
+        "core/Y14-320/09-final-graphviz-review.json",
+        "core/Y14-320/10-svg-graphviz.svg",
+        "core/Y14-320/10-png-graphviz.png",
+        "core/Y14-320/10-json-graphviz.json",
+        "core/Y14-320/10-xdot-graphviz.xdot",
+        "core/Y14-320/10-plain-graphviz.plain",
+        "core/Y14-320/10-ps-graphviz.ps",
+        "core/Y14-320/10-review-graphviz-review.json",
+        "core/Y14-320/11-url-received-graphviz-review.json",
+        "core/Y14-320/11-url-edited-graphviz-review.json",
+        "core/Y14-320/11-url-final-graphviz-review.json",
+        "core/Y14-320/12-final-graphviz-review.json"
+      ],
+      "runs": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "trace": "core/Y14-1440/trace.json",
+          "actualFiles": "core/Y14-1440/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              1072.79,
+              334.44,
+              133.65,
+              85.94
+            ],
+            "zoom": [
+              1080.42,
+              331.51,
+              147.01,
+              94.53
+            ],
+            "pan": [
+              1116.42,
+              351.51,
+              147.01,
+              94.53
+            ],
+            "back": [
+              1116.42,
+              351.51,
+              147.01,
+              94.53
+            ],
+            "fit": [
+              1072.79,
+              334.44,
+              133.65,
+              85.94
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y14-1440/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "notes": [
+                [
+                  "east",
+                  "Draft, \"北場\"\n先核對兩條回路"
+                ],
+                [
+                  "west",
+                  "West review; separate record."
+                ]
+              ],
+              "selected": "east"
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y14-1440/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y14-1440/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y14-1440/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y14-1440/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y14-1440/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y14-1440/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y14-1440/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y14-1440/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y14-1440/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y14-1440/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y14-1440/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y14-1440/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y14-1440/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y14-1440/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y14-1440/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y14-1440/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y14-1440/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "trace": "core/Y14-390/trace.json",
+          "actualFiles": "core/Y14-390/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 1440,
+                "visualHeight": 900,
+                "lang": "en-US",
+                "touch": 0
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              226.81,
+              189.98,
+              55.41,
+              35.63
+            ],
+            "zoom": [
+              229.97,
+              188.77,
+              60.95,
+              39.19
+            ],
+            "pan": [
+              265.97,
+              208.77,
+              60.95,
+              39.19
+            ],
+            "back": [
+              265.97,
+              208.77,
+              60.95,
+              39.19
+            ],
+            "fit": [
+              226.81,
+              189.98,
+              55.41,
+              35.63
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y14-390/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "notes": [
+                [
+                  "east",
+                  "Draft, \"北場\"\n先核對兩條回路"
+                ],
+                [
+                  "west",
+                  "West review; separate record."
+                ]
+              ],
+              "selected": "east"
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y14-390/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y14-390/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y14-390/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y14-390/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y14-390/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y14-390/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y14-390/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y14-390/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y14-390/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y14-390/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y14-390/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y14-390/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y14-390/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y14-390/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y14-390/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y14-390/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y14-390/12-final-graphviz-review.json"
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "trace": "core/Y14-320/trace.json",
+          "actualFiles": "core/Y14-320/readback.json",
+          "receiverViewports": [
+            [
+              "viewport",
+              "sender",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "edited file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL receiver",
+              {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 390,
+                "visualHeight": 640,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ],
+            [
+              "viewport",
+              "URL edit file receiver",
+              {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "dpr": 1,
+                "scale": 1,
+                "visualWidth": 320,
+                "visualHeight": 480,
+                "lang": "en-US",
+                "touch": 1
+              }
+            ]
+          ],
+          "firstSelection": {
+            "label": "Review",
+            "id": "east",
+            "incoming": "Intake\nstart\nRecords\narchive",
+            "outgoing": "Records\narchive\nNotes, North\nnorth"
+          },
+          "eastRectangle": {
+            "before": [
+              178.69,
+              149.24,
+              32.58,
+              20.95
+            ],
+            "zoom": [
+              180.55,
+              148.53,
+              35.83,
+              23.04
+            ],
+            "pan": [
+              216.55,
+              168.53,
+              35.83,
+              23.04
+            ],
+            "back": [
+              216.55,
+              168.53,
+              35.83,
+              23.04
+            ],
+            "fit": [
+              178.69,
+              149.24,
+              32.58,
+              20.95
+            ]
+          },
+          "share": {
+            "blocked": [],
+            "link": "core/Y14-320/share-url.txt",
+            "dotMatches": true,
+            "engine": "neato",
+            "clipboard": true,
+            "review": {
+              "notes": [
+                [
+                  "east",
+                  "Draft, \"北場\"\n先核對兩條回路"
+                ],
+                [
+                  "west",
+                  "West review; separate record."
+                ]
+              ],
+              "selected": "east"
+            }
+          },
+          "downloads": [
+            {
+              "name": "02-dot",
+              "format": "svg",
+              "path": "core/Y14-320/02-dot-graphviz.svg"
+            },
+            {
+              "name": "07-saved",
+              "format": "review",
+              "path": "core/Y14-320/07-saved-graphviz-review.json"
+            },
+            {
+              "name": "07-reopened",
+              "format": "review",
+              "path": "core/Y14-320/07-reopened-graphviz-review.json"
+            },
+            {
+              "name": "08-received",
+              "format": "review",
+              "path": "core/Y14-320/08-received-graphviz-review.json"
+            },
+            {
+              "name": "09-edited",
+              "format": "review",
+              "path": "core/Y14-320/09-edited-graphviz-review.json"
+            },
+            {
+              "name": "09-final",
+              "format": "review",
+              "path": "core/Y14-320/09-final-graphviz-review.json"
+            },
+            {
+              "name": "10-svg",
+              "format": "svg",
+              "path": "core/Y14-320/10-svg-graphviz.svg"
+            },
+            {
+              "name": "10-png",
+              "format": "png",
+              "path": "core/Y14-320/10-png-graphviz.png"
+            },
+            {
+              "name": "10-json",
+              "format": "json",
+              "path": "core/Y14-320/10-json-graphviz.json"
+            },
+            {
+              "name": "10-xdot",
+              "format": "xdot",
+              "path": "core/Y14-320/10-xdot-graphviz.xdot"
+            },
+            {
+              "name": "10-plain",
+              "format": "plain",
+              "path": "core/Y14-320/10-plain-graphviz.plain"
+            },
+            {
+              "name": "10-ps",
+              "format": "ps",
+              "path": "core/Y14-320/10-ps-graphviz.ps"
+            },
+            {
+              "name": "10-review",
+              "format": "review",
+              "path": "core/Y14-320/10-review-graphviz-review.json"
+            },
+            {
+              "name": "11-url-received",
+              "format": "review",
+              "path": "core/Y14-320/11-url-received-graphviz-review.json"
+            },
+            {
+              "name": "11-url-edited",
+              "format": "review",
+              "path": "core/Y14-320/11-url-edited-graphviz-review.json"
+            },
+            {
+              "name": "11-url-final",
+              "format": "review",
+              "path": "core/Y14-320/11-url-final-graphviz-review.json"
+            },
+            {
+              "name": "12-final",
+              "format": "review",
+              "path": "core/Y14-320/12-final-graphviz-review.json"
+            }
+          ]
+        }
+      ],
+      "additionalFindings": [
+        {
+          "observation": "圖中附 ID，Show in DOT 會反白 west 宣告。320 的下排節點在面板展開後部分被裁，點選仍有效。",
+          "evidence": [
+            "navigation/Y14-320/via-list.png",
+            "core/Y14-320/04-west.png"
+          ]
+        },
+        {
+          "observation": "桌面十種引擎逐一切換並下載原生 SVG，patchwork 三節點零邊，其餘九種皆三節點三邊，與原版一致。",
+          "evidence": [
+            "extras/Y14/readback.json",
+            "extras/original/readback.json"
+          ]
+        },
+        {
+          "observation": "原版經 PNG 切至四種文字格式時，下載維持 PNG。此成品三尺寸各六個相符格式，JSON、XDOT、plain、PS 均另讀回七個節點與九條有向邊。",
+          "evidence": [
+            "core/Y14-1440/readback.json",
+            "core/Y14-390/readback.json",
+            "core/Y14-320/readback.json",
+            "host-key/original/readback.json"
+          ]
+        }
+      ],
+      "counts": {
+        "pass": 12
+      }
+    }
+  ],
+  "planned": 48,
+  "replay": "replay.sh",
+  "original": {
+    "evidence": [
+      "host-key/original/trace.json",
+      "host-key/original/readback.json",
+      "host-key/original/output-json-graphviz.png",
+      "extras/original/readback.json"
+    ],
+    "observation": "原版 Ace 搜尋、Undo、Redo、Vim 編輯及 u 皆正常。原 Share 的 AllOrigins 請求被攔一次後產生 compressed URL。先匯出 PNG 再選 json、xdot、plain、ps，四個 Download 都給 PNG。十種引擎中 patchwork 的原版 SVG 為三節點零邊。"
+  },
+  "counts": {
+    "pass": 46,
+    "fail": 2,
+    "blocked": 0,
+    "unobserved": 0
+  }
+}

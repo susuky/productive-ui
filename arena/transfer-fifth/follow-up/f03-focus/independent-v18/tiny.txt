@@ -1,0 +1,66 @@
+1440 rect_rx -0.003in 5 1
+320 rect_rx -0.003in 5 1
+390 rect_rx -0.003in 5 1
+FAIL tiny/1440-tiny reject -0.21px {"actual":"-0.21","expected":"34"}
+FAIL tiny/1440-tiny reject history -0.21px {"actual":2,"expected":1}
+1440 rect_height -0.21px -0.21 2
+FAIL tiny/320-tiny reject -0.21px {"actual":"-0.21","expected":"34"}
+FAIL tiny/320-tiny reject history -0.21px {"actual":2,"expected":1}
+320 rect_height -0.21px -0.21 2
+FAIL tiny/390-tiny reject -0.21px {"actual":"-0.21","expected":"34"}
+FAIL tiny/390-tiny reject history -0.21px {"actual":2,"expected":1}
+390 rect_height -0.21px -0.21 2
+FAIL tiny/1440-tiny reject -0.001in {"actual":"-0.096","expected":"71"}
+FAIL tiny/1440-tiny reject history -0.001in {"actual":2,"expected":1}
+1440 rect_width -0.001in -0.096 2
+FAIL tiny/320-tiny reject -0.001in {"actual":"-0.096","expected":"71"}
+FAIL tiny/320-tiny reject history -0.001in {"actual":2,"expected":1}
+320 rect_width -0.001in -0.096 2
+FAIL tiny/390-tiny reject -0.001in {"actual":"-0.096","expected":"71"}
+FAIL tiny/390-tiny reject history -0.001in {"actual":2,"expected":1}
+390 rect_width -0.001in -0.096 2
+FAIL tiny/320-tiny reject 1000.002in {"actual":"96000.192","expected":"5"}
+FAIL tiny/320-tiny reject history 1000.002in {"actual":2,"expected":1}
+320 rect_rx 1000.002in 96000.192 2
+FAIL tiny/390-tiny reject 1000.002in {"actual":"96000.192","expected":"5"}
+FAIL tiny/390-tiny reject history 1000.002in {"actual":2,"expected":1}
+390 rect_rx 1000.002in 96000.192 2
+FAIL tiny/1440-tiny reject 1000.002in {"actual":"96000.192","expected":"5"}
+FAIL tiny/1440-tiny reject history 1000.002in {"actual":2,"expected":1}
+1440 rect_rx 1000.002in 96000.192 2
+tiny/320-tiny 9 checks [
+  {
+    width: 320,
+    kind: 'console',
+    message: 'Error: <rect> attribute height: A negative value is not valid. ("-0.21")'
+  },
+  {
+    width: 320,
+    kind: 'console',
+    message: 'Error: <rect> attribute width: A negative value is not valid. ("-0.096")'
+  }
+]
+tiny/390-tiny 9 checks [
+  {
+    width: 390,
+    kind: 'console',
+    message: 'Error: <rect> attribute height: A negative value is not valid. ("-0.21")'
+  },
+  {
+    width: 390,
+    kind: 'console',
+    message: 'Error: <rect> attribute width: A negative value is not valid. ("-0.096")'
+  }
+]
+tiny/1440-tiny 9 checks [
+  {
+    width: 1440,
+    kind: 'console',
+    message: 'Error: <rect> attribute height: A negative value is not valid. ("-0.21")'
+  },
+  {
+    width: 1440,
+    kind: 'console',
+    message: 'Error: <rect> attribute width: A negative value is not valid. ("-0.096")'
+  }
+]

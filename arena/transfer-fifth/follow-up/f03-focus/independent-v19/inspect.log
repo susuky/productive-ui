@@ -1,0 +1,90 @@
+[
+  'text',
+  'Soda',
+  '<text id="simple" x="89" y="177" font-size="20" fill="#212135" style="cursor: text;">Soda</text>',
+  1
+]
+[
+  'text',
+  'Sodaef',
+  '<text id="simple" x="89" y="177" font-size="20" fill="#212135" style="cursor: text;">Sodaef</text>',
+  3
+]
+[
+  'text',
+  'Sodae',
+  '<text id="simple" x="89" y="177" font-size="20" fill="#212135" style="cursor: text;">Sodae</text>',
+  2
+]
+[
+  'text',
+  'SodaeQ',
+  '<text id="simple" x="89" y="177" font-size="20" fill="#212135" style="cursor: text;">SodaeQ</text>',
+  3
+]
+rect_width [
+  '<se-spin-input id="rect_width" data-attr="width" size="4" label="properties.w_label" title="properties.rect_width"></se-spin-input>',
+  undefined
+]
+rect_rx [
+  '<se-spin-input id="rect_rx" min="0" max="1000" step="1" size="3" title="properties.corner_radius" data-attr="rx" src="c_radius.svg"></se-spin-input>',
+  undefined
+]
+angle [
+  '<se-spin-input size="3" id="angle" min="-180" max="180" step="5" src="angle.svg" title="properties.angle"></se-spin-input>',
+  undefined
+]
+selected_x [
+  '<se-spin-input id="selected_x" data-attr="x" size="4" type="text" label="properties.x_label" title="properties.pos_x"></se-spin-input>',
+  undefined
+]
+elem_id [
+  '<se-input id="elem_id" data-attr="id" size="10" label="properties.id_label" title="properties.id"></se-input>',
+  undefined
+]
+[]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.click: Timeout 9000ms exceeded.
+Call log:
+[2m  - waiting for locator('#rect_rx input')[22m
+[2m    - locator resolved to <input name="" size="3" id="inner" part="inner input"/>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    17 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:43:30)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v19/inspect.cjs:5:7 {
+  log: [
+    "  - waiting for locator('#rect_rx input')",
+    '    - locator resolved to <input name="" size="3" id="inner" part="inner input"/>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    17 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

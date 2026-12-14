@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paperform · A4 sticker editor</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12 3 3 6-6"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M10 4a2.25 2.25 0 0 1 4 0l8 14a2 2 0 0 1-2 3H4a2 2 0 0 1-2-3Z M12 9v4m0 3v.5"/></symbol>
+    <symbol id="movement" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20m-4-4 4 4 4-4M8 6l4-4 4 4M6 8l-4 4 4 4m12-8 4 4-4 4"/></symbol>
+    <symbol id="letter" viewBox="0 0 24 24"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path fill="#253bd6" d="M3 1h26a2 2 0 0 1 2 2v16L19 31H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/>
+        <path fill="#b1e7bb" d="M19 31v-9a3 3 0 0 1 3-3h9Z"/>
+        <path stroke="white" stroke-width="2.5" d="M7 10h15M7 16h8"/>
+      </svg>
+      <strong>Paperform</strong>
+    </div>
+    <details>
+      <summary title="Project · Import or export JSON"><span id="project">Project</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <div class="menu">
+        <button id="import"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Import JSON</button>
+        <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export JSON</button>
+      </div>
+    </details>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <nav aria-label="Project tools">
+      <button id="undo" title="Undo (Ctrl or ⌘ + Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></svg><span>Undo</span></button>
+      <button id="save" title="Save in this browser (Ctrl or ⌘ + S)"><svg viewBox="0 0 24 24"><path d="M3 3h14l4 4v14H3ZM8 3v6h8V3M7 21v-8h10v8"/></svg>Save</button>
+      <i></i>
+      <button id="download" aria-label="Download SVG" title="Download this page as SVG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>SVG</span></button>
+      <button id="print" class="primary" title="Print this page" aria-label="Print"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3m-12-3h12v7H6zM17 11h1"/></svg><span>Print</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="inventory" aria-label="Stickers on this page" id="inventory">
+      <div class="section-title">
+        <svg aria-hidden="true"><use href="#stack"/></svg><h2>Stickers</h2><span id="count"></span>
+        <button class="mobile" id="closeList">Done</button>
+      </div>
+      <div id="list"></div>
+    </section>
+    <section class="workspace" aria-label="Page preview">
+      <div class="page-bar">
+        <div id="pages" role="group" aria-label="Pages"></div>
+        <button id="status" aria-live="polite" disabled></button>
+      </div>
+      <div class="board">
+        <div id="viewport">
+          <div id="canvas">
+            <svg id="paper" role="group" aria-label="A4 sticker sheet" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="paper-size">A4 &nbsp; 210 × 297 mm</span>
+        <div class="zoom" role="group" aria-label="Zoom">
+          <button id="less" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button id="fit" title="Fit page" aria-label="Fit page"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></svg><span>Fit</span></button>
+          <button id="more" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <span class="key">5 mm safe area</span>
+      </div>
+    </section>
+    <section class="properties" aria-label="Sticker properties">
+      <div class="section-title">
+        <svg aria-hidden="true"><use href="#movement"/></svg><h2>Edit sticker</h2>
+      </div>
+      <div class="selection">
+        <button id="selected" aria-controls="inventory" aria-expanded="false">
+          <span id="identity"></span><svg class="mobile" aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
+        <button id="mode" type="button" class="mobile" aria-pressed="false"><svg><use href="#letter"/></svg><span>Text &amp; date</span></button>
+      </div>
+      <div class="feedback">
+        <div id="warning" role="status"></div>
+        <button id="fix" hidden title="Move just this sticker to the nearest clear position">Find space</button>
+      </div>
+      <form id="edit" autocomplete="off">
+        <fieldset class="position">
+          <legend>Position <small>mm</small></legend>
+          <div class="pair">
+            <label>X <span class="mobile">mm</span><input type="number" step="any" aria-label="X" name="x" inputmode="decimal" required></label>
+            <label>Y <span class="mobile">mm</span><input type="number" step="any" aria-label="Y" name="y" inputmode="decimal" required></label>
+          </div>
+        </fieldset>
+        <div class="nudge" role="group" aria-label="Nudge by 1 mm">
+          <button type="button" data-x="-1" title="Move left 1 mm" aria-label="Move left 1 mm"><svg><use href="#arrow"/></svg></button>
+          <button type="button" data-y="-1" title="Move up 1 mm" aria-label="Move up 1 mm"><svg><use href="#arrow"/></svg></button>
+          <button type="button" data-y="1" title="Move down 1 mm" aria-label="Move down 1 mm"><svg><use href="#arrow"/></svg></button>
+          <button type="button" data-x="1" title="Move right 1 mm" aria-label="Move right 1 mm"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <fieldset class="size">
+          <legend>Size <small>mm</small></legend>
+          <div class="pair">
+            <label>Width<input type="number" step="any" min="0.1" name="width" inputmode="decimal" required></label>
+            <label>Height<input type="number" step="any" min="0.1" name="height" inputmode="decimal" required></label>
+          </div>
+        </fieldset>
+        <fieldset class="angle">
+          <legend>Rotation <small>°</small></legend>
+          <label><span class="mobile">Angle °</span><input aria-label="Rotation in degrees" name="rotation" inputmode="decimal" type="number" step="any" required></label>
+        </fieldset>
+        <div class="rotation">
+          <button type="button" id="left" title="Rotate left 90°" aria-label="Rotate left 90°"><svg viewBox="0 0 24 24"><path d="M4 3v6h6M4 9a8.5 8.5 0 1 1 .4 7"/></svg></button>
+          <button type="button" id="right" title="Rotate right 90°" aria-label="Rotate right 90°"><svg viewBox="0 0 24 24"><path d="M20 3v6h-6m6 0a8.5 8.5 0 1 0-.4 7"/></svg></button>
+        </div>
+        <fieldset class="words">
+          <legend>Artwork</legend>
+          <label>Text<input id="text" name="text" type="text"></label>
+          <label>Printed date<input id="date" name="date" type="text" placeholder="Optional"></label>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <div id="output" aria-hidden="true"></div>
+</body>
+</html>

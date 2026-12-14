@@ -1,0 +1,172 @@
+{
+  "index.html": [
+    [
+      28,
+      "      <button id=\"share\" aria-label=\"Share\" title=\"Share review\"><i data-icon=\"share\"></i><span>Share</span></button>"
+    ],
+    [
+      139,
+      "  <dialog id=\"share-dialog\" aria-labelledby=\"share-title\">"
+    ],
+    [
+      140,
+      "    <form method=\"dialog\"><h2 id=\"share-title\">Share review</h2><button aria-label=\"Close\"><i data-icon=\"close\"></i></button></form>"
+    ],
+    [
+      141,
+      "    <p id=\"summary\"></p>"
+    ],
+    [
+      142,
+      "    <label for=\"shareurl\">Review link</label>"
+    ],
+    [
+      143,
+      "    <input id=\"shareurl\" readonly>"
+    ],
+    [
+      144,
+      "    <div class=\"share-actions\"><button id=\"save-copy\"><i data-icon=\"save\"></i>Save file</button><button id=\"copy\">Copy link</button></div>"
+    ],
+    [
+      181,
+      "  <script src=\"graph-review.js\"></script>"
+    ],
+    [
+      182,
+      "  <script src=\"main.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ]
+  ],
+  "main.js": [
+    [
+      52,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      53,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      101,
+      "  function copyShareURL() {"
+    ],
+    [
+      102,
+      "    // Use upstream's local compressed URL without contacting a shortening service."
+    ],
+    [
+      103,
+      "    const compressedUrl = new URL(location.href);"
+    ],
+    [
+      104,
+      "    compressedUrl.hash = '';"
+    ],
+    [
+      105,
+      "    compressedUrl.search = '';"
+    ],
+    [
+      106,
+      "    compressedUrl.searchParams.set('engine', engineEl.value);"
+    ],
+    [
+      107,
+      "    compressedUrl.searchParams.set('compressed', LZString.compressToEncodedURIComponent(editor.getValue()));"
+    ],
+    [
+      108,
+      "    compressedUrl.searchParams.set('review', work.serialize());"
+    ],
+    [
+      109,
+      "    shareURLEl.value = compressedUrl.toString();"
+    ],
+    [
+      110,
+      "    work.share();"
+    ],
+    [
+      111,
+      "  }"
+    ],
+    [
+      334,
+      "  shareEl.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      357,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      358,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      359,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      360,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      361,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      362,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      363,
+      "    } else {"
+    ],
+    [
+      364,
+      "      show_error({ message: `invalid engine ${engine} selected` });"
+    ],
+    [
+      365,
+      "    }"
+    ],
+    [
+      395,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      396,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      397,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ]
+  ],
+  "graph-review.js": [
+    [
+      179,
+      "  function share() {"
+    ],
+    [
+      180,
+      "    $('summary').textContent = ['DOT source',engineEl.value+' layout',notes.size + (notes.size===1?' note':' notes'),selected].filter(Boolean).join(' · ');"
+    ],
+    [
+      181,
+      "    $('copy').textContent = 'Copy link';"
+    ],
+    [
+      182,
+      "    $('share-dialog').showModal();"
+    ],
+    [
+      183,
+      "    $('shareurl').select();"
+    ],
+    [
+      184,
+      "  }"
+    ]
+  ]
+}

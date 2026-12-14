@@ -1,0 +1,937 @@
+--- a/packages/svgcanvas/core/utilities.js
++++ b/packages/svgcanvas/core/utilities.js
+@@ -1430,5 +1430,4 @@
+ export const $qa = sel => [...document.querySelectorAll(sel)]
+ export const $click = (element, handler) => {
+   element.addEventListener('click', handler)
+-  element.addEventListener('touchend', handler)
+-}
++}
+--- a/packages/svgcanvas/core/text-actions.js
++++ b/packages/svgcanvas/core/text-actions.js
+@@ -557,8 +557,7 @@
+       svgCanvas.selectorManager.requestSelector(this.#curtext).showGrips(false)
+     }
+ 
+-    const str = this.#curtext.textContent
+-    const len = str.length
++    const len = this.#curtext.getNumberOfChars()
+ 
+     this.#textbb = utilsGetBBox(this.#curtext)
+ 
+@@ -609,6 +608,27 @@
+       x: end.x,
+       width: 0
+     })
++    // Input offsets include whitespace that SVG collapses. Keep those offsets
++    // mapped to rendered glyphs without rewriting the text or its tspan nodes.
++    const rendered = this.#chardata
++    const input = this.#textinput.value
++    const collapse = ['normal', 'nowrap', 'pre-line'].includes(getComputedStyle(this.#curtext).whiteSpace)
++    const lastVisible = input.trimEnd().length
++    let position = 0
++    let started = false
++    let space = false
++    this.#chardata = []
++    for (let n = 0; n <= input.length; n++) {
++      this.#chardata.push(rendered[Math.min(position, len)])
++      const whitespace = /\s/.test(input[n] || '')
++      if (!collapse || !whitespace) {
++        position++
++        started = true
++      } else if (started && !space && n < lastVisible) {
++        position++
++      }
++      space = whitespace
++    }
+     this.#setSelection(this.#textinput.selectionStart, this.#textinput.selectionEnd, true)
+   }
+ }
+--- a/packages/svgcanvas/core/touch.js
++++ b/packages/svgcanvas/core/touch.js
+@@ -30,11 +30,11 @@
+     screenY,
+     clientX,
+     clientY,
+-    // MouseEvent interface (defaults) - these could be removed
+-    ctrlKey: false,
+-    altKey: false,
+-    shiftKey: false,
+-    metaKey: false,
++    // Preserve keyboard modifiers from the original touch interaction.
++    ctrlKey: ev.ctrlKey,
++    altKey: ev.altKey,
++    shiftKey: ev.shiftKey,
++    metaKey: ev.metaKey,
+     button: 0, // main button (usually left)
+     relatedTarget: null
+   })
+--- a/packages/svgcanvas/core/elem-get-set.js
++++ b/packages/svgcanvas/core/elem-get-set.js
+@@ -426,7 +426,7 @@
+   while (i--) {
+     const elem = selectedElements[i]
+     if (elem) {
+-      if (elem.tagName === 'g') {
++      if (elem.tagName === 'g' || elem.tagName === 'text') {
+         walkTree(elem, addNonG)
+       } else if (type === 'fill') {
+         if (elem.tagName !== 'polyline' && elem.tagName !== 'line') {
+--- a/packages/svgcanvas/core/event.js
++++ b/packages/svgcanvas/core/event.js
+@@ -742,13 +742,12 @@
+           }
+           // no change in position/size, so maybe we should move to pathedit
+         } else {
+-          t = evt.target
+-          if (selectedElements[0].nodeName === 'path' && !selectedElements[1]) {
++          t = svgCanvas.getMouseTarget(evt)
++          if (t.tagName === 'a' && t.childNodes.length === 1) t = t.firstChild
++          if (evt.shiftKey || svgCanvas.additiveSelection) {
++            if (tempJustSelected !== t) svgCanvas.removeFromSelection([t])
++          } else if (selectedElements[0].nodeName === 'path' && !selectedElements[1]) {
+             svgCanvas.pathActions.select(selectedElements[0])
+-            // if it was a path
+-            // else, if it was selected and this is a shift-click, remove it from selection
+-          } else if ((evt.shiftKey || svgCanvas.additiveSelection) && tempJustSelected !== t) {
+-            svgCanvas.removeFromSelection([t])
+           }
+         } // no change in mouse position
+ 
+@@ -992,27 +991,21 @@
+       aniDur = 0
+     }
+ 
+-    // Ideally this would be done on the endEvent of the animation,
+-    // but that doesn't seem to be supported in Webkit
+-    setTimeout(() => {
+-      if (cAni) { cAni.remove() }
+-      element.setAttribute('opacity', curShape.opacity)
+-      element.setAttribute('style', 'pointer-events:inherit')
+-      cleanupElement(element)
+-      if (svgCanvas.getCurrentMode() === 'path') {
+-        svgCanvas.pathActions.toEditMode(element)
+-      } else if (svgCanvas.getCurConfig().selectNew) {
+-        const modes = ['circle', 'ellipse', 'square', 'rect', 'fhpath', 'line', 'fhellipse', 'fhrect', 'star', 'polygon', 'shapelib']
+-        if (modes.indexOf(svgCanvas.getCurrentMode()) !== -1 && !evt.altKey) {
+-          svgCanvas.setMode('select')
+-        }
+-        svgCanvas.selectOnly([element], true)
+-      }
+-      // we create the insert command that is stored on the stack
+-      // undo means to call cmd.unapply(), redo means to call cmd.apply()
+-      svgCanvas.addCommandToHistory(new InsertElementCommand(element))
+-      svgCanvas.call('changed', [element])
+-    }, aniDur * 1000)
++    element.setAttribute('opacity', curShape.opacity)
++    element.setAttribute('style', 'pointer-events:inherit')
++    cleanupElement(element)
++    if (svgCanvas.getCurrentMode() === 'path') {
++      svgCanvas.pathActions.toEditMode(element)
++    } else if (svgCanvas.getCurConfig().selectNew) {
++      const modes = ['circle', 'ellipse', 'square', 'rect', 'fhpath', 'line', 'fhellipse', 'fhrect', 'star', 'polygon', 'shapelib']
++      if (modes.indexOf(svgCanvas.getCurrentMode()) !== -1 && !evt.altKey) {
++        svgCanvas.setMode('select')
++      }
++      svgCanvas.selectOnly([element], true)
++    }
++    svgCanvas.addCommandToHistory(new InsertElementCommand(element))
++    svgCanvas.call('changed', [element])
++    if (cAni) setTimeout(() => cAni.remove(), aniDur * 1000)
+   }
+   svgCanvas.setStartTransform(null)
+ }
+@@ -1355,6 +1348,12 @@
+       })
+       break
+     case 'text':
++      if (mouseTarget.localName === 'text') {
++        svgCanvas.selectOnly([mouseTarget])
++        svgCanvas.textActions.select(mouseTarget, pt.x, pt.y)
++        svgCanvas.setStarted(false)
++        break
++      }
+       svgCanvas.setStarted(true)
+       /* const newText = */ svgCanvas.addSVGElementsFromJson({
+         element: 'text',
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -49,6 +49,16 @@
+       } else if (eventType === EventTypes.AFTER_APPLY || eventType === EventTypes.AFTER_UNAPPLY) {
+         const cmdType = cmd.type()
+         const isApply = (eventType === EventTypes.AFTER_APPLY)
++        if (cmdType === 'BatchCommand' && cmd.documentStates) {
++          const state = cmd.documentStates[isApply ? 'after' : 'before']
++          svgCanvas.current_drawing_ = state.drawing
++          svgCanvas.setSvgContent(state.drawing.getSvgElem())
++          svgCanvas.contentW = state.width
++          svgCanvas.contentH = state.height
++          svgCanvas.setZoom(state.zoom)
++          svgCanvas.setUseData(svgCanvas.getSvgContent())
++          svgCanvas.call('sourcechanged', [svgCanvas.getSvgContent()])
++        }
+         if (cmdType === 'ChangeElementCommand' && cmd.elem === svgCanvas.getSvgContent()) {
+           const values = isApply ? cmd.newValues : cmd.oldValues
+           if (values.width !== null && values.width !== undefined && values.width !== '') {
+@@ -99,24 +109,6 @@
+           // If stdDeviation was changed, update the blur.
+           if (values.stdDeviation) {
+             svgCanvas.setBlurOffsets(cmd.elem.parentNode, values.stdDeviation)
+-          }
+-          if (cmd.elem.tagName === 'text') {
+-            const [dx, dy] = [cmd.newValues.x - cmd.oldValues.x,
+-              cmd.newValues.y - cmd.oldValues.y]
+-
+-            const tspans = cmd.elem.children
+-
+-            for (let i = 0; i < tspans.length; i++) {
+-              let x = Number(tspans[i].getAttribute('x'))
+-              let y = Number(tspans[i].getAttribute('y'))
+-
+-              const unapply = (eventType === EventTypes.AFTER_UNAPPLY)
+-              x = unapply ? x - dx : x + dx
+-              y = unapply ? y - dy : y + dy
+-
+-              tspans[i].setAttribute('x', x)
+-              tspans[i].setAttribute('y', y)
+-            }
+           }
+         }
+       }
+@@ -161,7 +153,8 @@
+     const elem = elems[0]
+     const oldId = elem.id
+     if (oldId !== newValue) {
+-      svgCanvas.clearSelection()
++      // Only publish the reselected element. A transient empty selection collapses the property toolbar.
++      svgCanvas.clearSelection(true)
+       elem.id = newValue
+       svgCanvas.addToSelection([elem], true)
+       svgCanvas.call('elementRenamed', { elem, oldId, newId: newValue })
+@@ -192,6 +185,9 @@
+       continue
+     }
+ 
++    const textPosition = elem.tagName === 'text' && (attr === 'x' || attr === 'y')
++    const oldPositionCount = textPosition ? elem[attr].baseVal.numberOfItems : 0
++    const oldPosition = oldPositionCount ? elem[attr].baseVal.getItem(0).value : 0
+     let oldval = attr === '#text' ? elem.textContent : elem.getAttribute(attr)
+     if (!oldval) { oldval = '' }
+     if (oldval !== String(newValue)) {
+@@ -216,6 +212,24 @@
+         elem.setAttribute(attr, newValue)
+       } else {
+         elem.removeAttribute(attr)
++      }
++
++      if (textPosition) {
++        const positions = elem[attr].baseVal
++        const delta = (positions.numberOfItems ? positions.getItem(0).value : 0) - oldPosition
++        if (oldPositionCount > 1 && positions.numberOfItems) {
++          elem.setAttribute(attr, oldval)
++          for (let n = 0; n < positions.numberOfItems; n++) {
++            positions.getItem(n).value += delta
++          }
++        }
++        for (const span of elem.querySelectorAll('tspan')) {
++          if (!span.hasAttribute(attr)) continue
++          const values = span[attr].baseVal
++          for (let n = 0; n < values.numberOfItems; n++) {
++            values.getItem(n).value += delta
++          }
++        }
+       }
+ 
+       // Go into "select" mode for text changes
+@@ -302,7 +316,15 @@
+ export const changeSelectedAttributeMethod = (attr, val, elems) => {
+   const selectedElements = svgCanvas.getSelectedElements()
+   elems = elems || selectedElements
+-  svgCanvas.undoMgr.beginUndoableChange(attr, elems)
++  const affected = [...elems]
++  if (attr === 'x' || attr === 'y') {
++    for (const elem of elems) {
++      if (elem?.tagName === 'text') {
++        affected.push(...elem.querySelectorAll('tspan[' + attr + ']'))
++      }
++    }
++  }
++  svgCanvas.undoMgr.beginUndoableChange(attr, affected)
+ 
+   changeSelectedAttributeNoUndoMethod(attr, val, elems)
+ 
+--- a/packages/svgcanvas/core/history.js
++++ b/packages/svgcanvas/core/history.js
+@@ -187,6 +187,10 @@
+  * @implements {module:history.HistoryCommand}
+ */
+ export class MoveElementCommand extends Command {
++  type () {
++    return 'MoveElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The DOM element that was moved
+   * @param {Element} oldNextSibling - The element's next sibling before it was moved
+@@ -241,6 +245,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class InsertElementCommand extends Command {
++  type () {
++    return 'InsertElementCommand'
++  }
++
+   /**
+    * @param {Element} elem - The newly added DOM element
+    * @param {string} text - An optional string visible to user related to this change
+@@ -288,6 +296,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class RemoveElementCommand extends Command {
++  type () {
++    return 'RemoveElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The removed DOM element
+   * @param {Node} oldNextSibling - The DOM element's nextSibling when it was in the DOM
+@@ -345,6 +357,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class ChangeElementCommand extends Command {
++  type () {
++    return 'ChangeElementCommand'
++  }
++
+   /**
+   * @param {Element} elem - The DOM element that was changed
+   * @param {module:history.CommandAttributes} attrs - Attributes to be changed with the values they had *before* the change
+@@ -379,7 +395,11 @@
+       Object.entries(this.newValues).forEach(([attr, value]) => {
+         const isNullishOrEmpty = value === null || value === undefined || value === ''
+         if (attr === '#text') {
+-          this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          if (this.textNodes) {
++            this.elem.replaceChildren(...this.textNodes.after)
++          } else {
++            this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          }
+         } else if (attr === '#href') {
+           if (isNullishOrEmpty) {
+             this.elem.removeAttribute('href')
+@@ -388,7 +408,6 @@
+             setHref(this.elem, String(value))
+           }
+         } else if (isNullishOrEmpty) {
+-          this.elem.setAttribute(attr, '')
+           this.elem.removeAttribute(attr)
+         } else {
+           this.elem.setAttribute(attr, value)
+@@ -416,7 +435,11 @@
+       Object.entries(this.oldValues).forEach(([attr, value]) => {
+         const isNullishOrEmpty = value === null || value === undefined || value === ''
+         if (attr === '#text') {
+-          this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          if (this.textNodes) {
++            this.elem.replaceChildren(...this.textNodes.before)
++          } else {
++            this.elem.textContent = value === null || value === undefined ? '' : String(value)
++          }
+         } else if (attr === '#href') {
+           if (isNullishOrEmpty) {
+             this.elem.removeAttribute('href')
+@@ -448,6 +471,10 @@
+ * @implements {module:history.HistoryCommand}
+ */
+ export class BatchCommand extends Command {
++  type () {
++    return 'BatchCommand'
++  }
++
+   /**
+   * @param {string} [text] - An optional string visible to user related to this change
+   */
+@@ -638,12 +665,13 @@
+       const elem = elems[i]
+       if (!elem) { continue }
+       elements[i] = elem
+-      oldValues[i] = elem.getAttribute(attrName)
++      oldValues[i] = attrName === '#text' ? elem.textContent : elem.getAttribute(attrName)
+     }
+     this.undoableChangeStack[p] = {
+       attrName,
+       oldValues,
+-      elements
++      elements,
++      textNodes: attrName === '#text' ? elements.map(elem => elem ? [...elem.childNodes] : []) : null
+     }
+   }
+ 
+@@ -664,8 +692,13 @@
+       if (!elem) { continue }
+       const changes = {}
+       changes[attrName] = changeset.oldValues[i]
+-      if (changes[attrName] !== elem.getAttribute(attrName)) {
+-        batchCmd.addSubCommand(new ChangeElementCommand(elem, changes, attrName))
++      const value = attrName === '#text' ? elem.textContent : elem.getAttribute(attrName)
++      if (changes[attrName] !== value) {
++        const command = new ChangeElementCommand(elem, changes, attrName)
++        if (changeset.textNodes) {
++          command.textNodes = { before: changeset.textNodes[i], after: [...elem.childNodes] }
++        }
++        batchCmd.addSubCommand(command)
+       }
+     }
+     this.undoableChangeStack[p] = null
+--- a/packages/svgcanvas/core/svg-exec.js
++++ b/packages/svgcanvas/core/svg-exec.js
+@@ -333,19 +333,20 @@
+       out.push('>')
+       indent++
+       let bOneLine = false
++      const textFlow = elem.localName === 'text' || Boolean(elem.parentElement?.closest('text'))
+ 
+       for (let i = 0; i < childs.length; i++) {
+         const child = childs.item(i)
+         switch (child.nodeType) {
+           case 1: // element node
+-            out.push('\n')
+-            out.push(svgCanvas.svgToString(child, indent))
++            if (!textFlow) out.push('\n')
++            out.push(svgCanvas.svgToString(child, textFlow ? 0 : indent))
+             break
+           case 3: {
+             // text node
+             let str = child.nodeValue
+             // Do not trim values of <text> tags.
+-            if (child.parentElement?.nodeName !== 'text') {
++            if (!textFlow) {
+               str = child.nodeValue.replace(/^\s+|\s+$/g, '')
+             }
+             if (str !== '') {
+@@ -355,15 +356,19 @@
+             break
+           }
+           case 4: // cdata node
+-            out.push('\n')
+-            out.push(new Array(indent + 1).join(' '))
++            if (!textFlow) {
++              out.push('\n')
++              out.push(new Array(indent + 1).join(' '))
++            }
+             out.push('<![CDATA[')
+             out.push(child.nodeValue)
+             out.push(']]>')
+             break
+           case 8: // comment
+-            out.push('\n')
+-            out.push(new Array(indent + 1).join(' '))
++            if (!textFlow) {
++              out.push('\n')
++              out.push(new Array(indent + 1).join(' '))
++            }
+             out.push('<!--')
+             out.push(child.data)
+             out.push('-->')
+@@ -371,7 +376,7 @@
+         } // switch on node type
+       }
+       indent--
+-      if (!bOneLine) {
++      if (!bOneLine && !textFlow) {
+         out.push('\n')
+         for (let i = 0; i < indent; i++) {
+           out.push(' ')
+@@ -416,6 +421,14 @@
+     svgCanvas.prepareSvg(newDoc)
+ 
+     const batchCmd = new BatchCommand('Change Source')
++    batchCmd.documentStates = {
++      before: {
++        drawing: svgCanvas.getCurrentDrawing(),
++        width: svgCanvas.contentW,
++        height: svgCanvas.contentH,
++        zoom: svgCanvas.getZoom()
++      }
++    }
+ 
+     // remove old svg document
+     const { nextSibling } = svgCanvas.getSvgContent()
+@@ -628,6 +641,12 @@
+ 
+     // reset zoom
+     svgCanvas.setZoom(1)
++    batchCmd.documentStates.after = {
++      drawing: svgCanvas.getCurrentDrawing(),
++      width: svgCanvas.contentW,
++      height: svgCanvas.contentH,
++      zoom: svgCanvas.getZoom()
++    }
+ 
+     svgCanvas.clearSelection()
+     pathModule.clearData()
+--- a/packages/svgcanvas/core/selected-elem.js
++++ b/packages/svgcanvas/core/selected-elem.js
+@@ -1442,5 +1442,5 @@
+     }
+   }
+   svgCanvas.selectOnly([elem], true)
+-  svgCanvas.call('selected', selectedElements)
+-}
++  svgCanvas.call('selected', svgCanvas.getSelectedElements())
++}
+--- a/packages/svgcanvas/core/recalculate.js
++++ b/packages/svgcanvas/core/recalculate.js
+@@ -421,6 +421,22 @@
+       break
+   }
+ 
++  if (['text', 'tspan', 'use'].includes(selected.tagName)) {
++    const original = {
++      x: selected.getAttribute('x'),
++      y: selected.getAttribute('y'),
++      transform: svgCanvas.getStartTransform() || ''
++    }
++    const before = transformListSignature(tlist)
++    normalizeRetainedTransformList(selected, tlist, svgroot)
++    if (tlist.numberOfItems === 0) selected.removeAttribute('transform')
++    if (transformListSignature(tlist) !== before) {
++      batchCmd.addSubCommand(new ChangeElementCommand(selected, original))
++      return batchCmd
++    }
++    return null
++  }
++
+   // Collect initial attribute values
+   if (attrs.length) {
+     attrs.forEach(attr => {
+@@ -443,19 +459,6 @@
+   }
+   // Save the start transform value
+   initial.transform = svgCanvas.getStartTransform() || ''
+-
+-  if (['text', 'tspan', 'use'].includes(selected.tagName)) {
+-    const before = transformListSignature(tlist)
+-    normalizeRetainedTransformList(selected, tlist, svgroot)
+-    if (tlist.numberOfItems === 0) {
+-      selected.removeAttribute('transform')
+-    }
+-    if (transformListSignature(tlist) !== before) {
+-      batchCmd.addSubCommand(new ChangeElementCommand(selected, initial))
+-      return batchCmd
+-    }
+-    return null
+-  }
+ 
+   let oldcenter, newcenter
+ 
+--- a/src/editor/svgedit.css
++++ b/src/editor/svgedit.css
+@@ -634,6 +634,7 @@
+     grid-template-rows: 44px 15px minmax(0, 1fr) auto 44px;
+   }
+   #tools_top {
++    scroll-padding: 0 2px 0 84px; /* 82px sticky history panel plus focus outline */
+     flex-wrap: nowrap;
+     align-items: center;
+     overflow-x: auto;
+--- a/src/editor/EditorStartup.js
++++ b/src/editor/EditorStartup.js
+@@ -274,9 +274,47 @@
+       eventNames.split(' ').forEach((eventName) => element.addEventListener(eventName, listener, false))
+     }
+ 
+-    addListenerMulti($id('text'), 'keyup input', (evt) => {
+-      this.svgCanvas.setTextContent(evt.currentTarget.value)
+-    })
++    const textInput = $id('text')
++    let composition = null
++    const previewComposition = () => {
++      this.svgCanvas.changeSelectedAttributeNoUndo('#text', textInput.value, [composition.elem])
++      this.svgCanvas.textActions.init()
++      this.svgCanvas.textActions.setCursor()
++    }
++    textInput.addEventListener('compositionstart', () => {
++      const elem = this.svgCanvas.getSelectedElements()[0]
++      composition = { elem, value: elem.textContent, nodes: [...elem.childNodes] }
++      this.svgCanvas.undoMgr.beginUndoableChange('#text', [elem])
++    })
++    textInput.addEventListener('compositionend', () => {
++      if (!composition) return
++      previewComposition()
++      if (textInput.value === composition.value) {
++        composition.elem.replaceChildren(...composition.nodes)
++      }
++      const command = this.svgCanvas.undoMgr.finishUndoableChange()
++      if (!command.isEmpty()) this.svgCanvas.addCommandToHistory(command)
++      composition = null
++    })
++    textInput.addEventListener('input', (evt) => {
++      if (composition) previewComposition()
++      else this.svgCanvas.setTextContent(evt.currentTarget.value)
++    })
++    textInput.addEventListener('keyup', () => {
++      if (this.svgCanvas.getCurrentMode() !== 'textedit') return
++      this.svgCanvas.textActions.init()
++      this.svgCanvas.textActions.setCursor()
++    })
++    document.addEventListener('keydown', (evt) => {
++      if (evt.target !== textInput && evt.target !== document.body) return
++      if (composition || evt.isComposing || evt.altKey || !(evt.ctrlKey || evt.metaKey)) return
++      const key = evt.key.toLowerCase()
++      if (key !== 'z' && key !== 'y') return
++      evt.preventDefault()
++      evt.stopImmediatePropagation()
++      if (key === 'y' || evt.shiftKey) this.topPanel.clickRedo()
++      else this.topPanel.clickUndo()
++    }, true)
+ 
+     $id('link_url').addEventListener('change', (evt) => {
+       if (evt.currentTarget.value.length) {
+--- a/src/editor/panels/PaletteLibrary.js
++++ b/src/editor/panels/PaletteLibrary.js
+@@ -69,7 +69,7 @@
+     this.list.onchange = () => {
+       this.active = this.items[this.list.selectedIndex]
+       this.drawSwatches()
+-      if (this.items.length > 1 && this.persist(this.items, this.active)) showMessage(get('error'))
++      if (this.items.length > 1) this.persist(this.items, this.active)
+     }
+     get('add').onclick = () => this.addRow(this.fillColor(), true)
+     get('cancel').onclick = () => this.dialog.close()
+@@ -286,10 +286,15 @@
+       colors.push(value)
+     }
+     if (!colors.length) return this.error(this.get('add'), 'Add at least one color.')
++    if (this.editing?.name === name && this.editing.colors.join() === colors.join()) {
++      this.dialog.close()
++      this.list.focus({ preventScroll: true })
++      return
++    }
+     const palette = { name, colors }
+     const items = [...this.items]
+     items[this.editing ? items.indexOf(this.editing) : items.length] = palette
+-    this.commit(items, palette)
++    this.commit(items, palette, this.editing ? 'Edit palette' : 'Create palette')
+   }
+ 
+   remove () {
+@@ -299,12 +304,13 @@
+       return
+     }
+     const items = this.items.filter(item => item !== this.editing)
+-    this.commit(items, items[items.length - 1])
++    this.commit(items, items[items.length - 1], 'Delete palette')
+   }
+ 
+   persist (items, active) {
+     try {
+       localStorage.setItem(this.key, JSON.stringify({ palettes: items.slice(1), active: active.name }))
++      showMessage(this.get('error'))
+       return true
+     } catch {
+       showMessage(this.get(this.dialog.open ? 'message' : 'error'), 'Could not save. Allow browser storage or free up space and retry.')
+@@ -312,12 +318,31 @@
+     }
+   }
+ 
+-  commit (items, active) {
+-    if (!this.persist(items, active)) return
++  showPalettes (items, active) {
+     this.items = items
+     this.active = active
+-    showMessage(this.get('error'))
+     this.refresh()
++    this.panel.editor.topPanel.updateContextPanel()
++  }
++
++  commit (items, active, text) {
++    if (!this.persist(items, active)) return
++    const previousItems = this.items
++    const previousActive = this.active
++    // Palette edits replace items. Replay them without the SVG change events
++    // that clear the drawing selection and mark the document as modified.
++    const restore = (items, active) => {
++      this.persist(items, active)
++      this.showPalettes(items, active)
++    }
++    this.canvas.addCommandToHistory({
++      type: () => 'PaletteCommand',
++      getText: () => text,
++      elements: () => [],
++      apply: () => restore(items, active),
++      unapply: () => restore(previousItems, previousActive)
++    })
++    this.showPalettes(items, active)
+     if (this.dialog.open) this.dialog.close()
+     this.list.focus({ preventScroll: true })
+   }
+@@ -345,6 +370,6 @@
+     while (this.items.some(p => p.name.toLowerCase() === item.name.toLowerCase())) {
+       item.name = original + ' (' + n++ + ')'
+     }
+-    this.commit([...this.items, item], item)
++    this.commit([...this.items, item], item, 'Import palette')
+   }
+ }
+--- a/src/editor/panels/TopPanel.html
++++ b/src/editor/panels/TopPanel.html
+@@ -188,7 +188,7 @@
+       values="spacing::spacingAndGlyphs"></se-select>
+   </div>
+   <!-- Not visible, but still used -->
+-  <input id="text" type="text" size="35" />
++  <input id="text" type="text" size="35" tabindex="-1" />
+   <div class="container_panel">
+     <div class="tool_sep"></div>
+     <se-input id="g_title" data-attr="title" size="8" label="properties.label"></se-input>
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -403,13 +403,6 @@
+           $id('tool_length_adjust').value =
+             elem.getAttribute('lengthAdjust') ?? 0
+           $id('text').value = elem.textContent
+-          if (this.editor.svgCanvas.addedNew) {
+-            // Timeout needed for IE9
+-            setTimeout(() => {
+-              $id('text').focus()
+-              $id('text').select()
+-            }, 100)
+-          }
+           // text
+         } else if (
+           tagName === 'image' &&
+@@ -990,11 +983,27 @@
+         if (event.key === 'Enter' || event.key === ' ') {
+           event.preventDefault()
+           if (!button.disabled) button.click()
++        } else if (event.key === 'Escape') {
++          event.preventDefault()
++          button.blur()
+         }
+       }
+     }
+-    $id('tool_undo').addEventListener('click', this.clickUndo.bind(this))
+-    $id('tool_redo').addEventListener('click', this.clickRedo.bind(this))
++    $id('tool_undo').addEventListener('click', event => {
++      this.clickUndo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('tool_redo').addEventListener('click', event => {
++      this.clickRedo()
++      if (event.detail > 0) event.currentTarget.blur()
++    })
++    $id('workarea').addEventListener('pointerdown', () => {
++      const host = document.activeElement
++      if (host === $id('text') || $id('workarea').contains(host)) return
++      let focused = host
++      while (focused.shadowRoot?.activeElement) focused = focused.shadowRoot.activeElement
++      focused.blur()
++    }, true)
+     $click($id('tool_clone'), this.clickClone.bind(this))
+     $click($id('tool_clone_multi'), this.clickClone.bind(this))
+     $click($id('tool_delete'), this.deleteSelected.bind(this))
+@@ -1066,6 +1075,16 @@
+     $id('image_url').addEventListener('change', evt => {
+       this.setImageURL(evt.currentTarget.value)
+     })
++
++    // A swipe may move the active field away. Reveal it when editing resumes.
++    const toolbar = $id('tools_top')
++    for (const type of ['focusin', 'keydown', 'input']) {
++      toolbar.addEventListener(type, ({ target }) => {
++        if (target.matches('se-input, se-spin-input')) {
++          target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
++        }
++      })
++    }
+ 
+     // all top panel attributes
+     ;[
+--- a/src/editor/components/seInput.js
++++ b/src/editor/components/seInput.js
+@@ -185,10 +185,10 @@
+       this.value = e.target.value
+       this.dispatchEvent(this.$event)
+     })
+-    this.$input.addEventListener('keyup', (e) => {
++    this.$input.addEventListener('keydown', (e) => {
++      if (e.key !== 'Enter') return
+       e.preventDefault()
+-      this.value = e.target.value
+-      this.dispatchEvent(this.$event)
++      this.$input.blur()
+     })
+   }
+ }
+--- a/src/editor/components/seSpinInput.js
++++ b/src/editor/components/seSpinInput.js
+@@ -1,6 +1,9 @@
+ /* globals svgEditor */
+ import '../dialogs/se-elix/define/NumberSpinBox.js'
+ import { t } from '../locale.js'
++import SvgCanvas from '@svgedit/svgcanvas'
++
++const unitAttributes = ['x', 'y', 'x1', 'y1', 'x2', 'y2', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry']
+ 
+ const template = document.createElement('template')
+ template.innerHTML = `
+@@ -68,6 +71,18 @@
+     this.$img = this._shadowRoot.querySelector('img')
+     this.$label = this._shadowRoot.getElementById('label')
+     this.$input = this._shadowRoot.querySelector('elix-number-spin-box')
++    // Geometry fields retain fractional offsets when stepping by whole units.
++    // The native number spinner otherwise parses and rounds to the step precision.
++    this.$input.parseValue = value => {
++      const raw = String(value).trim().toLowerCase()
++      const attr = this.getAttribute('data-attr')
++      if (!Number.isFinite(Number(raw)) && unitAttributes.includes(attr) &&
++        SvgCanvas.isValidUnit(attr, raw, svgEditor.selectedElement)) {
++        return SvgCanvas.convertUnit(SvgCanvas.convertToNum(attr, raw))
++      }
++      return Number.parseFloat(raw)
++    }
++    this.$input.formatValue = value => String(value)
+     this.imgPath = svgEditor.configObj.curConfig.imgPath
+     this.committedValue = this.$input.value
+     this.manualEdit = false
+@@ -78,7 +93,13 @@
+     const normalized = String(value).trim()
+     if (normalized === '') return false
+ 
+-    const number = Number(normalized)
++    let number = Number(normalized)
++    if (!Number.isFinite(number)) {
++      const attr = this.getAttribute('data-attr')
++      if (!unitAttributes.includes(attr) ||
++        !SvgCanvas.isValidUnit(attr, normalized, svgEditor.selectedElement)) return false
++      number = SvgCanvas.convertToNum(attr, normalized.toLowerCase())
++    }
+     if (!Number.isFinite(number)) return false
+ 
+     const min = this.getAttribute('min')
+@@ -92,12 +113,13 @@
+   }
+ 
+   #commitValue (value) {
+-    if (!this.#isValidValue(value)) {
++    const normalized = String(value).trim().toLowerCase()
++    if (!this.#isValidValue(normalized)) {
+       this.#revertValue()
+       return
+     }
+ 
+-    this.value = value
++    this.value = normalized
+     this.committedValue = String(this.value)
+     this.manualEdit = false
+     this.#dispatchChange()
+@@ -124,7 +146,7 @@
+     inputRoot.addEventListener('input', (e) => {
+       if (e.target?.id !== 'input') return
+       this.manualEdit = true
+-    })
++    }, true)
+     inputRoot.addEventListener('keydown', (e) => {
+       const input = e.target
+       if (input?.id !== 'input') return
+@@ -135,9 +157,18 @@
+         e.preventDefault()
+         this.#revertValue()
+       } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+-        this.manualEdit = false
+-      }
+-    })
++        const value = input.value.trim().toLowerCase()
++        if (this.manualEdit && !Number.isFinite(Number(value)) && this.#isValidValue(value)) {
++          e.preventDefault()
++          e.stopImmediatePropagation()
++          if (e.key === 'ArrowUp') this.$input.stepUp()
++          else this.$input.stepDown()
++          this.#commitValue(this.$input.value)
++        } else {
++          this.manualEdit = false
++        }
++      }
++    }, true)
+     inputRoot.addEventListener('blur', (e) => {
+       const input = e.target
+       if (input?.id !== 'input') return
+--- a/src/editor/extensions/ext-opensave/ext-opensave.js
++++ b/src/editor/extensions/ext-opensave/ext-opensave.js
+@@ -39,6 +39,21 @@
+     const { svgCanvas } = svgEditor
+     const { $id, $click } = svgCanvas
+     await loadExtensionTranslation(svgEditor)
++    const documentFiles = new WeakMap()
++    const rememberFile = () => documentFiles.set(svgCanvas.getCurrentDrawing(), {
++      handle,
++      name: svgEditor.title
++    })
++    rememberFile()
++    svgCanvas.bind('sourcechanged', () => {
++      const file = documentFiles.get(svgCanvas.getCurrentDrawing())
++      if (file) {
++        handle = file.handle
++        svgEditor.topPanel.updateTitle(file.name)
++      } else {
++        rememberFile()
++      }
++    })
+     /**
+     * @param {Event} e
+     * @returns {void}
+@@ -149,7 +164,9 @@
+       svgEditor.zoomImage()
+       svgEditor.layersPanel.populateLayers()
+       svgEditor.topPanel.updateContextPanel()
++      handle = null
+       svgEditor.topPanel.updateTitle('untitled.svg')
++      rememberFile()
+     }
+ 
+     /**
+@@ -159,19 +176,19 @@
+      * @returns {void}
+      */
+     const clickOpen = async function () {
+-      // ask user before clearing an unsaved SVG
+-      const response = await svgEditor.openPrep()
+-      if (response === 'Cancel') { return }
++      // Opening is a reversible document change; cancelling the picker keeps this document.
+       try {
+         const blob = await fileOpen({
+           mimeTypes: ['image/*']
+         })
++        if (!blob) return
+         const svgContent = await blob.text()
+-        svgCanvas.clear()
++        rememberFile()
+         await svgEditor.loadSvgString(svgContent)
+         svgEditor.updateCanvas(true)
+         handle = blob.handle
+         svgEditor.topPanel.updateTitle(blob.name)
++        rememberFile()
+         svgEditor.svgCanvas.runExtensions('onOpenedDocument', {
+           name: blob.name,
+           lastModified: blob.lastModified,
+@@ -232,7 +249,7 @@
+         const b64Data = svgCanvas.encode64(svg)
+         const blob = b64toBlob(b64Data, 'image/svg+xml')
+         try {
+-          if (type === 'save' && handle !== null) {
++          if (type === 'save' && handle) {
+             const throwIfExistingHandleNotGood = false
+             handle = await fileSave(blob, {
+               fileName: 'untitled.svg',
+@@ -244,8 +261,9 @@
+               extensions: ['.svg']
+             })
+           }
++          if (handle) svgEditor.topPanel.updateTitle(handle.name)
++          rememberFile()
+           if (!handle) return // Download completed without a native file handle.
+-          svgEditor.topPanel.updateTitle(handle.name)
+           svgCanvas.runExtensions('onSavedDocument', {
+             name: handle.name,
+             kind: handle.kind

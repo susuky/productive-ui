@@ -1,0 +1,46 @@
+const ime=async(t,value)=>{t.step('composition',value);await t.cdp.send('Input.imeSetComposition',{text:value,selectionStart:value.length,selectionEnd:value.length})}
+const commit=async(t,value)=>{t.step('commit',value);await t.cdp.send('Input.insertText',{text:value})}
+cases.fast=async({start,same,check})=>{
+ const t=await start(),{open,snap,shape,L,a,k,key,point,hit,s,undo,redo}=t;await open('Loft.svg','wind')
+ await a('#tool_text');await a('#wind');await key('End');await k.type('q8w7e');const fast=await snap('fast');same('existing immediate',fast.ob.wind.txt,'MILOq8w7e');same('cursor after input',fast.t[1],9)
+ await key('Home');await key('ArrowRight');await key('ArrowRight');await k.type('Ji');await key('Backspace');const middle=await snap('middle',true);same('middle insert',middle.ob.wind.txt,'MIJLOq8w7e');same('middle caret',middle.t[1],3)
+ await key('Escape');await a('#tool_text');const [x,y]=await point('#canvasBackground',.56,.39);await hit(x,y);await k.type('V2Z9a');const fresh=await snap('fresh',true),item=Object.values(fresh.ob).find(o=>o.tag==='text'&&o.a.id!=='wind');same('new immediate',item?.txt,'V2Z9a')
+ await key('Home');await key('ArrowRight');await k.type('O');const placed=await snap('new-middle');same('new cursor',placed.ob[item?.a.id]?.txt,'VO2Z9a');await key('Escape');const b=await undo('new-undo');check('new undo',b.ob[item?.a.id]?.txt!=='VO2Z9a',b.ob[item?.a.id]?.txt);const r=await redo('new-redo');same('new redo',r.ob[item?.a.id]?.txt,'VO2Z9a');await t.save('fast-text');const xml=await t.native('fast-text');same('saved rapid',xml.ob[item?.a.id]?.txt,'VO2Z9a')
+}
+for(const mod of ['Control','Meta'])cases['ime-'+mod]=async({start,same,check,events})=>{
+ const t=await start(),{open,snap,a,k,key,s,undo,redo}=t;await open('Loft.svg','wind')
+ await a('#tool_text');await a('#wind');await key('End');const orig=await snap('before');same('text focus',orig.focus,'text')
+ await ime(t,'ㄊ');await ime(t,'ㄊㄞ');await ime(t,'');const cancelled=await snap('cancel');same('cancel',[cancelled.ob.wind.txt,cancelled.undo,cancelled.t[1]],['MILO',orig.undo,4])
+ await ime(t,'ㄏ');await ime(t,'ㄏㄞˇ');await commit(t,'海');await ime(t,'ㄈ');await ime(t,'ㄈㄥ');await commit(t,'風')
+ const two=await snap('two',true);same('two commits',[two.ob.wind.txt,two.undo,two.t[1]],['MILO海風',orig.undo+2,6])
+ const command=async(prefix,key,txt,count)=>{const v=await t.change(mod+'+'+key,prefix+'-'+key+'-'+events.length);same(prefix+' '+key,[v.ob.wind?.txt,v.undo],[txt,orig.undo+count]);return v}
+ for(const place of ['input','canvas']){
+ if(place==='canvas'){await key('Escape');await a('#tool_select');await t.shape('wind');await snap('canvas')}
+ for(const redoKey of ['y','Shift+z']){
+ const b=await command(place,'z','MILO海',1)
+ if(place==='input')same('undo retains input',b.focus,'text')
+ const r=await command(place,redoKey,'MILO海風',2)
+ if(place==='input')same('redo retains input',r.focus,'text')
+ }}
+ const u=await undo('toolbar-undo');same('toolbar undo',u.ob.wind?.txt,'MILO海');const u2=await undo('toolbar-undo-all');same('toolbar undo first',u2.ob.wind?.txt,'MILO');await redo('toolbar-redo-first');same('toolbar redo',(await redo('toolbar-redo')).ob.wind?.txt,'MILO海風')
+ await t.save('ime');const xml=await t.native('ime');same('IME XML',xml.ob.wind?.txt,'MILO海風')
+}
+cases.glyphs=async({start,same,check,events})=>{
+ const t=await start(),{p,open,a,snap,shape,key,edit,undo,redo,point,drag,save,native}=t;await open();await shape('trail',false,{x:6,y:11});const base=await snap('before');same('select glyph',base.sel,['trail']);const points=base.ob.trail.points
+ const compare=(tag,v,X,Y)=>{const actual=v.ob.trail.points,exp=points.map(([x,y])=>[x+X,y+Y]);check(tag,actual.length===exp.length&&actual.every(([x,y],j)=>near(x,exp[j][0])&&near(y,exp[j][1])),actual,exp);same(tag+' characters',v.ob.trail.txt,'DUNES')}
+ const select=async()=>{if(!(await w.selection(p)).includes('trail'))await shape('trail',false,{x:6,y:11})}
+ await key('ArrowRight');const m=await snap('right');compare('right',m,1,0);compare('right undo',await undo('right-undo'),0,0);compare('right redo',await redo('right-redo'),1,0);await select()
+ const b=await t.L('#trail').boundingBox(),x=Math.round(b.x+6),y=Math.round(b.y+11);await drag(x,y,x+18,y-14);const d=await snap('drag',true);const [sx,sy]=d.ob.trail.points[0],dx=sx-points[0][0],dy=sy-points[0][1];check('drag moved',dx>5&&dy< -3,[dx,dy]);compare('drag glyphs',d,dx,dy);if(d.undo>m.undo){compare('drag undo',await undo('drag-undo'),1,0);compare('drag redo',await redo('drag-redo'),dx,dy)}
+ await select();const prior=await snap('before-x'),xp=Number(await t.L('#selected_x input').inputValue());await edit('selected_x',String(xp+7),'Enter');const after=await snap('x',true);compare('x field',after,dx+7,dy);compare('x undo',await undo('x-undo'),dx,dy);compare('x redo',await redo('x-redo'),dx+7,dy)
+ await select();const yp=Number(await t.L('#selected_y input').inputValue());await edit('selected_y',String(yp+8),'Tab');const yy=await snap('y');compare('y field',yy,dx+7,dy+8);compare('y undo',await undo('y-undo'),dx+7,dy);compare('y redo',await redo('y-redo'),dx+7,dy+8)
+ const {f}=await save('positions');compare('saved',await native('positions'),dx+7,dy+8);const r=await start();await r.open(f,'trail');compare('reopen',await r.snap('positions-reopen',true),dx+7,dy+8);await r.shape('trail',false,{x:6,y:11});await r.key('ArrowDown');compare('continue',await r.snap('continue'),dx+7,dy+9);await r.save('positions2',false);compare('continued XML',await r.native('positions2'),dx+7,dy+9)
+}
+for(const [id,target] of [['bank','b1'],['moss','m2'],['trail','trail']])cases['text-'+id]=async({start,same,check})=>{
+ const t=await start();await t.open();const v=await t.snap('source');const {f}=await t.save('roundtrip');const xml=await t.native('roundtrip');same('native layout',layout(xml,id),layout(v,id))
+ const r=await start();await r.open(f,id);const orig=await r.snap('opened');same('reopen layout',layout(orig,id),layout(v,id))
+ const focus=async()=>{await r.a('#tool_text');await r.a('#'+target,id==='trail'?{position:{x:6,y:11}}:{})}
+ await focus();for(const key of ['End','ArrowLeft','Home','ArrowRight','End','ArrowLeft'])await r.key(key)
+ const nav=await r.snap('navigation',true);same('focus',nav.focus,'text');same('navigation glyphs',layout(nav,id),layout(v,id));same('navigation history',[nav.undo,nav.redo],[orig.undo,orig.redo]);await r.key('Escape');const out=await r.snap('leave');same('leave layout',layout(out,id),layout(v,id));same('leave history',out.undo,orig.undo)
+ await focus();await r.key('Home');await r.key('ArrowRight');await r.k.type('Q');const changed=await r.snap('typed',true);const text=orig.ob[id].txt;same('real edit',changed.ob[id].txt,text.slice(0,1)+'Q'+text.slice(1));same('edit step',changed.undo,orig.undo+1);await r.key('Escape');const restored=await r.undo('undo',true);same('restore original layout',layout(restored,id),layout(orig,id));const redone=await r.redo('redo');same('redo real edit',redone.ob[id].txt,changed.ob[id].txt);await r.undo('restored');await r.save('restored');same('restored XML',layout(await r.native('restored'),id),layout(v,id))
+}
+

@@ -4,6 +4,10 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import subprocess
+import tarfile
+
+REVIEW_REVISION = "805f1c487506a0766f51c0a46e928c739f74dec0"
 
 public = Path(__file__).resolve().parent
 protocol = json.loads((public / "protocol.json").read_text())
@@ -81,13 +85,14 @@ if __name__ == "__main__":
     mapping = json.loads((public / "identity-reveal.json").read_text())
     if args.output.exists():
         parser.error("Use a new directory for replay.")
-    observations = public / "reviews" / args.task
-    if observations.is_dir():
-        shutil.copytree(observations, args.output / "review")
-        for adapted in portable_review_scripts(args.output / "review"):
-            print("Replay path adapted:", adapted)
-        for saved in prepare_fresh_outputs(args.task, args.output / "review"):
-            print("Original observation retained:", saved)
+    snapshot = f"{REVIEW_REVISION}:arena/transfer-third/reviews/{args.task}"
+    with subprocess.Popen(["git", "archive", snapshot], cwd=public.parents[1], stdout=subprocess.PIPE) as archive:
+        with tarfile.open(fileobj=archive.stdout, mode="r|") as records:
+            records.extractall(args.output / "review", filter="data")
+    for adapted in portable_review_scripts(args.output / "review"):
+        print("Replay path adapted:", adapted)
+    for saved in prepare_fresh_outputs(args.task, args.output / "review"):
+        print("Original observation retained:", saved)
     stage(args.task, args.output, mapping)
     judging = public / "judging" / args.task
     if judging.is_dir():

@@ -1,0 +1,75 @@
+
+test('docs',async({env,check,record})=>{
+  const e=await env(null)
+  await e.snap('blank')
+  await e.load('study.svg','sheet')
+  await e.undo('go-blank');await e.saveAs('blank')
+  let a=await e.redo('restore-A');await e.saveAs('A','#tool_save')
+  await e.hit('sheet');await e.press('ArrowRight');let edited=await e.snap('edited-A')
+  await e.a('#main_button')
+  let [cancel]=await Promise.all([e.p.waitForEvent('filechooser'),e.a('#tool_open')]);await cancel.setFiles([]);await e.settle();let canceled=await e.snap('cancel')
+  check(edited.els.sheet.x===canceled.els.sheet.x&&edited.history[0]===canceled.history[0],'cancelled open')
+  await e.load('guest.svg','cup');await e.saveAs('B')
+  const back=await e.undo('back-A')
+  check(edited.els.sheet.x===back.els.sheet?.x&&edited.title===back.title&&back.layers[0]==='Paper','back',back.title,edited.title)
+  let file=await e.saveAs('back-A','#tool_save')
+  let next=await e.redo('redo-B');check(next.layers[0]==='Second','forward')
+  const g=await e.saveAs('forward-B','#tool_save')
+  const r=await env(file);await r.hit('sheet');await r.press('ArrowRight');await r.saveAs('A-reopen')
+  const b=await env(g,'cup');await b.hit('cup');await b.press('ArrowLeft');await b.saveAs('B-reopen')
+})
+test('toolbar',async({env,mobile,w,record,check})=>{
+  const e=await env();await e.hit('sheet');await e.press('ArrowRight');await e.press('ArrowRight')
+  if(mobile){
+    const prior=await e.snap('swipe-start'),left=()=>e.$('#tools_top').evaluate(el=>el.scrollLeft)
+    const start=await left();await e.drag(124,22,33,24);const end=await left();let after=await e.snap('swipe-end')
+    record('scroll',start,end)
+    check(end>start&&prior.history[0]===after.history[0]&&prior.els.sheet.x===after.els.sheet.x,'swipe',start,end)
+    await e.drag(146,19,w-5,18)
+  }
+  await e.undo('pointer undo');await e.redo('pointer redo');await e.hit('sheet');await e.press('ArrowDown')
+  let focus=async()=>e.p.evaluate(()=>document.activeElement.id)
+  const tab=async(target,via='Tab')=>{let seq=[];for(let c=0;c<80;c++){let id=await focus();seq.push(id);if(id===target)break;await e.press(via)}record('tabs',seq);check(seq.at(-1)===target,'tab to '+target,seq.slice(-6))}
+  await tab('tool_undo')
+  for(let [id,k] of [['undo','Enter'],['undo','Space'],['redo','Space'],['redo','Enter']]){
+    if(id==='redo'&&await focus()==='tool_undo')await tab('tool_redo')
+    const prev=await e.snap(id+'-start');await e.press(k);const after=await e.snap(id+'-'+k)
+    check(after.focus==='tool_'+id&&after.history[0]===prev.history[0]+(id==='redo'?1:-1),id+'-'+k,after.focus,prev.history,after.history)
+  }
+  await e.press('Escape');await e.snap('Escape');await e.hit('sheet');await e.press('ArrowLeft');await e.snap('canvas-continued');await e.saveAs('toolbar')
+})
+test('focus',async({env,check})=>{
+  const r=await env();await r.hit('sheet')
+  let dup=await r.edit('elem_id','kite','Enter');check(!!dup.els.sheet,'duplicate ID')
+  let id=await r.edit('elem_id','tart','Tab');check(!!id.els.tart,'valid ID');await r.undo();await r.redo()
+  await r.hit('tart');await r.edit('elem_class','summer','Enter');await r.undo();await r.redo()
+  for(const [field,val,via] of [['selected_x','23.71','Tab'],['selected_y','17.122','Enter'],['elem_class','pumpkin','Tab'],['elem_id','tart2','Enter']]){
+    await r.hit('tart');await r.edit(field,val,via);await r.hit('kite');const from=await r.snap('kite-select');await r.press('ArrowRight');const to=await r.snap('kite-move');check(Math.abs(to.els.kite.b[0]-from.els.kite.b[0]-1)<.00001,'arrow after '+field,from.focus,to.focus)
+    await r.edit('selected_y',String(Number(to.els.kite.b[1])+1),'Enter')
+  }
+  const f=await r.saveAs('props');const o=await env(f,'tart2');await o.hit('tart2');await o.edit('angle','36.5','Tab');await o.undo();await o.redo();await o.saveAs('rotated','#tool_save')
+})
+test('motion',async({env,check})=>{
+  const r=await env()
+  for(let id of ['stair','one']){
+    const parent=id==='one'?'words':'stair'
+    for(let how of ['key','drag','field']){
+      await r.hit(id)
+      let b=await r.snap(id+'-'+how+'-prior'), t=b.els[parent]
+      if(how==='key')await r.press('ArrowRight')
+      else if(how==='drag'){
+        const box=await r.$('#svgcontent #'+id).boundingBox()
+        await r.drag(box.x+6,box.y+9,box.x+23,box.y+21)
+      }else await r.edit('selected_y','150.75','Tab')
+      let s=await r.snap(id+'-'+how+'-changed'), q=s.els[parent]
+      check(s.history[0]===b.history[0]+1,'motion '+parent+' '+how,b.history,s.history)
+      if(parent==='stair')for(let attr of ['x','y']){
+        const old=t[attr].split(/[ ,]+/).map(Number), values=q[attr].split(/[ ,]+/).map(Number)
+        check(values.length===old.length&&values.every((v,i)=>Math.abs(v-old[i]-values[0]+old[0])<.00001),'spacing '+attr+' '+how,q[attr])
+      }
+      const prev=await r.undo('undo-'+id+'-'+how);check(JSON.stringify(prev.els[parent])===JSON.stringify(t),'undo '+id+' '+how);const next=await r.redo('redo-'+id+'-'+how);check(JSON.stringify(next.els[parent])===JSON.stringify(q),'redo '+id+' '+how)
+    }
+  }
+  const f=await r.saveAs('moved');const o=await env(f);await o.hit('stair');await o.press('ArrowDown');await o.snap('reopened');await o.saveAs('continued','#tool_save')
+})
+

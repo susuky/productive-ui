@@ -1,0 +1,33 @@
+
+test('middle',async({env,record,check})=>{
+ for(let how of ['latin','phonetic','multiline']){
+  let e=await env(),id=how==='multiline'?'one':'simple'
+  await e.a('#svgcontent #'+id,{clickCount:2})
+  await e.snap('entered');await e.press('Home');await e.press('ArrowRight');await e.snap('position')
+  if(how==='phonetic')await e.ime(['ㄖ','ㄖㄨ'],'如');else await e.type('w')
+  await e.snap('inserted')
+  await e.press('Control+z');await e.snap('undo')
+  await e.press('Control+y');await e.snap('redo')
+  await e.type('2');await e.snap('after-2')
+  await e.a('#tool_select');await e.saveAs(how)
+ }
+})
+test('limits',async({env,record,check})=>{
+ let r=await env()
+ for(let [f,v,commit] of [['angle','178.63','ArrowUp'],['angle','-176.74','downButton'],['rect_rx','.088mm','downButton'],['rect_rx','999.56px','ArrowUp'],['rect_rx','0','Tab'],['rect_rx','-1.25','Enter'],['rect_rx','3.3mm','Escape'],['rect_height','0.38mm','ArrowDown']]){
+  await r.hit('sheet');let b=await r.snap('start-'+v);let m=await r.edit(f,v,commit)
+  let n=m.history[0]-b.history[0];record('limit',f,v,n,m.fields[f],m.els.sheet)
+  if(n>0){await r.undo();await r.redo()}
+ }
+ let x=await r.saveAs('limits')
+ let o=await env(x,'kite');await o.hit('kite');await o.press('ArrowDown');await o.snap('fresh')
+})
+test('newIME',async({env,record,check})=>{
+ const e=await env()
+ await e.a('#tool_text');await e.tap(60,65);await e.ime(['ㄇ','ㄇㄟ'],null);let start=await e.snap('new cancel');await e.ime(['ㄇ','ㄇㄟ'],'梅');let a=await e.snap('new first')
+ let id=a.sel[0];await e.ime(['ㄏ','ㄏㄨ','ㄏㄨㄚ'],'花');let b=await e.snap('second')
+ await e.press('Control+z');let u=await e.snap('undo second');check(u.els[id]?.str==='梅','new ime undo second',u.els[id]?.str)
+ await e.press('Control+y');await e.type('3');let d=await e.snap('redo type');check(d.els[id]?.str==='梅花3','new ime redo',d.els[id]?.str)
+ await e.a('#tool_select');await e.saveAs('new-IME')
+})
+

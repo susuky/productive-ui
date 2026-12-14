@@ -1,0 +1,316 @@
+{
+  "index.html": [
+    [
+      20,
+      "    <label id=\"engine\"><span>Engine</span><select aria-label=\"Engine\">"
+    ],
+    [
+      36,
+      "    <button id=\"share\" class=\"primary\" aria-label=\"Share review\" title=\"Share review\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 15l6-6M7.5 10.5l-2 2a4.24 4.24 0 0 0 6 6l2-2M10.5 7.5l2-2a4.24 4.24 0 0 1 6 6l-2 2\"/></svg><span>Share</span></button>"
+    ],
+    [
+      118,
+      "  <dialog id=\"sharing\" aria-labelledby=\"share-title\">"
+    ],
+    [
+      119,
+      "    <div class=\"dialog-head\"><h2 id=\"share-title\">Share review</h2><button type=\"button\" id=\"dismiss\" title=\"Close\" aria-label=\"Close\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M6 18 18 6\"/></svg></button></div>"
+    ],
+    [
+      120,
+      "    <p>Anyone with the link can open a copy of this graph, its notes, layout engine and selected node.</p>"
+    ],
+    [
+      121,
+      "    <label for=\"shareurl\">Review link</label>"
+    ],
+    [
+      122,
+      "    <div class=\"copy-row\"><input type=\"url\" readonly id=\"shareurl\"><button id=\"copy\" class=\"primary\"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 8h11v13H9zM15 5V3H4v13h2\"/></svg> Copy</button></div>"
+    ],
+    [
+      153,
+      "  <script src=\"ace/ace.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      154,
+      "  <script src=\"lz-string.min.js\""
+    ],
+    [
+      155,
+      "    integrity=\"sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ==\""
+    ],
+    [
+      156,
+      "    crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\"></script>"
+    ],
+    [
+      157,
+      "  <script src=\"viz-global.js\"></script>"
+    ],
+    [
+      158,
+      "  <script src=\"svg-pan-zoom.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      159,
+      "  <script src=\"hammer.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      160,
+      "  <script src=\"review.js\"></script>"
+    ],
+    [
+      161,
+      "  <script src=\"main.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ]
+  ],
+  "main.js": [
+    [
+      90,
+      "    engineEl = document.querySelector(\"#engine select\"),"
+    ],
+    [
+      91,
+      "    rawEl = document.querySelector(\"#raw input\"),"
+    ],
+    [
+      92,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      93,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      156,
+      "  // Use GraphvizOnline's local compressed URL for the graph, with the"
+    ],
+    [
+      157,
+      "  // review metadata alongside it. Older graph links still load as before."
+    ],
+    [
+      158,
+      "  function reviewURL() {"
+    ],
+    [
+      159,
+      "    const url = new URL(location.href);"
+    ],
+    [
+      160,
+      "    for (const key of ['raw','url','format']) url.searchParams.delete(key);"
+    ],
+    [
+      161,
+      "    url.hash = \"\";"
+    ],
+    [
+      162,
+      "    url.searchParams.set('engine', engineEl.value);"
+    ],
+    [
+      163,
+      "    url.searchParams.set('compressed', LZString.compressToEncodedURIComponent(editor.getValue()));"
+    ],
+    [
+      164,
+      "    url.searchParams.set('review', LZString.compressToEncodedURIComponent(JSON.stringify(review.metadata())));"
+    ],
+    [
+      165,
+      "    return url;"
+    ],
+    [
+      166,
+      "  }"
+    ],
+    [
+      167,
+      ""
+    ],
+    [
+      168,
+      "  function copyShareURL() {"
+    ],
+    [
+      169,
+      "    shareURLEl.value = reviewURL().href;"
+    ],
+    [
+      170,
+      "    document.getElementById('sharing').showModal();"
+    ],
+    [
+      171,
+      "    shareURLEl.select();"
+    ],
+    [
+      172,
+      "  }"
+    ],
+    [
+      223,
+      "  function updateState(replace = false) {"
+    ],
+    [
+      224,
+      "    const event = new Event('updateState', {cancelable:true});"
+    ],
+    [
+      225,
+      "    GraphvizOnline.dispatchEvent(event);"
+    ],
+    [
+      226,
+      "    if (event.defaultPrevented) return;"
+    ],
+    [
+      227,
+      "    const url = reviewURL();"
+    ],
+    [
+      228,
+      "    if (formatEl.value !== 'svg') url.searchParams.set('format', formatEl.value);"
+    ],
+    [
+      229,
+      "    const state = {content:encodeURIComponent(editor.getValue()), engine:engineEl.value};"
+    ],
+    [
+      230,
+      "    if (replace || !history.state || url.href === location.href) history.replaceState(state, '', url);"
+    ],
+    [
+      231,
+      "    else history.pushState(state, '', url);"
+    ],
+    [
+      232,
+      "  }"
+    ],
+    [
+      447,
+      "  engineEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      448,
+      "  rawEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      449,
+      "  shareEl.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      471,
+      "  /* parsing from URL sharing */"
+    ],
+    [
+      472,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      473,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      474,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      475,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      476,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      477,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      478,
+      "    } else {"
+    ],
+    [
+      479,
+      "      show_error({ message: `invalid engine ${engine} selected` });"
+    ],
+    [
+      480,
+      "    }"
+    ],
+    [
+      481,
+      "  }"
+    ],
+    [
+      508,
+      "  review.start(params);"
+    ],
+    [
+      509,
+      "  if (params.has('raw')) {"
+    ],
+    [
+      510,
+      "    editor.getSession().setValueAndRenderGraphImmediately(params.get('raw'));"
+    ],
+    [
+      511,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      512,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      513,
+      "    const value = LZString.decompressFromEncodedURIComponent(compressed);"
+    ],
+    [
+      514,
+      "    if (value == null) show_error({message:'Unable to read this graph link.'});"
+    ],
+    [
+      515,
+      "    else editor.getSession().setValueAndRenderGraphImmediately(value);"
+    ]
+  ],
+  "review.js": [
+    [
+      11,
+      "  const metadata = () => ({selected, notes:Object.fromEntries(notes)});"
+    ],
+    [
+      308,
+      "  $('shareurl').onclick = () => $('shareurl').select();"
+    ],
+    [
+      309,
+      "  $('copy').onclick = async () => {"
+    ],
+    [
+      310,
+      "    const value = $('shareurl').value;"
+    ],
+    [
+      311,
+      "    let ok = false;"
+    ],
+    [
+      312,
+      "    try {await navigator.clipboard.writeText(value);ok = true}"
+    ],
+    [
+      313,
+      "    catch { $('shareurl').select();ok = document.execCommand('copy') }"
+    ],
+    [
+      314,
+      "    if (ok) {"
+    ]
+  ]
+}

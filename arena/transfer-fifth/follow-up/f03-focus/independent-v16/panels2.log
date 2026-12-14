@@ -1,0 +1,81 @@
+    [part~="spin-button"] {
+          grid-column: 2;
+          user-select: none;
+        }
+      </style>
+      <io-0 id="input" part="input" style="width: unset;"></io-0>
+      <ss-0 id="upButton" part="spin-button up-button" tabindex="-1">▲</ss-0>
+      <ss-0 id="downButton" part="spin-button down-button" tabindex="-1">▼</ss-0>
+    
+        <style>
+          :host {
+            background: white;
+            border: 1px solid gray;
+            box-sizing: border-box;
+          }
+
+          [part~="input"] {
+            background: transparent;
+            border: none;
+            width: 4em;
+          }
+
+          [part~="spin-button"] {
+            background: transparent;
+            border: 1px solid gray;
+            box-sizing: border-box;
+            font-size: 0.6em;
+            padding: 2px;
+          }
+
+          [part~="up-button"] {
+            border-right: none;
+            border-top: none;
+          }
+
+          [part~="down-button"] {
+            border-bottom: none;
+            border-right: none;
+            border-top: none;
+          }
+        </style>
+      
+new [
+  '<button type="button" id="palette-toggle" aria-expanded="true" aria-controls="palette-dock" aria-keyshortcuts="Alt+P" title="',
+  '<se-palette id="palette" ui-palette_info="Click to change fill color, shift-click to change stroke color"></se-palette>',
+  '<section id="palette-dock" aria-label="Color palettes"><div class="palette-tools"><select id="palette-list" aria-label="Activ',
+  '<select id="palette-list" aria-label="Active palette" autocomplete="off"><option value="Standard">Standard</option></select>',
+  '<button type="button" id="palette-new" aria-label="New palette">＋ New</button>',
+  '<button type="button" id="palette-edit">Copy</button>',
+  '<span id="palette-scope" role="status">Fill · 1 selected</span>',
+  '<button type="button" id="palette-multi" aria-pressed="false" title="Tap shapes to add or remove them from the selection">Mul',
+  '<button type="button" id="palette-import">Import</button>',
+  '<button type="button" id="palette-export">Export</button>',
+  '<dialog id="palette-dialog" aria-labelledby="palette-heading" open=""><form novalidate=""><header><h2 id="palette-heading">Ne',
+  '<h2 id="palette-heading">New palette</h2>',
+  '<input type="text" id="palette-name" autocomplete="off" spellcheck="false" required="" style="">',
+  '<button type="button" id="palette-add">＋ Add color</button>',
+  '<div id="palette-rows"><div class="palette-row"><input type="color" aria-label="Pick color 1" title="Pick color 1" style=""><',
+  '<input type="color" aria-label="Pick color 1" title="Pick color 1" style="">',
+  '<input type="text" autocomplete="off" spellcheck="false" required="" aria-label="Hex color 1" title="Hex color 1" style="">',
+  '<button type="button" data-action="up" aria-label="Move color 1 up" title="Move color 1 up" disabled=""><svg viewBox="0 0 20 ',
+  '<button type="button" data-action="down" aria-label="Move color 1 down" title="Move color 1 down" disabled=""><svg viewBox="0',
+  '<button type="button" data-action="remove" aria-label="Remove color 1" title="Remove color 1"><svg viewBox="0 0 20 20" aria-h',
+  '<button type="button" id="palette-cancel">Cancel</button>',
+  '<button type="submit" id="palette-save" aria-label="Save palette">Save</button>',
+  '<input id="text" type="text" size="35" tabindex="-1" autocomplete="off" style="">'
+] []
+[ 'palette-save', 'tool_save', 'tool_save_as' ]
+text [
+  '<button type="button" id="palette-toggle" aria-expanded="false" aria-controls="palette-dock" aria-keyshortcuts="Alt+P" title=',
+  '<se-palette id="palette" ui-palette_info="Click to change fill color, shift-click to change stroke color"></se-palette>',
+  '<input id="text" type="text" size="35" tabindex="-1" autocomplete="off" style="">'
+] []
+[
+  '<body style="margin: 0px;">\n' +
+    '  <!-- svgedit container can be positionned anywhere in the DOM\n' +
+    '       but it must have a width and a ',
+  undefined,
+  '<input id="text" type="text" size="35" tabindex="-1" autocomplete="off" style="">',
+  'Skylark.svg'
+]

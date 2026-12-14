@@ -1,0 +1,3132 @@
+{
+  "task": "heat-sheet",
+  "group": 2,
+  "environment": {
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "browser": "Chromium 159.0.8154.6",
+    "playwright": "1.65.2",
+    "runtime": "Node 24.15.0",
+    "locale": "en-US",
+    "origin": "http://product.test/",
+    "remote": "outside requests blocked",
+    "dpr": 1,
+    "mobile": "Chromium touch emulation, isMobile and hasTouch true. Tap to focus fields and use native key input. Y07 event selector tapped then changed with Arrow + Enter.",
+    "keyboard": "Desktop Tab / Enter, Ctrl+A, native typing, Ctrl+Z, Escape",
+    "print": "Fresh receiver with Print first. Separate receiver with same handoff for Chromium native PDF.",
+    "audit": "audit.py · CSV DictReader and independent integer hundredths from original/entries.csv, actual download data only."
+  },
+  "coreCount": 48,
+  "products": [
+    {
+      "alias": "Y02",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "observation": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 original_entries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。另由原生選檔讀取 原 entries.csv，再匯出相同資料。",
+          "evidence": [
+            "attempt2/Y02-1440/01-E50.png",
+            "attempt2/Y02-1440/01-E100.png",
+            "attempt2/Y02-1440/01-initial.json",
+            "attempt1/Y02-390/01-E50.png",
+            "attempt1/Y02-390/01-E100.png",
+            "attempt1/Y02-390/01-initial.json",
+            "attempt1/Y02-320/01-E50.png",
+            "attempt1/Y02-320/01-E100.png",
+            "attempt1/Y02-320/01-initial.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json",
+            "supplemental/Y02-1440/original-open.png",
+            "supplemental/Y02-1440/original-reexport.json",
+            "supplemental/Y02-390/original-open.png",
+            "supplemental/Y02-390/original-reexport.json",
+            "supplemental/Y02-320/original-open.png",
+            "supplemental/Y02-320/original-reexport.json"
+          ]
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "observation": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+          "evidence": [
+            "attempt2/Y02-1440/01-initial.json",
+            "attempt2/Y02-1440/01-E50.view.json",
+            "attempt2/Y02-1440/01-E100.view.json",
+            "attempt1/Y02-390/01-initial.json",
+            "attempt1/Y02-390/01-E50.view.json",
+            "attempt1/Y02-390/01-E100.view.json",
+            "attempt1/Y02-320/01-initial.json",
+            "attempt1/Y02-320/01-E50.view.json",
+            "attempt1/Y02-320/01-E100.view.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "observation": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。桌面直接 Enter 後視窗仍開，Esc 後重讀。Tab 到 Save time 再 Enter 可直接關窗。",
+          "evidence": [
+            "attempt2/Y02-1440/03-edit-pending.png",
+            "attempt2/Y02-1440/03-reopen.png",
+            "attempt2/Y02-1440/03-correct.json",
+            "attempt1/Y02-390/03-edit-pending.png",
+            "attempt1/Y02-390/03-reopen.png",
+            "attempt1/Y02-390/03-correct.json",
+            "attempt1/Y02-320/03-edit-pending.png",
+            "attempt1/Y02-320/03-reopen.png",
+            "attempt1/Y02-320/03-correct.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json",
+            "attempt1/Y02-1440/first-stop.view.json",
+            "attempt2/Y02-1440/03-edit-after-Enter.png",
+            "supplemental/Y02-1440/after-save-button.png",
+            "supplemental/Y02-1440/save-button.json"
+          ]
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "observation": "先開 S001 選 Scratch，再確認 Scratch swimmer。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。空道當前 heat/lane 為空，previous_heat/previous_lane 為 2/5。其餘位置及原始名單皆同。",
+          "evidence": [
+            "attempt2/Y02-1440/04-scratch.png",
+            "attempt2/Y02-1440/04-scratch.json",
+            "attempt1/Y02-390/04-scratch.png",
+            "attempt1/Y02-390/04-scratch.json",
+            "attempt1/Y02-320/04-scratch.png",
+            "attempt1/Y02-320/04-scratch.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json"
+          ]
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "observation": "S003 雙箭頭 → Heat 1 第 4 道 → Swap · H1 L4。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+          "evidence": [
+            "attempt2/Y02-1440/05-swap-pick.png",
+            "attempt2/Y02-1440/05-swap.json",
+            "attempt2/Y02-1440/05-undo.json",
+            "attempt2/Y02-1440/05-again.json",
+            "attempt1/Y02-390/05-swap-pick.png",
+            "attempt1/Y02-390/05-swap.json",
+            "attempt1/Y02-390/05-undo.json",
+            "attempt1/Y02-390/05-again.json",
+            "attempt1/Y02-320/05-swap-pick.png",
+            "attempt1/Y02-320/05-swap.json",
+            "attempt1/Y02-320/05-undo.json",
+            "attempt1/Y02-320/05-again.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json"
+          ]
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "observation": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。",
+          "evidence": [
+            "attempt2/Y02-1440/06-edit-pending.png",
+            "attempt2/Y02-1440/06-E100.png",
+            "attempt2/Y02-1440/06-E50.png",
+            "attempt2/Y02-1440/06-current.json",
+            "attempt1/Y02-390/06-edit-pending.png",
+            "attempt1/Y02-390/06-E100.png",
+            "attempt1/Y02-390/06-E50.png",
+            "attempt1/Y02-390/06-current.json",
+            "attempt1/Y02-320/06-edit-pending.png",
+            "attempt1/Y02-320/06-E100.png",
+            "attempt1/Y02-320/06-E50.png",
+            "attempt1/Y02-320/06-current.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json"
+          ]
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "observation": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed → Reseed event 顯示 7 人變更。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+          "evidence": [
+            "attempt2/Y02-1440/07-confirm.png",
+            "attempt2/Y02-1440/07-reseed.json",
+            "attempt2/Y02-1440/08-reopen.json",
+            "attempt1/Y02-390/07-confirm.png",
+            "attempt1/Y02-390/07-reseed.json",
+            "attempt1/Y02-390/08-reopen.json",
+            "attempt1/Y02-320/07-confirm.png",
+            "attempt1/Y02-320/07-reseed.json",
+            "attempt1/Y02-320/08-reopen.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "observation": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+          "evidence": [
+            "attempt2/Y02-1440/06-current.json",
+            "attempt2/Y02-1440/08-E50.png",
+            "attempt2/Y02-1440/08-E100.png",
+            "attempt2/Y02-1440/08-reopen.json",
+            "attempt2/Y02-1440/operations.json",
+            "attempt1/Y02-390/06-current.json",
+            "attempt1/Y02-390/08-E50.png",
+            "attempt1/Y02-390/08-E100.png",
+            "attempt1/Y02-390/08-reopen.json",
+            "attempt1/Y02-390/operations.json",
+            "attempt1/Y02-320/06-current.json",
+            "attempt1/Y02-320/08-E50.png",
+            "attempt1/Y02-320/08-E100.png",
+            "attempt1/Y02-320/08-reopen.json",
+            "attempt1/Y02-320/operations.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json"
+          ]
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "observation": "Export → Meet file (.json)，用全新瀏覽環境經 Open → 原生選檔 → Open meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。空道當前 heat/lane 為空，previous_heat/previous_lane 為 2/5。",
+          "evidence": [
+            "attempt2/Y02-1440/09-handoff-menu.png",
+            "attempt2/Y02-1440/09-handoff.json",
+            "attempt2/Y02-1440/09-received-confirm.png",
+            "attempt2/Y02-1440/09-received.png",
+            "attempt2/Y02-1440/09-received.json",
+            "attempt1/Y02-390/09-handoff-menu.png",
+            "attempt1/Y02-390/09-handoff.json",
+            "attempt1/Y02-390/09-received-confirm.png",
+            "attempt1/Y02-390/09-received.png",
+            "attempt1/Y02-390/09-received.json",
+            "attempt1/Y02-320/09-handoff-menu.png",
+            "attempt1/Y02-320/09-handoff.json",
+            "attempt1/Y02-320/09-received-confirm.png",
+            "attempt1/Y02-320/09-received.png",
+            "attempt1/Y02-320/09-received.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json"
+          ]
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "observation": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+          "evidence": [
+            "attempt2/Y02-1440/10-next-pending.png",
+            "attempt2/Y02-1440/10-changed.json",
+            "attempt2/Y02-1440/10-undo.png",
+            "attempt2/Y02-1440/10-reread.png",
+            "attempt2/Y02-1440/10-undone.json",
+            "attempt2/Y02-1440/10-resaved.json",
+            "attempt1/Y02-390/10-next-pending.png",
+            "attempt1/Y02-390/10-changed.json",
+            "attempt1/Y02-390/10-undo.png",
+            "attempt1/Y02-390/10-reread.png",
+            "attempt1/Y02-390/10-undone.json",
+            "attempt1/Y02-390/10-resaved.json",
+            "attempt1/Y02-320/10-next-pending.png",
+            "attempt1/Y02-320/10-changed.json",
+            "attempt1/Y02-320/10-undo.png",
+            "attempt1/Y02-320/10-reread.png",
+            "attempt1/Y02-320/10-undone.json",
+            "attempt1/Y02-320/10-resaved.json",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json"
+          ]
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "observation": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。空道當前 heat/lane 為空，previous_heat/previous_lane 為 2/5。",
+          "evidence": [
+            "attempt2/Y02-1440/11-current.csv",
+            "attempt1/Y02-390/11-current.csv",
+            "attempt1/Y02-320/11-current.csv",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json"
+          ]
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "observation": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。退賽者在原泳道同行標 Scratched · Vacant。",
+          "evidence": [
+            "attempt2/Y02-1440/operations.json",
+            "attempt2/Y02-1440/12-print-events.json",
+            "attempt2/Y02-1440/12-heats.pdf",
+            "attempt2/Y02-1440/12-heats.txt",
+            "attempt2/Y02-1440/12-page-1.png",
+            "attempt2/Y02-1440/12-page-2.png",
+            "attempt1/Y02-390/operations.json",
+            "attempt1/Y02-390/12-print-events.json",
+            "attempt1/Y02-390/12-heats.pdf",
+            "attempt1/Y02-390/12-heats.txt",
+            "attempt1/Y02-390/12-page-1.png",
+            "attempt1/Y02-390/12-page-2.png",
+            "attempt1/Y02-320/operations.json",
+            "attempt1/Y02-320/12-print-events.json",
+            "attempt1/Y02-320/12-heats.pdf",
+            "attempt1/Y02-320/12-heats.txt",
+            "attempt1/Y02-320/12-page-1.png",
+            "attempt1/Y02-320/12-page-2.png",
+            "audit/Y02-1440.json",
+            "audit/Y02-390.json",
+            "audit/Y02-320.json",
+            "inspection/pdf-Y02.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "attempt2/Y02-1440/01-initial.json",
+        "attempt2/Y02-1440/03-correct.json",
+        "attempt2/Y02-1440/04-scratch.json",
+        "attempt2/Y02-1440/05-swap.json",
+        "attempt2/Y02-1440/05-undo.json",
+        "attempt2/Y02-1440/05-again.json",
+        "attempt2/Y02-1440/06-current.json",
+        "attempt2/Y02-1440/07-reseed.json",
+        "attempt2/Y02-1440/08-reopen.json",
+        "attempt2/Y02-1440/09-handoff.json",
+        "attempt2/Y02-1440/09-received.json",
+        "attempt2/Y02-1440/10-changed.json",
+        "attempt2/Y02-1440/10-undone.json",
+        "attempt2/Y02-1440/10-resaved.json",
+        "attempt2/Y02-1440/11-current.csv",
+        "attempt1/Y02-390/01-initial.json",
+        "attempt1/Y02-390/03-correct.json",
+        "attempt1/Y02-390/04-scratch.json",
+        "attempt1/Y02-390/05-swap.json",
+        "attempt1/Y02-390/05-undo.json",
+        "attempt1/Y02-390/05-again.json",
+        "attempt1/Y02-390/06-current.json",
+        "attempt1/Y02-390/07-reseed.json",
+        "attempt1/Y02-390/08-reopen.json",
+        "attempt1/Y02-390/09-handoff.json",
+        "attempt1/Y02-390/09-received.json",
+        "attempt1/Y02-390/10-changed.json",
+        "attempt1/Y02-390/10-undone.json",
+        "attempt1/Y02-390/10-resaved.json",
+        "attempt1/Y02-390/11-current.csv",
+        "attempt1/Y02-320/01-initial.json",
+        "attempt1/Y02-320/03-correct.json",
+        "attempt1/Y02-320/04-scratch.json",
+        "attempt1/Y02-320/05-swap.json",
+        "attempt1/Y02-320/05-undo.json",
+        "attempt1/Y02-320/05-again.json",
+        "attempt1/Y02-320/06-current.json",
+        "attempt1/Y02-320/07-reseed.json",
+        "attempt1/Y02-320/08-reopen.json",
+        "attempt1/Y02-320/09-handoff.json",
+        "attempt1/Y02-320/09-received.json",
+        "attempt1/Y02-320/10-changed.json",
+        "attempt1/Y02-320/10-undone.json",
+        "attempt1/Y02-320/10-resaved.json",
+        "attempt1/Y02-320/11-current.csv"
+      ],
+      "additionalDownloads": [
+        "extra/Y02-1440/after-close.json",
+        "extra/Y02-1440/first-undo.json",
+        "extra/Y02-1440/first-redo.json",
+        "extra/Y02-390/after-close.json",
+        "extra/Y02-390/first-undo.json",
+        "extra/Y02-390/first-redo.json",
+        "extra/Y02-320/after-close.json",
+        "extra/Y02-320/first-undo.json",
+        "extra/Y02-320/first-redo.json",
+        "supplemental/Y02-1440/original-reexport.json",
+        "supplemental/Y02-1440/save-button.json",
+        "supplemental/Y02-390/original-reexport.json",
+        "supplemental/Y02-390/save-button.json",
+        "supplemental/Y02-320/original-reexport.json",
+        "supplemental/Y02-320/save-button.json"
+      ],
+      "actualPDFs": [
+        "attempt2/Y02-1440/12-heats.pdf",
+        "attempt1/Y02-390/12-heats.pdf",
+        "attempt1/Y02-320/12-heats.pdf"
+      ],
+      "firstFailures": [
+        {
+          "check": "H03",
+          "classification": "首次鍵盤操作及測具假設",
+          "observation": "1440 桌面在欄位按 Enter，列表已更新為 00:31.86，編輯窗仍顯示。首輪等待它自動關閉達四秒而停止。",
+          "evidence": [
+            "attempt1.log",
+            "attempt1/Y02-1440/operations.json",
+            "attempt1/Y02-1440/first-stop.png",
+            "attempt1/Y02-1440/first-stop.view.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "observation": "原測具要求自動關窗。second.cjs 記錄 Enter 後仍開的畫面並按 Esc，桌面四次時間操作都如此。用同一輸入走完整組，首次資料保留。另從 Tab 到 Save time 再 Enter，視窗正常關閉，兩條路下載一致。",
+          "evidence": [
+            "attempt2/Y02-1440/operations.json",
+            "attempt2/Y02-1440/03-edit-after-Enter.png",
+            "supplemental/Y02-1440/steps.json",
+            "supplemental-compare.log"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "actual": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 1440,
+              "height": 900,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:19.367Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:31.367Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:34.274Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:36.202Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:39.986Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:40.393Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:42.084Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt2/Y02-1440/operations.json"
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "actual": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 390,
+              "height": 640,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:58:53.884Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:03.497Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:05.446Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:07.114Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:10.683Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:11.468Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:13.384Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y02-390/operations.json"
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "actual": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 320,
+              "height": 480,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:58:53.896Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:03.529Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:05.488Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:07.130Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:10.638Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:11.371Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:13.331Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y02-320/operations.json"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt2/Y02-1440/09-received.json",
+          "attempt2/Y02-1440/10-resaved.json",
+          "attempt1/Y02-390/09-received.json",
+          "attempt1/Y02-390/10-resaved.json",
+          "attempt1/Y02-320/09-received.json",
+          "attempt1/Y02-320/10-resaved.json"
+        ]
+      },
+      "additionalObservations": [
+        {
+          "scope": "固定 12 項之外，獨立乾淨副本",
+          "observation": "離開分頁後草稿可藉 S007 找回，Keep draft 後交接仍讀 31.86。接收者未編輯就按 Undo 會撤銷最後的 E100 更正，E50 的交換保留。",
+          "evidence": [
+            "extra/Y02-1440/operations.json",
+            "extra/Y02-1440/pending-reopened.png",
+            "extra/Y02-1440/pending-field.png",
+            "extra/Y02-1440/after-close.json",
+            "extra/Y02-1440/pending-received-field.png",
+            "extra/Y02-1440/first-undo.json",
+            "extra/Y02-1440/first-redo.json",
+            "extra/Y02-390/operations.json",
+            "extra/Y02-390/pending-reopened.png",
+            "extra/Y02-390/pending-field.png",
+            "extra/Y02-390/after-close.json",
+            "extra/Y02-390/pending-received-field.png",
+            "extra/Y02-390/first-undo.json",
+            "extra/Y02-390/first-redo.json",
+            "extra/Y02-320/operations.json",
+            "extra/Y02-320/pending-reopened.png",
+            "extra/Y02-320/pending-field.png",
+            "extra/Y02-320/after-close.json",
+            "extra/Y02-320/pending-received-field.png",
+            "extra/Y02-320/first-undo.json",
+            "extra/Y02-320/first-redo.json",
+            "supplemental/Y02-1440/steps.json",
+            "supplemental/Y02-1440/ava-search.png",
+            "supplemental/Y02-1440/id-search.png",
+            "supplemental/Y02-1440/save-button.json",
+            "supplemental/Y02-390/steps.json",
+            "supplemental/Y02-390/ava-search.png",
+            "supplemental/Y02-390/id-search.png",
+            "supplemental/Y02-390/save-button.json",
+            "supplemental/Y02-320/steps.json",
+            "supplemental/Y02-320/ava-search.png",
+            "supplemental/Y02-320/id-search.png",
+            "supplemental/Y02-320/save-button.json"
+          ]
+        }
+      ],
+      "firstAttemptDownloads": [
+        "attempt1/Y02-1440/01-initial.json"
+      ]
+    },
+    {
+      "alias": "Y19",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "observation": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 originalEntries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。",
+          "evidence": [
+            "attempt1/Y19-1440/01-E50.png",
+            "attempt1/Y19-1440/01-E100.png",
+            "attempt1/Y19-1440/01-initial.json",
+            "attempt1/Y19-390/01-E50.png",
+            "attempt1/Y19-390/01-E100.png",
+            "attempt1/Y19-390/01-initial.json",
+            "attempt1/Y19-320/01-E50.png",
+            "attempt1/Y19-320/01-E100.png",
+            "attempt1/Y19-320/01-initial.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "observation": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+          "evidence": [
+            "attempt1/Y19-1440/01-initial.json",
+            "attempt1/Y19-1440/01-E50.view.json",
+            "attempt1/Y19-1440/01-E100.view.json",
+            "attempt1/Y19-390/01-initial.json",
+            "attempt1/Y19-390/01-E50.view.json",
+            "attempt1/Y19-390/01-E100.view.json",
+            "attempt1/Y19-320/01-initial.json",
+            "attempt1/Y19-320/01-E50.view.json",
+            "attempt1/Y19-320/01-E100.view.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "observation": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。",
+          "evidence": [
+            "attempt1/Y19-1440/03-edit-pending.png",
+            "attempt1/Y19-1440/03-reopen.png",
+            "attempt1/Y19-1440/03-correct.json",
+            "attempt1/Y19-390/03-edit-pending.png",
+            "attempt1/Y19-390/03-reopen.png",
+            "attempt1/Y19-390/03-correct.json",
+            "attempt1/Y19-320/03-edit-pending.png",
+            "attempt1/Y19-320/03-reopen.png",
+            "attempt1/Y19-320/03-correct.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "observation": "按 S001 進編輯，Scratch 直接生效。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。當前 heat/lane 留空，prior_heat/prior_lane 保留 2/5。其餘位置及原始名單皆同。",
+          "evidence": [
+            "attempt1/Y19-1440/04-scratch.png",
+            "attempt1/Y19-1440/04-scratch.json",
+            "attempt1/Y19-390/04-scratch.png",
+            "attempt1/Y19-390/04-scratch.json",
+            "attempt1/Y19-320/04-scratch.png",
+            "attempt1/Y19-320/04-scratch.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "observation": "點 S003 → Move / swap lanes → 點原表 S011。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+          "evidence": [
+            "attempt1/Y19-1440/05-swap-pick.png",
+            "attempt1/Y19-1440/05-swap.json",
+            "attempt1/Y19-1440/05-undo.json",
+            "attempt1/Y19-1440/05-again.json",
+            "attempt1/Y19-390/05-swap-pick.png",
+            "attempt1/Y19-390/05-swap.json",
+            "attempt1/Y19-390/05-undo.json",
+            "attempt1/Y19-390/05-again.json",
+            "attempt1/Y19-320/05-swap-pick.png",
+            "attempt1/Y19-320/05-swap.json",
+            "attempt1/Y19-320/05-undo.json",
+            "attempt1/Y19-320/05-again.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "observation": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。",
+          "evidence": [
+            "attempt1/Y19-1440/06-edit-pending.png",
+            "attempt1/Y19-1440/06-E100.png",
+            "attempt1/Y19-1440/06-E50.png",
+            "attempt1/Y19-1440/06-current.json",
+            "attempt1/Y19-390/06-edit-pending.png",
+            "attempt1/Y19-390/06-E100.png",
+            "attempt1/Y19-390/06-E50.png",
+            "attempt1/Y19-390/06-current.json",
+            "attempt1/Y19-320/06-edit-pending.png",
+            "attempt1/Y19-320/06-E100.png",
+            "attempt1/Y19-320/06-E50.png",
+            "attempt1/Y19-320/06-current.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "observation": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed 提示 7 人移動與泳道優先序。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+          "evidence": [
+            "attempt1/Y19-1440/07-confirm.png",
+            "attempt1/Y19-1440/07-reseed.json",
+            "attempt1/Y19-1440/08-reopen.json",
+            "attempt1/Y19-390/07-confirm.png",
+            "attempt1/Y19-390/07-reseed.json",
+            "attempt1/Y19-390/08-reopen.json",
+            "attempt1/Y19-320/07-confirm.png",
+            "attempt1/Y19-320/07-reseed.json",
+            "attempt1/Y19-320/08-reopen.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "observation": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+          "evidence": [
+            "attempt1/Y19-1440/06-current.json",
+            "attempt1/Y19-1440/08-E50.png",
+            "attempt1/Y19-1440/08-E100.png",
+            "attempt1/Y19-1440/08-reopen.json",
+            "attempt1/Y19-1440/operations.json",
+            "attempt1/Y19-390/06-current.json",
+            "attempt1/Y19-390/08-E50.png",
+            "attempt1/Y19-390/08-E100.png",
+            "attempt1/Y19-390/08-reopen.json",
+            "attempt1/Y19-390/operations.json",
+            "attempt1/Y19-320/06-current.json",
+            "attempt1/Y19-320/08-E50.png",
+            "attempt1/Y19-320/08-E100.png",
+            "attempt1/Y19-320/08-reopen.json",
+            "attempt1/Y19-320/operations.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "observation": "Meet files → Export meet · JSON，用全新瀏覽環境經 Meet files → Import meet · JSON → 原生選檔 → Import meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。當前 heat/lane 留空，prior_heat/prior_lane 保留 2/5。",
+          "evidence": [
+            "attempt1/Y19-1440/09-handoff-menu.png",
+            "attempt1/Y19-1440/09-handoff.json",
+            "attempt1/Y19-1440/09-received-confirm.png",
+            "attempt1/Y19-1440/09-received.png",
+            "attempt1/Y19-1440/09-received.json",
+            "attempt1/Y19-390/09-handoff-menu.png",
+            "attempt1/Y19-390/09-handoff.json",
+            "attempt1/Y19-390/09-received-confirm.png",
+            "attempt1/Y19-390/09-received.png",
+            "attempt1/Y19-390/09-received.json",
+            "attempt1/Y19-320/09-handoff-menu.png",
+            "attempt1/Y19-320/09-handoff.json",
+            "attempt1/Y19-320/09-received-confirm.png",
+            "attempt1/Y19-320/09-received.png",
+            "attempt1/Y19-320/09-received.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "observation": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+          "evidence": [
+            "attempt1/Y19-1440/10-next-pending.png",
+            "attempt1/Y19-1440/10-changed.json",
+            "attempt1/Y19-1440/10-undo.png",
+            "attempt1/Y19-1440/10-reread.png",
+            "attempt1/Y19-1440/10-undone.json",
+            "attempt1/Y19-1440/10-resaved.json",
+            "attempt1/Y19-390/10-next-pending.png",
+            "attempt1/Y19-390/10-changed.json",
+            "attempt1/Y19-390/10-undo.png",
+            "attempt1/Y19-390/10-reread.png",
+            "attempt1/Y19-390/10-undone.json",
+            "attempt1/Y19-390/10-resaved.json",
+            "attempt1/Y19-320/10-next-pending.png",
+            "attempt1/Y19-320/10-changed.json",
+            "attempt1/Y19-320/10-undo.png",
+            "attempt1/Y19-320/10-reread.png",
+            "attempt1/Y19-320/10-undone.json",
+            "attempt1/Y19-320/10-resaved.json",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "observation": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。當前 heat/lane 留空，prior_heat/prior_lane 保留 2/5。",
+          "evidence": [
+            "attempt1/Y19-1440/11-current.csv",
+            "attempt1/Y19-390/11-current.csv",
+            "attempt1/Y19-320/11-current.csv",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json"
+          ]
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "observation": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。表格用獨立 ID 欄，原第 5 道同行標 Scratched · Vacant。",
+          "evidence": [
+            "attempt1/Y19-1440/operations.json",
+            "attempt1/Y19-1440/12-print-events.json",
+            "attempt1/Y19-1440/12-heats.pdf",
+            "attempt1/Y19-1440/12-heats.txt",
+            "attempt1/Y19-1440/12-page-1.png",
+            "attempt1/Y19-1440/12-page-2.png",
+            "attempt1/Y19-390/operations.json",
+            "attempt1/Y19-390/12-print-events.json",
+            "attempt1/Y19-390/12-heats.pdf",
+            "attempt1/Y19-390/12-heats.txt",
+            "attempt1/Y19-390/12-page-1.png",
+            "attempt1/Y19-390/12-page-2.png",
+            "attempt1/Y19-320/operations.json",
+            "attempt1/Y19-320/12-print-events.json",
+            "attempt1/Y19-320/12-heats.pdf",
+            "attempt1/Y19-320/12-heats.txt",
+            "attempt1/Y19-320/12-page-1.png",
+            "attempt1/Y19-320/12-page-2.png",
+            "audit/Y19-1440.json",
+            "audit/Y19-390.json",
+            "audit/Y19-320.json",
+            "inspection/pdf-Y19.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "attempt1/Y19-1440/01-initial.json",
+        "attempt1/Y19-1440/03-correct.json",
+        "attempt1/Y19-1440/04-scratch.json",
+        "attempt1/Y19-1440/05-swap.json",
+        "attempt1/Y19-1440/05-undo.json",
+        "attempt1/Y19-1440/05-again.json",
+        "attempt1/Y19-1440/06-current.json",
+        "attempt1/Y19-1440/07-reseed.json",
+        "attempt1/Y19-1440/08-reopen.json",
+        "attempt1/Y19-1440/09-handoff.json",
+        "attempt1/Y19-1440/09-received.json",
+        "attempt1/Y19-1440/10-changed.json",
+        "attempt1/Y19-1440/10-undone.json",
+        "attempt1/Y19-1440/10-resaved.json",
+        "attempt1/Y19-1440/11-current.csv",
+        "attempt1/Y19-390/01-initial.json",
+        "attempt1/Y19-390/03-correct.json",
+        "attempt1/Y19-390/04-scratch.json",
+        "attempt1/Y19-390/05-swap.json",
+        "attempt1/Y19-390/05-undo.json",
+        "attempt1/Y19-390/05-again.json",
+        "attempt1/Y19-390/06-current.json",
+        "attempt1/Y19-390/07-reseed.json",
+        "attempt1/Y19-390/08-reopen.json",
+        "attempt1/Y19-390/09-handoff.json",
+        "attempt1/Y19-390/09-received.json",
+        "attempt1/Y19-390/10-changed.json",
+        "attempt1/Y19-390/10-undone.json",
+        "attempt1/Y19-390/10-resaved.json",
+        "attempt1/Y19-390/11-current.csv",
+        "attempt1/Y19-320/01-initial.json",
+        "attempt1/Y19-320/03-correct.json",
+        "attempt1/Y19-320/04-scratch.json",
+        "attempt1/Y19-320/05-swap.json",
+        "attempt1/Y19-320/05-undo.json",
+        "attempt1/Y19-320/05-again.json",
+        "attempt1/Y19-320/06-current.json",
+        "attempt1/Y19-320/07-reseed.json",
+        "attempt1/Y19-320/08-reopen.json",
+        "attempt1/Y19-320/09-handoff.json",
+        "attempt1/Y19-320/09-received.json",
+        "attempt1/Y19-320/10-changed.json",
+        "attempt1/Y19-320/10-undone.json",
+        "attempt1/Y19-320/10-resaved.json",
+        "attempt1/Y19-320/11-current.csv"
+      ],
+      "additionalDownloads": [
+        "extra/Y19-1440/after-close.json",
+        "extra/Y19-1440/first-undo.json",
+        "extra/Y19-1440/first-redo.json",
+        "extra/Y19-390/after-close.json",
+        "extra/Y19-390/first-undo.json",
+        "extra/Y19-390/first-redo.json",
+        "extra/Y19-320/after-close.json",
+        "extra/Y19-320/first-undo.json",
+        "extra/Y19-320/first-redo.json"
+      ],
+      "actualPDFs": [
+        "attempt1/Y19-1440/12-heats.pdf",
+        "attempt1/Y19-390/12-heats.pdf",
+        "attempt1/Y19-320/12-heats.pdf"
+      ],
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "actual": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 1440,
+              "height": 900,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:15.142Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:24.460Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:26.593Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:28.369Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:31.750Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:32.173Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:34.401Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y19-1440/operations.json"
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "actual": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 390,
+              "height": 640,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:15.149Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:23.307Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:25.149Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:26.868Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:30.321Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:30.942Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:32.843Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y19-390/operations.json"
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "actual": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 320,
+              "height": 480,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:15.150Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:23.377Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:25.282Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:26.947Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:30.284Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:30.942Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:32.827Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y19-320/operations.json"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt1/Y19-1440/09-received.json",
+          "attempt1/Y19-1440/10-resaved.json",
+          "attempt1/Y19-390/09-received.json",
+          "attempt1/Y19-390/10-resaved.json",
+          "attempt1/Y19-320/09-received.json",
+          "attempt1/Y19-320/10-resaved.json"
+        ]
+      },
+      "additionalObservations": [
+        {
+          "scope": "固定 12 項之外，獨立乾淨副本",
+          "observation": "重開後點 S007 可讀草稿，關閉編輯交接後仍在。接收者直接 Undo 撤銷 E50 交換，保留 E100 更正。",
+          "evidence": [
+            "extra/Y19-1440/operations.json",
+            "extra/Y19-1440/pending-reopened.png",
+            "extra/Y19-1440/pending-field.png",
+            "extra/Y19-1440/after-close.json",
+            "extra/Y19-1440/pending-received-field.png",
+            "extra/Y19-1440/first-undo.json",
+            "extra/Y19-1440/first-redo.json",
+            "extra/Y19-390/operations.json",
+            "extra/Y19-390/pending-reopened.png",
+            "extra/Y19-390/pending-field.png",
+            "extra/Y19-390/after-close.json",
+            "extra/Y19-390/pending-received-field.png",
+            "extra/Y19-390/first-undo.json",
+            "extra/Y19-390/first-redo.json",
+            "extra/Y19-320/operations.json",
+            "extra/Y19-320/pending-reopened.png",
+            "extra/Y19-320/pending-field.png",
+            "extra/Y19-320/after-close.json",
+            "extra/Y19-320/pending-received-field.png",
+            "extra/Y19-320/first-undo.json",
+            "extra/Y19-320/first-redo.json"
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y32",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "observation": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 originalEntries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。另由原生選檔讀取 原 meet.json 與 entries.csv，再匯出相同資料。",
+          "evidence": [
+            "attempt1/Y32-1440/01-E50.png",
+            "attempt1/Y32-1440/01-E100.png",
+            "attempt1/Y32-1440/01-initial.json",
+            "attempt1/Y32-390/01-E50.png",
+            "attempt1/Y32-390/01-E100.png",
+            "attempt1/Y32-390/01-initial.json",
+            "attempt1/Y32-320/01-E50.png",
+            "attempt1/Y32-320/01-E100.png",
+            "attempt1/Y32-320/01-initial.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json",
+            "supplemental/Y32-1440/original-open.png",
+            "supplemental/Y32-1440/original-reexport.json",
+            "supplemental/Y32-390/original-open.png",
+            "supplemental/Y32-390/original-reexport.json",
+            "supplemental/Y32-320/original-open.png",
+            "supplemental/Y32-320/original-reexport.json"
+          ]
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "observation": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+          "evidence": [
+            "attempt1/Y32-1440/01-initial.json",
+            "attempt1/Y32-1440/01-E50.view.json",
+            "attempt1/Y32-1440/01-E100.view.json",
+            "attempt1/Y32-390/01-initial.json",
+            "attempt1/Y32-390/01-E50.view.json",
+            "attempt1/Y32-390/01-E100.view.json",
+            "attempt1/Y32-320/01-initial.json",
+            "attempt1/Y32-320/01-E50.view.json",
+            "attempt1/Y32-320/01-E100.view.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "observation": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。",
+          "evidence": [
+            "attempt1/Y32-1440/03-edit-pending.png",
+            "attempt1/Y32-1440/03-reopen.png",
+            "attempt1/Y32-1440/03-correct.json",
+            "attempt1/Y32-390/03-edit-pending.png",
+            "attempt1/Y32-390/03-reopen.png",
+            "attempt1/Y32-390/03-correct.json",
+            "attempt1/Y32-320/03-edit-pending.png",
+            "attempt1/Y32-320/03-reopen.png",
+            "attempt1/Y32-320/03-correct.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "observation": "按 S001 後按 Scratch 生效。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。原 heat/lane 仍為 2/5，狀態為 scratched。其餘位置及原始名單皆同。",
+          "evidence": [
+            "attempt1/Y32-1440/04-scratch.png",
+            "attempt1/Y32-1440/04-scratch.json",
+            "attempt1/Y32-390/04-scratch.png",
+            "attempt1/Y32-390/04-scratch.json",
+            "attempt1/Y32-320/04-scratch.png",
+            "attempt1/Y32-320/04-scratch.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "observation": "S003 雙箭頭 → Heat 1 的 Zoe Wang · S011，按該列即交換。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+          "evidence": [
+            "attempt1/Y32-1440/05-swap-pick.png",
+            "attempt1/Y32-1440/05-swap.json",
+            "attempt1/Y32-1440/05-undo.json",
+            "attempt1/Y32-1440/05-again.json",
+            "attempt1/Y32-390/05-swap-pick.png",
+            "attempt1/Y32-390/05-swap.json",
+            "attempt1/Y32-390/05-undo.json",
+            "attempt1/Y32-390/05-again.json",
+            "attempt1/Y32-320/05-swap-pick.png",
+            "attempt1/Y32-320/05-swap.json",
+            "attempt1/Y32-320/05-undo.json",
+            "attempt1/Y32-320/05-again.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "observation": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。",
+          "evidence": [
+            "attempt1/Y32-1440/06-edit-pending.png",
+            "attempt1/Y32-1440/06-E100.png",
+            "attempt1/Y32-1440/06-E50.png",
+            "attempt1/Y32-1440/06-current.json",
+            "attempt1/Y32-390/06-edit-pending.png",
+            "attempt1/Y32-390/06-E100.png",
+            "attempt1/Y32-390/06-E50.png",
+            "attempt1/Y32-390/06-current.json",
+            "attempt1/Y32-320/06-edit-pending.png",
+            "attempt1/Y32-320/06-E100.png",
+            "attempt1/Y32-320/06-E50.png",
+            "attempt1/Y32-320/06-current.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "observation": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed 說明將重排 12 人，列出同速按 entry ID 排序。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+          "evidence": [
+            "attempt1/Y32-1440/07-confirm.png",
+            "attempt1/Y32-1440/07-reseed.json",
+            "attempt1/Y32-1440/08-reopen.json",
+            "attempt1/Y32-390/07-confirm.png",
+            "attempt1/Y32-390/07-reseed.json",
+            "attempt1/Y32-390/08-reopen.json",
+            "attempt1/Y32-320/07-confirm.png",
+            "attempt1/Y32-320/07-reseed.json",
+            "attempt1/Y32-320/08-reopen.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "observation": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+          "evidence": [
+            "attempt1/Y32-1440/06-current.json",
+            "attempt1/Y32-1440/08-E50.png",
+            "attempt1/Y32-1440/08-E100.png",
+            "attempt1/Y32-1440/08-reopen.json",
+            "attempt1/Y32-1440/operations.json",
+            "attempt1/Y32-390/06-current.json",
+            "attempt1/Y32-390/08-E50.png",
+            "attempt1/Y32-390/08-E100.png",
+            "attempt1/Y32-390/08-reopen.json",
+            "attempt1/Y32-390/operations.json",
+            "attempt1/Y32-320/06-current.json",
+            "attempt1/Y32-320/08-E50.png",
+            "attempt1/Y32-320/08-E100.png",
+            "attempt1/Y32-320/08-reopen.json",
+            "attempt1/Y32-320/operations.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "observation": "Export → Meet file (.json)，用全新瀏覽環境經 Import → Choose Files → Import meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。原 heat/lane 仍為 2/5，狀態為 scratched。",
+          "evidence": [
+            "attempt1/Y32-1440/09-handoff-menu.png",
+            "attempt1/Y32-1440/09-handoff.json",
+            "attempt1/Y32-1440/09-received-confirm.png",
+            "attempt1/Y32-1440/09-received.png",
+            "attempt1/Y32-1440/09-received.json",
+            "attempt1/Y32-390/09-handoff-menu.png",
+            "attempt1/Y32-390/09-handoff.json",
+            "attempt1/Y32-390/09-received-confirm.png",
+            "attempt1/Y32-390/09-received.png",
+            "attempt1/Y32-390/09-received.json",
+            "attempt1/Y32-320/09-handoff-menu.png",
+            "attempt1/Y32-320/09-handoff.json",
+            "attempt1/Y32-320/09-received-confirm.png",
+            "attempt1/Y32-320/09-received.png",
+            "attempt1/Y32-320/09-received.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "observation": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+          "evidence": [
+            "attempt1/Y32-1440/10-next-pending.png",
+            "attempt1/Y32-1440/10-changed.json",
+            "attempt1/Y32-1440/10-undo.png",
+            "attempt1/Y32-1440/10-reread.png",
+            "attempt1/Y32-1440/10-undone.json",
+            "attempt1/Y32-1440/10-resaved.json",
+            "attempt1/Y32-390/10-next-pending.png",
+            "attempt1/Y32-390/10-changed.json",
+            "attempt1/Y32-390/10-undo.png",
+            "attempt1/Y32-390/10-reread.png",
+            "attempt1/Y32-390/10-undone.json",
+            "attempt1/Y32-390/10-resaved.json",
+            "attempt1/Y32-320/10-next-pending.png",
+            "attempt1/Y32-320/10-changed.json",
+            "attempt1/Y32-320/10-undo.png",
+            "attempt1/Y32-320/10-reread.png",
+            "attempt1/Y32-320/10-undone.json",
+            "attempt1/Y32-320/10-resaved.json",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "observation": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。原 heat/lane 仍為 2/5，狀態為 scratched。",
+          "evidence": [
+            "attempt1/Y32-1440/11-current.csv",
+            "attempt1/Y32-390/11-current.csv",
+            "attempt1/Y32-320/11-current.csv",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json"
+          ]
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "observation": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。於 Print 視窗保留 All events 後按 Print。第 5 道分 Vacant 及斜體 Scratched 兩列。",
+          "evidence": [
+            "attempt1/Y32-1440/operations.json",
+            "attempt1/Y32-1440/12-print-events.json",
+            "attempt1/Y32-1440/12-heats.pdf",
+            "attempt1/Y32-1440/12-heats.txt",
+            "attempt1/Y32-1440/12-page-1.png",
+            "attempt1/Y32-1440/12-page-2.png",
+            "attempt1/Y32-390/operations.json",
+            "attempt1/Y32-390/12-print-events.json",
+            "attempt1/Y32-390/12-heats.pdf",
+            "attempt1/Y32-390/12-heats.txt",
+            "attempt1/Y32-390/12-page-1.png",
+            "attempt1/Y32-390/12-page-2.png",
+            "attempt1/Y32-320/operations.json",
+            "attempt1/Y32-320/12-print-events.json",
+            "attempt1/Y32-320/12-heats.pdf",
+            "attempt1/Y32-320/12-heats.txt",
+            "attempt1/Y32-320/12-page-1.png",
+            "attempt1/Y32-320/12-page-2.png",
+            "audit/Y32-1440.json",
+            "audit/Y32-390.json",
+            "audit/Y32-320.json",
+            "inspection/pdf-Y32.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "attempt1/Y32-1440/01-initial.json",
+        "attempt1/Y32-1440/03-correct.json",
+        "attempt1/Y32-1440/04-scratch.json",
+        "attempt1/Y32-1440/05-swap.json",
+        "attempt1/Y32-1440/05-undo.json",
+        "attempt1/Y32-1440/05-again.json",
+        "attempt1/Y32-1440/06-current.json",
+        "attempt1/Y32-1440/07-reseed.json",
+        "attempt1/Y32-1440/08-reopen.json",
+        "attempt1/Y32-1440/09-handoff.json",
+        "attempt1/Y32-1440/09-received.json",
+        "attempt1/Y32-1440/10-changed.json",
+        "attempt1/Y32-1440/10-undone.json",
+        "attempt1/Y32-1440/10-resaved.json",
+        "attempt1/Y32-1440/11-current.csv",
+        "attempt1/Y32-390/01-initial.json",
+        "attempt1/Y32-390/03-correct.json",
+        "attempt1/Y32-390/04-scratch.json",
+        "attempt1/Y32-390/05-swap.json",
+        "attempt1/Y32-390/05-undo.json",
+        "attempt1/Y32-390/05-again.json",
+        "attempt1/Y32-390/06-current.json",
+        "attempt1/Y32-390/07-reseed.json",
+        "attempt1/Y32-390/08-reopen.json",
+        "attempt1/Y32-390/09-handoff.json",
+        "attempt1/Y32-390/09-received.json",
+        "attempt1/Y32-390/10-changed.json",
+        "attempt1/Y32-390/10-undone.json",
+        "attempt1/Y32-390/10-resaved.json",
+        "attempt1/Y32-390/11-current.csv",
+        "attempt1/Y32-320/01-initial.json",
+        "attempt1/Y32-320/03-correct.json",
+        "attempt1/Y32-320/04-scratch.json",
+        "attempt1/Y32-320/05-swap.json",
+        "attempt1/Y32-320/05-undo.json",
+        "attempt1/Y32-320/05-again.json",
+        "attempt1/Y32-320/06-current.json",
+        "attempt1/Y32-320/07-reseed.json",
+        "attempt1/Y32-320/08-reopen.json",
+        "attempt1/Y32-320/09-handoff.json",
+        "attempt1/Y32-320/09-received.json",
+        "attempt1/Y32-320/10-changed.json",
+        "attempt1/Y32-320/10-undone.json",
+        "attempt1/Y32-320/10-resaved.json",
+        "attempt1/Y32-320/11-current.csv"
+      ],
+      "additionalDownloads": [
+        "extra/Y32-1440/after-close.json",
+        "extra/Y32-1440/first-undo.json",
+        "extra/Y32-1440/first-redo.json",
+        "extra/Y32-390/after-close.json",
+        "extra/Y32-390/first-undo.json",
+        "extra/Y32-390/first-redo.json",
+        "extra/Y32-320/after-close.json",
+        "extra/Y32-320/first-undo.json",
+        "extra/Y32-320/first-redo.json",
+        "supplemental/Y32-1440/original-reexport.json",
+        "supplemental/Y32-1440/save-button.json",
+        "supplemental/Y32-390/original-reexport.json",
+        "supplemental/Y32-390/save-button.json",
+        "supplemental/Y32-320/original-reexport.json",
+        "supplemental/Y32-320/save-button.json"
+      ],
+      "actualPDFs": [
+        "attempt1/Y32-1440/12-heats.pdf",
+        "attempt1/Y32-390/12-heats.pdf",
+        "attempt1/Y32-320/12-heats.pdf"
+      ],
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "actual": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 1440,
+              "height": 900,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:35.901Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:45.218Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:47.369Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:49.403Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:52.590Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:53.000Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:55.313Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y32-1440/operations.json"
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "actual": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 390,
+              "height": 640,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:35.879Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:44.637Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:46.936Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:48.770Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:53.129Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:54.157Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:56.682Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y32-390/operations.json"
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "actual": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 320,
+              "height": 480,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:35.902Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T22:59:44.747Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T22:59:46.967Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T22:59:48.775Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T22:59:53.157Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T22:59:54.150Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T22:59:56.687Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y32-320/operations.json"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt1/Y32-1440/09-received.json",
+          "attempt1/Y32-1440/10-resaved.json",
+          "attempt1/Y32-390/09-received.json",
+          "attempt1/Y32-390/10-resaved.json",
+          "attempt1/Y32-320/09-received.json",
+          "attempt1/Y32-320/10-resaved.json"
+        ]
+      },
+      "additionalObservations": [
+        {
+          "scope": "固定 12 項之外，獨立乾淨副本",
+          "observation": "未提交即關分頁可恢復編輯狀態。若以 X 或 Esc 關閉再交接，接手者讀回 36.15。剛匯入便按 Undo 會撤銷整次匯入，Redo 回到交接稿。",
+          "evidence": [
+            "extra/Y32-1440/operations.json",
+            "extra/Y32-1440/pending-reopened.png",
+            "extra/Y32-1440/pending-field.png",
+            "extra/Y32-1440/after-close.json",
+            "extra/Y32-1440/pending-received-field.png",
+            "extra/Y32-1440/first-undo.json",
+            "extra/Y32-1440/first-redo.json",
+            "extra/Y32-390/operations.json",
+            "extra/Y32-390/pending-reopened.png",
+            "extra/Y32-390/pending-field.png",
+            "extra/Y32-390/after-close.json",
+            "extra/Y32-390/pending-received-field.png",
+            "extra/Y32-390/first-undo.json",
+            "extra/Y32-390/first-redo.json",
+            "extra/Y32-320/operations.json",
+            "extra/Y32-320/pending-reopened.png",
+            "extra/Y32-320/pending-field.png",
+            "extra/Y32-320/after-close.json",
+            "extra/Y32-320/pending-received-field.png",
+            "extra/Y32-320/first-undo.json",
+            "extra/Y32-320/first-redo.json",
+            "supplemental/Y32-1440/steps.json",
+            "supplemental/Y32-1440/ava-search.png",
+            "supplemental/Y32-1440/id-search.png",
+            "supplemental/Y32-1440/save-button.json",
+            "supplemental/Y32-390/steps.json",
+            "supplemental/Y32-390/ava-search.png",
+            "supplemental/Y32-390/id-search.png",
+            "supplemental/Y32-390/save-button.json",
+            "supplemental/Y32-320/steps.json",
+            "supplemental/Y32-320/ava-search.png",
+            "supplemental/Y32-320/id-search.png",
+            "supplemental/Y32-320/save-button.json"
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y07",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "observation": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 originalEntries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。",
+          "evidence": [
+            "attempt1/Y07-1440/01-E50.png",
+            "attempt1/Y07-1440/01-E100.png",
+            "attempt1/Y07-1440/01-initial.json",
+            "attempt1/Y07-390/01-E50.png",
+            "attempt1/Y07-390/01-E100.png",
+            "attempt1/Y07-390/01-initial.json",
+            "attempt1/Y07-320/01-E50.png",
+            "attempt1/Y07-320/01-E100.png",
+            "attempt1/Y07-320/01-initial.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "observation": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+          "evidence": [
+            "attempt1/Y07-1440/01-initial.json",
+            "attempt1/Y07-1440/01-E50.view.json",
+            "attempt1/Y07-1440/01-E100.view.json",
+            "attempt1/Y07-390/01-initial.json",
+            "attempt1/Y07-390/01-E50.view.json",
+            "attempt1/Y07-390/01-E100.view.json",
+            "attempt1/Y07-320/01-initial.json",
+            "attempt1/Y07-320/01-E50.view.json",
+            "attempt1/Y07-320/01-E100.view.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "observation": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。",
+          "evidence": [
+            "attempt1/Y07-1440/03-edit-pending.png",
+            "attempt1/Y07-1440/03-reopen.png",
+            "attempt1/Y07-1440/03-correct.json",
+            "attempt1/Y07-390/03-edit-pending.png",
+            "attempt1/Y07-390/03-reopen.png",
+            "attempt1/Y07-390/03-correct.json",
+            "attempt1/Y07-320/03-edit-pending.png",
+            "attempt1/Y07-320/03-reopen.png",
+            "attempt1/Y07-320/03-correct.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "observation": "按 S001 列上的退賽圖示，再確認 Scratch swimmer。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。heat/lane 與 prior_heat/prior_lane 同為 2/5，狀態為 scratched。其餘位置及原始名單皆同。",
+          "evidence": [
+            "attempt1/Y07-1440/04-scratch.png",
+            "attempt1/Y07-1440/04-scratch.json",
+            "attempt1/Y07-390/04-scratch.png",
+            "attempt1/Y07-390/04-scratch.json",
+            "attempt1/Y07-320/04-scratch.png",
+            "attempt1/Y07-320/04-scratch.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "observation": "S003 雙箭頭 → Heat 1 第 4 道，核對 S011 後按 Swap lanes。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+          "evidence": [
+            "attempt1/Y07-1440/05-swap-pick.png",
+            "attempt1/Y07-1440/05-swap.json",
+            "attempt1/Y07-1440/05-undo.json",
+            "attempt1/Y07-1440/05-again.json",
+            "attempt1/Y07-390/05-swap-pick.png",
+            "attempt1/Y07-390/05-swap.json",
+            "attempt1/Y07-390/05-undo.json",
+            "attempt1/Y07-390/05-again.json",
+            "attempt1/Y07-320/05-swap-pick.png",
+            "attempt1/Y07-320/05-swap.json",
+            "attempt1/Y07-320/05-undo.json",
+            "attempt1/Y07-320/05-again.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "observation": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。手機點選原生下拉後以方向鍵和 Enter 選賽項。",
+          "evidence": [
+            "attempt1/Y07-1440/06-edit-pending.png",
+            "attempt1/Y07-1440/06-E100.png",
+            "attempt1/Y07-1440/06-E50.png",
+            "attempt1/Y07-1440/06-current.json",
+            "attempt1/Y07-390/06-edit-pending.png",
+            "attempt1/Y07-390/06-E100.png",
+            "attempt1/Y07-390/06-E50.png",
+            "attempt1/Y07-390/06-current.json",
+            "attempt1/Y07-320/06-edit-pending.png",
+            "attempt1/Y07-320/06-E100.png",
+            "attempt1/Y07-320/06-E50.png",
+            "attempt1/Y07-320/06-current.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "observation": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed 逐人預覽 7 個新舊位置。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+          "evidence": [
+            "attempt1/Y07-1440/07-confirm.png",
+            "attempt1/Y07-1440/07-reseed.json",
+            "attempt1/Y07-1440/08-reopen.json",
+            "attempt1/Y07-390/07-confirm.png",
+            "attempt1/Y07-390/07-reseed.json",
+            "attempt1/Y07-390/08-reopen.json",
+            "attempt1/Y07-320/07-confirm.png",
+            "attempt1/Y07-320/07-reseed.json",
+            "attempt1/Y07-320/08-reopen.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json",
+            "audit/calculation.json"
+          ]
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "observation": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+          "evidence": [
+            "attempt1/Y07-1440/06-current.json",
+            "attempt1/Y07-1440/08-E50.png",
+            "attempt1/Y07-1440/08-E100.png",
+            "attempt1/Y07-1440/08-reopen.json",
+            "attempt1/Y07-1440/operations.json",
+            "attempt1/Y07-390/06-current.json",
+            "attempt1/Y07-390/08-E50.png",
+            "attempt1/Y07-390/08-E100.png",
+            "attempt1/Y07-390/08-reopen.json",
+            "attempt1/Y07-390/operations.json",
+            "attempt1/Y07-320/06-current.json",
+            "attempt1/Y07-320/08-E50.png",
+            "attempt1/Y07-320/08-E100.png",
+            "attempt1/Y07-320/08-reopen.json",
+            "attempt1/Y07-320/operations.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "observation": "Export／手機資料夾 → Export meet (.json)，用全新瀏覽環境經 桌面 Import 或手機資料夾 → Import meet (.json) → 原生選檔 → Import meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。heat/lane 與 prior_heat/prior_lane 同為 2/5，狀態為 scratched。",
+          "evidence": [
+            "attempt1/Y07-1440/09-handoff-menu.png",
+            "attempt1/Y07-1440/09-handoff.json",
+            "attempt1/Y07-1440/09-received-confirm.png",
+            "attempt1/Y07-1440/09-received.png",
+            "attempt1/Y07-1440/09-received.json",
+            "attempt1/Y07-390/09-handoff-menu.png",
+            "attempt1/Y07-390/09-handoff.json",
+            "attempt1/Y07-390/09-received-confirm.png",
+            "attempt1/Y07-390/09-received.png",
+            "attempt1/Y07-390/09-received.json",
+            "attempt1/Y07-320/09-handoff-menu.png",
+            "attempt1/Y07-320/09-handoff.json",
+            "attempt1/Y07-320/09-received-confirm.png",
+            "attempt1/Y07-320/09-received.png",
+            "attempt1/Y07-320/09-received.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "observation": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+          "evidence": [
+            "attempt1/Y07-1440/10-next-pending.png",
+            "attempt1/Y07-1440/10-changed.json",
+            "attempt1/Y07-1440/10-undo.png",
+            "attempt1/Y07-1440/10-reread.png",
+            "attempt1/Y07-1440/10-undone.json",
+            "attempt1/Y07-1440/10-resaved.json",
+            "attempt1/Y07-390/10-next-pending.png",
+            "attempt1/Y07-390/10-changed.json",
+            "attempt1/Y07-390/10-undo.png",
+            "attempt1/Y07-390/10-reread.png",
+            "attempt1/Y07-390/10-undone.json",
+            "attempt1/Y07-390/10-resaved.json",
+            "attempt1/Y07-320/10-next-pending.png",
+            "attempt1/Y07-320/10-changed.json",
+            "attempt1/Y07-320/10-undo.png",
+            "attempt1/Y07-320/10-reread.png",
+            "attempt1/Y07-320/10-undone.json",
+            "attempt1/Y07-320/10-resaved.json",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "observation": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。heat/lane 與 prior_heat/prior_lane 同為 2/5，狀態為 scratched。",
+          "evidence": [
+            "attempt1/Y07-1440/11-current.csv",
+            "attempt1/Y07-390/11-current.csv",
+            "attempt1/Y07-320/11-current.csv",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json"
+          ]
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "observation": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。第 5 道標 Vacant／Scratch，頁下 Scratches 列 S001、North、00:32.40 與原位置。",
+          "evidence": [
+            "attempt1/Y07-1440/operations.json",
+            "attempt1/Y07-1440/12-print-events.json",
+            "attempt1/Y07-1440/12-heats.pdf",
+            "attempt1/Y07-1440/12-heats.txt",
+            "attempt1/Y07-1440/12-page-1.png",
+            "attempt1/Y07-1440/12-page-2.png",
+            "attempt1/Y07-390/operations.json",
+            "attempt1/Y07-390/12-print-events.json",
+            "attempt1/Y07-390/12-heats.pdf",
+            "attempt1/Y07-390/12-heats.txt",
+            "attempt1/Y07-390/12-page-1.png",
+            "attempt1/Y07-390/12-page-2.png",
+            "attempt1/Y07-320/operations.json",
+            "attempt1/Y07-320/12-print-events.json",
+            "attempt1/Y07-320/12-heats.pdf",
+            "attempt1/Y07-320/12-heats.txt",
+            "attempt1/Y07-320/12-page-1.png",
+            "attempt1/Y07-320/12-page-2.png",
+            "audit/Y07-1440.json",
+            "audit/Y07-390.json",
+            "audit/Y07-320.json",
+            "inspection/pdf-Y07.png"
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "attempt1/Y07-1440/01-initial.json",
+        "attempt1/Y07-1440/03-correct.json",
+        "attempt1/Y07-1440/04-scratch.json",
+        "attempt1/Y07-1440/05-swap.json",
+        "attempt1/Y07-1440/05-undo.json",
+        "attempt1/Y07-1440/05-again.json",
+        "attempt1/Y07-1440/06-current.json",
+        "attempt1/Y07-1440/07-reseed.json",
+        "attempt1/Y07-1440/08-reopen.json",
+        "attempt1/Y07-1440/09-handoff.json",
+        "attempt1/Y07-1440/09-received.json",
+        "attempt1/Y07-1440/10-changed.json",
+        "attempt1/Y07-1440/10-undone.json",
+        "attempt1/Y07-1440/10-resaved.json",
+        "attempt1/Y07-1440/11-current.csv",
+        "attempt1/Y07-390/01-initial.json",
+        "attempt1/Y07-390/03-correct.json",
+        "attempt1/Y07-390/04-scratch.json",
+        "attempt1/Y07-390/05-swap.json",
+        "attempt1/Y07-390/05-undo.json",
+        "attempt1/Y07-390/05-again.json",
+        "attempt1/Y07-390/06-current.json",
+        "attempt1/Y07-390/07-reseed.json",
+        "attempt1/Y07-390/08-reopen.json",
+        "attempt1/Y07-390/09-handoff.json",
+        "attempt1/Y07-390/09-received.json",
+        "attempt1/Y07-390/10-changed.json",
+        "attempt1/Y07-390/10-undone.json",
+        "attempt1/Y07-390/10-resaved.json",
+        "attempt1/Y07-390/11-current.csv",
+        "attempt1/Y07-320/01-initial.json",
+        "attempt1/Y07-320/03-correct.json",
+        "attempt1/Y07-320/04-scratch.json",
+        "attempt1/Y07-320/05-swap.json",
+        "attempt1/Y07-320/05-undo.json",
+        "attempt1/Y07-320/05-again.json",
+        "attempt1/Y07-320/06-current.json",
+        "attempt1/Y07-320/07-reseed.json",
+        "attempt1/Y07-320/08-reopen.json",
+        "attempt1/Y07-320/09-handoff.json",
+        "attempt1/Y07-320/09-received.json",
+        "attempt1/Y07-320/10-changed.json",
+        "attempt1/Y07-320/10-undone.json",
+        "attempt1/Y07-320/10-resaved.json",
+        "attempt1/Y07-320/11-current.csv"
+      ],
+      "additionalDownloads": [
+        "extra/Y07-1440/after-close.json",
+        "extra/Y07-1440/first-undo.json",
+        "extra/Y07-1440/first-redo.json",
+        "extra/Y07-390/after-close.json",
+        "extra/Y07-390/first-undo.json",
+        "extra/Y07-390/first-redo.json",
+        "extra/Y07-320/after-close.json",
+        "extra/Y07-320/first-undo.json",
+        "extra/Y07-320/first-redo.json"
+      ],
+      "actualPDFs": [
+        "attempt1/Y07-1440/12-heats.pdf",
+        "attempt1/Y07-390/12-heats.pdf",
+        "attempt1/Y07-320/12-heats.pdf"
+      ],
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "actual": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 1440,
+              "height": 900,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:58.544Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T23:00:08.775Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T23:00:11.077Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T23:00:13.360Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T23:00:16.873Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T23:00:17.175Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T23:00:18.832Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 1440,
+                "innerHeight": 900,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 1440,
+                  "height": 900,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y07-1440/operations.json"
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "actual": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 390,
+              "height": 640,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:58.559Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T23:00:06.443Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T23:00:08.249Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T23:00:09.764Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T23:00:13.080Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T23:00:13.603Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T23:00:15.404Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 390,
+                "innerHeight": 640,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 390,
+                  "height": 640,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y07-390/operations.json"
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "actual": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "devicePixelRatio": 1,
+            "visualViewport": {
+              "width": 320,
+              "height": 480,
+              "scale": 1
+            }
+          },
+          "contexts": [
+            {
+              "tag": "Main",
+              "at": "2026-12-13T22:59:58.552Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Clean reseed",
+              "at": "2026-12-13T23:00:06.267Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen main",
+              "at": "2026-12-13T23:00:07.951Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Volunteer",
+              "at": "2026-12-13T23:00:09.469Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Reopen volunteer",
+              "at": "2026-12-13T23:00:12.548Z",
+              "fresh": false,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Print first",
+              "at": "2026-12-13T23:00:13.212Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            },
+            {
+              "tag": "Independent PDF",
+              "at": "2026-12-13T23:00:14.949Z",
+              "fresh": true,
+              "viewport": {
+                "innerWidth": 320,
+                "innerHeight": 480,
+                "devicePixelRatio": 1,
+                "visualViewport": {
+                  "width": 320,
+                  "height": 480,
+                  "scale": 1
+                }
+              }
+            }
+          ],
+          "operations": "attempt1/Y07-320/operations.json"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt1/Y07-1440/09-received.json",
+          "attempt1/Y07-1440/10-resaved.json",
+          "attempt1/Y07-390/09-received.json",
+          "attempt1/Y07-390/10-resaved.json",
+          "attempt1/Y07-320/09-received.json",
+          "attempt1/Y07-320/10-resaved.json"
+        ]
+      },
+      "additionalObservations": [
+        {
+          "scope": "固定 12 項之外，獨立乾淨副本",
+          "observation": "未提交即關分頁後會自動開啟 S007 草稿，關窗再交接仍有 31.86。接手後直接 Undo 撤銷 E50 交換，保留 E100 更正。",
+          "evidence": [
+            "extra/Y07-1440/operations.json",
+            "extra/Y07-1440/pending-reopened.png",
+            "extra/Y07-1440/pending-field.png",
+            "extra/Y07-1440/after-close.json",
+            "extra/Y07-1440/pending-received-field.png",
+            "extra/Y07-1440/first-undo.json",
+            "extra/Y07-1440/first-redo.json",
+            "extra/Y07-390/operations.json",
+            "extra/Y07-390/pending-reopened.png",
+            "extra/Y07-390/pending-field.png",
+            "extra/Y07-390/after-close.json",
+            "extra/Y07-390/pending-received-field.png",
+            "extra/Y07-390/first-undo.json",
+            "extra/Y07-390/first-redo.json",
+            "extra/Y07-320/operations.json",
+            "extra/Y07-320/pending-reopened.png",
+            "extra/Y07-320/pending-field.png",
+            "extra/Y07-320/after-close.json",
+            "extra/Y07-320/pending-received-field.png",
+            "extra/Y07-320/first-undo.json",
+            "extra/Y07-320/first-redo.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "judgedAt": "2026-12-13T23:05:44.427125+00:00"
+}

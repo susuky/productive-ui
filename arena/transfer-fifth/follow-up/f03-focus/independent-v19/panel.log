@@ -1,0 +1,17 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.click: Error: strict mode violation: locator('#sidepanel_handle') resolved to 2 elements:
+    1) <se-text text="ui.panel" id="sidepanel_handle" title="ui.panel_action"></se-text> aka getByTitle('ui.panel_action')
+    2) <div id="sidepanel_handle" title="Click to open side panel">Panel</div> aka getByText('Panel')
+
+Call log:
+[2m  - waiting for locator('#sidepanel_handle')[22m
+
+    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:43:30)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v19/panel.cjs:2:398 {
+  log: [ "  - waiting for locator('#sidepanel_handle')" ]
+}
+
+Node.js v24.15.0

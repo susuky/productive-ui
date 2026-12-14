@@ -1,0 +1,184 @@
+{
+  "index.html": [
+    [
+      60,
+      "    <button id=\"share\"><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2\"/></svg>Share</button>"
+    ],
+    [
+      121,
+      "  <dialog id=\"share-dialog\" aria-labelledby=\"share-title\">"
+    ],
+    [
+      122,
+      "    <form method=\"dialog\">"
+    ],
+    [
+      123,
+      "      <h1 id=\"share-title\">Share review</h1><button id=\"close-share\" class=\"square\" title=\"Close\" aria-label=\"Close\"><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m6 6 12 12M6 18 18 6\"/></svg></button>"
+    ],
+    [
+      124,
+      "    </form>"
+    ],
+    [
+      125,
+      "    <p id=\"share-details\"></p>"
+    ],
+    [
+      126,
+      "    <div><input id=\"shareurl\" aria-label=\"Review link\" readonly><button id=\"copy-link\">Copy link</button></div>"
+    ],
+    [
+      127,
+      "  </dialog>"
+    ],
+    [
+      164,
+      "  <script src=\"review.js\"></script>"
+    ],
+    [
+      165,
+      "  <script src=\"main.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ]
+  ],
+  "main.js": [
+    [
+      96,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      97,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      158,
+      "  function copyShareURL() {"
+    ],
+    [
+      159,
+      "    // Use GraphvizOnline's compressed URL directly. No third-party shortener."
+    ],
+    [
+      160,
+      "    const rawContent = editor.getSession().getDocument().getValue();"
+    ],
+    [
+      161,
+      "    const compressedContent = LZString.compressToEncodedURIComponent(rawContent);"
+    ],
+    [
+      162,
+      "    const compressedUrl = new URL(location.href);"
+    ],
+    [
+      163,
+      "    for (const name of [\"raw\", \"url\", \"presentation\", \"format\"]) compressedUrl.searchParams.delete(name);"
+    ],
+    [
+      164,
+      "    compressedUrl.searchParams.set(\"compressed\", compressedContent);"
+    ],
+    [
+      165,
+      "    compressedUrl.searchParams.set(\"engine\", engineEl.value);"
+    ],
+    [
+      166,
+      "    compressedUrl.searchParams.set(\"review\", review.encode());"
+    ],
+    [
+      167,
+      "    compressedUrl.hash = \"\";"
+    ],
+    [
+      168,
+      "    shareURLEl.value = compressedUrl.toString();"
+    ],
+    [
+      169,
+      "    review.share();"
+    ],
+    [
+      170,
+      "  }"
+    ],
+    [
+      447,
+      "  shareEl.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      470,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      471,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      472,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      473,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      474,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      475,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      476,
+      "    } else {"
+    ],
+    [
+      477,
+      "      show_error({ message: `invalid engine ${engine} selected` });"
+    ],
+    [
+      478,
+      "    }"
+    ],
+    [
+      508,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      509,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      510,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ]
+  ],
+  "review.js": [
+    [
+      153,
+      "  function share() {"
+    ],
+    [
+      154,
+      "    const count = notes.size;"
+    ],
+    [
+      155,
+      "    $('share-details').textContent = 'Includes the DOT graph, ' + engineEl.value + ' layout, selected node and ' + count + (count === 1 ? ' note.' : ' notes.');"
+    ],
+    [
+      156,
+      "    $('copy-link').textContent = 'Copy link';"
+    ],
+    [
+      157,
+      "    $('share-dialog').showModal();"
+    ],
+    [
+      158,
+      "    $('shareurl').select();"
+    ]
+  ]
+}

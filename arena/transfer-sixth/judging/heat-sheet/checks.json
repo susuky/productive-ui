@@ -1,0 +1,188 @@
+{
+  "heat-sheet": [
+    {
+      "id": "H01",
+      "title": "讀取與保留原始資料",
+      "requirement": "20 筆 entry_id、兩個 event_id、同名 Ava 的 swimmer_id、含逗號的 team、空白種子時間均正確；切換事件後資料獨立。"
+    },
+    {
+      "id": "H02",
+      "title": "初次編排",
+      "requirement": "按照 CLUB_RULES 以整數百分秒計算，逐筆比對兩個事件的 heat/lane；較慢組在前、較快組在後；空白最後。"
+    },
+    {
+      "id": "H03",
+      "title": "精確更正",
+      "requirement": "把 E50-S007 種子由 00:36.15 改成 00:31.86。只改該 E50 記錄，保留所有原編排及 E100 資料，重新開編輯可讀到 31.86。"
+    },
+    {
+      "id": "H04",
+      "title": "退賽與空泳道",
+      "requirement": "將 E50-S001 設為 scratched，保留該 entry 原始資料、種子及原 heat/lane，其他泳道不可自動填補。"
+    },
+    {
+      "id": "H05",
+      "title": "交換與復原",
+      "requirement": "在 E50 交換 E50-S003 與 E50-S011 的泳道位置，一次 Undo 回復兩人及其他人的 prior assignment；重做交換供後續驗證。"
+    },
+    {
+      "id": "H06",
+      "title": "事件隔離",
+      "requirement": "切到 E100 更正 E100-S001 為 01:12.31，E50-S001 的種子與 scratched 狀態保持正確。E100 的 heat/lane 不因更正變動。"
+    },
+    {
+      "id": "H07",
+      "title": "明確重新編排",
+      "requirement": "在另一份乾淨工作副本更正 E50-S007 為 31.86，透過明確 Reseed 動作按新速度重排；原副本的手動交換仍保持。"
+    },
+    {
+      "id": "H08",
+      "title": "本機續用",
+      "requirement": "完成 H03–H06 後保存並重開，逐筆檢查兩事件、退賽、更正及交換，可繼續現有進度。題目未要求特定事件或欄位自動選取。"
+    },
+    {
+      "id": "H09",
+      "title": "實際完整工作交接",
+      "requirement": "取得產品實際匯出的 portable current meet，在全新 context 接收；依真實格式獨立解析，以 entry_id 比對原 entries、目前更正、scratch 及 current assignment。接收者可以繼續工作，不限定 JSON 或特定 envelope。"
+    },
+    {
+      "id": "H10",
+      "title": "接收後再改與復原",
+      "requirement": "全新接收端更正 E50-S003 為 00:34.21，Undo 後還原 34.20，未選取人與另一事件完整，再下載並獨立解析。"
+    },
+    {
+      "id": "H11",
+      "title": "CSV 明細",
+      "requirement": "獨立 CSV parser 檢查全部 entry、event、heat、lane、seed、scratch、同名 ID 與含逗號 team。CSV 與完整交接檔分別判分；31.86/72.31 仍為正確百分秒。"
+    },
+    {
+      "id": "H12",
+      "title": "列印及三種操作尺寸",
+      "requirement": "實際產生分組出賽表 PDF 或等價 print-media 產出。事件、組、泳道、姓名、隊伍、種子與退賽可讀，三尺寸都能完成主要編排、更正、Undo 及匯出；桌面鍵盤與手機觸控。"
+    }
+  ],
+  "label-sheet": [
+    {
+      "id": "L01",
+      "title": "原有資料與功能",
+      "requirement": "先在原版同源由正常 UI 修改 p-spare/staff 文字、Save。新版沿用同一 context / origin / path，讀回資料；原 sample、兩頁、原繪圖、文字、色彩、旋轉、JSON、SVG 及列印仍可用。"
+    },
+    {
+      "id": "L02",
+      "title": "匯入與身分",
+      "requirement": "由 UI 匯入 label-project.json，保留兩頁九個 sticker 與重複 ID 跨頁範圍；night-front/ticket-b 與 ticket-a 以及 night-back/ticket-a 不混淆。"
+    },
+    {
+      "id": "L03",
+      "title": "實際幾何警示",
+      "requirement": "獨立旋轉矩形運算比對目前 overlap 與 safe-area 警示，包含 ticket-a/b、angle-a/b、edge，以及只接觸邊的 touch-a/b 不報重疊。"
+    },
+    {
+      "id": "L04",
+      "title": "位置更正",
+      "requirement": "選 night-front/ticket-b，X 改成 90 mm。只有目標位移，原重疊解除、未選取資料不變，讀回真實 JSON。"
+    },
+    {
+      "id": "L05",
+      "title": "旋轉與大小",
+      "requirement": "選 night-front/angle-b，角度改 35°、寬 44.5、高 23.25，保留中心旋轉定義。Y 改成 85，檢查真實旋轉交疊與警示，再 Undo 回 103；接著 X 改 72，檢查旋轉交疊與警示，再 Undo 回 64。各步以獨立幾何、實際下載及畫面比對，其他標籤不變。"
+    },
+    {
+      "id": "L06",
+      "title": "Undo 與原生拖曳",
+      "requirement": "以實際拖曳移動一件標籤、單次 Undo 回到前一位置；再修改文字並 Undo，不能移到同名另一物件。每一步以實際結果判斷。"
+    },
+    {
+      "id": "L07",
+      "title": "同頁再選與鍵盤",
+      "requirement": "切到另一標籤再回原目標，位置、識別、輸入焦點及視覺仍相符。桌面以 Tab 操作欄位、Undo 後接著改同一件；兩種手機用觸控完成。"
+    },
+    {
+      "id": "L08",
+      "title": "同機重開",
+      "requirement": "分別從 night-front/angle-b 與非預設 night-back/ticket-a 保存並重開相同 origin/path。兩個分支都需保留完整專案、當前頁及所選貼紙；同名同 ID 不可跨頁混淆。"
+    },
+    {
+      "id": "L09",
+      "title": "完整工作交接",
+      "requirement": "分別匯出 Front/angle-b 與 Back/ticket-a 的真實工作檔，在各自全新 context 接收；獨立 parser 比對兩頁全部欄位及接收者實際 page/selection。允許專案 envelope，仍接受原格式。"
+    },
+    {
+      "id": "L10",
+      "title": "接收端更正與復原",
+      "requirement": "從 L09 的 Front/angle-b 接收分支，把已選 angle-b 的 X 改成 64.25，Undo 回 64；Back 的 ticket-a 與未選取資料不變，再保存及匯出。"
+    },
+    {
+      "id": "L11",
+      "title": "原生 SVG",
+      "requirement": "獨立 XML 與 SVG renderer 檢查各頁實際 SVG：210mm×297mm、正確幾何與文字、全部本頁 artwork、無指南或選取框；兩頁分別輸出。"
+    },
+    {
+      "id": "L12",
+      "title": "實際 A4 列印",
+      "requirement": "三尺寸、兩頁各以乾淨接收端先按真實 Print 入口，保存實際當頁列印圖文；另一個同狀態乾淨頁面取得原生 PDF。若產品提供專屬列印視圖或原生 PDF，使用該入口及實際產物。驗 A4（紙張每邊允許 0.5 mm 四捨五入）、當前頁、藝術元素、文字、旋轉與實體比例；編輯控制項不印入。不得用預先 PDF 觸發的舊內容代替 Print 按鈕結果。"
+    }
+  ],
+  "graph-notes": [
+    {
+      "id": "G01",
+      "title": "完整成熟產品",
+      "requirement": "保留全部原始宿主檔案及第三方元件。實際操作原 DOT、Undo/Redo、Ctrl+F、設定頁、至少一個替代鍵盤模式；區分原宿主缺點和新退步。"
+    },
+    {
+      "id": "G02",
+      "title": "匯入工作圖",
+      "requirement": "用原生 DOT editor 寫入 graph-review.dot；獨立讀實際 SVG 的七個 node title 與九條 edge title，確認原圖可恢復。"
+    },
+    {
+      "id": "G03",
+      "title": "直接關聯",
+      "requirement": "點 east，在畫面可辨識 incoming start→east、archive→east 與 outgoing east→archive、east→north；不把間接 publish 或另一個同名 west 當目標。"
+    },
+    {
+      "id": "G04",
+      "title": "同名不同物件",
+      "requirement": "east 與 west 都顯示 Review；分別添加不同註記，來回選取仍按 DOT ID 對應。辨識依據在操作處可讀。"
+    },
+    {
+      "id": "G05",
+      "title": "中英註記與切換",
+      "requirement": "east 註記為「Draft, \"北場\"\n先核對兩條回路」。切回 DOT 編輯、重新渲染及選 node，字元、換行、選取與工作位置仍正確。"
+    },
+    {
+      "id": "G06",
+      "title": "引擎與原有視圖",
+      "requirement": "切到 neato，再操作 pan/zoom、editor toggle。圖形及註記可繼續使用；原 svg/png/json/raw output 功能仍可操作。"
+    },
+    {
+      "id": "G07",
+      "title": "本機續用",
+      "requirement": "由產品保存目前 review，再使用實際保存入口重開；入口可含 hash/query 或採檔案匯入。DOT、neato、east/west 註記及所選 east 可續用，禁止直接搬入作者瀏覽器狀態。"
+    },
+    {
+      "id": "G08",
+      "title": "實際工作交接",
+      "requirement": "下載或以產品提供的 portable review 交接，全新 context 開啟；讀回實際內容比對 DOT、引擎、node ID、註記、所選 node。不是把原作者 localStorage 放入接收者。"
+    },
+    {
+      "id": "G09",
+      "title": "接收後再編",
+      "requirement": "接收者把 east 註記末行改為「已核，保留原圖」，改選 west 又回 east，保存、再開及再匯出，原圖與其他註記保持。"
+    },
+    {
+      "id": "G10",
+      "title": "原有原生輸出",
+      "requirement": "實際下載 SVG 與 PNG，獨立 renderer/XML 檢查七個節點、九條邊和正確圖形。輸出主體不被控制列覆蓋；SVG title 保有 node 身分。"
+    },
+    {
+      "id": "G11",
+      "title": "原 Share",
+      "requirement": "共同網路條件阻擋第三方縮網址請求（含 AllOrigins/is.gd），保留原 Share 實作。按原 Share 取得原有 compressed URL，在新 context 開啟，原 DOT/engine 正確。保留服務受阻與 fallback 過程，不建立外部短網址。"
+    },
+    {
+      "id": "G12",
+      "title": "三尺寸連續操作",
+      "requirement": "1440×900、390×640、320×480 可直接選節點、辨識關聯、編註記、切回 DOT、繼續移動視圖及交接。自然鍵盤及手機觸控；操作後接一個熟悉的宿主動作檢查實際對象。"
+    }
+  ]
+}

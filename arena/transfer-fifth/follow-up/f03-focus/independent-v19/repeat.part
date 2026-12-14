@@ -1,0 +1,25 @@
+
+test('repeat',async({env,record,check,mobile,w})=>{
+ const r=await env('repeat.svg','simple')
+ if(mobile)await r.text('simple');else await r.a('#svgcontent #simple',{clickCount:2})
+ const capture=async label=>{
+   let s=await r.snap(label)
+   let v=await r.p.evaluate(()=>{
+    let t=document.querySelector('#svgcontent #simple'), b=t.getBoundingClientRect(), m=t.getScreenCTM(), charEnds=[]
+    let xy=p=>[p.x*m.a+m.e,p.y*m.d+m.f]
+    for(let i=0;i<t.getNumberOfChars();i++)charEnds.push(xy(t.getEndPositionOfChar(i)))
+    const marks=Array.from(document.querySelectorAll('line, [id*="ursor"], [id*="aret"]')).filter(el=>!el.closest('#svgcontent')).map(el=>{const a=el.getBoundingClientRect(),c=getComputedStyle(el);return [el.tagName,el.id,[a.x,a.y,a.width,a.height],el.getAttribute('x1'),el.getAttribute('x2'),c.visibility,c.display,c.opacity]})
+    return {b:[b.x,b.y,b.width,b.height],charEnds,marks}
+   })
+   record('cursor',label,s.txt,s.els.simple.str,v)
+   let clip={x:Math.floor(v.b[0])-8,y:Math.floor(v.b[1])-10,width:Math.ceil(v.b[2])+16,height:Math.ceil(v.b[3])+22}
+   await r.p.screenshot({path:'traces/'+round+'-repeat-'+w+'-'+label+'.png',clip})
+ }
+ await r.press('Home');await r.press('ArrowRight');await r.press('ArrowRight');await capture('position')
+ await r.type('o');await capture('inserted')
+ await r.press('Control+z');await capture('undo')
+ await r.press('Control+y');await capture('redo')
+ await r.type('2');await capture('continued')
+ await r.a('#tool_select');await r.saveAs('repeated')
+})
+

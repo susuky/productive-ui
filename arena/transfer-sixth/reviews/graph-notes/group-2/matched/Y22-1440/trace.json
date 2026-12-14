@@ -1,0 +1,48 @@
+{
+  "errors": [],
+  "missing": [],
+  "blocked": [],
+  "steps": [
+    [
+      "select",
+      "#examples select",
+      "process"
+    ],
+    [
+      "screenshot",
+      "01-original",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "",
+        "engine": "dot",
+        "graph": [
+          "a0",
+          "a1",
+          "a2",
+          "b3",
+          "a3",
+          "end",
+          "b0",
+          "b1",
+          "b2",
+          "start"
+        ],
+        "visible": "{\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart\n10 nodes · 13 edges\nstart\nstart\nSelect a node\na0\na1\na2\na3\nb0\nb1\nb2\nb3\nstart\nend\n0 notes\nIncoming\n0\nNone\nOutgoing\n2\na0\nb0\nNote"
+      }
+    ],
+    [
+      "click",
+      "[data-view=\"split\"]"
+    ]
+  ],
+  "blockedState": "locator.click: Error: strict mode violation: locator('[data-view=\"split\"]') resolved to 2 elements:\n    1) <html lang=\"en\" class=\"ready\" data-view=\"split\">…</html> aka locator('html')\n    2) <button id=\"split\" data-view=\"split\" aria-pressed=\"true\">…</button> aka getByRole('button', { name: 'Split' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-view=\"split\"]')\u001b[22m\n\n    at click (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/graph-notes/review/group-2/base.cjs:22:94)\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/graph-notes/review/group-2/flow.cjs:4:323)\n    at view (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/graph-notes/review/group-2/flow.cjs:7:29)\n    at Object.loadGraph (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/graph-notes/review/group-2/flow.cjs:9:34)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/graph-notes/review/group-2/visual-run.cjs:9:59"
+}

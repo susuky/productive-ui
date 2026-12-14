@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#062d46">
+  <title>Riverside Club Meet · Heat Sheet</title>
+  <link rel="icon" href="swim.svg">
+  <link rel="stylesheet" href="layout.css">
+  <script defer src="source.js"></script>
+  <script defer src="meet.js"></script>
+</head>
+<body>
+  <div id="desk">
+    <header>
+      <div class="width top">
+        <div class="brand"><img width="46" height="38" src="swim.svg" alt="">Heat Sheet</div>
+        <span id="saved" role="status"></span>
+        <nav aria-label="Meet files">
+          <button id="open" title="Open meet file" aria-label="Open meet file"><i data-icon="folder"></i><span>Open<span class="long"> meet</span></span></button>
+          <input hidden type="file" id="import" accept=".json,application/json">
+          <button id="export"><i data-icon="download"></i>Export</button>
+          <button id="print" aria-label="Print heat sheets" title="Print heat sheets"><i data-icon="print"></i><span>Print<span class="long"> sheets</span></span></button>
+        </nav>
+      </div>
+    </header>
+    <main class="width">
+      <div id="warning" hidden role="alert"></div>
+      <section class="meet">
+        <div class="info">
+          <div class="nameLine"><h1 id="name"></h1><span id="saveMini"></span></div>
+          <div class="date"><i data-icon="calendar"></i><span id="date"></span><span class="pool">6 lanes</span></div>
+        </div>
+        <div class="tools">
+          <button id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><i data-icon="undo"></i><span>Undo</span></button>
+          <button id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><i data-icon="redo"></i></button>
+          <button id="reseed" aria-label="Reseed event" title="Reseed this event"><i data-icon="seed"></i><span>Reseed</span></button>
+        </div>
+      </section>
+      <section class="toolbar">
+        <nav id="events" aria-label="Events"></nav>
+        <span id="total"></span>
+      </section>
+      <div id="board"></div>
+      <div id="message" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <dialog id="modal" aria-labelledby="heading"></dialog>
+  <div id="paper"></div>
+</body>
+</html>

@@ -1,0 +1,255 @@
+{
+  "errors": [],
+  "missing": [],
+  "blocked": [],
+  "steps": [
+    [
+      "tap",
+      "#open"
+    ],
+    [
+      "tap",
+      "#example"
+    ],
+    [
+      "screenshot",
+      "01-original",
+      {
+        "innerWidth": 320,
+        "innerHeight": 480,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480,
+        "lang": "en-US",
+        "touch": 1
+      },
+      {
+        "note": "",
+        "engine": "dot",
+        "graph": [
+          "a0",
+          "a1",
+          "a2",
+          "b3",
+          "a3",
+          "end",
+          "b0",
+          "b1",
+          "b2",
+          "start"
+        ],
+        "visible": "Diagram\nDOT\nShare\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\n10 nodes · 13 edges\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart\na0\na0\na1\na2\na3\nb0\nb1\nb2\nb3\nstart\nend\nIncoming\n2\nstart\na3\nOutgoing\n1\na1\nNote"
+      }
+    ],
+    [
+      "tap",
+      "[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#editor .ace_content"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n"
+    ],
+    [
+      "tap",
+      "[data-view=\"diagram\"]"
+    ],
+    [
+      "screenshot",
+      "02-graph",
+      {
+        "innerWidth": 320,
+        "innerHeight": 480,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480,
+        "lang": "en-US",
+        "touch": 1
+      },
+      {
+        "note": "",
+        "engine": "dot",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "Diagram\nDOT\nShare\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nSelect a node\nIntake · start\nReview · east\nReview · west\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nIncoming\n0\nNone\nOutgoing\n0\nNone\nNote\nSaved locally"
+      }
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "tap",
+      "#note"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap node",
+      "west"
+    ],
+    [
+      "tap",
+      "#note"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "West review; separate record."
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "screenshot",
+      "03-notes",
+      {
+        "innerWidth": 320,
+        "innerHeight": 480,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480,
+        "lang": "en-US",
+        "touch": 1
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "dot",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "Diagram\nDOT\nShare\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nReview\neast\nIntake · start\nReview · east · Note\nReview · west · Note\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nSaved locally"
+      }
+    ],
+    [
+      "select",
+      "#engine select",
+      "neato"
+    ],
+    [
+      "tap",
+      "[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "[data-view=\"diagram\"]"
+    ],
+    [
+      "screenshot",
+      "04-neato",
+      {
+        "innerWidth": 320,
+        "innerHeight": 480,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480,
+        "lang": "en-US",
+        "touch": 1
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "Diagram\nDOT\nShare\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nReview\neast\nIntake · start\nReview · east · Note\nReview · west · Note\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nSaved locally"
+      }
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "matched/Y14-320/review-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "tap",
+      "#open"
+    ],
+    [
+      "tap",
+      "#upload"
+    ],
+    [
+      "filechooser",
+      "matched/Y14-320/review-graphviz-review.json"
+    ],
+    [
+      "screenshot",
+      "05-receiver",
+      {
+        "innerWidth": 320,
+        "innerHeight": 480,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480,
+        "lang": "en-US",
+        "touch": 1
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "Diagram\nDOT\nShare\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nReview\neast\nIntake · start\nReview · east · Note\nReview · west · Note\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nSaved locally"
+      }
+    ],
+    [
+      "tap",
+      "#note"
+    ]
+  ],
+  "finished": true
+}

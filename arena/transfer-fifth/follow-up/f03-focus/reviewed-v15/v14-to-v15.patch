@@ -1,0 +1,11 @@
+--- v14/packages/svgcanvas/core/elem-get-set.js
++++ v15/packages/svgcanvas/core/elem-get-set.js
+@@ -426,7 +426,7 @@
+   while (i--) {
+     const elem = selectedElements[i]
+     if (elem) {
+-      if (elem.tagName === 'g') {
++      if (elem.tagName === 'g' || elem.tagName === 'text') {
+         walkTree(elem, addNonG)
+       } else if (type === 'fill') {
+         if (elem.tagName !== 'polyline' && elem.tagName !== 'line') {

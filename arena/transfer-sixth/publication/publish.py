@@ -62,17 +62,23 @@ now = datetime.now(timezone.utc).isoformat()
 image_dir = DOCS / "images/transfer-sixth"
 image_dir.mkdir(parents=True, exist_ok=True)
 timing = {r["id"]: r for r in results["timing"]}
+effective_checks = {(r["id"], r["check"]): r for r in results["coreObservations"]}
 for row in identity:
     task, rep, alias, rid = row["task"], row["repetition"], row["alias"], row["id"]
     review = reviews[task, rep]
     product = next(p for p in review["results"]["products"] if p["alias"] == alias)
     delivery = load(STUDY / "firsts" / rid / "delivery.json")
-    checks = [
-        {"key": c["id"], "name": c.get("name", c["id"]),
-         "status": {"pass": "passed", "fail": "failed"}.get(c["status"], c["status"]),
-         "detail": c.get("observation", ""), "evidence": c.get("evidence", [])}
-        for c in product["checks"]
-    ]
+    checks = []
+    for c in product["checks"]:
+        effective = effective_checks[rid, c["id"]]
+        observed_check = dict(key=c["id"], name=c.get("name", c["id"]),
+            status={"pass": "passed", "fail": "failed"}.get(effective["status"], effective["status"]),
+            detail=effective.get("observation", ""), evidence=effective.get("evidence", []),
+            source=WEB + "arena/transfer-sixth/" + effective["source"])
+        if "originalJudgment" in effective:
+            observed_check["originalJudgment"] = effective["originalJudgment"]
+            observed_check["adjudicationReview"] = WEB + "arena/transfer-sixth/adjudication/G11/review.md"
+        checks.append(observed_check)
     counts = Counter(c["status"] for c in checks)
     shots = {"initial": {}, "active": {}}
     for state in shots:
@@ -164,6 +170,7 @@ for row in identity:
                          developmentFixturesInOriginal=[], sharedAssets=shared_assets))
     if task == "graph-notes":
         record["upstreamSource"] = TREE + f"arena/transfer-sixth/firsts/{rid}/site"
+        record["observations"]["shareAdjudication"] = WEB + "arena/transfer-sixth/adjudication/G11/review.md"
     if rid in ["g03", "g06", "g09", "g12"]:
         record["followUp"] = {
             "summary": "Further native testing found toolbar Find could send typing into the DOT document. Original first outcomes are retained.",
@@ -173,6 +180,17 @@ for row in identity:
             record["followUp"].update(
                 correctedSource="candidates/sixth-g12-corrected/index.html",
                 repairEvidence=WEB + "arena/transfer-sixth/follow-up/graph-search/README.md")
+    supplemental = decision.get("supplementalMajorDataLoss", {})
+    if alias in [supplemental.get("alias"), supplemental.get("comparison")]:
+        record["observations"]["adoptionFollowup"] = dict(
+            source=WEB + "arena/transfer-sixth/decision.json",
+            originalCoreJudgmentRetained=True,
+            observation=supplemental,
+            role="candidate" if alias == supplemental.get("alias") else "release")
+        record.setdefault("followUp", {})["adoptionEvidence"] = WEB + "arena/transfer-sixth/adoption-review/replay.json"
+        if alias == supplemental.get("alias"):
+            record["followUp"]["summary"] = "A matched follow-up found toolbar Find overwrote a newly edited graph. Reload retained only the search text; Undo and Back did not restore the new node and edge. The original blind judgment remains separate."
+            record["followUp"]["evidence"] = WEB + "arena/transfer-sixth/adoption-review/replay.json"
     if condition == "candidate":
         record["skillSource"] = WEB + "arena/transfer-sixth/guides/candidate/GUIDE.md"
     elif condition == "release":
@@ -236,6 +254,10 @@ for task in protocol["tasks"]:
 
 page += [
     '<section><h2>Search correction</h2><p>Additional native use found the toolbar Find field could send keystrokes into DOT. The <a href="candidates/sixth-g12-corrected/index.html">corrected Graph Review</a> preserves typing in the search field. Independent review exercised slow and fast typing, six native formats and fresh-browser handoff. <a href="https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/follow-up/graph-search/README.md">Original failures, repair and a fresh-directory replay</a> remain available; first-submission scores and judgments are unchanged.</p></section>',
+    '<section><h2>Original Share workflow</h2><p>The first two Graphviz review groups interpreted preservation of the original Share flow differently. A separate independent reviewer froze one method before testing all twelve products. The displayed G11 functional results use that uniform adjudication. Original functional judgments and all visual, ease and overall orders remain available unchanged. '
+    + href("arena/transfer-sixth/adjudication/G11/METHOD-FROZEN.md", "Fixed method") + ' · '
+    + href("arena/transfer-sixth/adjudication/G11/review.md", "All twelve observations") + ' · '
+    + href("arena/transfer-sixth/results.json", "Raw and effective results") + '</p></section>',
     '<section><h2>Conditions and evidence</h2><p>This study revisits the second study’s swim-meet, label-sheet and Graphviz task families with fresh isolated builders. The meet input and upstream Graphviz source are retained. The sixth candidate researcher did not read these task inputs; the fixed sixth-study procedures and all first outcomes are preserved.</p><p>Original captures at 1440 × 900, 390 × 640 and 320 × 480 retain the actual product state. The preview states were selected before independent judgments. A blocked state remains a blocked view, with its observation record. All first submissions, actual exports, failures and recovery paths remain available.</p>',
     '<p>The frozen gates require at least 6/9 visual wins against Oil UI, at least 6/9 overall wins against the release and at least 2/3 overall wins within each task. Each core check must match or exceed the release across three attempts; task totals must retain quality. An independent review checks original features, the complete upstream editor and major data loss.</p>',
     '<p>Each development mode uses one of these repeated task families, so results are reported by task. The 900-second working target was soft. Elapsed time uses recorded UTC start and finish; work time uses the builder’s recorded duration. Original delivery notes preserve interruptions and any observed queue time. Actual token use and costs are null, and the 20% token-reduction gate remains unmet.</p>',

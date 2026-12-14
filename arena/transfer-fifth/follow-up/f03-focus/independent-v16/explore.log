@@ -1,0 +1,75 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.click: Timeout 9000ms exceeded.
+Call log:
+[2m  - waiting for locator('#plate')[22m
+[2m    - locator resolved to <rect x="10.75" y="11.25" id="plate" width="41.625" fill="#f2b03a" height="25.375" stroke="#11a57e" stroke-width="1"></rect>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <se-menu alt="logo" src="logo.svg" id="main_button" label="SVG-Edit">…</se-menu> intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <svg x="640" y="480" id="svgroot" width="1368" height="759" overflow="visible" xmlns="http://www.w3.org/2000/svg" xlinkns="http://www.w3.org/1999/xlink">…</svg> intercepts pointer events[22m
+[2m  - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <svg x="640" y="480" id="svgroot" width="1368" height="759" overflow="visible" xmlns="http://www.w3.org/2000/svg" xlinkns="http://www.w3.org/1999/xlink">…</svg> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    17 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <svg x="640" y="480" id="svgroot" width="1368" height="759" overflow="visible" xmlns="http://www.w3.org/2000/svg" xlinkns="http://www.w3.org/1999/xlink">…</svg> intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:43:30)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v16/explore.cjs:4:44 {
+  log: [
+    "  - waiting for locator('#plate')",
+    '    - locator resolved to <rect x="10.75" y="11.25" id="plate" width="41.625" fill="#f2b03a" height="25.375" stroke="#11a57e" stroke-width="1"></rect>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <se-menu alt="logo" src="logo.svg" id="main_button" label="SVG-Edit">…</se-menu> intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <svg x="640" y="480" id="svgroot" width="1368" height="759" overflow="visible" xmlns="http://www.w3.org/2000/svg" xlinkns="http://www.w3.org/1999/xlink">…</svg> intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <svg x="640" y="480" id="svgroot" width="1368" height="759" overflow="visible" xmlns="http://www.w3.org/2000/svg" xlinkns="http://www.w3.org/1999/xlink">…</svg> intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    17 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <svg x="640" y="480" id="svgroot" width="1368" height="759" overflow="visible" xmlns="http://www.w3.org/2000/svg" xlinkns="http://www.w3.org/1999/xlink">…</svg> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

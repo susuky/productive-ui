@@ -1,0 +1,20 @@
+digraph evening {
+  graph [rankdir=LR, bgcolor="#f7f8fb"];
+  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];
+  start [label="Intake"];
+  east [label="Review"];
+  west [label="Review"];
+  archive [label="Records"];
+  north [label="Notes, North"];
+  publish [label="Release"];
+  standby [label="Standby"];
+  start -> east;
+  start -> west;
+  east -> archive [label="draft"];
+  east -> north;
+  archive -> east [label="return"];
+  archive -> publish;
+  west -> archive;
+  north -> publish;
+  standby -> west;
+}

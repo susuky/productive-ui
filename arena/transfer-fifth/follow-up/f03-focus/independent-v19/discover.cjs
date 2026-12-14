@@ -1,0 +1,7 @@
+const {launch,screens,editor} = require('../replay-support/editor.cjs')
+;(async()=>{let browser=await launch();let errors=[];try{let {page:p,act,open,save,settle}=await editor(browser,'../reviewed-v19/site',screens[0],errors);await open('study.svg','sheet');let k=p.keyboard;let out=async()=>console.log(await p.evaluate(()=>[document.activeElement.id,document.querySelector('#text').value,document.querySelector('#svgcontent #simple')?.outerHTML,window.svgEditor.svgCanvas.undoMgr.getUndoStackSize()]))
+await act("#svgcontent #sheet");
+for(let el of ['rect_width','rect_rx','angle','selected_x','elem_id'])console.log(el,await p.locator('#'+el).evaluate(e=>[e.outerHTML,e.shadowRoot?.querySelector('#inner')?.outerHTML]))
+await act('#rect_rx input');await k.press('Control+a');await k.type('2.7mm');await k.press('Enter');await settle();console.log(await p.locator('#svgcontent #sheet').evaluate(e=>e.outerHTML),await p.locator('#rect_rx input').inputValue());console.log(await save('initial.svg'))
+await act('#palette-toggle');await act('#palette-new');await settle();console.log(await p.evaluate(()=>Array.from(document.querySelectorAll('dialog, #palette-dock, [role="dialog"]')).filter(e=>e.getBoundingClientRect().width>0).map(e=>e.outerHTML.slice(0,2300))));await k.press('Escape');await act('#main_button');console.log(await p.evaluate(()=>Array.from(document.querySelectorAll('[id]')).filter(e=>e.id.includes('tool_')&&e.getBoundingClientRect().width).map(e=>e.id)))
+}finally{console.log(errors);await browser.close()}})()

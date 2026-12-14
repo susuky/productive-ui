@@ -1,0 +1,5967 @@
+{
+  "id": "Y13",
+  "startedAt": "2026-12-14T00:36:11.071Z",
+  "browser": "159.0.8154.6",
+  "options": {
+    "locale": "en-US",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "isMobile": false,
+    "hasTouch": false,
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "permissions": [
+      "clipboard-read",
+      "clipboard-write"
+    ]
+  },
+  "origin": "http://localhost",
+  "entry": "http://localhost/g11/index.html",
+  "fixture": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+  "sender": {
+    "storageBeforeNavigation": {
+      "cookies": [],
+      "origins": []
+    },
+    "navigation": "http://localhost/g11/index.html",
+    "startedAt": "2026-12-14T00:36:11.113Z",
+    "network": [
+      {
+        "time": "2026-12-14T00:36:11.239Z",
+        "url": "http://localhost/g11/index.html",
+        "type": "document",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.272Z",
+        "url": "http://localhost/g11/review.css",
+        "type": "stylesheet",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.272Z",
+        "url": "http://localhost/g11/ace/ace.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.272Z",
+        "url": "http://localhost/g11/lz-string.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.281Z",
+        "url": "http://localhost/g11/viz-global.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.282Z",
+        "url": "http://localhost/g11/svg-pan-zoom.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.282Z",
+        "url": "http://localhost/g11/hammer.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.282Z",
+        "url": "http://localhost/g11/ace/ext-settings_menu.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.282Z",
+        "url": "http://localhost/g11/ace/ext-searchbox.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.282Z",
+        "url": "http://localhost/g11/review.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.283Z",
+        "url": "http://localhost/g11/editor.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.479Z",
+        "url": "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:11.480Z",
+        "url": "http://localhost/g11/ace/mode-dot.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      }
+    ],
+    "errors": [],
+    "actions": [
+      {
+        "time": "2026-12-14T00:36:12.405Z",
+        "action": "Load index.html, inspect visible controls"
+      },
+      {
+        "time": "2026-12-14T00:36:12.525Z",
+        "action": "Click Ace, Ctrl+A, paste graph-review.dot through Ctrl+V"
+      },
+      {
+        "time": "2026-12-14T00:36:13.513Z",
+        "action": "Select neato from visible #engine select"
+      },
+      {
+        "time": "2026-12-14T00:36:14.529Z",
+        "action": "Read Ace via click, Ctrl+A, Ctrl+C and readText"
+      },
+      {
+        "time": "2026-12-14T00:36:14.844Z",
+        "action": "Click #share by ordinary pointer action"
+      },
+      {
+        "time": "2026-12-14T00:36:14.957Z",
+        "action": "Inspect and copy the actual visible #shareurl field with Ctrl+A, Ctrl+C"
+      }
+    ],
+    "initial": {
+      "engine": "dot",
+      "nodes": [
+        "intake",
+        "check_east",
+        "check_west",
+        "records",
+        "publish"
+      ],
+      "edges": [
+        "intake->check_east",
+        "intake->check_west",
+        "check_east->records",
+        "check_west->records",
+        "records->publish"
+      ],
+      "graph": [
+        "review"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "review.js",
+        "editor.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "initialDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "diagram-mode",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          301.421875,
+          11,
+          76.5625,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Layout engine",
+        "text": "dot",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          667.328125,
+          11,
+          107,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          209.640625,
+          11,
+          82.78125,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Output format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          834.671875,
+          11,
+          69,
+          36
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916.671875,
+          17,
+          24,
+          24
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22344pt%22%20height%3D%2298pt%22%20viewBox%3D%220.00%200.00%20344.00%2098.00%22%3E%0A%3Cg%20id%3D%22graph0%22%20class%3D%22graph%22%20transform%3D%22scale(1%201)%20rotate(0)%20translate(4%2094)%22%3E%0A%3Ctitle%3Ereview%3C%2Ftitle%3E%0A%3Cpolygon%20fill%3D%22%23f7f8fb%22%20stroke%3D%22none%22%20points%3D%22-4%2C4%20-4%2C-94%20339.89%2C-94%20339.89%2C4%20-4%2C4%22%2F%3E%0A%3C!--%20intake%20--%3E%0A%3Cg%20id%3D%22node1%22%20class%3D%22node%22%3E%0A%3Ctitle%3Eintake%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M42%2C-63C42%2C-63%2012%2C-63%2012%2C-63%206%2C-63%200%2C-57%200%2C-51%200%2C-51%200%2C-39%200%2C-39%200%2C-33%206%2C-27%2012%2C-27%2012%2C-27%2042%2C-27%2042%2C-27%2048%2C-27%2054%2C-33%2054%2C-39%2054%2C-39%2054%2C-51%2054%2C-51%2054%2C-57%2048%2C-63%2042%2C-63%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%2227%22%20y%3D%22-40.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EIntake%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20check_east%20--%3E%0A%3Cg%20id%3D%22node2%22%20class%3D%22node%22%3E%0A%3Ctitle%3Echeck_east%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M132%2C-90C132%2C-90%20102%2C-90%20102%2C-90%2096%2C-90%2090%2C-84%2090%2C-78%2090%2C-78%2090%2C-66%2090%2C-66%2090%2C-60%2096%2C-54%20102%2C-54%20102%2C-54%20132%2C-54%20132%2C-54%20138%2C-54%20144%2C-60%20144%2C-66%20144%2C-66%20144%2C-78%20144%2C-78%20144%2C-84%20138%2C-90%20132%2C-90%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22117%22%20y%3D%22-67.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ECheck%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20intake%26%2345%3B%26gt%3Bcheck_east%20--%3E%0A%3Cg%20id%3D%22edge1%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eintake-%26gt%3Bcheck_east%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M54.4%2C-53.1C62.06%2C-55.45%2070.57%2C-58.06%2078.76%2C-60.57%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%2277.58%2C-63.87%2088.17%2C-63.46%2079.64%2C-57.18%2077.58%2C-63.87%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20check_west%20--%3E%0A%3Cg%20id%3D%22node3%22%20class%3D%22node%22%3E%0A%3Ctitle%3Echeck_west%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M132%2C-36C132%2C-36%20102%2C-36%20102%2C-36%2096%2C-36%2090%2C-30%2090%2C-24%2090%2C-24%2090%2C-12%2090%2C-12%2090%2C-6%2096%2C0%20102%2C0%20102%2C0%20132%2C0%20132%2C0%20138%2C0%20144%2C-6%20144%2C-12%20144%2C-12%20144%2C-24%20144%2C-24%20144%2C-30%20138%2C-36%20132%2C-36%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22117%22%20y%3D%22-13.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ECheck%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20intake%26%2345%3B%26gt%3Bcheck_west%20--%3E%0A%3Cg%20id%3D%22edge2%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eintake-%26gt%3Bcheck_west%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M54.4%2C-36.9C62.06%2C-34.55%2070.57%2C-31.94%2078.76%2C-29.43%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%2279.64%2C-32.82%2088.17%2C-26.54%2077.58%2C-26.13%2079.64%2C-32.82%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20records%20--%3E%0A%3Cg%20id%3D%22node4%22%20class%3D%22node%22%3E%0A%3Ctitle%3Erecords%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M229.88%2C-63C229.88%2C-63%20192%2C-63%20192%2C-63%20186%2C-63%20180%2C-57%20180%2C-51%20180%2C-51%20180%2C-39%20180%2C-39%20180%2C-33%20186%2C-27%20192%2C-27%20192%2C-27%20229.88%2C-27%20229.88%2C-27%20235.88%2C-27%20241.88%2C-33%20241.88%2C-39%20241.88%2C-39%20241.88%2C-51%20241.88%2C-51%20241.88%2C-57%20235.88%2C-63%20229.88%2C-63%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22210.94%22%20y%3D%22-40.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ERecords%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20check_east%26%2345%3B%26gt%3Brecords%20--%3E%0A%3Cg%20id%3D%22edge3%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Echeck_east-%26gt%3Brecords%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M144.1%2C-64.34C151.78%2C-62.08%20160.37%2C-59.56%20168.75%2C-57.1%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22169.49%2C-60.53%20178.1%2C-54.35%20167.51%2C-53.81%20169.49%2C-60.53%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20check_west%26%2345%3B%26gt%3Brecords%20--%3E%0A%3Cg%20id%3D%22edge4%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Echeck_west-%26gt%3Brecords%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M144.1%2C-25.66C151.78%2C-27.92%20160.37%2C-30.44%20168.75%2C-32.9%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22167.51%2C-36.19%20178.1%2C-35.65%20169.49%2C-29.47%20167.51%2C-36.19%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20publish%20--%3E%0A%3Cg%20id%3D%22node5%22%20class%3D%22node%22%3E%0A%3Ctitle%3Epublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M323.89%2C-63C323.89%2C-63%20289.88%2C-63%20289.88%2C-63%20283.88%2C-63%20277.88%2C-57%20277.88%2C-51%20277.88%2C-51%20277.88%2C-39%20277.88%2C-39%20277.88%2C-33%20283.88%2C-27%20289.88%2C-27%20289.88%2C-27%20323.89%2C-27%20323.89%2C-27%20329.89%2C-27%20335.89%2C-33%20335.89%2C-39%20335.89%2C-39%20335.89%2C-51%20335.89%2C-51%20335.89%2C-57%20329.89%2C-63%20323.89%2C-63%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22306.88%22%20y%3D%22-40.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EPublish%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20records%26%2345%3B%26gt%3Bpublish%20--%3E%0A%3Cg%20id%3D%22edge5%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Erecords-%26gt%3Bpublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M242.18%2C-45C249.82%2C-45%20258.14%2C-45%20266.17%2C-45%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22266.1%2C-48.5%20276.1%2C-45%20266.1%2C-41.5%20266.1%2C-48.5%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1064.96875,
+          11,
+          113.890625,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1187.859375,
+          11,
+          85.921875,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GitHub",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1282.78125,
+          11,
+          137.21875,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "more",
+        "label": "More tools",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          375.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          455.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          495.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "",
+        "text": "GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          479.203125,
+          864.78125,
+          49.984375,
+          25.21875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "return",
+        "label": "",
+        "text": "View diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "out",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          936.09375,
+          657.828125,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          976.09375,
+          657.828125,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "in",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1016.09375,
+          657.828125,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Select node",
+        "text": "check_east",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          576.1875,
+          735.828125,
+          215.625,
+          38
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Intake · intake",
+        "text": "Intake",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          576.1875,
+          814.421875,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Records · records",
+        "text": "Records",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          787.140625,
+          814.421875,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "review-url",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy review link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy graph link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bootTrace": [
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKL",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKLMNOPQRSTUVWXY",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "compressToEncodedURIComponent",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(r){return null==r?\"\":i._compress(r,6,function(r){return n.charAt(r)})}",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 52,
+        "excerpt": "function(r){return n.charAt(r)}",
+        "ranges": [
+          [
+            1,
+            1,
+            52
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "_compress",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(r,o,n){if(null==r)return\"\";var e,t,i,s={},u={},a=\"\",p=\"\",c=\"\",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            36
+          ],
+          [
+            1,
+            1,
+            17
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            1,
+            32
+          ],
+          [
+            1,
+            1,
+            17
+          ],
+          [
+            1,
+            1,
+            79
+          ],
+          [
+            1,
+            1,
+            14
+          ],
+          [
+            1,
+            1,
+            65
+          ],
+          [
+            1,
+            1,
+            136
+          ],
+          [
+            1,
+            1,
+            23
+          ],
+          [
+            1,
+            1,
+            113
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            15
+          ],
+          [
+            1,
+            1,
+            83
+          ],
+          [
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            1,
+            71
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            6
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            6
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 565,
+        "calls": 1,
+        "excerpt": "'use strict';\n\nwindow.reviewController = (() => {\n  const byId = id => document.getElementById(id);\n  const root = document.documentEle",
+        "ranges": [
+          [
+            1,
+            565,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 3,
+        "endLine": 564,
+        "calls": 1,
+        "excerpt": "() => {\n  const byId = id => document.getElementById(id);\n  const root = document.documentElement;\n  const engine = document.querySelec",
+        "ranges": [
+          [
+            3,
+            564,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "byId",
+        "line": 4,
+        "endLine": 4,
+        "calls": 46,
+        "excerpt": "id => document.getElementById(id)",
+        "ranges": [
+          [
+            4,
+            4,
+            46
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "icon",
+        "line": 36,
+        "endLine": 44,
+        "calls": 24,
+        "excerpt": "function icon(name) {\n    const s = document.createElementNS('http://www.w3.org/2000/svg','svg');\n    s.setAttribute('viewBox','0 0 24 ",
+        "ranges": [
+          [
+            36,
+            44,
+            24
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 45,
+        "endLine": 45,
+        "calls": 22,
+        "excerpt": "el=>el.replaceWith(icon(el.dataset.icon))",
+        "ranges": [
+          [
+            45,
+            45,
+            22
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "plural",
+        "line": 49,
+        "endLine": 49,
+        "calls": 3,
+        "excerpt": "(n,word) => n+' '+word+(n===1?'':'s')",
+        "ranges": [
+          [
+            49,
+            49,
+            3
+          ],
+          [
+            49,
+            49,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "set",
+        "line": 50,
+        "endLine": 50,
+        "calls": 7,
+        "excerpt": "(id,value) => {byId(id).textContent=value}",
+        "ranges": [
+          [
+            50,
+            50,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "metadata",
+        "line": 58,
+        "endLine": 60,
+        "calls": 2,
+        "excerpt": "function metadata() {\n    return {selected,notes:Object.fromEntries(notes)};\n  }",
+        "ranges": [
+          [
+            58,
+            60,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "remember",
+        "line": 61,
+        "endLine": 81,
+        "calls": 1,
+        "excerpt": "function remember(graphChanged = false) {\n    const dot = editor.getValue();\n    const state = {...metadata(), engine:engine.value,cont",
+        "ranges": [
+          [
+            61,
+            81,
+            1
+          ],
+          [
+            65,
+            65,
+            3
+          ],
+          [
+            67,
+            67,
+            0
+          ],
+          [
+            72,
+            72,
+            0
+          ],
+          [
+            74,
+            74,
+            0
+          ],
+          [
+            74,
+            74,
+            0
+          ],
+          [
+            74,
+            74,
+            0
+          ],
+          [
+            75,
+            75,
+            0
+          ],
+          [
+            78,
+            80,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "prepare",
+        "line": 123,
+        "endLine": 189,
+        "calls": 1,
+        "excerpt": "function prepare(data, result) {\n    const wasGraph = !!viewport;\n    if (viewport) {\n      if (lastEngine===engine.value && !fitted) {",
+        "ranges": [
+          [
+            123,
+            189,
+            1
+          ],
+          [
+            125,
+            134,
+            0
+          ],
+          [
+            135,
+            135,
+            0
+          ],
+          [
+            138,
+            138,
+            0
+          ],
+          [
+            141,
+            145,
+            5
+          ],
+          [
+            150,
+            156,
+            5
+          ],
+          [
+            152,
+            152,
+            0
+          ],
+          [
+            153,
+            153,
+            4
+          ],
+          [
+            159,
+            159,
+            0
+          ],
+          [
+            159,
+            171,
+            5
+          ],
+          [
+            161,
+            161,
+            0
+          ],
+          [
+            164,
+            164,
+            0
+          ],
+          [
+            164,
+            167,
+            0
+          ],
+          [
+            168,
+            168,
+            0
+          ],
+          [
+            169,
+            169,
+            0
+          ],
+          [
+            170,
+            170,
+            0
+          ],
+          [
+            174,
+            178,
+            5
+          ],
+          [
+            179,
+            179,
+            0
+          ],
+          [
+            179,
+            179,
+            0
+          ],
+          [
+            185,
+            185,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 143,
+        "endLine": 143,
+        "calls": 5,
+        "excerpt": "t=>t.textContent",
+        "ranges": [
+          [
+            143,
+            143,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "add",
+        "line": 157,
+        "endLine": 157,
+        "calls": 10,
+        "excerpt": "(map,key) => map.set(key,(map.get(key)||0)+1)",
+        "ranges": [
+          [
+            157,
+            157,
+            10
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 179,
+        "endLine": 179,
+        "calls": 2,
+        "excerpt": "o=>nodes.get(o.name).duplicate",
+        "ranges": [
+          [
+            179,
+            179,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "describe",
+        "line": 190,
+        "endLine": 192,
+        "calls": 24,
+        "excerpt": "function describe(item) {\n    return item.label===item.key ? item.key : item.label+' · '+item.key;\n  }",
+        "ranges": [
+          [
+            190,
+            192,
+            24
+          ],
+          [
+            191,
+            191,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "identify",
+        "line": 193,
+        "endLine": 202,
+        "calls": 3,
+        "excerpt": "function identify(item, target, always=false) {\n    const label=document.createElement('strong');\n    label.textContent=item.label;\n   ",
+        "ranges": [
+          [
+            193,
+            202,
+            3
+          ],
+          [
+            197,
+            197,
+            2
+          ],
+          [
+            197,
+            197,
+            2
+          ],
+          [
+            197,
+            201,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showConnections",
+        "line": 203,
+        "endLine": 228,
+        "calls": 2,
+        "excerpt": "function showConnections(direction, map) {\n    const area=byId(direction);\n    const heading=area.querySelector('h2');\n    const count=",
+        "ranges": [
+          [
+            203,
+            228,
+            2
+          ],
+          [
+            208,
+            208,
+            1
+          ],
+          [
+            208,
+            208,
+            0
+          ],
+          [
+            211,
+            215,
+            0
+          ],
+          [
+            220,
+            220,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "refresh",
+        "line": 229,
+        "endLine": 246,
+        "calls": 1,
+        "excerpt": "function refresh() {\n    const item=nodes.get(selected);\n    if (!item) return;\n    byId('nodes').value=selected;\n    identify(item,byI",
+        "ranges": [
+          [
+            229,
+            246,
+            1
+          ],
+          [
+            231,
+            231,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "paint",
+        "line": 247,
+        "endLine": 268,
+        "calls": 2,
+        "excerpt": "function paint() {\n    const item=nodes.get(selected);\n    if (!item) return;\n    let marked=0;\n    for (const node of nodes.values()) ",
+        "ranges": [
+          [
+            247,
+            268,
+            2
+          ],
+          [
+            249,
+            249,
+            0
+          ],
+          [
+            251,
+            262,
+            10
+          ],
+          [
+            253,
+            253,
+            0
+          ],
+          [
+            254,
+            254,
+            0
+          ],
+          [
+            255,
+            261,
+            5
+          ],
+          [
+            261,
+            261,
+            2
+          ],
+          [
+            263,
+            266,
+            10
+          ],
+          [
+            264,
+            264,
+            5
+          ],
+          [
+            265,
+            265,
+            5
+          ],
+          [
+            267,
+            267,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "fit",
+        "line": 291,
+        "endLine": 299,
+        "calls": 1,
+        "excerpt": "function fit() {\n    if (!viewport) return;\n    fitted=true;\n    camera=null;\n    viewport.resize().fit().center();\n    const z=viewpor",
+        "ranges": [
+          [
+            291,
+            299,
+            1
+          ],
+          [
+            292,
+            292,
+            0
+          ],
+          [
+            297,
+            297,
+            0
+          ],
+          [
+            297,
+            297,
+            0
+          ],
+          [
+            297,
+            297,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "resize",
+        "line": 300,
+        "endLine": 311,
+        "calls": 3,
+        "excerpt": "function resize() {\n    cancelAnimationFrame(resizeFrame);\n    resizeFrame=requestAnimationFrame(()=>{\n      editor.resize(true);\n     ",
+        "ranges": [
+          [
+            300,
+            311,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 302,
+        "endLine": 310,
+        "calls": 3,
+        "excerpt": "()=>{\n      editor.resize(true);\n      if (!viewport) return;\n      const {clientWidth:w,clientHeight:h}=diagram;\n      if (w===previou",
+        "ranges": [
+          [
+            302,
+            310,
+            3
+          ],
+          [
+            304,
+            304,
+            1
+          ],
+          [
+            304,
+            306,
+            2
+          ],
+          [
+            306,
+            306,
+            2
+          ],
+          [
+            306,
+            306,
+            2
+          ],
+          [
+            306,
+            310,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "attach",
+        "line": 312,
+        "endLine": 414,
+        "calls": 1,
+        "excerpt": "function attach(svg, instance) {\n    viewport=instance;\n    currentSvg=svg;\n    previousSize={w:diagram.clientWidth,h:diagram.clientHei",
+        "ranges": [
+          [
+            312,
+            414,
+            1
+          ],
+          [
+            316,
+            321,
+            0
+          ],
+          [
+            322,
+            322,
+            0
+          ],
+          [
+            346,
+            346,
+            0
+          ],
+          [
+            351,
+            402,
+            5
+          ],
+          [
+            354,
+            354,
+            0
+          ],
+          [
+            386,
+            386,
+            2
+          ],
+          [
+            386,
+            401,
+            2
+          ],
+          [
+            388,
+            388,
+            1
+          ],
+          [
+            388,
+            388,
+            1
+          ],
+          [
+            390,
+            390,
+            0
+          ],
+          [
+            404,
+            407,
+            5
+          ],
+          [
+            408,
+            412,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 350,
+        "endLine": 350,
+        "calls": 5,
+        "excerpt": "g=>g.getBBox()",
+        "ranges": [
+          [
+            350,
+            350,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 390,
+        "endLine": 390,
+        "calls": 10,
+        "excerpt": "b=>b.x<x+half && b.x+b.width>x-half && b.y<y+2 && b.y+b.height>y-captionScale",
+        "ranges": [
+          [
+            390,
+            390,
+            10
+          ],
+          [
+            390,
+            390,
+            6
+          ],
+          [
+            390,
+            390,
+            4
+          ],
+          [
+            390,
+            390,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showEditor",
+        "line": 420,
+        "endLine": 427,
+        "calls": 1,
+        "excerpt": "function showEditor(visible) {\n    root.classList.toggle('editor-collapsed',!visible);\n    byId('toggle-btn').setAttribute('aria-presse",
+        "ranges": [
+          [
+            420,
+            427,
+            1
+          ],
+          [
+            425,
+            425,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "mount",
+        "line": 439,
+        "endLine": 562,
+        "calls": 1,
+        "excerpt": "function mount(source, renderGraph) {\n    editor=source;\n    render=renderGraph;\n    if (params.has('review')) {\n      try {\n        co",
+        "ranges": [
+          [
+            439,
+            562,
+            1
+          ],
+          [
+            442,
+            449,
+            0
+          ],
+          [
+            495,
+            498,
+            2
+          ],
+          [
+            505,
+            505,
+            2
+          ],
+          [
+            506,
+            508,
+            2
+          ],
+          [
+            522,
+            535,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "updateCursor",
+        "line": 554,
+        "endLine": 558,
+        "calls": 1,
+        "excerpt": "function updateCursor() {\n      const {row,column}=editor.getCursorPosition();\n      set('cursor','Ln '+(row+1)+', Col '+(column+1));\n ",
+        "ranges": [
+          [
+            554,
+            558,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 523,
+        "calls": 1,
+        "excerpt": "'use strict';\n\n(function adjustGithubRepositoryUrl(a) {\n  if (!(a && location.host.match('^([^.]+)\\.github\\.io$'))) { return; }\n  const",
+        "ranges": [
+          [
+            1,
+            523,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "adjustGithubRepositoryUrl",
+        "line": 3,
+        "endLine": 11,
+        "calls": 1,
+        "excerpt": "function adjustGithubRepositoryUrl(a) {\n  if (!(a && location.host.match('^([^.]+)\\.github\\.io$'))) { return; }\n  const ghuser = RegExp",
+        "ranges": [
+          [
+            3,
+            11,
+            1
+          ],
+          [
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 13,
+        "endLine": 522,
+        "calls": 1,
+        "excerpt": "function (document) {\n  const review = window.reviewController;\n  const GraphvizOnline = globalThis.GraphvizOnline ?? (globalThis.Graph",
+        "ranges": [
+          [
+            13,
+            522,
+            1
+          ],
+          [
+            58,
+            58,
+            0
+          ],
+          [
+            62,
+            62,
+            0
+          ],
+          [
+            450,
+            450,
+            0
+          ],
+          [
+            454,
+            462,
+            0
+          ],
+          [
+            464,
+            472,
+            0
+          ],
+          [
+            474,
+            486,
+            0
+          ],
+          [
+            492,
+            494,
+            0
+          ],
+          [
+            494,
+            497,
+            0
+          ],
+          [
+            497,
+            514,
+            0
+          ],
+          [
+            514,
+            516,
+            0
+          ],
+          [
+            520,
+            520,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "show_status",
+        "line": 82,
+        "endLine": 91,
+        "calls": 1,
+        "excerpt": "function show_status(text, hide) {\n    hide = hide || 0;\n    clearTimeout(t_stetus);\n    el_stetus.innerHTML = text;\n    if (hide) {\n  ",
+        "ranges": [
+          [
+            82,
+            91,
+            1
+          ],
+          [
+            86,
+            90,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "renderGraph",
+        "line": 167,
+        "endLine": 207,
+        "calls": 1,
+        "excerpt": "function renderGraph() {\n    clearTimeout(lastHD);\n    const request = ++revision;\n    rawEl.disabled = formatEl.value !== 'svg';\n    i",
+        "ranges": [
+          [
+            167,
+            207,
+            1
+          ],
+          [
+            171,
+            171,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 177,
+        "endLine": 200,
+        "calls": 1,
+        "excerpt": "function (viz) {\n      if (request !== revision) return;\n      let dotContent = editor.getSession().getDocument().getValue();\n      let",
+        "ranges": [
+          [
+            177,
+            200,
+            1
+          ],
+          [
+            178,
+            178,
+            0
+          ],
+          [
+            188,
+            190,
+            0
+          ],
+          [
+            192,
+            192,
+            0
+          ],
+          [
+            192,
+            194,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 202,
+        "endLine": 206,
+        "calls": 1,
+        "excerpt": "() => {\n      if (request !== revision) return;\n      reviewer.classList.remove(\"working\");\n\n    }",
+        "ranges": [
+          [
+            202,
+            206,
+            1
+          ],
+          [
+            203,
+            203,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "updateState",
+        "line": 209,
+        "endLine": 215,
+        "calls": 1,
+        "excerpt": "function updateState() {\n    const updateStateEvent = new Event('updateState', { cancelable: true } );\n    GraphvizOnline.dispatchEvent",
+        "ranges": [
+          [
+            209,
+            215,
+            1
+          ],
+          [
+            212,
+            212,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "updateOutput",
+        "line": 217,
+        "endLine": 355,
+        "calls": 1,
+        "excerpt": "function updateOutput(result, request) {\n    const updateOutputEvent = new CustomEvent('updateOutput', { detail: { result } } );\n    Gr",
+        "ranges": [
+          [
+            217,
+            355,
+            1
+          ],
+          [
+            224,
+            227,
+            0
+          ],
+          [
+            230,
+            232,
+            0
+          ],
+          [
+            235,
+            237,
+            0
+          ],
+          [
+            239,
+            241,
+            0
+          ],
+          [
+            320,
+            352,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "init",
+        "line": 269,
+        "endLine": 313,
+        "calls": 1,
+        "excerpt": "function (options) {\n            var instance = options.instance\n              , initialScale = 1\n              , pannedX = 0\n         ",
+        "ranges": [
+          [
+            269,
+            313,
+            1
+          ],
+          [
+            279,
+            279,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "initEditorStableWidthGutterRenderer",
+        "line": 394,
+        "endLine": 425,
+        "calls": 1,
+        "excerpt": "function initEditorStableWidthGutterRenderer() {\n    let numberOfLines;\n    let gutterChars;\n    let gutterWidth;\n    let gutterPad;\n  ",
+        "ranges": [
+          [
+            394,
+            425,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "ensureGutterPad",
+        "line": 399,
+        "endLine": 407,
+        "calls": 128,
+        "excerpt": "function ensureGutterPad(session) {\n      const n = session.doc.$lines.length;\n      if (n !== numberOfLines) {\n        numberOfLines =",
+        "ranges": [
+          [
+            399,
+            407,
+            128
+          ],
+          [
+            401,
+            406,
+            1
+          ],
+          [
+            404,
+            404,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "ensureGutterWidth",
+        "line": 408,
+        "endLine": 414,
+        "calls": 8,
+        "excerpt": "function ensureGutterWidth(session, config) {\n      ensureGutterPad(session);\n      if (gutterWidth === undefined) {\n        gutterWidt",
+        "ranges": [
+          [
+            408,
+            414,
+            8
+          ],
+          [
+            410,
+            412,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "getText",
+        "line": 416,
+        "endLine": 419,
+        "calls": 120,
+        "excerpt": "function (session, row) {\n        ensureGutterPad(session);\n        return (gutterPad + row).slice(-gutterChars);\n      }",
+        "ranges": [
+          [
+            416,
+            419,
+            120
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "getWidth",
+        "line": 420,
+        "endLine": 423,
+        "calls": 8,
+        "excerpt": "function (session, lastLineNumber, config) {\n        ensureGutterWidth(session, config);\n        return gutterWidth;\n      }",
+        "ranges": [
+          [
+            420,
+            423,
+            8
+          ]
+        ]
+      }
+    ],
+    "state": {
+      "engine": "neato",
+      "nodes": [
+        "start",
+        "east",
+        "west",
+        "archive",
+        "north",
+        "publish",
+        "standby"
+      ],
+      "edges": [
+        "start->east",
+        "start->west",
+        "east->archive",
+        "east->north",
+        "west->archive",
+        "archive->east",
+        "archive->publish",
+        "north->publish",
+        "standby->west"
+      ],
+      "graph": [
+        "evening"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "review.js",
+        "editor.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "exactFixture": true,
+    "preShareDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "diagram-mode",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          301.421875,
+          11,
+          76.5625,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Layout engine",
+        "text": "neato",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          667.328125,
+          11,
+          107,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          209.640625,
+          11,
+          82.78125,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Output format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          834.671875,
+          11,
+          69,
+          36
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916.671875,
+          17,
+          24,
+          24
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22281pt%22%20height%3D%22229pt%22%20viewBox%3D%220.00%200.00%20281.00%20229.00%22%3E%0A%3Cg%20id%3D%22graph0%22%20class%3D%22graph%22%20transform%3D%22scale(1%201)%20rotate(0)%20translate(4%20224.52)%22%3E%0A%3Ctitle%3Eevening%3C%2Ftitle%3E%0A%3Cpolygon%20fill%3D%22%23f7f8fb%22%20stroke%3D%22none%22%20points%3D%22-4%2C4%20-4%2C-224.52%20277.33%2C-224.52%20277.33%2C4%20-4%2C4%22%2F%3E%0A%3C!--%20start%20--%3E%0A%3Cg%20id%3D%22node1%22%20class%3D%22node%22%3E%0A%3Ctitle%3Estart%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M188.66%2C-48.8C188.66%2C-48.8%20158.66%2C-48.8%20158.66%2C-48.8%20152.66%2C-48.8%20146.66%2C-42.8%20146.66%2C-36.8%20146.66%2C-36.8%20146.66%2C-24.8%20146.66%2C-24.8%20146.66%2C-18.8%20152.66%2C-12.8%20158.66%2C-12.8%20158.66%2C-12.8%20188.66%2C-12.8%20188.66%2C-12.8%20194.66%2C-12.8%20200.66%2C-18.8%20200.66%2C-24.8%20200.66%2C-24.8%20200.66%2C-36.8%20200.66%2C-36.8%20200.66%2C-42.8%20194.66%2C-48.8%20188.66%2C-48.8%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22173.66%22%20y%3D%22-26.6%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EIntake%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%20--%3E%0A%3Cg%20id%3D%22node2%22%20class%3D%22node%22%3E%0A%3Ctitle%3Eeast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M222.15%2C-121.51C222.15%2C-121.51%20187.39%2C-121.51%20187.39%2C-121.51%20181.39%2C-121.51%20175.39%2C-115.51%20175.39%2C-109.51%20175.39%2C-109.51%20175.39%2C-97.51%20175.39%2C-97.51%20175.39%2C-91.51%20181.39%2C-85.51%20187.39%2C-85.51%20187.39%2C-85.51%20222.15%2C-85.51%20222.15%2C-85.51%20228.15%2C-85.51%20234.15%2C-91.51%20234.15%2C-97.51%20234.15%2C-97.51%20234.15%2C-109.51%20234.15%2C-109.51%20234.15%2C-115.51%20228.15%2C-121.51%20222.15%2C-121.51%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22204.77%22%20y%3D%22-99.31%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EReview%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20start%26%2345%3B%26gt%3Beast%20--%3E%0A%3Cg%20id%3D%22edge1%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estart-%26gt%3Beast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M181.51%2C-49.15C184.83%2C-56.9%20188.77%2C-66.11%20192.45%2C-74.72%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22189.18%2C-75.96%20196.33%2C-83.78%20195.61%2C-73.21%20189.18%2C-75.96%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20west%20--%3E%0A%3Cg%20id%3D%22node3%22%20class%3D%22node%22%3E%0A%3Ctitle%3Ewest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M114.09%2C-73.58C114.09%2C-73.58%2079.32%2C-73.58%2079.32%2C-73.58%2073.32%2C-73.58%2067.32%2C-67.58%2067.32%2C-61.58%2067.32%2C-61.58%2067.32%2C-49.58%2067.32%2C-49.58%2067.32%2C-43.58%2073.32%2C-37.58%2079.32%2C-37.58%2079.32%2C-37.58%20114.09%2C-37.58%20114.09%2C-37.58%20120.09%2C-37.58%20126.09%2C-43.58%20126.09%2C-49.58%20126.09%2C-49.58%20126.09%2C-61.58%20126.09%2C-61.58%20126.09%2C-67.58%20120.09%2C-73.58%20114.09%2C-73.58%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%2296.71%22%20y%3D%22-51.38%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EReview%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20start%26%2345%3B%26gt%3Bwest%20--%3E%0A%3Cg%20id%3D%22edge2%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estart-%26gt%3Bwest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M146.31%2C-39.6C143.41%2C-40.54%20140.42%2C-41.5%20137.42%2C-42.47%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22136.46%2C-39.1%20128.02%2C-45.5%20138.61%2C-45.76%20136.46%2C-39.1%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%20--%3E%0A%3Cg%20id%3D%22node4%22%20class%3D%22node%22%3E%0A%3Ctitle%3Earchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M144.15%2C-147.27C144.15%2C-147.27%20106.28%2C-147.27%20106.28%2C-147.27%20100.28%2C-147.27%2094.28%2C-141.27%2094.28%2C-135.27%2094.28%2C-135.27%2094.28%2C-123.27%2094.28%2C-123.27%2094.28%2C-117.27%20100.28%2C-111.27%20106.28%2C-111.27%20106.28%2C-111.27%20144.15%2C-111.27%20144.15%2C-111.27%20150.15%2C-111.27%20156.15%2C-117.27%20156.15%2C-123.27%20156.15%2C-123.27%20156.15%2C-135.27%20156.15%2C-135.27%20156.15%2C-141.27%20150.15%2C-147.27%20144.15%2C-147.27%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22125.22%22%20y%3D%22-125.07%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ERecords%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%26%2345%3B%26gt%3Barchive%20--%3E%0A%3Cg%20id%3D%22edge3%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eeast-%26gt%3Barchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M174.95%2C-106.36C172.42%2C-107.06%20169.83%2C-107.81%20167.23%2C-108.61%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22166.42%2C-105.19%20158.01%2C-111.63%20168.61%2C-111.84%20166.42%2C-105.19%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22157.88%22%20y%3D%22-94.89%22%20font-family%3D%22Times%2Cserif%22%20font-size%3D%2214.00%22%3Edraft%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20north%20--%3E%0A%3Cg%20id%3D%22node5%22%20class%3D%22node%22%3E%0A%3Ctitle%3Enorth%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M261.33%2C-196.29C261.33%2C-196.29%20197.01%2C-196.29%20197.01%2C-196.29%20191.01%2C-196.29%20185.01%2C-190.29%20185.01%2C-184.29%20185.01%2C-184.29%20185.01%2C-172.29%20185.01%2C-172.29%20185.01%2C-166.29%20191.01%2C-160.29%20197.01%2C-160.29%20197.01%2C-160.29%20261.33%2C-160.29%20261.33%2C-160.29%20267.33%2C-160.29%20273.33%2C-166.29%20273.33%2C-172.29%20273.33%2C-172.29%20273.33%2C-184.29%20273.33%2C-184.29%20273.33%2C-190.29%20267.33%2C-196.29%20261.33%2C-196.29%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22229.17%22%20y%3D%22-174.09%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ENotes%2C%20North%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%26%2345%3B%26gt%3Bnorth%20--%3E%0A%3Cg%20id%3D%22edge4%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eeast-%26gt%3Bnorth%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M210.8%2C-121.99C213.49%2C-130.24%20216.72%2C-140.14%20219.72%2C-149.33%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22216.31%2C-150.16%20222.74%2C-158.58%20222.96%2C-147.99%20216.31%2C-150.16%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20west%26%2345%3B%26gt%3Barchive%20--%3E%0A%3Cg%20id%3D%22edge7%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Ewest-%26gt%3Barchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M103.75%2C-73.8C106.87%2C-81.86%20110.61%2C-91.53%20114.1%2C-100.53%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22110.73%2C-101.53%20117.61%2C-109.6%20117.26%2C-99.01%20110.73%2C-101.53%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%26%2345%3B%26gt%3Beast%20--%3E%0A%3Cg%20id%3D%22edge5%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Earchive-%26gt%3Beast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M156.4%2C-126.04C158.98%2C-125.32%20161.6%2C-124.54%20164.24%2C-123.71%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22165.15%2C-127.1%20173.53%2C-120.61%20162.93%2C-120.46%20165.15%2C-127.1%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22177.03%22%20y%3D%22-129.08%22%20font-family%3D%22Times%2Cserif%22%20font-size%3D%2214.00%22%3Ereturn%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20publish%20--%3E%0A%3Cg%20id%3D%22node6%22%20class%3D%22node%22%3E%0A%3Ctitle%3Epublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M170.41%2C-220.52C170.41%2C-220.52%20134.88%2C-220.52%20134.88%2C-220.52%20128.88%2C-220.52%20122.88%2C-214.52%20122.88%2C-208.52%20122.88%2C-208.52%20122.88%2C-196.52%20122.88%2C-196.52%20122.88%2C-190.52%20128.88%2C-184.52%20134.88%2C-184.52%20134.88%2C-184.52%20170.41%2C-184.52%20170.41%2C-184.52%20176.41%2C-184.52%20182.41%2C-190.52%20182.41%2C-196.52%20182.41%2C-196.52%20182.41%2C-208.52%20182.41%2C-208.52%20182.41%2C-214.52%20176.41%2C-220.52%20170.41%2C-220.52%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22152.65%22%20y%3D%22-198.32%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ERelease%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%26%2345%3B%26gt%3Bpublish%20--%3E%0A%3Cg%20id%3D%22edge6%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Earchive-%26gt%3Bpublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M132.14%2C-147.75C135.06%2C-155.56%20138.54%2C-164.84%20141.79%2C-173.52%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22138.41%2C-174.49%20145.2%2C-182.62%20144.97%2C-172.03%20138.41%2C-174.49%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20north%26%2345%3B%26gt%3Bpublish%20--%3E%0A%3Cg%20id%3D%22edge8%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Enorth-%26gt%3Bpublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M184.66%2C-192.38C184.49%2C-192.44%20184.33%2C-192.49%20184.16%2C-192.54%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22192.61%2C-186.19%20184.14%2C-192.55%20194.73%2C-192.87%20192.61%2C-186.19%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20standby%20--%3E%0A%3Cg%20id%3D%22node7%22%20class%3D%22node%22%3E%0A%3Ctitle%3Estandby%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M49.89%2C-36C49.89%2C-36%2012%2C-36%2012%2C-36%206%2C-36%200%2C-30%200%2C-24%200%2C-24%200%2C-12%200%2C-12%200%2C-6%206%2C0%2012%2C0%2012%2C0%2049.89%2C0%2049.89%2C0%2055.89%2C0%2061.89%2C-6%2061.89%2C-12%2061.89%2C-12%2061.89%2C-24%2061.89%2C-24%2061.89%2C-30%2055.89%2C-36%2049.89%2C-36%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%2230.94%22%20y%3D%22-13.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EStandby%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20standby%26%2345%3B%26gt%3Bwest%20--%3E%0A%3Cg%20id%3D%22edge9%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estandby-%26gt%3Bwest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M62.28%2C-35.91C62.38%2C-35.97%2062.48%2C-36.02%2062.58%2C-36.08%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%2255.31%2C-35.96%2065.73%2C-37.88%2058.79%2C-29.88%2055.31%2C-35.96%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1064.96875,
+          11,
+          113.890625,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1187.859375,
+          11,
+          85.921875,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GitHub",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1282.78125,
+          11,
+          137.21875,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "more",
+        "label": "More tools",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          375.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          455.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          495.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "",
+        "text": "GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          479.203125,
+          864.78125,
+          49.984375,
+          25.21875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "return",
+        "label": "",
+        "text": "View diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "out",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          936.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          976.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "in",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1016.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Select node",
+        "text": "east",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          576.1875,
+          703.40625,
+          178.359375,
+          38
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Intake · start",
+        "text": "Intake\nstart",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          576.1875,
+          782,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Records · archive",
+        "text": "Records\narchive",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          576.1875,
+          832,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Records · archive",
+        "text": "Records\narchive",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          787.140625,
+          782,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Notes, North · north",
+        "text": "Notes, North\nnorth",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          787.140625,
+          832,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "review-url",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy review link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy graph link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "preSharePageUrl": "http://localhost/g11/index.html?engine=neato&review=N4IgzgpgNhDGAuEAmIBcIIEMzxAGhADsB7RMNYAX0qA#digraph%20evening%20%7B%0A%20%20graph%20%5Brankdir%3DLR%2C%20bgcolor%3D%22%23f7f8fb%22%5D%3B%0A%20%20node%20%5Bshape%3Dbox%2C%20style%3D%22rounded%2Cfilled%22%2C%20fillcolor%3D%22%23e7edff%22%2C%20fontname%3D%22sans-serif%22%5D%3B%0A%20%20start%20%5Blabel%3D%22Intake%22%5D%3B%0A%20%20east%20%5Blabel%3D%22Review%22%5D%3B%0A%20%20west%20%5Blabel%3D%22Review%22%5D%3B%0A%20%20archive%20%5Blabel%3D%22Records%22%5D%3B%0A%20%20north%20%5Blabel%3D%22Notes%2C%20North%22%5D%3B%0A%20%20publish%20%5Blabel%3D%22Release%22%5D%3B%0A%20%20standby%20%5Blabel%3D%22Standby%22%5D%3B%0A%20%20start%20-%3E%20east%3B%0A%20%20start%20-%3E%20west%3B%0A%20%20east%20-%3E%20archive%20%5Blabel%3D%22draft%22%5D%3B%0A%20%20east%20-%3E%20north%3B%0A%20%20archive%20-%3E%20east%20%5Blabel%3D%22return%22%5D%3B%0A%20%20archive%20-%3E%20publish%3B%0A%20%20west%20-%3E%20archive%3B%0A%20%20north%20-%3E%20publish%3B%0A%20%20standby%20-%3E%20west%3B%0A%7D%0A",
+    "entryDOM": {
+      "tag": "BUTTON",
+      "text": "Share",
+      "aria": null,
+      "title": null,
+      "disabled": false,
+      "bounds": {
+        "x": 1187.859375,
+        "y": 11,
+        "width": 85.921875,
+        "height": 36,
+        "top": 11,
+        "right": 1273.78125,
+        "bottom": 47,
+        "left": 1187.859375
+      }
+    },
+    "networkAtClick": 13,
+    "firstFieldAt": "2026-12-14T00:36:14.935Z",
+    "field": {
+      "tag": "INPUT",
+      "id": "shareurl",
+      "aria": null,
+      "type": "text",
+      "readonly": true,
+      "rect": {
+        "x": 525,
+        "y": 508.921875,
+        "width": 325,
+        "height": 42.078125,
+        "top": 508.921875,
+        "right": 850,
+        "bottom": 551,
+        "left": 525
+      },
+      "value": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA",
+      "dialog": "Share\nReview link\n\nevening · neato · 0 notes · east\n\nCopy\nGraph only\nCopy"
+    },
+    "shareTrace": [
+      {
+        "file": "lz-string.min.js",
+        "function": "compressToEncodedURIComponent",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(r){return null==r?\"\":i._compress(r,6,function(r){return n.charAt(r)})}",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 504,
+        "excerpt": "function(r){return n.charAt(r)}",
+        "ranges": [
+          [
+            1,
+            1,
+            504
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "_compress",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(r,o,n){if(null==r)return\"\";var e,t,i,s={},u={},a=\"\",p=\"\",c=\"\",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            576
+          ],
+          [
+            1,
+            1,
+            57
+          ],
+          [
+            1,
+            1,
+            241
+          ],
+          [
+            1,
+            1,
+            335
+          ],
+          [
+            1,
+            1,
+            57
+          ],
+          [
+            1,
+            1,
+            327
+          ],
+          [
+            1,
+            1,
+            58
+          ],
+          [
+            1,
+            1,
+            269
+          ],
+          [
+            1,
+            1,
+            456
+          ],
+          [
+            1,
+            1,
+            73
+          ],
+          [
+            1,
+            1,
+            383
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            278
+          ],
+          [
+            1,
+            1,
+            2203
+          ],
+          [
+            1,
+            1,
+            366
+          ],
+          [
+            1,
+            1,
+            1837
+          ],
+          [
+            1,
+            1,
+            9
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            15
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            15
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            1,
+            8
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            6
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "byId",
+        "line": 4,
+        "endLine": 4,
+        "calls": 7,
+        "excerpt": "id => document.getElementById(id)",
+        "ranges": [
+          [
+            4,
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "plural",
+        "line": 49,
+        "endLine": 49,
+        "calls": 1,
+        "excerpt": "(n,word) => n+' '+word+(n===1?'':'s')",
+        "ranges": [
+          [
+            49,
+            49,
+            1
+          ],
+          [
+            49,
+            49,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "set",
+        "line": 50,
+        "endLine": 50,
+        "calls": 2,
+        "excerpt": "(id,value) => {byId(id).textContent=value}",
+        "ranges": [
+          [
+            50,
+            50,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "metadata",
+        "line": 58,
+        "endLine": 60,
+        "calls": 1,
+        "excerpt": "function metadata() {\n    return {selected,notes:Object.fromEntries(notes)};\n  }",
+        "ranges": [
+          [
+            58,
+            60,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "share",
+        "line": 82,
+        "endLine": 91,
+        "calls": 1,
+        "excerpt": "function share(url) {\n    const target = new URL(url);\n    target.searchParams.delete('presentation');\n    target.searchParams.set('rev",
+        "ranges": [
+          [
+            82,
+            91,
+            1
+          ],
+          [
+            87,
+            87,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "menu",
+        "line": 428,
+        "endLine": 431,
+        "calls": 1,
+        "excerpt": "function menu(open) {\n    byId('more').setAttribute('aria-expanded',open);\n    byId('tools').classList.toggle('visible',open);\n  }",
+        "ranges": [
+          [
+            428,
+            431,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 486,
+        "endLine": 488,
+        "calls": 1,
+        "excerpt": "e=>{\n      if (!e.target.closest('#tools,#more') || e.target.closest('#share,#open,#download')) menu(false);\n    }",
+        "ranges": [
+          [
+            486,
+            488,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 540,
+        "endLine": 553,
+        "calls": 3,
+        "excerpt": "event=>{\n      if (!event.target.closest('#ace_settingsmenu')) return;\n      const close=document.querySelector('.ace_closeButton');\n  ",
+        "ranges": [
+          [
+            540,
+            553,
+            3
+          ],
+          [
+            541,
+            543,
+            0
+          ],
+          [
+            543,
+            553,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "copyShareURL",
+        "line": 133,
+        "endLine": 143,
+        "calls": 1,
+        "excerpt": "function copyShareURL(e) {\n    const rawContent = editor.getSession().getDocument().getValue();\n    const compressedContent = LZString.",
+        "ranges": [
+          [
+            133,
+            143,
+            1
+          ],
+          [
+            137,
+            137,
+            4
+          ]
+        ]
+      }
+    ],
+    "afterShareDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "diagram-mode",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          301.421875,
+          11,
+          76.5625,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Layout engine",
+        "text": "neato",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          667.328125,
+          11,
+          107,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          209.640625,
+          11,
+          82.78125,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Output format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          834.671875,
+          11,
+          69,
+          36
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916.671875,
+          17,
+          24,
+          24
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22281pt%22%20height%3D%22229pt%22%20viewBox%3D%220.00%200.00%20281.00%20229.00%22%3E%0A%3Cg%20id%3D%22graph0%22%20class%3D%22graph%22%20transform%3D%22scale(1%201)%20rotate(0)%20translate(4%20224.52)%22%3E%0A%3Ctitle%3Eevening%3C%2Ftitle%3E%0A%3Cpolygon%20fill%3D%22%23f7f8fb%22%20stroke%3D%22none%22%20points%3D%22-4%2C4%20-4%2C-224.52%20277.33%2C-224.52%20277.33%2C4%20-4%2C4%22%2F%3E%0A%3C!--%20start%20--%3E%0A%3Cg%20id%3D%22node1%22%20class%3D%22node%22%3E%0A%3Ctitle%3Estart%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M188.66%2C-48.8C188.66%2C-48.8%20158.66%2C-48.8%20158.66%2C-48.8%20152.66%2C-48.8%20146.66%2C-42.8%20146.66%2C-36.8%20146.66%2C-36.8%20146.66%2C-24.8%20146.66%2C-24.8%20146.66%2C-18.8%20152.66%2C-12.8%20158.66%2C-12.8%20158.66%2C-12.8%20188.66%2C-12.8%20188.66%2C-12.8%20194.66%2C-12.8%20200.66%2C-18.8%20200.66%2C-24.8%20200.66%2C-24.8%20200.66%2C-36.8%20200.66%2C-36.8%20200.66%2C-42.8%20194.66%2C-48.8%20188.66%2C-48.8%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22173.66%22%20y%3D%22-26.6%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EIntake%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%20--%3E%0A%3Cg%20id%3D%22node2%22%20class%3D%22node%22%3E%0A%3Ctitle%3Eeast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M222.15%2C-121.51C222.15%2C-121.51%20187.39%2C-121.51%20187.39%2C-121.51%20181.39%2C-121.51%20175.39%2C-115.51%20175.39%2C-109.51%20175.39%2C-109.51%20175.39%2C-97.51%20175.39%2C-97.51%20175.39%2C-91.51%20181.39%2C-85.51%20187.39%2C-85.51%20187.39%2C-85.51%20222.15%2C-85.51%20222.15%2C-85.51%20228.15%2C-85.51%20234.15%2C-91.51%20234.15%2C-97.51%20234.15%2C-97.51%20234.15%2C-109.51%20234.15%2C-109.51%20234.15%2C-115.51%20228.15%2C-121.51%20222.15%2C-121.51%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22204.77%22%20y%3D%22-99.31%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EReview%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20start%26%2345%3B%26gt%3Beast%20--%3E%0A%3Cg%20id%3D%22edge1%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estart-%26gt%3Beast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M181.51%2C-49.15C184.83%2C-56.9%20188.77%2C-66.11%20192.45%2C-74.72%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22189.18%2C-75.96%20196.33%2C-83.78%20195.61%2C-73.21%20189.18%2C-75.96%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20west%20--%3E%0A%3Cg%20id%3D%22node3%22%20class%3D%22node%22%3E%0A%3Ctitle%3Ewest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M114.09%2C-73.58C114.09%2C-73.58%2079.32%2C-73.58%2079.32%2C-73.58%2073.32%2C-73.58%2067.32%2C-67.58%2067.32%2C-61.58%2067.32%2C-61.58%2067.32%2C-49.58%2067.32%2C-49.58%2067.32%2C-43.58%2073.32%2C-37.58%2079.32%2C-37.58%2079.32%2C-37.58%20114.09%2C-37.58%20114.09%2C-37.58%20120.09%2C-37.58%20126.09%2C-43.58%20126.09%2C-49.58%20126.09%2C-49.58%20126.09%2C-61.58%20126.09%2C-61.58%20126.09%2C-67.58%20120.09%2C-73.58%20114.09%2C-73.58%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%2296.71%22%20y%3D%22-51.38%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EReview%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20start%26%2345%3B%26gt%3Bwest%20--%3E%0A%3Cg%20id%3D%22edge2%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estart-%26gt%3Bwest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M146.31%2C-39.6C143.41%2C-40.54%20140.42%2C-41.5%20137.42%2C-42.47%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22136.46%2C-39.1%20128.02%2C-45.5%20138.61%2C-45.76%20136.46%2C-39.1%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%20--%3E%0A%3Cg%20id%3D%22node4%22%20class%3D%22node%22%3E%0A%3Ctitle%3Earchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M144.15%2C-147.27C144.15%2C-147.27%20106.28%2C-147.27%20106.28%2C-147.27%20100.28%2C-147.27%2094.28%2C-141.27%2094.28%2C-135.27%2094.28%2C-135.27%2094.28%2C-123.27%2094.28%2C-123.27%2094.28%2C-117.27%20100.28%2C-111.27%20106.28%2C-111.27%20106.28%2C-111.27%20144.15%2C-111.27%20144.15%2C-111.27%20150.15%2C-111.27%20156.15%2C-117.27%20156.15%2C-123.27%20156.15%2C-123.27%20156.15%2C-135.27%20156.15%2C-135.27%20156.15%2C-141.27%20150.15%2C-147.27%20144.15%2C-147.27%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22125.22%22%20y%3D%22-125.07%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ERecords%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%26%2345%3B%26gt%3Barchive%20--%3E%0A%3Cg%20id%3D%22edge3%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eeast-%26gt%3Barchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M174.95%2C-106.36C172.42%2C-107.06%20169.83%2C-107.81%20167.23%2C-108.61%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22166.42%2C-105.19%20158.01%2C-111.63%20168.61%2C-111.84%20166.42%2C-105.19%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22157.88%22%20y%3D%22-94.89%22%20font-family%3D%22Times%2Cserif%22%20font-size%3D%2214.00%22%3Edraft%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20north%20--%3E%0A%3Cg%20id%3D%22node5%22%20class%3D%22node%22%3E%0A%3Ctitle%3Enorth%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M261.33%2C-196.29C261.33%2C-196.29%20197.01%2C-196.29%20197.01%2C-196.29%20191.01%2C-196.29%20185.01%2C-190.29%20185.01%2C-184.29%20185.01%2C-184.29%20185.01%2C-172.29%20185.01%2C-172.29%20185.01%2C-166.29%20191.01%2C-160.29%20197.01%2C-160.29%20197.01%2C-160.29%20261.33%2C-160.29%20261.33%2C-160.29%20267.33%2C-160.29%20273.33%2C-166.29%20273.33%2C-172.29%20273.33%2C-172.29%20273.33%2C-184.29%20273.33%2C-184.29%20273.33%2C-190.29%20267.33%2C-196.29%20261.33%2C-196.29%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22229.17%22%20y%3D%22-174.09%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ENotes%2C%20North%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%26%2345%3B%26gt%3Bnorth%20--%3E%0A%3Cg%20id%3D%22edge4%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eeast-%26gt%3Bnorth%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M210.8%2C-121.99C213.49%2C-130.24%20216.72%2C-140.14%20219.72%2C-149.33%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22216.31%2C-150.16%20222.74%2C-158.58%20222.96%2C-147.99%20216.31%2C-150.16%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20west%26%2345%3B%26gt%3Barchive%20--%3E%0A%3Cg%20id%3D%22edge7%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Ewest-%26gt%3Barchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M103.75%2C-73.8C106.87%2C-81.86%20110.61%2C-91.53%20114.1%2C-100.53%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22110.73%2C-101.53%20117.61%2C-109.6%20117.26%2C-99.01%20110.73%2C-101.53%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%26%2345%3B%26gt%3Beast%20--%3E%0A%3Cg%20id%3D%22edge5%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Earchive-%26gt%3Beast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M156.4%2C-126.04C158.98%2C-125.32%20161.6%2C-124.54%20164.24%2C-123.71%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22165.15%2C-127.1%20173.53%2C-120.61%20162.93%2C-120.46%20165.15%2C-127.1%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22177.03%22%20y%3D%22-129.08%22%20font-family%3D%22Times%2Cserif%22%20font-size%3D%2214.00%22%3Ereturn%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20publish%20--%3E%0A%3Cg%20id%3D%22node6%22%20class%3D%22node%22%3E%0A%3Ctitle%3Epublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M170.41%2C-220.52C170.41%2C-220.52%20134.88%2C-220.52%20134.88%2C-220.52%20128.88%2C-220.52%20122.88%2C-214.52%20122.88%2C-208.52%20122.88%2C-208.52%20122.88%2C-196.52%20122.88%2C-196.52%20122.88%2C-190.52%20128.88%2C-184.52%20134.88%2C-184.52%20134.88%2C-184.52%20170.41%2C-184.52%20170.41%2C-184.52%20176.41%2C-184.52%20182.41%2C-190.52%20182.41%2C-196.52%20182.41%2C-196.52%20182.41%2C-208.52%20182.41%2C-208.52%20182.41%2C-214.52%20176.41%2C-220.52%20170.41%2C-220.52%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22152.65%22%20y%3D%22-198.32%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ERelease%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%26%2345%3B%26gt%3Bpublish%20--%3E%0A%3Cg%20id%3D%22edge6%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Earchive-%26gt%3Bpublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M132.14%2C-147.75C135.06%2C-155.56%20138.54%2C-164.84%20141.79%2C-173.52%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22138.41%2C-174.49%20145.2%2C-182.62%20144.97%2C-172.03%20138.41%2C-174.49%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20north%26%2345%3B%26gt%3Bpublish%20--%3E%0A%3Cg%20id%3D%22edge8%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Enorth-%26gt%3Bpublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M184.66%2C-192.38C184.49%2C-192.44%20184.33%2C-192.49%20184.16%2C-192.54%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22192.61%2C-186.19%20184.14%2C-192.55%20194.73%2C-192.87%20192.61%2C-186.19%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20standby%20--%3E%0A%3Cg%20id%3D%22node7%22%20class%3D%22node%22%3E%0A%3Ctitle%3Estandby%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M49.89%2C-36C49.89%2C-36%2012%2C-36%2012%2C-36%206%2C-36%200%2C-30%200%2C-24%200%2C-24%200%2C-12%200%2C-12%200%2C-6%206%2C0%2012%2C0%2012%2C0%2049.89%2C0%2049.89%2C0%2055.89%2C0%2061.89%2C-6%2061.89%2C-12%2061.89%2C-12%2061.89%2C-24%2061.89%2C-24%2061.89%2C-30%2055.89%2C-36%2049.89%2C-36%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%2230.94%22%20y%3D%22-13.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EStandby%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20standby%26%2345%3B%26gt%3Bwest%20--%3E%0A%3Cg%20id%3D%22edge9%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estandby-%26gt%3Bwest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M62.28%2C-35.91C62.38%2C-35.97%2062.48%2C-36.02%2062.58%2C-36.08%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%2255.31%2C-35.96%2065.73%2C-37.88%2058.79%2C-29.88%2055.31%2C-35.96%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1064.96875,
+          11,
+          113.890625,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1187.859375,
+          11,
+          85.921875,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GitHub",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1282.78125,
+          11,
+          137.21875,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "more",
+        "label": "More tools",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          375.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          455.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          495.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "",
+        "text": "GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          479.203125,
+          864.78125,
+          49.984375,
+          25.21875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "return",
+        "label": "",
+        "text": "View diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "out",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          936.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          976.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "in",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1016.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Select node",
+        "text": "east",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          576.1875,
+          703.40625,
+          178.359375,
+          38
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Intake · start",
+        "text": "Intake\nstart",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          576.1875,
+          782,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Records · archive",
+        "text": "Records\narchive",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          576.1875,
+          832,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Records · archive",
+        "text": "Records\narchive",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          787.140625,
+          782,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Notes, North · north",
+        "text": "Notes, North\nnorth",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          787.140625,
+          832,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          891,
+          299.984375,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "review-url",
+        "label": "",
+        "text": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAG",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          525,
+          417.96875,
+          315,
+          42.078125
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy review link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          848,
+          417.96875,
+          67,
+          42.078125
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "",
+        "text": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAG",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          525,
+          508.921875,
+          325,
+          42.078125
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy graph link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          858,
+          508.921875,
+          57,
+          42.078125
+        ]
+      }
+    ],
+    "externalDuringShare": [],
+    "externalRequestCount": 0,
+    "actualURL": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA",
+    "clipboardURL": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA",
+    "clipboardMatches": true,
+    "decoded": {
+      "engine": "neato",
+      "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+      "exactDOT": true,
+      "exactEngine": true,
+      "queryKeys": [
+        "engine",
+        "compressed"
+      ]
+    }
+  },
+  "recipient": {
+    "storageBeforeNavigation": {
+      "cookies": [],
+      "origins": []
+    },
+    "navigation": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA",
+    "startedAt": "2026-12-14T00:36:15.176Z",
+    "network": [
+      {
+        "time": "2026-12-14T00:36:15.303Z",
+        "url": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA",
+        "type": "document",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.329Z",
+        "url": "http://localhost/g11/review.css",
+        "type": "stylesheet",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.334Z",
+        "url": "http://localhost/g11/ace/ace.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/lz-string.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/viz-global.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/svg-pan-zoom.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/hammer.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/ace/ext-settings_menu.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/ace/ext-searchbox.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/review.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.342Z",
+        "url": "http://localhost/g11/editor.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.485Z",
+        "url": "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:15.489Z",
+        "url": "http://localhost/g11/ace/mode-dot.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      }
+    ],
+    "errors": [],
+    "actions": [
+      {
+        "time": "2026-12-14T00:36:16.337Z",
+        "action": "New blank context, navigate to actual visible field value unchanged"
+      },
+      {
+        "time": "2026-12-14T00:36:16.384Z",
+        "action": "Read Ace via click, Ctrl+A, Ctrl+C and readText"
+      }
+    ],
+    "initial": {
+      "engine": "neato",
+      "nodes": [
+        "start",
+        "east",
+        "west",
+        "archive",
+        "north",
+        "publish",
+        "standby"
+      ],
+      "edges": [
+        "start->east",
+        "start->west",
+        "east->archive",
+        "east->north",
+        "west->archive",
+        "archive->east",
+        "archive->publish",
+        "north->publish",
+        "standby->west"
+      ],
+      "graph": [
+        "evening"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "review.js",
+        "editor.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "initialDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "diagram-mode",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          301.421875,
+          11,
+          76.5625,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Layout engine",
+        "text": "neato",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          667.328125,
+          11,
+          107,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          209.640625,
+          11,
+          82.78125,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Output format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          834.671875,
+          11,
+          69,
+          36
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916.671875,
+          17,
+          24,
+          24
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20xmlns%3Axlink%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxlink%22%20width%3D%22281pt%22%20height%3D%22229pt%22%20viewBox%3D%220.00%200.00%20281.00%20229.00%22%3E%0A%3Cg%20id%3D%22graph0%22%20class%3D%22graph%22%20transform%3D%22scale(1%201)%20rotate(0)%20translate(4%20224.52)%22%3E%0A%3Ctitle%3Eevening%3C%2Ftitle%3E%0A%3Cpolygon%20fill%3D%22%23f7f8fb%22%20stroke%3D%22none%22%20points%3D%22-4%2C4%20-4%2C-224.52%20277.33%2C-224.52%20277.33%2C4%20-4%2C4%22%2F%3E%0A%3C!--%20start%20--%3E%0A%3Cg%20id%3D%22node1%22%20class%3D%22node%22%3E%0A%3Ctitle%3Estart%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M188.66%2C-48.8C188.66%2C-48.8%20158.66%2C-48.8%20158.66%2C-48.8%20152.66%2C-48.8%20146.66%2C-42.8%20146.66%2C-36.8%20146.66%2C-36.8%20146.66%2C-24.8%20146.66%2C-24.8%20146.66%2C-18.8%20152.66%2C-12.8%20158.66%2C-12.8%20158.66%2C-12.8%20188.66%2C-12.8%20188.66%2C-12.8%20194.66%2C-12.8%20200.66%2C-18.8%20200.66%2C-24.8%20200.66%2C-24.8%20200.66%2C-36.8%20200.66%2C-36.8%20200.66%2C-42.8%20194.66%2C-48.8%20188.66%2C-48.8%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22173.66%22%20y%3D%22-26.6%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EIntake%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%20--%3E%0A%3Cg%20id%3D%22node2%22%20class%3D%22node%22%3E%0A%3Ctitle%3Eeast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M222.15%2C-121.51C222.15%2C-121.51%20187.39%2C-121.51%20187.39%2C-121.51%20181.39%2C-121.51%20175.39%2C-115.51%20175.39%2C-109.51%20175.39%2C-109.51%20175.39%2C-97.51%20175.39%2C-97.51%20175.39%2C-91.51%20181.39%2C-85.51%20187.39%2C-85.51%20187.39%2C-85.51%20222.15%2C-85.51%20222.15%2C-85.51%20228.15%2C-85.51%20234.15%2C-91.51%20234.15%2C-97.51%20234.15%2C-97.51%20234.15%2C-109.51%20234.15%2C-109.51%20234.15%2C-115.51%20228.15%2C-121.51%20222.15%2C-121.51%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22204.77%22%20y%3D%22-99.31%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EReview%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20start%26%2345%3B%26gt%3Beast%20--%3E%0A%3Cg%20id%3D%22edge1%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estart-%26gt%3Beast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M181.51%2C-49.15C184.83%2C-56.9%20188.77%2C-66.11%20192.45%2C-74.72%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22189.18%2C-75.96%20196.33%2C-83.78%20195.61%2C-73.21%20189.18%2C-75.96%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20west%20--%3E%0A%3Cg%20id%3D%22node3%22%20class%3D%22node%22%3E%0A%3Ctitle%3Ewest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M114.09%2C-73.58C114.09%2C-73.58%2079.32%2C-73.58%2079.32%2C-73.58%2073.32%2C-73.58%2067.32%2C-67.58%2067.32%2C-61.58%2067.32%2C-61.58%2067.32%2C-49.58%2067.32%2C-49.58%2067.32%2C-43.58%2073.32%2C-37.58%2079.32%2C-37.58%2079.32%2C-37.58%20114.09%2C-37.58%20114.09%2C-37.58%20120.09%2C-37.58%20126.09%2C-43.58%20126.09%2C-49.58%20126.09%2C-49.58%20126.09%2C-61.58%20126.09%2C-61.58%20126.09%2C-67.58%20120.09%2C-73.58%20114.09%2C-73.58%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%2296.71%22%20y%3D%22-51.38%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EReview%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20start%26%2345%3B%26gt%3Bwest%20--%3E%0A%3Cg%20id%3D%22edge2%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estart-%26gt%3Bwest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M146.31%2C-39.6C143.41%2C-40.54%20140.42%2C-41.5%20137.42%2C-42.47%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22136.46%2C-39.1%20128.02%2C-45.5%20138.61%2C-45.76%20136.46%2C-39.1%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%20--%3E%0A%3Cg%20id%3D%22node4%22%20class%3D%22node%22%3E%0A%3Ctitle%3Earchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M144.15%2C-147.27C144.15%2C-147.27%20106.28%2C-147.27%20106.28%2C-147.27%20100.28%2C-147.27%2094.28%2C-141.27%2094.28%2C-135.27%2094.28%2C-135.27%2094.28%2C-123.27%2094.28%2C-123.27%2094.28%2C-117.27%20100.28%2C-111.27%20106.28%2C-111.27%20106.28%2C-111.27%20144.15%2C-111.27%20144.15%2C-111.27%20150.15%2C-111.27%20156.15%2C-117.27%20156.15%2C-123.27%20156.15%2C-123.27%20156.15%2C-135.27%20156.15%2C-135.27%20156.15%2C-141.27%20150.15%2C-147.27%20144.15%2C-147.27%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22125.22%22%20y%3D%22-125.07%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ERecords%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%26%2345%3B%26gt%3Barchive%20--%3E%0A%3Cg%20id%3D%22edge3%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eeast-%26gt%3Barchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M174.95%2C-106.36C172.42%2C-107.06%20169.83%2C-107.81%20167.23%2C-108.61%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22166.42%2C-105.19%20158.01%2C-111.63%20168.61%2C-111.84%20166.42%2C-105.19%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22157.88%22%20y%3D%22-94.89%22%20font-family%3D%22Times%2Cserif%22%20font-size%3D%2214.00%22%3Edraft%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20north%20--%3E%0A%3Cg%20id%3D%22node5%22%20class%3D%22node%22%3E%0A%3Ctitle%3Enorth%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M261.33%2C-196.29C261.33%2C-196.29%20197.01%2C-196.29%20197.01%2C-196.29%20191.01%2C-196.29%20185.01%2C-190.29%20185.01%2C-184.29%20185.01%2C-184.29%20185.01%2C-172.29%20185.01%2C-172.29%20185.01%2C-166.29%20191.01%2C-160.29%20197.01%2C-160.29%20197.01%2C-160.29%20261.33%2C-160.29%20261.33%2C-160.29%20267.33%2C-160.29%20273.33%2C-166.29%20273.33%2C-172.29%20273.33%2C-172.29%20273.33%2C-184.29%20273.33%2C-184.29%20273.33%2C-190.29%20267.33%2C-196.29%20261.33%2C-196.29%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22229.17%22%20y%3D%22-174.09%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ENotes%2C%20North%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20east%26%2345%3B%26gt%3Bnorth%20--%3E%0A%3Cg%20id%3D%22edge4%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Eeast-%26gt%3Bnorth%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M210.8%2C-121.99C213.49%2C-130.24%20216.72%2C-140.14%20219.72%2C-149.33%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22216.31%2C-150.16%20222.74%2C-158.58%20222.96%2C-147.99%20216.31%2C-150.16%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20west%26%2345%3B%26gt%3Barchive%20--%3E%0A%3Cg%20id%3D%22edge7%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Ewest-%26gt%3Barchive%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M103.75%2C-73.8C106.87%2C-81.86%20110.61%2C-91.53%20114.1%2C-100.53%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22110.73%2C-101.53%20117.61%2C-109.6%20117.26%2C-99.01%20110.73%2C-101.53%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%26%2345%3B%26gt%3Beast%20--%3E%0A%3Cg%20id%3D%22edge5%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Earchive-%26gt%3Beast%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M156.4%2C-126.04C158.98%2C-125.32%20161.6%2C-124.54%20164.24%2C-123.71%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22165.15%2C-127.1%20173.53%2C-120.61%20162.93%2C-120.46%20165.15%2C-127.1%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22177.03%22%20y%3D%22-129.08%22%20font-family%3D%22Times%2Cserif%22%20font-size%3D%2214.00%22%3Ereturn%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20publish%20--%3E%0A%3Cg%20id%3D%22node6%22%20class%3D%22node%22%3E%0A%3Ctitle%3Epublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M170.41%2C-220.52C170.41%2C-220.52%20134.88%2C-220.52%20134.88%2C-220.52%20128.88%2C-220.52%20122.88%2C-214.52%20122.88%2C-208.52%20122.88%2C-208.52%20122.88%2C-196.52%20122.88%2C-196.52%20122.88%2C-190.52%20128.88%2C-184.52%20134.88%2C-184.52%20134.88%2C-184.52%20170.41%2C-184.52%20170.41%2C-184.52%20176.41%2C-184.52%20182.41%2C-190.52%20182.41%2C-196.52%20182.41%2C-196.52%20182.41%2C-208.52%20182.41%2C-208.52%20182.41%2C-214.52%20176.41%2C-220.52%20170.41%2C-220.52%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%22152.65%22%20y%3D%22-198.32%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3ERelease%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20archive%26%2345%3B%26gt%3Bpublish%20--%3E%0A%3Cg%20id%3D%22edge6%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Earchive-%26gt%3Bpublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M132.14%2C-147.75C135.06%2C-155.56%20138.54%2C-164.84%20141.79%2C-173.52%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22138.41%2C-174.49%20145.2%2C-182.62%20144.97%2C-172.03%20138.41%2C-174.49%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20north%26%2345%3B%26gt%3Bpublish%20--%3E%0A%3Cg%20id%3D%22edge8%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Enorth-%26gt%3Bpublish%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M184.66%2C-192.38C184.49%2C-192.44%20184.33%2C-192.49%20184.16%2C-192.54%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%22192.61%2C-186.19%20184.14%2C-192.55%20194.73%2C-192.87%20192.61%2C-186.19%22%2F%3E%0A%3C%2Fg%3E%0A%3C!--%20standby%20--%3E%0A%3Cg%20id%3D%22node7%22%20class%3D%22node%22%3E%0A%3Ctitle%3Estandby%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%23e7edff%22%20stroke%3D%22black%22%20d%3D%22M49.89%2C-36C49.89%2C-36%2012%2C-36%2012%2C-36%206%2C-36%200%2C-30%200%2C-24%200%2C-24%200%2C-12%200%2C-12%200%2C-6%206%2C0%2012%2C0%2012%2C0%2049.89%2C0%2049.89%2C0%2055.89%2C0%2061.89%2C-6%2061.89%2C-12%2061.89%2C-12%2061.89%2C-24%2061.89%2C-24%2061.89%2C-30%2055.89%2C-36%2049.89%2C-36%22%2F%3E%0A%3Ctext%20xml%3Aspace%3D%22preserve%22%20text-anchor%3D%22middle%22%20x%3D%2230.94%22%20y%3D%22-13.8%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214.00%22%3EStandby%3C%2Ftext%3E%0A%3C%2Fg%3E%0A%3C!--%20standby%26%2345%3B%26gt%3Bwest%20--%3E%0A%3Cg%20id%3D%22edge9%22%20class%3D%22edge%22%3E%0A%3Ctitle%3Estandby-%26gt%3Bwest%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20d%3D%22M62.28%2C-35.91C62.38%2C-35.97%2062.48%2C-36.02%2062.58%2C-36.08%22%2F%3E%0A%3Cpolygon%20fill%3D%22black%22%20stroke%3D%22black%22%20points%3D%2255.31%2C-35.96%2065.73%2C-37.88%2058.79%2C-29.88%2055.31%2C-35.96%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1064.96875,
+          11,
+          113.890625,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1187.859375,
+          11,
+          85.921875,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GitHub",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1282.78125,
+          11,
+          137.21875,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "more",
+        "label": "More tools",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          375.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo DOT edit",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          455.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          495.1875,
+          66.5,
+          36,
+          36
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "label": "",
+        "text": "GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          479.203125,
+          864.78125,
+          49.984375,
+          25.21875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "return",
+        "label": "",
+        "text": "View diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "out",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          936.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          976.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "in",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1016.09375,
+          625.40625,
+          40,
+          36
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Select node",
+        "text": "east",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          576.1875,
+          703.40625,
+          178.359375,
+          38
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Intake · start",
+        "text": "Intake\nstart",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          576.1875,
+          782,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Records · archive",
+        "text": "Records\narchive",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          576.1875,
+          832,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Records · archive",
+        "text": "Records\narchive",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          787.140625,
+          782,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Notes, North · north",
+        "text": "Notes, North\nnorth",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          787.140625,
+          832,
+          196.953125,
+          44
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "review-url",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy review link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Copy graph link",
+        "text": "Copy",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bootTrace": [
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKL",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKLMNOPQRSTUVWXY",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "t",
+        "line": 1,
+        "endLine": 1,
+        "calls": 461,
+        "excerpt": "function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}",
+        "ranges": [
+          [
+            1,
+            1,
+            461
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            65
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "compressToEncodedURIComponent",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(r){return null==r?\"\":i._compress(r,6,function(r){return n.charAt(r)})}",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 43,
+        "excerpt": "function(r){return n.charAt(r)}",
+        "ranges": [
+          [
+            1,
+            1,
+            43
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "decompressFromEncodedURIComponent",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(r){return null==r?\"\":\"\"==r?null:(r=r.replace(/ /g,\"+\"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))}",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 461,
+        "excerpt": "function(o){return t(n,r.charAt(o))}",
+        "ranges": [
+          [
+            1,
+            1,
+            461
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "_compress",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(r,o,n){if(null==r)return\"\";var e,t,i,s={},u={},a=\"\",p=\"\",c=\"\",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            30
+          ],
+          [
+            1,
+            1,
+            14
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            27
+          ],
+          [
+            1,
+            1,
+            14
+          ],
+          [
+            1,
+            1,
+            62
+          ],
+          [
+            1,
+            1,
+            11
+          ],
+          [
+            1,
+            1,
+            51
+          ],
+          [
+            1,
+            1,
+            112
+          ],
+          [
+            1,
+            1,
+            19
+          ],
+          [
+            1,
+            1,
+            93
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            1,
+            69
+          ],
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            1,
+            1,
+            59
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            6
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            6
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "_decompress",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m=\"\",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            8
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            5
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            309
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            2415
+          ],
+          [
+            1,
+            1,
+            406
+          ],
+          [
+            1,
+            1,
+            915
+          ],
+          [
+            1,
+            1,
+            1500
+          ],
+          [
+            1,
+            1,
+            42
+          ],
+          [
+            1,
+            1,
+            336
+          ],
+          [
+            1,
+            1,
+            53
+          ],
+          [
+            1,
+            1,
+            173
+          ],
+          [
+            1,
+            1,
+            163
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            308
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            308
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            308
+          ],
+          [
+            1,
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 565,
+        "calls": 1,
+        "excerpt": "'use strict';\n\nwindow.reviewController = (() => {\n  const byId = id => document.getElementById(id);\n  const root = document.documentEle",
+        "ranges": [
+          [
+            1,
+            565,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 3,
+        "endLine": 564,
+        "calls": 1,
+        "excerpt": "() => {\n  const byId = id => document.getElementById(id);\n  const root = document.documentElement;\n  const engine = document.querySelec",
+        "ranges": [
+          [
+            3,
+            564,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "byId",
+        "line": 4,
+        "endLine": 4,
+        "calls": 54,
+        "excerpt": "id => document.getElementById(id)",
+        "ranges": [
+          [
+            4,
+            4,
+            54
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "icon",
+        "line": 36,
+        "endLine": 44,
+        "calls": 24,
+        "excerpt": "function icon(name) {\n    const s = document.createElementNS('http://www.w3.org/2000/svg','svg');\n    s.setAttribute('viewBox','0 0 24 ",
+        "ranges": [
+          [
+            36,
+            44,
+            24
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 45,
+        "endLine": 45,
+        "calls": 22,
+        "excerpt": "el=>el.replaceWith(icon(el.dataset.icon))",
+        "ranges": [
+          [
+            45,
+            45,
+            22
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "plural",
+        "line": 49,
+        "endLine": 49,
+        "calls": 7,
+        "excerpt": "(n,word) => n+' '+word+(n===1?'':'s')",
+        "ranges": [
+          [
+            49,
+            49,
+            7
+          ],
+          [
+            49,
+            49,
+            1
+          ],
+          [
+            49,
+            49,
+            6
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "set",
+        "line": 50,
+        "endLine": 50,
+        "calls": 15,
+        "excerpt": "(id,value) => {byId(id).textContent=value}",
+        "ranges": [
+          [
+            50,
+            50,
+            15
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "metadata",
+        "line": 58,
+        "endLine": 60,
+        "calls": 2,
+        "excerpt": "function metadata() {\n    return {selected,notes:Object.fromEntries(notes)};\n  }",
+        "ranges": [
+          [
+            58,
+            60,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "remember",
+        "line": 61,
+        "endLine": 81,
+        "calls": 1,
+        "excerpt": "function remember(graphChanged = false) {\n    const dot = editor.getValue();\n    const state = {...metadata(), engine:engine.value,cont",
+        "ranges": [
+          [
+            61,
+            81,
+            1
+          ],
+          [
+            65,
+            65,
+            3
+          ],
+          [
+            67,
+            67,
+            0
+          ],
+          [
+            72,
+            72,
+            0
+          ],
+          [
+            74,
+            74,
+            0
+          ],
+          [
+            74,
+            74,
+            0
+          ],
+          [
+            74,
+            74,
+            0
+          ],
+          [
+            75,
+            75,
+            0
+          ],
+          [
+            78,
+            80,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "prepare",
+        "line": 123,
+        "endLine": 189,
+        "calls": 1,
+        "excerpt": "function prepare(data, result) {\n    const wasGraph = !!viewport;\n    if (viewport) {\n      if (lastEngine===engine.value && !fitted) {",
+        "ranges": [
+          [
+            123,
+            189,
+            1
+          ],
+          [
+            125,
+            134,
+            0
+          ],
+          [
+            135,
+            135,
+            0
+          ],
+          [
+            138,
+            138,
+            0
+          ],
+          [
+            141,
+            145,
+            7
+          ],
+          [
+            150,
+            156,
+            7
+          ],
+          [
+            152,
+            152,
+            0
+          ],
+          [
+            153,
+            153,
+            6
+          ],
+          [
+            159,
+            159,
+            0
+          ],
+          [
+            159,
+            171,
+            9
+          ],
+          [
+            161,
+            161,
+            0
+          ],
+          [
+            164,
+            164,
+            0
+          ],
+          [
+            164,
+            167,
+            0
+          ],
+          [
+            168,
+            168,
+            0
+          ],
+          [
+            169,
+            169,
+            0
+          ],
+          [
+            170,
+            170,
+            0
+          ],
+          [
+            174,
+            178,
+            7
+          ],
+          [
+            179,
+            179,
+            0
+          ],
+          [
+            179,
+            179,
+            0
+          ],
+          [
+            185,
+            185,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 143,
+        "endLine": 143,
+        "calls": 7,
+        "excerpt": "t=>t.textContent",
+        "ranges": [
+          [
+            143,
+            143,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "add",
+        "line": 157,
+        "endLine": 157,
+        "calls": 18,
+        "excerpt": "(map,key) => map.set(key,(map.get(key)||0)+1)",
+        "ranges": [
+          [
+            157,
+            157,
+            18
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 179,
+        "endLine": 179,
+        "calls": 2,
+        "excerpt": "o=>nodes.get(o.name).duplicate",
+        "ranges": [
+          [
+            179,
+            179,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "describe",
+        "line": 190,
+        "endLine": 192,
+        "calls": 34,
+        "excerpt": "function describe(item) {\n    return item.label===item.key ? item.key : item.label+' · '+item.key;\n  }",
+        "ranges": [
+          [
+            190,
+            192,
+            34
+          ],
+          [
+            191,
+            191,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "identify",
+        "line": 193,
+        "endLine": 202,
+        "calls": 5,
+        "excerpt": "function identify(item, target, always=false) {\n    const label=document.createElement('strong');\n    label.textContent=item.label;\n   ",
+        "ranges": [
+          [
+            193,
+            202,
+            5
+          ],
+          [
+            197,
+            197,
+            4
+          ],
+          [
+            197,
+            197,
+            4
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showConnections",
+        "line": 203,
+        "endLine": 228,
+        "calls": 2,
+        "excerpt": "function showConnections(direction, map) {\n    const area=byId(direction);\n    const heading=area.querySelector('h2');\n    const count=",
+        "ranges": [
+          [
+            203,
+            228,
+            2
+          ],
+          [
+            208,
+            208,
+            1
+          ],
+          [
+            208,
+            208,
+            0
+          ],
+          [
+            211,
+            215,
+            0
+          ],
+          [
+            216,
+            227,
+            4
+          ],
+          [
+            220,
+            220,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "refresh",
+        "line": 229,
+        "endLine": 246,
+        "calls": 1,
+        "excerpt": "function refresh() {\n    const item=nodes.get(selected);\n    if (!item) return;\n    byId('nodes').value=selected;\n    identify(item,byI",
+        "ranges": [
+          [
+            229,
+            246,
+            1
+          ],
+          [
+            231,
+            231,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "paint",
+        "line": 247,
+        "endLine": 268,
+        "calls": 2,
+        "excerpt": "function paint() {\n    const item=nodes.get(selected);\n    if (!item) return;\n    let marked=0;\n    for (const node of nodes.values()) ",
+        "ranges": [
+          [
+            247,
+            268,
+            2
+          ],
+          [
+            249,
+            249,
+            0
+          ],
+          [
+            251,
+            262,
+            14
+          ],
+          [
+            253,
+            253,
+            0
+          ],
+          [
+            254,
+            254,
+            0
+          ],
+          [
+            255,
+            261,
+            7
+          ],
+          [
+            261,
+            261,
+            2
+          ],
+          [
+            263,
+            266,
+            18
+          ],
+          [
+            264,
+            264,
+            9
+          ],
+          [
+            265,
+            265,
+            9
+          ],
+          [
+            267,
+            267,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "fit",
+        "line": 291,
+        "endLine": 299,
+        "calls": 1,
+        "excerpt": "function fit() {\n    if (!viewport) return;\n    fitted=true;\n    camera=null;\n    viewport.resize().fit().center();\n    const z=viewpor",
+        "ranges": [
+          [
+            291,
+            299,
+            1
+          ],
+          [
+            292,
+            292,
+            0
+          ],
+          [
+            297,
+            297,
+            0
+          ],
+          [
+            297,
+            297,
+            0
+          ],
+          [
+            297,
+            297,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "resize",
+        "line": 300,
+        "endLine": 311,
+        "calls": 3,
+        "excerpt": "function resize() {\n    cancelAnimationFrame(resizeFrame);\n    resizeFrame=requestAnimationFrame(()=>{\n      editor.resize(true);\n     ",
+        "ranges": [
+          [
+            300,
+            311,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 302,
+        "endLine": 310,
+        "calls": 3,
+        "excerpt": "()=>{\n      editor.resize(true);\n      if (!viewport) return;\n      const {clientWidth:w,clientHeight:h}=diagram;\n      if (w===previou",
+        "ranges": [
+          [
+            302,
+            310,
+            3
+          ],
+          [
+            304,
+            304,
+            1
+          ],
+          [
+            304,
+            306,
+            2
+          ],
+          [
+            306,
+            306,
+            2
+          ],
+          [
+            306,
+            306,
+            2
+          ],
+          [
+            306,
+            310,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "attach",
+        "line": 312,
+        "endLine": 414,
+        "calls": 1,
+        "excerpt": "function attach(svg, instance) {\n    viewport=instance;\n    currentSvg=svg;\n    previousSize={w:diagram.clientWidth,h:diagram.clientHei",
+        "ranges": [
+          [
+            312,
+            414,
+            1
+          ],
+          [
+            316,
+            321,
+            0
+          ],
+          [
+            322,
+            322,
+            0
+          ],
+          [
+            346,
+            346,
+            0
+          ],
+          [
+            351,
+            402,
+            7
+          ],
+          [
+            354,
+            354,
+            0
+          ],
+          [
+            386,
+            386,
+            2
+          ],
+          [
+            386,
+            401,
+            2
+          ],
+          [
+            388,
+            388,
+            0
+          ],
+          [
+            390,
+            390,
+            0
+          ],
+          [
+            404,
+            407,
+            9
+          ],
+          [
+            408,
+            412,
+            9
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 350,
+        "endLine": 350,
+        "calls": 7,
+        "excerpt": "g=>g.getBBox()",
+        "ranges": [
+          [
+            350,
+            350,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 390,
+        "endLine": 390,
+        "calls": 14,
+        "excerpt": "b=>b.x<x+half && b.x+b.width>x-half && b.y<y+2 && b.y+b.height>y-captionScale",
+        "ranges": [
+          [
+            390,
+            390,
+            14
+          ],
+          [
+            390,
+            390,
+            10
+          ],
+          [
+            390,
+            390,
+            5
+          ],
+          [
+            390,
+            390,
+            4
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showEditor",
+        "line": 420,
+        "endLine": 427,
+        "calls": 1,
+        "excerpt": "function showEditor(visible) {\n    root.classList.toggle('editor-collapsed',!visible);\n    byId('toggle-btn').setAttribute('aria-presse",
+        "ranges": [
+          [
+            420,
+            427,
+            1
+          ],
+          [
+            425,
+            425,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "mount",
+        "line": 439,
+        "endLine": 562,
+        "calls": 1,
+        "excerpt": "function mount(source, renderGraph) {\n    editor=source;\n    render=renderGraph;\n    if (params.has('review')) {\n      try {\n        co",
+        "ranges": [
+          [
+            439,
+            562,
+            1
+          ],
+          [
+            442,
+            449,
+            0
+          ],
+          [
+            495,
+            498,
+            2
+          ],
+          [
+            505,
+            505,
+            2
+          ],
+          [
+            506,
+            508,
+            2
+          ],
+          [
+            522,
+            535,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "updateCursor",
+        "line": 554,
+        "endLine": 558,
+        "calls": 5,
+        "excerpt": "function updateCursor() {\n      const {row,column}=editor.getCursorPosition();\n      set('cursor','Ln '+(row+1)+', Col '+(column+1));\n ",
+        "ranges": [
+          [
+            554,
+            558,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 523,
+        "calls": 1,
+        "excerpt": "'use strict';\n\n(function adjustGithubRepositoryUrl(a) {\n  if (!(a && location.host.match('^([^.]+)\\.github\\.io$'))) { return; }\n  const",
+        "ranges": [
+          [
+            1,
+            523,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "adjustGithubRepositoryUrl",
+        "line": 3,
+        "endLine": 11,
+        "calls": 1,
+        "excerpt": "function adjustGithubRepositoryUrl(a) {\n  if (!(a && location.host.match('^([^.]+)\\.github\\.io$'))) { return; }\n  const ghuser = RegExp",
+        "ranges": [
+          [
+            3,
+            11,
+            1
+          ],
+          [
+            4,
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 13,
+        "endLine": 522,
+        "calls": 1,
+        "excerpt": "function (document) {\n  const review = window.reviewController;\n  const GraphvizOnline = globalThis.GraphvizOnline ?? (globalThis.Graph",
+        "ranges": [
+          [
+            13,
+            522,
+            1
+          ],
+          [
+            58,
+            58,
+            0
+          ],
+          [
+            62,
+            62,
+            0
+          ],
+          [
+            450,
+            450,
+            0
+          ],
+          [
+            459,
+            461,
+            0
+          ],
+          [
+            464,
+            472,
+            0
+          ],
+          [
+            474,
+            486,
+            0
+          ],
+          [
+            492,
+            494,
+            0
+          ],
+          [
+            497,
+            518,
+            0
+          ],
+          [
+            520,
+            520,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "show_status",
+        "line": 82,
+        "endLine": 91,
+        "calls": 1,
+        "excerpt": "function show_status(text, hide) {\n    hide = hide || 0;\n    clearTimeout(t_stetus);\n    el_stetus.innerHTML = text;\n    if (hide) {\n  ",
+        "ranges": [
+          [
+            82,
+            91,
+            1
+          ],
+          [
+            86,
+            90,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "renderGraph",
+        "line": 167,
+        "endLine": 207,
+        "calls": 1,
+        "excerpt": "function renderGraph() {\n    clearTimeout(lastHD);\n    const request = ++revision;\n    rawEl.disabled = formatEl.value !== 'svg';\n    i",
+        "ranges": [
+          [
+            167,
+            207,
+            1
+          ],
+          [
+            171,
+            171,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 177,
+        "endLine": 200,
+        "calls": 1,
+        "excerpt": "function (viz) {\n      if (request !== revision) return;\n      let dotContent = editor.getSession().getDocument().getValue();\n      let",
+        "ranges": [
+          [
+            177,
+            200,
+            1
+          ],
+          [
+            178,
+            178,
+            0
+          ],
+          [
+            188,
+            190,
+            0
+          ],
+          [
+            192,
+            192,
+            0
+          ],
+          [
+            192,
+            194,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 202,
+        "endLine": 206,
+        "calls": 1,
+        "excerpt": "() => {\n      if (request !== revision) return;\n      reviewer.classList.remove(\"working\");\n\n    }",
+        "ranges": [
+          [
+            202,
+            206,
+            1
+          ],
+          [
+            203,
+            203,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "updateState",
+        "line": 209,
+        "endLine": 215,
+        "calls": 1,
+        "excerpt": "function updateState() {\n    const updateStateEvent = new Event('updateState', { cancelable: true } );\n    GraphvizOnline.dispatchEvent",
+        "ranges": [
+          [
+            209,
+            215,
+            1
+          ],
+          [
+            212,
+            212,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "updateOutput",
+        "line": 217,
+        "endLine": 355,
+        "calls": 1,
+        "excerpt": "function updateOutput(result, request) {\n    const updateOutputEvent = new CustomEvent('updateOutput', { detail: { result } } );\n    Gr",
+        "ranges": [
+          [
+            217,
+            355,
+            1
+          ],
+          [
+            224,
+            227,
+            0
+          ],
+          [
+            230,
+            232,
+            0
+          ],
+          [
+            235,
+            237,
+            0
+          ],
+          [
+            239,
+            241,
+            0
+          ],
+          [
+            320,
+            352,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "init",
+        "line": 269,
+        "endLine": 313,
+        "calls": 1,
+        "excerpt": "function (options) {\n            var instance = options.instance\n              , initialScale = 1\n              , pannedX = 0\n         ",
+        "ranges": [
+          [
+            269,
+            313,
+            1
+          ],
+          [
+            279,
+            279,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "editor.getSession.setValueAndRenderGraphImmediately",
+        "line": 364,
+        "endLine": 367,
+        "calls": 1,
+        "excerpt": "(value) => {\n    renderGraphImmediately = true;\n    editor.getSession().setValue(value);\n  }",
+        "ranges": [
+          [
+            364,
+            367,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "(anonymous)",
+        "line": 368,
+        "endLine": 382,
+        "calls": 2,
+        "excerpt": "function (delta) {\n    clearTimeout(lastHD);\n    if (renderGraphImmediately) {\n      lastHD = -1;\n      // do not render after 'remove'",
+        "ranges": [
+          [
+            368,
+            382,
+            2
+          ],
+          [
+            373,
+            376,
+            1
+          ],
+          [
+            378,
+            382,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "initEditorStableWidthGutterRenderer",
+        "line": 394,
+        "endLine": 425,
+        "calls": 1,
+        "excerpt": "function initEditorStableWidthGutterRenderer() {\n    let numberOfLines;\n    let gutterChars;\n    let gutterWidth;\n    let gutterPad;\n  ",
+        "ranges": [
+          [
+            394,
+            425,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "ensureGutterPad",
+        "line": 399,
+        "endLine": 407,
+        "calls": 148,
+        "excerpt": "function ensureGutterPad(session) {\n      const n = session.doc.$lines.length;\n      if (n !== numberOfLines) {\n        numberOfLines =",
+        "ranges": [
+          [
+            399,
+            407,
+            148
+          ],
+          [
+            401,
+            406,
+            2
+          ],
+          [
+            404,
+            404,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "ensureGutterWidth",
+        "line": 408,
+        "endLine": 414,
+        "calls": 7,
+        "excerpt": "function ensureGutterWidth(session, config) {\n      ensureGutterPad(session);\n      if (gutterWidth === undefined) {\n        gutterWidt",
+        "ranges": [
+          [
+            408,
+            414,
+            7
+          ],
+          [
+            410,
+            412,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "getText",
+        "line": 416,
+        "endLine": 419,
+        "calls": 141,
+        "excerpt": "function (session, row) {\n        ensureGutterPad(session);\n        return (gutterPad + row).slice(-gutterChars);\n      }",
+        "ranges": [
+          [
+            416,
+            419,
+            141
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "getWidth",
+        "line": 420,
+        "endLine": 423,
+        "calls": 7,
+        "excerpt": "function (session, lastLineNumber, config) {\n        ensureGutterWidth(session, config);\n        return gutterWidth;\n      }",
+        "ranges": [
+          [
+            420,
+            423,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "editor.js",
+        "function": "HTMLOptionsCollection.indexOf",
+        "line": 433,
+        "endLine": 441,
+        "calls": 1,
+        "excerpt": "function (name) {\n    for (let i = 0; i < this.length; i++) {\n      if (this[i].value == name) {\n        return i;\n      }\n    }\n\n    r",
+        "ranges": [
+          [
+            433,
+            441,
+            1
+          ],
+          [
+            434,
+            438,
+            6
+          ],
+          [
+            435,
+            437,
+            1
+          ],
+          [
+            438,
+            441,
+            0
+          ]
+        ]
+      }
+    ],
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "state": {
+      "engine": "neato",
+      "nodes": [
+        "start",
+        "east",
+        "west",
+        "archive",
+        "north",
+        "publish",
+        "standby"
+      ],
+      "edges": [
+        "start->east",
+        "start->west",
+        "east->archive",
+        "east->north",
+        "west->archive",
+        "archive->east",
+        "archive->publish",
+        "north->publish",
+        "standby->west"
+      ],
+      "graph": [
+        "evening"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "review.js",
+        "editor.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "exactDOT": true,
+    "exactEngine": true
+  },
+  "originalAttempt": true,
+  "finishedAt": "2026-12-14T00:36:16.562Z"
+}

@@ -12,6 +12,13 @@ load = lambda p: json.loads(p.read_text())
 protocol = load(ROOT / "protocol.json")
 mapping = load(ROOT / "identity-reveal.json")
 assert len(mapping) == protocol["plannedSubmissions"] == 36
+adjudication_path = ROOT / "adjudication/G11/results.json"
+adjudication = load(adjudication_path)
+assert adjudication.get("complete") is True
+g11 = {p["alias"]: p for p in adjudication["products"]}
+assert len(g11) == 12 and set(g11) == {r["alias"] for r in mapping if r["task"] == "graph-notes"}
+adjudication_rows = []
+raw_core_counts = Counter()
 conditions = protocol["conditions"]
 tasks = protocol["tasks"]
 metrics = ("visual", "ease", "overall")
@@ -106,14 +113,28 @@ for task in tasks:
             for check in checks:
                 status = {"passed": "pass", "failed": "fail"}.get(check["status"], check["status"])
                 assert status in {"pass", "fail", "blocked", "unobserved"}
+                raw_core_counts[status] += 1
+                original = dict(status=status, observation=check.get("observation", ""),
+                    evidence=check.get("evidence", []),
+                    source=str((folder / "results.json").relative_to(ROOT)))
+                effective = dict(original)
+                if task == "graph-notes" and check["id"] == "G11":
+                    decision = g11[row["alias"]]
+                    assert decision["status"] in {"pass", "fail", "unknown"}
+                    effective = dict(status={"unknown": "unobserved"}.get(decision["status"], decision["status"]),
+                        observation=decision["observation"], evidence=decision["evidence"],
+                        source="adjudication/G11/results.json", originalJudgment=original,
+                        method="adjudication/G11/METHOD-FROZEN.md")
+                    adjudication_rows.append(dict(alias=row["alias"], id=row["id"],
+                        originalStatus=original["status"], effectiveStatus=effective["status"],
+                        changed=original["status"] != effective["status"]))
+                status = effective["status"]
                 field = {"pass": "passed", "fail": "failed"}.get(status, status)
                 target[field] += 1
                 target["total"] += 1
                 target["perCheck"][check["id"]][field] += 1
                 all_checks.append(dict(id=row["id"], alias=row["alias"], task=task,
-                    condition=row["condition"], repetition=rep, check=check["id"],
-                    status=status, evidence=check.get("evidence", []),
-                    source=str((folder / "results.json").relative_to(ROOT))))
+                    condition=row["condition"], repetition=rep, check=check["id"], **effective))
             loss = product.get("majorDataLoss", {})
             if loss.get("observed"):
                 target["majorDataLoss"].append(dict(id=row["id"], alias=row["alias"], **loss))
@@ -159,12 +180,24 @@ checks = {
 summary = dict(
     protocol="protocol.json", firstSubmissions=len(mapping), plannedComparisons=9,
     plannedCoreObservations=432, observedCoreRecords=len(all_checks),
+    rawCoreStatusCounts=dict(raw_core_counts),
+    coreAdjudication=dict(check="G11", method="adjudication/G11/METHOD-FROZEN.md",
+        source="adjudication/G11/results.json", review="adjudication/G11/review.md",
+        methodFrozenAt=adjudication.get("methodFrozenAt"), products=adjudication_rows,
+        rationale="Original reviewers used different interpretations of the preserved original Share flow. One independent reviewer froze a uniform method before testing all twelve. Raw judgments and all preference orders remain unchanged."),
     preference=preference, preferenceByTask=by_task, functions=functions,
     pairs=pairs, allConditionPairs=all_condition_pairs, coreObservations=all_checks, timing=timing, reviewSources=review_sources,
     adoption=dict(checks=checks, eligibleForIndependentAdoptionReview=all(checks.values()),
                   regressions=regressions,
                   fullUpstreamAndOriginalFeatureReview="Independent adoption reviewer confirms source and original workflow preservation."),
     usage=protocol["usage"], interpretation=protocol["interpretation"])
+summary["adoption"]["initialEligibilityScope"] = "The original nine blinded reviews and uniform G11 correction. Additional matched observations are recorded by the independent adoption reviewer."
+decision_path = ROOT / "decision.json"
+if decision_path.is_file():
+    decision = load(decision_path)
+    summary["adoption"]["independentDecision"] = dict(
+        source="decision.json", decision=decision["decision"],
+        gates=decision["gates"], supplementalMajorDataLoss=decision.get("supplementalMajorDataLoss"))
 assert len(all_condition_pairs) == 162
 assert len(all_checks) == 432
 (ROOT / "results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")

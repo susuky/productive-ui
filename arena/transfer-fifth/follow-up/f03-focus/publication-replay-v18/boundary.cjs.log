@@ -1,0 +1,84 @@
+390 rect_rx -0.003in 5 1
+1440 rect_rx -0.003in 5 1
+FAIL public-replay/boundary/390-tiny reject -0.21px {"actual":"-0.21","expected":"34"}
+FAIL public-replay/boundary/390-tiny reject history -0.21px {"actual":2,"expected":1}
+390 rect_height -0.21px -0.21 2
+320 rect_rx -0.003in 5 1
+FAIL public-replay/boundary/1440-tiny reject -0.21px {"actual":"-0.21","expected":"34"}
+FAIL public-replay/boundary/1440-tiny reject history -0.21px {"actual":2,"expected":1}
+1440 rect_height -0.21px -0.21 2
+FAIL public-replay/boundary/320-tiny reject -0.21px {"actual":"-0.21","expected":"34"}
+FAIL public-replay/boundary/320-tiny reject history -0.21px {"actual":2,"expected":1}
+320 rect_height -0.21px -0.21 2
+FAIL public-replay/boundary/390-tiny reject -0.001in {"actual":"-0.096","expected":"71"}
+FAIL public-replay/boundary/390-tiny reject history -0.001in {"actual":2,"expected":1}
+390 rect_width -0.001in -0.096 2
+FAIL public-replay/boundary/1440-tiny reject -0.001in {"actual":"-0.096","expected":"71"}
+FAIL public-replay/boundary/1440-tiny reject history -0.001in {"actual":2,"expected":1}
+1440 rect_width -0.001in -0.096 2
+FAIL public-replay/boundary/320-tiny reject -0.001in {"actual":"-0.096","expected":"71"}
+FAIL public-replay/boundary/320-tiny reject history -0.001in {"actual":2,"expected":1}
+320 rect_width -0.001in -0.096 2
+FAIL public-replay/boundary/390-tiny reject 1000.002in {"actual":"96000.192","expected":"5"}
+FAIL public-replay/boundary/390-tiny reject history 1000.002in {"actual":2,"expected":1}
+390 rect_rx 1000.002in 96000.192 2
+FAIL public-replay/boundary/1440-tiny reject 1000.002in {"actual":"96000.192","expected":"5"}
+FAIL public-replay/boundary/1440-tiny reject history 1000.002in {"actual":2,"expected":1}
+1440 rect_rx 1000.002in 96000.192 2
+FAIL public-replay/boundary/320-tiny reject 1000.002in {"actual":"96000.192","expected":"5"}
+FAIL public-replay/boundary/320-tiny reject history 1000.002in {"actual":2,"expected":1}
+320 rect_rx 1000.002in 96000.192 2
+390 reopen height -0.21
+FAIL public-replay/boundary/390-tiny fresh height {"actual":"-0.21","expected":"34"}
+1440 reopen height -0.21
+FAIL public-replay/boundary/1440-tiny fresh height {"actual":"-0.21","expected":"34"}
+320 reopen height -0.21
+FAIL public-replay/boundary/320-tiny fresh height {"actual":"-0.21","expected":"34"}
+390 reopen width -0.1
+FAIL public-replay/boundary/390-tiny fresh width {"actual":"-0.1","expected":"71"}
+1440 reopen width -0.1
+FAIL public-replay/boundary/1440-tiny fresh width {"actual":"-0.1","expected":"71"}
+320 reopen width -0.1
+FAIL public-replay/boundary/320-tiny fresh width {"actual":"-0.1","expected":"71"}
+390 reopen rx 96000.19
+FAIL public-replay/boundary/390-tiny fresh rx {"actual":"96000.19","expected":"5"}
+public-replay/boundary/390-tiny 15 checks [
+  {
+    width: 390,
+    kind: 'console',
+    message: 'Error: <rect> attribute height: A negative value is not valid. ("-0.21")'
+  },
+  {
+    width: 390,
+    kind: 'console',
+    message: 'Error: <rect> attribute width: A negative value is not valid. ("-0.096")'
+  }
+]
+1440 reopen rx 96000.19
+FAIL public-replay/boundary/1440-tiny fresh rx {"actual":"96000.19","expected":"5"}
+public-replay/boundary/1440-tiny 15 checks [
+  {
+    width: 1440,
+    kind: 'console',
+    message: 'Error: <rect> attribute height: A negative value is not valid. ("-0.21")'
+  },
+  {
+    width: 1440,
+    kind: 'console',
+    message: 'Error: <rect> attribute width: A negative value is not valid. ("-0.096")'
+  }
+]
+320 reopen rx 96000.19
+FAIL public-replay/boundary/320-tiny fresh rx {"actual":"96000.19","expected":"5"}
+public-replay/boundary/320-tiny 15 checks [
+  {
+    width: 320,
+    kind: 'console',
+    message: 'Error: <rect> attribute height: A negative value is not valid. ("-0.21")'
+  },
+  {
+    width: 320,
+    kind: 'console',
+    message: 'Error: <rect> attribute width: A negative value is not valid. ("-0.096")'
+  }
+]

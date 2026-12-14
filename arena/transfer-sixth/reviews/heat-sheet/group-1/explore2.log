@@ -1,0 +1,56 @@
+Y27
+SCRATCH 
+SWAP 
+BUTTON|move||move|Move / swap lanes|Move / swap||true
+BUTTON|||cancelMove||Cancel||true
+BUTTON||lane selected|lane||Selected Heat 1 · Lane 3 Mila Wong East · S003 00:34.20||true
+BUTTON||lane|lane||Swap with Heat 1 · Lane 4 Zoe Wang West · S011 00:34.75||true
+BUTTON||lane|lane||Swap with Heat 1 · Lane 5 Ava Chen South · S007 00:36.15||true
+EXPORT <button type="button" class="quiet" data-act="close" aria-label="Close"></button>
+<button type="button" class="file" data-act="json"><span><b>Export meet (.json)</b><small>Continue on another device with entries, lane assignments and scratches.</small>
+<button type="button" class="file" data-act="csv"><span><b>Export CSV</b><small>All entries with original and saved times, heat, lane and status.</small></span></button>
+<button type="button" class="file" data-act="import"><span><b>Import meet or entries</b><small>Open a Heat Sheet JSON or entries CSV.</small></span></button>
+<input type="file" id="pick" accept=".json,.csv,application/json,text/csv" hidden="">
+Y26
+SCRATCH 
+SWAP 
+BUTTON|||cancel-swap||Cancel||true
+BUTTON||race-row grid-row selected|choose|Choose Heat 1, Lane 3, Mila Wong, S003, East|3 Mila Wong S003 East 00:34.20||true
+BUTTON||race-row grid-row|choose|Choose Heat 1, Lane 4, Zoe Wang, S011, West|4 Zoe Wang S011 West 00:34.75||true
+EXPORT <button type="button" data-action="close" class="close" aria-label="Close"></button>
+<button class="option" data-action="json"><span><strong>Meet file · JSON</strong><small>Hand off the original entries, corrections, lanes and scratches. Open with Import.
+<button class="option" data-action="csv"><span><strong>Entries &amp; lanes · CSV</strong><small>All entries with current heat, lane, status and seed time.</small></span><
+IMPORT <button type="button" data-action="close" class="close" aria-label="Close"></button>
+<label class="file-picker">Choose file<input type="file" id="load-file" accept=".json,.csv,application/json,text/csv"></label>
+<input type="file" id="load-file" accept=".json,.csv,application/json,text/csv">
+<button class="option" data-action="original"><span><strong>Starting entries</strong><small>Reopen the original Riverside Club Meet.</small></span></button>
+Y16
+SCRATCH 
+SWAP 
+BUTTON||outline|cancel-move||Cancel||true
+BUTTON||destination selected|destination||3 Mila Wong East · S003 Selected Heat 1 · Lane 3||true
+BUTTON||destination|destination||4 Zoe Wang West · S011 Swap Heat 1 · Lane 4||true
+BUTTON||destination|destination||5 Ava Chen South · S007 Swap Heat 1 · Lane 5||true
+EXPORT <button type="button" class="icon" data-act="close" aria-label="Close"></button>
+<button class="option" data-act="json"><span><strong>Meet file · JSON</strong><small>Open on another device with original entries, lanes, scratches, drafts and undo histo
+<button class="option" data-act="csv"><span><strong>Heat sheet · CSV</strong><small>All events, current lanes, saved times and scratches.</small></span></button>
+IMPORT <button type="button" class="icon" data-act="close" aria-label="Close"></button>
+<label class="fileLabel" for="file">Meet file</label>
+<input type="file" id="file" accept=".json,application/json">
+<button data-act="close" class="outline">Cancel</button>
+<button id="applyFile" class="primary" type="button" disabled="">Open meet</button>
+Y06
+SCRATCH 
+SWAP 
+BUTTON|||cancelMove||Cancel||true
+BUTTON||lane destination chosen|place|Cancel · Heat 1, lane 3 · Mila Wong East S003|3 Mila Wong East · S003 Cancel||true
+BUTTON||lane destination |place|Swap · Heat 1, lane 4 · Zoe Wang West S011|4 Zoe Wang West · S011 Swap||true
+BUTTON||lane destination |place|Swap · Heat 1, lane 5 · Ava Chen South S007|5 Ava Chen South · S007 Swap||true
+EXPORT <button class="close" data-action="close" aria-label="Close"></button>
+<button class="option" data-action="json"><span><strong>Meet file · JSON</strong><small>Continue on another device with all events, original entries, current lanes, scrat
+<button class="option" data-action="csv"><span><strong>Entries · CSV</strong><small>All events, seed times, lane assignments and scratches.</small></span></button>
+IMPORT <button class="close" data-action="close" aria-label="Close"></button>
+<label for="file">Meet file or CSV</label>
+<input type="file" id="file" accept=".csv,.json,text/csv,application/json">
+<button data-action="close">Cancel</button>
+<button data-action="confirmImport" class="primary" disabled="">Import meet</button>

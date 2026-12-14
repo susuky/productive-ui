@@ -10,7 +10,13 @@
 
 ## 在新 checkout 重播
 
-全部匿名判決固定、身分公開後，使用 `prepare-replay.py TASK --output NEW_DIRECTORY` 建立新的重播目錄，再依各組 `review.md` 或 `replay.sh` 執行。輸出目錄請放在已安裝本專案依賴的 checkout 內，原始下載、截圖及判決保留於 `reviews/`。
+[完整原始評審與逐步截圖](https://github.com/susuky/productive-ui/tree/805f1c487506a0766f51c0a46e928c739f74dec0/arena/transfer-third/reviews)保留各組首次失敗、重試與修正。`prepare-replay.py` 使用 `git archive` 從本機歷史取回指定任務的完整評審，放入新建的重播目錄。若使用淺層複製，先在專案根目錄取得該版。
+
+```bash
+git fetch --depth=1 origin 805f1c487506a0766f51c0a46e928c739f74dec0
+```
+
+全部匿名判決固定、身分公開後，使用 `prepare-replay.py TASK --output NEW_DIRECTORY` 建立新的重播目錄，再依各組 `review.md` 或 `replay.sh` 執行。輸出目錄請放在已安裝本專案依賴的 checkout 內，原始下載、判決與直接引用的截圖保留於 `reviews/`。
 
 準備器只在新副本調整三支早期審查腳本的 ll1 專用 Playwright／Chrome 路徑，使用目前安裝的 Playwright 與預設 Chromium；指定瀏覽器的變數列於下方。原始審查腳本保持不變。三條路徑皆已在新副本操作匯入及原生下載，另重播備餐完整手機接續流程，見獨立重播紀錄。
 

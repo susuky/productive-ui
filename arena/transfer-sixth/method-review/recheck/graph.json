@@ -1,0 +1,108 @@
+{
+  "nodes": {
+    "start": "Intake",
+    "east": "Review",
+    "west": "Review",
+    "archive": "Records",
+    "north": "Notes, North",
+    "publish": "Release",
+    "standby": "Standby"
+  },
+  "edges": [
+    [
+      "start",
+      "east"
+    ],
+    [
+      "start",
+      "west"
+    ],
+    [
+      "east",
+      "archive"
+    ],
+    [
+      "east",
+      "north"
+    ],
+    [
+      "archive",
+      "east"
+    ],
+    [
+      "archive",
+      "publish"
+    ],
+    [
+      "west",
+      "archive"
+    ],
+    [
+      "north",
+      "publish"
+    ],
+    [
+      "standby",
+      "west"
+    ]
+  ],
+  "adj": {
+    "start": {
+      "incoming": [],
+      "outgoing": [
+        "east",
+        "west"
+      ]
+    },
+    "east": {
+      "incoming": [
+        "start",
+        "archive"
+      ],
+      "outgoing": [
+        "archive",
+        "north"
+      ]
+    },
+    "west": {
+      "incoming": [
+        "start",
+        "standby"
+      ],
+      "outgoing": [
+        "archive"
+      ]
+    },
+    "archive": {
+      "incoming": [
+        "east",
+        "west"
+      ],
+      "outgoing": [
+        "east",
+        "publish"
+      ]
+    },
+    "north": {
+      "incoming": [
+        "east"
+      ],
+      "outgoing": [
+        "publish"
+      ]
+    },
+    "publish": {
+      "incoming": [
+        "archive",
+        "north"
+      ],
+      "outgoing": []
+    },
+    "standby": {
+      "incoming": [],
+      "outgoing": [
+        "west"
+      ]
+    }
+  }
+}

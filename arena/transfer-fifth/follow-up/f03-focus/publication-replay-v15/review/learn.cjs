@@ -1,0 +1,7 @@
+const w=require('../helpers/editor.cjs')
+const fs=require('fs'), site='../site'
+const errors=[]
+async function run(){
+const b=await w.launch(), sz=w.screens[Number(process.argv[2]||2)], e=await w.editor(b,site,sz,errors),{page:p,act:a,settle:s,open:o,save,shape}=e,k=p.keyboard,L=x=>p.locator(x),f=()=>p.evaluate(()=>[document.activeElement?.id,document.activeElement?.shadowRoot?.activeElement?.outerHTML?.slice(0,200)]),log=console.log,ss=name=>p.screenshot({path:'probe-'+sz[0]+'-'+name+'.png'}), dump=async(x='body')=>log((await L(x).evaluate(el=>{const a=[];function scan(r){for(const n of r.querySelectorAll('*')){const {x,y,width:w,height:h}=n.getBoundingClientRect();if(w&&h&&getComputedStyle(n).visibility!=='hidden'&&(n.id||n.matches('button,input,textarea,select')))a.push(n.localName+'#'+n.id+' '+[x,y,w,h].map(Math.round)+' '+(n.title||n.getAttribute('aria-label')||n.getAttribute('label')||n.placeholder||(!n.children.length&&n.textContent)||'').slice(0,60));if(n.shadowRoot)scan(n.shadowRoot)}}scan(el);return a})).join('\n'))
+p.setDefaultTimeout(2000)
+const test=async code=>{try{await eval('(async()=>{'+code+'})()')}catch(err){log(err.toString().slice(0,600))}log('EOT',errors.splice(0))};if(process.argv[3]){await test(process.argv[3]);await b.close()}else{log('READY');for await(const ln of require('readline').createInterface({input:process.stdin})){if(ln==='quit')break;await test(ln)}await b.close()}}run()

@@ -1,0 +1,485 @@
+{
+  "errors": [],
+  "missing": [],
+  "blocked": [],
+  "steps": [
+    [
+      "screenshot",
+      "01-open-legacy",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nevening\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nIntake\nstart\nIntake · start\nReview · east\nReview · west\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nShow in DOT\nIncoming\n0\nNone\nOutgoing\n2\nReview\neast\nReview\nwest\nNote"
+      }
+    ],
+    [
+      "click",
+      "#share"
+    ],
+    [
+      "click",
+      "#save"
+    ],
+    [
+      "download",
+      "extras/Y14/legacy-graphviz-review.json",
+      666
+    ],
+    [
+      "click",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "click",
+      "#open"
+    ],
+    [
+      "click",
+      "#upload"
+    ],
+    [
+      "filechooser",
+      "core/Y14-1440/07-saved-graphviz-review.json"
+    ],
+    [
+      "screenshot",
+      "02-open-review",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nevening\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nReview\neast\nIntake · start\nReview · east · Note\nReview · west · Note\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nShow in DOT\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nSaved locally"
+      }
+    ],
+    [
+      "click",
+      "#share"
+    ],
+    [
+      "click",
+      "#save"
+    ],
+    [
+      "download",
+      "extras/Y14/local-file-graphviz-review.json",
+      808
+    ],
+    [
+      "click",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "click",
+      "button[data-view=\"split\"]"
+    ],
+    [
+      "click",
+      "#editor .ace_content"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "digraph positions {\n  x [pos=\"0,0!\"];\n  y [pos=\"72,72!\"];\n  z [pos=\"144,0!\"];\n  x -> y; y -> z; x -> z;\n}"
+    ],
+    [
+      "screenshot",
+      "03-source",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "",
+        "engine": "dot",
+        "graph": [
+          "x",
+          "y",
+          "z"
+        ],
+        "visible": "GraphvizOnline\nDiagram\nSplit\nDOT\nEngine\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nExport\nShare\nDOT source\n1\n2\n3\n4\n5\n6\ndigraph positions {\n  x [pos=\"0,0!\"];\n  y [pos=\"72,72!\"];\n  z [pos=\"144,0!\"];\n  x -> y; y -> z; x -> z;\n}\npositions\n3 nodes · 3 edges\nx\ny\nz\nSelect a node\nx\ny\nz\nShow in DOT\nIncoming\n0\nNone\nOutgoing\n0\nNone\nNote\nSaved locally"
+      }
+    ],
+    [
+      "select",
+      "#engine select",
+      "circo"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-circo-graphviz.svg",
+      1903
+    ],
+    [
+      "select",
+      "#engine select",
+      "dot"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-dot-graphviz.svg",
+      1973
+    ],
+    [
+      "select",
+      "#engine select",
+      "fdp"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-fdp-graphviz.svg",
+      1976
+    ],
+    [
+      "select",
+      "#engine select",
+      "nop"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-nop-graphviz.svg",
+      1898
+    ],
+    [
+      "select",
+      "#engine select",
+      "nop2"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-nop2-graphviz.svg",
+      1898
+    ],
+    [
+      "select",
+      "#engine select",
+      "neato"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-neato-graphviz.svg",
+      1976
+    ],
+    [
+      "select",
+      "#engine select",
+      "sfdp"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-sfdp-graphviz.svg",
+      1920
+    ],
+    [
+      "select",
+      "#engine select",
+      "twopi"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-twopi-graphviz.svg",
+      1850
+    ],
+    [
+      "select",
+      "#engine select",
+      "osage"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-osage-graphviz.svg",
+      1849
+    ],
+    [
+      "select",
+      "#engine select",
+      "patchwork"
+    ],
+    [
+      "click",
+      "#export"
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "extras/Y14/engine-patchwork-graphviz.svg",
+      1207
+    ]
+  ],
+  "engineRuns": {
+    "circo": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-circo-graphviz.svg"
+    },
+    "dot": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-dot-graphviz.svg"
+    },
+    "fdp": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-fdp-graphviz.svg"
+    },
+    "nop": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-nop-graphviz.svg"
+    },
+    "nop2": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-nop2-graphviz.svg"
+    },
+    "neato": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-neato-graphviz.svg"
+    },
+    "sfdp": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-sfdp-graphviz.svg"
+    },
+    "twopi": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-twopi-graphviz.svg"
+    },
+    "osage": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [
+        "x->y",
+        "x->z",
+        "y->z"
+      ],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-osage-graphviz.svg"
+    },
+    "patchwork": {
+      "names": [
+        "x",
+        "y",
+        "z"
+      ],
+      "edges": [],
+      "message": "x\ny\nz",
+      "download": "extras/Y14/engine-patchwork-graphviz.svg"
+    }
+  },
+  "time": "2026-12-14T00:03:20.794Z",
+  "legacy": "extras/Y14/legacy-graphviz-review.json",
+  "legacyDot": true,
+  "local": {
+    "file": "extras/Y14/local-file-graphviz-review.json",
+    "selected": "east",
+    "engine": "neato",
+    "dot": true,
+    "notes": [
+      [
+        "east",
+        "Draft, \"北場\"\n先核對兩條回路"
+      ],
+      [
+        "west",
+        "West review; separate record."
+      ]
+    ]
+  },
+  "input": "digraph positions {\n  x [pos=\"0,0!\"];\n  y [pos=\"72,72!\"];\n  z [pos=\"144,0!\"];\n  x -> y; y -> z; x -> z;\n}"
+}

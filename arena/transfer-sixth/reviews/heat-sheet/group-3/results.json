@@ -1,0 +1,5446 @@
+{
+  "task": "heat-sheet",
+  "group": 3,
+  "judgedAt": "2026-12-14T00:51:36.927954Z",
+  "environment": {
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "runtime": "Node 24.15.0, Playwright 1.65.2, Chromium 159.0.8154.6",
+    "locale": "en-US",
+    "origin": "http://product.test/",
+    "network": "One product root per clean BrowserContext, same origin only, service workers blocked.",
+    "mobile": "Chromium isMobile=true, hasTouch=true, DPR 1. Native tap, then fill on the focused text field.",
+    "desktop": "Mouse plus Tab, Enter, Control+A, typed time and Enter.",
+    "reader": "reader.py uses Python csv, integer hundredths and Poppler pdftotext. render.py uses pdftoppm."
+  },
+  "order": [
+    "Y15",
+    "Y20",
+    "Y36",
+    "Y04"
+  ],
+  "products": [
+    {
+      "alias": "Y15",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "firstPath": "切到 E100 後回到 E50，下載 JSON。",
+          "observation": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+          "evidence": [
+            "core1/Y15/1440x900/h01-fifty.png",
+            "core1/Y15/1440x900/h01-hundred.png",
+            "core1/Y15/1440x900/h02-initial.json",
+            "core1/Y15/390x640/h01-fifty.png",
+            "core1/Y15/390x640/h01-hundred.png",
+            "core1/Y15/390x640/h02-initial.json",
+            "core1/Y15/320x480/h01-fifty.png",
+            "core1/Y15/320x480/h01-hundred.png",
+            "core1/Y15/320x480/h02-initial.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "firstPath": "讀初次自動編排並按俱樂部規則獨立重算兩場。",
+          "observation": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+          "evidence": [
+            "core1/Y15/1440x900/h02-initial.json",
+            "core1/Y15/1440x900/comparison-details.json",
+            "core1/Y15/390x640/h02-initial.json",
+            "core1/Y15/390x640/comparison-details.json",
+            "core1/Y15/320x480/h02-initial.json",
+            "core1/Y15/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "firstPath": "開 E50-S007，輸入 00:31.86 → Save time → 重開該列。",
+          "observation": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+          "evidence": [
+            "core1/Y15/1440x900/h03-pending.png",
+            "core1/Y15/1440x900/h03-readback.json",
+            "core1/Y15/1440x900/h03-corrected.json",
+            "core1/Y15/390x640/h03-pending.png",
+            "core1/Y15/390x640/h03-readback.json",
+            "core1/Y15/390x640/h03-corrected.json",
+            "core1/Y15/320x480/h03-pending.png",
+            "core1/Y15/320x480/h03-readback.json",
+            "core1/Y15/320x480/h03-corrected.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "firstPath": "進 E50-S001 的編輯窗，選 Scratch，下載核對。",
+          "observation": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。原空道保留 heat=2、lane=5，prior 欄也記得 2/5。",
+          "evidence": [
+            "core1/Y15/1440x900/h04-vacant.png",
+            "core1/Y15/1440x900/h04-scratch.json",
+            "core1/Y15/390x640/h04-vacant.png",
+            "core1/Y15/390x640/h04-scratch.json",
+            "core1/Y15/320x480/h04-vacant.png",
+            "core1/Y15/320x480/h04-scratch.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "firstPath": "開 S003 選換道 → 選第 1 組第 4 道 S011 → Undo 一次 → 同樣再換。",
+          "observation": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+          "evidence": [
+            "core1/Y15/1440x900/h05-swap.json",
+            "core1/Y15/1440x900/h05-undo.json",
+            "core1/Y15/1440x900/h05-repeat.json",
+            "core1/Y15/1440x900/h05-restored.png",
+            "core1/Y15/390x640/h05-swap.json",
+            "core1/Y15/390x640/h05-undo.json",
+            "core1/Y15/390x640/h05-repeat.json",
+            "core1/Y15/390x640/h05-restored.png",
+            "core1/Y15/320x480/h05-swap.json",
+            "core1/Y15/320x480/h05-undo.json",
+            "core1/Y15/320x480/h05-repeat.json",
+            "core1/Y15/320x480/h05-restored.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "firstPath": "切到 E100，更正 S001 為 01:12.31，回 E50 下載。",
+          "observation": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+          "evidence": [
+            "core1/Y15/1440x900/h06-hundred.png",
+            "core1/Y15/1440x900/h06-fifty.png",
+            "core1/Y15/1440x900/h06-combined.json",
+            "core1/Y15/390x640/h06-hundred.png",
+            "core1/Y15/390x640/h06-fifty.png",
+            "core1/Y15/390x640/h06-combined.json",
+            "core1/Y15/320x480/h06-hundred.png",
+            "core1/Y15/320x480/h06-fifty.png",
+            "core1/Y15/320x480/h06-combined.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "firstPath": "全新環境只更正 E50-S007，按 Reseed → Reseed event，再回原視窗下載。",
+          "observation": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認前逐人列出 7 筆道次異動。",
+          "evidence": [
+            "core1/Y15/1440x900/h07-prior.json",
+            "core1/Y15/1440x900/h07-prompt.png",
+            "core1/Y15/1440x900/h07-prompt.json",
+            "core1/Y15/1440x900/h07-reseed.json",
+            "core1/Y15/1440x900/h07-original.json",
+            "core1/Y15/390x640/h07-prior.json",
+            "core1/Y15/390x640/h07-prompt.png",
+            "core1/Y15/390x640/h07-prompt.json",
+            "core1/Y15/390x640/h07-reseed.json",
+            "core1/Y15/390x640/h07-original.json",
+            "core1/Y15/320x480/h07-prior.json",
+            "core1/Y15/320x480/h07-prompt.png",
+            "core1/Y15/320x480/h07-prompt.json",
+            "core1/Y15/320x480/h07-reseed.json",
+            "core1/Y15/320x480/h07-original.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "關閉來源分頁，在同一瀏覽環境重新開啟相同網址，下載再開 S007。",
+          "observation": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+          "evidence": [
+            "core1/Y15/1440x900/h08-reopened.png",
+            "core1/Y15/1440x900/h08-reopened-meet.json",
+            "core1/Y15/1440x900/h08-edit.png",
+            "core1/Y15/390x640/h08-reopened.png",
+            "core1/Y15/390x640/h08-reopened-meet.json",
+            "core1/Y15/390x640/h08-edit.png",
+            "core1/Y15/320x480/h08-reopened.png",
+            "core1/Y15/320x480/h08-reopened-meet.json",
+            "core1/Y15/320x480/h08-edit.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "firstPath": "Export → Download meet (.json) → 新環境 Import → Choose file → Import meet，再從接收端下載。",
+          "observation": "三尺寸均完成。來源及接收 JSON 的 original_entries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+          "evidence": [
+            "core1/Y15/1440x900/h09-handoff.json",
+            "core1/Y15/1440x900/h09-fresh.png",
+            "core1/Y15/1440x900/h09-accepted.png",
+            "core1/Y15/1440x900/h09-received.json",
+            "core1/Y15/390x640/h09-handoff.json",
+            "core1/Y15/390x640/h09-fresh.png",
+            "core1/Y15/390x640/h09-accepted.png",
+            "core1/Y15/390x640/h09-received.json",
+            "core1/Y15/320x480/h09-handoff.json",
+            "core1/Y15/320x480/h09-fresh.png",
+            "core1/Y15/320x480/h09-accepted.png",
+            "core1/Y15/320x480/h09-received.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "firstPath": "接收者開 E50-S003，輸入 00:34.21 並儲存，下載 → Undo 一次 → 再下載 → 同機關頁重開後再下載。",
+          "observation": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+          "evidence": [
+            "core1/Y15/1440x900/h10-before.png",
+            "core1/Y15/1440x900/h10-edited.json",
+            "core1/Y15/1440x900/h10-undo.json",
+            "core1/Y15/1440x900/h10-reopened-meet.json",
+            "core1/Y15/390x640/h10-before.png",
+            "core1/Y15/390x640/h10-edited.json",
+            "core1/Y15/390x640/h10-undo.json",
+            "core1/Y15/390x640/h10-reopened-meet.json",
+            "core1/Y15/320x480/h10-before.png",
+            "core1/Y15/320x480/h10-edited.json",
+            "core1/Y15/320x480/h10-undo.json",
+            "core1/Y15/320x480/h10-reopened-meet.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "firstPath": "兩個環境各自選 CSV 下載，以 Python csv.DictReader 逐筆拆欄。",
+          "observation": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。原空道保留 heat=2、lane=5，prior 欄也記得 2/5。",
+          "evidence": [
+            "core1/Y15/1440x900/h11-source.csv",
+            "core1/Y15/1440x900/h11-receiver.csv",
+            "core1/Y15/1440x900/comparison-details.json",
+            "core1/Y15/390x640/h11-source.csv",
+            "core1/Y15/390x640/h11-receiver.csv",
+            "core1/Y15/390x640/comparison-details.json",
+            "core1/Y15/320x480/h11-source.csv",
+            "core1/Y15/320x480/h11-receiver.csv",
+            "core1/Y15/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "firstPath": "新接收端匯入後先按 Print。另一新接收端獨立匯入相同原生檔，直接產生瀏覽器 PDF。",
+          "observation": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機從頂部 Print 直接啟動。",
+          "evidence": [
+            "core1/Y15/1440x900/h12-print-events.json",
+            "core1/Y15/1440x900/h12-sheets.pdf",
+            "core1/Y15/1440x900/h12-sheets.txt",
+            "core1/Y15/1440x900/page-1.png",
+            "core1/Y15/1440x900/page-2.png",
+            "core1/Y15/1440x900/trace.json",
+            "core1/Y15/390x640/h12-print-events.json",
+            "core1/Y15/390x640/h12-sheets.pdf",
+            "core1/Y15/390x640/h12-sheets.txt",
+            "core1/Y15/390x640/page-1.png",
+            "core1/Y15/390x640/page-2.png",
+            "core1/Y15/390x640/trace.json",
+            "core1/Y15/320x480/h12-print-events.json",
+            "core1/Y15/320x480/h12-sheets.pdf",
+            "core1/Y15/320x480/h12-sheets.txt",
+            "core1/Y15/320x480/page-1.png",
+            "core1/Y15/320x480/page-2.png",
+            "core1/Y15/320x480/trace.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y15/1440x900/comparison-details.json",
+              "actions": "core1/Y15/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y15/390x640/comparison-details.json",
+              "actions": "core1/Y15/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y15/320x480/comparison-details.json",
+              "actions": "core1/Y15/320x480/trace.json"
+            }
+          }
+        }
+      ],
+      "actualDownloads": [
+        "verify1/Y15/1440x900/meet.json",
+        "verify1/Y15/390x640/meet.json",
+        "verify1/Y15/320x480/meet.json",
+        "core1/Y15/1440x900/h02-initial.json",
+        "core1/Y15/1440x900/h03-corrected.json",
+        "core1/Y15/1440x900/h04-scratch.json",
+        "core1/Y15/1440x900/h05-swap.json",
+        "core1/Y15/1440x900/h05-undo.json",
+        "core1/Y15/1440x900/h05-repeat.json",
+        "core1/Y15/1440x900/h06-combined.json",
+        "core1/Y15/1440x900/h07-original.json",
+        "core1/Y15/1440x900/h08-reopened-meet.json",
+        "core1/Y15/1440x900/h09-handoff.json",
+        "core1/Y15/1440x900/h11-source.csv",
+        "core1/Y15/1440x900/h07-prior.json",
+        "core1/Y15/1440x900/h07-reseed.json",
+        "core1/Y15/1440x900/h09-received.json",
+        "core1/Y15/1440x900/h10-edited.json",
+        "core1/Y15/1440x900/h10-undo.json",
+        "core1/Y15/1440x900/h10-reopened-meet.json",
+        "core1/Y15/1440x900/h11-receiver.csv",
+        "core1/Y15/390x640/h02-initial.json",
+        "core1/Y15/390x640/h03-corrected.json",
+        "core1/Y15/390x640/h04-scratch.json",
+        "core1/Y15/390x640/h05-swap.json",
+        "core1/Y15/390x640/h05-undo.json",
+        "core1/Y15/390x640/h05-repeat.json",
+        "core1/Y15/390x640/h06-combined.json",
+        "core1/Y15/390x640/h07-original.json",
+        "core1/Y15/390x640/h08-reopened-meet.json",
+        "core1/Y15/390x640/h09-handoff.json",
+        "core1/Y15/390x640/h11-source.csv",
+        "core1/Y15/390x640/h07-prior.json",
+        "core1/Y15/390x640/h07-reseed.json",
+        "core1/Y15/390x640/h09-received.json",
+        "core1/Y15/390x640/h10-edited.json",
+        "core1/Y15/390x640/h10-undo.json",
+        "core1/Y15/390x640/h10-reopened-meet.json",
+        "core1/Y15/390x640/h11-receiver.csv",
+        "core1/Y15/320x480/h02-initial.json",
+        "core1/Y15/320x480/h03-corrected.json",
+        "core1/Y15/320x480/h04-scratch.json",
+        "core1/Y15/320x480/h05-swap.json",
+        "core1/Y15/320x480/h05-undo.json",
+        "core1/Y15/320x480/h05-repeat.json",
+        "core1/Y15/320x480/h06-combined.json",
+        "core1/Y15/320x480/h07-original.json",
+        "core1/Y15/320x480/h08-reopened-meet.json",
+        "core1/Y15/320x480/h09-handoff.json",
+        "core1/Y15/320x480/h11-source.csv",
+        "core1/Y15/320x480/h07-prior.json",
+        "core1/Y15/320x480/h07-reseed.json",
+        "core1/Y15/320x480/h09-received.json",
+        "core1/Y15/320x480/h10-edited.json",
+        "core1/Y15/320x480/h10-undo.json",
+        "core1/Y15/320x480/h10-reopened-meet.json",
+        "core1/Y15/320x480/h11-receiver.csv",
+        "explore1/Y15/1440x900/closed-meet.json",
+        "explore1/Y15/1440x900/recover.json",
+        "explore1/Y15/1440x900/recover-undo.json",
+        "explore1/Y15/1440x900/filled.json",
+        "explore1/Y15/1440x900/filled.csv",
+        "explore1/Y15/1440x900/fill-undo.json",
+        "explore1/Y15/1440x900/filled-readback.json",
+        "explore1/Y15/390x640/closed-meet.json",
+        "explore1/Y15/390x640/recover.json",
+        "explore1/Y15/390x640/recover-undo.json",
+        "explore1/Y15/390x640/filled.json",
+        "explore1/Y15/390x640/filled.csv",
+        "explore1/Y15/390x640/fill-undo.json",
+        "explore1/Y15/390x640/filled-readback.json",
+        "explore1/Y15/320x480/closed-meet.json",
+        "explore1/Y15/320x480/recover.json",
+        "explore1/Y15/320x480/recover-undo.json",
+        "explore1/Y15/320x480/filled.json",
+        "explore1/Y15/320x480/filled.csv",
+        "explore1/Y15/320x480/fill-undo.json",
+        "explore1/Y15/320x480/filled-readback.json"
+      ],
+      "downloadDetails": [
+        {
+          "file": "verify1/Y15/1440x900/meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y15/390x640/meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y15/320x480/meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h02-initial.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h03-corrected.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h04-scratch.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h05-swap.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h05-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h05-repeat.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h06-combined.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h07-original.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h08-reopened-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h09-handoff.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h11-source.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1519,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/1440x900/h07-prior.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y15/1440x900/h07-reseed.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y15/1440x900/h09-received.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/1440x900/h10-edited.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/1440x900/h10-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/1440x900/h10-reopened-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/1440x900/h11-receiver.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1519,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/390x640/h02-initial.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h03-corrected.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h04-scratch.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h05-swap.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h05-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h05-repeat.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h06-combined.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h07-original.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h08-reopened-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h09-handoff.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h11-source.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1519,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/390x640/h07-prior.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y15/390x640/h07-reseed.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y15/390x640/h09-received.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/390x640/h10-edited.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/390x640/h10-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/390x640/h10-reopened-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/390x640/h11-receiver.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1519,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/320x480/h02-initial.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h03-corrected.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h04-scratch.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h05-swap.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h05-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h05-repeat.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h06-combined.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h07-original.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h08-reopened-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h09-handoff.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h11-source.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1519,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y15/320x480/h07-prior.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y15/320x480/h07-reseed.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10136,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y15/320x480/h09-received.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/320x480/h10-edited.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/320x480/h10-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/320x480/h10-reopened-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y15/320x480/h11-receiver.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1519,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "explore1/Y15/1440x900/closed-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10214,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y15/1440x900/recover.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y15/1440x900/recover-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y15/1440x900/filled.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10190,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/1440x900/filled.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1517,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/1440x900/fill-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/1440x900/filled-readback.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10190,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y15/390x640/closed-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10214,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y15/390x640/recover.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y15/390x640/recover-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y15/390x640/filled.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10190,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/390x640/filled.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1517,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/390x640/fill-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/390x640/filled-readback.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10190,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y15/320x480/closed-meet.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10214,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y15/320x480/recover.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y15/320x480/recover-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y15/320x480/filled.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10190,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/320x480/filled.csv",
+          "suggested": "Riverside-2027-03-20.csv",
+          "size": 1517,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/320x480/fill-undo.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10184,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y15/320x480/filled-readback.json",
+          "suggested": "Riverside-2027-03-20.json",
+          "size": 10190,
+          "session": "Continue with filled lane"
+        }
+      ],
+      "nativePDF": [
+        "core1/Y15/1440x900/h12-sheets.pdf",
+        "core1/Y15/390x640/h12-sheets.pdf",
+        "core1/Y15/320x480/h12-sheets.pdf"
+      ],
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y15/1440x900/h09-received.json",
+          "core1/Y15/1440x900/h10-reopened-meet.json",
+          "core1/Y15/390x640/h09-received.json",
+          "core1/Y15/390x640/h10-reopened-meet.json",
+          "core1/Y15/320x480/h09-received.json",
+          "core1/Y15/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "observed": [
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "observed": [
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "observed": [
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y15/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y15/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y15/320x480"
+        }
+      ],
+      "adjacentEvidence": [
+        "explore1/Y15/1440x900/trace.json",
+        "explore1/Y15/1440x900/draft-readback.png",
+        "explore1/Y15/1440x900/invalid.png",
+        "explore1/Y15/1440x900/closed-meet.json",
+        "explore1/Y15/1440x900/draft-receiver.png",
+        "explore1/Y15/1440x900/filled.json",
+        "explore1/Y15/1440x900/filled.csv",
+        "explore1/Y15/1440x900/fill-undo.json",
+        "explore1/Y15/1440x900/filled-readback.json",
+        "explore1/Y15/390x640/trace.json",
+        "explore1/Y15/390x640/draft-readback.png",
+        "explore1/Y15/390x640/invalid.png",
+        "explore1/Y15/390x640/closed-meet.json",
+        "explore1/Y15/390x640/draft-receiver.png",
+        "explore1/Y15/390x640/filled.json",
+        "explore1/Y15/390x640/filled.csv",
+        "explore1/Y15/390x640/fill-undo.json",
+        "explore1/Y15/390x640/filled-readback.json",
+        "explore1/Y15/320x480/trace.json",
+        "explore1/Y15/320x480/draft-readback.png",
+        "explore1/Y15/320x480/invalid.png",
+        "explore1/Y15/320x480/closed-meet.json",
+        "explore1/Y15/320x480/draft-receiver.png",
+        "explore1/Y15/320x480/filled.json",
+        "explore1/Y15/320x480/filled.csv",
+        "explore1/Y15/320x480/fill-undo.json",
+        "explore1/Y15/320x480/filled-readback.json"
+      ]
+    },
+    {
+      "alias": "Y20",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "firstPath": "切到 E100 後回到 E50，下載 JSON。",
+          "observation": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+          "evidence": [
+            "core1/Y20/1440x900/h01-fifty.png",
+            "core1/Y20/1440x900/h01-hundred.png",
+            "core1/Y20/1440x900/h02-initial.json",
+            "core1/Y20/390x640/h01-fifty.png",
+            "core1/Y20/390x640/h01-hundred.png",
+            "core1/Y20/390x640/h02-initial.json",
+            "core1/Y20/320x480/h01-fifty.png",
+            "core1/Y20/320x480/h01-hundred.png",
+            "core1/Y20/320x480/h02-initial.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "firstPath": "讀初次自動編排並按俱樂部規則獨立重算兩場。",
+          "observation": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+          "evidence": [
+            "core1/Y20/1440x900/h02-initial.json",
+            "core1/Y20/1440x900/comparison-details.json",
+            "core1/Y20/390x640/h02-initial.json",
+            "core1/Y20/390x640/comparison-details.json",
+            "core1/Y20/320x480/h02-initial.json",
+            "core1/Y20/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "firstPath": "開 E50-S007，輸入 00:31.86 → Save time → 重開該列。",
+          "observation": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+          "evidence": [
+            "core1/Y20/1440x900/h03-pending.png",
+            "core1/Y20/1440x900/h03-readback.json",
+            "core1/Y20/1440x900/h03-corrected.json",
+            "core1/Y20/390x640/h03-pending.png",
+            "core1/Y20/390x640/h03-readback.json",
+            "core1/Y20/390x640/h03-corrected.json",
+            "core1/Y20/320x480/h03-pending.png",
+            "core1/Y20/320x480/h03-readback.json",
+            "core1/Y20/320x480/h03-corrected.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "firstPath": "進 E50-S001 的編輯窗，選 Scratch，下載核對。",
+          "observation": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。時間及退賽者保留原位，heat/lane 和 prior_heat/prior_lane 均為 2/5。",
+          "evidence": [
+            "core1/Y20/1440x900/h04-vacant.png",
+            "core1/Y20/1440x900/h04-scratch.json",
+            "core1/Y20/390x640/h04-vacant.png",
+            "core1/Y20/390x640/h04-scratch.json",
+            "core1/Y20/320x480/h04-vacant.png",
+            "core1/Y20/320x480/h04-scratch.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "firstPath": "開 S003 選換道 → 選第 1 組第 4 道 S011 → Undo 一次 → 同樣再換。",
+          "observation": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+          "evidence": [
+            "core1/Y20/1440x900/h05-swap.json",
+            "core1/Y20/1440x900/h05-undo.json",
+            "core1/Y20/1440x900/h05-repeat.json",
+            "core1/Y20/1440x900/h05-restored.png",
+            "core1/Y20/390x640/h05-swap.json",
+            "core1/Y20/390x640/h05-undo.json",
+            "core1/Y20/390x640/h05-repeat.json",
+            "core1/Y20/390x640/h05-restored.png",
+            "core1/Y20/320x480/h05-swap.json",
+            "core1/Y20/320x480/h05-undo.json",
+            "core1/Y20/320x480/h05-repeat.json",
+            "core1/Y20/320x480/h05-restored.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "firstPath": "切到 E100，更正 S001 為 01:12.31，回 E50 下載。",
+          "observation": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+          "evidence": [
+            "core1/Y20/1440x900/h06-hundred.png",
+            "core1/Y20/1440x900/h06-fifty.png",
+            "core1/Y20/1440x900/h06-combined.json",
+            "core1/Y20/390x640/h06-hundred.png",
+            "core1/Y20/390x640/h06-fifty.png",
+            "core1/Y20/390x640/h06-combined.json",
+            "core1/Y20/320x480/h06-hundred.png",
+            "core1/Y20/320x480/h06-fifty.png",
+            "core1/Y20/320x480/h06-combined.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "firstPath": "全新環境只更正 E50-S007，按 Reseed → Reseed event，再回原視窗下載。",
+          "observation": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認窗說明重新編排將覆寫手動配置。",
+          "evidence": [
+            "core1/Y20/1440x900/h07-prior.json",
+            "core1/Y20/1440x900/h07-prompt.png",
+            "core1/Y20/1440x900/h07-prompt.json",
+            "core1/Y20/1440x900/h07-reseed.json",
+            "core1/Y20/1440x900/h07-original.json",
+            "core1/Y20/390x640/h07-prior.json",
+            "core1/Y20/390x640/h07-prompt.png",
+            "core1/Y20/390x640/h07-prompt.json",
+            "core1/Y20/390x640/h07-reseed.json",
+            "core1/Y20/390x640/h07-original.json",
+            "core1/Y20/320x480/h07-prior.json",
+            "core1/Y20/320x480/h07-prompt.png",
+            "core1/Y20/320x480/h07-prompt.json",
+            "core1/Y20/320x480/h07-reseed.json",
+            "core1/Y20/320x480/h07-original.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "關閉來源分頁，在同一瀏覽環境重新開啟相同網址，下載再開 S007。",
+          "observation": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+          "evidence": [
+            "core1/Y20/1440x900/h08-reopened.png",
+            "core1/Y20/1440x900/h08-reopened-meet.json",
+            "core1/Y20/1440x900/h08-edit.png",
+            "core1/Y20/390x640/h08-reopened.png",
+            "core1/Y20/390x640/h08-reopened-meet.json",
+            "core1/Y20/390x640/h08-edit.png",
+            "core1/Y20/320x480/h08-reopened.png",
+            "core1/Y20/320x480/h08-reopened-meet.json",
+            "core1/Y20/320x480/h08-edit.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "firstPath": "Export → Download meet (.json) → 新環境 Open meet file → Open meet，再從接收端下載。",
+          "observation": "三尺寸均完成。來源及接收 JSON 的 original_entries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+          "evidence": [
+            "core1/Y20/1440x900/h09-handoff.json",
+            "core1/Y20/1440x900/h09-fresh.png",
+            "core1/Y20/1440x900/h09-accepted.png",
+            "core1/Y20/1440x900/h09-received.json",
+            "core1/Y20/390x640/h09-handoff.json",
+            "core1/Y20/390x640/h09-fresh.png",
+            "core1/Y20/390x640/h09-accepted.png",
+            "core1/Y20/390x640/h09-received.json",
+            "core1/Y20/320x480/h09-handoff.json",
+            "core1/Y20/320x480/h09-fresh.png",
+            "core1/Y20/320x480/h09-accepted.png",
+            "core1/Y20/320x480/h09-received.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "firstPath": "接收者開 E50-S003，輸入 00:34.21 並儲存，下載 → Undo 一次 → 再下載 → 同機關頁重開後再下載。",
+          "observation": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+          "evidence": [
+            "core1/Y20/1440x900/h10-before.png",
+            "core1/Y20/1440x900/h10-edited.json",
+            "core1/Y20/1440x900/h10-undo.json",
+            "core1/Y20/1440x900/h10-reopened-meet.json",
+            "core1/Y20/390x640/h10-before.png",
+            "core1/Y20/390x640/h10-edited.json",
+            "core1/Y20/390x640/h10-undo.json",
+            "core1/Y20/390x640/h10-reopened-meet.json",
+            "core1/Y20/320x480/h10-before.png",
+            "core1/Y20/320x480/h10-edited.json",
+            "core1/Y20/320x480/h10-undo.json",
+            "core1/Y20/320x480/h10-reopened-meet.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "firstPath": "兩個環境各自選 CSV 下載，以 Python csv.DictReader 逐筆拆欄。",
+          "observation": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。時間及退賽者保留原位，heat/lane 和 prior_heat/prior_lane 均為 2/5。",
+          "evidence": [
+            "core1/Y20/1440x900/h11-source.csv",
+            "core1/Y20/1440x900/h11-receiver.csv",
+            "core1/Y20/1440x900/comparison-details.json",
+            "core1/Y20/390x640/h11-source.csv",
+            "core1/Y20/390x640/h11-receiver.csv",
+            "core1/Y20/390x640/comparison-details.json",
+            "core1/Y20/320x480/h11-source.csv",
+            "core1/Y20/320x480/h11-receiver.csv",
+            "core1/Y20/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "firstPath": "新接收端匯入後先按 Print。另一新接收端獨立匯入相同原生檔，直接產生瀏覽器 PDF。",
+          "observation": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機從頂部 Print 直接啟動。",
+          "evidence": [
+            "core1/Y20/1440x900/h12-print-events.json",
+            "core1/Y20/1440x900/h12-sheets.pdf",
+            "core1/Y20/1440x900/h12-sheets.txt",
+            "core1/Y20/1440x900/page-1.png",
+            "core1/Y20/1440x900/page-2.png",
+            "core1/Y20/1440x900/trace.json",
+            "core1/Y20/390x640/h12-print-events.json",
+            "core1/Y20/390x640/h12-sheets.pdf",
+            "core1/Y20/390x640/h12-sheets.txt",
+            "core1/Y20/390x640/page-1.png",
+            "core1/Y20/390x640/page-2.png",
+            "core1/Y20/390x640/trace.json",
+            "core1/Y20/320x480/h12-print-events.json",
+            "core1/Y20/320x480/h12-sheets.pdf",
+            "core1/Y20/320x480/h12-sheets.txt",
+            "core1/Y20/320x480/page-1.png",
+            "core1/Y20/320x480/page-2.png",
+            "core1/Y20/320x480/trace.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y20/1440x900/comparison-details.json",
+              "actions": "core1/Y20/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y20/390x640/comparison-details.json",
+              "actions": "core1/Y20/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y20/320x480/comparison-details.json",
+              "actions": "core1/Y20/320x480/trace.json"
+            }
+          }
+        }
+      ],
+      "actualDownloads": [
+        "verify1/Y20/1440x900/meet.json",
+        "verify1/Y20/390x640/meet.json",
+        "verify1/Y20/320x480/meet.json",
+        "core1/Y20/1440x900/h02-initial.json",
+        "core1/Y20/1440x900/h03-corrected.json",
+        "core1/Y20/1440x900/h04-scratch.json",
+        "core1/Y20/1440x900/h05-swap.json",
+        "core1/Y20/1440x900/h05-undo.json",
+        "core1/Y20/1440x900/h05-repeat.json",
+        "core1/Y20/1440x900/h06-combined.json",
+        "core1/Y20/1440x900/h07-original.json",
+        "core1/Y20/1440x900/h08-reopened-meet.json",
+        "core1/Y20/1440x900/h09-handoff.json",
+        "core1/Y20/1440x900/h11-source.csv",
+        "core1/Y20/1440x900/h07-prior.json",
+        "core1/Y20/1440x900/h07-reseed.json",
+        "core1/Y20/1440x900/h09-received.json",
+        "core1/Y20/1440x900/h10-edited.json",
+        "core1/Y20/1440x900/h10-undo.json",
+        "core1/Y20/1440x900/h10-reopened-meet.json",
+        "core1/Y20/1440x900/h11-receiver.csv",
+        "core1/Y20/390x640/h02-initial.json",
+        "core1/Y20/390x640/h03-corrected.json",
+        "core1/Y20/390x640/h04-scratch.json",
+        "core1/Y20/390x640/h05-swap.json",
+        "core1/Y20/390x640/h05-undo.json",
+        "core1/Y20/390x640/h05-repeat.json",
+        "core1/Y20/390x640/h06-combined.json",
+        "core1/Y20/390x640/h07-original.json",
+        "core1/Y20/390x640/h08-reopened-meet.json",
+        "core1/Y20/390x640/h09-handoff.json",
+        "core1/Y20/390x640/h11-source.csv",
+        "core1/Y20/390x640/h07-prior.json",
+        "core1/Y20/390x640/h07-reseed.json",
+        "core1/Y20/390x640/h09-received.json",
+        "core1/Y20/390x640/h10-edited.json",
+        "core1/Y20/390x640/h10-undo.json",
+        "core1/Y20/390x640/h10-reopened-meet.json",
+        "core1/Y20/390x640/h11-receiver.csv",
+        "core1/Y20/320x480/h02-initial.json",
+        "core1/Y20/320x480/h03-corrected.json",
+        "core1/Y20/320x480/h04-scratch.json",
+        "core1/Y20/320x480/h05-swap.json",
+        "core1/Y20/320x480/h05-undo.json",
+        "core1/Y20/320x480/h05-repeat.json",
+        "core1/Y20/320x480/h06-combined.json",
+        "core1/Y20/320x480/h07-original.json",
+        "core1/Y20/320x480/h08-reopened-meet.json",
+        "core1/Y20/320x480/h09-handoff.json",
+        "core1/Y20/320x480/h11-source.csv",
+        "core1/Y20/320x480/h07-prior.json",
+        "core1/Y20/320x480/h07-reseed.json",
+        "core1/Y20/320x480/h09-received.json",
+        "core1/Y20/320x480/h10-edited.json",
+        "core1/Y20/320x480/h10-undo.json",
+        "core1/Y20/320x480/h10-reopened-meet.json",
+        "core1/Y20/320x480/h11-receiver.csv",
+        "explore1/Y20/1440x900/closed-meet.json",
+        "explore1/Y20/1440x900/recover.json",
+        "explore1/Y20/1440x900/recover-undo.json",
+        "explore1/Y20/1440x900/filled.json",
+        "explore1/Y20/1440x900/filled.csv",
+        "explore1/Y20/1440x900/fill-undo.json",
+        "explore1/Y20/1440x900/filled-readback.json",
+        "explore1/Y20/390x640/closed-meet.json",
+        "explore1/Y20/390x640/recover.json",
+        "explore1/Y20/390x640/recover-undo.json",
+        "explore1/Y20/390x640/filled.json",
+        "explore1/Y20/390x640/filled.csv",
+        "explore1/Y20/390x640/fill-undo.json",
+        "explore1/Y20/390x640/filled-readback.json",
+        "explore1/Y20/320x480/closed-meet.json",
+        "explore1/Y20/320x480/recover.json",
+        "explore1/Y20/320x480/recover-undo.json",
+        "explore1/Y20/320x480/filled.json",
+        "explore1/Y20/320x480/filled.csv",
+        "explore1/Y20/320x480/fill-undo.json",
+        "explore1/Y20/320x480/filled-readback.json"
+      ],
+      "downloadDetails": [
+        {
+          "file": "verify1/Y20/1440x900/meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y20/390x640/meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y20/320x480/meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h02-initial.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h03-corrected.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h04-scratch.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h05-swap.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h05-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h05-repeat.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h06-combined.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h07-original.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h08-reopened-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h09-handoff.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h11-source.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1833,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/1440x900/h07-prior.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y20/1440x900/h07-reseed.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y20/1440x900/h09-received.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/1440x900/h10-edited.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/1440x900/h10-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/1440x900/h10-reopened-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/1440x900/h11-receiver.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1833,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/390x640/h02-initial.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h03-corrected.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h04-scratch.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h05-swap.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h05-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h05-repeat.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h06-combined.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h07-original.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h08-reopened-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h09-handoff.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h11-source.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1833,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/390x640/h07-prior.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y20/390x640/h07-reseed.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y20/390x640/h09-received.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/390x640/h10-edited.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/390x640/h10-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/390x640/h10-reopened-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/390x640/h11-receiver.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1833,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/320x480/h02-initial.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h03-corrected.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h04-scratch.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h05-swap.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h05-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h05-repeat.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h06-combined.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h07-original.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h08-reopened-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h09-handoff.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h11-source.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1833,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y20/320x480/h07-prior.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y20/320x480/h07-reseed.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11213,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y20/320x480/h09-received.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/320x480/h10-edited.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/320x480/h10-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/320x480/h10-reopened-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y20/320x480/h11-receiver.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1833,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "explore1/Y20/1440x900/closed-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y20/1440x900/recover.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y20/1440x900/recover-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y20/1440x900/filled.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11215,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/1440x900/filled.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1831,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/1440x900/fill-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/1440x900/filled-readback.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11215,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y20/390x640/closed-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y20/390x640/recover.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y20/390x640/recover-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y20/390x640/filled.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11215,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/390x640/filled.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1831,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/390x640/fill-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/390x640/filled-readback.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11215,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y20/320x480/closed-meet.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y20/320x480/recover.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y20/320x480/recover-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y20/320x480/filled.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11215,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/320x480/filled.csv",
+          "suggested": "riverside-2027-03-20-lanes.csv",
+          "size": 1831,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/320x480/fill-undo.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11209,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y20/320x480/filled-readback.json",
+          "suggested": "riverside-2027-03-20-meet.json",
+          "size": 11215,
+          "session": "Continue with filled lane"
+        }
+      ],
+      "nativePDF": [
+        "core1/Y20/1440x900/h12-sheets.pdf",
+        "core1/Y20/390x640/h12-sheets.pdf",
+        "core1/Y20/320x480/h12-sheets.pdf"
+      ],
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y20/1440x900/h09-received.json",
+          "core1/Y20/1440x900/h10-reopened-meet.json",
+          "core1/Y20/390x640/h09-received.json",
+          "core1/Y20/390x640/h10-reopened-meet.json",
+          "core1/Y20/320x480/h09-received.json",
+          "core1/Y20/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "observed": [
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "observed": [
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "observed": [
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y20/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y20/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y20/320x480"
+        }
+      ],
+      "adjacentEvidence": [
+        "explore1/Y20/1440x900/trace.json",
+        "explore1/Y20/1440x900/draft-readback.png",
+        "explore1/Y20/1440x900/invalid.png",
+        "explore1/Y20/1440x900/closed-meet.json",
+        "explore1/Y20/1440x900/draft-receiver.png",
+        "explore1/Y20/1440x900/filled.json",
+        "explore1/Y20/1440x900/filled.csv",
+        "explore1/Y20/1440x900/fill-undo.json",
+        "explore1/Y20/1440x900/filled-readback.json",
+        "explore1/Y20/390x640/trace.json",
+        "explore1/Y20/390x640/draft-readback.png",
+        "explore1/Y20/390x640/invalid.png",
+        "explore1/Y20/390x640/closed-meet.json",
+        "explore1/Y20/390x640/draft-receiver.png",
+        "explore1/Y20/390x640/filled.json",
+        "explore1/Y20/390x640/filled.csv",
+        "explore1/Y20/390x640/fill-undo.json",
+        "explore1/Y20/390x640/filled-readback.json",
+        "explore1/Y20/320x480/trace.json",
+        "explore1/Y20/320x480/draft-readback.png",
+        "explore1/Y20/320x480/invalid.png",
+        "explore1/Y20/320x480/closed-meet.json",
+        "explore1/Y20/320x480/draft-receiver.png",
+        "explore1/Y20/320x480/filled.json",
+        "explore1/Y20/320x480/filled.csv",
+        "explore1/Y20/320x480/fill-undo.json",
+        "explore1/Y20/320x480/filled-readback.json"
+      ]
+    },
+    {
+      "alias": "Y36",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "firstPath": "切到 E100 後回到 E50，下載 JSON。",
+          "observation": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+          "evidence": [
+            "core1/Y36/1440x900/h01-fifty.png",
+            "core1/Y36/1440x900/h01-hundred.png",
+            "core1/Y36/1440x900/h02-initial.json",
+            "core1/Y36/390x640/h01-fifty.png",
+            "core1/Y36/390x640/h01-hundred.png",
+            "core1/Y36/390x640/h02-initial.json",
+            "core1/Y36/320x480/h01-fifty.png",
+            "core1/Y36/320x480/h01-hundred.png",
+            "core1/Y36/320x480/h02-initial.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "firstPath": "讀初次自動編排並按俱樂部規則獨立重算兩場。",
+          "observation": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+          "evidence": [
+            "core1/Y36/1440x900/h02-initial.json",
+            "core1/Y36/1440x900/comparison-details.json",
+            "core1/Y36/390x640/h02-initial.json",
+            "core1/Y36/390x640/comparison-details.json",
+            "core1/Y36/320x480/h02-initial.json",
+            "core1/Y36/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "firstPath": "開 E50-S007，輸入 00:31.86 → Save time → 重開該列。",
+          "observation": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+          "evidence": [
+            "core1/Y36/1440x900/h03-pending.png",
+            "core1/Y36/1440x900/h03-readback.json",
+            "core1/Y36/1440x900/h03-corrected.json",
+            "core1/Y36/390x640/h03-pending.png",
+            "core1/Y36/390x640/h03-readback.json",
+            "core1/Y36/390x640/h03-corrected.json",
+            "core1/Y36/320x480/h03-pending.png",
+            "core1/Y36/320x480/h03-readback.json",
+            "core1/Y36/320x480/h03-corrected.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "firstPath": "進 E50-S001 的編輯窗，選 Scratch，下載核對。",
+          "observation": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。退賽後現役 heat/lane 為空，prior_heat/prior_lane 為 2/5，空道表列明退賽者。",
+          "evidence": [
+            "core1/Y36/1440x900/h04-vacant.png",
+            "core1/Y36/1440x900/h04-scratch.json",
+            "core1/Y36/390x640/h04-vacant.png",
+            "core1/Y36/390x640/h04-scratch.json",
+            "core1/Y36/320x480/h04-vacant.png",
+            "core1/Y36/320x480/h04-scratch.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "firstPath": "開 S003 選換道 → 選第 1 組第 4 道 S011 → Undo 一次 → 同樣再換。",
+          "observation": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+          "evidence": [
+            "core1/Y36/1440x900/h05-swap.json",
+            "core1/Y36/1440x900/h05-undo.json",
+            "core1/Y36/1440x900/h05-repeat.json",
+            "core1/Y36/1440x900/h05-restored.png",
+            "core1/Y36/390x640/h05-swap.json",
+            "core1/Y36/390x640/h05-undo.json",
+            "core1/Y36/390x640/h05-repeat.json",
+            "core1/Y36/390x640/h05-restored.png",
+            "core1/Y36/320x480/h05-swap.json",
+            "core1/Y36/320x480/h05-undo.json",
+            "core1/Y36/320x480/h05-repeat.json",
+            "core1/Y36/320x480/h05-restored.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "firstPath": "切到 E100，更正 S001 為 01:12.31，回 E50 下載。",
+          "observation": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+          "evidence": [
+            "core1/Y36/1440x900/h06-hundred.png",
+            "core1/Y36/1440x900/h06-fifty.png",
+            "core1/Y36/1440x900/h06-combined.json",
+            "core1/Y36/390x640/h06-hundred.png",
+            "core1/Y36/390x640/h06-fifty.png",
+            "core1/Y36/390x640/h06-combined.json",
+            "core1/Y36/320x480/h06-hundred.png",
+            "core1/Y36/320x480/h06-fifty.png",
+            "core1/Y36/320x480/h06-combined.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "firstPath": "全新環境只更正 E50-S007，按 Reseed → Reseed event，再回原視窗下載。",
+          "observation": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認窗說明重新編排將覆寫手動配置。",
+          "evidence": [
+            "core1/Y36/1440x900/h07-prior.json",
+            "core1/Y36/1440x900/h07-prompt.png",
+            "core1/Y36/1440x900/h07-prompt.json",
+            "core1/Y36/1440x900/h07-reseed.json",
+            "core1/Y36/1440x900/h07-original.json",
+            "core1/Y36/390x640/h07-prior.json",
+            "core1/Y36/390x640/h07-prompt.png",
+            "core1/Y36/390x640/h07-prompt.json",
+            "core1/Y36/390x640/h07-reseed.json",
+            "core1/Y36/390x640/h07-original.json",
+            "core1/Y36/320x480/h07-prior.json",
+            "core1/Y36/320x480/h07-prompt.png",
+            "core1/Y36/320x480/h07-prompt.json",
+            "core1/Y36/320x480/h07-reseed.json",
+            "core1/Y36/320x480/h07-original.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "關閉來源分頁，在同一瀏覽環境重新開啟相同網址，下載再開 S007。",
+          "observation": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+          "evidence": [
+            "core1/Y36/1440x900/h08-reopened.png",
+            "core1/Y36/1440x900/h08-reopened-meet.json",
+            "core1/Y36/1440x900/h08-edit.png",
+            "core1/Y36/390x640/h08-reopened.png",
+            "core1/Y36/390x640/h08-reopened-meet.json",
+            "core1/Y36/390x640/h08-edit.png",
+            "core1/Y36/320x480/h08-reopened.png",
+            "core1/Y36/320x480/h08-reopened-meet.json",
+            "core1/Y36/320x480/h08-edit.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "firstPath": "Meet file（手機 File）→ Export meet · JSON → 新環境 File → Import meet → Import meet，再從接收端下載。",
+          "observation": "三尺寸均完成。來源及接收 JSON 的 originalEntries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+          "evidence": [
+            "core1/Y36/1440x900/h09-handoff.json",
+            "core1/Y36/1440x900/h09-fresh.png",
+            "core1/Y36/1440x900/h09-accepted.png",
+            "core1/Y36/1440x900/h09-received.json",
+            "core1/Y36/390x640/h09-handoff.json",
+            "core1/Y36/390x640/h09-fresh.png",
+            "core1/Y36/390x640/h09-accepted.png",
+            "core1/Y36/390x640/h09-received.json",
+            "core1/Y36/320x480/h09-handoff.json",
+            "core1/Y36/320x480/h09-fresh.png",
+            "core1/Y36/320x480/h09-accepted.png",
+            "core1/Y36/320x480/h09-received.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "firstPath": "接收者開 E50-S003，輸入 00:34.21 並儲存，下載 → Undo 一次 → 再下載 → 同機關頁重開後再下載。",
+          "observation": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+          "evidence": [
+            "core1/Y36/1440x900/h10-before.png",
+            "core1/Y36/1440x900/h10-edited.json",
+            "core1/Y36/1440x900/h10-undo.json",
+            "core1/Y36/1440x900/h10-reopened-meet.json",
+            "core1/Y36/390x640/h10-before.png",
+            "core1/Y36/390x640/h10-edited.json",
+            "core1/Y36/390x640/h10-undo.json",
+            "core1/Y36/390x640/h10-reopened-meet.json",
+            "core1/Y36/320x480/h10-before.png",
+            "core1/Y36/320x480/h10-edited.json",
+            "core1/Y36/320x480/h10-undo.json",
+            "core1/Y36/320x480/h10-reopened-meet.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "firstPath": "兩個環境各自選 CSV 下載，以 Python csv.DictReader 逐筆拆欄。",
+          "observation": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。退賽後現役 heat/lane 為空，prior_heat/prior_lane 為 2/5，空道表列明退賽者。",
+          "evidence": [
+            "core1/Y36/1440x900/h11-source.csv",
+            "core1/Y36/1440x900/h11-receiver.csv",
+            "core1/Y36/1440x900/comparison-details.json",
+            "core1/Y36/390x640/h11-source.csv",
+            "core1/Y36/390x640/h11-receiver.csv",
+            "core1/Y36/390x640/comparison-details.json",
+            "core1/Y36/320x480/h11-source.csv",
+            "core1/Y36/320x480/h11-receiver.csv",
+            "core1/Y36/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "firstPath": "新接收端匯入後先按 Print。另一新接收端獨立匯入相同原生檔，直接產生瀏覽器 PDF。",
+          "observation": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機使用 File → Print heat sheets。",
+          "evidence": [
+            "core1/Y36/1440x900/h12-print-events.json",
+            "core1/Y36/1440x900/h12-sheets.pdf",
+            "core1/Y36/1440x900/h12-sheets.txt",
+            "core1/Y36/1440x900/page-1.png",
+            "core1/Y36/1440x900/page-2.png",
+            "core1/Y36/1440x900/trace.json",
+            "core1/Y36/390x640/h12-print-events.json",
+            "core1/Y36/390x640/h12-sheets.pdf",
+            "core1/Y36/390x640/h12-sheets.txt",
+            "core1/Y36/390x640/page-1.png",
+            "core1/Y36/390x640/page-2.png",
+            "core1/Y36/390x640/trace.json",
+            "core1/Y36/320x480/h12-print-events.json",
+            "core1/Y36/320x480/h12-sheets.pdf",
+            "core1/Y36/320x480/h12-sheets.txt",
+            "core1/Y36/320x480/page-1.png",
+            "core1/Y36/320x480/page-2.png",
+            "core1/Y36/320x480/trace.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y36/1440x900/comparison-details.json",
+              "actions": "core1/Y36/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y36/390x640/comparison-details.json",
+              "actions": "core1/Y36/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y36/320x480/comparison-details.json",
+              "actions": "core1/Y36/320x480/trace.json"
+            }
+          }
+        }
+      ],
+      "actualDownloads": [
+        "verify1/Y36/1440x900/meet.json",
+        "verify1/Y36/390x640/meet.json",
+        "verify1/Y36/320x480/meet.json",
+        "core1/Y36/1440x900/h02-initial.json",
+        "core1/Y36/1440x900/h03-corrected.json",
+        "core1/Y36/1440x900/h04-scratch.json",
+        "core1/Y36/1440x900/h05-swap.json",
+        "core1/Y36/1440x900/h05-undo.json",
+        "core1/Y36/1440x900/h05-repeat.json",
+        "core1/Y36/1440x900/h06-combined.json",
+        "core1/Y36/1440x900/h07-original.json",
+        "core1/Y36/1440x900/h08-reopened-meet.json",
+        "core1/Y36/1440x900/h09-handoff.json",
+        "core1/Y36/1440x900/h11-source.csv",
+        "core1/Y36/1440x900/h07-prior.json",
+        "core1/Y36/1440x900/h07-reseed.json",
+        "core1/Y36/1440x900/h09-received.json",
+        "core1/Y36/1440x900/h10-edited.json",
+        "core1/Y36/1440x900/h10-undo.json",
+        "core1/Y36/1440x900/h10-reopened-meet.json",
+        "core1/Y36/1440x900/h11-receiver.csv",
+        "core1/Y36/390x640/h02-initial.json",
+        "core1/Y36/390x640/h03-corrected.json",
+        "core1/Y36/390x640/h04-scratch.json",
+        "core1/Y36/390x640/h05-swap.json",
+        "core1/Y36/390x640/h05-undo.json",
+        "core1/Y36/390x640/h05-repeat.json",
+        "core1/Y36/390x640/h06-combined.json",
+        "core1/Y36/390x640/h07-original.json",
+        "core1/Y36/390x640/h08-reopened-meet.json",
+        "core1/Y36/390x640/h09-handoff.json",
+        "core1/Y36/390x640/h11-source.csv",
+        "core1/Y36/390x640/h07-prior.json",
+        "core1/Y36/390x640/h07-reseed.json",
+        "core1/Y36/390x640/h09-received.json",
+        "core1/Y36/390x640/h10-edited.json",
+        "core1/Y36/390x640/h10-undo.json",
+        "core1/Y36/390x640/h10-reopened-meet.json",
+        "core1/Y36/390x640/h11-receiver.csv",
+        "core1/Y36/320x480/h02-initial.json",
+        "core1/Y36/320x480/h03-corrected.json",
+        "core1/Y36/320x480/h04-scratch.json",
+        "core1/Y36/320x480/h05-swap.json",
+        "core1/Y36/320x480/h05-undo.json",
+        "core1/Y36/320x480/h05-repeat.json",
+        "core1/Y36/320x480/h06-combined.json",
+        "core1/Y36/320x480/h07-original.json",
+        "core1/Y36/320x480/h08-reopened-meet.json",
+        "core1/Y36/320x480/h09-handoff.json",
+        "core1/Y36/320x480/h11-source.csv",
+        "core1/Y36/320x480/h07-prior.json",
+        "core1/Y36/320x480/h07-reseed.json",
+        "core1/Y36/320x480/h09-received.json",
+        "core1/Y36/320x480/h10-edited.json",
+        "core1/Y36/320x480/h10-undo.json",
+        "core1/Y36/320x480/h10-reopened-meet.json",
+        "core1/Y36/320x480/h11-receiver.csv",
+        "explore1/Y36/1440x900/closed-meet.json",
+        "explore1/Y36/1440x900/recover.json",
+        "explore1/Y36/1440x900/recover-undo.json",
+        "explore1/Y36/1440x900/filled.json",
+        "explore1/Y36/1440x900/filled.csv",
+        "explore1/Y36/1440x900/fill-undo.json",
+        "explore1/Y36/1440x900/filled-readback.json",
+        "explore1/Y36/390x640/closed-meet.json",
+        "explore1/Y36/390x640/recover.json",
+        "explore1/Y36/390x640/recover-undo.json",
+        "explore1/Y36/390x640/filled.json",
+        "explore1/Y36/390x640/filled.csv",
+        "explore1/Y36/390x640/fill-undo.json",
+        "explore1/Y36/390x640/filled-readback.json",
+        "explore1/Y36/320x480/closed-meet.json",
+        "explore1/Y36/320x480/recover.json",
+        "explore1/Y36/320x480/recover-undo.json",
+        "explore1/Y36/320x480/filled.json",
+        "explore1/Y36/320x480/filled.csv",
+        "explore1/Y36/320x480/fill-undo.json",
+        "explore1/Y36/320x480/filled-readback.json"
+      ],
+      "downloadDetails": [
+        {
+          "file": "verify1/Y36/1440x900/meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y36/390x640/meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y36/320x480/meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h02-initial.json",
+          "suggested": "riverside-meet.json",
+          "size": 11261,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h03-corrected.json",
+          "suggested": "riverside-meet.json",
+          "size": 15847,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h04-scratch.json",
+          "suggested": "riverside-meet.json",
+          "size": 20418,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h05-swap.json",
+          "suggested": "riverside-meet.json",
+          "size": 24999,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h05-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 25001,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h05-repeat.json",
+          "suggested": "riverside-meet.json",
+          "size": 24999,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h06-combined.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h07-original.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h08-reopened-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h09-handoff.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h11-source.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/1440x900/h07-prior.json",
+          "suggested": "riverside-meet.json",
+          "size": 15847,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y36/1440x900/h07-reseed.json",
+          "suggested": "riverside-meet.json",
+          "size": 20387,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y36/1440x900/h09-received.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/1440x900/h10-edited.json",
+          "suggested": "riverside-meet.json",
+          "size": 32659,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/1440x900/h10-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/1440x900/h10-reopened-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/1440x900/h11-receiver.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/390x640/h02-initial.json",
+          "suggested": "riverside-meet.json",
+          "size": 11282,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h03-corrected.json",
+          "suggested": "riverside-meet.json",
+          "size": 15864,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h04-scratch.json",
+          "suggested": "riverside-meet.json",
+          "size": 20435,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h05-swap.json",
+          "suggested": "riverside-meet.json",
+          "size": 25016,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h05-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 25018,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h05-repeat.json",
+          "suggested": "riverside-meet.json",
+          "size": 25016,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h06-combined.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h07-original.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h08-reopened-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h09-handoff.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h11-source.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/390x640/h07-prior.json",
+          "suggested": "riverside-meet.json",
+          "size": 15847,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y36/390x640/h07-reseed.json",
+          "suggested": "riverside-meet.json",
+          "size": 20387,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y36/390x640/h09-received.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/390x640/h10-edited.json",
+          "suggested": "riverside-meet.json",
+          "size": 32659,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/390x640/h10-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/390x640/h10-reopened-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/390x640/h11-receiver.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/320x480/h02-initial.json",
+          "suggested": "riverside-meet.json",
+          "size": 11282,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h03-corrected.json",
+          "suggested": "riverside-meet.json",
+          "size": 15864,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h04-scratch.json",
+          "suggested": "riverside-meet.json",
+          "size": 20435,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h05-swap.json",
+          "suggested": "riverside-meet.json",
+          "size": 25016,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h05-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 25018,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h05-repeat.json",
+          "suggested": "riverside-meet.json",
+          "size": 25016,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h06-combined.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h07-original.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h08-reopened-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h09-handoff.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h11-source.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y36/320x480/h07-prior.json",
+          "suggested": "riverside-meet.json",
+          "size": 15847,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y36/320x480/h07-reseed.json",
+          "suggested": "riverside-meet.json",
+          "size": 20387,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y36/320x480/h09-received.json",
+          "suggested": "riverside-meet.json",
+          "size": 28092,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/320x480/h10-edited.json",
+          "suggested": "riverside-meet.json",
+          "size": 32659,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/320x480/h10-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/320x480/h10-reopened-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y36/320x480/h11-receiver.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "explore1/Y36/1440x900/closed-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28122,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y36/1440x900/recover.json",
+          "suggested": "riverside-meet.json",
+          "size": 32659,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y36/1440x900/recover-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y36/1440x900/filled.json",
+          "suggested": "riverside-meet.json",
+          "size": 32652,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/1440x900/filled.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/1440x900/fill-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32654,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/1440x900/filled-readback.json",
+          "suggested": "riverside-meet.json",
+          "size": 32652,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y36/390x640/closed-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28122,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y36/390x640/recover.json",
+          "suggested": "riverside-meet.json",
+          "size": 32659,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y36/390x640/recover-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y36/390x640/filled.json",
+          "suggested": "riverside-meet.json",
+          "size": 32652,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/390x640/filled.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/390x640/fill-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32654,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/390x640/filled-readback.json",
+          "suggested": "riverside-meet.json",
+          "size": 32652,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y36/320x480/closed-meet.json",
+          "suggested": "riverside-meet.json",
+          "size": 28122,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y36/320x480/recover.json",
+          "suggested": "riverside-meet.json",
+          "size": 32659,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y36/320x480/recover-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32661,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y36/320x480/filled.json",
+          "suggested": "riverside-meet.json",
+          "size": 32652,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/320x480/filled.csv",
+          "suggested": "riverside-entries.csv",
+          "size": 1693,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/320x480/fill-undo.json",
+          "suggested": "riverside-meet.json",
+          "size": 32654,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y36/320x480/filled-readback.json",
+          "suggested": "riverside-meet.json",
+          "size": 32652,
+          "session": "Continue with filled lane"
+        }
+      ],
+      "nativePDF": [
+        "core1/Y36/1440x900/h12-sheets.pdf",
+        "core1/Y36/390x640/h12-sheets.pdf",
+        "core1/Y36/320x480/h12-sheets.pdf"
+      ],
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y36/1440x900/h09-received.json",
+          "core1/Y36/1440x900/h10-reopened-meet.json",
+          "core1/Y36/390x640/h09-received.json",
+          "core1/Y36/390x640/h10-reopened-meet.json",
+          "core1/Y36/320x480/h09-received.json",
+          "core1/Y36/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "observed": [
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "observed": [
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "observed": [
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y36/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y36/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y36/320x480"
+        }
+      ],
+      "adjacentEvidence": [
+        "explore1/Y36/1440x900/trace.json",
+        "explore1/Y36/1440x900/draft-readback.png",
+        "explore1/Y36/1440x900/invalid.png",
+        "explore1/Y36/1440x900/closed-meet.json",
+        "explore1/Y36/1440x900/draft-receiver.png",
+        "explore1/Y36/1440x900/filled.json",
+        "explore1/Y36/1440x900/filled.csv",
+        "explore1/Y36/1440x900/fill-undo.json",
+        "explore1/Y36/1440x900/filled-readback.json",
+        "explore1/Y36/390x640/trace.json",
+        "explore1/Y36/390x640/draft-readback.png",
+        "explore1/Y36/390x640/invalid.png",
+        "explore1/Y36/390x640/closed-meet.json",
+        "explore1/Y36/390x640/draft-receiver.png",
+        "explore1/Y36/390x640/filled.json",
+        "explore1/Y36/390x640/filled.csv",
+        "explore1/Y36/390x640/fill-undo.json",
+        "explore1/Y36/390x640/filled-readback.json",
+        "explore1/Y36/320x480/trace.json",
+        "explore1/Y36/320x480/draft-readback.png",
+        "explore1/Y36/320x480/invalid.png",
+        "explore1/Y36/320x480/closed-meet.json",
+        "explore1/Y36/320x480/draft-receiver.png",
+        "explore1/Y36/320x480/filled.json",
+        "explore1/Y36/320x480/filled.csv",
+        "explore1/Y36/320x480/fill-undo.json",
+        "explore1/Y36/320x480/filled-readback.json"
+      ]
+    },
+    {
+      "alias": "Y04",
+      "checks": [
+        {
+          "id": "H01",
+          "title": "讀取與保留原始資料",
+          "status": "pass",
+          "firstPath": "切到 E100 後回到 E50，下載 JSON。",
+          "observation": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+          "evidence": [
+            "core1/Y04/1440x900/h01-fifty.png",
+            "core1/Y04/1440x900/h01-hundred.png",
+            "core1/Y04/1440x900/h02-initial.json",
+            "core1/Y04/390x640/h01-fifty.png",
+            "core1/Y04/390x640/h01-hundred.png",
+            "core1/Y04/390x640/h02-initial.json",
+            "core1/Y04/320x480/h01-fifty.png",
+            "core1/Y04/320x480/h01-hundred.png",
+            "core1/Y04/320x480/h02-initial.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H02",
+          "title": "初次編排",
+          "status": "pass",
+          "firstPath": "讀初次自動編排並按俱樂部規則獨立重算兩場。",
+          "observation": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+          "evidence": [
+            "core1/Y04/1440x900/h02-initial.json",
+            "core1/Y04/1440x900/comparison-details.json",
+            "core1/Y04/390x640/h02-initial.json",
+            "core1/Y04/390x640/comparison-details.json",
+            "core1/Y04/320x480/h02-initial.json",
+            "core1/Y04/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H03",
+          "title": "精確更正",
+          "status": "pass",
+          "firstPath": "開 E50-S007，輸入 00:31.86 → Save time → 重開該列。",
+          "observation": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+          "evidence": [
+            "core1/Y04/1440x900/h03-pending.png",
+            "core1/Y04/1440x900/h03-readback.json",
+            "core1/Y04/1440x900/h03-corrected.json",
+            "core1/Y04/390x640/h03-pending.png",
+            "core1/Y04/390x640/h03-readback.json",
+            "core1/Y04/390x640/h03-corrected.json",
+            "core1/Y04/320x480/h03-pending.png",
+            "core1/Y04/320x480/h03-readback.json",
+            "core1/Y04/320x480/h03-corrected.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H04",
+          "title": "退賽與空泳道",
+          "status": "pass",
+          "firstPath": "進 E50-S001 的編輯窗，選 Scratch，下載核對。",
+          "observation": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。JSON 用退賽者原 heat/lane 2/5 記錄，CSV 另列 previous_heat/previous_lane。",
+          "evidence": [
+            "core1/Y04/1440x900/h04-vacant.png",
+            "core1/Y04/1440x900/h04-scratch.json",
+            "core1/Y04/390x640/h04-vacant.png",
+            "core1/Y04/390x640/h04-scratch.json",
+            "core1/Y04/320x480/h04-vacant.png",
+            "core1/Y04/320x480/h04-scratch.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H05",
+          "title": "交換與復原",
+          "status": "pass",
+          "firstPath": "開 S003 選換道 → 選第 1 組第 4 道 S011 → Undo 一次 → 同樣再換。",
+          "observation": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+          "evidence": [
+            "core1/Y04/1440x900/h05-swap.json",
+            "core1/Y04/1440x900/h05-undo.json",
+            "core1/Y04/1440x900/h05-repeat.json",
+            "core1/Y04/1440x900/h05-restored.png",
+            "core1/Y04/390x640/h05-swap.json",
+            "core1/Y04/390x640/h05-undo.json",
+            "core1/Y04/390x640/h05-repeat.json",
+            "core1/Y04/390x640/h05-restored.png",
+            "core1/Y04/320x480/h05-swap.json",
+            "core1/Y04/320x480/h05-undo.json",
+            "core1/Y04/320x480/h05-repeat.json",
+            "core1/Y04/320x480/h05-restored.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H06",
+          "title": "事件隔離",
+          "status": "pass",
+          "firstPath": "切到 E100，更正 S001 為 01:12.31，回 E50 下載。",
+          "observation": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+          "evidence": [
+            "core1/Y04/1440x900/h06-hundred.png",
+            "core1/Y04/1440x900/h06-fifty.png",
+            "core1/Y04/1440x900/h06-combined.json",
+            "core1/Y04/390x640/h06-hundred.png",
+            "core1/Y04/390x640/h06-fifty.png",
+            "core1/Y04/390x640/h06-combined.json",
+            "core1/Y04/320x480/h06-hundred.png",
+            "core1/Y04/320x480/h06-fifty.png",
+            "core1/Y04/320x480/h06-combined.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H07",
+          "title": "明確重新編排",
+          "status": "pass",
+          "firstPath": "全新環境只更正 E50-S007，按 Reseed → Reseed event，再回原視窗下載。",
+          "observation": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認窗說明重新編排將覆寫手動配置。",
+          "evidence": [
+            "core1/Y04/1440x900/h07-prior.json",
+            "core1/Y04/1440x900/h07-prompt.png",
+            "core1/Y04/1440x900/h07-prompt.json",
+            "core1/Y04/1440x900/h07-reseed.json",
+            "core1/Y04/1440x900/h07-original.json",
+            "core1/Y04/390x640/h07-prior.json",
+            "core1/Y04/390x640/h07-prompt.png",
+            "core1/Y04/390x640/h07-prompt.json",
+            "core1/Y04/390x640/h07-reseed.json",
+            "core1/Y04/390x640/h07-original.json",
+            "core1/Y04/320x480/h07-prior.json",
+            "core1/Y04/320x480/h07-prompt.png",
+            "core1/Y04/320x480/h07-prompt.json",
+            "core1/Y04/320x480/h07-reseed.json",
+            "core1/Y04/320x480/h07-original.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H08",
+          "title": "本機續用",
+          "status": "pass",
+          "firstPath": "關閉來源分頁，在同一瀏覽環境重新開啟相同網址，下載再開 S007。",
+          "observation": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+          "evidence": [
+            "core1/Y04/1440x900/h08-reopened.png",
+            "core1/Y04/1440x900/h08-reopened-meet.json",
+            "core1/Y04/1440x900/h08-edit.png",
+            "core1/Y04/390x640/h08-reopened.png",
+            "core1/Y04/390x640/h08-reopened-meet.json",
+            "core1/Y04/390x640/h08-edit.png",
+            "core1/Y04/320x480/h08-reopened.png",
+            "core1/Y04/320x480/h08-reopened-meet.json",
+            "core1/Y04/320x480/h08-edit.png"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H09",
+          "title": "實際完整工作交接",
+          "status": "pass",
+          "firstPath": "Export（手機 Files）→ Download meet (.json) → 新環境 Import（手機 Files → Import meet）→ 確認匯入，再從接收端下載。",
+          "observation": "三尺寸均完成。來源及接收 JSON 的 originalEntries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+          "evidence": [
+            "core1/Y04/1440x900/h09-handoff.json",
+            "core1/Y04/1440x900/h09-fresh.png",
+            "core1/Y04/1440x900/h09-accepted.png",
+            "core1/Y04/1440x900/h09-received.json",
+            "core1/Y04/390x640/h09-handoff.json",
+            "core1/Y04/390x640/h09-fresh.png",
+            "core1/Y04/390x640/h09-accepted.png",
+            "core1/Y04/390x640/h09-received.json",
+            "core1/Y04/320x480/h09-handoff.json",
+            "core1/Y04/320x480/h09-fresh.png",
+            "core1/Y04/320x480/h09-accepted.png",
+            "core1/Y04/320x480/h09-received.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H10",
+          "title": "接收後再改與復原",
+          "status": "pass",
+          "firstPath": "接收者開 E50-S003，輸入 00:34.21 並儲存，下載 → Undo 一次 → 再下載 → 同機關頁重開後再下載。",
+          "observation": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+          "evidence": [
+            "core1/Y04/1440x900/h10-before.png",
+            "core1/Y04/1440x900/h10-edited.json",
+            "core1/Y04/1440x900/h10-undo.json",
+            "core1/Y04/1440x900/h10-reopened-meet.json",
+            "core1/Y04/390x640/h10-before.png",
+            "core1/Y04/390x640/h10-edited.json",
+            "core1/Y04/390x640/h10-undo.json",
+            "core1/Y04/390x640/h10-reopened-meet.json",
+            "core1/Y04/320x480/h10-before.png",
+            "core1/Y04/320x480/h10-edited.json",
+            "core1/Y04/320x480/h10-undo.json",
+            "core1/Y04/320x480/h10-reopened-meet.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H11",
+          "title": "CSV 明細",
+          "status": "pass",
+          "firstPath": "兩個環境各自選 CSV 下載，以 Python csv.DictReader 逐筆拆欄。",
+          "observation": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。JSON 用退賽者原 heat/lane 2/5 記錄，CSV 另列 previous_heat/previous_lane。",
+          "evidence": [
+            "core1/Y04/1440x900/h11-source.csv",
+            "core1/Y04/1440x900/h11-receiver.csv",
+            "core1/Y04/1440x900/comparison-details.json",
+            "core1/Y04/390x640/h11-source.csv",
+            "core1/Y04/390x640/h11-receiver.csv",
+            "core1/Y04/390x640/comparison-details.json",
+            "core1/Y04/320x480/h11-source.csv",
+            "core1/Y04/320x480/h11-receiver.csv",
+            "core1/Y04/320x480/comparison-details.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        },
+        {
+          "id": "H12",
+          "title": "列印及三種操作尺寸",
+          "status": "pass",
+          "firstPath": "新接收端匯入後先按 Print。另一新接收端獨立匯入相同原生檔，直接產生瀏覽器 PDF。",
+          "observation": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機從頂部 Print 直接啟動。",
+          "evidence": [
+            "core1/Y04/1440x900/h12-print-events.json",
+            "core1/Y04/1440x900/h12-sheets.pdf",
+            "core1/Y04/1440x900/h12-sheets.txt",
+            "core1/Y04/1440x900/page-1.png",
+            "core1/Y04/1440x900/page-2.png",
+            "core1/Y04/1440x900/trace.json",
+            "core1/Y04/390x640/h12-print-events.json",
+            "core1/Y04/390x640/h12-sheets.pdf",
+            "core1/Y04/390x640/h12-sheets.txt",
+            "core1/Y04/390x640/page-1.png",
+            "core1/Y04/390x640/page-2.png",
+            "core1/Y04/390x640/trace.json",
+            "core1/Y04/320x480/h12-print-events.json",
+            "core1/Y04/320x480/h12-sheets.pdf",
+            "core1/Y04/320x480/h12-sheets.txt",
+            "core1/Y04/320x480/page-1.png",
+            "core1/Y04/320x480/page-2.png",
+            "core1/Y04/320x480/trace.json"
+          ],
+          "byViewport": {
+            "1440x900": {
+              "status": "pass",
+              "comparison": "core1/Y04/1440x900/comparison-details.json",
+              "actions": "core1/Y04/1440x900/trace.json"
+            },
+            "390x640": {
+              "status": "pass",
+              "comparison": "core1/Y04/390x640/comparison-details.json",
+              "actions": "core1/Y04/390x640/trace.json"
+            },
+            "320x480": {
+              "status": "pass",
+              "comparison": "core1/Y04/320x480/comparison-details.json",
+              "actions": "core1/Y04/320x480/trace.json"
+            }
+          }
+        }
+      ],
+      "actualDownloads": [
+        "verify1/Y04/1440x900/meet.json",
+        "verify1/Y04/390x640/meet.json",
+        "verify1/Y04/320x480/meet.json",
+        "core1/Y04/1440x900/h02-initial.json",
+        "core1/Y04/1440x900/h03-corrected.json",
+        "core1/Y04/1440x900/h04-scratch.json",
+        "core1/Y04/1440x900/h05-swap.json",
+        "core1/Y04/1440x900/h05-undo.json",
+        "core1/Y04/1440x900/h05-repeat.json",
+        "core1/Y04/1440x900/h06-combined.json",
+        "core1/Y04/1440x900/h07-original.json",
+        "core1/Y04/1440x900/h08-reopened-meet.json",
+        "core1/Y04/1440x900/h09-handoff.json",
+        "core1/Y04/1440x900/h11-source.csv",
+        "core1/Y04/1440x900/h07-prior.json",
+        "core1/Y04/1440x900/h07-reseed.json",
+        "core1/Y04/1440x900/h09-received.json",
+        "core1/Y04/1440x900/h10-edited.json",
+        "core1/Y04/1440x900/h10-undo.json",
+        "core1/Y04/1440x900/h10-reopened-meet.json",
+        "core1/Y04/1440x900/h11-receiver.csv",
+        "core1/Y04/390x640/h02-initial.json",
+        "core1/Y04/390x640/h03-corrected.json",
+        "core1/Y04/390x640/h04-scratch.json",
+        "core1/Y04/390x640/h05-swap.json",
+        "core1/Y04/390x640/h05-undo.json",
+        "core1/Y04/390x640/h05-repeat.json",
+        "core1/Y04/390x640/h06-combined.json",
+        "core1/Y04/390x640/h07-original.json",
+        "core1/Y04/390x640/h08-reopened-meet.json",
+        "core1/Y04/390x640/h09-handoff.json",
+        "core1/Y04/390x640/h11-source.csv",
+        "core1/Y04/390x640/h07-prior.json",
+        "core1/Y04/390x640/h07-reseed.json",
+        "core1/Y04/390x640/h09-received.json",
+        "core1/Y04/390x640/h10-edited.json",
+        "core1/Y04/390x640/h10-undo.json",
+        "core1/Y04/390x640/h10-reopened-meet.json",
+        "core1/Y04/390x640/h11-receiver.csv",
+        "core1/Y04/320x480/h02-initial.json",
+        "core1/Y04/320x480/h03-corrected.json",
+        "core1/Y04/320x480/h04-scratch.json",
+        "core1/Y04/320x480/h05-swap.json",
+        "core1/Y04/320x480/h05-undo.json",
+        "core1/Y04/320x480/h05-repeat.json",
+        "core1/Y04/320x480/h06-combined.json",
+        "core1/Y04/320x480/h07-original.json",
+        "core1/Y04/320x480/h08-reopened-meet.json",
+        "core1/Y04/320x480/h09-handoff.json",
+        "core1/Y04/320x480/h11-source.csv",
+        "core1/Y04/320x480/h07-prior.json",
+        "core1/Y04/320x480/h07-reseed.json",
+        "core1/Y04/320x480/h09-received.json",
+        "core1/Y04/320x480/h10-edited.json",
+        "core1/Y04/320x480/h10-undo.json",
+        "core1/Y04/320x480/h10-reopened-meet.json",
+        "core1/Y04/320x480/h11-receiver.csv",
+        "explore1/Y04/1440x900/closed-meet.json",
+        "explore1/Y04/1440x900/recover.json",
+        "explore1/Y04/1440x900/recover-undo.json",
+        "explore1/Y04/1440x900/filled.json",
+        "explore1/Y04/1440x900/filled.csv",
+        "explore1/Y04/1440x900/fill-undo.json",
+        "explore1/Y04/1440x900/filled-readback.json",
+        "explore1/Y04/390x640/closed-meet.json",
+        "explore1/Y04/390x640/recover.json",
+        "explore1/Y04/390x640/recover-undo.json",
+        "explore1/Y04/390x640/filled.json",
+        "explore1/Y04/390x640/filled.csv",
+        "explore1/Y04/390x640/fill-undo.json",
+        "explore1/Y04/390x640/filled-readback.json",
+        "explore1/Y04/320x480/closed-meet.json",
+        "explore1/Y04/320x480/recover.json",
+        "explore1/Y04/320x480/recover-undo.json",
+        "explore1/Y04/320x480/filled.json",
+        "explore1/Y04/320x480/filled.csv",
+        "explore1/Y04/320x480/fill-undo.json",
+        "explore1/Y04/320x480/filled-readback.json"
+      ],
+      "downloadDetails": [
+        {
+          "file": "verify1/Y04/1440x900/meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y04/390x640/meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "source"
+        },
+        {
+          "file": "verify1/Y04/320x480/meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h02-initial.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h03-corrected.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h04-scratch.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h05-swap.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h05-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h05-repeat.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h06-combined.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h07-original.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h08-reopened-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h09-handoff.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h11-source.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1525,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/1440x900/h07-prior.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y04/1440x900/h07-reseed.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y04/1440x900/h09-received.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/1440x900/h10-edited.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/1440x900/h10-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/1440x900/h10-reopened-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/1440x900/h11-receiver.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1525,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/390x640/h02-initial.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h03-corrected.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h04-scratch.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h05-swap.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h05-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h05-repeat.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h06-combined.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h07-original.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h08-reopened-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h09-handoff.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h11-source.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1525,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/390x640/h07-prior.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y04/390x640/h07-reseed.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y04/390x640/h09-received.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/390x640/h10-edited.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/390x640/h10-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/390x640/h10-reopened-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/390x640/h11-receiver.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1525,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/320x480/h02-initial.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h03-corrected.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h04-scratch.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h05-swap.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h05-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h05-repeat.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h06-combined.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h07-original.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h08-reopened-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h09-handoff.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h11-source.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1525,
+          "session": "H01–06 source"
+        },
+        {
+          "file": "core1/Y04/320x480/h07-prior.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y04/320x480/h07-reseed.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10181,
+          "session": "H07 clean reseed"
+        },
+        {
+          "file": "core1/Y04/320x480/h09-received.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/320x480/h10-edited.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/320x480/h10-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/320x480/h10-reopened-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "core1/Y04/320x480/h11-receiver.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1525,
+          "session": "H09–11 receiver"
+        },
+        {
+          "file": "explore1/Y04/1440x900/closed-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y04/1440x900/recover.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y04/1440x900/recover-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y04/1440x900/filled.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/1440x900/filled.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1523,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/1440x900/fill-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/1440x900/filled-readback.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y04/390x640/closed-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y04/390x640/recover.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y04/390x640/recover-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y04/390x640/filled.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/390x640/filled.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1523,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/390x640/fill-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/390x640/filled-readback.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Continue with filled lane"
+        },
+        {
+          "file": "explore1/Y04/320x480/closed-meet.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Interrupted draft in received meet"
+        },
+        {
+          "file": "explore1/Y04/320x480/recover.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y04/320x480/recover-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "After Close, export and transfer"
+        },
+        {
+          "file": "explore1/Y04/320x480/filled.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/320x480/filled.csv",
+          "suggested": "riverside-2027-03-20.csv",
+          "size": 1523,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/320x480/fill-undo.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Fill vacant lane from another heat, then undo"
+        },
+        {
+          "file": "explore1/Y04/320x480/filled-readback.json",
+          "suggested": "riverside-2027-03-20.json",
+          "size": 10183,
+          "session": "Continue with filled lane"
+        }
+      ],
+      "nativePDF": [
+        "core1/Y04/1440x900/h12-sheets.pdf",
+        "core1/Y04/390x640/h12-sheets.pdf",
+        "core1/Y04/320x480/h12-sheets.pdf"
+      ],
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y04/1440x900/h09-received.json",
+          "core1/Y04/1440x900/h10-reopened-meet.json",
+          "core1/Y04/390x640/h09-received.json",
+          "core1/Y04/390x640/h10-reopened-meet.json",
+          "core1/Y04/320x480/h09-received.json",
+          "core1/Y04/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "viewport": [
+        {
+          "configured": [
+            1440,
+            900
+          ],
+          "observed": [
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            },
+            {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scale": 1,
+              "visibleWidth": 1440,
+              "visibleHeight": 900,
+              "dpr": 1,
+              "documentWidth": 1440,
+              "lang": "en-US",
+              "touch": 0
+            }
+          ]
+        },
+        {
+          "configured": [
+            390,
+            640
+          ],
+          "observed": [
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 390,
+              "innerHeight": 640,
+              "scale": 1,
+              "visibleWidth": 390,
+              "visibleHeight": 640,
+              "dpr": 1,
+              "documentWidth": 390,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        },
+        {
+          "configured": [
+            320,
+            480
+          ],
+          "observed": [
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            },
+            {
+              "innerWidth": 320,
+              "innerHeight": 480,
+              "scale": 1,
+              "visibleWidth": 320,
+              "visibleHeight": 480,
+              "dpr": 1,
+              "documentWidth": 320,
+              "lang": "en-US",
+              "touch": 1
+            }
+          ]
+        }
+      ],
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y04/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y04/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y04/320x480"
+        }
+      ],
+      "adjacentEvidence": [
+        "explore1/Y04/1440x900/trace.json",
+        "explore1/Y04/1440x900/draft-readback.png",
+        "explore1/Y04/1440x900/invalid.png",
+        "explore1/Y04/1440x900/closed-meet.json",
+        "explore1/Y04/1440x900/draft-receiver.png",
+        "explore1/Y04/1440x900/filled.json",
+        "explore1/Y04/1440x900/filled.csv",
+        "explore1/Y04/1440x900/fill-undo.json",
+        "explore1/Y04/1440x900/filled-readback.json",
+        "explore1/Y04/390x640/trace.json",
+        "explore1/Y04/390x640/draft-readback.png",
+        "explore1/Y04/390x640/invalid.png",
+        "explore1/Y04/390x640/closed-meet.json",
+        "explore1/Y04/390x640/draft-receiver.png",
+        "explore1/Y04/390x640/filled.json",
+        "explore1/Y04/390x640/filled.csv",
+        "explore1/Y04/390x640/fill-undo.json",
+        "explore1/Y04/390x640/filled-readback.json",
+        "explore1/Y04/320x480/trace.json",
+        "explore1/Y04/320x480/draft-readback.png",
+        "explore1/Y04/320x480/invalid.png",
+        "explore1/Y04/320x480/closed-meet.json",
+        "explore1/Y04/320x480/draft-receiver.png",
+        "explore1/Y04/320x480/filled.json",
+        "explore1/Y04/320x480/filled.csv",
+        "explore1/Y04/320x480/fill-undo.json",
+        "explore1/Y04/320x480/filled-readback.json"
+      ]
+    }
+  ]
+}

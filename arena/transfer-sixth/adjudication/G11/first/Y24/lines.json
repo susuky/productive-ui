@@ -1,0 +1,164 @@
+{
+  "index.html": [
+    [
+      18,
+      " <button id=\"share\" title=\"Share\" aria-label=\"Share\" ><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M9 8H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2v-9a2 2 0 00-2-2h-4 M12 15V2m-4 4 4-4 4 4\"/></svg>Share</button>"
+    ],
+    [
+      29,
+      "<dialog id=\"sharebox\" aria-labelledby=\"share-title\">"
+    ],
+    [
+      30,
+      " <form method=\"dialog\"><h2 id=\"share-title\">Share review</h2><button id=\"close\" title=\"Close\" aria-label=\"Close\" ><svg class=\"icon\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m5 5 14 14m0-14L5 19\"/></svg></button></form>"
+    ],
+    [
+      31,
+      " <p id=\"shared\"></p>"
+    ],
+    [
+      32,
+      " <div class=\"line\"><input id=\"shareurl\" readonly aria-label=\"Review link\"><button id=\"copy\">Copy link</button></div>"
+    ],
+    [
+      175,
+      "  <script src=\"review.js\"></script>"
+    ],
+    [
+      176,
+      "  <script src=\"main.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ]
+  ],
+  "main.js": [
+    [
+      84,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      85,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      146,
+      "  function copyShareURL() {"
+    ],
+    [
+      147,
+      "    const compressedUrl = new URL(location.href);"
+    ],
+    [
+      148,
+      "    compressedUrl.search = \"\";"
+    ],
+    [
+      149,
+      "    compressedUrl.hash = \"\";"
+    ],
+    [
+      150,
+      "    compressedUrl.searchParams.set(\"engine\", engineEl.value);"
+    ],
+    [
+      151,
+      "    compressedUrl.searchParams.set(\"compressed\", LZString.compressToEncodedURIComponent(editor.getValue()));"
+    ],
+    [
+      152,
+      "    compressedUrl.searchParams.set(\"review\", review.encode());"
+    ],
+    [
+      153,
+      "    review.share(compressedUrl.href);"
+    ],
+    [
+      154,
+      "  }"
+    ],
+    [
+      428,
+      "  shareEl.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      451,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      452,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      453,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      454,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      455,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      456,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      457,
+      "    } else {"
+    ],
+    [
+      458,
+      "      show_error({ message: `invalid engine ${engine} selected` });"
+    ],
+    [
+      459,
+      "    }"
+    ],
+    [
+      489,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      490,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      491,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ]
+  ],
+  "review.js": [
+    [
+      37,
+      "  function share(url) {"
+    ],
+    [
+      38,
+      "    $('shareurl').value = url;"
+    ],
+    [
+      39,
+      "    $('shared').textContent = (graph.has(active) ? labelOf(graph.get(active)) + ' · ' : '') +"
+    ],
+    [
+      40,
+      "      engineEl.value + ' · ' + notes.size + (notes.size === 1 ? ' note' : ' notes');"
+    ],
+    [
+      41,
+      "    $('copied').textContent = '';"
+    ],
+    [
+      42,
+      "    $('sharebox').showModal();"
+    ],
+    [
+      43,
+      "    $('shareurl').focus();"
+    ],
+    [
+      44,
+      "    $('shareurl').select();"
+    ]
+  ]
+}

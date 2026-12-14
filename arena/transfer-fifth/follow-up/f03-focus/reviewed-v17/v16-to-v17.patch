@@ -1,0 +1,80 @@
+--- v16/src/editor/components/seSpinInput.js
++++ v17/src/editor/components/seSpinInput.js
+@@ -93,14 +93,15 @@
+     const normalized = String(value).trim()
+     if (normalized === '') return false
+ 
++    const attr = this.getAttribute('data-attr')
+     let number = Number(normalized)
+     if (!Number.isFinite(number)) {
+-      const attr = this.getAttribute('data-attr')
+       if (!unitAttributes.includes(attr) ||
+         !SvgCanvas.isValidUnit(attr, normalized, svgEditor.selectedElement)) return false
+       number = SvgCanvas.convertToNum(attr, normalized.toLowerCase())
+     }
+     if (!Number.isFinite(number)) return false
++    if (['width', 'height', 'r', 'rx', 'ry'].includes(attr) && number < 0) return false
+ 
+     const min = this.getAttribute('min')
+     const max = this.getAttribute('max')
+@@ -128,6 +129,19 @@
+   #revertValue () {
+     this.manualEdit = false
+     this.value = this.committedValue
++  }
++
++  #stepDraft (event, up) {
++    event.preventDefault()
++    event.stopImmediatePropagation()
++    if (!this.#isValidValue(this.$input.value)) {
++      this.#revertValue()
++      return
++    }
++    if (up) this.$input.stepUp()
++    else this.$input.stepDown()
++    // A bounded step may leave the value unchanged. Commit the valid draft too.
++    this.#commitValue(this.$input.value)
+   }
+ 
+   #connectInputEvents () {
+@@ -157,16 +171,7 @@
+         e.preventDefault()
+         this.#revertValue()
+       } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+-        const value = input.value.trim().toLowerCase()
+-        if (this.manualEdit && !Number.isFinite(Number(value)) && this.#isValidValue(value)) {
+-          e.preventDefault()
+-          e.stopImmediatePropagation()
+-          if (e.key === 'ArrowUp') this.$input.stepUp()
+-          else this.$input.stepDown()
+-          this.#commitValue(this.$input.value)
+-        } else {
+-          this.manualEdit = false
+-        }
++        if (this.manualEdit) this.#stepDraft(e, e.key === 'ArrowUp')
+       }
+     }, true)
+     inputRoot.addEventListener('blur', (e) => {
+@@ -178,8 +183,8 @@
+     }, true)
+ 
+     inputRoot.addEventListener('mousedown', (e) => {
+-      if (e.target?.id === 'upButton' || e.target?.id === 'downButton') {
+-        this.manualEdit = false
++      if (this.manualEdit && (e.target?.id === 'upButton' || e.target?.id === 'downButton')) {
++        this.#stepDraft(e, e.target.id === 'upButton')
+       }
+     }, { capture: true })
+ 
+@@ -342,6 +347,11 @@
+    * @returns {void}
+    */
+   connectedCallback () {
++    const attr = this.getAttribute('data-attr')
++    if (['x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy'].includes(attr) && !this.hasAttribute('min')) {
++      this.$input.removeAttribute('min')
++      this.$input.min = null
++    }
+     // Descendant connected callbacks render the Elix shadow root synchronously.
+     // Wait until the current custom-element reaction stack has completed.
+     queueMicrotask(() => this.#connectInputEvents())

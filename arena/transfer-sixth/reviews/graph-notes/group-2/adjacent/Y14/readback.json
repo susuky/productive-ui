@@ -1,0 +1,126 @@
+{
+  "files": {
+    "original-link-graphviz.svg": {
+      "nodes": [
+        "start",
+        "east",
+        "west",
+        "archive",
+        "north",
+        "publish",
+        "standby"
+      ],
+      "edges": [
+        [
+          "start",
+          "east"
+        ],
+        [
+          "start",
+          "west"
+        ],
+        [
+          "east",
+          "archive"
+        ],
+        [
+          "east",
+          "north"
+        ],
+        [
+          "west",
+          "archive"
+        ],
+        [
+          "archive",
+          "east"
+        ],
+        [
+          "archive",
+          "publish"
+        ],
+        [
+          "north",
+          "publish"
+        ],
+        [
+          "standby",
+          "west"
+        ]
+      ],
+      "nodeCount": 7,
+      "edgeCount": 9,
+      "matches": true,
+      "labels": {
+        "start": [
+          "Intake"
+        ],
+        "east": [
+          "Review"
+        ],
+        "west": [
+          "Review"
+        ],
+        "archive": [
+          "Records"
+        ],
+        "north": [
+          "Notes, North"
+        ],
+        "publish": [
+          "Release"
+        ],
+        "standby": [
+          "Standby"
+        ]
+      },
+      "viewBox": "0.00 0.00 281.00 229.00",
+      "render": "adjacent/Y14/render-original-link-graphviz.png",
+      "raster": {
+        "kind": "PNG",
+        "size": [
+          351,
+          286
+        ],
+        "mode": "RGBA",
+        "inkPixels": 5045,
+        "extrema": [
+          0,
+          248
+        ],
+        "inkBounds": [
+          4,
+          4,
+          347,
+          281
+        ]
+      }
+    },
+    "kbd-graphviz-review.json": {
+      "engine": "neato",
+      "selected": "west",
+      "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+      "noteRepresentation": "list",
+      "notes": {
+        "east": "Draft, \"北場\"\n先核對兩條回路",
+        "west": "West review; separate record."
+      },
+      "dotMatches": true,
+      "notesMatch": true,
+      "expectedStage": "first",
+      "matches": true
+    }
+  },
+  "errors": [],
+  "share": {
+    "engine": "neato",
+    "hasCompressed": true,
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "matchesOriginal": true
+  },
+  "blocked": [
+    "https://api.allorigins.win/get?url=https%3A%2F%2Fis.gd%2Fcreate.php%3Fformat%3Dsimple%26url%3Dhttp%253A%252F%252Flocalhost%253A8731%252Foriginal.html%253Fengine%253Dneato%2523digraph%252520evening%252520%25257B%25250A%252520%252520graph%252520%25255Brankdir%25253DLR%25252C%252520bgcolor%25253D%252522%252523f7f8fb%252522%25255D%25253B%25250A%252520%252520node%252520%25255Bshape%25253Dbox%25252C%252520style%25253D%252522rounded%25252Cfilled%252522%25252C%252520fillcolor%25253D%252522%252523e7edff%252522%25252C%252520fontname%25253D%252522sans-serif%252522%25255D%25253B%25250A%252520%252520start%252520%25255Blabel%25253D%252522Intake%252522%25255D%25253B%25250A%252520%252520east%252520%25255Blabel%25253D%252522Review%252522%25255D%25253B%25250A%252520%252520west%252520%25255Blabel%25253D%252522Review%252522%25255D%25253B%25250A%252520%252520archive%252520%25255Blabel%25253D%252522Records%252522%25255D%25253B%25250A%252520%252520north%252520%25255Blabel%25253D%252522Notes%25252C%252520North%252522%25255D%25253B%25250A%252520%252520publish%252520%25255Blabel%25253D%252522Release%252522%25255D%25253B%25250A%252520%252520standby%252520%25255Blabel%25253D%252522Standby%252522%25255D%25253B%25250A%252520%252520start%252520-%25253E%252520east%25253B%25250A%252520%252520start%252520-%25253E%252520west%25253B%25250A%252520%252520east%252520-%25253E%252520archive%252520%25255Blabel%25253D%252522draft%252522%25255D%25253B%25250A%252520%252520east%252520-%25253E%252520north%25253B%25250A%252520%252520archive%252520-%25253E%252520east%252520%25255Blabel%25253D%252522return%252522%25255D%25253B%25250A%252520%252520archive%252520-%25253E%252520publish%25253B%25250A%252520%252520west%252520-%25253E%252520archive%25253B%25250A%252520%252520north%252520-%25253E%252520publish%25253B%25250A%252520%252520standby%252520-%25253E%252520west%25253B%25250A%25257D%25250A"
+  ],
+  "clipboardMatches": null,
+  "receiverMatches": true
+}

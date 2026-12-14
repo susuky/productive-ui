@@ -4,7 +4,7 @@
   "purpose": "Restore canvas arrow movement after pointer-activated history actions, while keeping keyboard toolbar focus.",
   "firstSubmissionChanged": false,
   "frozenSkillChanged": false,
-  "reviewStatus": "failed independent review",
+  "reviewStatus": "failed independent-v19",
   "localVerification": {
     "observedAt": "2026-12-13T17:45:53.945Z",
     "originalReproductions": 3,
@@ -12,7 +12,7 @@
     "nativeSvgDownloads": 5,
     "keyboardToolbarFocusRetained": true,
     "browserErrors": 0,
-    "textContinuation": "Original and corrected: Harbor \u6e2f\u7063 survives native SVG save and fresh editor reopen.",
+    "textContinuation": "Original and corrected: Harbor 港灣 survives native SVG save and fresh editor reopen.",
     "evidence": [
       "output/check-final/results.json",
       "output/native-text/results.json"
@@ -23,34 +23,35 @@
     ],
     "independentReview": "pending"
   },
-  "revision": "document-history-v14",
+  "revision": "document-history-v19",
   "localValidation": {
-    "status": "passed",
-    "evidence": "output/v14/accepted-readback.json",
-    "groups": 27,
-    "checks": 1172
+    "status": "passed-author-checks",
+    "evidence": "output/v19/accepted-readback.json",
+    "checks": 387,
+    "nativeSvg": 42
   },
-  "updatedAt": "2026-12-14T00:09:56.226116+00:00",
-  "independentReview": "independent-v14/FINAL",
-  "previousVersion": "reviewed-v13",
+  "updatedAt": "2026-12-14T02:05:35.437235+00:00",
+  "independentReview": "independent-v19",
+  "previousVersion": "reviewed-v18",
   "typingRepair": "Remove delayed automatic selection after new text creation; retain native textActions cursor.",
-  "patch": "reviewed-v14/first-to-v14.patch",
-  "change": "Integrate palette edits with native history; retain touch modifiers, fractional spinner offsets and valid absent SVG attributes.",
-  "incrementalPatch": "reviewed-v14/v13-to-v14.patch",
+  "patch": "reviewed-v19/first-to-v19.patch",
+  "change": "Keep exact unit conversion through stepping, range validation and root SVG dimensions.",
+  "incrementalPatch": "reviewed-v19/v18-to-v19.patch",
   "remainingObservedProblems": [
-    "Text spans with an explicit fill retain the original visible color after palette application"
+    "Undo and redo move the actual text selection to the end; continued middle editing is written at the wrong position."
   ],
   "status": "failed-independent-review",
-  "reviewEntry": "reviewed-v14/site/index.html",
-  "reviewContract": "REVIEW-v14.md",
-  "frozenAt": "2026-12-13T23:43:59.575917+00:00",
-  "previousObservedProblems": "independent-v13/FINAL",
-  "currentDevelopment": {
-    "revision": "document-history-v15",
-    "status": "awaiting-independent-review"
+  "reviewEntry": "reviewed-v19/site/index.html",
+  "reviewContract": "REVIEW-v19.md",
+  "frozenAt": "2026-12-14T01:45:02.913985+00:00",
+  "previousObservedProblems": "independent-v18/FINAL",
+  "latestIndependent": {
+    "version": "v19",
+    "status": "failed",
+    "evidence": "independent-v19/FINAL"
   },
-  "publicReplay": {
-    "command": "python3 prepare-replay.py --version v14 --output NEW_DIRECTORY",
-    "snapshot": "reviewed-v14/snapshot.tar.xz"
+  "currentDevelopment": {
+    "version": "v20",
+    "status": "implementation in progress"
   }
 }

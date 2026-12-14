@@ -1,0 +1,54 @@
+--- v17/src/editor/EditorStartup.js
++++ v18/src/editor/EditorStartup.js
+@@ -312,8 +312,14 @@
+       if (key !== 'z' && key !== 'y') return
+       evt.preventDefault()
+       evt.stopImmediatePropagation()
++      const editingText = evt.target === textInput ? this.svgCanvas.getSelectedElements()[0] : null
+       if (key === 'y' || evt.shiftKey) this.topPanel.clickRedo()
+       else this.topPanel.clickUndo()
++      if (editingText?.tagName === 'text' && this.svgCanvas.getSvgContent().contains(editingText)) {
++        this.svgCanvas.selectOnly([editingText])
++        textInput.value = editingText.textContent
++        this.svgCanvas.textActions.start(editingText)
++      }
+     }, true)
+ 
+     $id('link_url').addEventListener('change', (evt) => {
+--- v17/src/editor/panels/TopPanel.html
++++ v18/src/editor/panels/TopPanel.html
+@@ -102,7 +102,7 @@
+     <se-spin-input id="rect_height" data-attr="height" size="4" label="properties.h_label"
+       title="properties.rect_height"></se-spin-input>
+     <se-spin-input id="rect_rx" min=0 max=1000 step=1 size="3" title="properties.corner_radius"
+-      data-attr="Corner Radius" src="c_radius.svg"></se-spin-input>
++      data-attr="rx" src="c_radius.svg"></se-spin-input>
+   </div> <!-- rect_panel -->
+   <div class="image_panel">
+     <se-spin-input id="image_width" data-attr="width" size="4" type="text" label="properties.w_label"
+--- v17/src/editor/panels/TopPanel.js
++++ v18/src/editor/panels/TopPanel.js
+@@ -541,7 +541,11 @@
+    * @type {module}
+    */
+   changeRectRadius (e) {
+-    this.editor.svgCanvas.setRectRadius(e.target.value)
++    const value = e.target.value
++    const radius = isNaN(value)
++      ? this.editor.svgCanvas.convertToNum('rx', value)
++      : Number(value) * getTypeMap()[this.editor.configObj.curConfig.baseUnit]
++    this.editor.svgCanvas.setRectRadius(radius)
+   }
+ 
+   /**
+--- v17/src/editor/components/seSpinInput.js
++++ v18/src/editor/components/seSpinInput.js
+@@ -98,7 +98,7 @@
+     if (!Number.isFinite(number)) {
+       if (!unitAttributes.includes(attr) ||
+         !SvgCanvas.isValidUnit(attr, normalized, svgEditor.selectedElement)) return false
+-      number = SvgCanvas.convertToNum(attr, normalized.toLowerCase())
++      number = SvgCanvas.convertUnit(SvgCanvas.convertToNum(attr, normalized.toLowerCase()))
+     }
+     if (!Number.isFinite(number)) return false
+     if (['width', 'height', 'r', 'rx', 'ry'].includes(attr) && number < 0) return false

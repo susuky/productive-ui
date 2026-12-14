@@ -1,0 +1,148 @@
+const {launch,screens,editor,openEditorPage,selection}=require('../replay-support/editor.cjs');
+const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
+const S=process.env.UPSTREAM?'../../../../../../arena/transfer-fifth/inputs/svg-palettes/app/dist/editor':'../reviewed-v19/site'
+const round=process.env.RUN||'final'
+const suite={}, pending=[]
+function test(name,run){suite[name]=run}
+async function run(browser,size,scenario) {
+  const [w,h]=size, mobile=w<600, key=round+'-'+scenario+'-'+w, errors=[],events=[],contexts=[],trace='traces/'+key+'.json', downloads=[]
+  const rec={key,scenario,w,h,S,errors,events,downloads}
+  function record(...arr){events.push(arr)}
+  const check=(cond,msg,...details)=>{if(!cond){record('MISMATCH',msg,...details);console.log(key,'MISMATCH',msg,...details)}}
+  function close(){fs.writeFileSync(trace,JSON.stringify(rec,null,1)+'\n')}
+  let next=0
+  async function env(file='study.svg',first='sheet',prior=null) {
+    let z=prior?await openEditorPage(prior):await editor(browser,S,size,errors)
+    let {page:p,act,open,save,settle}=z,ctx=p.context(),cdp=await ctx.newCDPSession(p), k=p.keyboard
+    if(!prior)contexts.push(ctx)
+    p.setDefaultTimeout(6500)
+    const $=s=>p.locator(s), a=async(s,opt)=>{record('act',s,opt);await act(s,opt)},hit=async(id,shift=false)=>a('#svgcontent #'+id,{...(shift?{modifiers:['Shift']}:{}),...(['stair','words'].includes(id)?{position:{x:6,y:10}}:{})})
+    const press=async key=>{record('key',key);await k.press(key)},type=async t=>{record('keys',t);await k.type(t)}
+    const snap=async label=>{
+      const s=await p.evaluate(()=>{
+        const c=window.svgEditor.svgCanvas, u=c.undoMgr, svg=document.querySelector('#svgcontent'), s=q=>document.querySelector(q), t=s('#text'), fields={}
+        for(let i of ['selected_x','selected_y','rect_width','rect_height','rect_rx','angle','elem_id','elem_class','opacity']){
+          let el=s('#'+i)
+          if(el?.getBoundingClientRect().width)fields[i]=el.value
+        }
+        const els={}
+        for(let e of svg.querySelectorAll('g,rect,circle,ellipse,line,path,text,tspan')){
+          const v=getComputedStyle(e),b=e.getBBox()
+          els[e.id||e.tagName]={...Object.fromEntries([...e.attributes].filter(a=>!['id','style'].includes(a.name)).map(a=>[a.name,a.value])),str:e.tagName==='tspan'||e.tagName==='text'?e.textContent:undefined,fg:v.fill,outline:v.stroke,b:[b.x,b.y,b.width,b.height]}
+        }
+        return {history:[u.getUndoStackSize(),u.getRedoStackSize(),u.getNextUndoCommandText()], focus:document.activeElement.id,mode:c.getMode(),txt:[t.value,t.selectionStart,t.selectionEnd],sel:c.getSelectedElements().filter(Boolean).map(e=>e.id).sort(),title:s('#title_panel')?.innerText,layers:[...svg.querySelectorAll('title')].map(e=>e.textContent),size:[svg.getAttribute('width'),svg.getAttribute('height')], palette:[s('#palette-list')?.value,[...document.querySelectorAll('#palette-list option')].map(e=>e.value),[...document.querySelectorAll('#palette-swatches button')].map(e=>e.dataset.color).slice(0,5)],fields,els}
+      })
+      record('state',label,s);return s
+    }
+    const menu=async()=>{await $('#tool_open').waitFor({state:'hidden'});await a('#main_button');await $('#tool_open').waitFor({state:'visible'})}
+    const saveAs=async(label,action='#tool_save_as')=>{let f='native/'+key+'-'+label+'.svg';const before=await snap(label+'.before');await menu();let [download]=await Promise.all([p.waitForEvent('download'),a(action)]);await download.saveAs(f);await settle();let suggested=download.suggestedFilename();downloads.push({f,suggested,action,label});record('download',f,suggested);await snap(label+'.after');return f}
+    const load=async(f,id)=>{record('open',f,id);await menu();const [fc]=await Promise.all([p.waitForEvent('filechooser'),a('#tool_open')]);await fc.setFiles(path.resolve(f));await $('#svgcontent #'+id).waitFor();await settle();await snap('open:'+f)}
+    const undo=async(label='undo')=>{await a('#tool_undo');return snap(label)},redo=async(label='redo')=>{await a('#tool_redo');return snap(label)}
+    const set=async(sel,value,how='type')=>{await a(sel);await press('Control+a');if(how==='type')await type(value);else if(how==='paste'){await p.bringToFront();await type(value);await press('Control+a');await press('Control+c');await press('Backspace');await press('Control+v');check((await $(sel).inputValue())===value,'paste',value,await $(sel).inputValue())}else {record('insertText',value);await k.insertText(value)}}
+    const edit=async(field,value,commit='Enter',how='type')=>{await set('#'+field+' input',value,how);if(commit==='away')await hit('kite');else if(commit.endsWith('Button'))await a('#'+field+' #'+commit);else await press(commit);return snap(field+':'+value+':'+commit)}
+    const ime=async(composing,end)=>{record('preedit',composing,end);for(let text of composing)await cdp.send('Input.imeSetComposition',{text,selectionStart:text.length,selectionEnd:text.length});if(end)await cdp.send('Input.insertText',{text:end});else await cdp.send('Input.imeSetComposition',{text:'',selectionStart:0,selectionEnd:0})}
+    const point=async(x,y)=>{let r=await $('#svgcontent').boundingBox();return [r.x+x,r.y+y]}
+    const tap=async(x,y)=>{let pos=await point(x,y);record('tap',pos);if(mobile)await p.touchscreen.tap(...pos);else await p.mouse.click(...pos)}
+    const drag=async(x,y,X,Y)=>{record('drag',x,y,X,Y);if(!mobile){await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(X,Y,{steps:9});await p.mouse.up()}else{
+      const send=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y,id:1,radiusX:2,radiusY:2}]})
+      await send('touchStart',x,y);for(let j=1;j<=9;j++)await send('touchMove',x+(X-x)*j/9,y+(Y-y)*j/9);await send('touchEnd')
+    }await settle()}
+    const move=async(x,y,X,Y)=>drag(...await point(x,y),...await point(X,Y))
+    const text=async(id)=>{await a('#tool_text');await hit(id);let state=await snap('edit:'+id);check(state.focus==='text','text-focus',id,state.focus,state.sel);return state}
+    record('context',++next,!!prior,await p.evaluate(()=>[innerWidth,innerHeight,devicePixelRatio,navigator.language,navigator.maxTouchPoints]),z.storagePrompt)
+    if(file)await load(file,first)
+    return {menu,p,k,ctx,$,a,press,type,hit,snap,saveAs,load,undo,redo,set,edit,ime,point,tap,drag,move,text,settle}
+  }
+  console.log(key,'start')
+  try{await suite[scenario]({w,h,mobile,env,record,check,key});rec.finished=true}
+  catch(e){rec.driver=e.stack;for(let ctx of contexts){let pp=ctx.pages().at(-1);if(pp){try{await pp.screenshot({path:'traces/'+key+'.png'});record('driverbody',await pp.locator('body').innerText())}catch{}}}console.log(key,'driver',e.message.slice(0,340))}
+  finally{for(const c of contexts)await c.close();close();console.log(key,'end',errors.length,'errors',downloads.length,'downloads')}
+}
+async function main(){
+  fs.mkdirSync('native',{recursive:true});fs.mkdirSync('traces',{recursive:true})
+  let browser=await launch()
+  try{
+    const list=process.argv.slice(2)
+    let cases=(list.length?list:Object.keys(suite)).flatMap(n=>screens.filter(s=>!process.env.W||process.env.W.split(',').includes(String(s[0]))).map(s=>[s,n]))
+    await Promise.all(Array.from({length:Number(process.env.JOBS||3)},async()=>{while(cases.length)await run(browser,...cases.shift())}))
+  }finally{await browser.close()}
+}
+
+
+test('text',async({env,check})=>{
+  const e=await env(), {a,hit,text,ime,snap,press,type,saveAs,undo,redo}=e
+  const expectText=async (id,val,label)=>{let s=await snap(label);check(s.els[id]?.str===val,label,val,s.els[id]?.str,s.focus,s.txt)}
+  await text('simple');await press('End');await type('AB');await press('ArrowLeft');await type('f');await expectText('simple','SodaAfB','quick')
+  await press('End');await ime(['ㄊ','ㄊㄤ'],'糖');await expectText('simple','SodaAfB糖','commit1');await ime(['ㄑ','ㄑㄧ'],null);await expectText('simple','SodaAfB糖','cancel');await ime(['ㄧ','ㄧㄢ'],'鹽');await expectText('simple','SodaAfB糖鹽','commit2')
+  for(let [key,suf] of [['Control+z','糖'],['Control+y','糖鹽'],['Control+z','糖'],['Control+Shift+z','糖鹽'],['Control+z','糖'],['Control+z',''],['Control+y','糖'],['Control+y','糖鹽']]){await press(key);await expectText('simple','SodaAfB'+suf,key)}
+  await type('Q');await expectText('simple','SodaAfB糖鹽Q','immediate-after-redo');await press('Control+z');await type('W');await expectText('simple','SodaAfB糖鹽W','immediate-after-undo')
+  await a('#tool_select');await undo('toolbar-undo');await expectText('simple','SodaAfB糖鹽','tool-step')
+  await text('simple');await press('Control+y');await type('7');await expectText('simple','SodaAfB糖鹽W7','re-enter redo continue')
+  await a('#tool_select');await press('Control+z');await expectText('simple','SodaAfB糖鹽W','canvas-undo');await press('Control+Shift+z');await expectText('simple','SodaAfB糖鹽W7','canvas-redo')
+  await undo();await redo();let f=await saveAs('existing','#tool_save')
+  const r=await env(f);await r.text('simple');await r.press('End');await r.ime(['ㄇ','ㄇㄧ'],'米');await r.press('Control+z');await r.press('Control+Shift+z');await r.type('!');let after=await r.snap('fresh');check(after.els.simple.str==='SodaAfB糖鹽W7米!','fresh',after.els.simple.str)
+  await r.a('#tool_select');await r.a('#tool_text');await r.tap(10,68);let blank=await r.snap('new')
+  await r.type('Tr');await r.ime(['ㄧ','ㄧㄝ'],null);await r.ime(['ㄨ','ㄨㄥ'],'翁');await r.ime(['ㄊ','ㄊㄧ'],'題');let t=await r.snap('new-input'),id=t.sel[0]
+  check(t.els[id]?.str==='Tr翁題','new commit',id,t.els[id]?.str)
+  await r.press('Control+z');await r.type('M');let continued=await r.snap('new-continued');check(continued.els[id]?.str==='Tr翁M','new-continued',continued.els[id]?.str)
+  await r.a('#tool_select');let f2=await r.saveAs('new');let o=await env(f2);await o.text(id);await o.press('End');await o.type('L');await o.snap('new-reopen-again')
+})
+test('multiword',async({env,check})=>{
+  let e=await env(),f=await e.saveAs('original');let r=await env(f)
+  for(let [id,child,val] of [['words','one','IceTea'],['stair','stair','Mint'],['logo','letter','Nest!']]){
+    let t=await r.text(child)
+    for(let key of ['Home','ArrowRight','End','ArrowLeft','End'])await r.press(key)
+    let q=await r.snap('nav:'+id)
+    for(let el of id==='words'?['words','one','two']:id==='logo'?['logo','letter','end','dot']:['stair'])check(JSON.stringify(t.els[el])===JSON.stringify(q.els[el]),'navigation changed '+el)
+    check(t.history[0]===q.history[0],'nav-history',id)
+    await r.ime(['ㄨ','ㄨㄞ'],'外');let added=await r.snap('edit-word:'+id);check(added.els[id]?.str===val+'外','multi commit '+id,added.els[id]?.str)
+    await r.press('Control+z');let s=await r.snap('undo:'+id)
+    for(let el of id==='words'?['words','one','two']:id==='logo'?['logo','letter','end','dot']:['stair'])check(JSON.stringify(t.els[el])===JSON.stringify(s.els[el]),'undo changed '+el)
+    await r.press('Control+Shift+z');await r.type('z');let again=await r.snap('again:'+id);check(again.els[id]?.str===val+'外z','again '+id,again.els[id]?.str)
+    await r.press('Control+z');await r.press('Control+z');await r.a('#tool_select');await r.text(child);await r.press('Control+y');await r.type('F');let latest=await r.snap('reentry:'+id);check(latest.els[id]?.str===val+'外F','reentry '+id,latest.els[id]?.str)
+    await r.a('#tool_select')
+  }
+  const g=await r.saveAs('changed','#tool_save');let o=await env(g);await o.text('words');await o.press('End');await o.type('V');await o.snap('continued')
+})
+
+
+const factor={px:1,mm:96/25.4,cm:96/2.54,in:96,pt:96/72,pc:16}
+const fields={x:'selected_x',y:'selected_y',width:'rect_width',height:'rect_height',rx:'rect_rx'}
+function toPx(attr,value,base='px'){
+  let u=String(value).match(/[a-z%]+$/)?.[0]||base
+  return parseFloat(value)*(u==='%'?(['y','height'].includes(attr)?192:212)/100:factor[u])
+}
+async function geometry({env,check,record,w},base,cases){
+  const r=await env()
+  if(base!=='px'){
+    await r.menu();await r.a('#tool_editor_prefs');await r.a('#base_unit');await r.press('Home');for(let n=0;n<['px','cm','mm','in','pt','pc'].indexOf(base);n++)await r.press('ArrowDown');await r.press('Enter')
+    let v=await r.$('#base_unit').inputValue();record('prefs',v);check(v===base,'base',v)
+    await r.a('#tool_prefs_save');await r.settle()
+  }
+  let n=0
+  for(const [attr,val,commit='Enter',method='type',delta=0,special=''] of cases){
+    let initial=await r.snap('pre');if(!initial.sel.includes('sheet'))await r.hit('sheet')
+    let field=fields[attr],before=await r.snap('focused:'+field),old=before.els.sheet[attr], expected=special==='same'?Number(old):toPx(attr,val,base)+delta
+    const changed=await r.edit(field,val,commit,method)
+    const live=changed.els.sheet[attr],compare=(tag,val,exp)=>check(Math.abs(Number(val)-exp)<0.00001,tag+' '+base+' '+attr+' '+val+' '+commit,exp)
+    record('expect',attr,val,base,commit,expected,changed.fields[field])
+    compare('live',live,expected)
+    if(attr==='rx'&&special!=='same')compare('ry',changed.els.sheet.ry,expected)
+    let h=changed.history[0]-before.history[0]
+    check(h===(special==='same'?0:1),'history '+attr+' '+val,h)
+    if(h>0){let u=await r.undo();compare('undo',u.els.sheet[attr],Number(old));let d=await r.redo();compare('redo',d.els.sheet[attr],expected)}
+    if(special==='save'||special==='zero'||special==='same-save'){let label=base+'-'+attr+'-'+n;let file=await r.saveAs(label,n%2?'#tool_save_as':'#tool_save');record('expected-native',file,attr,expected)
+      const o=await env(file,'kite');let state=await o.snap('new:'+label);check(Math.abs(Number(state.els.sheet[attr])-expected)<=0.005001,'reopen '+label,state.els.sheet[attr],expected);await o.hit('kite');await o.press('ArrowDown');await o.snap('fresh-continued');await o.ctx.close()}
+    n++
+  }
+}
+test('radius',p=>geometry(p,'px',[
+ ['rx','4.585','Enter'],['rx','7.93px','Tab','paste'],['rx','2.624mm','away','type',0,'save'],['rx','.182cm','ArrowUp','type',1,'save'],['rx','.089in','downButton','insert',-1],['rx','4.65pt','upButton','type',1],['rx','.717pc','ArrowDown','paste',-1],['rx','6.22%','Enter','type',0,'save'],['rx','.346','ArrowDown','type',0,'save'],['rx','999.54','upButton','type',0,'save']
+]))
+test('prefer',p=>geometry(p,'mm',[
+ ['rx','2.405','Enter','type',0,'save'],['rx','5.23px','Tab','type',0,'save'],['rx','1.75mm','ArrowUp','type',96/25.4,'save'],['rx','0.291cm','downButton','type',-96/25.4,'save'],['width','17.568','away','type',0,'save'],['y','5.27mm','ArrowDown','type',-96/25.4,'save']
+]))
+test('units',p=>geometry(p,'px',[
+ ['x','-5.231','ArrowDown','type',-1],['x','-7.68px','upButton','type',1,'save'],['x','7.49mm','Tab','paste',0,'save'],['y','5.83%','away','type',0,'save'],['height','.517in','Enter','insert',0,'save'],['width','2.102cm','ArrowDown','type',-1,'save'],['width','41.63pt','upButton','paste',1,'save'],['height','3.3pc','downButton','type',-1,'save'],['width','16.563','Escape','type',0,'same'],['width','-4.23','Enter','type',0,'same'],['height','-2.1mm','Tab','type',0,'same'],['width','.427','ArrowDown','type',0,'save'],['width','0','Tab','type',0,'zero']
+]))
+

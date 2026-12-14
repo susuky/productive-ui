@@ -1,0 +1,129 @@
+{
+  "errors": [
+    "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "missing": [],
+  "blocked": [
+    "https://api.allorigins.win/get?url=https%3A%2F%2Fis.gd%2Fcreate.php%3Fformat%3Dsimple%26url%3Dhttp%253A%252F%252Flocalhost%253A8731%252Foriginal.html%253Fengine%253Dneato%2523digraph%252520evening%252520%25257B%25250A%252520%252520graph%252520%25255Brankdir%25253DLR%25252C%252520bgcolor%25253D%252522%252523f7f8fb%252522%25255D%25253B%25250A%252520%252520node%252520%25255Bshape%25253Dbox%25252C%252520style%25253D%252522rounded%25252Cfilled%252522%25252C%252520fillcolor%25253D%252522%252523e7edff%252522%25252C%252520fontname%25253D%252522sans-serif%252522%25255D%25253B%25250A%252520%252520start%252520%25255Blabel%25253D%252522Intake%252522%25255D%25253B%25250A%252520%252520east%252520%25255Blabel%25253D%252522Review%252522%25255D%25253B%25250A%252520%252520west%252520%25255Blabel%25253D%252522Review%252522%25255D%25253B%25250A%252520%252520archive%252520%25255Blabel%25253D%252522Records%252522%25255D%25253B%25250A%252520%252520north%252520%25255Blabel%25253D%252522Notes%25252C%252520North%252522%25255D%25253B%25250A%252520%252520publish%252520%25255Blabel%25253D%252522Release%252522%25255D%25253B%25250A%252520%252520standby%252520%25255Blabel%25253D%252522Standby%252522%25255D%25253B%25250A%252520%252520start%252520-%25253E%252520east%25253B%25250A%252520%252520start%252520-%25253E%252520west%25253B%25250A%252520%252520east%252520-%25253E%252520archive%252520%25255Blabel%25253D%252522draft%252522%25255D%25253B%25250A%252520%252520east%252520-%25253E%252520north%25253B%25250A%252520%252520archive%252520-%25253E%252520east%252520%25255Blabel%25253D%252522return%252522%25255D%25253B%25250A%252520%252520archive%252520-%25253E%252520publish%25253B%25250A%252520%252520west%252520-%25253E%252520archive%25253B%25250A%252520%252520north%252520-%25253E%252520publish%25253B%25250A%252520%252520standby%252520-%25253E%252520west%25253B%25250A%25257D%25250A"
+  ],
+  "steps": [
+    [
+      "screenshot",
+      "original-01-entry",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "engine": "dot",
+        "graph": [
+          "a0",
+          "a1",
+          "a2",
+          "b3",
+          "a3",
+          "end",
+          "b0",
+          "b1",
+          "b2",
+          "start"
+        ],
+        "visible": " subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart\ndone"
+      }
+    ],
+    [
+      "click",
+      "#editor .ace_content"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n"
+    ],
+    [
+      "select",
+      "#engine select",
+      "neato"
+    ],
+    [
+      "click",
+      "#share"
+    ],
+    [
+      "screenshot",
+      "original-02-fallback",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "rif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nIntake\nReview\nReview\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby"
+      }
+    ],
+    [
+      "screenshot",
+      "original-03-opened",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": ";\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nIntake\nReview\nReview\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\ndone"
+      }
+    ],
+    [
+      "click",
+      "#download"
+    ],
+    [
+      "download",
+      "adjacent/Y14/original-link-graphviz.svg",
+      7312
+    ],
+    [
+      "click",
+      "#editor .ace_content"
+    ]
+  ],
+  "path": "original.html",
+  "shareURL": "http://localhost:8731/original.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA"
+}

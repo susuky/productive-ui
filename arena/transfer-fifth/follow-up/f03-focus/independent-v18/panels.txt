@@ -1,0 +1,52 @@
+[
+  [ 'stroke_width', '0', '99', '1' ],
+  [ 'opacity', '0', '100', '5' ],
+  [ 'angle', '-180', '180', '5' ],
+  [ 'blur', '0', '100', '5' ],
+  [ 'selected_x', null, null, null ],
+  [ 'selected_y', null, null, null ],
+  [ 'rect_width', null, null, null ],
+  [ 'rect_height', null, null, null ],
+  [ 'rect_rx', '0', '1000', '1' ],
+  [ 'image_width', null, null, null ],
+  [ 'image_height', null, null, null ],
+  [ 'circle_cx', null, null, null ],
+  [ 'circle_cy', null, null, null ],
+  [ 'circle_r', null, null, null ],
+  [ 'ellipse_cx', null, null, null ],
+  [ 'ellipse_cy', null, null, null ],
+  [ 'ellipse_rx', null, null, null ],
+  [ 'ellipse_ry', null, null, null ],
+  [ 'line_x1', null, null, null ],
+  [ 'line_y1', null, null, null ],
+  [ 'line_x2', null, null, null ],
+  [ 'line_y2', null, null, null ],
+  [ 'font_size', '1', '1000', '1' ],
+  [ 'tool_letter_spacing', '0', '100', '1' ],
+  [ 'tool_word_spacing', '0', '1000', '1' ],
+  [ 'tool_text_length', '0', '1000', '1' ],
+  [ 'path_node_x', null, null, null ],
+  [ 'path_node_y', null, null, null ],
+  [ 'starNumPoints', '1', null, '1' ],
+  [ 'RadiusMultiplier', '1', null, '2.5' ],
+  [ 'radialShift', '0', null, '1' ],
+  [ 'polySides', '1', null, '1' ],
+  [ 'se-quality', '0', '100', '5' ]
+]
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.click: Error: strict mode violation: locator('#sidepanel_handle') resolved to 2 elements:
+    1) <se-text text="ui.panel" id="sidepanel_handle" title="ui.panel_action"></se-text> aka getByTitle('ui.panel_action')
+    2) <div id="sidepanel_handle" title="Click to open side panel">Panel</div> aka getByText('Panel')
+
+Call log:
+[2m  - waiting for locator('#sidepanel_handle')[22m
+
+    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:43:30)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v18/panels.cjs:3:330 {
+  log: [ "  - waiting for locator('#sidepanel_handle')" ]
+}
+
+Node.js v24.15.0

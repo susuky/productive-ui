@@ -1,0 +1,5 @@
+const {launch,editor,screens,snapshot} = require('../replay-support/editor.cjs'),fs=require("fs");
+const site="../reviewed-v16/site";
+(async()=>{const br=await launch();try{await Promise.all(screens.map(async size=>{const errors=[],{page:p,act,open,settle}=await editor(br,site,size,errors),w=size[0];
+const record=async str=>{await p.screenshot({path:'scout'+w+str+'.png'});fs.writeFileSync('scout'+w+str+'.json',JSON.stringify({errors,snap:await snapshot(p),dom:await p.evaluate(()=>Array.from(document.querySelectorAll('[id],[title],button,input,[aria-label]')).filter(x=>x.getBoundingClientRect().width&&x.getBoundingClientRect().height).map(x=>[x.tagName,x.id,x.title?.baseVal??x.title,x.getAttribute('aria-label'),x.value,x.innerText?.slice(0,50),...['x','y','width','height'].map(k=>+x.getBoundingClientRect()[k].toFixed(1))])),svg:await p.locator('#svgcontent').evaluate(x=>x.outerHTML) },null,1))};
+await open('Amber.svg','plate');await record('A');await act('#svgcontent #plate');await settle();await record('B');console.log(w,errors,JSON.stringify(await snapshot(p)).slice(0,700));}))}finally{await br.close()}})()

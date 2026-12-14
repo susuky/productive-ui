@@ -1,0 +1,42 @@
+--- a/src/editor/components/seSpinInput.js
++++ b/src/editor/components/seSpinInput.js
+@@ -78,7 +78,7 @@
+       const attr = this.getAttribute('data-attr')
+       if (!Number.isFinite(Number(raw)) && unitAttributes.includes(attr) &&
+         SvgCanvas.isValidUnit(attr, raw, svgEditor.selectedElement)) {
+-        return SvgCanvas.convertUnit(SvgCanvas.convertToNum(attr, raw))
++        return SvgCanvas.convertToNum(attr, raw) / SvgCanvas.getTypeMap()[svgEditor.configObj.curConfig.baseUnit]
+       }
+       return Number.parseFloat(raw)
+     }
+@@ -98,7 +98,7 @@
+     if (!Number.isFinite(number)) {
+       if (!unitAttributes.includes(attr) ||
+         !SvgCanvas.isValidUnit(attr, normalized, svgEditor.selectedElement)) return false
+-      number = SvgCanvas.convertUnit(SvgCanvas.convertToNum(attr, normalized.toLowerCase()))
++      number = SvgCanvas.convertToNum(attr, normalized.toLowerCase()) / SvgCanvas.getTypeMap()[svgEditor.configObj.curConfig.baseUnit]
+     }
+     if (!Number.isFinite(number)) return false
+     if (['width', 'height', 'r', 'rx', 'ry'].includes(attr) && number < 0) return false
+--- a/packages/svgcanvas/core/svg-exec.js
++++ b/packages/svgcanvas/core/svg-exec.js
+@@ -27,7 +27,7 @@
+   transformListToTransform,
+   getTransformList
+ } from './math.js'
+-import { convertUnit, shortFloat, convertToNum } from './units.js'
++import { getTypeMap, shortFloat, convertToNum } from './units.js'
+ import { isGecko, isChrome, isWebkit } from '../common/browser.js'
+ import * as pathModule from './path.js'
+ import { NS } from './namespaces.js'
+@@ -168,8 +168,8 @@
+         out.push(` viewBox="${vb}" xmlns="${NS.SVG}"`)
+       } else {
+         if (unit !== 'px') {
+-          res.w = convertUnit(res.w, unit) + unit
+-          res.h = convertUnit(res.h, unit) + unit
++          res.w = res.w / getTypeMap()[unit] + unit
++          res.h = res.h / getTypeMap()[unit] + unit
+         }
+         out.push(
+           ' width="' + res.w + '" height="' + res.h + '" xmlns="' + NS.SVG + '"'
