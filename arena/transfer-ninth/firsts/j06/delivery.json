@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-14T16:04:25Z",
+  "endedAt": "2026-12-14T16:18:59Z",
+  "observedWorkingSeconds": 874,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Original at 320x480 and 1440x900: pasted api.txt, changed character set and wrap, matched text preview and clipboard, closed, undid and redid.",
+    "Rebuilt using node output/asciiflow-build.mjs. Editable tree output/asciiflow-upstream. Existing 28 browser tests passed using installed playwright/test instead of missing @playwright/test.",
+    "Offline nested HTTP location, Chromium 159. Actual CSS sizes 320x480 and 390x640 touch, 1440x900 keyboard. Tested empty state, touch box, undo and redo, download via both inner edges, keyboard Tab / Enter / Space / arrows / Escape, focus return, clipboard, size toggle and reload. All 24 character and wrap combinations matched text preview and clipboard on desktop.",
+    "Independently parsed and opened downloaded SVG. Verified selectable multiline text, original spaces and XML symbols, font loading, content bounds and real drag selection. Named draft resumed after export, shared drawing opened, untouched neighbor preserved. Wide and tall dark preview panned at actual size and fitted back.",
+    "Interface audit and axe in export panel found no final violations. Axe left some contrast checks incomplete for SVG and arrow. Both 200% text checks at 320px passed download with local scrolling. See output/journey-final.log, paint-final.log and edge-final.log."
+  ],
+  "interventions": [],
+  "notes": "Export > SVG uses the exact displayed vector, a white background and embedded Source Code Pro with its license. Per-line SVG text fixed flattened selection in the first tspan approach. Retained failures: first getBBox diagnostic error, three 4s tap timeouts following rapid synthetic swipes with no browser click, draft Enter focus regression fixed by returning focus to canvas, wrong shared row chosen in test, dark inactive label contrast 4.1 fixed. Slower touch drags and subsequent taps passed repeatedly. Very rapid swipe then tap remains a limitation. Font metrics inspected in browser because fontTools was unavailable. No observed queue, interruptions or outside interventions. Test processes shut down."
+}

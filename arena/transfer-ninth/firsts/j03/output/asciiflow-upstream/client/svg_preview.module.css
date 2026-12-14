@@ -1,0 +1,163 @@
+.dialog {
+  width: min(940px, 95vw);
+  height: min(750px, 92dvh);
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  border: var(--border);
+  padding: 0;
+  box-sizing: border-box;
+  font-size: var(--font-size);
+  color: var(--color-text);
+  background: var(--color-bg);
+  box-shadow: 0 10px 40px #151c2d35;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  container-type: inline-size;
+}
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+.layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(150px, 1fr) auto;
+  grid-template-areas:
+    "identity settings close"
+    "stage stage stage"
+    "footer footer footer";
+  align-items: center;
+  column-gap: 20px;
+}
+.header { display: contents; }
+.identity {
+  grid-area: identity;
+  min-width: 0;
+  padding: 12px 0 12px 18px;
+}
+.name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 1.07em;
+}
+.dimensions {
+  color: var(--export-muted);
+  font-size: .9em;
+  display: block;
+}
+.settings { grid-area: settings; min-width: 0; }
+.dialog button {
+  font: inherit;
+  color: var(--export-blue);
+  cursor: pointer;
+  border: none;
+  padding: 6px 10px;
+  min-height: 40px;
+  background: none;
+}
+.header button { grid-area: close; margin-right: 8px; }
+.dialog button:hover { background: var(--color-bg-hover); }
+.dialog button:disabled { opacity: .55; cursor: default; }
+.dialog :focus-visible {
+  outline: 2px solid var(--export-blue);
+  outline-offset: -2px;
+}
+.stage {
+  grid-area: stage;
+  align-self: stretch;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  background: var(--color-bg-hover);
+  border-block: var(--border);
+  padding: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: size;
+}
+.fit, .actual {
+  flex: none;
+  margin: auto;
+  background: #fff;
+  box-shadow: 0 0 0 1px #30384735, 0 2px 4px #30384720;
+}
+.fit {
+  width: min(100%, calc(100cqh * var(--aspect)), var(--limit));
+}
+.stage svg { display: block; cursor: text; user-select: text; }
+.fit svg { width: 100%; height: auto; }
+.empty { color: var(--color-text); text-align: center; max-width: 34ch; margin: auto; }
+.footer {
+  grid-area: footer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+}
+.zoom { display: flex; border: 1px solid var(--export-muted); }
+.zoom button {
+  min-width: 60px;
+  min-height: 38px;
+  color: var(--color-text);
+}
+.zoom [aria-pressed=true] {
+  font-weight: bold;
+  box-shadow: inset 0 -3px var(--export-blue);
+  color: var(--export-blue);
+  background: var(--color-bg-hover);
+}
+.dialog .download {
+  background: var(--export-blue);
+  color: var(--color-bg);
+  font-weight: bold;
+  padding-inline: 18px;
+}
+.dialog .download:hover { background: var(--color-text); }
+.dialog .download:focus-visible { outline-color: var(--color-bg); outline-offset: -4px; }
+.layout [role=alert] { grid-column: 1/-1; padding: 8px 14px; }
+@container (max-width: 830px) {
+  .layout {
+    grid-template-areas:
+      "identity close"
+      "settings settings"
+      "stage stage"
+      "footer footer";
+    grid-template-rows: auto auto minmax(135px, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 6px;
+  }
+  .identity { padding: 8px 0 8px 12px; }
+  .header button { margin-right: 2px; }
+  .settings { padding: 0 12px 8px; }
+  .stage { padding: 14px; }
+  .footer { padding: 10px 12px; }
+  .zoom button { min-width: 52px; min-height: 42px; }
+  .dialog .download { min-height: 44px; padding-inline: 12px; }
+}
+@media (max-width: 600px), (max-height: 500px) {
+  .dialog {
+    border: 0;
+    width: 100%;
+    height: 100dvh;
+    padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  }
+}
+
+@container (max-width: 21em) {
+  .identity { padding-block: 4px; }
+  .dimensions { white-space: nowrap; }
+  .header button { align-self: start; padding-block: 0; margin-top: 3px; }
+  .stage { padding-block: 6px; }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(110px, 1fr) auto;
+  }
+  .settings { padding-bottom: 4px; }
+  .footer { padding-block: 6px; gap: 4px; }
+}

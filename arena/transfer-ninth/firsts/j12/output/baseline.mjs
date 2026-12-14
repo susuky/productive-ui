@@ -1,0 +1,40 @@
+import {test,api,report} from './test-env.mjs'
+import assert from 'node:assert/strict'
+await test(async({page,width,height,phone,act,drag,committed})=>{
+  const id=x=>page.getByTestId(x)
+  await act(id('tool-boxes'))
+  const x=width/2,y=height/2
+  await drag(x-72,y-34,x+72,y+36)
+  await page.waitForTimeout(420)
+  const box=await committed()
+  console.log('Original drawing',box)
+  assert.ok(box.includes('└'))
+  if(!phone){
+    await page.keyboard.press('Control+z')
+    await page.evaluate(text=>navigator.clipboard.writeText(text),api)
+    await page.keyboard.press('Control+v')
+    assert.equal(await committed(),api)
+  }
+  await page.evaluate(()=>{for(let type of ['click','pointerdown','pointerup'])document.addEventListener(type,e=>console.log(type,e.target.textContent.slice(0,12)))})
+  page.on('console',m=>console.log(m.text()))
+  await act(id('export-button'))
+  if(phone && !await id('export-dialog').isVisible()){console.log('Second tap');await act(id('export-button'))}
+  await act(page.getByText('[preview]',{exact:true}))
+  const raw=await id('export-text').textContent()
+  assert.equal(raw,await committed())
+  await act(id('copy-to-clipboard'))
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),raw)
+  await act(page.getByRole('button',{name:/extended/}))
+  await act(page.getByRole('button',{name:/basic/}))
+  assert.ok((await id('export-text').textContent()).includes('+'))
+  await act(page.getByRole('button',{name:/none/}))
+  console.log('Original wrap panel bounds',await page.getByText(/semicolon/).boundingBox())
+  await page.screenshot({path:'second-'+width+'.png'})
+  await act(page.getByText(/hash/))
+  assert.ok((await id('export-text').textContent()).startsWith('# '))
+  await act(id('export-button'))
+  await act(id('tool-arrow'))
+  await drag(x+1,y+45,x+46,y+116)
+  assert.ok((await committed())!==raw)
+  console.log('Original preview, clipboard, character set, wrap and return to editing passed')
+},true)

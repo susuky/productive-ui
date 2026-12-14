@@ -1,0 +1,71 @@
+{
+  "startedAt": "2026-12-14T15:32:52.873Z",
+  "endedAt": "2026-12-14T15:47:07.509Z",
+  "observedWorkingSeconds": 854.636,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "action": "Original client before implementation. Drew with mouse and touch, pasted api.txt, changed export settings, previewed and copied text, then continued editing.",
+      "result": "Initial desktop size assertion failed for an in-bounds edit. On each phone, the first tap after dragging failed to open export, followed by a 4500 ms timeout. The repeat verified changed content and used a second tap to inspect the original workflow.",
+      "evidence": [
+        "output/before.log",
+        "output/baseline.log"
+      ]
+    },
+    {
+      "action": "Rebuilt the full copied source with node output/asciiflow-build.mjs and served it under /my/tools/asciiflow/ on one local HTTP origin.",
+      "result": "Passed. No off-origin dependencies or browser console errors in final checks. Chromium 159 headless with GPU disabled, en-US, DPR 1, service workers blocked, mobile touch contexts for phones."
+    },
+    {
+      "action": "At measured CSS viewports 1440x900, 390x640 and 320x480, opened the empty export, drew on the canvas, previewed and downloaded SVG, switched to basic characters and semicolon comments, copied, compared text preview and downloaded again.",
+      "result": "Passed. Keyboard Tab, Enter, Shift+Tab, arrows, End and Escape on desktop. Touch drawing, single taps and scrolling on phones. All six saved documents independently reopened as SVG. Each row matched the export text, the embedded font loaded, row selection worked, and no row bounds were clipped.",
+      "evidence": [
+        "output/final.log",
+        "output/final-1440.svg",
+        "output/final-390.svg",
+        "output/final-320.svg"
+      ]
+    },
+    {
+      "action": "Returned to editing, added an arrow, checked the updated preview, undid, redid and reloaded the drawing and settings at all three sizes.",
+      "result": "Passed.",
+      "evidence": [
+        "output/final.log"
+      ]
+    },
+    {
+      "action": "Created Plan A & B, typed text including XML punctuation and a blank line, drag-selected and copied API in the SVG. Compared all 12 wrap choices with raw text and saved SVG on desktop. Tested a wide drawing, 100% view and fit.",
+      "result": "Passed. The selected text was API. The filename was Plan A & B.svg. Spaces, special characters and blank rows were preserved.",
+      "evidence": [
+        "output/large.log"
+      ]
+    },
+    {
+      "action": "In dark mode at both phone sizes, touch-drew a large box and arrow, opened SVG, panned at 100%, returned to fit, and compared backticks and star-filled wrappers against saved files and text previews.",
+      "result": "Passed. The drawing, controls and panel fitted both viewports. The guide's lintPage checks returned no findings in the final light and dark runs. Screenshots reviewed directly.",
+      "evidence": [
+        "output/large.log",
+        "output/large-320.png",
+        "output/large-390.png",
+        "output/final-1440.png"
+      ]
+    }
+  ],
+  "failures": [
+    "Original desktop assertion and two phone timeouts described in checks. Original failure screenshots retained under output/issue-*.png.",
+    "An early log read preceded file creation. One build command used the wrong relative script path. Corrected both.",
+    "First standalone resource assertion included Chromium's local favicon on all three viewports. The repeat logged and exempted only the local /favicon.ico. See output/first.log and output/second-run.log.",
+    "The initial mobile toolbar still needed a second tap after dragging and wrapped help onto its own line at 320px. Both fixed and retested.",
+    "Named drawing first exported with %26 in place of &. Dark labels initially had low contrast. Both corrected and retested. See output/edges.log and output/large.log."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "notes": "Export > SVG preview > download SVG. Uses the same committed drawing and formatted string as clipboard and text preview. The standalone paper is white with dark text and an embedded licensed font, independent of the editor theme. The original editable source copy and reproducible build are in output. Testing used isolated local sessions, all closed before delivery. No independent reviewer."
+}

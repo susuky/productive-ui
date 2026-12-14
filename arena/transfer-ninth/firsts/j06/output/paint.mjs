@@ -1,0 +1,41 @@
+import {tour,sample} from './browser.mjs';
+import {readFile,writeFile} from 'node:fs/promises';
+import {auditInterface} from '../guide/scripts/audit-interface.mjs';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+const label=process.argv[2]||'first';
+await tour(async({page,test,width,mobile,context,shot,click,paste,committed})=>{
+  await paste(sample);
+  await click(test('export-button'));
+  if(width===320)await shot(label+'-choices');
+  await click(test('preview-svg'));
+  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForTimeout(240);
+  await shot(label+'-svg');
+  const svg=page.locator('#export-panel svg');
+  console.log('svg bbox',await svg.boundingBox());
+  console.log('texts match',(await svg.locator('text').allTextContents()).join('\n')===sample,await svg.evaluate(el=>[el.getAttribute('width'),el.getAttribute('height'),el.querySelector('text').getComputedTextLength(),el.querySelector('text').getBBox().width]));
+  const scan=await page.evaluate(auditInterface,{root:'#export-panel',minTextPx:12,targetPx:24});
+  const axe=await new AxeBuilder({page}).include('#export-panel').analyze();
+  await writeFile('output/'+label+'-audit-'+width+'.json',JSON.stringify({scan,axe}));
+  console.log('audit',scan.findings,axe.violations.map(f=>[f.id,f.nodes.length]),'incomplete',axe.incomplete.map(n=>n.id));
+  const d=page.waitForEvent('download');
+  await click(test('download-svg'));
+  const download=await d;
+  const path='output/'+label+'-'+width+'.svg';
+  await download.saveAs(path);
+  let source=await readFile(path,'utf8');
+  console.log('downloaded',download.suggestedFilename(),source.length,source.slice(0,180),source.slice(-1000));
+  let p=await context.newPage();
+  await p.goto('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(source));
+  console.log('reopened',await p.evaluate(async()=>{
+    await document.fonts.ready;
+    const el=document.querySelector('g');
+    if(!el)return document.documentElement.textContent.slice(0,300);
+    document.getSelection().selectAllChildren(el);
+    return [el.getBBox().width,document.querySelector('text').getComputedTextLength(),document.getSelection().toString(),document.fonts.check('20px ASCIIFlowExport')];
+  }));
+  if(width===320)await p.screenshot({path:'output/'+label+'-reopened-320.png'});
+  await p.close();
+  assert.equal(await committed(),sample);
+})

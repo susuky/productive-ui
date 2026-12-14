@@ -1,0 +1,840 @@
+/* ==========================================================================
+   Top bar — floating, content-fit, terminal aesthetic with box-drawing
+   ========================================================================== */
+
+.topBarWrapper {
+  position: fixed;
+  top: var(--space-xl);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding: 0 var(--space-xl);
+  box-sizing: border-box;
+}
+
+.topBar {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg);
+  border: var(--border);
+  user-select: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+/* --- Primary row --- */
+
+.topRow {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-md);
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+/* --- Secondary row (contextual: file list, help, export, freeform chars) --- */
+
+.secondRow {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg);
+  border: var(--border);
+  border-top: none;
+  margin-top: -1px;
+  padding: var(--space-md);
+  white-space: normal;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+/* --- Branding --- */
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.brand:hover {
+  opacity: 0.7;
+}
+
+/* --- Plain text menu triggers --- */
+
+.menuBarBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-md);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  outline: none;
+}
+
+.menuBarBtn:hover {
+  color: var(--color-text);
+}
+
+.menuBarBtnActive {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+/* --- Separator: box-drawing vertical │ --- */
+
+.sep {
+  color: var(--color-border);
+  padding: 0 var(--space-sm);
+  line-height: 1;
+  font-size: var(--font-size);
+}
+
+/* --- Tool tabs --- */
+
+.toolTab {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-sm);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  line-height: 1;
+  outline: none;
+}
+
+.toolTab:hover {
+  color: var(--color-text);
+}
+
+.toolTabActive {
+  font-weight: bold;
+}
+
+/* --- Bracket-wrapped action buttons --- */
+
+.actionBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: 0 var(--space-xs);
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  outline: none;
+}
+
+.actionBtn:hover {
+  opacity: 0.7;
+}
+
+/* --- Shared drawing banner --- */
+
+.sharedBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+/* --- File list (in second row) --- */
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.fileRowActive {
+  font-weight: bold;
+}
+
+.fileRowName {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  outline: none;
+  white-space: pre;
+}
+
+.fileRowName:hover {
+  color: var(--color-accent);
+}
+
+.fileRowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+}
+
+.fileRowAction {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0 var(--space-xs);
+  outline: none;
+}
+
+.fileRowAction:hover {
+  color: var(--color-text);
+}
+
+/* --- Inline rename input --- */
+
+.fileRowRenameInput {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.fileRowRenameInput::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* --- Inline confirm (delete confirmation) --- */
+
+.fileRowConfirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+  color: var(--color-danger);
+  font-size: var(--font-size);
+}
+
+/* --- Draw panel (in second row) --- */
+
+.drawPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.drawHint {
+  color: var(--color-text-muted);
+}
+
+.drawExpandBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  outline: none;
+}
+
+.drawExpandBtn:hover {
+  color: var(--color-text);
+}
+
+/* --- Character picker (in second row) --- */
+
+.charPicker {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.charBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.charBtn:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-light);
+}
+
+.charBtnActive {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* --- Help content (inline in second row, table layout) --- */
+
+.helpContent {
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.helpGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--space-md);
+}
+
+.helpGrid > span {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.helpGrid > span:nth-child(odd) {
+  white-space: nowrap;
+}
+
+.helpSection {
+  color: var(--color-text-muted);
+  font-weight: bold;
+}
+
+.helpDivider {
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-xs) 0;
+}
+
+.helpExplainer {
+  color: var(--color-text-muted);
+}
+
+.helpLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.helpLink:hover {
+  opacity: 0.7;
+}
+
+/* --- View panel (in second row) --- */
+
+.viewPanel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+
+.viewLabel {
+  color: var(--color-text-muted);
+}
+
+.viewValue {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+/* --- Export --- */
+
+.tools {
+  display: contents;
+}
+
+.topBarWrapper button:focus-visible,
+.topBarWrapper a:focus-visible,
+.topBarWrapper [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.exportPanel {
+  --export-ink: #33577b;
+  --export-copy: #466727;
+  --export-set: #1c6569;
+  --export-wrap: #79416f;
+  --export-action: #345c84;
+  --export-on-action: white;
+  --preview-height: min(55dvh, 100dvh - 200px);
+  color: var(--color-text);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+:global(.dark) .exportPanel {
+  --export-ink: var(--color-accent);
+  --export-copy: var(--color-success);
+  --export-set: var(--color-cyan);
+  --export-wrap: #d9acd0;
+  --export-action: var(--color-accent);
+  --export-on-action: var(--color-bg);
+}
+
+.exportPanel button {
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  background: none;
+  border: 1px solid transparent;
+  padding: 0 var(--space-sm);
+  min-height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.exportPanel button:hover {
+  background: var(--color-bg-hover);
+}
+
+.exportPanel button:active {
+  background: var(--color-border);
+}
+
+.exportRow,
+.exportOptions,
+.exportActions,
+.svgActions,
+.scale {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.exportRow {
+  font-size: 14px;
+}
+
+.exportOptions {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.exportSelect {
+  flex: 1 1 0;
+  min-width: 0;
+  position: relative;
+  color: var(--export-set);
+}
+
+.exportSelect + .exportSelect {
+  color: var(--export-wrap);
+}
+
+.exportPanel .customSelectTrigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 4px 8px;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  background: var(--color-bg-raised);
+  border: var(--border);
+}
+
+.exportSelectLabel {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  grid-column: 1 / -1;
+}
+
+:global(.dark) .exportSelectLabel {
+  color: var(--color-text);
+}
+
+.exportValue {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.customSelectChevron {
+  margin-left: 2px;
+}
+
+.customSelectPanel {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  z-index: 50;
+  background: var(--color-bg);
+  border: var(--border);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.14);
+  min-width: 100%;
+  width: max-content;
+  max-height: calc(100dvh - 150px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+}
+
+.exportSelect:last-child .customSelectPanel {
+  left: auto;
+  right: 0;
+}
+
+.exportPanel .customSelectOption {
+  display: block;
+  width: 100%;
+  color: var(--color-text);
+  text-align: left;
+  white-space: pre;
+  padding-inline: var(--space-md);
+}
+
+.exportPanel .customSelectOption[aria-pressed=true] {
+  color: inherit;
+  font-weight: bold;
+  background: var(--color-bg-raised);
+}
+
+.exportActions {
+  gap: var(--space-xs);
+}
+
+.exportPanel .textToggle {
+  color: var(--export-ink);
+}
+
+.exportPanel .copyText {
+  color: var(--export-copy);
+}
+
+.exportPanel .svgToggle {
+  color: var(--export-ink);
+  border-color: currentColor;
+  font-weight: 500;
+  padding-inline: var(--space-md);
+  margin-left: var(--space-sm);
+}
+
+.exportPanel .textToggle[aria-pressed=true],
+.exportPanel .svgToggle[aria-pressed=true] {
+  background: var(--color-bg-hover);
+}
+
+.shortLabel {
+  display: none;
+}
+
+.exportPreview,
+.emptyPreview,
+.svgPanel {
+  margin-top: var(--space-md);
+}
+
+.exportPreview {
+  border-top: var(--border);
+  padding-top: var(--space-md);
+  overflow: auto;
+  max-height: var(--preview-height);
+}
+
+.exportPreviewText {
+  font-family: var(--font-mono);
+  white-space: pre;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.emptyPreview {
+  border-top: var(--border);
+  padding: var(--space-lg) 0 var(--space-sm);
+}
+
+.svgViewport {
+  display: flex;
+  box-sizing: border-box;
+  padding: 12px;
+  max-height: var(--preview-height);
+  min-height: min(125px, var(--preview-height));
+  background: var(--color-bg-raised);
+  border: var(--border);
+  overflow: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+
+.svgViewport svg {
+  display: block;
+  margin: auto;
+  flex: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.svgViewport:not(.actualSize) svg {
+  max-width: 100%;
+  max-height: calc(var(--preview-height) - 26px);
+  width: auto;
+  height: auto;
+}
+
+.svgViewport text {
+  cursor: text;
+}
+
+.svgActions {
+  padding-top: var(--space-md);
+  font-size: 14px;
+}
+
+.filename {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dimensions {
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.scale {
+  margin-left: auto;
+  gap: 0;
+}
+
+.scale button {
+  padding-inline: var(--space-md);
+  color: var(--export-ink);
+}
+
+.scale button[aria-pressed=true] {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.exportPanel .download {
+  background: var(--export-action);
+  color: var(--export-on-action);
+  padding-inline: var(--space-lg);
+  font-weight: 500;
+}
+
+.exportPanel .download:hover {
+  background: var(--export-ink);
+}
+
+.exportPanel .download:focus-visible {
+  outline-color: var(--export-on-action);
+  outline-offset: -4px;
+}
+
+.exportPanel .download span {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Keep the file controls and drawing tools on separate lines on phones. */
+@media (max-width: 840px) {
+  .topBarWrapper {
+    top: var(--space-sm);
+    padding: 0 var(--space-sm);
+  }
+
+  .topBar {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .topRow {
+    padding: 0;
+    justify-content: space-evenly;
+  }
+
+  .topRow > .sep {
+    display: none;
+  }
+
+  .topRow .brand,
+  .topRow button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 40px;
+    padding: 0 3px;
+    flex: 1 0 auto;
+  }
+
+  .tools,
+  .sharedBanner {
+    display: flex;
+    width: 100%;
+    order: 1;
+    border-top: 1px solid var(--color-border-light);
+    justify-content: space-evenly;
+    align-items: center;
+  }
+
+  .menuBarBtnActive,
+  .toolTabActive {
+    background: var(--color-bg-hover);
+  }
+
+  .fileRow {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .fileRowName {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .secondRow {
+    max-width: 100%;
+  }
+
+  .exportPanel {
+    --preview-height: min(63dvh, 100dvh - 265px);
+  }
+
+  .exportRow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .exportActions {
+    justify-content: space-between;
+  }
+
+  .exportPanel button {
+    min-height: 40px;
+  }
+
+  .exportPanel .customSelectOption {
+    min-height: 42px;
+  }
+
+  .customSelectPanel {
+    max-height: calc(100dvh - 160px);
+  }
+
+  .svgPanel,
+  .exportPreview {
+    margin-top: var(--space-sm);
+  }
+
+  .svgActions {
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+  }
+
+  .svgViewport {
+    padding: 6px;
+  }
+
+  .svgViewport:not(.actualSize) svg {
+    max-height: calc(var(--preview-height) - 14px);
+  }
+}
+
+@media (max-width: 480px) {
+  .wideLabel,
+  .dimensions {
+    display: none;
+  }
+
+  .shortLabel {
+    display: inline;
+  }
+
+  .svgActions {
+    font-size: 13px;
+  }
+
+  .scale button {
+    padding-inline: 5px;
+  }
+
+  .exportPanel .download {
+    padding-inline: var(--space-md);
+  }
+
+  .topRow {
+    --font-size: 14px;
+  }
+
+  .topRow .brand,
+  .topRow button {
+    padding-inline: 1px;
+  }
+}
+
+@media (max-width: 359px) {
+  .topRow {
+    --font-size: 13px;
+  }
+
+  .secondRow {
+    padding: 6px;
+  }
+
+  .exportPanel .svgToggle {
+    margin: 0;
+    padding-inline: 5px;
+  }
+
+  .exportPanel .textToggle,
+  .exportPanel .copyText {
+    padding-inline: 1px;
+  }
+
+  .exportRow {
+    font-size: 13px;
+  }
+
+  .exportPanel .download span {
+    display: none;
+  }
+
+  .exportPanel .download {
+    padding-inline: 5px;
+  }
+
+  .exportSelect + .exportSelect {
+    flex-grow: 1.13;
+  }
+}

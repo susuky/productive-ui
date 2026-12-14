@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-14T15:25:58.985Z",
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, exercised the original search, status filter, placeholder rejection, save draft, undo, redo, approval, reload, JSON downloads, French import, catalog re-open and guide interaction. Passed. See output/original.log.",
+    "Playwright 1.65.2 on Node 24.15.0 with headless Chromium 159, --disable-gpu, en-US, DSF 1, service workers blocked. The local HTTP harness served site/ under /desk/ and blocked external requests. Actual CSS viewports were 1440x900, 390x640 and 320x480. Each run closed its browser and server.",
+    "Desktop keyboard review passed approval and focus advance, undo and redo, blank rejection, previous/next with a held edit across reload, save draft, repeated/unknown/missing token rejection, reordered token insertion, list arrows and Enter, search, status changes, scoped completion, Clear and Cancel. See output/review-desktop.log.",
+    "Downloaded and reopened the working catalog and checked all exported visitor strings. Loaded the pack in the separate guide at 390x640. Guest, reordered index and total, floor, story, forward, final stop, back and English fallback passed.",
+    "Both touch phone sizes passed editing, missing token recovery, next and previous, draft save, undo and redo, list search, filter, Clear, file chooser and shortcuts. Completed all five unfinished French entries, undid and redid the final approval, reloaded, downloaded the French pack and reopened the full list. See output/review-phone.log.",
+    "Original editor storage and an additional catalog with repeated tokens, extra metadata and arbitrary keys passed import, draft retention, wrap, export, pending edits across filters, undo/redo, reload and cancel. See output/custom.log.",
+    "First mobile list layout exceeded the available width, notably clipping the 320px status filter. Original observations kept in output/list320.png and output/list390.png. After fixing the grid, the final viewport and horizontal control checks passed at all three sizes. See output/listFixed320.png and output/visual.log."
+  ],
+  "interventions": [],
+  "notes": [
+    "Unfinished combines draft and empty entries. Approve and Save draft advance through the current filtered results in catalog order. Pending edits stay separate from saved catalog data until committed. The independent visitor guide, both catalogs and license were left intact.",
+    "One oversized editor write returned INVALID_ARGUMENT. Writing the same source in two parts succeeded. A brief queued command overlapped ongoing work, with no measured queue-only interval deducted."
+  ],
+  "endedAt": "2026-12-14T15:40:10.409Z",
+  "observedWorkingSeconds": 851.424
+}
