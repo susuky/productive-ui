@@ -1,0 +1,7 @@
+const {run,screens,util}=require('./util.cjs')
+run(async e=>{let {open,act,settle,loc,glyph,point,tx,say,key,history,download,sel,focus,hist,record,w,touch,ss}=util(e)
+await open(touch?'mobile-'+w+'-positioned.svg':'pos-1440-positioned.svg','duo')
+await act('#tool_select')
+let g=await glyph('duo',0,.4);await point(g);await settle();let a=await tx('before','duo',{g});say(a.sel,g)
+await key('ArrowDown');await settle();let b=await tx('step','duo');await history('undo');let u=await tx('undo','duo');await history('redo');let r=await tx('redo','duo');say('undo',[a.undo,b.undo,u.undo,r.undo],r.xml);await download('continued')
+},{sizes:screens,name:'last'})

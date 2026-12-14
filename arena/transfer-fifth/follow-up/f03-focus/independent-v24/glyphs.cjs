@@ -1,0 +1,13 @@
+const {run,art,screens,util,fs}=require('./util.cjs')
+async function check(e){let {open,tx,glyph,edit,ss,k,key,point,history,download,reopen,drag,loc,say,w,settle,p,touch}=util(e)
+let file=process.argv[2]||'upstream-round.svg';await open(file,'fir');await edit('pine1',3);let r=await tx('tool');say('entry',r.field,r.a,r.cursor)
+for(let [name,id,n,t] of [['right','pine3',1,.8],['left','pine2',0,.18],['right','pine2',0,.79],['left','pine2',5,.21],['right','pine1',2,.83],['left','pine3',4,.16]]){
+let g=await glyph(id,n,t);await point(g);let a=await tx(name+id+n,'verse',{g});let expected=r.field.indexOf({pine1:'Rose',pine2:'Moss',pine3:'Tree'}[id])+n+(t>.5?1:0);say(name+id+n,[a.a,a.b,expected,a.cursor,g.hit]);if(a.a!==expected||a.b!==expected)await ss('mis'+name+id+n)}
+let g=await glyph("pine2",5,.23);await point(g);await k.type('Q');let q=await tx('insert');say('insert',q.field,q.sub,q.undo);await ss('q');await key("Control+z");let u=await tx('restore');say('restore',u.field,u.a,u.b,u.sub);await key("Control+Shift+z");let y=await tx('redo');say('redo',y.field,y.a,y.b);await key('Control+z')
+await key("Home");await key('End');await key('ArrowLeft');let nav=await tx('navigate');say('nav',nav.undo,nav.redo,nav.xml===u.xml)
+await drag(await glyph('pine2',1,.16),await glyph("pine2",3,.77));let dr=await tx('drag');say('drag',dr.a,dr.b,dr.dir,dr.field.slice(dr.a,dr.b));await ss('drag');if(w===1440)say(await loc('#svgroot').evaluate(e=>[...e.querySelectorAll('[id]')].map(o=>o.id).filter(x=>/text|highlight/i.test(x))));if(dr.a!==dr.b){await k.type('isk');await tx('drag-replace');await key('Control+z');await tx('drag-u1');await key('Control+z');await key('Control+z');await tx('drag-u3')}
+await drag(await glyph('pine3',2,.82),await glyph('pine2',5,.18));let cross=await tx('cross');say('cross',cross.a,cross.b,cross.dir,cross.field.slice(cross.a,cross.b));await ss('cross')
+let f=await glyph('pine1',6,.3);await point(f);await point(f,2);let dd=await tx('double');say('double',dd.a,dd.b,dd.field.slice(dd.a,dd.b));await ss('double')
+await k.insertText("Sol");let replace=await tx('double-replace');say('replace',replace.field,replace.sub);await key("Control+z");await tx('double-undo');await key('Control+y');await tx('double-redo');let saved=await download('native');await reopen(saved,'verse',async f=>{let sub=util({...e,...f,p:f.page,ctx:f.page.context(),loc:s=>f.page.locator(s),k:f.page.keyboard,key:v=>f.page.keyboard.press(v),prefix:e.prefix+'-fresh'});await sub.edit('verse',1);let before=await sub.tx("before-more");await sub.k.type('Z');let re=await sub.tx('continue');say('continue',before.field,re.field);await sub.download('more','#tool_save')})}
+run(check,{sizes:screens,name:process.argv[3]||'glyph'})
+

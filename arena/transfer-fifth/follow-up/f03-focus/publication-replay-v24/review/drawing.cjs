@@ -1,0 +1,10 @@
+const {run,screens,util,art}=require('./util.cjs')
+run(async e=>{let {p,open,act,ss,loc,key,k,download,record,field,history,settle,say,focus,shape,glyph,point,drag,w,touch,sel,hist}=util(e)
+await open(art,'fir')
+let rect=await loc('#svgcontent').boundingBox();let q=(x,y)=>({x:x+rect.x,y:y+rect.y})
+const see=async label=>{let a={selected:await sel(),active:(await focus())[0],hist:await hist(),xml:await loc('#svgcontent').evaluate(e=>e.outerHTML)};record(label,a);say(label,a.selected,a.active,a.hist.undo,a.xml.slice(-265))}
+await act('#tools_rect');await drag(q(177,11),q(210,53));await settle();await see('rect')
+await act('#tool_line');await drag(q(173,67),q(217,95));await settle();await see('line')
+await act('#tool_text');await point(q(118,142));await k.type('Hazel');await key('ArrowLeft');await k.type('3');await see('newtext');await key('Control+z');await see('u');await key('Control+y');await see('r');await key('Escape');await act('#tool_select');await ss('drawing');await download('drawn')
+await act('#tool_layerView');await settle();await ss('layer');say(await loc('[id*=layer]:visible').evaluateAll(es=>es.map(e=>e.id)))
+},{sizes:screens,name:'draw'})

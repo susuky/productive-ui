@@ -1,0 +1,44 @@
+Actual viewport [ 1440, 900, 1440, 0, 'en-US', 1 ]
+1440 verified clamps at 0 and 20000 with duration preserved, separate targets even at 1 ms, undo and width
+Actual viewport [ 390, 640, 390, 1, 'en-US', 1 ]
+locator.fill: Timeout 4000ms exceeded.
+Call log:
+[2m  - waiting for locator('#start')[22m
+[2m    - locator resolved to <input min="0" step="1" id="start" max="19999" required="" type="number" inputmode="numeric"/>[22m
+[2m    - fill("19999")[22m
+[2m  - attempting fill action[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m      - waiting 100ms[22m
+[2m    8 × waiting for element to be visible, enabled and editable[22m
+[2m      - element is not visible[22m
+[2m    - retrying fill action[22m
+[2m      - waiting 500ms[22m
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h17/output/edges.cjs:49:72
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h17/output/browser.cjs:40:3) {
+  log: [
+    "  - waiting for locator('#start')",
+    '    - locator resolved to <input min="0" step="1" id="start" max="19999" required="" type="number" inputmode="numeric"/>',
+    '    - fill("19999")',
+    '  - attempting fill action',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '      - waiting 100ms',
+    '    8 × waiting for element to be visible, enabled and editable',
+    '      - element is not visible',
+    '    - retrying fill action',
+    '      - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

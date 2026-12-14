@@ -1,0 +1,1 @@
+The recorded site and source are preserved in arena/transfer-fifth/follow-up/f03-focus/reviewed-v23/snapshot.tar.xz. Use the public prepare-replay.py in a fresh directory. Original judgments and outputs remain preserved.

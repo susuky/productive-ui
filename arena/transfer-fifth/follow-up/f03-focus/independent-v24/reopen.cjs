@@ -1,0 +1,8 @@
+const {fs,path,screens,editor,site,launch}=require('./util.cjs')
+const name=process.argv[2]||"quant",type=process.argv[3]||"^(iso-(num|base)|pal)-"
+async function reopen(){let browser=await launch()
+try{await Promise.all(screens.map(async size=>{let w=size[0],pat=new RegExp(type);let files=fs.readdirSync('.').filter(n=>n.endsWith('.svg')&&pat.test(n)&&n.includes('-'+w+'-'));for(let file of files){let errors=[],e=await editor(browser,site,size,errors),p=e.page;p.setDefaultTimeout(4000)
+try{let d=p.waitForEvent('filechooser');await e.act('#main_button');await e.act('#tool_open');await (await d).setFiles(path.resolve(file));await p.waitForFunction(()=>window.svgEditor.svgCanvas.undoMgr.getUndoStackSize()>=1);await e.settle();let xml=await p.locator('#svgcontent').evaluate(e=>e.outerHTML);let rec={file,xml,errors};if(file.includes('imported')||file.includes('drawn')||file.includes('num32')||file.includes('labelled')||file.includes('positioned')||file.includes('composed')||file.includes('multi-fill')||file.includes('redoB')){let id=file.includes('redoB')?'mochi':file.includes('drawn')?null:'lake';if(id){await e.shape(id);await p.keyboard.press('ArrowDown');await e.settle();rec.edited=await p.locator('#svgcontent #'+id).evaluate(e=>e.outerHTML);rec.more=name+'-'+file;rec.suggested=await e.save(rec.more,'#tool_save')}}
+fs.appendFileSync(name+'-fresh-'+w+'.jsonl',JSON.stringify(rec)+'\n');if(errors.length)console.log('errors',file,errors)}catch(error){console.log('FAIL',file,String(error).slice(0,320));await p.screenshot({path:name+'-'+file+'.png'})}finally{await p.context().close()}}
+console.log(name,w,files.length)}))}finally{await browser.close()}}
+reopen()

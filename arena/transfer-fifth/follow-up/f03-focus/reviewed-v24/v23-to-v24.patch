@@ -1,0 +1,56 @@
+--- a/packages/svgcanvas/core/text-actions.js
++++ b/packages/svgcanvas/core/text-actions.js
+@@ -38,6 +38,8 @@
+   #selblock = null
+   #blinker = null
+   #chardata = []
++  #renderedChars = []
++  #inputOffsets = []
+   #textbb = null // , transbb;
+   #matrix = null
+   #lastX = null
+@@ -210,14 +212,15 @@
+     }
+     // Determine if cursor should be on left or right of character
+     let charpos = this.#curtext.getCharNumAtPosition(pt)
+-    if (charpos < 0) {
+-      // Out of text range, look at mouse coords
+-      charpos = this.#chardata.length - 2
+-      if (mouseX <= this.#chardata[0].x) {
+-        charpos = 0
+-      }
+-    } else if (charpos >= this.#chardata.length - 2) {
+-      charpos = this.#chardata.length - 2
++    if (charpos >= 0) {
++      const glyph = this.#renderedChars[charpos]
++      const offset = this.#inputOffsets[charpos]
++      return offset + (mouseX > glyph.x + glyph.width / 2 ? 1 : 0)
++    }
++    // Out of text range, look at mouse coords.
++    charpos = this.#chardata.length - 2
++    if (mouseX <= this.#chardata[0].x) {
++      charpos = 0
+     }
+     const charbb = this.#chardata[charpos]
+     const mid = charbb.x + charbb.width / 2
+@@ -586,6 +589,8 @@
+     // Input offsets include whitespace that SVG collapses. Keep those offsets
+     // mapped to rendered glyphs without rewriting the text or its tspan nodes.
+     const rendered = this.#chardata
++    this.#renderedChars = rendered
++    this.#inputOffsets = []
+     const input = this.#textinput.value
+     const collapse = ['normal', 'nowrap', 'pre-line'].includes(getComputedStyle(this.#curtext).whiteSpace)
+     const lastVisible = input.trimEnd().length
+@@ -597,9 +602,11 @@
+       this.#chardata.push(rendered[Math.min(position, len)])
+       const whitespace = /\s/.test(input[n] || '')
+       if (!collapse || !whitespace) {
++        this.#inputOffsets[position] = n
+         position++
+         started = true
+       } else if (started && !space && n < lastVisible) {
++        this.#inputOffsets[position] = n
+         position++
+       }
+       space = whitespace

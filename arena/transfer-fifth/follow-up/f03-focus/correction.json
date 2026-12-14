@@ -4,7 +4,7 @@
   "purpose": "Restore canvas arrow movement after pointer-activated history actions, while keeping keyboard toolbar focus.",
   "firstSubmissionChanged": false,
   "frozenSkillChanged": false,
-  "reviewStatus": "failed independent-v23",
+  "reviewStatus": "failed independent-v24",
   "localVerification": {
     "observedAt": "2026-12-13T17:45:53.945Z",
     "originalReproductions": 3,
@@ -23,38 +23,40 @@
     ],
     "independentReview": "pending"
   },
-  "revision": "document-history-v23",
+  "revision": "document-history-v24",
   "localValidation": {
     "status": "passed-author-replay",
-    "evidence": "output/v23/accepted-readback.json",
-    "groups": 12,
-    "nativeSvg": 12,
-    "freshBrowsers": 12
+    "evidence": "output/v24/accepted-readback.json",
+    "groups": 54,
+    "nativeSvg": 54,
+    "freshBrowsers": 18
   },
-  "updatedAt": "2026-12-14T03:58:25.956960+00:00",
-  "independentReview": "independent-v23",
-  "previousVersion": "reviewed-v22",
+  "updatedAt": "2026-12-14T04:32:58.913424+00:00",
+  "independentReview": "independent-v24",
+  "previousVersion": "reviewed-v23",
   "typingRepair": "Remove delayed automatic selection after new text creation; retain native textActions cursor.",
-  "patch": "reviewed-v23/first-to-v23.patch",
-  "change": "Preserve fractional opacity in the numeric control and native SVG serialization; independent review found legacy text hit-offset mismatch.",
-  "incrementalPatch": "reviewed-v23/v22-to-v23.patch",
+  "patch": "reviewed-v24/first-to-v24.patch",
+  "change": "Map rendered glyphs to input offsets; independent review found double-click word boundaries still using raw SVG text.",
+  "incrementalPatch": "reviewed-v24/v23-to-v24.patch",
   "remainingObservedProblems": [
-    "Pointer or touch hits on a second line of an indented legacy SVG insert into the first line."
+    "Desktop double-click selects the wrong word range in native legacy SVG and crosses visible line boundaries in compact SVG."
   ],
   "status": "failed-independent-review",
-  "reviewEntry": "reviewed-v23/site/index.html",
-  "reviewContract": "REVIEW-v23.md",
-  "frozenAt": "2026-12-14T03:33:31.121786+00:00",
-  "previousObservedProblems": "independent-v22/FINAL",
+  "reviewEntry": "reviewed-v24/site/index.html",
+  "reviewContract": "REVIEW-v24.md",
+  "frozenAt": "2026-12-14T03:58:25.956960+00:00",
+  "previousObservedProblems": "independent-v23/FINAL",
   "latestIndependent": {
-    "version": "v23",
-    "status": "failed",
-    "evidence": "independent-v23/FINAL",
-    "results": "independent-v23/results.json"
-  },
-  "upstreamPatch": "reviewed-v23/upstream-to-v23.patch",
-  "currentDevelopment": {
     "version": "v24",
-    "status": "pending-independent-review"
+    "status": "failed",
+    "evidence": "independent-v24/FINAL",
+    "results": "independent-v24/results.json"
+  },
+  "upstreamPatch": "reviewed-v24/upstream-to-v24.patch",
+  "currentDevelopment": {
+    "version": "v26",
+    "status": "pending-independent-review",
+    "frozenAt": "2026-12-14T04:57:35.814757+00:00",
+    "previousIndependent": "v25 failed: Save clears the text selection; immediate history and typing lose focus."
   }
 }

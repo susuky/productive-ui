@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-14T04:29:55Z",
+  "endedAt": "2026-12-14T04:44:39Z",
+  "observedWorkingSeconds": 884,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Original host opened the layered fixture via keyboard and touch. See output/orig.log and original screenshots. Short-screen alternatives are in output/study0-320.png and study1-320.png.",
+    "output/full.log and output/final.cjs. PASS in en-US Chromium, DPR 1, CSS 1440x900 mouse/keyboard, 390x640 and 320x480 mobile/touch. Localhost HTTP under a subdirectory with external requests blocked. Native open, paint before pinning, pin, paint again, review full Before/After and Split, move divider, return with unchanged state, undo, compare, redo, hide/show and select layer, cancel and confirm replacement.",
+    "Decoded downloaded 240x160 PNGs pixel by pixel. Zero differing pixels from expected split at x=74 and full native Export on all three sizes. Three-layer Save As JSON reopened in original miniPaint with same active layer and composite. Fresh independent browser contexts reopened the portable proof, restored before and divider, accepted another paint gesture and exported the updated split with zero mismatches.",
+    "output/edges.log and edges2.log. Native PNG, pencil, 150% desktop zoom, endpoint drags, keyboard Home/End, Shift+Arrow and PageUp, x=194 export, undo/redo, malformed proof rejection and successful retry. Both phones used touch gestures and tapped file selection. All passed on completed replays.",
+    "output/audit2.log. Rendered audit and axe on comparison toolbar, review and replacement dialog at all three sizes had no findings. Checked 200% text with enlarged and fixed root in review at 320 and 1440. At 320 enlarged text wraps and requires scrolling.",
+    "All test processes completed. Test harness closed browsers and HTTP servers in finally blocks."
+  ],
+  "failures": [
+    "One runner process-limit rejection was retried. No measurable queued duration was deducted. System chromium command absent, installed Playwright Chromium used.",
+    "Initial desktop chooser timed out at 3 s in first.log. Same key sequence passed in initial.log and full.log. Initial desktop Tab navigation missed Pin in trip1.log and cycled on detail_color in desk1.log. Fixed canvas Tab and duplicate color focus, replay passed.",
+    "Initial canvas stacking obscured divider, phone overlays obstructed menu and export, and immediate phone tool icons loaded late. Fixed stacking, menu visibility and tool layout. Retained initial and updated screenshots.",
+    "Additional 390 pencil test had a 7 s download timeout after repeated edge drags in edges.log. Replayed with 250 ms pause before tapping download in edges2.log, succeeded. Cause of the isolated timeout unresolved."
+  ],
+  "interventions": []
+}
