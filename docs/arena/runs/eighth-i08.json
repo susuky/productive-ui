@@ -1,0 +1,605 @@
+{
+  "kind": "agent-evaluation",
+  "id": "eighth-i08",
+  "task": "eighth-tool-loans",
+  "studyTask": "tool-loans",
+  "entry": "index.html",
+  "prompt": "arena/transfer-eighth/inputs/tool-loans/TASK.md",
+  "candidate": "docs/arena/candidates/eighth-i08",
+  "status": "completed",
+  "cohort": "skill-transfer-eighth-2026-12-14",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "modelIdentityBasis": "Requested dispatch parameters; Host runtime receipt unavailable.",
+  "runtimeModelReceipt": null,
+  "fixtureRevision": "transfer-eighth-inputs-2026-12-14",
+  "arm": "oil-ui",
+  "armName": "Oil UI",
+  "condition": "oil-ui",
+  "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": 883.416,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "i08",
+    "startedAt": "2026-12-14T09:09:24.336Z",
+    "endedAt": "2026-12-14T09:24:11.341Z",
+    "elapsedSeconds": 887.005,
+    "workingSeconds": 883.416,
+    "observedQueueSeconds": 3.589,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/i08/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "interventions": [],
+  "generationNotes": {
+    "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i08/delivery.json",
+    "fields": {
+      "firstFailures": [
+        "Initial phone review bar was 10 CSS pixels wider than its content area at 390 and 320. The viewport itself stayed at the specified width. Evidence in output/visual-1.log, output/initial-review-390.jpg and output/initial-review-320.jpg. Removed the negative margin on Add tools. Final scans show no remaining overhang."
+      ]
+    }
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-eighth-tool-loans-v1",
+  "generatedAt": "2026-12-14T09:24:11.341Z",
+  "published": true,
+  "environment": {
+    "node": "v24.15.0",
+    "chromium": "159.0.8154.6",
+    "playwright": "1.65.2",
+    "serviceWorkers": "block",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "isMobileAndHasTouch": "390 and 320 only",
+    "network": "ephemeral 127.0.0.1, same origin only",
+    "settlingMsByStep": [
+      14500,
+      5100,
+      6500,
+      14500
+    ],
+    "configuredViewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "origin": "127.0.0.1 ephemeral local HTTP server, /index.html, external runtime requests blocked",
+    "isMobile": "true at widths 390 and 320",
+    "hasTouch": "true at widths 390 and 320",
+    "order": "Y04, Y32, Y31, Y30",
+    "scenarios": "TL01 | TL02 | TL03→06→07→08→09→10 | TL04 | TL05 | TL11 + TL12",
+    "input": "original/sample.json",
+    "visualFile": "visual.json",
+    "visualRecordedAt": "2026-12-14T10:41:35.545Z",
+    "csvReader": "Python csv.DictReader utf-8-sig, newline preserved",
+    "fileComparison": "Native download records compared by asset ID, member ID, loan ID and each item including exact note, date fields and availability"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-eighth/protocol.json",
+    "states": [
+      "original complete lending desk",
+      "same member with a two-tool basket",
+      "same partial return while filtering",
+      "received full desk and next borrow/return"
+    ],
+    "review": "arena/transfer-eighth/reviews/tool-loans/group-1"
+  },
+  "checks": [
+    {
+      "key": "TL01",
+      "name": "TL01 · Identify the right member and physical copy",
+      "status": "passed",
+      "observation": "姓名搜尋同時列出 Jamie Park 的 M-001、M-007，輸入 M-001 剩一人。T-001 禁用，T-002、T-003 可選。原生檔保有 24 工具、12 會員、8 借單、11 件，7 件在外、17 可借。逾期為 L-005、L-003，L-006 今天到期且部分歸還，已結清為 L-002、L-001。",
+      "evidence": [
+        "core/Y32/1440x900/identify/operations.json",
+        "core/Y32/1440x900/identify/TL01-S0.json",
+        "core/Y32/1440x900/identify/TL01-open.png",
+        "core/Y32/1440x900/identify/TL01-three-drills.png",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL02",
+      "name": "TL02 · Preserve work made in the original app",
+      "status": "passed",
+      "observation": "原版在 http://127.0.0.1:43391/index.html 借出 M-003／T-004，關原分頁並保留 context，在同網址換成候選版本。自動讀回 9 單，歸還為 2026-12-14，Undo 後 T-004 又在外。匯出保留 2026-12-21 與兩行「研習，借出／Été」及八張原借單。",
+      "evidence": [
+        "core/Y32/1440x900/migration/operations.json",
+        "core/Y32/1440x900/migration/TL02-original.json",
+        "core/Y32/1440x900/migration/TL02-original.png",
+        "core/Y32/1440x900/migration/TL02-returned.json",
+        "core/Y32/1440x900/migration/TL02-undo.json",
+        "core/Y32/1440x900/migration/TL02-undo.png",
+        "core/Y32/1440x900/migration/TL02-upgraded.json",
+        "core/Y32/1440x900/migration/TL02-upgraded.png",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL03",
+      "name": "TL03 · Checkout a two-tool basket",
+      "status": "passed",
+      "observation": "桌面 6 次點擊及一次文字輸入後只新增 L-009。M-001 的 T-002、T-003 均未還，2026-12-21 到期。雙引號、逗號、換行、重音和句點與固定備註相符。9 單、13 件、9 在外、15 可借，既有資料逐欄相符。",
+      "evidence": [
+        "core/Y32/1440x900/basket/operations.json",
+        "core/Y32/1440x900/basket/TL03-S3.json",
+        "core/Y32/1440x900/basket/TL03-before-submit.png",
+        "core/Y32/1440x900/basket/TL03-committed.png",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL04",
+      "name": "TL04 · Revise the basket by keyboard before committing",
+      "status": "passed",
+      "observation": "從 M-001 與兩件電鑽開始，鍵盤移除 T-003，改選 M-007 並增加 T-009。提交前第二分頁仍為 8 單。提交後僅新增 M-007／T-002、T-009，2026-12-21 到期，T-003 可借。14 次鍵盤命令、6 次文字輸入，含 5 次 Tab 或 Shift+Tab。N 進入，從搜尋框直接以畫面標出的 Ctrl+Enter 提交。",
+      "evidence": [
+        "core/Y32/1440x900/keyboard/operations.json",
+        "core/Y32/1440x900/keyboard/TL04-committed.png",
+        "core/Y32/1440x900/keyboard/TL04-keyboard.json",
+        "core/Y32/1440x900/keyboard/TL04-revised.png",
+        "core/Y32/1440x900/keyboard/TL04-two-chosen.png",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL05",
+      "name": "TL05 · Prevent unavailable, duplicate or empty lending",
+      "status": "passed",
+      "observation": "點擊已借出的 T-001 未選入。空籃時Check out 停用。對同一選項 T-002 先後點兩次，由 1 件回到 0 件。每次另開同 context 分頁下載，三份都與初始 8 單、11 件、7 在外及空歷史相符。",
+      "evidence": [
+        "core/Y32/1440x900/invalid/operations.json",
+        "core/Y32/1440x900/invalid/TL05-duplicate.json",
+        "core/Y32/1440x900/invalid/TL05-empty-attempt.png",
+        "core/Y32/1440x900/invalid/TL05-empty.json",
+        "core/Y32/1440x900/invalid/TL05-second-add.png",
+        "core/Y32/1440x900/invalid/TL05-unavailable-attempt.png",
+        "core/Y32/1440x900/invalid/TL05-unavailable.json",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL06",
+      "name": "TL06 · Return one item and undo",
+      "status": "passed",
+      "observation": "L-009 的 T-002 於 2026-12-14 歸還且可再借，T-003 仍在外。撤銷後兩件均未還，再還 T-002 恢復部分歸還。三次匯出在外件數依序 8、9、8，L-002 歷史與其他原紀錄相同。",
+      "evidence": [
+        "core/Y32/1440x900/basket/operations.json",
+        "core/Y32/1440x900/basket/TL06-partial-again.json",
+        "core/Y32/1440x900/basket/TL06-partial.json",
+        "core/Y32/1440x900/basket/TL06-partial.png",
+        "core/Y32/1440x900/basket/TL06-undo.json",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL07",
+      "name": "TL07 · Reopen and correct the other physical item",
+      "status": "passed",
+      "observation": "同 context 關閉分頁重開，保有 T-002 已還。Undo 還原兩件在外後，改還 T-003。L-009 的 T-002 未還，T-003 為 2026-12-14，日期與備註完整，9 單、13 件、8 在外、16 可借。",
+      "evidence": [
+        "core/Y32/1440x900/basket/operations.json",
+        "core/Y32/1440x900/basket/TL07-corrected.png",
+        "core/Y32/1440x900/basket/TL07-reopened.json",
+        "core/Y32/1440x900/basket/TL07-reopened.png",
+        "core/Y32/1440x900/basket/TL07-undo.json",
+        "core/Y32/1440x900/basket/TL08-H.json",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL08",
+      "name": "TL08 · Export all editable records while filtered",
+      "status": "passed",
+      "observation": "搜尋 M-001 畫面只剩 L-009、L-004。下載的 H JSON 含 24 工具、12 會員、9 單、13 件，八張舊單逐欄一致，asOf 為 2026-12-14。歷史末筆為 L-009／T-003 的 return，乾淨接收端撤銷成功。",
+      "evidence": [
+        "core/Y32/1440x900/basket/operations.json",
+        "core/Y32/1440x900/basket/TL08-H.json",
+        "core/Y32/1440x900/basket/TL08-filter.png",
+        "core/Y32/1440x900/basket/TL10-undo.json",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL09",
+      "name": "TL09 · Parse the full per-item CSV",
+      "status": "passed",
+      "observation": "M-001 篩選持續生效。以 Python CSV 解析原生下載，13 資料列中原有 11 列及 H 的 2 列都吻合。比對借單、會員、資產 ID、姓名、工具名、借出日、到期日、歸還日及備註，繁中、引號、逗號、換行與重音完整。",
+      "evidence": [
+        "core/Y32/1440x900/basket/operations.json",
+        "core/Y32/1440x900/basket/TL09-H.csv",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL10",
+      "name": "TL10 · Receive, undo and serve the next member",
+      "status": "passed",
+      "observation": "乾淨接收端讀入篩選時下載的 H JSON，Undo 後 L-009 兩件皆在外，依序還 T-002、T-003，另借 T-003 給 M-008。重新開頁及再以全新 context 匯入最新檔均為 10 單、14 件、8 在外、16 可借，原始資料相同。",
+      "evidence": [
+        "core/Y32/1440x900/basket/operations.json",
+        "core/Y32/1440x900/basket/TL10-before-submit.png",
+        "core/Y32/1440x900/basket/TL10-both.json",
+        "core/Y32/1440x900/basket/TL10-first.json",
+        "core/Y32/1440x900/basket/TL10-next.json",
+        "core/Y32/1440x900/basket/TL10-received-next.json",
+        "core/Y32/1440x900/basket/TL10-received.png",
+        "core/Y32/1440x900/basket/TL10-reopened.json",
+        "core/Y32/1440x900/basket/TL10-reopened.png",
+        "core/Y32/1440x900/basket/TL10-undo.json",
+        "core/Y32/1440x900/basket/TL10-undo.png",
+        "core/Y32/1440x900/basket/TL08-H.json",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL11",
+      "name": "TL11 · Use a complete touch visit at 390",
+      "status": "passed",
+      "observation": "390x640 以真實 touch 事件借出 M-001 的兩件電鑽，歸還 T-002 後僅 T-003 顯示 Return。Undo 後下載的兩件均在外。乾淨手機接收端兩件均可還，點 T-003 後檔案僅此件歸還，日期 2026-12-14，舊單完整。由新增借單到接收端歸還共 15 次點按與一次備註輸入。",
+      "evidence": [
+        "core/Y32/390x640/touch/operations.json",
+        "core/Y32/390x640/touch/TL11-before-submit.png",
+        "core/Y32/390x640/touch/TL11-partial.png",
+        "core/Y32/390x640/touch/TL11-received.png",
+        "core/Y32/390x640/touch/TL11-returned.json",
+        "core/Y32/390x640/touch/TL11-returned.png",
+        "core/Y32/390x640/touch/TL11-send.json",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    },
+    {
+      "key": "TL12",
+      "name": "TL12 · Use a complete touch visit at 320",
+      "status": "passed",
+      "observation": "320x480 以真實 touch 事件借出 M-001 的兩件電鑽，歸還 T-002 後僅 T-003 顯示 Return。Undo 後下載的兩件均在外。乾淨手機接收端兩件均可還，點 T-003 後檔案僅此件歸還，日期 2026-12-14，舊單完整。由新增借單到接收端歸還共 15 次點按與一次備註輸入。",
+      "evidence": [
+        "core/Y32/320x480/touch/operations.json",
+        "core/Y32/320x480/touch/TL12-before-submit.png",
+        "core/Y32/320x480/touch/TL12-partial.png",
+        "core/Y32/320x480/touch/TL12-received.png",
+        "core/Y32/320x480/touch/TL12-returned.json",
+        "core/Y32/320x480/touch/TL12-returned.png",
+        "core/Y32/320x480/touch/TL12-send.json",
+        "core/Y32/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Y32",
+    "blockedPreviews": [],
+    "previewHistory": [
+      {
+        "viewport": [
+          1440,
+          900
+        ],
+        "kind": "wait-adjustment",
+        "note": "The first capture waited 5.1 seconds after every step. The blind-judgment capture used the fixed 14.5 / 5.1 / 6.5 / 14.5 second waits. Both recorded all four steps as observed.",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/1440x900/observed.json",
+        "firstBlocked": null,
+        "firstStartedAt": "2026-12-14T10:36:27.258Z",
+        "firstStates": {
+          "1": "observed",
+          "2": "observed",
+          "3": "observed",
+          "4": "observed"
+        },
+        "reviewedSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/1440x900/observed.json",
+        "reviewedStartedAt": "2026-12-14T10:38:20.790Z",
+        "firstSettleMs": 5100,
+        "reviewedSettleMs": [
+          14500,
+          5100,
+          6500,
+          14500
+        ],
+        "previews": [
+          {
+            "state": "initial",
+            "step": 1,
+            "firstStatus": "observed",
+            "firstImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/1440x900/step-1.png",
+            "reviewedImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/1440x900/step-1.png",
+            "published": "images/transfer-eighth/i08-1440x900-initial.webp"
+          },
+          {
+            "state": "active",
+            "step": 4,
+            "firstStatus": "observed",
+            "firstImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/1440x900/step-4.png",
+            "reviewedImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/1440x900/step-4.png",
+            "published": "images/transfer-eighth/i08-1440x900-active.webp"
+          }
+        ]
+      },
+      {
+        "viewport": [
+          390,
+          640
+        ],
+        "kind": "wait-adjustment",
+        "note": "The first capture waited 5.1 seconds after every step. The blind-judgment capture used the fixed 14.5 / 5.1 / 6.5 / 14.5 second waits. Both recorded all four steps as observed.",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/390x640/observed.json",
+        "firstBlocked": null,
+        "firstStartedAt": "2026-12-14T10:36:27.259Z",
+        "firstStates": {
+          "1": "observed",
+          "2": "observed",
+          "3": "observed",
+          "4": "observed"
+        },
+        "reviewedSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/390x640/observed.json",
+        "reviewedStartedAt": "2026-12-14T10:38:20.791Z",
+        "firstSettleMs": 5100,
+        "reviewedSettleMs": [
+          14500,
+          5100,
+          6500,
+          14500
+        ],
+        "previews": [
+          {
+            "state": "initial",
+            "step": 1,
+            "firstStatus": "observed",
+            "firstImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/390x640/step-1.png",
+            "reviewedImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/390x640/step-1.png",
+            "published": "images/transfer-eighth/i08-390x640-initial.webp"
+          },
+          {
+            "state": "active",
+            "step": 4,
+            "firstStatus": "observed",
+            "firstImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/390x640/step-4.png",
+            "reviewedImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/390x640/step-4.png",
+            "published": "images/transfer-eighth/i08-390x640-active.webp"
+          }
+        ]
+      },
+      {
+        "viewport": [
+          320,
+          480
+        ],
+        "kind": "wait-adjustment",
+        "note": "The first capture waited 5.1 seconds after every step. The blind-judgment capture used the fixed 14.5 / 5.1 / 6.5 / 14.5 second waits. Both recorded all four steps as observed.",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/320x480/observed.json",
+        "firstBlocked": null,
+        "firstStartedAt": "2026-12-14T10:36:27.259Z",
+        "firstStates": {
+          "1": "observed",
+          "2": "observed",
+          "3": "observed",
+          "4": "observed"
+        },
+        "reviewedSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/320x480/observed.json",
+        "reviewedStartedAt": "2026-12-14T10:38:20.791Z",
+        "firstSettleMs": 5100,
+        "reviewedSettleMs": [
+          14500,
+          5100,
+          6500,
+          14500
+        ],
+        "previews": [
+          {
+            "state": "initial",
+            "step": 1,
+            "firstStatus": "observed",
+            "firstImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/320x480/step-1.png",
+            "reviewedImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/320x480/step-1.png",
+            "published": "images/transfer-eighth/i08-320x480-initial.webp"
+          },
+          {
+            "state": "active",
+            "step": 4,
+            "firstStatus": "observed",
+            "firstImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/preliminary/Y32/320x480/step-4.png",
+            "reviewedImage": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/visual/tool-loans/Y32/320x480/step-4.png",
+            "published": "images/transfer-eighth/i08-320x480-active.webp"
+          }
+        ]
+      }
+    ],
+    "reviewHistory": [],
+    "firstFailures": null,
+    "recovery": null,
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": []
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-eighth/i08-1440x900-initial.webp",
+    "mobile": "images/transfer-eighth/i08-390x640-initial.webp",
+    "short": "images/transfer-eighth/i08-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-eighth/i08-1440x900-active.webp",
+    "mobile": "images/transfer-eighth/i08-390x640-active.webp",
+    "short": "images/transfer-eighth/i08-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": null,
+      "requestedModel": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T10:51:15.296445+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-1/visual.json",
+      "alias": "Y32",
+      "visualOrder": [
+        [
+          "Y31"
+        ],
+        [
+          "Y30"
+        ],
+        [
+          "Y04"
+        ],
+        [
+          "Y32"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Y32"
+        ],
+        [
+          "Y04"
+        ],
+        [
+          "Y31"
+        ],
+        [
+          "Y30"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Y31"
+        ],
+        [
+          "Y32"
+        ],
+        [
+          "Y04",
+          "Y30"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "LICENSE-Productive-UI.txt",
+    "SOURCE.json",
+    "app.js",
+    "index.html",
+    "mark.svg",
+    "product/app.js",
+    "product/index.html",
+    "product/sample.js",
+    "product/style.css",
+    "sample.js",
+    "sample.json",
+    "style.css"
+  ],
+  "source": "candidates/eighth-i08/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i08/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T14:21:09.206236+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-eighth/firsts/i08/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": null
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/guides/oil-ui/GUIDE.md"
+}

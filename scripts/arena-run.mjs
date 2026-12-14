@@ -8,11 +8,12 @@ const args=process.argv.slice(2),command=args[0];
 const option=(name,fallback)=>{const i=args.indexOf('--'+name);return i<0?fallback:args[i+1]};
 const publish=args.includes('--publish');
 const usage=`Usage:
-  node scripts/arena-run.mjs prepare [--task queue|checkin|handoff|seed-library|studio-ledger|audio-regions|observing-night|fossil-catalog|path-alternatives|seating-plan|night-rail|contrast-palette|court-score|bakery-pickup|trail-signs|dilution-desk|ceramic-shelves|markdown-workbench|heat-sheet|label-sheet|graph-notes|kitchen-batch|room-ledger|json-notes|curve-desk|checkin-desk|map-rounds|editor-versions|clearance-stack|meter-intervals|svg-palettes|sixth-heat-sheet|sixth-label-sheet|sixth-graph-notes|seventh-payment-match|seventh-sound-regions|seventh-image-compare] --arm ARM --id ID --cohort COHORT
+  node scripts/arena-run.mjs prepare [--task queue|checkin|handoff|seed-library|studio-ledger|audio-regions|observing-night|fossil-catalog|path-alternatives|seating-plan|night-rail|contrast-palette|court-score|bakery-pickup|trail-signs|dilution-desk|ceramic-shelves|markdown-workbench|heat-sheet|label-sheet|graph-notes|kitchen-batch|room-ledger|json-notes|curve-desk|checkin-desk|map-rounds|editor-versions|clearance-stack|meter-intervals|svg-palettes|sixth-heat-sheet|sixth-label-sheet|sixth-graph-notes|seventh-payment-match|seventh-sound-regions|seventh-image-compare|eighth-cue-desk|eighth-tool-loans|eighth-sql-workspaces] --arm ARM [--condition no-skill|release|candidate|oil-ui] --id ID --cohort COHORT
   node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/ID/run.json [--publish] [--publish-source]
   node scripts/arena-run.mjs record --metadata PATH [--publish]
 
 prepare copies the task and its starting files. The default task is queue.
+Use --condition for a frozen eighth-study input. The release and candidate both use --arm productive-ui.
 evaluate uses the task in run.json. record preserves an unavailable or failed attempt without a score.`;
 if(!command||args.includes('--help')){console.log(usage);process.exit(0)}
 const handoffSource='docs/arena/candidates/queue-v08-productive-ui-1/index.html';
@@ -31,6 +32,7 @@ const matureExtension=JSON.parse(await readFile(join(root,'arena/mature-extensio
 const fifthTransfer=JSON.parse(await readFile(join(root,'arena/transfer-fifth/protocol.json'),'utf8'));
 const sixthTransfer=JSON.parse(await readFile(join(root,'arena/transfer-sixth/protocol.json'),'utf8'));
 const seventhTransfer=JSON.parse(await readFile(join(root,'arena/transfer-seventh/protocol.json'),'utf8'));
+const eighthTransfer=JSON.parse(await readFile(join(root,'arena/transfer-eighth/protocol.json'),'utf8'));
 const domainRevisions={
  baseline:protocol.efficiency.baseline,
  candidate:'40d02faa06a3be230b028105420b062a2ef471ec',
@@ -38,6 +40,7 @@ const domainRevisions={
  'no-skill':null
 };
 const tasks={
+ ...Object.fromEntries(eighthTransfer.tasks.map(task=>['eighth-'+task,{fixtureRevision:'transfer-eighth-inputs-2026-12-14',transferEighth:true,studyTask:task}])),
  ...Object.fromEntries(seventhTransfer.tasks.map(task=>['seventh-'+task,{fixtureRevision:'transfer-seventh-inputs-2026-12-14',transferSeventh:true,studyTask:task}])),
  ...Object.fromEntries(sixthTransfer.tasks.map(task=>['sixth-'+task,{fixtureRevision:'transfer-sixth-inputs-2026-12-13',transferSixth:true,studyTask:task}])),
  ...Object.fromEntries(fifthTransfer.tasks.map(task=>[task,{fixtureRevision:'transfer-fifth-inputs-2026-12-13',transferFifth:true}])),
@@ -102,8 +105,10 @@ if(command==='prepare'){
  const id=option('id'),arm=registry.arms.find(a=>a.id===option('arm'));
  if(!validId(id)||!arm)throw new Error('Choose --arm from arena/competitors.json and supply a simple --id.');
  const cohort=option('cohort');if(!cohort)throw new Error('Supply --cohort for the shared experimental conditions.');
+ const condition=option('condition');
+ if(condition&&(!fixture.transferEighth||!eighthTransfer.conditions.includes(condition)||arm.id!==(['release','candidate'].includes(condition)?'productive-ui':condition)))throw new Error('Choose an eighth-study condition matching the selected arm.');
  const work=join(root,'.artifacts/arena',id);await unused(work);
- const start=(fixture.transferSeventh?'arena/transfer-seventh/inputs/':fixture.transferSixth?'arena/transfer-sixth/inputs/':fixture.transferFifth?'arena/transfer-fifth/inputs/':fixture.matureExtension?'arena/mature-extension/inputs/':fixture.transferFourth?'arena/transfer-fourth/inputs/':fixture.transferThird?'arena/transfer-third/inputs/':fixture.transferSecond?'arena/transfer-second/inputs/':fixture.transfer?'arena/transfer-cohort/':fixture.fourth?'arena/fourth-cohort/':fixture.third?'arena/third-cohort/':fixture.confirmation?'arena/confirmation/':'arena/tasks/')+(fixture.studyTask||task),candidate=join(work,'candidate');
+ const start=(fixture.transferEighth?'arena/transfer-eighth/inputs/':fixture.transferSeventh?'arena/transfer-seventh/inputs/':fixture.transferSixth?'arena/transfer-sixth/inputs/':fixture.transferFifth?'arena/transfer-fifth/inputs/':fixture.matureExtension?'arena/mature-extension/inputs/':fixture.transferFourth?'arena/transfer-fourth/inputs/':fixture.transferThird?'arena/transfer-third/inputs/':fixture.transferSecond?'arena/transfer-second/inputs/':fixture.transfer?'arena/transfer-cohort/':fixture.fourth?'arena/fourth-cohort/':fixture.third?'arena/third-cohort/':fixture.confirmation?'arena/confirmation/':'arena/tasks/')+(fixture.studyTask||task),candidate=join(work,'candidate');
  await mkdir(work,{recursive:true});await cp(join(root,start),candidate,{recursive:true});
  if(fixture.transferFifth){
   if(task==='meter-intervals')await cp(join(candidate,'baseline'),join(candidate,'site'),{recursive:true});
@@ -117,10 +122,21 @@ if(command==='prepare'){
  if(task==='handoff')await cp(join(root,handoffSource),join(candidate,'index.html'));
  const run=await readJSON(join(root,'arena/run.example.json'));
  Object.assign(run,{id,task,prompt:start+'/TASK.md',fixtureRevision:fixture.fixtureRevision,arm:arm.id,cohort,status:'prepared',skillSource:arm.source,skillRevision:null,serviceMode:arm.serviceMode==='service-assisted'?'service-assisted':'local',services:arm.dependency?[{name:arm.dependency,status:'not-checked'}]:[],candidate:relative(root,candidate)});
- if(fixture.transfer||fixture.transferSecond||fixture.transferThird||fixture.transferFourth||fixture.matureExtension||fixture.transferFifth||fixture.transferSixth||fixture.transferSeventh){
-  run.budget={seconds:(fixture.transferThird||fixture.transferFourth||fixture.matureExtension||fixture.transferFifth||fixture.transferSixth||fixture.transferSeventh)?900:600,enforced:false,tokens:null};
+ let setup=arm.setup;
+ if(condition){
+  run.condition=condition;
+  if(arm.id!=='no-skill'){
+   const guide='arena/transfer-eighth/guides/'+condition;
+   await cp(join(root,guide),join(work,'guide'),{recursive:true});
+   run.skillSource='https://github.com/susuky/productive-ui/blob/main/'+guide+'/GUIDE.md';
+   run.skillRevision=condition==='oil-ui'?eighthTransfer.competitor.revision:eighthTransfer[condition];
+   setup='Use '+relative(root,work)+'/guide/GUIDE.md and its complete guide directory.';
+  }
+ }
+ if(fixture.transfer||fixture.transferSecond||fixture.transferThird||fixture.transferFourth||fixture.matureExtension||fixture.transferFifth||fixture.transferSixth||fixture.transferSeventh||fixture.transferEighth){
+  run.budget={seconds:(fixture.transferThird||fixture.transferFourth||fixture.matureExtension||fixture.transferFifth||fixture.transferSixth||fixture.transferSeventh||fixture.transferEighth)?900:600,enforced:false,tokens:null};
   run.generation.totalTokens=null;
-  run.entry=fixture.transferSeventh?(fixture.studyTask==='payment-match'?'index.html':'product/index.html'):fixture.transferSixth?(fixture.studyTask==='heat-sheet'?'index.html':'product/index.html'):fixture.transferFifth?(task==='svg-palettes'?'app/dist/editor/index.html':'site/index.html'):fixture.matureExtension?'site/index.html':fixture.transferFourth&&['checkin-desk','map-rounds'].includes(task)?'app/index.html':task==='markdown-workbench'?'upstream/index.html':task==='graph-notes'?'product/index.html':'index.html';
+  run.entry=fixture.transferEighth?(fixture.studyTask==='cue-desk'?'index.html':'product/index.html'):fixture.transferSeventh?(fixture.studyTask==='payment-match'?'index.html':'product/index.html'):fixture.transferSixth?(fixture.studyTask==='heat-sheet'?'index.html':'product/index.html'):fixture.transferFifth?(task==='svg-palettes'?'app/dist/editor/index.html':'site/index.html'):fixture.matureExtension?'site/index.html':fixture.transferFourth&&['checkin-desk','map-rounds'].includes(task)?'app/index.html':task==='markdown-workbench'?'upstream/index.html':task==='graph-notes'?'product/index.html':'index.html';
  }else if(fixture.third||fixture.fourth){
   const selected=fixture.fourth?fourth:third;
   run.budget={...selected.budget};
@@ -133,7 +149,7 @@ if(command==='prepare'){
   run.entry=task==='audio-regions'?'upstream/src/index.html':task==='path-alternatives'?'upstream/dist/svg-path-editor/browser/index.html':'index.html';
  }
  await writeFile(join(work,'run.json'),JSON.stringify(run,null,2)+'\n');
- console.log('Prepared '+relative(root,work)+'\nFill run.json with the actual conditions before generation.\nGive a fresh agent candidate/TASK.md, the isolated candidate directory and the selected skill.\n'+arm.setup+'\nEvaluate:\nnode scripts/arena-run.mjs evaluate --metadata '+relative(root,join(work,'run.json'))+(fixture.transferSeventh?'\nFollow arena/transfer-seventh/judging/'+fixture.studyTask+'/REVIEW.md for independent browser judgments, twelve core checks, and their designated viewport observations.':fixture.transferSixth?'\nFollow arena/transfer-sixth/judging/'+fixture.studyTask+'/REVIEW.md for independent browser judgments and the twelve fixed core checks.':fixture.transferFifth?'\nFollow arena/transfer-fifth/judging/'+task+'/REVIEW.md for independent browser judgments and all twelve fixed checks.':fixture.matureExtension?'\nFollow arena/mature-extension/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transferFourth?'\nFollow arena/transfer-fourth/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transferThird?'\nFollow arena/transfer-third/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transferSecond?'\nFollow arena/transfer-second/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transfer?'\nFollow arena/transfer-cohort/REVIEW.md for independent browser judgments and functional checks.':'\nAdd --publish --publish-source when ready to publish all outcomes.'));
+ console.log('Prepared '+relative(root,work)+'\nFill run.json with the actual conditions before generation.\nGive a fresh agent candidate/TASK.md, the isolated candidate directory and the selected skill.\n'+setup+'\nEvaluate:\nnode scripts/arena-run.mjs evaluate --metadata '+relative(root,join(work,'run.json'))+(fixture.transferEighth?'\nFollow arena/transfer-eighth/judging/'+fixture.studyTask+'/REVIEW.md for independent browser judgments, twelve core checks and designated viewport observations.':fixture.transferSeventh?'\nFollow arena/transfer-seventh/judging/'+fixture.studyTask+'/REVIEW.md for independent browser judgments, twelve core checks, and their designated viewport observations.':fixture.transferSixth?'\nFollow arena/transfer-sixth/judging/'+fixture.studyTask+'/REVIEW.md for independent browser judgments and the twelve fixed core checks.':fixture.transferFifth?'\nFollow arena/transfer-fifth/judging/'+task+'/REVIEW.md for independent browser judgments and all twelve fixed checks.':fixture.matureExtension?'\nFollow arena/mature-extension/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transferFourth?'\nFollow arena/transfer-fourth/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transferThird?'\nFollow arena/transfer-third/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transferSecond?'\nFollow arena/transfer-second/judging/'+task+'/REVIEW.md for independent browser judgments and functional checks.':fixture.transfer?'\nFollow arena/transfer-cohort/REVIEW.md for independent browser judgments and functional checks.':'\nAdd --publish --publish-source when ready to publish all outcomes.'));
 }else if(command==='evaluate'||command==='record'){
  const path=option('metadata');if(!path)throw new Error('Supply --metadata PATH.');
  const run=await readJSON(resolve(root,path));conditions(run);
@@ -141,6 +157,10 @@ if(command==='prepare'){
  await unused(join(out,'runs',run.id+'.json'));
  let report;
  if(command==='evaluate'){
+  if(taskFor(run.task).transferEighth){
+   console.log('Use arena/transfer-eighth/judging/'+taskFor(run.task).studyTask+'/REVIEW.md with the first delivery. Replay published submissions with arena/transfer-eighth/prepare-replay.py. No score was created.');
+   process.exit(0);
+  }
   if(taskFor(run.task).transferSeventh){
    console.log('Use arena/transfer-seventh/judging/'+taskFor(run.task).studyTask+'/REVIEW.md with the first delivery. Replay published submissions with arena/transfer-seventh/prepare-replay.py. No score was created.');
    process.exit(0);

@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-14T08:19:13Z",
+  "endedAt": "2026-12-14T08:33:51Z",
+  "observedWorkingSeconds": 878,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Served site from /local/show/ on one 127.0.0.1 HTTP origin. Chromium 159, en-US, scale 1. Actual CSS viewports 1440x900 desktop, 390x640 and 320x480 with isMobile and hasTouch. Final combined run in output/verified.log exited 0 with no outside requests or page errors. Test browsers and local servers closed.",
+    "Desktop passed exact initial state comparison with all 24 input records. Keyboard-only Tab, Shift+Tab, Enter, Space on GO, G and / search, Escape, select next, change all three fields and order, GO past a hidden cue, and undo to the original data passed. G autorepeat and G typed in search and note fields did not trigger extra calls.",
+    "Filtered jumps left skipped IDs uncalled. Editing and moving the current cue preserved its ID and changed its following cue. Moving a different cue preserved the active ID. Undo restored the entire prior state in both cases. Recalling an already called cue and undoing it preserved prior status. Final GO disabled at end and Undo restored the position.",
+    "Close and reopen preserved corrections, order, calls, current position and undo history. Exported from one visible result. Loaded output/handoff.json in a fresh Chromium process, undid the last call and called again to reproduce the full exported state. Invalid import left work intact.",
+    "Parsed output/full-sheet.csv and matched the seven fields and order of all 24 cues against the downloaded JSON, including multiline note, comma, double quotes, Chinese and accented text.",
+    "Both phones passed touch GO and Undo, search and department filter, select SND 12.5, edit and move it before LX 12.5, filtered call, sheet Undo, JSON download, reload, open, and three undos. Both passed reading the Chinese note, calling across scenes, and locating the next cue outside a filter.",
+    "All 24 original IDs called in sequence on each viewport. GO top measured 579, 403 and 311 CSS pixels respectively for every original cue. Phone checks found no horizontal overflow in the sheet or caller, or cropping of the current note or first following cue. One following cue is displayed on the short 320x480 screen and two on the larger screens.",
+    "Initial issues retained in output/first-320-sheet.png, first-390-sheet.png, first-320-call.png, phone-1.log and navigation-1.log. Corrected clipped department filter labels, a 4px narrow preview grid overflow, GO moving at the end, and tall desktop cue lettering exceeding its line box. Also removed an extra trailing CSS brace. Final checks passed.",
+    "The first absolute working-directory attempt was rejected before reading files. The first successful project-relative read recorded startedAt. No queue delay observed, interruptions or unfinished work."
+  ],
+  "interventions": []
+}

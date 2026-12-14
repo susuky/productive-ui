@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Sqlime - SQLite Playground</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:site_name" content="Sqlime" />
+    <meta property="og:title" content="Sqlime - Online SQLite playground" />
+    <meta name="description" content="Sqlime is an online SQLite playground for debugging and sharing SQL snippets.">
+    <meta property="og:description"
+        content="Sqlime is an online SQLite playground for debugging and sharing SQL snippets." />
+    <meta property="og:url" content="https://sqlime.org/" />
+    <meta property="og:image" content="https://sqlime.org/img/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/core.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+
+<body>
+    <div class="grid">
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/buttons.css">
+        <link rel="stylesheet" href="css/toolbar.css">
+        <header class="header">
+            <h1>
+                <a id="reset" href="./" class="header-logo" aria-label="Start from scratch" title="Start from scratch">
+                    <img src="img/favicon-64x64.png" alt="">
+                </a>
+                <span>SQLite Playground</span> &nbsp;//
+                <db-name id="db-name" aria-label="Database name" class="db-name"></db-name>
+            </h1>
+            <div id="files">
+                <tool-bar id="toolbar" class="toolbar"></tool-bar>
+                <button class="control" id="workspace" aria-haspopup="dialog">Workspace <span class="chevron"></span></button>
+            </div>
+        </header>
+
+        <div class="desk">
+        <div id="rail">
+            <aside id="queries" aria-label="Queries">
+                <div class="rail-title">
+                    <h2>Queries <span id="count"></span></h2>
+                    <button class="link" data-query="new">+ New<span class="only-phone"> query</span></button>
+                </div>
+                <nav id="drafts" aria-label="Query drafts"></nav>
+            </aside>
+        </div>
+        <main>
+        <div class="draft-bar">
+            <button class="query-title" id="current" aria-haspopup="dialog">
+                <svg class="only-phone" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h2m3 0h11M2 10h2m3 0h11M2 16h2m3 0h11"/></svg>
+                <span id="query-name">Untitled</span><span class="chevron only-phone"></span>
+            </button>
+            <button class="link on-wide" data-query="edit">Rename &amp; note</button>
+            <span id="save-state" role="status"></span>
+            <button class="control" id="save-query" data-query="save">Save query</button>
+            <button class="link on-wide" data-query="sql" title="Download current query">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>
+                .sql
+            </button>
+            <button class="link more" id="more" aria-label="Query actions" title="Query actions" aria-haspopup="dialog">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path stroke-width="3.4" d="M3 10h.1m6.9 0h.1m6.9 0h.1"/></svg>
+            </button>
+        </div>
+        <button data-query="edit" id="note" aria-label="Edit query note" hidden></button>
+        <div id="restore" role="status" hidden><span></span><button id="undo" class="link">Undo</button></div>
+        <link rel="stylesheet" href="css/editor.css">
+        <link rel="stylesheet" href="css/commandbar.css">
+        <section class="sqlime-editor-section">
+            <sqlime-editor id="editor" aria-label="SQL editor" role="textbox" aria-multiline="true" class="sqlime-editor"></sqlime-editor>
+            <command-bar id="commandbar" class="sqlime-commandbar sqlime-disabled"></command-bar>
+        </section>
+
+        <link rel="stylesheet" href="css/result.css">
+        <link rel="stylesheet" href="css/status.css">
+        <section class="sqlime-result-section">
+            <sqlime-status id="status" role="status" class="sqlime-status"></sqlime-status>
+            <sqlime-result id="result" class="sqlime-result"></sqlime-result>
+        </section>
+        </main>
+        </div>
+    </div>
+    <link rel="stylesheet" href="css/workspace.css">
+
+    <dialog id="chooser" aria-label="Switch query">
+        <button class="dismiss" type="button" aria-label="Close">×</button>
+        <div id="query-slot"></div>
+    </dialog>
+
+    <dialog id="actions" aria-labelledby="action-title">
+        <button class="dismiss" type="button" aria-label="Close">×</button>
+        <h2 id="action-title">Query actions</h2>
+        <div class="options">
+            <button data-query="edit">Rename &amp; edit note</button>
+            <button data-query="new">New blank query</button>
+            <button data-query="sql">Download query <small>.sql</small></button>
+            <button data-query="remove" class="danger">Remove query</button>
+        </div>
+    </dialog>
+
+    <dialog id="manage" aria-labelledby="manage-title">
+        <button class="dismiss" type="button" aria-label="Close">×</button>
+        <h2 id="manage-title">Workspace</h2>
+        <p id="summary"></p>
+        <div class="options">
+            <button id="export">Export workspace <small>.json</small></button>
+            <button id="import">Import workspace <small>.json</small></button>
+            <input type="file" id="workspace-file" accept=".json,application/json" hidden>
+        </div>
+        <p class="error" id="import-error" role="alert" hidden></p>
+        <div id="toolbar-slot"></div>
+    </dialog>
+
+    <dialog id="properties" aria-labelledby="form-title">
+        <form id="query-form">
+            <button class="dismiss" type="button" aria-label="Close">×</button>
+            <h2 id="form-title">Save query</h2>
+            <label for="name-input">Query name</label>
+            <input id="name-input" type="text" required autocomplete="off" autofocus>
+            <label for="note-input">Note</label>
+            <textarea id="note-input" rows="4"></textarea>
+            <footer>
+                <button class="link" type="button" data-cancel>Cancel</button>
+                <button class="primary" type="submit">Save query</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <script src="./js/sqlite/sqlite3.js"></script>
+    <script type="module" src="js/components/copy-link.js"></script>
+    <script type="module" src="js/components/db-name.js"></script>
+    <script type="module" src="js/components/toolbar.js"></script>
+    <script type="module" src="js/components/command-bar.js"></script>
+    <script type="module" src="js/components/sqlime-editor.js"></script>
+    <script type="module" src="js/components/sqlime-result.js"></script>
+    <script type="module" src="js/components/sqlime-status.js"></script>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>

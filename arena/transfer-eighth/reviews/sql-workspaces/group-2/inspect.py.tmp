@@ -1,0 +1,14 @@
+import json,glob,sys,os
+for path in sys.argv[1:]:
+ a=json.load(open(path+'/actions.json'))
+ print(path)
+ for r in a['record']:
+  print(r['stage'],r['outcome'],'input',r['tap'],r['click'],r['keystrokes'],r['textEntry'])
+  for e in r['events']:
+   n=e['action'];d=e['data']
+   if n=='download':
+    if d.endswith('.json'):
+     j=json.load(open(d));print(n,os.path.basename(d),j.get('currentId',j.get('activeQueryId',j.get('activeId'))),[(q['name'],q.get('note'),len(q['sql'])) for q in j['queries']])
+   if n in ('A-before-run','A-original','A-current','B-restored','selected-count','before-update','C-result','after-update','reopened-A','reopen-verify','received-B','received-verify','D-result','received-desc','D-focused','selection-before-execute','pageerror','dialog','stop'):
+    print(n,str(d)[:170] if type(d)!=dict else [d.get('active'),str(d.get('note'))[:33],len(d.get('editor') or ''),d.get('rows',[])[-6:]])
+

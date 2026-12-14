@@ -1,0 +1,452 @@
+{
+  "kind": "agent-evaluation",
+  "id": "eighth-i29",
+  "task": "eighth-tool-loans",
+  "studyTask": "tool-loans",
+  "entry": "index.html",
+  "prompt": "arena/transfer-eighth/inputs/tool-loans/TASK.md",
+  "candidate": "docs/arena/candidates/eighth-i29",
+  "status": "completed",
+  "cohort": "skill-transfer-eighth-2026-12-14",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "modelIdentityBasis": "Requested dispatch parameters; Host runtime receipt unavailable.",
+  "runtimeModelReceipt": null,
+  "fixtureRevision": "transfer-eighth-inputs-2026-12-14",
+  "arm": "no-skill",
+  "armName": "No additional skill",
+  "condition": "no-skill",
+  "skillRevision": null,
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 864.509,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "i29",
+    "startedAt": "2026-12-14T11:55:53.579Z",
+    "endedAt": "2026-12-14T12:10:18.088Z",
+    "elapsedSeconds": 864.509,
+    "workingSeconds": 864.509,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/i29/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "interventions": [],
+  "generationNotes": {
+    "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i29/delivery.json",
+    "fields": {
+      "failures": [
+        "Initial phone layout retained desktop column widths, wrapping names and overflowing cards. Original screenshots and logs in output/preview1 and output/geometry-before.log. Corrected grid and retested in output/preview2 and final flows.",
+        "The first CSV checker shadowed the Python csv module. Original failure in output/flow1.log. Isolated parser passed all three original downloads and the final exports.",
+        "First uninterrupted keyboard date entry failed because updating the date constraints repeatedly cleared input. Original screenshot and log in output/desk1 and output/desk1.log. Updated constraints only when changed, retested successfully."
+      ]
+    }
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-eighth-tool-loans-v1",
+  "generatedAt": "2026-12-14T12:10:18.088Z",
+  "published": true,
+  "environment": {
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "isMobileAndHasTouch": [
+      false,
+      true,
+      true
+    ],
+    "serviceWorkers": "block",
+    "network": "One local HTTP server at a time. Original and upgraded served successively to the same context and /index.html URL. Server origins are in per-check logs. All other runtime requests blocked.",
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "browser": "Chromium 159.0.8154.6",
+    "keyboardAndTouch": "Desktop uses native keyboard for the loan, revision, correction and next member. File, filter and inspection controls also use clicks. Mobile controls use tap with native text fields and file picker."
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-eighth/protocol.json",
+    "states": [
+      "original complete lending desk",
+      "same member with a two-tool basket",
+      "same partial return while filtering",
+      "received full desk and next borrow/return"
+    ],
+    "review": "arena/transfer-eighth/reviews/tool-loans/group-3"
+  },
+  "checks": [
+    {
+      "key": "TL01",
+      "name": "TL01 · Identify the right member and physical copy",
+      "status": "passed",
+      "observation": "查 Jamie Park 出現 M-001 與 M-007，查 M-001 只剩該人。T-001 停用，T-002、T-003 可選。狀態列找到逾期 L-003、L-005，今日到期且部分歸還的 L-006，以及結案 L-001、L-002。匯出保留 24 件、12 人、8 單，7 件借出、17 件可用。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL01-copies.png",
+        "core/Y29/1440x900/01-inventory-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL02",
+      "name": "TL02 · Preserve work made in the original app",
+      "status": "passed",
+      "observation": "舊版新借 M-003／T-004，12 月 21 日到期。依題末句點輸入「研習，借出」換行「Été.」。同一 context 關頁、同網址切換目錄再開，直接有 9 單。T-004 歸還日期為 2026-12-14，Undo 回到借出。升級首次匯出和舊版內容完全相同。歸還後 Undo 保留全部舊欄位。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL02-upgraded.png",
+        "core/Y29/1440x900/02-legacy-northbank.json",
+        "core/Y29/1440x900/02-upgraded-northbank.json",
+        "core/Y29/1440x900/02-return-northbank.json",
+        "core/Y29/1440x900/02-undo-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL03",
+      "name": "TL03 · Checkout a two-tool basket",
+      "status": "passed",
+      "observation": "一次提交新增 L-009，M-001 只借 T-002、T-003，兩件 returnedOn 皆 null。到期日 2026-12-21，備註兩行為 Bench repair, \"blue\" 及「Après la classe.」。8 筆舊單逐欄相符。共 9 單、13 項、9 件借出、15 件可用。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL03-committed.png",
+        "core/Y29/1440x900/03-S3-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL04",
+      "name": "TL04 · Revise the basket by keyboard before committing",
+      "status": "passed",
+      "observation": "由 New loan 前至提交使用 24 個鍵盤動作，含 10 次正反向 Tab。先移除 T-003，改選 M-007，加 T-009。草稿截圖與原生匯出顯示 T-002、T-009 到期日 2026-12-21，T-003 可借，歷史只有一次 checkout。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL04-revised.png",
+        "core/Y29/1440x900/04-keyboard-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL05",
+      "name": "TL05 · Prevent unavailable, duplicate or empty lending",
+      "status": "passed",
+      "observation": "T-001 在對話框中停用，查詢後按 Enter 未加入。空籃按鈕停用，Ctrl+Enter 未送出。第一次點 T-002 加入，再點取消選取。三份原生匯出都仍是 8 單、11 項，history 空白。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL05-unavailable.png",
+        "core/Y29/1440x900/05-unavailable-northbank.json",
+        "core/Y29/1440x900/05-empty-northbank.json",
+        "core/Y29/1440x900/05-duplicate-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL06",
+      "name": "TL06 · Return one item and undo",
+      "status": "passed",
+      "observation": "只還 T-002，日期為 2026-12-14，T-002 可再借，T-003 仍借出。Undo 後兩件都借出，再還 T-002 恢復首次部分歸還狀態。三份檔案中 L-002 兩件舊歸還日期均未變。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL06-partial.png",
+        "core/Y29/1440x900/06-first-return-northbank.json",
+        "core/Y29/1440x900/06-undo-northbank.json",
+        "core/Y29/1440x900/06-repeated-return-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL07",
+      "name": "TL07 · Reopen and correct the other physical item",
+      "status": "passed",
+      "observation": "關閉分頁後重開仍為 T-002 已還。Undo 恢復兩件借出，改還 T-003，日期為 2026-12-14。H 共 9 單、13 項、8 件借出、16 件可用，原單、到期日和完整兩行備註均相符。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL07-corrected.png",
+        "core/Y29/1440x900/07-reopened-northbank.json",
+        "core/Y29/1440x900/07-undo-northbank.json",
+        "core/Y29/1440x900/07-corrected-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL08",
+      "name": "TL08 · Export all editable records while filtered",
+      "status": "passed",
+      "observation": "以 M-001 搜尋，眼前只有 L-009、L-004。原生 JSON 含 12 人、24 件、9 單共 13 項，asOf 為 2026-12-14，T-002 在外、T-003 已還。歷史最後一筆是 L-009／T-003 歸還，在乾淨接收端實際復原成功。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL08-filtered.png",
+        "core/Y29/1440x900/08-H-northbank.json",
+        "core/Y29/parsed.json",
+        "core/Y29/1440x900/10-undo-northbank.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL09",
+      "name": "TL09 · Parse the full per-item CSV",
+      "status": "passed",
+      "observation": "保持 M-001 篩選。Python csv.DictReader 獨立解析 13 筆，按借單、會員、資產、借出日、到期日、歸還日、備註逐項比對。原 11 筆及 H 的 2 筆一致，逗號、引號、換行、繁中與重音字完整。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/09-full-loan-items.csv",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL10",
+      "name": "TL10 · Receive, undo and serve the next member",
+      "status": "passed",
+      "observation": "乾淨 context 匯入實際 H，Undo 後兩件都在外。逐件歸還 T-002、T-003 使 L-009 完成，再單借 T-003 給 M-008，新增 L-010。匯出、重開、再匯出相符，共 10 單、14 項、8 件在外、16 件可用。",
+      "evidence": [
+        "core/Y29/1440x900/observations.json",
+        "core/Y29/1440x900/TL10-reopened-next.png",
+        "core/Y29/1440x900/10-received-northbank.json",
+        "core/Y29/1440x900/10-undo-northbank.json",
+        "core/Y29/1440x900/10-first-northbank.json",
+        "core/Y29/1440x900/10-complete-northbank.json",
+        "core/Y29/1440x900/10-next-northbank.json",
+        "core/Y29/1440x900/10-reopened-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL11",
+      "name": "TL11 · Use a complete touch visit at 390",
+      "status": "passed",
+      "observation": "390×640 觸控操作。M-001 一次借兩件，T-002 單獨歸還後 Undo。實際傳送與新 context 收取的 JSON 皆為兩件在外。接收端點還 T-003 後只剩 T-002 在外，原始 8 單逐欄相同。借出 8 次點按，首次歸還、Undo、接收後歸還各 1 次。",
+      "evidence": [
+        "core/Y29/390x640/observations.json",
+        "core/Y29/390x640/TL11-receiver-return.png",
+        "core/Y29/390x640/phone-checked-northbank.json",
+        "core/Y29/390x640/phone-partial-northbank.json",
+        "core/Y29/390x640/phone-send-northbank.json",
+        "core/Y29/390x640/phone-received-northbank.json",
+        "core/Y29/390x640/phone-final-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    },
+    {
+      "key": "TL12",
+      "name": "TL12 · Use a complete touch visit at 320",
+      "status": "passed",
+      "observation": "320×480 觸控操作。M-001 一次借兩件，T-002 單獨歸還後 Undo。實際傳送與新 context 收取的 JSON 皆為兩件在外。接收端點還 T-003 後只剩 T-002 在外，原始 8 單逐欄相同。借出 8 次點按，首次歸還、Undo、接收後歸還各 1 次。",
+      "evidence": [
+        "core/Y29/320x480/observations.json",
+        "core/Y29/320x480/TL12-receiver-return.png",
+        "core/Y29/320x480/phone-checked-northbank.json",
+        "core/Y29/320x480/phone-partial-northbank.json",
+        "core/Y29/320x480/phone-send-northbank.json",
+        "core/Y29/320x480/phone-received-northbank.json",
+        "core/Y29/320x480/phone-final-northbank.json",
+        "core/Y29/parsed.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Y29",
+    "blockedPreviews": [],
+    "previewHistory": [],
+    "reviewHistory": [],
+    "firstFailures": null,
+    "recovery": null,
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": []
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-eighth/i29-1440x900-initial.webp",
+    "mobile": "images/transfer-eighth/i29-390x640-initial.webp",
+    "short": "images/transfer-eighth/i29-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-eighth/i29-1440x900-active.webp",
+    "mobile": "images/transfer-eighth/i29-390x640-active.webp",
+    "short": "images/transfer-eighth/i29-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": null,
+      "requestedModel": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T13:07:34.577807+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/tool-loans/group-3/visual.json",
+      "alias": "Y29",
+      "visualOrder": [
+        [
+          "Y28"
+        ],
+        [
+          "Y12"
+        ],
+        [
+          "Y29"
+        ],
+        [
+          "Y09"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Y28"
+        ],
+        [
+          "Y12"
+        ],
+        [
+          "Y09"
+        ],
+        [
+          "Y29"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Y28"
+        ],
+        [
+          "Y12"
+        ],
+        [
+          "Y09"
+        ],
+        [
+          "Y29"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "LICENSE-Productive-UI.txt",
+    "app.js",
+    "icons.js",
+    "index.html",
+    "mark.svg",
+    "original/SOURCE.json",
+    "original/app.js",
+    "original/index.html",
+    "original/sample.js",
+    "original/sample.json",
+    "original/style.css",
+    "sample.js",
+    "style.css"
+  ],
+  "source": "candidates/eighth-i29/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i29/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T14:21:09.206236+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-eighth/firsts/i29/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": null
+  }
+}

@@ -1,0 +1,89 @@
+paste "SELECT '<span>' AS v;\n\n-- 中 文\n"
+[
+  "SELECT '&lt;span&gt;' AS v;<div><br></div><div>-- 中 文</div><div><br></div>",
+  "SELECT '<span>' AS v;\n\n\n-- 中 文\n\n",
+  "SELECT '<span>' AS v;\n\n\n-- 中 文\n",
+  '',
+  '#text'
+]
+paste "   a  b\n\n c\n\n"
+[
+  '<div>   a  b</div><div><br></div><div> c</div><div><br></div><div><br></div>',
+  '   a  b\n\n\n c\n\n\n\n',
+  '   a  b\n\n\n c\n\n\n',
+  '',
+  'DIV'
+]
+paste "a\nb\nc"
+[
+  '<div>a</div><div>b</div><div>c</div>',
+  'a\nb\nc',
+  'a\nb\nc',
+  '',
+  'DIV'
+]
+paste "one\n\ntwo"
+[
+  '<div>one</div><div><br></div><div>two</div>',
+  'one\n\n\ntwo',
+  'one\n\n\ntwo',
+  '',
+  'DIV'
+]
+paste "one\n\n\ntwo"
+[
+  '<div>one</div><div><br></div><div><br></div><div>two</div>',
+  'one\n\n\n\n\ntwo',
+  'one\n\n\n\n\ntwo',
+  '',
+  'DIV'
+]
+paste "\n\n-- a"
+[
+  '<br><div><br></div><div>-- a</div>',
+  '\n\n\n\n-- a',
+  '\n\n\n\n-- a',
+  '',
+  'BR'
+]
+[ 'select 1;\n\n', 'select 1;\n\n', 'select 1;\n\n', '', '#text' ]
+[
+  'select 1;\nselect 2;',
+  'select 1;\nselect 2;',
+  'select 1;\nselect 2;',
+  '',
+  '#text'
+]
+[
+  'select 1;\nselect 2;\n\n',
+  'select 1;\nselect 2;\n\n',
+  'select 1;\nselect 2;\n\n',
+  '',
+  '#text'
+]
+[
+  'select 1;<div>select 22;</div><div>select 3;</div>',
+  'select 1;\nselect 22;\nselect 3;',
+  'select 1;\nselect 22;\nselect 3;',
+  'select 22;',
+  '#text'
+]
+chosen 22
+22
+[
+  'select 1;\nselect 22;\nselect 3;',
+  'select 1;\nselect 22;\nselect 3;',
+  'select 1;\nselect 22;\nselect 3;',
+  '\nselect 22',
+  '#text'
+]
+restored 22
+22
+settings Sqlime / Settings
+[
+  'select 1;\nselect 22;\nselect 3;',
+  'select 1;\nselect 22;\nselect 3;',
+  'select 1;\nselect 22;\nselect 3;',
+  '\nselect 22',
+  '#text'
+]

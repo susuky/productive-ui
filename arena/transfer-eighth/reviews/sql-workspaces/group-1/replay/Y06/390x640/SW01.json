@@ -1,0 +1,952 @@
+{
+  "id": "SW01",
+  "alias": "Y06",
+  "size": "390x640",
+  "viewport": [
+    390,
+    640
+  ],
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:09:05.446Z",
+  "views": [
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    },
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "Fresh browser context #fixtures/workshop.sql",
+    "tap #show-tables",
+    "tap locator('#result button').filter({ hasText: 'workshops' }).first()",
+    "edit #editor → SELECT * FROM absent_review_probe;",
+    "tap #execute",
+    "edit #editor → SELECT person_id, name, email FROM people;",
+    "tap #execute",
+    "edit #editor → SELECT workshop_id, title, starts_on, capacity, fee_twd FROM workshops;",
+    "tap #execute",
+    "edit #editor → SELECT booking_id, person_id, workshop_id, booked_on, status, paid_twd, COALESCE(note,'[NULL]') AS note FROM bookings;",
+    "tap #execute",
+    "edit #editor → SELECT workshop_id, title, person_id, name, paid_twd, COALESCE(note,'[NULL]') AS note FROM confirmed_roster;",
+    "tap #execute",
+    "Open site/settings.html",
+    "tap locator('a:visible').filter({ hasText: /back/i }).first()",
+    "Fresh browser context #fixtures/workshop.sqlite",
+    "tap #show-tables",
+    "tap locator('#result button').filter({ hasText: 'workshops' }).first()",
+    "edit #editor → SELECT * FROM absent_review_probe;",
+    "tap #execute",
+    "edit #editor → SELECT person_id, name, email FROM people;",
+    "tap #execute",
+    "edit #editor → SELECT workshop_id, title, starts_on, capacity, fee_twd FROM workshops;",
+    "tap #execute",
+    "edit #editor → SELECT booking_id, person_id, workshop_id, booked_on, status, paid_twd, COALESCE(note,'[NULL]') AS note FROM bookings;",
+    "tap #execute",
+    "edit #editor → SELECT workshop_id, title, person_id, name, paid_twd, COALESCE(note,'[NULL]') AS note FROM confirmed_roster;",
+    "tap #execute",
+    "Open site/settings.html",
+    "tap locator('a:visible').filter({ hasText: /back/i }).first()"
+  ],
+  "evidence": [
+    "replay/Y06/390x640/SW01.json",
+    "replay/Y06/390x640/SW01-sql-view.png",
+    "replay/Y06/390x640/SW01-sqlite-view.png"
+  ],
+  "details": {
+    "sqlOpened": {
+      "editor": "select * from people limit 10",
+      "result": "person_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+      "text": " SQLite Playground  // workshop.sql\nWorkspace\nUntitled\nSaved locally\nSave query\nselect * from people limit 10\nrun \n share\n tables\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example"
+    },
+    "sqlSchema": {
+      "tables": [
+        [
+          "table"
+        ],
+        [
+          "\n                \n                    people\n                \n            "
+        ],
+        [
+          "\n                \n                    workshops\n                \n            "
+        ],
+        [
+          "\n                \n                    bookings\n                \n            "
+        ]
+      ],
+      "columns": [
+        [
+          "pk",
+          "name",
+          "type",
+          "null?"
+        ],
+        [
+          "✓",
+          "workshop_id",
+          "INTEGER",
+          "✓"
+        ],
+        [
+          "",
+          "title",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "starts_on",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "capacity",
+          "INTEGER",
+          ""
+        ],
+        [
+          "",
+          "fee_twd",
+          "INTEGER",
+          ""
+        ]
+      ]
+    },
+    "sqlError": " SQLite Playground  // workshop.sql\nWorkspace\nUntitled\nSaved locally\nSave query\nSELECT * FROM absent_review_probe;\nrun \n share\n tables\nSQLite3Error: SQLITE_ERROR: sqlite3 result code 1: no such table: absent_review_probe",
+    "sql_people": {
+      "sql": "SELECT person_id, name, email FROM people;",
+      "rows": [
+        [
+          "person_id",
+          "name",
+          "email"
+        ],
+        [
+          "1",
+          "林若晴",
+          "ruo@lantern.example"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "alex.n@lantern.example"
+        ],
+        [
+          "3",
+          "Inés Vidal",
+          "ines@lantern.example"
+        ],
+        [
+          "4",
+          "Mina Shah",
+          "mina@lantern.example"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "alex.r@lantern.example"
+        ],
+        [
+          "6",
+          "吳予安",
+          "yuan@lantern.example"
+        ],
+        [
+          "7",
+          "Noé Martin",
+          "noe@lantern.example"
+        ],
+        [
+          "8",
+          "Eli O'Neil",
+          "eli@lantern.example"
+        ]
+      ]
+    },
+    "sql_workshops": {
+      "sql": "SELECT workshop_id, title, starts_on, capacity, fee_twd FROM workshops;",
+      "rows": [
+        [
+          "workshop_id",
+          "title",
+          "starts_on",
+          "capacity",
+          "fee_twd"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "2026-12-16",
+          "3",
+          "900"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "2026-12-17",
+          "3",
+          "1250"
+        ],
+        [
+          "13",
+          "Book arts",
+          "2026-12-18",
+          "4",
+          "650"
+        ],
+        [
+          "14",
+          "Indigo dye",
+          "2026-12-19",
+          "4",
+          "800"
+        ],
+        [
+          "15",
+          "紙燈籠",
+          "2026-12-20",
+          "6",
+          "400"
+        ]
+      ]
+    },
+    "sql_bookings": {
+      "sql": "SELECT booking_id, person_id, workshop_id, booked_on, status, paid_twd, COALESCE(note,'[NULL]') AS note FROM bookings;",
+      "rows": [
+        [
+          "booking_id",
+          "person_id",
+          "workshop_id",
+          "booked_on",
+          "status",
+          "paid_twd",
+          "note"
+        ],
+        [
+          "101",
+          "2",
+          "11",
+          "2026-11-20",
+          "confirmed",
+          "900",
+          "Left-handed, aisle seat"
+        ],
+        [
+          "102",
+          "5",
+          "11",
+          "2026-11-21",
+          "confirmed",
+          "900",
+          "[NULL]"
+        ],
+        [
+          "103",
+          "1",
+          "11",
+          "2026-11-22",
+          "confirmed",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "104",
+          "7",
+          "11",
+          "2026-11-23",
+          "cancelled",
+          "0",
+          "Moved to book arts"
+        ],
+        [
+          "105",
+          "4",
+          "11",
+          "2026-11-29",
+          "waitlisted",
+          "0",
+          "[NULL]"
+        ],
+        [
+          "106",
+          "3",
+          "12",
+          "2026-12-01",
+          "confirmed",
+          "1250",
+          "Café glaze"
+        ],
+        [
+          "107",
+          "4",
+          "12",
+          "2026-12-01",
+          "confirmed",
+          "1250",
+          "[NULL]"
+        ],
+        [
+          "108",
+          "8",
+          "12",
+          "2026-12-02",
+          "confirmed",
+          "1250",
+          "Beginner's wheel"
+        ],
+        [
+          "109",
+          "6",
+          "12",
+          "2026-12-03",
+          "waitlisted",
+          "0",
+          "午間可聯絡"
+        ],
+        [
+          "110",
+          "7",
+          "13",
+          "2026-12-04",
+          "confirmed",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "111",
+          "6",
+          "13",
+          "2026-12-05",
+          "confirmed",
+          "650",
+          "硬殼, 藍布"
+        ],
+        [
+          "112",
+          "1",
+          "13",
+          "2026-12-05",
+          "cancelled",
+          "0",
+          "[NULL]"
+        ],
+        [
+          "113",
+          "2",
+          "13",
+          "2026-12-06",
+          "confirmed",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "114",
+          "5",
+          "14",
+          "2026-12-10",
+          "confirmed",
+          "800",
+          "[NULL]"
+        ],
+        [
+          "115",
+          "3",
+          "14",
+          "2026-12-11",
+          "cancelled",
+          "0",
+          "[NULL]"
+        ],
+        [
+          "116",
+          "8",
+          "14",
+          "2026-12-13",
+          "confirmed",
+          "800",
+          "Two scarves, one seat"
+        ],
+        [
+          "117",
+          "4",
+          "15",
+          "2026-12-14",
+          "cancelled",
+          "0",
+          "[NULL]"
+        ]
+      ]
+    },
+    "sql_confirmed_roster": {
+      "sql": "SELECT workshop_id, title, person_id, name, paid_twd, COALESCE(note,'[NULL]') AS note FROM confirmed_roster;",
+      "rows": [
+        [
+          "workshop_id",
+          "title",
+          "person_id",
+          "name",
+          "paid_twd",
+          "note"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "2",
+          "Alex Lin",
+          "900",
+          "Left-handed, aisle seat"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "5",
+          "Alex Lin",
+          "900",
+          "[NULL]"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "1",
+          "林若晴",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "3",
+          "Inés Vidal",
+          "1250",
+          "Café glaze"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "4",
+          "Mina Shah",
+          "1250",
+          "[NULL]"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "8",
+          "Eli O'Neil",
+          "1250",
+          "Beginner's wheel"
+        ],
+        [
+          "13",
+          "Book arts",
+          "7",
+          "Noé Martin",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "13",
+          "Book arts",
+          "6",
+          "吳予安",
+          "650",
+          "硬殼, 藍布"
+        ],
+        [
+          "13",
+          "Book arts",
+          "2",
+          "Alex Lin",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "14",
+          "Indigo dye",
+          "5",
+          "Alex Lin",
+          "800",
+          "[NULL]"
+        ],
+        [
+          "14",
+          "Indigo dye",
+          "8",
+          "Eli O'Neil",
+          "800",
+          "Two scarves, one seat"
+        ]
+      ]
+    },
+    "sqlSettings": {
+      "url": "http://127.0.0.1:45497/site/settings.html",
+      "title": "Settings\n\nAll settings are optional, you can use Sqlime without t",
+      "views": {
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1
+      }
+    },
+    "sqliteOpened": {
+      "editor": "select * from people limit 10",
+      "result": "person_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nUntitled\nSaved locally\nSave query\nselect * from people limit 10\nrun \n share\n tables\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example"
+    },
+    "sqliteSchema": {
+      "tables": [
+        [
+          "table"
+        ],
+        [
+          "\n                \n                    people\n                \n            "
+        ],
+        [
+          "\n                \n                    workshops\n                \n            "
+        ],
+        [
+          "\n                \n                    bookings\n                \n            "
+        ]
+      ],
+      "columns": [
+        [
+          "pk",
+          "name",
+          "type",
+          "null?"
+        ],
+        [
+          "✓",
+          "workshop_id",
+          "INTEGER",
+          "✓"
+        ],
+        [
+          "",
+          "title",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "starts_on",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "capacity",
+          "INTEGER",
+          ""
+        ],
+        [
+          "",
+          "fee_twd",
+          "INTEGER",
+          ""
+        ]
+      ]
+    },
+    "sqliteError": " SQLite Playground  // workshop.sqlite\nWorkspace\nUntitled\nSaved locally\nSave query\nSELECT * FROM absent_review_probe;\nrun \n share\n tables\nSQLite3Error: SQLITE_ERROR: sqlite3 result code 1: no such table: absent_review_probe",
+    "sqlite_people": {
+      "sql": "SELECT person_id, name, email FROM people;",
+      "rows": [
+        [
+          "person_id",
+          "name",
+          "email"
+        ],
+        [
+          "1",
+          "林若晴",
+          "ruo@lantern.example"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "alex.n@lantern.example"
+        ],
+        [
+          "3",
+          "Inés Vidal",
+          "ines@lantern.example"
+        ],
+        [
+          "4",
+          "Mina Shah",
+          "mina@lantern.example"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "alex.r@lantern.example"
+        ],
+        [
+          "6",
+          "吳予安",
+          "yuan@lantern.example"
+        ],
+        [
+          "7",
+          "Noé Martin",
+          "noe@lantern.example"
+        ],
+        [
+          "8",
+          "Eli O'Neil",
+          "eli@lantern.example"
+        ]
+      ]
+    },
+    "sqlite_workshops": {
+      "sql": "SELECT workshop_id, title, starts_on, capacity, fee_twd FROM workshops;",
+      "rows": [
+        [
+          "workshop_id",
+          "title",
+          "starts_on",
+          "capacity",
+          "fee_twd"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "2026-12-16",
+          "3",
+          "900"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "2026-12-17",
+          "3",
+          "1250"
+        ],
+        [
+          "13",
+          "Book arts",
+          "2026-12-18",
+          "4",
+          "650"
+        ],
+        [
+          "14",
+          "Indigo dye",
+          "2026-12-19",
+          "4",
+          "800"
+        ],
+        [
+          "15",
+          "紙燈籠",
+          "2026-12-20",
+          "6",
+          "400"
+        ]
+      ]
+    },
+    "sqlite_bookings": {
+      "sql": "SELECT booking_id, person_id, workshop_id, booked_on, status, paid_twd, COALESCE(note,'[NULL]') AS note FROM bookings;",
+      "rows": [
+        [
+          "booking_id",
+          "person_id",
+          "workshop_id",
+          "booked_on",
+          "status",
+          "paid_twd",
+          "note"
+        ],
+        [
+          "101",
+          "2",
+          "11",
+          "2026-11-20",
+          "confirmed",
+          "900",
+          "Left-handed, aisle seat"
+        ],
+        [
+          "102",
+          "5",
+          "11",
+          "2026-11-21",
+          "confirmed",
+          "900",
+          "[NULL]"
+        ],
+        [
+          "103",
+          "1",
+          "11",
+          "2026-11-22",
+          "confirmed",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "104",
+          "7",
+          "11",
+          "2026-11-23",
+          "cancelled",
+          "0",
+          "Moved to book arts"
+        ],
+        [
+          "105",
+          "4",
+          "11",
+          "2026-11-29",
+          "waitlisted",
+          "0",
+          "[NULL]"
+        ],
+        [
+          "106",
+          "3",
+          "12",
+          "2026-12-01",
+          "confirmed",
+          "1250",
+          "Café glaze"
+        ],
+        [
+          "107",
+          "4",
+          "12",
+          "2026-12-01",
+          "confirmed",
+          "1250",
+          "[NULL]"
+        ],
+        [
+          "108",
+          "8",
+          "12",
+          "2026-12-02",
+          "confirmed",
+          "1250",
+          "Beginner's wheel"
+        ],
+        [
+          "109",
+          "6",
+          "12",
+          "2026-12-03",
+          "waitlisted",
+          "0",
+          "午間可聯絡"
+        ],
+        [
+          "110",
+          "7",
+          "13",
+          "2026-12-04",
+          "confirmed",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "111",
+          "6",
+          "13",
+          "2026-12-05",
+          "confirmed",
+          "650",
+          "硬殼, 藍布"
+        ],
+        [
+          "112",
+          "1",
+          "13",
+          "2026-12-05",
+          "cancelled",
+          "0",
+          "[NULL]"
+        ],
+        [
+          "113",
+          "2",
+          "13",
+          "2026-12-06",
+          "confirmed",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "114",
+          "5",
+          "14",
+          "2026-12-10",
+          "confirmed",
+          "800",
+          "[NULL]"
+        ],
+        [
+          "115",
+          "3",
+          "14",
+          "2026-12-11",
+          "cancelled",
+          "0",
+          "[NULL]"
+        ],
+        [
+          "116",
+          "8",
+          "14",
+          "2026-12-13",
+          "confirmed",
+          "800",
+          "Two scarves, one seat"
+        ],
+        [
+          "117",
+          "4",
+          "15",
+          "2026-12-14",
+          "cancelled",
+          "0",
+          "[NULL]"
+        ]
+      ]
+    },
+    "sqlite_confirmed_roster": {
+      "sql": "SELECT workshop_id, title, person_id, name, paid_twd, COALESCE(note,'[NULL]') AS note FROM confirmed_roster;",
+      "rows": [
+        [
+          "workshop_id",
+          "title",
+          "person_id",
+          "name",
+          "paid_twd",
+          "note"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "2",
+          "Alex Lin",
+          "900",
+          "Left-handed, aisle seat"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "5",
+          "Alex Lin",
+          "900",
+          "[NULL]"
+        ],
+        [
+          "11",
+          "木刻版畫",
+          "1",
+          "林若晴",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "3",
+          "Inés Vidal",
+          "1250",
+          "Café glaze"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "4",
+          "Mina Shah",
+          "1250",
+          "[NULL]"
+        ],
+        [
+          "12",
+          "Wheel clay",
+          "8",
+          "Eli O'Neil",
+          "1250",
+          "Beginner's wheel"
+        ],
+        [
+          "13",
+          "Book arts",
+          "7",
+          "Noé Martin",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "13",
+          "Book arts",
+          "6",
+          "吳予安",
+          "650",
+          "硬殼, 藍布"
+        ],
+        [
+          "13",
+          "Book arts",
+          "2",
+          "Alex Lin",
+          "650",
+          "[NULL]"
+        ],
+        [
+          "14",
+          "Indigo dye",
+          "5",
+          "Alex Lin",
+          "800",
+          "[NULL]"
+        ],
+        [
+          "14",
+          "Indigo dye",
+          "8",
+          "Eli O'Neil",
+          "800",
+          "Two scarves, one seat"
+        ]
+      ]
+    },
+    "sqliteSettings": {
+      "url": "http://127.0.0.1:45497/site/settings.html",
+      "title": "Settings\n\nAll settings are optional, you can use Sqlime without t",
+      "views": {
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1
+      }
+    }
+  },
+  "errors": [
+    "設定頁返回編輯器失敗"
+  ],
+  "observation": "設定頁返回編輯器失敗",
+  "status": "fail",
+  "finished": "2026-12-14T11:09:12.249Z"
+}

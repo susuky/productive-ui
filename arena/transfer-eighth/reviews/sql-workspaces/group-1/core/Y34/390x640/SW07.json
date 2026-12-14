@@ -1,0 +1,97 @@
+{
+  "id": "SW07",
+  "alias": "Y34",
+  "size": "390x640",
+  "viewport": [
+    390,
+    640
+  ],
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:11:05.314Z",
+  "views": [
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    },
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "Close H tab",
+    "Reopen same origin, same browser context index.html",
+    "tap #switcher",
+    "tap locator('button:visible').filter({ hasText: 'New' }).first()",
+    "edit #query-name → Verification",
+    "tap #commit",
+    "edit #editor → SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+    "tap #execute",
+    "tap #more",
+    "tap #remove",
+    "tap #switcher",
+    "tap locator('button:not(#rename):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #workspace",
+    "tap #export",
+    "download workshop.sqlite.workspace.json to core/Y34/390x640/after-reopen.json"
+  ],
+  "evidence": [
+    "core/Y34/390x640/SW07.json",
+    "core/Y34/390x640/SW07-reopened.png",
+    "core/Y34/390x640/SW07-verification-H.png",
+    "core/Y34/390x640/after-reopen.json",
+    "core/Y34/390x640/after-reopen.json.parsed.json"
+  ],
+  "details": {
+    "reopen": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nSwitch queries\n3\nAttendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun\nshare\ntables\nRemoved “Verification”\nUndo\nRun SQL query to see the results"
+    },
+    "verification": {
+      "sql": "SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+      "rows": [
+        [
+          "booking_id",
+          "status",
+          "paid_twd",
+          "note",
+          "people",
+          "workshops",
+          "bookings",
+          "confirmed",
+          "total"
+        ],
+        [
+          "105",
+          "confirmed",
+          "900",
+          "已補款, café",
+          "8",
+          "5",
+          "17",
+          "12",
+          "10900"
+        ]
+      ]
+    }
+  },
+  "errors": [],
+  "observation": "關閉頁籤後以同來源 index.html 重開，直接回到 A2。臨時 Verification 查得 105 已更新、8 / 5 / 17 / 12 及 10900。移除後三份草稿與資料完整。",
+  "status": "pass",
+  "finished": "2026-12-14T11:11:07.715Z"
+}

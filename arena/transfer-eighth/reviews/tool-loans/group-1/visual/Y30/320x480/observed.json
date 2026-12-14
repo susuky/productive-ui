@@ -1,0 +1,125 @@
+{
+  "alias": "Y30",
+  "configuredViewport": {
+    "width": 320,
+    "height": 480
+  },
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "Fresh context /index.html Y30",
+        "tap #filesButton",
+        "tap #importWork",
+        "Open sample.json"
+      ],
+      "screenshot": "step-1.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1270
+      },
+      "visibleText": "Northbank\nTool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\n\nOpened sample.json · 8 loans\n\nOpen\nOverdue\nPartial\nCompleted\nAll\n陳雨安M-008\nL-008\nOut 2026-12-13\n2026-12-20\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut 2026-12-11\n2026-12-18\nStep ladder\nT-021\nReturn\nJamie ParkM-007\n1/2 returned\nL-006\nOut 2026-12-10\n2026-12-14\nToday\nCase, charger and two batteries.\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\n2026-12-12\nJules PeñaM-005\nL-005\nOut 2026-12-08\n2026-12-13\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut 2026-12-07\n2026-12-15\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut 2026-12-04\n2026-12-11\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "observedAt": "2026-12-14T10:40:36.391Z"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "tap #newLoan",
+        "tap getByRole('button', { name: /M-001/ }).first()",
+        "tap getByRole('button', { name: /T-002/ }).first()",
+        "tap getByRole('button', { name: /T-003/ }).first()",
+        "tap #review",
+        "Use shown #due 2026-12-21",
+        "tap #note",
+        "type Bench repair"
+      ],
+      "screenshot": "step-2.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1270
+      },
+      "visibleText": "Northbank\nTool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\n\nOpened sample.json · 8 loans\n\nOpen\nOverdue\nPartial\nCompleted\nAll\n陳雨安M-008\nL-008\nOut 2026-12-13\n2026-12-20\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut 2026-12-11\n2026-12-18\nStep ladder\nT-021\nReturn\nJamie ParkM-007\n1/2 returned\nL-006\nOut 2026-12-10\n2026-12-14\nToday\nCase, charger and two batteries.\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\n2026-12-12\nJules PeñaM-005\nL-005\nOut 2026-12-08\n2026-12-13\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut 2026-12-07\n2026-12-15\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut 2026-12-04\n2026-12-11\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn\nNew loan\nCancel\nJamie Park\nM-001\nChange\nBasket · 2\nAdd tools\nCordless drill\nT-002\nCordless drill\nT-003\nBorrowed\nDue\nNote\n\nCheck out 2 tools\nT-003 added. 2 tools in basket.",
+      "observedAt": "2026-12-14T10:40:42.443Z"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "tap #submitLoan",
+        "tap getByRole('button', { name: /Return.*T-002/ })",
+        "tap #search",
+        "type M-001"
+      ],
+      "screenshot": "step-3.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 580
+      },
+      "visibleText": "Northbank\nTool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\n\nOpen\nOverdue\nPartial\nCompleted\nAll\nJamie ParkM-001\n1/2 returned\nL-009\nOut 2026-12-14\n2026-12-21\nBench repair\nCordless drill\nT-002\nReturned\n2026-12-14\nCordless drill\nT-003\nReturn\nJamie ParkM-001\nL-004\nOut 2026-12-07\n2026-12-15\nSpirit level, 90 cm\nT-010\nReturn",
+      "observedAt": "2026-12-14T10:40:49.487Z"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "tap #filesButton",
+        "tap #exportWork",
+        "Save northbank.json as visual/Y30/320x480/desk.json",
+        "Fresh context /index.html Y30",
+        "tap #filesButton",
+        "tap #importWork",
+        "Open desk.json",
+        "tap getByRole('button', { name: /Return.*T-003/ })"
+      ],
+      "screenshot": "step-4.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1270
+      },
+      "visibleText": "Northbank\nTool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\n\nT-003 returned · L-009 complete\n\nOpen\nOverdue\nPartial\nCompleted\nAll\n陳雨安M-008\nL-008\nOut 2026-12-13\n2026-12-20\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut 2026-12-11\n2026-12-18\nStep ladder\nT-021\nReturn\nJamie ParkM-007\n1/2 returned\nL-006\nOut 2026-12-10\n2026-12-14\nToday\nCase, charger and two batteries.\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\n2026-12-12\nJules PeñaM-005\nL-005\nOut 2026-12-08\n2026-12-13\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut 2026-12-07\n2026-12-15\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut 2026-12-04\n2026-12-11\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "observedAt": "2026-12-14T10:41:05.401Z"
+    }
+  ],
+  "files": [
+    {
+      "name": "northbank.json",
+      "saved": "visual/Y30/320x480/desk.json"
+    }
+  ],
+  "settlingMs": [
+    14500,
+    5100,
+    6500,
+    14500
+  ],
+  "startedAt": "2026-12-14T10:40:20.748Z",
+  "actualViewport": {
+    "width": 320,
+    "height": 480
+  },
+  "visualViewportScale": 1,
+  "documentWidth": 320,
+  "documentHeight": 1246
+}

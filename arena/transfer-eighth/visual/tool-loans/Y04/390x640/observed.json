@@ -1,0 +1,125 @@
+{
+  "alias": "Y04",
+  "configuredViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "Fresh context /index.html Y04",
+        "tap #filesButton",
+        "tap #importWork",
+        "Open sample.json"
+      ],
+      "screenshot": "step-1.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 390,
+          "height": 640
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 390,
+        "documentHeight": 1242
+      },
+      "visibleText": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n6\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "observedAt": "2026-12-14T10:37:50.438Z"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "tap #newLoan",
+        "tap getByRole('button', { name: /M-001/ }).first()",
+        "tap getByRole('button', { name: /T-002/ }).first()",
+        "tap getByRole('button', { name: /T-003/ }).first()",
+        "tap #review",
+        "Use shown #due 2026-12-21",
+        "tap #note",
+        "type Bench repair"
+      ],
+      "screenshot": "step-2.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 390,
+          "height": 640
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 390,
+        "documentHeight": 1242
+      },
+      "visibleText": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n6\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn\nReview loan\nJamie Park · M-001\nChange\nBasket (2)\nAdd tools\nCordless drill\nT-002\nCordless drill\nT-003\nBorrowed\nDue\nNote\nCheck out 2 tools",
+      "observedAt": "2026-12-14T10:37:56.479Z"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "tap #submitLoan",
+        "tap getByRole('button', { name: /Return.*T-002/ })",
+        "tap #search",
+        "type M-001"
+      ],
+      "screenshot": "step-3.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 390,
+          "height": 640
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 390,
+        "documentHeight": 640
+      },
+      "visibleText": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n2\nJamie ParkM-001\nL-009\nOut Dec 14\nDec 21, 2026\nBench repair\nPartial · 1 of 2 returned\nCordless drill\nT-002\nReturned\nDec 14\nCordless drill\nT-003\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn",
+      "observedAt": "2026-12-14T10:38:03.503Z"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "tap #filesButton",
+        "tap #exportWork",
+        "Save northbank.json as visual/Y04/390x640/desk.json",
+        "Fresh context /index.html Y04",
+        "tap #filesButton",
+        "tap #importWork",
+        "Open desk.json",
+        "tap getByRole('button', { name: /Return.*T-003/ })"
+      ],
+      "screenshot": "step-4.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 390,
+          "height": 640
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 390,
+        "documentHeight": 1242
+      },
+      "visibleText": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n6\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "observedAt": "2026-12-14T10:38:19.370Z"
+    }
+  ],
+  "files": [
+    {
+      "name": "northbank.json",
+      "saved": "visual/Y04/390x640/desk.json"
+    }
+  ],
+  "settlingMs": [
+    14500,
+    5100,
+    6500,
+    14500
+  ],
+  "startedAt": "2026-12-14T10:37:34.843Z",
+  "actualViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "visualViewportScale": 1,
+  "documentWidth": 390,
+  "documentHeight": 1242
+}

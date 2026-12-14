@@ -1,0 +1,96 @@
+{
+  "id": "SW06",
+  "alias": "Y06",
+  "size": "320x480",
+  "viewport": [
+    320,
+    480
+  ],
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:09:17.848Z",
+  "views": [
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "tap #current",
+    "tap locator('button:not(#current):visible').filter({ hasText: 'Correct booking 105' }).first()",
+    "edit #editor → UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "tap #current",
+    "tap locator('button:not(#current):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #current",
+    "tap locator('button:visible').filter({ hasText: '+ New' }).first()",
+    "edit #name-input → Verification",
+    "tap locator('dialog:visible button').last()",
+    "edit #editor → SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+    "tap #execute",
+    "tap #more",
+    "tap locator('button:visible').filter({ hasText: 'Remove query' }).first()",
+    "tap #current",
+    "tap locator('button:not(#current):visible').filter({ hasText: 'Correct booking 105' }).first()",
+    "tap #execute",
+    "tap #current",
+    "tap locator('button:not(#current):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #workspace",
+    "tap #export",
+    "download workshop.sqlite.workspace.json to replay/Y06/320x480/before-close.json"
+  ],
+  "evidence": [
+    "replay/Y06/320x480/SW06.json",
+    "replay/Y06/320x480/SW06-before-update.png",
+    "replay/Y06/320x480/SW06-explicit-update.png",
+    "replay/Y06/320x480/before-close.json",
+    "replay/Y06/320x480/before-close.json.parsed.json"
+  ],
+  "details": {
+    "verification": {
+      "sql": "SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+      "rows": [
+        [
+          "booking_id",
+          "status",
+          "paid_twd",
+          "note",
+          "people",
+          "workshops",
+          "bookings",
+          "confirmed",
+          "total"
+        ],
+        [
+          "105",
+          "waitlisted",
+          "0",
+          "[NULL]",
+          "8",
+          "5",
+          "17",
+          "11",
+          "10000"
+        ]
+      ]
+    },
+    "explicitUpdate": {
+      "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+      "result": "booking_id\tstatus\tpaid_twd\tnote\n105\tconfirmed\t900\t已補款, café",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nCorrect booking 105\nSaved locally\nSave as…\nRemoved “Verification”\nUndo\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nrun \n share\n tables\n1 row, took 2 ms\nbooking_id\tstatus\tpaid_twd\tnote\n105\tconfirmed\t900\t已補款, café"
+    }
+  },
+  "errors": [],
+  "observation": "切換未觸發 UPDATE，105 維持 waitlisted / 0 / NULL。明確 Run 後僅 105 變成 confirmed / 900 / 已補款, café，檢視 12 列、總額 10900，A/B/C 與目前 A 正確。",
+  "status": "pass",
+  "finished": "2026-12-14T11:09:19.660Z"
+}

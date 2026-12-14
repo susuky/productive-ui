@@ -1,0 +1,84 @@
+{
+  "task": "sql-workspaces",
+  "group": 3,
+  "reviewOrder": [
+    "Y14",
+    "Y33",
+    "Y03",
+    "Y05"
+  ],
+  "requested": {
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  "actual": {
+    "model": null,
+    "effort": null,
+    "tokens": null,
+    "cost": null
+  },
+  "selfReport": "Codex, based on GPT-6；模型細分版本與推理強度未提供執行端憑證。",
+  "usage": {
+    "tokens": null,
+    "cost": null
+  },
+  "environment": {
+    "origin": "http://127.0.0.1:38845",
+    "node": "24.15.0",
+    "chromium": "159.0.8154.6",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "isMobileAndHasTouch": [
+      false,
+      true,
+      true
+    ],
+    "serviceWorkers": "block",
+    "outsideRuntimeRequests": "blocked",
+    "source": "#fixtures/workshop.sqlite",
+    "receiver": "index.html"
+  },
+  "order": [
+    [
+      "Y03"
+    ],
+    [
+      "Y33"
+    ],
+    [
+      "Y14"
+    ],
+    [
+      "Y05"
+    ]
+  ],
+  "unobservedPairs": [],
+  "observedStates": 48,
+  "blockedStates": 0,
+  "elapsedCapture": "2026-12-14T13:03:20.723Z – 2026-12-14T13:08:25.862Z",
+  "deviations": [],
+  "evidence": "visual/{alias}/{width}x{height}/observed.json 與 step-1.png 至 step-4.png。每尺寸另存當次真實下載 workspace.json。",
+  "captureSettling": "每個場景操作完成後另等 4200 毫秒。Y14 在 320 px 接收端用原檔重現，執行後再等 16.2 秒仍看得到 Opened workshop.sqlite · 2 queries，保留原畫面。",
+  "reasons": {
+    "Y14": "桌面欄寬足夠讓 SQL 維持一行，窄屏可見三筆木刻結果。320 px 的標題截在 Attendance — …，辨識用的木刻二字消失。接收端上方持續保留藍色匯入提示，縮小結果區。",
+    "Y33": "左欄透過勾選、短筆記與藍底一起指向當前稿，執行列右端也看得到儲存狀態。320 px 能換行顯示完整名稱，展開筆記與行號縮小可用寬高，木刻結果只能完整看見一筆。",
+    "Y03": "桌面結果依內容收窄，姓名與金額對位容易。手機在同一列顯示 Run 與 Saved，短筆記佔一行，320 px 可看完三筆木刻資料，390 px 可見全部範例郵件。320 px 當前稿尾段仍被省略。",
+    "Y05": "桌面查詢欄和筆記區分明，鍵盤圖示靠近 run。320 px 標題省略，兩個白底輸入區與寬版 run 搶走垂直空間，木刻結果只剩一列完整可見。"
+  },
+  "decision": "優先看能否同時讀到當前名稱、備註、SQL 與實際結果。Y03 最能聚攏這四者。Y33 在最窄畫面保住完整名稱，桌面清單直接呈現備註。Y14 的緊湊程度勝過 Y05，但 320 px 省去名稱尾段且持續通知壓縮了接收端。",
+  "savedAt": "2026-12-14T13:08:55.645894+00:00"
+}

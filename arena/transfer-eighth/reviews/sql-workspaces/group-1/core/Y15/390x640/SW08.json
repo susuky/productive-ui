@@ -1,0 +1,48 @@
+{
+  "id": "SW08",
+  "alias": "Y15",
+  "size": "390x640",
+  "viewport": [
+    390,
+    640
+  ],
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:05:22.984Z",
+  "views": [
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "tap #browse",
+    "edit locator('input:visible[placeholder*=\"ind\"],input:visible[type=\"search\"],input:visible[placeholder*=\"earch\"],input:visible[placeholder*=\"ilter\"]').first() → Attendance",
+    "Esc close list",
+    "tap #workspace"
+  ],
+  "evidence": [
+    "core/Y15/390x640/SW08.json",
+    "core/Y15/390x640/SW08-filter.png",
+    "core/Y15/390x640/SW08-first-blocked.png"
+  ],
+  "details": {
+    "filtered": "workshop.sqlite\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun \n share\n tables\n .sql\n✓ Saved locally\nRun SQL query to see the results\nQueries 1/3\n+ New\n×\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認"
+  },
+  "errors": [],
+  "firstException": "locator.tap: Timeout 2600ms exceeded.\nCall log:\n  - waiting for locator('#workspace')\n    - locator resolved to <button id=\"workspace\" aria-haspopup=\"dialog\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"switcher\" aria-label=\"Queries\">…</dialog> intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"switcher\" aria-label=\"Queries\">…</dialog> intercepts pointer events\n    - retrying tap action\n      - waiting 100ms\n    5 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" id=\"switcher\" aria-label=\"Queries\">…</dialog> intercepts pointer events\n    - retrying tap action\n      - waiting 500ms\n\n    at Object.tap (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/common.cjs:19:202)\n    at hit (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:19:158)\n    at Object.send (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:33:31)\n    at dump (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration",
+  "observation": "locator.tap: Timeout 2600ms exceeded.",
+  "status": "blocked",
+  "finalVisibleText": "workshop.sqlite\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n×\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun \n share\n tables\n .sql\n✓ Saved locally\nRun SQL query to see the results\nQueries 3\n+ New\n×\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認\nUnpaid — review\nSELECT booking_id, person_id, workshop_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nCall back, après lunch.\nCorrect booking 105\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105; SELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+  "finished": "2026-12-14T11:05:26.030Z"
+}

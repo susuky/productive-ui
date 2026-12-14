@@ -1,0 +1,97 @@
+{
+  "alias": "Y01",
+  "size": "1440x900",
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "input": "core/Y01/1440x900/two-drafts.json",
+  "actions": [
+    "click #workspace-actions",
+    "click #import-workspace",
+    "file picker core/Y01/1440x900/two-drafts.json",
+    "click locator('button:not(#edit-query):visible').filter({ hasText: 'Unpaid seats' }).first()",
+    "click #edit-query",
+    "edit #query-name → Unpaid — review",
+    "click #submit-name",
+    "click #remove-query",
+    "click locator('button:visible').filter({ hasText: 'Undo' }).first()",
+    "click locator('button:not(#edit-query):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "click #workspace-actions",
+    "click #export-workspace",
+    "download workshop.sqlite.workspace.json to rename-only/Y01/1440x900/renamed.json"
+  ],
+  "started": "2026-12-14T11:11:44.845Z",
+  "evidence": [
+    "SW04-method.md",
+    "core/Y01/1440x900/two-drafts.json",
+    "rename-only/Y01/1440x900/renamed.json",
+    "rename-only/Y01/1440x900/undo.png"
+  ],
+  "renamed": "SQLite Playground //\nworkshop.sqlite\nOpen File\nOpen Url\nSettings\nWorkspace\nQueries 2\nNew query\nAttendance — 木刻\nMorning roster, \"blue\"\nUnpaid — review\nCall back, après lunch.\nUnpaid — review\nSaved locally\nNote\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nEsc to leave editor\nDownload\n.sql\nRun SQL query to see the results",
+  "removal": "SQLite Playground //\nworkshop.sqlite\nOpen File\nOpen Url\nSettings\nWorkspace\nQueries 1\nNew query\nAttendance — 木刻\nMorning roster, \"blue\"\nAttendance — 木刻\nSaved locally\nNote\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nDownload\n.sql\nDeleted “Unpaid — review”\nUndo\nRun SQL query to see the results",
+  "afterUndo": "SQLite Playground //\nworkshop.sqlite\nOpen File\nOpen Url\nSettings\nWorkspace\nQueries 2\nNew query\nAttendance — 木刻\nMorning roster, \"blue\"\nUnpaid — review\nCall back, après lunch.\nUnpaid — review\nSaved locally\nNote\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nEsc to leave editor\nDownload\n.sql\nRun SQL query to see the results",
+  "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+  "parsed": {
+    "filename": "rename-only/Y01/1440x900/renamed.json",
+    "stage": "undo",
+    "queries": [
+      {
+        "name": "Attendance — 木刻",
+        "note": "Morning roster, \"blue\"\n待確認",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+      },
+      {
+        "name": "Unpaid — review",
+        "note": "Call back, après lunch.",
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+      }
+    ],
+    "current": "Attendance — 木刻",
+    "currentMatches": true,
+    "draftsMatch": true,
+    "databaseName": "workshop.sqlite",
+    "databaseMatches": true,
+    "counts": {
+      "people": 8,
+      "workshops": 5,
+      "bookings": 17,
+      "confirmed_roster": 11
+    },
+    "totalPaid": 10000,
+    "booking105": {
+      "booking_id": 105,
+      "person_id": 4,
+      "workshop_id": 11,
+      "booked_on": "2026-11-29",
+      "status": "waitlisted",
+      "paid_twd": 0,
+      "note": null
+    },
+    "schema": [
+      {
+        "name": "bookings",
+        "type": "table"
+      },
+      {
+        "name": "confirmed_roster",
+        "type": "view"
+      },
+      {
+        "name": "people",
+        "type": "table"
+      },
+      {
+        "name": "workshops",
+        "type": "table"
+      }
+    ]
+  },
+  "status": "pass",
+  "finished": "2026-12-14T11:11:46.281Z"
+}

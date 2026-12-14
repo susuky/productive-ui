@@ -1,0 +1,40 @@
+{
+  "startedAt": "2026-12-14T11:57:32.162773278Z",
+  "actualTokens": null,
+  "costUSD": null,
+  "model": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "observedQueueSeconds": 0,
+  "design": "Kept the Sqlime editor and live result table. A query list with names and note or SQL previews stays next to the editor on desktop. Tapping the selected title opens the same list on phones. Files exposes the original toolbar and workspace transfers. Compared output/option-a.png and option-b.png at 320 × 480.",
+  "decisions": [
+    "Each edit is saved locally to the current query. Save as creates a distinct query and offers a choice to apply SQL edits to the source too. New query also supports starting blank.",
+    "Local workspace JSON uses synchronous localStorage scoped to the site directory. SQLite serializes its committed main database, including views. While a transaction is open the last committed image is retained. Opening a workspace JSON replaces the current workspace.",
+    "The local query workflow uses Save query, Save as and automatic saves. The native Share button and Ctrl/Cmd+S stay in Sqlime’s original remote sharing flow."
+  ],
+  "checks": [
+    "Before modifications, opened input/product/#fixtures/workshop.sqlite at desktop and input/product/#fixtures/workshop.sql by touch. Both returned eight people. Used native Tables, people schema, Run and Ctrl+Enter. See output/native.log.",
+    "All final browser walks served via HTTP on 127.0.0.1 with outside requests blocked. Playwright Chromium, en-US, device scale 1. Actual [width, height, scrollWidth, touch points] was [1440,900,1440,0], [390,640,390,1], [320,480,320,1]. Phones used isMobile, hasTouch and tap.",
+    "output/final.log and output/final-flow.mjs cover a fixture fragment, native SQLite and SQL uploads, three queries including an unrun UPDATE, multiline notes, rename, switches, edits, remove, undo, reopening site/index.html, selection, schema, filtered JSON and current .sql downloads, and independent fresh browser contexts. Opening and switching never applied the unrun 999 update. No observed page errors.",
+    "Both transfers passed at all three sizes. The first file reopened the newly created capacity_report view with capacity 10 and the original confirmed_roster with 11 rows. After continuation and another export, the next independent clean context received capacity 12 and 11 confirmed. output/files.log also checks all six downloaded database images independently using Python SQLite and compares downloaded UTF-8 SQL to the active full draft, including spaces.",
+    "output/edges-final.log passed transaction rollback on reopen, commit, literal clipboard paste including blank lines, trailing newline and angle brackets, simulated workspace quota failure and retry, malformed JSON preservation, settings round trip, restored selection, Ctrl+O, Run with selected text and Ctrl+S to settings.",
+    "output/navigation.log passed desktop Tab, Escape, Enter and Control+Enter navigation and tapping inner edges including Undo at both phone sizes.",
+    "output/visible-suite.log passed 34 original assertions in a visible desktop iframe, resetting workspace storage between isolated cases. Omitted two external Gist load cases. The supplied suite mocks its GitHub writes.",
+    "output/audit3-{width}.json covers the populated page, query form, actions and files dialogs and mobile picker with rendered audit and axe. Double text sizing with root scaled and fixed was also checked by rendered audit. No final automated findings in these measured states. Deciding captures include output/final-report-1440.png, output/final-report-390.png and output/final-phone.png."
+  ],
+  "failures": [
+    "Initial desktop startup focused the editor while inert and failed. Recorded in output/smoke.log and output/first-failure.png, then deferred focus and passed output/smoke2.log.",
+    "First end-to-end test found duplicate blank lines from contenteditable innerText. output/journey1.log and output/newlines.log retain the observations. Corrected the editor value reader, then tested reopened text, clipboard paste and actual file outputs.",
+    "Initial audit identified header overflow under enlarged text, small table headings, label role and preview naming. Repaired and replayed. output/audit1.log and output/audit2.log retained.",
+    "The unchanged upstream test suite used a zero-size frame and retained the new workspace between cases. Its first run stopped at the demo case. An isolated zero-size replay also failed the header and selection checks. The visible, isolated offline replay passed. See output/native-suite.log, output/isolated-suite.log and output/visible-suite.log.",
+    "A repeated auxiliary frame probe reached a navigating iframe before its editor existed after all application edge checks. Saved output/edges2.log. The final edge test used the real visible editor and the visible upstream suite ran separately.",
+    "One concurrent tool call returned INVALID_ARGUMENT with no audit output. The audit was subsequently run in a recorded batch."
+  ],
+  "limitations": [
+    "Synchronous local saves are subject to browser localStorage quota. The failure state keeps edits in memory and exposes Retry and JSON export.",
+    "External GitHub and remote URL operations were not exercised against live services."
+  ],
+  "interventions": [],
+  "endedAt": "2026-12-14T12:12:08.468931Z",
+  "observedWorkingSeconds": 876.306158
+}

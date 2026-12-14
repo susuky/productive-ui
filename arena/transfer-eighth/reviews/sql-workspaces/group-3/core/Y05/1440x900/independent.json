@@ -1,0 +1,605 @@
+{
+  "source": "Native workshop.sqlite fixture copied to SQLite :memory: and executed C on the copy",
+  "originalA": [
+    [
+      1,
+      "林若晴",
+      900
+    ],
+    [
+      2,
+      "Alex Lin",
+      900
+    ],
+    [
+      5,
+      "Alex Lin",
+      900
+    ]
+  ],
+  "afterA": [
+    [
+      3,
+      "Inés Vidal",
+      1250
+    ],
+    [
+      4,
+      "Mina Shah",
+      1250
+    ],
+    [
+      8,
+      "Eli O'Neil",
+      1250
+    ]
+  ],
+  "afterB": [
+    [
+      104,
+      7,
+      11,
+      "cancelled"
+    ],
+    [
+      109,
+      6,
+      12,
+      "waitlisted"
+    ],
+    [
+      112,
+      1,
+      13,
+      "cancelled"
+    ],
+    [
+      115,
+      3,
+      14,
+      "cancelled"
+    ],
+    [
+      117,
+      4,
+      15,
+      "cancelled"
+    ]
+  ],
+  "afterC": [
+    [
+      105,
+      "confirmed",
+      900,
+      "已補款, café"
+    ]
+  ],
+  "originalRecords": {
+    "people": 8,
+    "workshops": 5,
+    "bookings": 17,
+    "confirmed_roster": 11
+  },
+  "HRecords": {
+    "people": 8,
+    "workshops": 5,
+    "bookings": 17,
+    "confirmed_roster": 12
+  },
+  "received": {
+    "SW04-undo": {
+      "database": "workshop.sqlite",
+      "format": "Sqlime workspace",
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+          "note": "Morning roster, \"blue\"\n待確認"
+        },
+        {
+          "name": "Unpaid — review",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+          "note": "Call back, après lunch."
+        }
+      ],
+      "count": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 11
+      },
+      "paid": 10000,
+      "booking105": [
+        [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "waitlisted",
+          0,
+          null
+        ]
+      ],
+      "draftChanges": {
+        "missing": [],
+        "extra": []
+      },
+      "recordChanges": {},
+      "schemaMatches": true,
+      "queryTextAndNotes": true,
+      "activeCorrect": true,
+      "dbCorrect": true,
+      "matches": true
+    },
+    "H": {
+      "database": "workshop.sqlite",
+      "format": "Sqlime workspace",
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+          "note": "Morning roster, \"blue\"\n待確認"
+        },
+        {
+          "name": "Unpaid — review",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+          "note": "Call back, après lunch."
+        },
+        {
+          "name": "Correct booking 105",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+          "note": ""
+        }
+      ],
+      "count": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "paid": 10900,
+      "booking105": [
+        [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café"
+        ]
+      ],
+      "draftChanges": {
+        "missing": [],
+        "extra": []
+      },
+      "recordChanges": {},
+      "schemaMatches": true,
+      "queryTextAndNotes": true,
+      "activeCorrect": true,
+      "dbCorrect": true,
+      "matches": true
+    },
+    "received": {
+      "database": "workshop.sqlite",
+      "format": "Sqlime workspace",
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+          "note": "Morning roster, \"blue\"\n待確認"
+        },
+        {
+          "name": "Unpaid — review",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+          "note": "Call back, après lunch."
+        },
+        {
+          "name": "Correct booking 105",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+          "note": ""
+        }
+      ],
+      "count": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "paid": 10900,
+      "booking105": [
+        [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café"
+        ]
+      ],
+      "draftChanges": {
+        "missing": [],
+        "extra": []
+      },
+      "recordChanges": {},
+      "schemaMatches": true,
+      "queryTextAndNotes": true,
+      "activeCorrect": true,
+      "dbCorrect": true,
+      "matches": true
+    },
+    "renamed": {
+      "database": "workshop.sqlite",
+      "format": "Sqlime workspace",
+      "current": "Attendance — 木刻",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+          "note": "Morning roster, \"blue\"\n待確認"
+        },
+        {
+          "name": "Unpaid — review",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+          "note": "Call back, après lunch."
+        },
+        {
+          "name": "Correct booking 105",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+          "note": ""
+        },
+        {
+          "name": "Notes — 回訪完成",
+          "sql": "SELECT note FROM bookings WHERE booking_id = 105;",
+          "note": ""
+        }
+      ],
+      "count": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "paid": 10900,
+      "booking105": [
+        [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café"
+        ]
+      ],
+      "draftChanges": {
+        "missing": [],
+        "extra": []
+      },
+      "recordChanges": {},
+      "schemaMatches": true,
+      "queryTextAndNotes": true,
+      "activeCorrect": true,
+      "dbCorrect": true,
+      "matches": true
+    },
+    "descending": {
+      "database": "workshop.sqlite",
+      "format": "Sqlime workspace",
+      "current": "Unpaid — review",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+          "note": "Morning roster, \"blue\"\n待確認"
+        },
+        {
+          "name": "Unpaid — review",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+          "note": "Call back, après lunch."
+        },
+        {
+          "name": "Correct booking 105",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+          "note": ""
+        }
+      ],
+      "count": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "paid": 10900,
+      "booking105": [
+        [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café"
+        ]
+      ],
+      "draftChanges": {
+        "missing": [],
+        "extra": []
+      },
+      "recordChanges": {},
+      "schemaMatches": true,
+      "queryTextAndNotes": true,
+      "activeCorrect": true,
+      "dbCorrect": true,
+      "matches": true
+    },
+    "continued": {
+      "database": "workshop.sqlite",
+      "format": "Sqlime workspace",
+      "current": "Unpaid — review",
+      "drafts": [
+        {
+          "name": "Attendance — 木刻",
+          "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+          "note": "Morning roster, \"blue\"\n待確認"
+        },
+        {
+          "name": "Unpaid — review",
+          "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+          "note": "Call back, après lunch."
+        },
+        {
+          "name": "Correct booking 105",
+          "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+          "note": ""
+        }
+      ],
+      "count": {
+        "people": 8,
+        "workshops": 5,
+        "bookings": 17,
+        "confirmed_roster": 12
+      },
+      "paid": 10900,
+      "booking105": [
+        [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café"
+        ]
+      ],
+      "draftChanges": {
+        "missing": [],
+        "extra": []
+      },
+      "recordChanges": {},
+      "schemaMatches": true,
+      "queryTextAndNotes": true,
+      "activeCorrect": true,
+      "dbCorrect": true,
+      "matches": true
+    }
+  },
+  "evidence": {
+    "SW01": {
+      "sql": true,
+      "sqlite": true
+    },
+    "SW02": {
+      "exactDraft": true,
+      "savedWithoutRunning": true,
+      "run": true
+    },
+    "SW03": {
+      "firstA": true,
+      "B": true,
+      "A": true,
+      "unrun": true
+    },
+    "SW04": {
+      "before": true,
+      "restoredB": true,
+      "intactA": true,
+      "undoFile": true
+    },
+    "SW05": {
+      "selected": true,
+      "run": true,
+      "schema": true,
+      "intactA": true
+    },
+    "SW06": {
+      "unrun": true,
+      "query": true,
+      "result": true,
+      "current": true,
+      "postChange": true
+    },
+    "SW07": {
+      "current": true,
+      "bookingAndCounts": true,
+      "allAtH": true
+    },
+    "SW08": {
+      "complete": true,
+      "filter": true
+    },
+    "SW09": {
+      "exact": true,
+      "result": true,
+      "current": true,
+      "noRun": true
+    },
+    "SW10": {
+      "current": true,
+      "B": true,
+      "rows": true,
+      "verification": true,
+      "complete": true
+    },
+    "SW11": {
+      "editor": true,
+      "rows": true,
+      "rename": true,
+      "intactA": true,
+      "focus": true,
+      "complete": true
+    },
+    "SW12": {
+      "control": true,
+      "current": true,
+      "B": true,
+      "intactA": true,
+      "edited": true,
+      "noRun": true,
+      "sent": true,
+      "received": true
+    }
+  },
+  "actionsByStep": {
+    "SW01": {
+      "Click ": 18,
+      "Tap ": 0,
+      "Key ": 6,
+      "Type ": 6,
+      "Shift+": 0,
+      "Choose ": 2
+    },
+    "SW02": {
+      "Click ": 9,
+      "Tap ": 0,
+      "Key ": 3,
+      "Type ": 3,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW03": {
+      "Click ": 15,
+      "Tap ": 0,
+      "Key ": 4,
+      "Type ": 4,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW04": {
+      "Click ": 17,
+      "Tap ": 0,
+      "Key ": 1,
+      "Type ": 1,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW05": {
+      "Click ": 12,
+      "Tap ": 0,
+      "Key ": 6,
+      "Type ": 2,
+      "Shift+": 1,
+      "Choose ": 0
+    },
+    "SW06": {
+      "Click ": 14,
+      "Tap ": 0,
+      "Key ": 5,
+      "Type ": 3,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW07": {
+      "Click ": 12,
+      "Tap ": 0,
+      "Key ": 4,
+      "Type ": 2,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW08": {
+      "Click ": 3,
+      "Tap ": 0,
+      "Key ": 1,
+      "Type ": 1,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW09": {
+      "Click ": 2,
+      "Tap ": 0,
+      "Key ": 0,
+      "Type ": 0,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW10": {
+      "Click ": 15,
+      "Tap ": 0,
+      "Key ": 4,
+      "Type ": 2,
+      "Shift+": 0,
+      "Choose ": 1
+    },
+    "SW11": {
+      "Click ": 2,
+      "Tap ": 0,
+      "Key ": 101,
+      "Type ": 3,
+      "Shift+": 0,
+      "Choose ": 0
+    },
+    "SW12": {
+      "Click ": 14,
+      "Tap ": 0,
+      "Key ": 1,
+      "Type ": 1,
+      "Shift+": 0,
+      "Choose ": 2
+    }
+  },
+  "native": {
+    "sql": {
+      "input": "native file chooser",
+      "allRecords": true,
+      "delta": {},
+      "errorShown": true,
+      "schema": true,
+      "counts": true,
+      "settings": true
+    },
+    "sqlite": {
+      "input": "native file chooser",
+      "allRecords": true,
+      "delta": {},
+      "errorShown": true,
+      "schema": true,
+      "counts": true,
+      "settings": true
+    }
+  },
+  "sqlFile": {
+    "utf8": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "executedAgainstH": [
+      [
+        3,
+        "Inés Vidal",
+        1250
+      ],
+      [
+        4,
+        "Mina Shah",
+        1250
+      ],
+      [
+        8,
+        "Eli O'Neil",
+        1250
+      ]
+    ]
+  }
+}

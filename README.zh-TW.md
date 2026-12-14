@@ -61,25 +61,26 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 ## Arena：看各種 UI/UX skill 適合什麼
 
-[Arena](https://susuky.github.io/productive-ui/arena/)提供有來源的 skill 比較、標明日期的實測與盲評入口。每個試驗保留任務、skill 版本、模型及工具條件、實際功能結果、失敗與畫面。
+[Arena](https://susuky.github.io/productive-ui/arena/)提供完整成品、原始需求、確切 Skill 版本、實際保存檔與匿名判斷，涵蓋從零建立產品、改善既有工作流程及擴充完整外部應用。
 
-[第四輪 36 份首次成品研究](https://susuky.github.io/productive-ui/arena/transfer-fourth-study.html)涵蓋校正曲線、活動報到及 Leaflet 巡點。候選對 Oil UI 視覺 **8/9**、對正式版整體 **6/9**，四條件各通過 **108/108 核心功能**；對正式版的視覺偏好為 **2/9**。獨立審查在本輪範圍建議採用。另做的[完整外部編輯器擴充](https://susuky.github.io/productive-ui/arena/mature-extension-study.html)雖通過 144/144 核心檢查，對正式版整體續用只有 1/3，未達該研究 2/3 門檻；候選維持未發布，正進行新候選研究。[原始判斷、失敗與獨立重播](arena/transfer-fourth/)。
+[第八輪 36 份首次成品研究](https://susuky.github.io/productive-ui/arena/transfer-eighth-study.html)涵蓋劇場提示單、工具借還與完整 Sqlime 編輯器。候選對 Oil UI 視覺 **7/9**、對正式版易用 **6/9**、整體續用 **4/9**；四個條件各通過 **108/108 固定核心檢查**。正式版維持原樣：採用要求整體至少六勝、每題至少兩勝，候選各題為 2/3、1/3、1/3。[原始判斷與獨立決定](arena/transfer-eighth/)完整保留。
 
-[第二輪 36 份首次成品研究](https://susuky.github.io/productive-ui/arena/transfer-second-study.html)涵蓋泳賽編組、標籤修訂及 Graphviz 閱讀筆記。候選對 Oil UI 的視覺偏好 **7/9**、對正式版的整體選擇 **6/9**，功能 **98/108 對 94/108**。**本輪候選未採用**：圖形筆記的手機閱讀位置交接由 3/3 降至 1/3。[獨立決策與原始證據](arena/transfer-second/)。
+本輪保存全部 36 份首次交付、432 個核心檢查、720 個指定尺寸觀察及 432 個同狀態視覺場景。建構代理均指定 `gpt-6.3-astra/max`，輸入與工具條件相同；執行端未提供實際模型、Token 及費用憑證，相關欄位保持 `null`。
 
-[第三輪 36 份首次成品研究](arena/transfer-third/)涵蓋備餐清單、巡房交班及 JSON 欄位書籤。候選對 Oil UI 視覺 **6/9**、對正式版整體 **3/9**，兩版各通過 **108/108 固定核心檢查**。獨立審查決定保留正式版。[後續觸控實驗](arena/transfer-third/follow-up/report.zh-TW.md)在兩份候選重現快速重試誤改 JSON 欄位名稱，原生下載與重播完整保留。
+| 研究 | 產品與保留證據 |
+| --- | --- |
+| [第八輪](arena/transfer-eighth/) | 劇場提示單、工具借還及完整 Sqlime 工作區 |
+| [第七輪](arena/transfer-seventh/) | 款項配對、AudioMass 錄音區段及 miniPaint 比較 |
+| [第六輪](arena/transfer-sixth/) | 泳賽、標籤及 GraphvizOnline 筆記 |
+| [第五輪](arena/transfer-fifth/) | 公差、電表及完整 SVG-Edit；[原生編輯器的獨立修正與複驗](arena/transfer-fifth/follow-up/f03-focus/) |
+| [第四輪](arena/transfer-fourth/) | 校正曲線、報到與 Leaflet 巡點；該研究通過後，另做的[完整 Markdown Editor 擴充](arena/mature-extension/)未達採用門檻 |
+| [第三輪](arena/transfer-third/) | 備餐、巡房交班及 JSON 欄位筆記，含[觸控失敗重現](arena/transfer-third/follow-up/report.zh-TW.md) |
+| [第二輪](arena/transfer-second/) | 泳賽編組、標籤修訂及圖形閱讀筆記 |
+| [第一輪](arena/transfer-cohort/) | 稀釋配方、陶作庫存及 Markdown 版本 |
 
-[36 份首次成品的 Skill 遷移研究](https://susuky.github.io/productive-ui/arena/transfer-study.html)比較正式版、候選版、Oil UI 與未安裝 Skill，任務涵蓋稀釋配方、陶作庫存及 Markdown 編輯器擴充。候選版對 Oil UI 的視覺偏好為 **6/9**，對正式版為 **1/9**，對未安裝 Skill 為 **4/9**；**本輪候選未採用**。候選與正式版各通過 101/102 個原訂功能檢查，全部首次成品與匯出失敗均保留。[重算原始判決](arena/transfer-cohort/)。
+先前與 [Anthropic Frontend Design 的比較](https://susuky.github.io/productive-ui/arena/fourth-study.html)保留視覺 **7/9**、操作容易度 **8/9** 的匿名偏好結果。[陌生領域試驗](https://susuky.github.io/productive-ui/arena/domain-study.html)、[後續確認研究](https://susuky.github.io/productive-ui/arena/confirmation-study.html)及[發版佇列比較](https://susuky.github.io/productive-ui/compare/)也可依原始條件重看。
 
-[三個領域的同條件比較](https://susuky.github.io/productive-ui/arena/fourth-study.html)涵蓋桌球計分器、麵包店取貨，以及 Nayuki QR 產生器的擴充。使用 gpt-6.3-astra/max 與相同試驗條件，三位全新 agent reviewer 匿名評比 Productive UI 與 Anthropic Frontend Design；Productive UI 在 **9 組視覺比較中獲選 7 組**，在 **9 組操作便利性比較中獲選 8 組**。研究保留全部 18 份首次提交、原始檢查、揭露身分前儲存的判決與先前各輪結果。
-
-[陌生領域比較](https://susuky.github.io/productive-ui/arena/domain-study.html)讓全新代理從零製作種子庫、改善帳務系統，以及擴充 AudioMass 音訊編輯器。相同模型與工具條件下，保留首次提交、實際操作檢查與匿名設計判斷。另有[修訂後的確認研究](https://susuky.github.io/productive-ui/arena/confirmation-study.html)，用觀星計畫、標本目錄與真正的 SvgPathEditor 檢查工作狀態的設計。
-
-試試[從零做工作坊報到名單](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1)，或[替現有佇列加上批次交接](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1)。[比較四種做法](docs/arena/review.md)，每題各跑三次，包含不使用技能、各自使用和兩者合用。
-
-[12 月 4 日的發版佇列比較](https://susuky.github.io/productive-ui/compare/)中，Productive UI 三次都通過全部 11 項檢查。相同條件下，沒用 skill 的三次分別通過 8、9、8 項。你可以[查看所有試驗](docs/arena/v08/results.json)、[盲評畫面](https://susuky.github.io/productive-ui/arena/?view=blind)或[自行執行任務](arena/)。
-
-[AI Discoverability 的 Productive UI 案例](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/discovery)保留了公開搜尋結果和中英文推薦問題的完整回答。
+試試[從零做報到名單](https://susuky.github.io/productive-ui/arena/?view=results&run=checkin-productive-ui-1)、[加入批次交接](https://susuky.github.io/productive-ui/arena/?view=results&run=handoff-productive-ui-1)，或[自行執行比較](arena/)。[AI Discoverability 案例](https://github.com/susuky/ai-discoverability/tree/main/examples/productive-ui/discovery)保留公開搜尋結果及中英文推薦問題的完整回答。
 
 ## 開發與維護
 

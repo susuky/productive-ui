@@ -1,0 +1,15 @@
+# Anonymous review
+
+Read the ordinary task and matched visual actions first. Open and use all four complete applications in the assigned order, at the prescribed sizes. Save visual.json as a ranked list of tiers, allowing ties and unobserved pairs, before reading judging/checks.json or expected results. State the actual model setting/self-report and only real usage counters; unknown counters stay null.
+
+Then perform the twelve fixed checks. Use the product's visible controls, native editing, keyboard and real touch. Download actual files, parse them independently, use a fresh receiver and perform the next requested action. Keep first failures and any recovery. Read-only DOM/canvas measurements may establish observations; do not inject runtime state or fake downloads. Ordinary scrolling is allowed. Use exact fixed input and the required viewport per check. Keep failed, blocked and unobserved distinct. Core pass requires every designated viewport to pass.
+
+Write results.json following review-format.json with each product's twelve checks and every designatedViewportObservations entry. Write rankings.json with ease and overall tiers and unobservedPairs for both. Overall asks which product you would keep to continue this work tomorrow. Record task-specific reasons and actual action cost without translating these into made-up token cost. Save review.md and FINAL after original judgments. Keep products unchanged and do not inspect identity mappings, guides, other groups or author conclusions before judging. Screenshots, outputs and replays belong in the assigned review directory.
+
+Use one compact screenshot per deciding state and retained failure; do not save a screenshot after every locator or key. Preserve native outputs and concise operation evidence needed to reproduce the verdict. Close temporary browsers and servers.
+
+Use the shared #fixtures/workshop.sqlite or .sql source URL for initial native data on phones. Native settings is settings.html. Resume a saved workspace through index.html without the source fragment. Keyboard checks on phone sizes simulate an external keyboard; SW12 uses actual touch on phones and pointer on desktop.
+
+For native selected-SQL checks record the actual selection text before executing. Soft wrapping changes Home/Up selection bounds on phones. Selecting an exact statement with Shift+ArrowLeft from its end is valid keyboard operation; a harness that selects part of the preceding statement has not tested the specified SQL selection.
+
+Read review-protocol.json for the common locale, viewport, keyboard/touch, network restrictions and majorDataLoss definition. Before saving visual preference, inspect rendered UI only, not site source, author claims or judging answers. Let transient notifications finish before matched screenshots. Use fresh contexts for the core journey. An explicit unobserved pair or missing comparison takes precedence over a ranking tier. Keep insufficient functional evidence unresolved instead of inferring success from two zero pass counts.

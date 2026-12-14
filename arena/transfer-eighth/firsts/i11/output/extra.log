@@ -1,0 +1,22 @@
+viewport [ 1440, 900, 1440, 900 ]
+PASS Legacy import with extra fields
+PASS Invalid duplicate rejected before replacing workspace
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'find' !== 'due'
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/runs/i11/output/extra.cjs:36:12
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/runs/i11/output/browser.cjs:25:7) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'find',
+  expected: 'due',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

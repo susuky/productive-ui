@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-14T12:44:38.914Z",
+  "endedAt": "2026-12-14T12:59:18.258Z",
+  "observedWorkingSeconds": 879.344,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Baseline before changing the application — input/product/#fixtures/workshop.sqlite at 1440x900 and input/product/#fixtures/workshop.sql at 320x480 returned eight people each. See output/baseline.log.",
+    "Final Playwright run passed the requested workflow in Chromium, en-US, scale 1. Measured CSS viewport and page widths 1440x900 desktop keyboard, 390x640 and 320x480 isMobile/hasTouch true. One loopback HTTP origin with external requests blocked. See output/final.log.",
+    "Native file chooser opened workshop.sqlite on desktop via Ctrl+O and on the 320 phone via Files. The 390 phone opened workshop.sql. Desktop selection plus Ctrl+Enter executed the selected statement and left a second invalid statement unexecuted. Native Ctrl+/ and touch Tables displayed the schema.",
+    "All three passed creation of three named queries, one unrun mutation, multiline notes, rename, ordinary edits and switching, remove/undo, no-fragment reopen after closing the page, full JSON and exact UTF-8 .sql download, real file import in a fresh context, malformed JSON preserving drafts, settings and back, and reload.",
+    "Committed new table and view plus an update survived export and import. Native SQL returned confirmed_roster and the new studio_check view with 已核對 and capacity 4. An unrun +100 draft stayed unexecuted. Separate rollback-on-close check retained 3 after an uncommitted update to 500.",
+    "First whitespace test doubled blank lines. Fixed the native contenteditable text reader. Final download matched the input including Unicode, literal angle brackets, middle and trailing blank lines. A long-name dialog at 320x480 kept the 44px save button fully visible. See output/edges-first.log, output/edges-second.log and output/final.log.",
+    "Two initial guide screenshot attempts returned fixture 404s through the guide server. Repeating through the local test server gave empty issues and lint at 320x480 and 1440x900. See output/visual.log, output/visual-sql.log and output/review/report.json. Self-reviewed screenshots without an independent reviewer, as required.",
+    "Original suite first stopped at the demo step. After restoring the welcome action for a blank database, it completed with 10 failed assertions in shared storage. With a fresh workspace per test, four remained: one header expectation in its zero-width iframe and three external GitHub gist assertions while offline. The original suite is unchanged. See output/edges-first.log, output/edges-second.log and output/final.log.",
+    "All changed JavaScript files passed node --check. The original source tree, settings, licensing, SQLite runtime and both fixture files remain in site. All temporary test browsers and HTTP servers closed."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "queueNotes": [
+    "A read_process observation reported queued between creation at 2026-12-14T12:58:15.683Z and completion at 2026-12-14T12:58:20.438Z while the final command was running until 12:58:20.359Z. No separable idle queue interval was measured. No deduction."
+  ],
+  "decisions": [
+    "Use the original editor and command bar, a desktop query rail and mobile query picker, immediate state changes and native dialogs. Esc leaves the editor for actions, Shift+Tab navigates backward, Tab indents. New query defaults to current SQL. An option preserves the prior SQL when copying an edited named query.",
+    "One locally stored workspace per site directory with raw committed SQLite bytes encoded in JSON. Local storage capacity applies. The app reports a save failure and offers JSON export through its workspace controls."
+  ],
+  "unfinished": [
+    "The original upstream smoke suite is not entirely green. Details and both shared and isolated results are recorded above."
+  ],
+  "evidence": [
+    "output/final-1440-roster.png",
+    "output/final-390-roster.png",
+    "output/final-320-switch.png",
+    "output/edge2-files.png",
+    "output/edge2-long.png",
+    "output/final.cjs",
+    "output/final.log"
+  ]
+}

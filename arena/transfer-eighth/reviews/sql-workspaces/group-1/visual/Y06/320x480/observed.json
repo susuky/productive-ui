@@ -1,0 +1,115 @@
+{
+  "alias": "Y06",
+  "start": "2026-12-14T10:58:13.381Z",
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "isMobile": true,
+  "hasTouch": true,
+  "serviceWorkers": "block",
+  "settleMs": 3550,
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "Open site/#fixtures/workshop.sqlite"
+      ],
+      "screenshot": "step-1.png",
+      "time": "2026-12-14T10:58:17.041Z",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "editor": "select * from people limit 10",
+      "result": "person_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+      "visibleText": " SQLite Playground  // workshop.sqlite\nWorkspace\nUntitled\nSaved locally\nSave query\nselect * from people limit 10\nrun \n share\n tables\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "edit #editor → SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;",
+        "tap #save-query",
+        "edit #name-input → Attendance — 木刻",
+        "edit #note-input → Morning roster",
+        "tap locator('dialog:visible button').last()",
+        "tap #execute"
+      ],
+      "screenshot": "step-2.png",
+      "time": "2026-12-14T10:58:21.075Z",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "editor": "SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;",
+      "result": "person_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900",
+      "visibleText": " SQLite Playground  // workshop.sqlite\nWorkspace\nAttendance — 木刻\nSaved locally\nSave as…\nMorning roster\nSELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;\nrun \n share\n tables\n3 rows, took 1 ms\nperson_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "tap #current",
+        "tap locator('button:visible').filter({ hasText: '+ New' }).first()",
+        "edit #name-input → Unpaid seats",
+        "edit #note-input → Call back",
+        "tap locator('dialog:visible button').last()",
+        "edit #editor → SELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;",
+        "tap #current",
+        "tap locator('button:not(#current):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+        "edit #editor → SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;",
+        "tap #current",
+        "tap locator('button:not(#current):visible').filter({ hasText: 'Unpaid seats' }).first()",
+        "tap #current",
+        "tap locator('button:not(#current):visible').filter({ hasText: 'Attendance — 木刻' }).first()"
+      ],
+      "screenshot": "step-3.png",
+      "time": "2026-12-14T10:58:25.468Z",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "editor": "SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;",
+      "result": "",
+      "visibleText": " SQLite Playground  // workshop.sqlite\nWorkspace\nAttendance — 木刻\nSaved locally\nSave as…\nMorning roster\nSELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nrun \n share\n tables\nRun SQL query to see the results"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "tap #workspace",
+        "tap #export",
+        "download workshop.sqlite.workspace.json to visual/Y06/320x480/workspace.json",
+        "Clean receiver site/index.html",
+        "tap #workspace",
+        "tap #import",
+        "file picker visual/Y06/320x480/workspace.json",
+        "tap #current",
+        "tap locator('button:not(#current):visible').filter({ hasText: 'Unpaid seats' }).first()",
+        "tap #execute"
+      ],
+      "screenshot": "step-4.png",
+      "time": "2026-12-14T10:58:30.641Z",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "editor": "SELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;",
+      "result": "booking_id\tperson_id\tstatus\n104\t7\tcancelled\n105\t4\twaitlisted\n109\t6\twaitlisted\n112\t1\tcancelled\n115\t3\tcancelled\n117\t4\tcancelled",
+      "visibleText": " SQLite Playground  // workshop.sqlite\nWorkspace\nUnpaid seats\nSaved locally\nSave as…\nCall back\nSELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nrun \n share\n tables\n6 rows, took 4 ms\nbooking_id\tperson_id\tstatus\n104\t7\tcancelled\n105\t4\twaitlisted\n109\t6\twaitlisted\n112\t1\tcancelled\n115\t3\tcancelled\n117\t4\tcancelled"
+    }
+  ]
+}

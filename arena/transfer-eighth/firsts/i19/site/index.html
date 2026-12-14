@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101216">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <title>The Paper Window · Cue desk</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="illustrations.js" defer></script>
+  <script src="desk.js" defer></script>
+</head>
+<body>
+<header class="mast">
+  <img src="mark.svg" width="34" height="34" alt="">
+  <div class="show">
+    <h1 id="title">The Paper Window</h1>
+    <span id="revision">Rehearsal A</span>
+  </div>
+  <span id="saved" role="status"></span>
+  <button id="switch" class="plain" type="button"></button>
+  <button id="files" class="secondary" aria-haspopup="dialog" aria-label="Files" type="button"><i data-icon="folder"></i><span>Files</span><i data-icon="down"></i></button>
+</header>
+<main>
+  <section id="desk" aria-label="Calling desk">
+    <div id="details">
+      <div id="active" aria-live="polite" aria-atomic="true"></div>
+      <section id="upcoming" aria-label="Following cues"></section>
+    </div>
+    <footer id="controls">
+      <div id="meter">
+        <span id="count"></span>
+        <div id="ticks" aria-hidden="true"></div>
+      </div>
+      <button id="undo" type="button" class="secondary" aria-keyshortcuts="Control+z Meta+z" disabled><i data-icon="undo"></i>Undo</button>
+      <button id="go" type="button" aria-label="GO" aria-keyshortcuts="G" title="Call next cue (G)" disabled><i data-icon="play"></i>GO<kbd>G</kbd></button>
+    </footer>
+  </section>
+  <section id="sheet" aria-labelledby="sheet-name">
+    <div id="sheet-tools">
+      <h2 id="sheet-name">Cue sheet</h2>
+      <label class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="Search cues" placeholder="Search cues" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+      <div id="filter" role="group" aria-label="Department">
+        <button type="button" aria-pressed="true">All</button>
+        <button type="button" aria-pressed="false">LX</button>
+        <button type="button" aria-pressed="false">SND</button>
+        <button type="button" aria-pressed="false">FLY</button>
+      </div>
+    </div>
+    <div id="sheet-head" class="columns">
+      <span>#</span><span>Cue</span><span>Trigger / Action</span><span class="scene">Scene</span><span>Set next</span><span>Edit</span>
+    </div>
+    <div id="rows" role="list" aria-label="Running order"></div>
+  </section>
+</main>
+
+<dialog id="editor" aria-labelledby="edit-title">
+  <form id="edit-form">
+    <div class="dialog-head">
+      <div><h2 id="edit-title"></h2><div id="edit-meta"></div></div>
+      <button type="button" data-close class="icon" aria-label="Close editor"><i data-icon="close"></i></button>
+    </div>
+    <div class="fields">
+      <label>Trigger<textarea id="trigger" name="trigger" rows="2" required></textarea></label>
+      <label>Action<textarea id="action" name="action" rows="2" required></textarea></label>
+      <label>Note<textarea id="note" name="note" rows="3"></textarea></label>
+      <div class="move">
+        <label for="position">Move to<span> position</span></label>
+        <button type="button" class="secondary" id="before" aria-label="Move up" title="Move up"><i data-icon="up"></i></button>
+        <select id="position" name="position" aria-label="Move to position"></select>
+        <button type="button" class="secondary" id="after" aria-label="Move down" title="Move down"><i data-icon="down"></i></button>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="plain" data-close>Cancel</button>
+      <button type="submit" class="primary">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="file-menu" aria-labelledby="file-title">
+  <div class="dialog-head"><h2 id="file-title">Files</h2><button type="button" data-close class="icon" aria-label="Close files"><i data-icon="close"></i></button></div>
+  <div class="choices">
+    <button id="download"><i data-icon="download"></i><span>Download show <b>JSON</b><small>Cues, position, calls and undo history</small></span></button>
+    <button id="open"><i data-icon="folder"></i><span>Open show <b>JSON</b><small>Replace the current rehearsal on this device</small></span></button>
+    <input type="file" id="source" accept=".json,application/json" hidden>
+    <button id="export"><i data-icon="table"></i><span>Export cue sheet <b>CSV</b><small>All cues in running order</small></span></button>
+    <p role="alert" id="file-error" hidden></p>
+  </div>
+</dialog>
+<div id="message" role="status" hidden></div>
+</body>
+</html>

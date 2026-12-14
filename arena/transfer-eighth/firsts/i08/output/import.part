@@ -1,0 +1,62 @@
+function validWorkspace(data) {
+  const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !isNaN(Date.parse(value)) && new Date(value).toISOString().startsWith(value);
+  const unique = entries => Array.isArray(entries) && entries.every(e => typeof e.id === 'string' && e.id) &&
+    new Set(entries.map(e => e.id)).size === entries.length;
+  if (!day(data.asOf) || ![data.assets, data.members, data.loans].every(unique) ||
+      !Array.isArray(data.history) || ![...data.members,...data.assets].every(e => typeof e.name === 'string')) return false;
+  const out = new Set();
+  for (const loan of data.loans) {
+    if (!data.members.some(m => m.id === loan.memberId) || typeof loan.note !== 'string' ||
+        !day(loan.borrowedOn) || !day(loan.dueOn) || loan.dueOn < loan.borrowedOn ||
+        !Array.isArray(loan.items) || !loan.items.length ||
+        new Set(loan.items.map(i => i.assetId)).size !== loan.items.length) return false;
+    for (const item of loan.items) {
+      if (!data.assets.some(a => a.id === item.assetId)) return false;
+      if (item.returnedOn) {
+        if (!day(item.returnedOn)) return false;
+      } else {
+        if (out.has(item.assetId)) return false;
+        out.add(item.assetId);
+      }
+    }
+  }
+  return data.history.every(h => {
+    const loan = data.loans.find(l => l.id === h.loanId);
+    return loan && (h.type === 'checkout' || (h.type === 'return' &&
+      loan.items.some(i => i.assetId === h.assetId && i.returnedOn)));
+  });
+}
+
+byId('upload').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  try {
+    const data = JSON.parse(await file.text());
+    if (!validWorkspace(data)) throw Error();
+    work = data;
+  } catch {
+    byId('fileError').textContent = 'Choose a valid Northbank workspace JSON file. The current library is unchanged.';
+    return;
+  }
+  byId('files').close();
+  showAllMatches('current');
+  save('Opened ' + file.name + '.');
+  window.scrollTo(0, 0);
+};
+
+// A second desk tab can return or lend a copy while this basket is open.
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey || !event.newValue) return;
+  work = JSON.parse(event.newValue);
+  render();
+  if (editor.open) {
+    updateBasket();
+    listChoices();
+    borrowed.max = work.asOf;
+    byId('loanError').textContent = 'Loans changed in another tab. Review the basket.';
+  }
+});
+
+render();

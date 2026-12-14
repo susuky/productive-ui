@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-14T13:53:06.224810+00:00",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/check.py"
+      ],
+      "exitCode": 0,
+      "log": "source-check-1.log"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "docs/arena/data.js"
+      ],
+      "exitCode": 0,
+      "log": "source-check-2.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "log": "source-check-3.log"
+    },
+    {
+      "pythonAst": "three eighth-study scripts",
+      "status": "pass"
+    }
+  ]
+}

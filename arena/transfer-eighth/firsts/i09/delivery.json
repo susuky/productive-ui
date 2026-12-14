@@ -1,0 +1,61 @@
+{
+  "startedAt": "2026-12-14T09:09:23.586Z",
+  "endedAt": "2026-12-14T09:24:42.621Z",
+  "elapsedSeconds": 919.036,
+  "observedWorkingSeconds": 891.324,
+  "observedQueueSeconds": 27.712,
+  "queueNotes": "Conservative measured intervals in seconds: 10.870, 1.142 and 6.199 for queued jobs up to their initial UTC print, plus 9.501 between queued observations of an image read. Other mixed queue, execution and polling delays remain in elapsed work.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "step": "Before changes, open input/product/#fixtures/workshop.sqlite and input/product/#fixtures/workshop.sql",
+      "outcome": "Both displayed 8 people, workshop columns and 11 confirmed rows via native SQL. Original settings opened. At 320 px the original toolbar was hidden.",
+      "log": "output/original.log"
+    },
+    {
+      "step": "Load the modified app from a nested local HTTP path with external requests blocked",
+      "outcome": "Both fixture fragments loaded. Binary and script uploads used the original file picker. Measured CSS and document widths agreed at 1440×900, 390×640 and 320×480, en-US, device scale 1, touch enabled on both phones.",
+      "log": "output/preview-second.log"
+    },
+    {
+      "step": "Keyboard desktop and phone touch round trips",
+      "outcome": "PASS all three. Native tables and schema, editor, selected SQL on desktop, rename, new from current SQL, new blank, multiline notes, edits before execution, switching, delete and undo, settings and back. Verified selected draft and database after returning via index.html. Downloaded full JSON with only 1 of 3 drafts visible under filter. Confirmed all three complete texts, notes and currentId. Downloaded the active .sql and compared its UTF-8 text directly.",
+      "log": "output/roundtrip-final.log"
+    },
+    {
+      "step": "Import actual downloads into clean Chromium contexts",
+      "outcome": "PASS all three. Native SQL queried a newly created view on confirmed_roster and returned 901 from the committed update. The unrun 222 update survived only as draft text. Original people query still returned 8 rows.",
+      "log": "output/roundtrip-final.log"
+    },
+    {
+      "step": "Close page immediately after execution, reopen in same browser context, error recovery and shortcuts",
+      "outcome": "After the storage fix, repeated closes preserved committed 910, excluded open transaction 919 and kept its SQL draft. Tab indented, Ctrl+Enter executed, invalid SQL showed the native error and a subsequent query succeeded. Ctrl+S opened native settings, Back recovered the active editor.",
+      "log": "output/edge-final.log"
+    },
+    {
+      "step": "Delete and undo the only draft at 320×480",
+      "outcome": "PASS. Exact whitespace, multiline note, literal angle brackets and Unicode survived removal, restoration, direct UTF-8 download and native execution.",
+      "log": "output/last-query.log"
+    }
+  ],
+  "failures": [
+    "First workspace inspection also requested the optional guide/SKILL.md, absent in this directory. Continued with RUN.md and input/TASK.md.",
+    "Initial integrated preview stopped at selection collapse while the grid was inert. Deferred editor focus. Original failure in output/preview-initial.log.",
+    "Closing immediately during pending IndexedDB writes first restored 900 instead of 910. Added explicit transaction commit. See output/edge-first.log and output/edge-explicit-commit.log.",
+    "Native contenteditable innerText counted placeholder breaks twice. Plaintext-only did not fix this. Normalized blank editable lines in the native value getter. See output/edge-plaintext.log, output/lines.log and output/edge-final.log."
+  ],
+  "screenshots": [
+    "output/1440-work.png",
+    "output/320-filtered.png",
+    "output/320-menu.png",
+    "output/320-work.png",
+    "output/390-work.png"
+  ],
+  "behavior": "The working copy uses IndexedDB per app directory. Named queries autosave; New query offers Current SQL or Blank editor. The workspace stores the selected query and the last committed main SQLite file. Browser settings stay local. Undo is available for the latest removal in the active session.",
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": []
+}

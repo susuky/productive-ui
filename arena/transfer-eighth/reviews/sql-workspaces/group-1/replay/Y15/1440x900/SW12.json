@@ -1,0 +1,90 @@
+{
+  "id": "SW12",
+  "alias": "Y15",
+  "size": "1440x900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:06:27.451Z",
+  "views": [
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    },
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    },
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "Fresh browser context index.html",
+    "click #workspace",
+    "click #import-workspace",
+    "file picker replay/Y15/1440x900/H.json",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Unpaid — review' }).first()",
+    "edit #editor → SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Unpaid — review' }).first()",
+    "click #workspace",
+    "click #export-workspace",
+    "download workshop.sqlite.sqlime.json to replay/Y15/1440x900/descending.json",
+    "Fresh browser context index.html",
+    "click #workspace",
+    "click #import-workspace",
+    "file picker replay/Y15/1440x900/descending.json",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Unpaid — review' }).first()",
+    "click #workspace",
+    "click #export-workspace",
+    "download workshop.sqlite.sqlime.json to replay/Y15/1440x900/after-touch.json"
+  ],
+  "evidence": [
+    "replay/Y15/1440x900/SW12.json",
+    "replay/Y15/1440x900/H.json",
+    "replay/Y15/1440x900/descending.json",
+    "replay/Y15/1440x900/descending.json.parsed.json",
+    "replay/Y15/1440x900/descending.json",
+    "replay/Y15/1440x900/SW12-received-desc.png",
+    "replay/Y15/1440x900/after-touch.json",
+    "replay/Y15/1440x900/after-touch.json.parsed.json"
+  ],
+  "details": {
+    "descendingDraft": {
+      "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+      "result": "",
+      "text": "SQLite Playground  //\nworkshop.sqlite\nopen file\nopen url\nsettings\nWorkspace ▾\nQueries 3\n+ New\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認\nUnpaid — review\nSELECT booking_id, person_id, workshop_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id DESC;\nCall back, après lunch.\nCorrect booking 105\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105; SELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nrun \n share\n tables\n .sql\n✓ Saved locally\nRun SQL query to see the results"
+    },
+    "receivedDescending": {
+      "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+      "result": "",
+      "text": "SQLite Playground  //\nworkshop.sqlite\nopen file\nopen url\nsettings\nWorkspace ▾\nQueries 3\n+ New\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認\nUnpaid — review\nSELECT booking_id, person_id, workshop_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id DESC;\nCall back, après lunch.\nCorrect booking 105\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105; SELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nrun \n share\n tables\n .sql\nSaving…\nRun SQL query to see the results"
+    }
+  },
+  "errors": [],
+  "observation": "兩個全新桌面指標環境用原生選檔、切換、修改 B 降序但不執行，再匯出匯入。B 降序與 A2 保留，全部筆記、資料和檢視相符。",
+  "status": "pass",
+  "finished": "2026-12-14T11:06:30.756Z"
+}

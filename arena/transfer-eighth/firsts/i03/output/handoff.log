@@ -1,0 +1,44 @@
+fresh [ 1440, 900, '' ]
+DDL 0 rows, took 6 ms
+counts n	roster	total
+1	11	17
+remove + undo OK
+download Planned insert.sql
+download workshop.sqlite.sqlime.json
+[
+  {
+    id: 1,
+    name: 'Schema',
+    sql: 'CREATE TABLE log(id INTEGER PRIMARY KEY, msg TEXT);\n' +
+      "INSERT INTO log(msg) VALUES('added once');\n" +
+      'CREATE VIEW counts AS SELECT count(*) AS n FROM log;',
+    note: 'Initial commit',
+    position: [ 147, 147 ]
+  },
+  {
+    id: 2,
+    name: 'Planned insert',
+    sql: "INSERT INTO log(msg) VALUES('not yet');\n-- 尚未執行 <html> & ≤ \n\n",
+    note: "待複核\nCafé 'Alex' 林",
+    position: [ 61, 61 ]
+  },
+  {
+    id: 3,
+    name: 'Counts',
+    sql: 'SELECT counts.n, (SELECT count(*) FROM confirmed_roster) AS roster, (SELECT count(*) FROM bookings) AS total FROM counts;',
+    note: 'Audit',
+    position: [ 121, 121 ]
+  }
+] 2
+cold tab return OK
+settings return OK
+fresh [ 320, 480, '' ]
+fresh 320 JSON + execute OK n	roster	total
+1	11	17
+download workshop.sqlite.sqlime.json
+fresh [ 390, 640, '' ]
+fresh 390 second handoff n	roster	total
+2	11	17
+fresh [ 320, 480, '' ]
+320 original SQL file upload OK
+PASS

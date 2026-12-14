@@ -1,0 +1,71 @@
+const assert=require('assert/strict')
+const fs=require('fs')
+const run=process.argv[2]||'edge'
+require('./browser.cjs')(async ({newPage,origin})=>{
+ const suite=async()=>{
+  const p=await newPage(1440)
+  await p.goto(origin+'/site/test/suite.html')
+  try{await p.waitForFunction(()=>/FAILED|All tests passed/.test(document.querySelector('#console').innerText),null,{timeout:28000})}
+  catch(e){console.log('native tests did not reach summary',e.message)}
+  console.log('Original suite (external network blocked):\n'+await p.locator('#console').innerText())
+  await p.context().close()
+ }
+ const extra=async()=>{
+  const p=await newPage(320)
+  const tap=sel=>p.locator(sel).first().tap()
+  const edit=async(s,t)=>{await tap(s);await p.locator(s).first().fill(t)}
+  const sql=t=>edit('#editor',t)
+  async function runQuery(t){
+   await sql(t)
+   await tap('#execute')
+   await p.waitForTimeout(140)
+   console.log('run',t.substring(0,25),await p.locator('#status').innerText(),(await p.locator('#result').innerText()).slice(0,65))
+  }
+  const shot=s=>p.screenshot({path:'output/'+run+'-'+s+'.png'})
+  await p.goto(origin+'/site/')
+  await p.locator('#db-name.ready').waitFor()
+  await tap('a[href="#fixtures/workshop.sql"]')
+  await p.locator('#result table').waitFor()
+  const first="  -- Hello \nSELECT '木刻 <b> & #3' AS title;  \n\n"
+  await sql(first)
+  await tap('[data-new]:visible')
+  await edit('#query-name','Attendance forecast for a very long workshop · 藍染與木刻版畫 / December 2026')
+  await edit('#query-description','one\n\n空行\nsecond')
+  await tap('#save-query')
+  console.log('SQL after draft creation',JSON.stringify(await p.locator('#editor').innerText()),JSON.stringify(first))
+  assert.equal(await p.locator('#editor').innerText(),first)
+  await p.reload()
+  await p.locator('#db-name.ready').waitFor()
+  assert.equal(await p.locator('#editor').innerText(),first)
+  await runQuery('BEGIN; UPDATE workshops SET capacity=500 WHERE workshop_id=11;')
+  console.log('pending',await p.locator('#persistence').innerText())
+  await p.reload()
+  await p.locator('#db-name.ready').waitFor()
+  await runQuery('SELECT capacity FROM workshops WHERE workshop_id=11;')
+  assert.match(await p.locator('#result').innerText(),/\b3\b/)
+  await tap('[data-new]:visible')
+  await p.waitForTimeout(200)
+  await shot('long')
+  const rect=await p.locator('#save-query').boundingBox()
+  console.log('Long name form save boundaries',rect,'viewport',await p.evaluate(()=>[innerWidth,innerHeight,document.documentElement.scrollWidth]))
+  await edit('#query-name','Second')
+  await tap('#save-query')
+  await tap('#files')
+  await p.waitForTimeout(240)
+  await shot('files')
+  await tap('#file-dialog [data-close]')
+  await tap('#edit-query')
+  await edit('#query-name',' ')
+  await tap('#save-query')
+  assert(await p.locator('#query-dialog').isVisible())
+  await tap('#query-dialog [data-close]')
+  await tap('#switch-query')
+  await tap('#query-list button:nth-child(2)')
+  await p.waitForTimeout(240)
+  await shot('editor')
+  console.log('Long active editor boundaries',await p.evaluate(()=>[innerWidth,innerHeight,document.documentElement.scrollWidth]))
+  await p.context().close()
+ }
+ const results=await Promise.allSettled([suite(),extra()])
+ for(const r of results)if(r.status==='rejected'){console.error('FAIL',r.reason);process.exitCode=1}
+})

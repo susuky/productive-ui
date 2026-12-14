@@ -1,0 +1,66 @@
+{
+  "id": "SW04",
+  "alias": "Y34",
+  "size": "390x640",
+  "viewport": [
+    390,
+    640
+  ],
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:11:00.870Z",
+  "views": [
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "tap #switcher",
+    "tap locator('button:not(#rename):visible').filter({ hasText: 'Unpaid seats' }).first()",
+    "tap #rename",
+    "edit #query-name → Unpaid — review",
+    "edit #query-note → Call back, après lunch.",
+    "tap #commit",
+    "tap #more",
+    "tap #remove",
+    "tap locator('button:visible').filter({ hasText: 'Undo' }).first()",
+    "tap #switcher",
+    "tap locator('button:not(#rename):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #workspace",
+    "tap #export",
+    "download workshop.sqlite.workspace.json to core/Y34/390x640/restored.json"
+  ],
+  "evidence": [
+    "core/Y34/390x640/SW04.json",
+    "core/Y34/390x640/SW04-removed.png",
+    "core/Y34/390x640/restored.json",
+    "core/Y34/390x640/restored.json.parsed.json"
+  ],
+  "details": {
+    "removed": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nSwitch queries\n1\nAttendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun\nshare\ntables\nRemoved “Unpaid — review”\nUndo\nRun SQL query to see the results"
+    },
+    "restored": {
+      "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+      "result": "",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nSwitch queries\n2\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nrun\nshare\ntables\nRun SQL query to see the results"
+    }
+  },
+  "errors": [],
+  "observation": "B 更名 Unpaid — review 後刪除並按 Undo，B 名稱、SQL、筆記復原，A2 和底層資料完整。",
+  "status": "pass",
+  "finished": "2026-12-14T11:11:01.944Z"
+}

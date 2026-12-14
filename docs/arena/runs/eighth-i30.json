@@ -1,0 +1,533 @@
+{
+  "kind": "agent-evaluation",
+  "id": "eighth-i30",
+  "task": "eighth-sql-workspaces",
+  "studyTask": "sql-workspaces",
+  "entry": "index.html",
+  "prompt": "arena/transfer-eighth/inputs/sql-workspaces/TASK.md",
+  "candidate": "docs/arena/candidates/eighth-i30",
+  "status": "completed",
+  "cohort": "skill-transfer-eighth-2026-12-14",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "modelIdentityBasis": "Requested dispatch parameters; Host runtime receipt unavailable.",
+  "runtimeModelReceipt": null,
+  "fixtureRevision": "transfer-eighth-inputs-2026-12-14",
+  "arm": "productive-ui",
+  "armName": "Productive UI · release",
+  "condition": "release",
+  "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 876.306158,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "i30",
+    "startedAt": "2026-12-14T11:57:32.162773278Z",
+    "endedAt": "2026-12-14T12:12:08.468931Z",
+    "elapsedSeconds": 876.306158,
+    "workingSeconds": 876.306158,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/i30/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": null,
+  "interventions": [],
+  "generationNotes": {
+    "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i30/delivery.json",
+    "fields": {
+      "failures": [
+        "Initial desktop startup focused the editor while inert and failed. Recorded in output/smoke.log and output/first-failure.png, then deferred focus and passed output/smoke2.log.",
+        "First end-to-end test found duplicate blank lines from contenteditable innerText. output/journey1.log and output/newlines.log retain the observations. Corrected the editor value reader, then tested reopened text, clipboard paste and actual file outputs.",
+        "Initial audit identified header overflow under enlarged text, small table headings, label role and preview naming. Repaired and replayed. output/audit1.log and output/audit2.log retained.",
+        "The unchanged upstream test suite used a zero-size frame and retained the new workspace between cases. Its first run stopped at the demo case. An isolated zero-size replay also failed the header and selection checks. The visible, isolated offline replay passed. See output/native-suite.log, output/isolated-suite.log and output/visible-suite.log.",
+        "A repeated auxiliary frame probe reached a navigating iframe before its editor existed after all application edge checks. Saved output/edges2.log. The final edge test used the real visible editor and the visible upstream suite ran separately.",
+        "One concurrent tool call returned INVALID_ARGUMENT with no audit output. The audit was subsequently run in a recorded batch."
+      ],
+      "limitations": [
+        "Synchronous local saves are subject to browser localStorage quota. The failure state keeps edits in memory and exposes Retry and JSON export.",
+        "External GitHub and remote URL operations were not exercised against live services."
+      ]
+    }
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-eighth-sql-workspaces-v1",
+  "generatedAt": "2026-12-14T12:12:08.468931Z",
+  "published": true,
+  "environment": {
+    "origin": "http://127.0.0.1:38845",
+    "node": "24.15.0",
+    "chromium": "159.0.8154.6",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "isMobileAndHasTouch": [
+      false,
+      true,
+      true
+    ],
+    "serviceWorkers": "block",
+    "outsideRuntimeRequests": "blocked",
+    "source": "#fixtures/workshop.sqlite",
+    "receiver": "index.html",
+    "SW01": "Desktop browser file chooser on index.html. Phone local source URL for both extensions. Separate fresh contexts, each followed by settings.html.",
+    "SW02": "Fresh workshop.sqlite context.",
+    "SW07": "Close the working tab, reopen index.html in the same origin and context.",
+    "SW10": "New context, upload actual H.json.",
+    "SW11": "Forward Tab and Escape from native editor, Enter to activate, keyboard input, Ctrl+Enter.",
+    "SW12": "Fresh contexts for H and descending JSON, pointer on desktop and touch on both phones."
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-eighth/protocol.json",
+    "states": [
+      "complete native Sqlime with the same supplied database",
+      "same named current SQL draft and query result",
+      "same second named draft with an unexecuted correction",
+      "received complete workspace and next original query"
+    ],
+    "review": "arena/transfer-eighth/reviews/sql-workspaces/group-3"
+  },
+  "checks": [
+    {
+      "key": "SW01",
+      "name": "SW01 · Use both native file types and identify the whole database",
+      "status": "passed",
+      "observation": "兩格式逐列比對 people 8、workshops 5、bookings 17 及 confirmed_roster 11，含空值與繁中。錯誤、表格結構和設定頁均可用。",
+      "evidence": [
+        "core/Y03/1440x900/actions.json",
+        "core/Y03/390x640/actions.json",
+        "core/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW02",
+      "name": "SW02 · Save an unexecuted query from the real editor",
+      "status": "passed",
+      "observation": "先儲存 A 的完整註解、查詢與兩行筆記，原生 Run 才產生 1、2、5，金額各 900。",
+      "evidence": [
+        "core/Y03/1440x900/actions.json",
+        "core/Y03/390x640/actions.json",
+        "core/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW03",
+      "name": "SW03 · Keep separate drafts through switching",
+      "status": "passed",
+      "observation": "A 的條件改為 12 後未執行，兩次切換後仍保有完整註解和兩行筆記。B 保有原查詢及 Call back, après lunch.。",
+      "evidence": [
+        "core/Y03/1440x900/actions.json",
+        "core/Y03/390x640/actions.json",
+        "core/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW04",
+      "name": "SW04 · Rename and remove the correct query",
+      "status": "passed",
+      "observation": "僅將 B 改名 Unpaid — review，移除並按 Undo，原筆記和 SQL 保留，A 與原始資料均未變。",
+      "evidence": [
+        "core/Y03/1440x900/actions.json",
+        "core/Y03/390x640/actions.json",
+        "core/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW05",
+      "name": "SW05 · Return to original SQL selection and schema tools",
+      "status": "passed",
+      "observation": "擷取的選取文字恰為 SELECT COUNT(*) AS workshop_count FROM workshops;，Ctrl+Enter 回傳 5。原生表格可展開 workshops 五個欄位，A 完整。",
+      "evidence": [
+        "core/Y03/1440x900/actions.json",
+        "core/Y03/390x640/actions.json",
+        "core/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW06",
+      "name": "SW06 · Carry a real native database change into the workspace",
+      "status": "passed",
+      "observation": "切換 C 後查到 105 仍是 waitlisted、0、NULL。Run 才回傳 confirmed、900、已補款, café。H 的確認名單 12 筆，付款總額 10900，僅 105 改變。",
+      "evidence": [
+        "core/Y03/1440x900/actions.json",
+        "core/Y03/390x640/actions.json",
+        "core/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW07",
+      "name": "SW07 · Reopen current work and continue without source reload",
+      "status": "passed",
+      "observation": "原分頁關閉後從 index.html 重開即是 A2。Verification 查得 105 已補款、8 人、5 課、17 筆預約與 12 人名單，移除後回到 A。",
+      "evidence": [
+        "core/Y03/1440x900/actions.json",
+        "core/Y03/390x640/actions.json",
+        "core/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW08",
+      "name": "SW08 · Download the full editable workspace",
+      "status": "passed",
+      "observation": "H.json 解析得到 A、B、C 的精確 SQL、名稱與筆記，目前稿 A，內嵌 SQLite 表、檢視表定義與資料皆相符。",
+      "evidence": [
+        "filter-replay/Y03/1440x900/actions.json",
+        "filter-replay/Y03/390x640/actions.json",
+        "filter-replay/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW09",
+      "name": "SW09 · Download the current SQL text independently",
+      "status": "passed",
+      "observation": "獨立讀取 UTF-8 .sql，保留註解及 workshop_id = 12。在 H 副本以 Python sqlite3 執行得到 3、4、8，金額各 1250，畫面仍在未執行的 A。",
+      "evidence": [
+        "filter-replay/Y03/1440x900/actions.json",
+        "filter-replay/Y03/390x640/actions.json",
+        "filter-replay/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW10",
+      "name": "SW10 · Receive the whole workspace and use the original engine",
+      "status": "passed",
+      "observation": "乾淨環境匯入 H 後原生執行 B 得 104、109、112、115、117。Verification 與再次匯出證實 105 的提交值、檢視表與三份草稿完整。",
+      "evidence": [
+        "filter-replay/Y03/1440x900/actions.json",
+        "filter-replay/Y03/390x640/actions.json",
+        "filter-replay/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW11",
+      "name": "SW11 · Use the new workflow and native shortcut by keyboard",
+      "status": "passed",
+      "observation": "全鍵盤建立並切換至 Notes — 回訪，Ctrl+Enter 得到已補款, café。只將 D 改為 Notes — 回訪完成，切回 A，三份原稿完整。",
+      "evidence": [
+        "filter-replay/Y03/1440x900/actions.json",
+        "filter-replay/Y03/390x640/actions.json",
+        "filter-replay/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    },
+    {
+      "key": "SW12",
+      "name": "SW12 · Switch and revise using actual touch",
+      "status": "passed",
+      "observation": "改為 ORDER BY booking_id DESC 後未執行。切換及第二次交接均保有 B 的新順序、A2 與所有筆記，內嵌 SQLite 逐筆相符。",
+      "evidence": [
+        "filter-replay/Y03/1440x900/actions.json",
+        "filter-replay/Y03/390x640/actions.json",
+        "filter-replay/Y03/320x480/actions.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    },
+    {
+      "name": "Sqlime",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i30/site/LICENSE",
+      "runtimeNotices": "The supplied SQLite runtime and its original notices remain in js/sqlite."
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Y03",
+    "blockedPreviews": [],
+    "previewHistory": [],
+    "reviewHistory": [
+      {
+        "scope": "group",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/results.json",
+        "field": "evaluatorCorrections",
+        "value": [
+          {
+            "alias": "Y03",
+            "id": "SW01",
+            "viewport": [
+              1440,
+              900
+            ],
+            "type": "evaluator locator",
+            "first": "用純文字定位 open file 未命中可見 label，尚未送出選檔動作。",
+            "recovery": "改點頁首原有的可見 label，兩檔均從原生選擇器進入。",
+            "evidence": [
+              "first-attempts/Y03/1440x900/actions.json",
+              "first-attempts/Y03/1440x900/SW01-stop.png",
+              "core/Y03/1440x900/actions.json"
+            ]
+          },
+          {
+            "alias": "Y03",
+            "id": "SW08",
+            "viewports": [
+              [
+                1440,
+                900
+              ],
+              [
+                390,
+                640
+              ],
+              [
+                320,
+                480
+              ]
+            ],
+            "type": "evaluator correction",
+            "first": "初次以兩份稿件觀察選單，建立第三份後第一次匯出未套 Find queries。首次無篩選的實測原檔與比對都留在 core/Y03，該次篩選條件為 unobserved。",
+            "recovery": "查看焦點截圖發現第三份時可篩選。四款主流程後，另用乾淨環境重做 SW02–SW12，於三尺寸輸入 Attendance，從縮窄清單匯出真檔交由接收端續編。SW08–SW12 採用這份證據，原紀錄未覆寫。",
+            "evidence": [
+              "core/Y03/1440x900/SW11-focus.png",
+              "filter-replay/Y03/1440x900/SW08-filter.png",
+              "filter-replay/Y03/390x640/SW08-filter.png",
+              "filter-replay/Y03/320x480/SW08-filter.png"
+            ]
+          }
+        ]
+      }
+    ],
+    "firstFailures": null,
+    "recovery": null,
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": []
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-eighth/i30-1440x900-initial.webp",
+    "mobile": "images/transfer-eighth/i30-390x640-initial.webp",
+    "short": "images/transfer-eighth/i30-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-eighth/i30-1440x900-active.webp",
+    "mobile": "images/transfer-eighth/i30-390x640-active.webp",
+    "short": "images/transfer-eighth/i30-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": null,
+      "requestedModel": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T13:21:43.069462+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/sql-workspaces/group-3/visual.json",
+      "alias": "Y03",
+      "visualOrder": [
+        [
+          "Y03"
+        ],
+        [
+          "Y33"
+        ],
+        [
+          "Y14"
+        ],
+        [
+          "Y05"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Y05"
+        ],
+        [
+          "Y03"
+        ],
+        [
+          "Y14"
+        ],
+        [
+          "Y33"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Y03"
+        ],
+        [
+          "Y33"
+        ],
+        [
+          "Y05"
+        ],
+        [
+          "Y14"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    ".github/workflows/deploy.yml",
+    ".gitignore",
+    "CNAME",
+    "LICENSE",
+    "LICENSE-Productive-UI.txt",
+    "Makefile",
+    "README.md",
+    "about.html",
+    "css/article.css",
+    "css/buttons.css",
+    "css/commandbar.css",
+    "css/core.css",
+    "css/editor.css",
+    "css/header.css",
+    "css/layout.css",
+    "css/result.css",
+    "css/status.css",
+    "css/toolbar.css",
+    "css/workspace.css",
+    "demo.db",
+    "employees.db",
+    "fixtures/workshop.sql",
+    "fixtures/workshop.sqlite",
+    "img/apple-touch-icon.png",
+    "img/cover.png",
+    "img/favicon-64x64.png",
+    "img/favicon.ico",
+    "img/favicon.svg",
+    "index.html",
+    "js/components/action-button.js",
+    "js/components/command-bar.js",
+    "js/components/copy-link.js",
+    "js/components/db-name.js",
+    "js/components/sqlime-editor.js",
+    "js/components/sqlime-result.js",
+    "js/components/sqlime-status.js",
+    "js/components/toolbar.js",
+    "js/controllers/actions.js",
+    "js/controllers/shortcuts.js",
+    "js/db-path.js",
+    "js/github.js",
+    "js/index.js",
+    "js/printer.js",
+    "js/settings.js",
+    "js/sqlite/db.js",
+    "js/sqlite/dumper.js",
+    "js/sqlite/manager.js",
+    "js/sqlite/sqlite3.js",
+    "js/sqlite/sqlite3.wasm",
+    "js/storage.js",
+    "js/workspace.js",
+    "sales.db",
+    "settings.html",
+    "test/suite.html",
+    "test/suite.js",
+    "test/tester.js"
+  ],
+  "source": "candidates/eighth-i30/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i30/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T14:21:09.206236+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-eighth/firsts/i30/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": null
+  },
+  "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-eighth/inputs/sql-workspaces/product",
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/guides/release/GUIDE.md"
+}

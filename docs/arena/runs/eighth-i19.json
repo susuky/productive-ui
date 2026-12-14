@@ -1,0 +1,478 @@
+{
+  "kind": "agent-evaluation",
+  "id": "eighth-i19",
+  "task": "eighth-cue-desk",
+  "studyTask": "cue-desk",
+  "entry": "index.html",
+  "prompt": "arena/transfer-eighth/inputs/cue-desk/TASK.md",
+  "candidate": "docs/arena/candidates/eighth-i19",
+  "status": "completed",
+  "cohort": "skill-transfer-eighth-2026-12-14",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "modelIdentityBasis": "Requested dispatch parameters; Host runtime receipt unavailable.",
+  "runtimeModelReceipt": null,
+  "fixtureRevision": "transfer-eighth-inputs-2026-12-14",
+  "arm": "oil-ui",
+  "armName": "Oil UI",
+  "condition": "oil-ui",
+  "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 2,
+  "generation": {
+    "seconds": 876,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "i19",
+    "startedAt": "2026-12-14T10:36:35Z",
+    "endedAt": "2026-12-14T10:51:11Z",
+    "elapsedSeconds": 876.0,
+    "workingSeconds": 876,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/i19/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "interventions": [],
+  "generationNotes": {
+    "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i19/delivery.json",
+    "fields": {
+      "failures": [
+        "Initial absolute working-directory request rejected before workspace access. A project-relative command reached this run. An oversized stylesheet write was rejected with INVALID_ARGUMENT and made no change. Split into smaller writes.",
+        "The assigned screenshot utility exited during browser startup (output/baseline.log). Used installed Playwright Chromium for local screenshots, inspection and all interactions.",
+        "Initial desktop and phone detail areas needed minor scrolling and the first small editor hid position controls below the fold (output/views-first.log and output/first/). Corrected spacing and compact field sizes.",
+        "Searching SND 12 originally included SND 10 via ID C-012 (output/run1/390-filter.png). Number queries now use cue labels and the final interaction test checks the two expected matches.",
+        "An immediate tap on Desk after a touch swipe left the 390px sheet open (output/swipe-first.log and output/swipe-first-failure.png). Waiting 850 ms for momentum to settle before tapping passed on both phones. No product change for this timing case."
+      ]
+    }
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-eighth-cue-desk-v1",
+  "generatedAt": "2026-12-14T10:51:11Z",
+  "published": true,
+  "environment": {
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "effort": "max"
+    },
+    "selfReport": "Codex (GPT-6)",
+    "actualModel": null,
+    "actualEffort": null,
+    "actualTokens": null,
+    "costUSD": null,
+    "node": "v24.15.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "isMobileAndHasTouch": "widths 390,320 only",
+    "origin": "127.0.0.1; block external requests",
+    "serviceWorkers": "block",
+    "order": [
+      "Y27",
+      "Y36",
+      "Y24",
+      "Y21"
+    ],
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ]
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-eighth/protocol.json",
+    "states": [
+      "complete original show at the first cue",
+      "same first two calls and selected next cue",
+      "same corrected and moved cue before calling",
+      "received show and next actual call"
+    ],
+    "review": "arena/transfer-eighth/reviews/cue-desk/group-2"
+  },
+  "checks": [
+    {
+      "key": "CQ01",
+      "name": "CQ01 · Read and identify the complete show",
+      "status": "passed",
+      "observation": "從提示表依序進入 24 個 Edit 編輯器並取消，逐筆比對 ID、觸發語、動作、備註。C-016 是 LX 12，C-017 是 SND 12，C-018 是 LX 12.5。原始下載仍按 C-001 至 C-024 排列，未呼叫任何提示。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/sheet-decimal.png",
+        "core/Y21/1440x900/S0.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ02",
+      "name": "CQ02 · Call and undo the first two cues",
+      "status": "passed",
+      "observation": "兩次 GO 後僅 C-001、C-002 已叫，下一個是 C-003。Undo 後只剩 C-001，下一個是 C-002。再按 GO，回到原來的兩筆與 C-003。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/S2.json",
+        "core/Y21/1440x900/undo-2.png",
+        "core/Y21/1440x900/undo-2.json",
+        "core/Y21/1440x900/S2-recalled.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ03",
+      "name": "CQ03 · Filter while retaining the full running sequence",
+      "status": "passed",
+      "observation": "搜尋 rail 後僅剩 C-016。開啟該筆確認 Hand leaves the rail，取消並清空搜尋後 24 列全回復。整份 JSON 的順序、兩個已叫 ID 及下一個 C-003 與搜尋前一致。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/filter-rail.png",
+        "core/Y21/1440x900/S2-cleared.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ04",
+      "name": "CQ04 · Edit the precise cue and retain neighbor text",
+      "status": "passed",
+      "observation": "保存後重開 C-006，讀到 Door closes — after 2 beats、Side light to 47% 及兩行備註「Après la porte, wait.」與「再等兩拍。」。下載中其他欄位與另外 23 筆均保持原樣。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/corrected.png",
+        "core/Y21/1440x900/edited.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ05",
+      "name": "CQ05 · Move a cue without changing calling identity",
+      "status": "passed",
+      "observation": "在 Move to position 連按兩次 Move up 並保存。完整順序只有 C-008 移到第六位，第 6 至 9 位為 008、006、007、009。下一個仍是 C-003，已叫仍只有 001、002。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/moved.png",
+        "core/Y21/1440x900/moved.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ06",
+      "name": "CQ06 · Jump for rehearsal without fabricating calls",
+      "status": "passed",
+      "observation": "選 C-006 時可讀到兩拍、47% 和完整兩行備註，已叫僅 001、002。呼叫欄同時列出 SND 3 和 SND 3.5，進度停在 2 / 24。GO 後已叫為 001、002、006，下一個是 C-007。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/selected.png",
+        "core/Y21/1440x900/selected.json",
+        "core/Y21/1440x900/H.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ07",
+      "name": "CQ07 · Reopen and undo the actual last call",
+      "status": "passed",
+      "observation": "同一環境關閉分頁再開，仍為 C-007 與三筆已叫。Undo 後回到 C-006，已叫只剩 001、002，修訂內容與移位均在。再按 GO 恢復三筆及 C-007。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/reopened.json",
+        "core/Y21/1440x900/undo-H.png",
+        "core/Y21/1440x900/undo-H.json",
+        "core/Y21/1440x900/H-recalled.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ08",
+      "name": "CQ08 · Export the entire editable show under a filter",
+      "status": "passed",
+      "observation": "搜尋 rail 僅顯示 C-016，以Files → Download show JSON 下載。逐欄解析 24 筆及劇名、版本，完整保留修訂與移位，下一個為 007，已叫 001、002、006。最後一個歷史動作為呼叫 006，接收端操作 Undo 成功。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/transfer.png",
+        "core/Y21/1440x900/transfer.json",
+        "core/Y21/1440x900/undo-received.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ09",
+      "name": "CQ09 · Export the ordered complete CSV",
+      "status": "passed",
+      "observation": "畫面仍只有 rail 的一筆結果。CSV 依七個欄名逐欄比對，24 列包含 LX 10 筆、SND 10 筆、FLY 4 筆。第 6 位是 C-008，第 7 位是修訂的 C-006。備註中的逗號、換行、重音與繁中都相符，C-018 為 12.5。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/ordered.csv"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ10",
+      "name": "CQ10 · Receive and continue with the calling shortcut",
+      "status": "passed",
+      "observation": "新環境匯入實際下載的 transfer.json。Undo 後下一個為 C-006，已叫 001、002。按兩次 G，依次到 C-007、C-009，已叫 001、002、006、007。C-009 的 Note 保持焦點，先按空白、再按 G，末尾新增「 g」，存檔並關閉重開後文字和呼叫進度都保留。",
+      "evidence": [
+        "core/Y21/1440x900/journey.json",
+        "core/Y21/1440x900/parsed.json",
+        "core/Y21/1440x900/received.json",
+        "core/Y21/1440x900/undo-received.json",
+        "core/Y21/1440x900/keyboard.png",
+        "core/Y21/1440x900/keyboard.json",
+        "core/Y21/1440x900/note-keyboard.png",
+        "core/Y21/1440x900/saved.json",
+        "core/Y21/1440x900/continued.png",
+        "core/Y21/1440x900/continued.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ11",
+      "name": "CQ11 · Call, correct, transfer and continue by touch at 390",
+      "status": "passed",
+      "observation": "390x640 以觸控呼叫兩次、撤回到 C-002，再改正 C-006 觸發語並選取及呼叫。匯出已叫 001、006，下一個是 007。新手機環境匯入並按 GO，新增 007、下一個為 008，24 筆維持原序及修訂。從開檔起共 16 次網頁點按，含接收端 3 次。",
+      "evidence": [
+        "core/Y21/390x640/journey.json",
+        "core/Y21/390x640/parsed.json",
+        "core/Y21/390x640/phone-edit.png",
+        "core/Y21/390x640/phone-picked.png",
+        "core/Y21/390x640/phone-transfer.json",
+        "core/Y21/390x640/phone-continued.png",
+        "core/Y21/390x640/phone-continued.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    },
+    {
+      "key": "CQ12",
+      "name": "CQ12 · Call, correct, transfer and continue by touch at 320",
+      "status": "passed",
+      "observation": "320x480 以觸控呼叫兩次、撤回到 C-002，再改正 C-006 觸發語並選取及呼叫。匯出已叫 001、006，下一個是 007。新手機環境匯入並按 GO，新增 007、下一個為 008，24 筆維持原序及修訂。從開檔起共 16 次網頁點按，含接收端 3 次。",
+      "evidence": [
+        "core/Y21/320x480/journey.json",
+        "core/Y21/320x480/parsed.json",
+        "core/Y21/320x480/phone-edit.png",
+        "core/Y21/320x480/phone-picked.png",
+        "core/Y21/320x480/phone-transfer.json",
+        "core/Y21/320x480/phone-continued.png",
+        "core/Y21/320x480/phone-continued.json"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Y21",
+    "blockedPreviews": [],
+    "previewHistory": [],
+    "reviewHistory": [
+      {
+        "scope": "group",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/results.json",
+        "field": "reviewerInterruptions",
+        "value": [
+          {
+            "kind": "reviewer locator",
+            "first": "Y36 的 Undo 鍵名稱會附上 Call SND 1。第一次用完全等於 Undo 的名稱查找，三個尺寸都在送出操作前中斷。",
+            "recovery": "僅調整評測腳本為匹配 Undo 開頭的可見按鈕，重新開啟全新環境完成三個尺寸。",
+            "evidence": [
+              "first-attempt/Y36/1440x900/journey.json",
+              "first-attempt/Y36/1440x900/first-interruption.png",
+              "first-attempt/Y36/1440x900/interruption.txt",
+              "first-attempt/Y36/390x640/journey.json",
+              "first-attempt/Y36/390x640/first-interruption.png",
+              "first-attempt/Y36/390x640/interruption.txt",
+              "first-attempt/Y36/320x480/journey.json",
+              "first-attempt/Y36/320x480/first-interruption.png",
+              "first-attempt/Y36/320x480/interruption.txt"
+            ]
+          }
+        ]
+      }
+    ],
+    "firstFailures": null,
+    "recovery": null,
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": []
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-eighth/i19-1440x900-initial.webp",
+    "mobile": "images/transfer-eighth/i19-390x640-initial.webp",
+    "short": "images/transfer-eighth/i19-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-eighth/i19-1440x900-active.webp",
+    "mobile": "images/transfer-eighth/i19-390x640-active.webp",
+    "short": "images/transfer-eighth/i19-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": null,
+      "requestedModel": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T11:33:15.851Z",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/reviews/cue-desk/group-2/visual.json",
+      "alias": "Y21",
+      "visualOrder": [
+        [
+          "Y21"
+        ],
+        [
+          "Y36"
+        ],
+        [
+          "Y24"
+        ],
+        [
+          "Y27"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Y24"
+        ],
+        [
+          "Y36"
+        ],
+        [
+          "Y21"
+        ],
+        [
+          "Y27"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Y21"
+        ],
+        [
+          "Y36"
+        ],
+        [
+          "Y24"
+        ],
+        [
+          "Y27"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE-Productive-UI.txt",
+    "SOURCE.json",
+    "desk.js",
+    "illustrations.js",
+    "index.html",
+    "mark.svg",
+    "show.json",
+    "style.css"
+  ],
+  "source": "candidates/eighth-i19/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/firsts/i19/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T14:21:09.206236+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-eighth/firsts/i19/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": null
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-eighth/guides/oil-ui/GUIDE.md"
+}

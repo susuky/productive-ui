@@ -1,0 +1,224 @@
+{
+  "alias": "original",
+  "configuredViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "actualViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "visualViewportScale": 1,
+  "locale": "en-US",
+  "dpr": 1,
+  "touch": 1,
+  "record": [
+    {
+      "stage": "starter",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "fresh context",
+          "data": "site/#fixtures/workshop.sqlite",
+          "at": "2026-12-14T12:13:26.328Z"
+        },
+        {
+          "action": "open-file visible",
+          "data": false,
+          "at": "2026-12-14T12:13:27.232Z"
+        },
+        {
+          "action": "initial",
+          "data": {
+            "editor": "select * from people limit 10",
+            "body": " SQLite Playground  // workshop.sqlite\nselect * from people limit 10\nrun \n share\n tables\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "email"
+              ],
+              [
+                "1",
+                "林若晴",
+                "ruo@lantern.example"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "alex.n@lantern.example"
+              ],
+              [
+                "3",
+                "Inés Vidal",
+                "ines@lantern.example"
+              ],
+              [
+                "4",
+                "Mina Shah",
+                "mina@lantern.example"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "alex.r@lantern.example"
+              ],
+              [
+                "6",
+                "吳予安",
+                "yuan@lantern.example"
+              ],
+              [
+                "7",
+                "Noé Martin",
+                "noe@lantern.example"
+              ],
+              [
+                "8",
+                "Eli O'Neil",
+                "eli@lantern.example"
+              ]
+            ],
+            "active": "editor",
+            "viewport": {
+              "width": 390,
+              "height": 640,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 390,
+            "screenshot": "initial.png"
+          },
+          "at": "2026-12-14T12:13:27.847Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:13:27.847Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:13:27.977Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:13:27.981Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:13:27.985Z"
+        },
+        {
+          "action": "original-query",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "body": " SQLite Playground  // workshop.sqlite\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nrun \n share\n tables\n1 rows, took 5 ms\nbooking_id\tstatus\tpaid_twd\tnote\tpeople\tworkshops\tbookings\tconfirmed_count\ttotal_paid\n105\twaitlisted\t0\t\t8\t5\t17\t11\t10000",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note",
+                "people",
+                "workshops",
+                "bookings",
+                "confirmed_count",
+                "total_paid"
+              ],
+              [
+                "105",
+                "waitlisted",
+                "0",
+                "",
+                "8",
+                "5",
+                "17",
+                "11",
+                "10000"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 390,
+              "height": 640,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 390
+          },
+          "at": "2026-12-14T12:13:28.427Z"
+        },
+        {
+          "action": "same-context close",
+          "data": "http://127.0.0.1:38181/site/#fixtures/workshop.sqlite",
+          "at": "2026-12-14T12:13:28.427Z"
+        },
+        {
+          "action": "same-context open",
+          "data": "http://127.0.0.1:38181/site/index.html",
+          "at": "2026-12-14T12:13:28.817Z"
+        },
+        {
+          "action": "reopened-A",
+          "data": {
+            "editor": "",
+            "body": " SQLite Playground  // new.db\nrun \n share\n tables\n\nRun SQL query to see the results\nor load the demo database.\n\nClick the logo anytime to start from scratch.\n\nVisit settings to enable sharing.\n\nFunctions • About",
+            "rows": [],
+            "active": "editor",
+            "viewport": {
+              "width": 390,
+              "height": 640,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 390,
+            "screenshot": "reopened-A.png"
+          },
+          "at": "2026-12-14T12:13:29.605Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:13:29.605Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:13:29.742Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:13:29.748Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:13:29.750Z"
+        },
+        {
+          "action": "after-reopen",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "body": " SQLite Playground  // new.db\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nrun \n share\n tables\nSQLite3Error: SQLITE_ERROR: sqlite3 result code 1: no such table: bookings",
+            "rows": [],
+            "active": "execute",
+            "viewport": {
+              "width": 390,
+              "height": 640,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 390,
+            "screenshot": "after-reopen.png"
+          },
+          "at": "2026-12-14T12:13:30.204Z"
+        }
+      ],
+      "at": "2026-12-14T12:13:30.204Z",
+      "tap": 4,
+      "click": 0,
+      "keystrokes": 2,
+      "textEntry": 2
+    }
+  ]
+}

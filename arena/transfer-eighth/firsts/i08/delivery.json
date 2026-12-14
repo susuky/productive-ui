@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-14T09:09:24.336Z",
+  "observedQueueSeconds": 3.589,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Opened the supplied application first in Chromium. Ran a native single checkout (M-003, T-003), reloaded, then undid it. Baselines in output/before-1440.jpg and output/before-320.jpg. Original files retained in site/product, site/SOURCE.json and site/sample.json with the MIT notice in site/LICENSE.",
+    "Served on one loopback HTTP origin at /loan-desk/ with off-origin requests blocked. Headless Chromium, en-US, device scale 1. Measured CSS viewport and document width 1440×900 / 1440, 390×640 / 390 and 320×480 / 320. Both phones used isMobile, hasTouch and reported one touch point. Output in output/visual-final.log. Each script closes its browser and server.",
+    "PASS desktop keyboard at 1440×900. Tab, arrows, Enter, Escape, IDs, date typing, multiline text, shortcuts, changing and backing out of member selection, removing a tool, checkout, return, status/search, clean next member. Invalid dates retained the draft and prior records. The sample object matched all of input/sample.json. See output/desktop-2.log.",
+    "PASS 390×640 and 320×480. Used Playwright touch taps on actions, native field fill for text and date values, and file chooser input for imports. Checked duplicate-name selection, changing M-001 to M-007, T-002 and T-003 together, removal and re-adding, unavailable copies, disabled empty basket, invalid and corrected shared due dates, accented multiline note, fresh next loan, individual returns, completed and partial status, reload and single checkout. See output/phone-390-2.log and output/phone-320-2.log.",
+    "PASS JSON full workspace and full CSV with active filters. Verified all 13 item rows including identifiers, dates, escaped quotes, non-ASCII names and line breaks. Transferred to fresh Chromium contexts, reloaded and undid the return then checkout back to the complete sample. Rejected import with two outstanding uses of T-001 without changing saved data.",
+    "PASS old product checkout and return followed by same-path upgrade with native storage key. Confirmed exact records, export and both original Undo actions. Imported extra fields and 2027-01-31 working date, checked next-week date across month boundary. A second tab lent T-002 before submission. Conflicting draft stayed editable and unchanged on disk until corrected. See output/upgrade-2.log.",
+    "PASS touch swipes on the 320×480 phone scrolled the picker and review pane. Lent all 17 available tools, returned only T-024, lent it to another member, verified 29 CSV items, transferred JSON and undid all three actions. See output/long.log.",
+    "Visual self-review of actual Chromium captures. Corrected the initial Add tools overhang. Final desktop and mobile examples in output/loans-1440.jpg, output/tools-1440.jpg, output/tools-390.jpg, output/review-320.jpg and output/partial-390.jpg."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "firstFailures": [
+    "Initial phone review bar was 10 CSS pixels wider than its content area at 390 and 320. The viewport itself stayed at the specified width. Evidence in output/visual-1.log, output/initial-review-390.jpg and output/initial-review-320.jpg. Removed the negative margin on Add tools. Final scans show no remaining overhang."
+  ],
+  "decisions": "Retained the original Northbank green, table, storage key, asOf working date and checkout/return history. Kept live review beside the picker on desktop and used a dedicated review step with persistent actions on phones. Open includes partially returned and overdue loans. Buttons use short color transitions, with reduced motion support. Visual review was performed by the author, as the work order requires independent solo work.",
+  "timing": "Deducted observed waits for two queued commands from reported creation to first runner timestamp (2.441 s and 1.148 s). Other tool turnaround, including a 17.981 s nonterminal job poll without a sampled command start, is counted as work.",
+  "endedAt": "2026-12-14T09:24:11.341Z",
+  "elapsedSeconds": 887.005,
+  "observedWorkingSeconds": 883.416
+}

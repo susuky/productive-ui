@@ -1,0 +1,45 @@
+{
+  "startedAt": "2026-12-14T11:41:52.012Z",
+  "endedAt": "2026-12-14T11:56:34.481Z",
+  "observedWorkingSeconds": 882.469,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "outcome": "pass",
+      "check": "Static HTTP under /rehearsal/show/ on 127.0.0.1, Chromium 159.0.8154.6, en-US, scale and DPR 1. Non-origin requests blocked, none requested. Desktop CSS and visual viewport 1440x900, phone 390x640 and 320x480 with isMobile and hasTouch. No page or console errors.",
+      "evidence": "output/check-2/log.ndjson"
+    },
+    {
+      "outcome": "pass",
+      "check": "Real keyboard Tab, Shift+Tab, Enter, G, Ctrl+Z. Original show matches. Repeated key suppression, typing g in search and editor, jump past uncalled cues, LX vs SND 12.5, hidden following cue, edit trigger/action/multiline note and reorder, close and reopen, Undo. Filtered downloads parsed as all 24 cues including quotes, commas, Chinese, accents and newline. Native file chooser into clean browser context, Undo and resume, deeper Undo, re-call, last cue, invalid JSON left work intact.",
+      "evidence": "output/check-2/"
+    },
+    {
+      "outcome": "pass",
+      "check": "Both phones used touchscreen taps on GO, Undo, edit, move, search, jump, cancel, JSON download and import, reload and three undos. Sheet and long notes scrolled by touch. Both ran all 24 GO calls and final Undo with no horizontal or vertical overflow of original cues or clipping of first following pair.",
+      "evidence": "output/run-final/log.ndjson"
+    },
+    {
+      "outcome": "pass",
+      "check": "Self-reviewed screenshots. Desktop visual lint clean. Mobile shows one following cue at 320x480, two at 390x640. Edit feedback moved into header to keep Sheet and Files visible. No independent review per work order.",
+      "evidence": "output/final-visual/page.png and output/check-2/phone-*.png"
+    },
+    {
+      "outcome": "resolved",
+      "check": "A long write command was rejected (INVALID_ARGUMENT) before file creation, then split. Initial screenshot launcher exited early, retried with installed Chromium via local wrapper. First lint noted heavy list type, corrected.",
+      "evidence": "output/lint.log, output/visual/report.json, output/final-visual/report.json"
+    },
+    {
+      "outcome": "resolved",
+      "check": "Initial mobile test selected both edit buttons. Scoped it to visible sheet. First swipe test tapped during inertial scrolling and timed out. Waited for settling and reran. Last cue had 4px spare scroll at 320px, reduced paragraph margins and reran both full shows.",
+      "evidence": "output/check-1/, output/run-through/, output/run-through-2/, output/run-final/"
+    }
+  ],
+  "interventions": [],
+  "unfinished": [],
+  "interruptions": []
+}

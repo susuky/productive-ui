@@ -1,0 +1,1 @@
+SELECT name FROM people WHERE person_id=8;

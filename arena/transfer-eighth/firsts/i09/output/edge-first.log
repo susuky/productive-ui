@@ -1,0 +1,26 @@
+Script fragment 8
+0 rows, took 1 ms 
+0 rows, took 0 ms 
+Transaction state Saving…
+Restore BEGIN; UPDATE bookings SET paid_twd=910 WHERE booking_id=101; COMMIT;
+1 rows, took 1 ms paid_twd
+900
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /910/. Input:
+
+'paid_twd\n900'
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/runs/i09/output/edges.cjs:27:9
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/runs/i09/output/browser.cjs:38:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'paid_twd\n900',
+  expected: /910/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

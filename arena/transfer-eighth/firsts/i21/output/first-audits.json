@@ -1,0 +1,202 @@
+{
+  "first-390-start": {
+    "audit": {
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 38,
+        "controls": 11
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "violations": []
+  },
+  "first-320-start": {
+    "audit": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 38,
+        "controls": 11
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "violations": []
+  },
+  "first-1440-start": {
+    "audit": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 50,
+        "controls": 18
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "violations": []
+  },
+  "first-320-active": {
+    "audit": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 30,
+        "controls": 11
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "violations": []
+  },
+  "first-1440-active": {
+    "audit": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 44,
+        "controls": 19
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": [
+        {
+          "rule": "painted-background",
+          "selector": "#execute",
+          "kind": "text",
+          "text": "run"
+        },
+        {
+          "rule": "painted-background",
+          "selector": "#status > div:nth-of-type(1)",
+          "kind": "text",
+          "text": "8 rows, took 1 ms"
+        }
+      ]
+    },
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure role attribute has an appropriate value for the element",
+        "help": "ARIA role should be appropriate for the element",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": [
+                  "button"
+                ],
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role button is not allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "minor",
+            "html": "<label tabindex=\"0\" role=\"button\" title=\"⌃O or ⌘O\" class=\"button button--small\">\n    open file <input type=\"file\" aria-label=\"Open database file\" style=\"\">\n</label>",
+            "target": [
+              "label[role=\"button\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  ARIA role button is not allowed for given element"
+          }
+        ]
+      }
+    ]
+  },
+  "first-390-active": {
+    "audit": {
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 30,
+        "controls": 11
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "violations": []
+  },
+  "first-320-switch": {
+    "audit": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 9,
+        "controls": 5
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "violations": []
+  },
+  "first-320-more": {
+    "audit": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 5,
+        "controls": 4
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    },
+    "violations": []
+  }
+}

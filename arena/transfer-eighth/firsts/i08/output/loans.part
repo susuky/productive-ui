@@ -1,0 +1,182 @@
+const normalize = value => value.toLocaleLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+const matches = (value, query) => normalize(query).trim().split(/\s+/).every(part =>
+  normalize(value).includes(part) || normalize(value).replaceAll('-', '').includes(part));
+
+function node(tag, text = '', className = '') {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  element.className = className;
+  return element;
+}
+
+function icon(id) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const use = document.createElementNS(svg.namespaceURI, 'use');
+  use.setAttribute('href', '#' + id);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.append(use);
+  return svg;
+}
+
+function labelFor(entry) {
+  const label = node('span', entry.name, 'copy');
+  label.append(node('small', entry.id, 'tag'));
+  return label;
+}
+
+function renderItem(loan, item) {
+  const row = node('div', '', 'item');
+  const tool = asset(item.assetId);
+  row.append(labelFor(tool));
+  if (item.returnedOn) {
+    const receipt = node('small', 'Returned', 'receipt');
+    receipt.prepend(icon('check'));
+    receipt.append(node('time', item.returnedOn));
+    row.append(receipt);
+  } else {
+    const button = node('button', 'Return');
+    button.setAttribute('aria-label', 'Return ' + describe(tool));
+    button.onclick = () => {
+      item.returnedOn = work.asOf;
+      work.history.push({ type: 'return', loanId: loan.id, assetId: item.assetId });
+      const n = remaining(loan);
+      save(tool.name + ' ' + tool.id + ' returned · ' + loan.id + (n ? ' · ' + n + ' still out.' : ' completed.'));
+      const sameLoan = [...byId('loans').children].find(r => r.dataset.id === loan.id);
+      if (!compact.matches) (sameLoan?.querySelector('button') || byId('undo')).focus({ preventScroll: true });
+    };
+    row.append(button);
+  }
+  return row;
+}
+
+const compact = matchMedia('(max-width: 760px)');
+const remaining = loan => loan.items.filter(item => !item.returnedOn).length;
+const filters = {
+  current: openLoan,
+  overdue: loan => openLoan(loan) && loan.dueOn < work.asOf,
+  partial: loan => openLoan(loan) && loan.items.some(i => i.returnedOn),
+  returned: loan => !openLoan(loan),
+  all: () => true
+};
+const views = document.querySelectorAll('[data-view]');
+for (const button of views) {
+  button.append(node('span', '', 'count'));
+  button.onclick = () => {
+    view = button.dataset.view;
+    byId('message').textContent = '';
+    render();
+  };
+}
+
+function render() {
+  byId('asOf').replaceChildren(icon('calendar'), work.asOf);
+  byId('asOf').dateTime = work.asOf;
+  const last = work.history.at(-1);
+  byId('undo').disabled = !last;
+  byId('undo').title = last ? 'Undo ' + last.type + ' · ' + last.loanId + (last.assetId ? ' · ' + last.assetId : '') + ' (Ctrl+Z)' : 'Nothing to undo';
+  const rows = byId('loans');
+  rows.replaceChildren();
+  const query = byId('search').value;
+  const found = work.loans.filter(loan => {
+    const terms = [loan.id, describe(member(loan.memberId)), loan.note, ...loan.items.map(i => describe(asset(i.assetId)))];
+    return matches(terms.join(' '), query);
+  });
+  for (const button of views) {
+    button.setAttribute('aria-pressed', button.dataset.view === view);
+    button.lastChild.textContent = found.filter(filters[button.dataset.view]).length;
+  }
+
+  for (const loan of found.filter(filters[view])) {
+    const row = node('tr');
+    row.dataset.id = loan.id;
+    const borrower = member(loan.memberId);
+    const name = node('td', borrower.name, 'member');
+    name.append(node('small', borrower.id, 'tag'));
+    const id = node('th', loan.id);
+    const n = remaining(loan);
+    const partial = n > 0 && n < loan.items.length;
+    const status = !n ? 'Completed' : (partial ? 'Partial · ' : '') + n + ' out';
+    id.append(node('small', status, partial ? 'partial' : ''));
+    const due = node('td', loan.dueOn, 'due');
+    if (n && loan.dueOn <= work.asOf) {
+      const late = loan.dueOn < work.asOf;
+      due.append(node('small', late ? 'Overdue' : 'Today', late ? 'late' : 'today'));
+    }
+    const items = node('td', '', 'tools');
+    for (const item of loan.items) items.append(renderItem(loan, item));
+    row.append(id, name, node('td', loan.borrowedOn, 'borrowed'),
+      due, node('td', loan.note, 'note'), items);
+    rows.append(row);
+  }
+  byId('empty').hidden = Boolean(rows.children.length);
+}
+
+function save(message) {
+  localStorage.setItem(storageKey, JSON.stringify(work));
+  byId('message').replaceChildren(icon('check'), message);
+  render();
+}
+
+function showAllMatches(status) {
+  view = status;
+  byId('search').value = '';
+}
+
+byId('resetView').onclick = () => {
+  showAllMatches('all');
+  byId('message').textContent = '';
+  render();
+  byId('search').focus();
+};
+byId('search').oninput = () => { byId('message').textContent = ''; render(); };
+byId('search').onkeydown = event => {
+  if (event.key === 'Enter' || event.key === 'ArrowDown') {
+    event.preventDefault();
+    byId('loans').querySelector('button')?.focus();
+  }
+};
+document.querySelectorAll('[data-close]').forEach(button => {
+  button.onclick = () => button.closest('dialog').close();
+});
+
+byId('undo').onclick = () => {
+  const last = work.history.at(-1);
+  if (!last) return;
+  const index = work.loans.findIndex(loan => loan.id === last.loanId);
+  const loan = work.loans[index];
+  if (last.type === 'checkout') {
+    work.loans.splice(index, 1);
+  } else {
+    const item = loan.items.find(i => i.assetId === last.assetId);
+    if (!item?.returnedOn || onLoan(last.assetId)) {
+      byId('message').textContent = 'Undo the newer loan of ' + last.assetId + ' first.';
+      return;
+    }
+    item.returnedOn = null;
+  }
+  work.history.pop();
+  showAllMatches('current');
+  save(last.type === 'return' ? last.assetId + ' back on loan · ' + loan.id + '.' : 'Undid checkout · ' + loan.id + '.');
+  if (!work.history.length) byId('newLoan').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+};
+
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.isComposing || event.altKey || document.querySelector('dialog[open]') ||
+      event.target.matches('input, textarea') || event.repeat) return;
+  if (event.ctrlKey || event.metaKey) {
+    if (event.key.toLowerCase() === 'z' && !event.shiftKey && work.history.length) {
+      event.preventDefault();
+      byId('undo').click();
+    }
+    return;
+  }
+  if (event.key === '/') {
+    event.preventDefault();
+    byId('search').focus();
+    byId('search').select();
+  } else if (event.key.toLowerCase() === 'n') {
+    event.preventDefault();
+    byId('newLoan').click();
+  }
+});

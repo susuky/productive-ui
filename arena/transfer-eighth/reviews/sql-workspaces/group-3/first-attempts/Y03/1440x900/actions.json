@@ -1,0 +1,36 @@
+{
+  "alias": "Y03",
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "start": "2026-12-14T13:13:48.629Z",
+  "steps": [
+    {
+      "id": "SW01",
+      "start": "2026-12-14T13:13:48.629Z",
+      "images": [
+        "SW01-stop.png"
+      ],
+      "actions": [
+        "Clean browser Y03/index.html",
+        "Click getByText(/^open file$/i).first()"
+      ],
+      "formats": {
+        "sql": {}
+      },
+      "error": "locator.click: Timeout 3200ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText(/^open file$/i).first()\u001b[22m\n",
+      "stack": [
+        "    at Session.upload (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-3/visual.cjs:23:102)",
+        "    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-3/core.cjs:105:13",
+        "    at async step (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-3/core.cjs:27:7)",
+        "    at async journey (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-3/core.cjs:97:2)",
+        "    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-3/visual.cjs:41:130)"
+      ],
+      "visible": "- banner:\n  - heading \"Start from scratch SQLite Playground // new.db\" [level=1]:\n    - link \"Start from scratch\":\n      - /url: ./\n      - img \"Sqlime\"\n    - text: SQLite Playground //\n    - textbox \"Database name\": ✎\n  - text: open file\n  - button \"open url\"\n  - link \"settings\":\n    - /url: settings.html\n  - link \"About Sqlime\":\n    - /url: about.html\n  - button \"Files and workspace\": Workspace\n- complementary \"Query library\":\n  - region \"Queries 1\":\n    - heading \"Queries 1\" [level=2]\n    - button \"New\"\n    - button \"Untitled Blank query\":\n      - strong: Untitled\n      - text: Blank query\n- main:\n  - button \"Rename query Untitled\": Untitled\n  - button \"Save query\"\n  - button \"Edit query note\": Note\n  - button \"More query actions\"\n  - region \"SQL editor\":\n    - textbox \"SQL\": select * from ...\n    - button \"run\"\n    - button \"share\"\n    - button \"tables\"\n    - status: ✓Saved locally\n  - region \"Results\":\n    - status:\n      - paragraph:\n        - text: Run SQL query to see the results or load the\n        - button \"demo database\"\n        - text: .\n      - paragraph: Click the logo anytime to start from scratch.\n      - paragraph:\n        - text: Visit\n        - button \"settings\"\n        - text: to enable sharing.\n      - paragraph:\n        - link \"Functions\":\n          - /url: https://sqlite.org/lang_corefunc.html\n        - text: •\n        - button \"About\"\n    - region \"SQL results\"",
+      "end": "2026-12-14T13:13:54.593Z"
+    }
+  ],
+  "stoppedAt": "SW01",
+  "end": "2026-12-14T13:13:54.594Z"
+}

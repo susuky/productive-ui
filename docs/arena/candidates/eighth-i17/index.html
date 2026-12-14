@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Loans · Northbank Tool Library</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="sample.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5.5 5.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="mark"><path d="M10 9V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M4 18v8a1 1 0 0 0 1 1h22a1 1 0 0 0 1-1v-8M3 17v-6a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v6H3ZM10 15v5m12-5v5"/></svg>
+        <span>Northbank Tool Library</span>
+      </div>
+      <time id="asOf" aria-label="Working date"></time>
+      <button id="filesButton">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        Files
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="bar title">
+        <h1>Loans</h1>
+        <button id="undo" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h11a6 6 0 0 1 0 12h-3"/></svg>
+          Undo
+        </button>
+        <button id="newLoan" class="primary"><svg aria-hidden="true"><use href="#plus"/></svg>New loan</button>
+      </div>
+      <p role="status" id="message"></p>
+    </div>
+    <div class="bar filters">
+      <nav aria-label="Loan status">
+        <button aria-pressed="true" data-view="current">Open</button>
+        <button aria-pressed="false" data-view="overdue">Overdue</button>
+        <button aria-pressed="false" data-view="partial" title="Partially returned">Partial</button>
+        <button aria-pressed="false" data-view="returned">Returned</button>
+        <button aria-pressed="false" data-view="all">All</button>
+      </nav>
+      <div class="search">
+        <svg aria-hidden="true"><use href="#lens"/></svg>
+        <input id="search" type="search" aria-label="Search loans" placeholder="Tool, member, ID or note" autocomplete="off">
+      </div>
+    </div>
+    <table aria-label="Loans">
+      <thead>
+        <tr><th>Member</th><th>Loan</th><th>Borrowed</th><th>Due</th><th>Note</th><th>Tools</th></tr>
+      </thead>
+      <tbody id="loans"></tbody>
+    </table>
+    <div id="empty" hidden>
+      <p>No matching loans.</p>
+      <button class="quiet" id="resetSearch">Show all loans</button>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="bar dialog-head">
+      <h2 id="editTitle">Choose member</h2>
+      <button id="cancel" class="quiet" type="button">Cancel</button>
+    </div>
+    <button id="member" type="button" hidden>
+      <span id="who"></span>
+      <span>Change<span class="sr"> member</span></span>
+    </button>
+    <p id="loanError" role="alert"></p>
+    <div id="picker">
+      <div class="search">
+        <svg aria-hidden="true"><use href="#lens"/></svg>
+        <input type="search" id="find" aria-label="Search by name or ID" autocomplete="off">
+      </div>
+      <div id="results"></div>
+      <div id="selection" class="bar dialog-foot" hidden>
+        <div id="summary" role="status"></div>
+        <button id="review" class="primary" type="button">Review loan<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <form id="checkout" hidden>
+      <div class="details">
+        <div class="bar">
+          <h3 id="count">Basket</h3>
+          <button type="button" class="quiet" id="asset"><svg aria-hidden="true"><use href="#plus"/></svg>Add tools</button>
+        </div>
+        <div id="basket"></div>
+        <div class="dates">
+          <label>Borrowed<input id="borrowed" type="date" required></label>
+          <label>Due<input id="due" type="date" required></label>
+        </div>
+        <label for="note">Note</label>
+        <textarea id="note" rows="2"></textarea>
+      </div>
+      <div class="bar dialog-foot">
+        <span id="quantity"></span>
+        <button class="primary" type="submit" id="submitLoan" disabled>Check out</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="files" aria-labelledby="fileTitle">
+    <div class="bar dialog-head">
+      <h2 id="fileTitle">Files</h2>
+      <button data-close class="quiet">Close</button>
+    </div>
+    <button id="exportWork">Export workspace (JSON)</button>
+    <button id="exportRows">Export all loan items (CSV)</button>
+    <button id="importWork">Import &amp; replace workspace (JSON)</button>
+    <input id="upload" type="file" accept=".json,application/json" hidden>
+    <p role="alert" id="fileError"></p>
+  </dialog>
+</body>
+</html>

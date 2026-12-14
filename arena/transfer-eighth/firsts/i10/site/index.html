@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#14171b">
+<title>Cue desk</title>
+<link rel="stylesheet" href="desk.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="flag" viewBox="0 0 32 32"><path d="M1 2h15l13 14-13 14H1l13-14z" fill="currentColor" stroke="none"/><path d="m1 10 5.5 6L1 22z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l2.5 3H21v3M3 19l3-8h16l-3 8Z"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h12l4 4v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M8 4v5h8V4 M8 20v-6h8v6"/></symbol>
+  <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="json" viewBox="0 0 24 24"><path d="M9 3C3 3 9 12 3 12c6 0 0 9 6 9M15 3c6 0 0 9 6 9-6 0 0 9-6 9"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM3 9h18M3 15h18M10 9v11"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M4 15 16.5 2.5l5 5L9 20l-6.5 1.5ZM13 6l5 5"/></symbol>
+  <symbol id="go-icon" viewBox="0 0 24 24"><path d="M5 3v18l15-9Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></symbol>
+  <symbol id="undo-icon" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M4 11h10q7 0 7 8"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M4 3h16v12l-6 6H4ZM14 21v-6h6M8 8h8m-8 4h4"/></symbol>
+  <symbol id="lx" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2M17.6 17.6l2.2 2.2M4.2 19.8l2.2-2.2M17.6 6.4l2.2-2.2"/></symbol>
+  <symbol id="snd" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 2v20m4.5-15v10M21 9v6" stroke-width="2.3"/></symbol>
+  <symbol id="fly" viewBox="0 0 24 24"><path d="m2 8 5-5 5 5M7 3v16M12 16l5 5 5-5M17 21V5"/></symbol>
+  <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header>
+  <svg class="brand" aria-hidden="true"><use href="#flag"/></svg>
+  <h1 id="title">Cue desk</h1><span id="revision"></span>
+  <div id="message" role="status" hidden></div>
+  <span id="sync" role="status"></span>
+  <button type="button" id="open" class="subtle desktop"><svg><use href="#folder"/></svg>Open JSON</button>
+  <button type="button" id="files" popovertarget="transfer"><svg class="desktop"><use href="#export"/></svg><span class="desktop">Export</span><span class="mobile">Files</span><svg class="caret"><use href="#down"/></svg></button>
+  <div id="transfer" popover>
+    <button type="button" class="mobile" id="open-mobile"><svg><use href="#folder"/></svg>Open JSON</button>
+    <button type="button" id="download"><svg><use href="#json"/></svg>Download JSON</button>
+    <button type="button" id="csv"><svg><use href="#table"/></svg>Export CSV</button>
+    <div class="mobile" id="mobile-info"></div>
+  </div>
+  <input type="file" hidden accept=".json,application/json" aria-label="Open show JSON" id="load-file">
+</header>
+<nav class="mobile" aria-label="Workspace">
+  <button id="calling-tab" aria-pressed="true" aria-controls="calling"><svg><use href="#go-icon"/></svg>Calling</button>
+  <button id="sheet-tab" aria-pressed="false" aria-controls="sheet"><svg><use href="#table"/></svg>Cue sheet</button>
+</nav>
+<main>
+  <section id="calling" aria-label="Calling">
+    <div class="call-scroll">
+      <div class="eyebrow"><h2 id="next-title">Next cue</h2>
+        <button id="correct" class="subtle"><svg><use href="#edit"/></svg>Edit</button>
+      </div>
+      <div id="next-cue" aria-live="polite" aria-atomic="true"></div>
+      <section id="deck" aria-label="On deck"></section>
+    </div>
+    <div class="controls">
+      <button id="undo" disabled aria-keyshortcuts="Control+Z Meta+Z"><svg><use href="#undo-icon"/></svg>Undo</button>
+      <button id="go" disabled aria-keyshortcuts="Space G"><svg><use href="#go-icon"/></svg>GO<kbd class="desktop">Space</kbd></button>
+    </div>
+  </section>
+  <section id="sheet" aria-labelledby="sheet-title">
+    <div class="toolbar">
+      <h2 class="desktop" id="sheet-title">Cue sheet</h2>
+      <span id="total" class="desktop"></span>
+      <div class="search-box"><svg><use href="#search"/></svg>
+        <input id="query" type="search" aria-label="Search cues" placeholder="Search cues" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+        <kbd class="desktop">/</kbd>
+        <button id="clear-query" aria-label="Clear search" hidden><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="select-wrap"><select id="filter" aria-label="Department"><option value="">All depts</option></select><svg><use href="#down"/></svg></div>
+      <button id="locate-next" aria-label="Show next cue in sheet" title="Show next cue in sheet"><svg><use href="#locate"/></svg></button>
+    </div>
+    <div id="columns" class="row-grid desktop" aria-hidden="true"><span>#</span><span>Cue</span><span>Scene</span><span>Trigger</span><span>Action</span></div>
+    <div id="running-order"><ol id="rows" aria-label="Running order"></ol>
+      <div id="empty" hidden><strong>No matching cues</strong><button id="reset">Clear filters</button></div>
+    </div>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="edit-title">
+<form id="edit-form">
+  <div class="dialog-bar">
+    <div><h2 id="edit-title"></h2><p id="edit-meta"></p></div>
+    <button class="dismiss subtle" type="button" aria-label="Close editor"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="fields">
+    <label>Trigger<input id="trigger" name="trigger" autocomplete="off"></label>
+    <label>Action<input id="action" name="action" autocomplete="off"></label>
+    <label>Note<textarea id="notes" name="note" rows="4"></textarea></label>
+    <div class="move">
+      <label for="position">Move to position</label>
+      <div class="move-controls">
+        <span class="select-wrap"><select id="position"></select><svg><use href="#down"/></svg></span>
+        <button type="button" class="mobile" id="earlier" aria-label="Move up one position"><svg><use href="#down"/></svg></button>
+        <button type="button" class="mobile" id="later" aria-label="Move down one position"><svg><use href="#down"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="dismiss subtle">Cancel</button>
+    <button type="submit" class="primary">Save changes</button>
+  </div>
+</form>
+</dialog>
+<dialog id="confirm" aria-labelledby="import-title">
+  <h2 id="import-title">Open show?</h2><p id="summary"></p>
+  <p id="replace">This will replace the show saved on this device.</p>
+  <div class="actions"><button class="dismiss subtle">Cancel</button><button id="accept" class="primary">Open show</button></div>
+</dialog>
+<script src="desk.js"></script>
+</body>
+</html>

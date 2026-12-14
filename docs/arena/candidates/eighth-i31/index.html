@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101215">
+<title>Standby · Cue desk</title>
+<link rel="stylesheet" href="desk.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101215' rx='7'/%3E%3Cpath d='M6 5v22L23 16ZM25 6v20' stroke='%23bcf576' fill='%23bcf576' stroke-width='2'/%3E%3C/svg%3E">
+<script src="desk.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="identity">
+    <svg class="logo" viewBox="0 0 38 38" aria-hidden="true">
+      <path d="M3 3 24 17Q27 19 24 21L3 35Z" fill="currentColor"/>
+      <path d="m18 4 15 11q5 4 0 8L18 34v-6l11-9L18 10Z" fill="currentColor"/>
+    </svg>
+    <strong>Standby</strong>
+  </div>
+  <div class="production"><h1 id="title"></h1><span id="revision"></span></div>
+  <div class="progress"><span id="tally"></span><div id="ticks" aria-hidden="true"></div></div>
+  <div id="saved" role="status"></div>
+  <div class="file">
+    <button id="file" class="btn" aria-expanded="false" aria-controls="files"><i data-icon="folder"></i>File<i data-icon="down"></i></button>
+    <div id="files" hidden>
+      <button id="open"><i data-icon="folder"></i>Open show <small>JSON</small></button>
+      <button id="download"><i data-icon="download"></i>Download show <small>JSON</small></button>
+      <button id="csv"><i data-icon="grid"></i>Export cue sheet <small>CSV</small></button>
+    </div>
+    <input type="file" id="import" accept=".json,application/json" hidden>
+  </div>
+</header>
+<nav aria-label="Workspace">
+  <button id="deskTab" aria-pressed="true"><i data-icon="play"></i>Call</button>
+  <button id="sheetTab" aria-pressed="false"><i data-icon="sheet"></i>Cue sheet</button>
+  <span id="tallyMobile"></span><button id="sheetUndo" disabled><i data-icon="undo"></i>Undo</button>
+</nav>
+<main>
+  <section id="desk" aria-label="Calling desk">
+    <div class="sequence">
+      <article id="next" aria-label="Next cue" aria-live="polite" aria-atomic="true"></article>
+      <div class="following">
+        <div class="deckHeading"><h2>On deck</h2><span id="lastCall"></span></div>
+        <div id="upcoming"></div>
+      </div>
+    </div>
+    <div class="transport">
+      <button id="undo" class="btn" aria-keyshortcuts="Control+z Meta+z" disabled><i data-icon="undo"></i>Undo</button>
+      <button id="go" class="btn" aria-keyshortcuts="g" title="Call next cue (G)" disabled><i data-icon="play"></i>GO<kbd>G</kbd></button>
+    </div>
+  </section>
+  <section id="sheet" aria-label="Cue sheet">
+    <div class="toolbar">
+      <h2>Cue sheet <span id="total"></span></h2>
+      <div class="search">
+        <i data-icon="search"></i><input id="query" placeholder="Search cues" type="search" aria-label="Search cues" autocomplete="off" spellcheck="false">
+        <button id="clear" aria-label="Clear search" title="Clear search" hidden><i data-icon="x"></i></button>
+      </div>
+      <label class="filter"><i data-icon="filter"></i><span id="filterName">All depts</span><i data-icon="down"></i><select id="department" aria-label="Department"></select></label>
+      <button id="find" class="btn" title="Show next cue in full sheet" aria-label="Show next cue in full sheet"><i data-icon="target"></i></button>
+    </div>
+    <div class="columns headings" aria-hidden="true"><span>#</span><span>Cue</span><span>Trigger</span><span>Action</span><span>Scene</span><span></span></div>
+    <div id="rows" tabindex="0" aria-label="Running order" role="list"></div>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+  <form id="correction">
+    <div class="modalHeader">
+      <div><h2 id="editTitle"></h2><div id="cueInfo"></div></div>
+      <button type="button" data-dismiss aria-label="Close editor"><i data-icon="x"></i></button>
+    </div>
+    <div class="fields">
+      <div class="position">
+        <label for="position">Move to</label>
+        <div class="place"><select id="position" aria-label="Position in running order"></select><i data-icon="down"></i></div>
+        <button type="button" id="earlier" class="btn" aria-label="Move up" title="Move up"><i data-icon="up"></i></button>
+        <button type="button" id="later" class="btn" aria-label="Move down" title="Move down"><i data-icon="down"></i></button>
+      </div>
+      <label>Trigger<input id="trigger" autocomplete="off"></label>
+      <label>Action<input id="action" autocomplete="off"></label>
+      <label>Note<textarea id="note" rows="4"></textarea></label>
+    </div>
+    <div class="modalActions"><button type="button" data-dismiss class="btn">Cancel</button><button class="btn accent" id="save" type="submit">Save changes</button></div>
+  </form>
+</dialog>
+<dialog id="replace" aria-labelledby="replaceTitle">
+  <form method="dialog">
+    <div class="modalHeader"><h2 id="replaceTitle">Open show?</h2></div>
+    <div class="fields"><strong id="incoming"></strong><p>This replaces the show and undo history on this device.</p></div>
+    <div class="modalActions"><button value="cancel" class="btn" autofocus>Cancel</button><button value="open" class="btn accent">Open show</button></div>
+  </form>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>
+

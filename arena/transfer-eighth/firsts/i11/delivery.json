@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-12-14T09:24:55.945Z",
+  "endedAt": "2026-12-14T09:39:50.457Z",
+  "observedWorkingSeconds": 886.942,
+  "observedQueueSeconds": 7.57,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "actualTokens": null,
+  "costUSD": null,
+  "checks": [
+    "Opened the original offline app via Playwright Chromium before making changes. Used original controls for return, Undo, one-copy lending, reload and both downloads. Compared the post-Undo record with all of input/sample.json and retained the legacy checkout in output/legacy.json.",
+    "Verified en-US CSS viewports 1440×900, 390×640 and 320×480 at scale 1 with isMobile/hasTouch for both phones. Served at /lib/ under a temporary localhost origin. Inspected desktop and mobile screenshots. Final browser run reported no off-origin requests, uncaught page errors or horizontal overflow.",
+    "Loaded the old app's actual checkout under the same key, reloaded, then restored the entire sample with Undo. Checked all five filters, accent-insensitive text search, duplicate member names and exact physical IDs.",
+    "Verified selection, removal, member change, unavailable/empty states, invalid borrowed and due dates without record changes, three-tool checkout, a clean next-member form, individual return, reopened Undo, completion, re-lending and correction on each tested viewport. Used native keyboard navigation on desktop and tap targets on both phones.",
+    "Downloaded full JSON and CSV while viewing two overdue loans. Parsed 14 rows plus header and compared every CSV value to the full JSON in each viewport, including quotes, accented text, Chinese and multiline notes. Imported each JSON in a new context, reopened, then undid a return and checkout to recover the exact original records.",
+    "Additional desktop checks passed for native keyboard date entry, matching member names, exact tool focus and return, subsequent checkout of that copy and stacked Undo, custom fields and working date, conflicting second-tab submission, and duplicate open item import rejection.",
+    "At 320×480 selected all 17 available copies by touch, changed member without losing the note, committed once, verified no available copies, returned the final tool and undid that return.",
+    "Final logs are output/final.log, output/final-csv.log, output/final-extra.log and output/large.log. Test browsers and ephemeral HTTP servers exited."
+  ],
+  "firstFailures": [
+    "On the initial 320 px render, truncated search hint and three tools pushing Note below the review fold. Retained first-home-320.png and first-review-320.png, shortened hint and compacted review. Raised textarea height for three-line input after test1-review-320.png.",
+    "First extra keyboard run in output/extra.log lost the intended selection after pressing N. Suppressed default key insertion on New loan. Retests passed in extra2.log and final-extra.log.",
+    "Chromium was absent from PATH. Used installed Playwright Chromium. A large edit call returned INVALID_ARGUMENT and was sent in smaller pieces before testing."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "queueBasis": "Four command jobs explicitly reported queued. Used observed job creation to first runner UTC command timestamp in seconds, rounded down to hundredths. No deductions for requests lacking timing or normal transport and browser time.",
+  "queueObservations": [
+    {
+      "job": "88174346d96540ac979c98d0bdd3c8b5",
+      "created": 1797240465.5883677,
+      "runnerTimestamp": "2026-12-14T09:27:48.073Z",
+      "approxQueue": 2.48
+    },
+    {
+      "job": "1f42f80d98c9485fbc34d86063afb0a3",
+      "created": 1797240676.48415,
+      "runnerTimestamp": "2026-12-14T09:31:18.594Z",
+      "approxQueue": 2.1
+    },
+    {
+      "job": "4daaab4dd1c04a1c83cef2f7efce4537",
+      "created": 1797240942.4738755,
+      "runnerTimestamp": "2026-12-14T09:35:43.807Z",
+      "approxQueue": 1.33
+    },
+    {
+      "job": "36416eefd6204cce96e7ded0187a5904",
+      "created": 1797241039.865317,
+      "runnerTimestamp": "2026-12-14T09:37:21.527Z",
+      "approxQueue": 1.66
+    }
+  ],
+  "source": "The supplied application, sample and attribution are preserved under site/original/. The active app uses the original sample.js, storage key, history and file formats. The DM Sans font and SIL OFL were acquired from google/fonts (ofl/dmsans) and bundled locally."
+}

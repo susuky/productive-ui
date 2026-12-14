@@ -1,0 +1,16 @@
+selection SELECT count(*) FROM confirmed_roster;
+focus save-query
+new blank SELECT 42;
+restored [
+  'SELECT count(*) FROM confirmed_roster;\n' +
+    'INSERT INTO bookings(booking_id) VALUES(-1);',
+  'SELECT count(*) FROM confirmed_roster;'
+]
+reloaded [
+  'SELECT count(*) FROM confirmed_roster;\n' +
+    'INSERT INTO bookings(booking_id) VALUES(-1);',
+  'SELECT count(*) FROM confirmed_roster;'
+]
+uncommitted data after reload name
+林若晴
+PASS

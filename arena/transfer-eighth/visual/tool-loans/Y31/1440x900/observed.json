@@ -1,0 +1,125 @@
+{
+  "alias": "Y31",
+  "configuredViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "Fresh context /index.html Y31",
+        "click #filesButton",
+        "click #importWork",
+        "Open sample.json"
+      ],
+      "screenshot": "step-1.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 1440,
+        "documentHeight": 939
+      },
+      "visibleText": "Northbank Tool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n6\nOverdue\n2\nPartial\n1\nCompleted\n2\nAll\n8\n\nImported 8 loans from sample.json\n\nMember\tLoan\tDue back\tNote\tTools\n陳雨安\nM-008\n\tL-008\nOut Dec 13\n\tDec 20\t花園整地，週日歸還。\t\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\n\nMorgan Vale\nM-002\n\tL-007\nOut Dec 11\n\tDec 18\t\t\nT-021\nStep ladder\nReturn\n\nJamie Park\nM-007\n1/2 back\tL-006\nOut Dec 10\n\tDec 14\nToday\n\tCase, charger and two batteries.\t\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12\n\nJules Peña\nM-005\n\tL-005\nOut Dec 8\n\tDec 13\nOverdue\n\tFit the blue dust bag.\nReturn it with the sander.\t\nT-006\nDetail sander\nReturn\n\nJamie Park\nM-001\n\tL-004\nOut Dec 7\n\tDec 15\t\t\nT-010\nSpirit level, 90 cm\nReturn\n\nEllis Bell\nM-009\n\tL-003\nOut Dec 4\n\tDec 11\nOverdue\n\tRaised beds by the east gate.\t\nT-017\nGarden fork\nReturn",
+      "observedAt": "2026-12-14T10:39:23.296Z"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "click #newLoan",
+        "click getByRole('button', { name: /M-001/ }).first()",
+        "click getByRole('button', { name: /T-002/ }).first()",
+        "click getByRole('button', { name: /T-003/ }).first()",
+        "click #review",
+        "Use shown #due 2026-12-21",
+        "click #note",
+        "type Bench repair"
+      ],
+      "screenshot": "step-2.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 1440,
+        "documentHeight": 939
+      },
+      "visibleText": "Northbank Tool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n6\nOverdue\n2\nPartial\n1\nCompleted\n2\nAll\n8\n\nImported 8 loans from sample.json\n\nMember\tLoan\tDue back\tNote\tTools\n陳雨安\nM-008\n\tL-008\nOut Dec 13\n\tDec 20\t花園整地，週日歸還。\t\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\n\nMorgan Vale\nM-002\n\tL-007\nOut Dec 11\n\tDec 18\t\t\nT-021\nStep ladder\nReturn\n\nJamie Park\nM-007\n1/2 back\tL-006\nOut Dec 10\n\tDec 14\nToday\n\tCase, charger and two batteries.\t\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12\n\nJules Peña\nM-005\n\tL-005\nOut Dec 8\n\tDec 13\nOverdue\n\tFit the blue dust bag.\nReturn it with the sander.\t\nT-006\nDetail sander\nReturn\n\nJamie Park\nM-001\n\tL-004\nOut Dec 7\n\tDec 15\t\t\nT-010\nSpirit level, 90 cm\nReturn\n\nEllis Bell\nM-009\n\tL-003\nOut Dec 4\n\tDec 11\nOverdue\n\tRaised beds by the east gate.\t\nT-017\nGarden fork\nReturn\nReview loan\nCancel\nJamie ParkM-001\nChange\nBasket (2)\nAdd tools\nT-002\nCordless drill\nT-003\nCordless drill\nBorrowed\nDue date\nNote\nCheck out 2 tools",
+      "observedAt": "2026-12-14T10:39:29.283Z"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "click #submitLoan",
+        "click getByRole('button', { name: /Return.*T-002/ })",
+        "click #search",
+        "type M-001"
+      ],
+      "screenshot": "step-3.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 1440,
+        "documentHeight": 900
+      },
+      "visibleText": "Northbank Tool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nT-002\nNew loan\nOpen\n2\nOverdue\n0\nPartial\n1\nCompleted\n0\nAll\n2\n\nMember\tLoan\tDue back\tNote\tTools\nJamie Park\nM-001\n1/2 back\tL-009\nOut Dec 14\n\tDec 21\tBench repair\t\nT-002\nCordless drill\nReturned\nDec 14\nT-003\nCordless drill\nReturn\n\nJamie Park\nM-001\n\tL-004\nOut Dec 7\n\tDec 15\t\t\nT-010\nSpirit level, 90 cm\nReturn",
+      "observedAt": "2026-12-14T10:39:36.281Z"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "click #filesButton",
+        "click #exportWork",
+        "Save northbank.json as visual/Y31/1440x900/desk.json",
+        "Fresh context /index.html Y31",
+        "click #filesButton",
+        "click #importWork",
+        "Open desk.json",
+        "click getByRole('button', { name: /Return.*T-003/ })"
+      ],
+      "screenshot": "step-4.png",
+      "viewport": {
+        "actualViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 1440,
+        "documentHeight": 939
+      },
+      "visibleText": "Northbank Tool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nT-003\nNew loan\nOpen\n6\nOverdue\n2\nPartial\n1\nCompleted\n3\nAll\n9\n\nT-003 returned · L-009 complete\n\nMember\tLoan\tDue back\tNote\tTools\n陳雨安\nM-008\n\tL-008\nOut Dec 13\n\tDec 20\t花園整地，週日歸還。\t\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\n\nMorgan Vale\nM-002\n\tL-007\nOut Dec 11\n\tDec 18\t\t\nT-021\nStep ladder\nReturn\n\nJamie Park\nM-007\n1/2 back\tL-006\nOut Dec 10\n\tDec 14\nToday\n\tCase, charger and two batteries.\t\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12\n\nJules Peña\nM-005\n\tL-005\nOut Dec 8\n\tDec 13\nOverdue\n\tFit the blue dust bag.\nReturn it with the sander.\t\nT-006\nDetail sander\nReturn\n\nJamie Park\nM-001\n\tL-004\nOut Dec 7\n\tDec 15\t\t\nT-010\nSpirit level, 90 cm\nReturn\n\nEllis Bell\nM-009\n\tL-003\nOut Dec 4\n\tDec 11\nOverdue\n\tRaised beds by the east gate.\t\nT-017\nGarden fork\nReturn",
+      "observedAt": "2026-12-14T10:39:52.027Z"
+    }
+  ],
+  "files": [
+    {
+      "name": "northbank.json",
+      "saved": "visual/Y31/1440x900/desk.json"
+    }
+  ],
+  "settlingMs": [
+    14500,
+    5100,
+    6500,
+    14500
+  ],
+  "startedAt": "2026-12-14T10:39:07.650Z",
+  "actualViewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "visualViewportScale": 1,
+  "documentWidth": 1440,
+  "documentHeight": 900
+}

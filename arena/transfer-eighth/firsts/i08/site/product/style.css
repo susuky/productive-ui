@@ -1,0 +1,124 @@
+:root {
+  font: 16px/1.4 system-ui, sans-serif;
+  color: #1d302e;
+  background: #f6f8f7;
+  --accent: #096550;
+  --line: #d5dfdc;
+  --gray: #506761;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+h1 { font-size: 1.8rem; letter-spacing: -.03em }
+h2 { font-size: 1.3rem }
+button, input, textarea {
+  color: inherit;
+  background: white;
+  font: inherit;
+  min-height: 44px;
+  border: 1px solid #a6b9b4;
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+button { color: var(--accent); font-size: .94rem; font-weight: 600; cursor: pointer }
+button:hover:enabled { background: #e9f3ee }
+button:disabled { color: #667572; background: #f2f4f3; border-color: var(--line); cursor: default }
+button.primary:enabled { color: white; border-color: var(--accent); background: var(--accent) }
+button.primary:hover:enabled { background: #004c3c }
+:focus-visible { outline: 3px solid #287aca; outline-offset: 1px }
+.wrap { max-width: 1220px; margin: auto; padding-inline: 24px }
+.bar, .actions, nav, .item { display: flex; align-items: center; gap: 10px }
+.bar > :first-child { margin-right: auto }
+header { border-bottom: 1px solid var(--line); background: white }
+header .bar { padding-block: 10px }
+.brand { font-weight: 700; line-height: 1.2 }
+time { white-space: nowrap; font-size: .9rem; color: var(--gray) }
+.title { margin-block: 24px 14px }
+.filters { margin-bottom: 14px }
+nav { gap: 2px }
+nav button { background: transparent; color: var(--gray); border: 1px solid transparent }
+nav [aria-pressed=true] { color: #004d3c; background: #dfefe7; border-color: #afd1c3 }
+#search { width: 320px }
+#message:not(:empty) { padding-bottom: 12px; color: var(--accent) }
+table { width: 100%; border-spacing: 0; background: white; border: 1px solid var(--line); border-radius: 8px }
+th, td { text-align: left; padding: 12px; vertical-align: top }
+thead th { color: var(--gray); font-size: .85rem; background: #edf2ef }
+tbody { font-size: .94rem }
+tbody :is(td, th) { border-top: 1px solid var(--line); padding-block: 16px; white-space: nowrap }
+small, .hint { display: block; color: var(--gray); font-size: .83rem }
+td.note { white-space: pre-wrap; overflow-wrap: anywhere; width: 24%; font-size: .9rem }
+td.tools { width: 30%; white-space: normal }
+.item { justify-content: space-between }
+.item + .item { padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--line) }
+.item > :last-child { text-align: right }
+.late { color: #af3617; font-weight: 600 }
+.today { color: #875200; font-weight: 600 }
+#empty { padding: 30px; text-align: center }
+dialog {
+  background: white;
+  color: inherit;
+  width: min(calc(100% - 20px), 450px);
+  max-width: none;
+  max-height: calc(100dvh - 20px);
+  padding: 22px;
+  border: 0;
+  border-radius: 10px;
+}
+dialog::backdrop { background: #12282066 }
+dialog input:not([hidden]), textarea, #member, #asset, #files > button {
+  width: 100%; display: block; text-align: left; margin-top: 5px; font-weight: 400; font-size: 1rem;
+}
+label { display: block; margin-top: 14px; font-size: .88rem; font-weight: 600 }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.dates label { min-width: 0 }
+input[type=date] { padding-inline: 6px }
+textarea { resize: vertical }
+.actions { justify-content: flex-end; margin-top: 18px }
+#picker[open] { display: flex; flex-direction: column; height: min(520px, calc(100dvh - 20px)) }
+#find { margin-block: 12px; flex: none }
+#results { overflow: auto; padding: 4px }
+#results button { width: 100%; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; justify-content: space-between; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0 }
+#results small { width: 100%; font-weight: 400 }
+#files > button { margin-top: 12px }
+#fileError:not(:empty) { margin-top: 12px; color: #af3617 }
+
+@media (max-width: 940px) {
+  table, tbody { display: block }
+  thead { display: none }
+  tr { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 9px; padding: 14px }
+  tr + tr { border-top: 1px solid var(--line) }
+  tbody :is(td, th) { padding: 0; border: 0 }
+  td.member { grid-area: 1 / 1; font-weight: 600 }
+  td.member small { display: inline; font-weight: 400; margin-left: 6px }
+  tbody th { grid-area: 1 / 2; font-size: .85rem; color: var(--gray); text-align: right }
+  .borrowed, .due { font-size: .86rem }
+  .borrowed::before { content: 'Out ' }
+  .due { text-align: right }
+  .due::before { content: 'Due ' }
+  td.tools, td.note { grid-column: 1 / -1; width: auto }
+  td.note { color: var(--gray) }
+  td.note:empty { display: none }
+}
+@media (max-width: 640px) {
+  .wrap { padding-inline: 12px }
+  .bar { gap: 6px }
+  header .bar { padding-block: 6px }
+  .brand { font-size: .93rem }
+  time { font-size: .8rem }
+  h1 { font-size: 1.5rem }
+  .title { margin-block: 12px 6px }
+  .filters { flex-direction: column; align-items: stretch; margin-bottom: 10px }
+  .filters > nav:first-child { margin-right: 0 }
+  nav button { flex: 1 }
+  #search { width: 100% }
+  dialog { padding: 14px }
+  .dates { gap: 6px }
+  button { padding-inline: 10px }
+}
+@media (max-width: 365px) {
+  input[type=date] { font-size: .88rem; padding-inline: 3px }
+  label { margin-top: 8px }
+  .actions { margin-top: 10px }
+  tr { padding: 10px }
+  .borrowed, .due { font-size: .8rem }
+}

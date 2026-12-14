@@ -1,0 +1,2146 @@
+{
+  "task": "tool-loans",
+  "group": 2,
+  "requested": {
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  "actualModel": null,
+  "actualEffort": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "modelSelfReport": "Codex (GPT-6 family). No deployment name, reasoning setting or usage receipt surfaced.",
+  "actualOrder": [
+    "Y23",
+    "Y02",
+    "Y16",
+    "Y07"
+  ],
+  "environment": {
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "isMobileAndHasTouch": "true for 390×640 and 320×480, false for 1440×900",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "network": "loopback HTTP only, context.route blocks other origins",
+    "source": "original/sample.json"
+  },
+  "timestamp": "2026-12-14T11:54:34.065Z",
+  "visualDecisionTime": "2026-12-14T11:42:28.137Z",
+  "products": [
+    {
+      "alias": "Y23",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "TL01",
+          "status": "pass",
+          "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+          "evidence": [
+            "core/Y23/original/TL01/journey.json",
+            "core/Y23/original/TL01/initial.json",
+            "core/Y23/original/TL01/partial.png",
+            "core/Y23/original/TL01/copies.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+              "evidence": [
+                "core/Y23/original/TL01/journey.json",
+                "core/Y23/original/TL01/initial.json",
+                "core/Y23/original/TL01/partial.png",
+                "core/Y23/original/TL01/copies.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL02",
+          "status": "pass",
+          "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:33189/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+          "evidence": [
+            "core/Y23/original/TL02/journey.json",
+            "core/Y23/original/TL02/original-saved.png",
+            "core/Y23/original/TL02/original-saved.json",
+            "core/Y23/original/TL02/upgraded.png",
+            "core/Y23/original/TL02/migrated.json",
+            "core/Y23/original/TL02/returned.json",
+            "core/Y23/original/TL02/undone.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:33189/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+              "evidence": [
+                "core/Y23/original/TL02/journey.json",
+                "core/Y23/original/TL02/original-saved.png",
+                "core/Y23/original/TL02/original-saved.json",
+                "core/Y23/original/TL02/upgraded.png",
+                "core/Y23/original/TL02/migrated.json",
+                "core/Y23/original/TL02/returned.json",
+                "core/Y23/original/TL02/undone.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL03",
+          "status": "pass",
+          "observation": "桌面從 New loan 到送出 5 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+          "evidence": [
+            "core/Y23/recovery/TL03/journey.json",
+            "core/Y23/recovery/TL03/review.png",
+            "core/Y23/recovery/TL03/S3.json",
+            "core/Y23/original/TL03/journey.json",
+            "core/Y23/original/TL03/review.png",
+            "core/Y23/original/TL03/S3.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "桌面從 New loan 到送出 5 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+              "evidence": [
+                "core/Y23/recovery/TL03/journey.json",
+                "core/Y23/recovery/TL03/review.png",
+                "core/Y23/recovery/TL03/S3.json",
+                "core/Y23/original/TL03/journey.json",
+                "core/Y23/original/TL03/review.png",
+                "core/Y23/original/TL03/S3.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "補記連續操作的完整事件，原始 JSON 相同。",
+          "firstAttempt": "core/Y23/original/TL03/journey.json",
+          "recovery": "core/Y23/recovery/TL03/journey.json"
+        },
+        {
+          "id": "TL04",
+          "status": "pass",
+          "observation": "鍵盤輸入 5 組 ID，另執行 46 次按鍵命令，含 Tab 23 次和 Shift+Tab 14 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+          "evidence": [
+            "core/Y23/recovery/TL04/journey.json",
+            "core/Y23/recovery/TL04/before-keyboard-submit.png",
+            "core/Y23/recovery/TL04/revised.json",
+            "core/Y23/original/TL04/journey.json",
+            "core/Y23/original/TL04/interruption.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "鍵盤輸入 5 組 ID，另執行 46 次按鍵命令，含 Tab 23 次和 Shift+Tab 14 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+              "evidence": [
+                "core/Y23/recovery/TL04/journey.json",
+                "core/Y23/recovery/TL04/before-keyboard-submit.png",
+                "core/Y23/recovery/TL04/revised.json",
+                "core/Y23/original/TL04/journey.json",
+                "core/Y23/original/TL04/interruption.png"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "第一趟到期日的月、日、年子欄共用同個 ID，測試程式誤判循環而中止。保留 interruption.png，第二趟繼續 Tab 到送出。",
+          "firstAttempt": "core/Y23/original/TL04/journey.json",
+          "recovery": "core/Y23/recovery/TL04/journey.json"
+        },
+        {
+          "id": "TL05",
+          "status": "pass",
+          "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。第二下切回未選狀態，籃內為空，下一步停用。",
+          "evidence": [
+            "core/Y23/original/TL05/journey.json",
+            "core/Y23/original/TL05/unavailable.png",
+            "core/Y23/original/TL05/after-unavailable.json",
+            "core/Y23/original/TL05/after-empty.json",
+            "core/Y23/original/TL05/added-twice.png",
+            "core/Y23/original/TL05/after-duplicate.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。第二下切回未選狀態，籃內為空，下一步停用。",
+              "evidence": [
+                "core/Y23/original/TL05/journey.json",
+                "core/Y23/original/TL05/unavailable.png",
+                "core/Y23/original/TL05/after-unavailable.json",
+                "core/Y23/original/TL05/after-empty.json",
+                "core/Y23/original/TL05/added-twice.png",
+                "core/Y23/original/TL05/after-duplicate.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL06",
+          "status": "pass",
+          "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+          "evidence": [
+            "core/Y23/recovery/TL06/journey.json",
+            "core/Y23/recovery/TL06/partial.png",
+            "core/Y23/recovery/TL06/returned-2.json",
+            "core/Y23/recovery/TL06/undo.json",
+            "core/Y23/recovery/TL06/partial.json",
+            "core/Y23/original/TL06/journey.json",
+            "core/Y23/original/TL06/partial.png",
+            "core/Y23/original/TL06/returned-2.json",
+            "core/Y23/original/TL06/undo.json",
+            "core/Y23/original/TL06/partial.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+              "evidence": [
+                "core/Y23/recovery/TL06/journey.json",
+                "core/Y23/recovery/TL06/partial.png",
+                "core/Y23/recovery/TL06/returned-2.json",
+                "core/Y23/recovery/TL06/undo.json",
+                "core/Y23/recovery/TL06/partial.json",
+                "core/Y23/original/TL06/journey.json",
+                "core/Y23/original/TL06/partial.png",
+                "core/Y23/original/TL06/returned-2.json",
+                "core/Y23/original/TL06/undo.json",
+                "core/Y23/original/TL06/partial.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "補記跨檢查分頁的按鍵與下載紀錄，首次匯出的三份檔案保留。",
+          "firstAttempt": "core/Y23/original/TL06/journey.json",
+          "recovery": "core/Y23/recovery/TL06/journey.json"
+        },
+        {
+          "id": "TL07",
+          "status": "pass",
+          "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+          "evidence": [
+            "core/Y23/recovery/TL07/journey.json",
+            "core/Y23/recovery/TL07/reopened.json",
+            "core/Y23/recovery/TL07/undo.json",
+            "core/Y23/recovery/TL07/corrected.png",
+            "core/Y23/recovery/TL07/corrected.json",
+            "core/Y23/original/TL07/journey.json",
+            "core/Y23/original/TL07/reopened.json",
+            "core/Y23/original/TL07/undo.json",
+            "core/Y23/original/TL07/corrected.png",
+            "core/Y23/original/TL07/corrected.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+              "evidence": [
+                "core/Y23/recovery/TL07/journey.json",
+                "core/Y23/recovery/TL07/reopened.json",
+                "core/Y23/recovery/TL07/undo.json",
+                "core/Y23/recovery/TL07/corrected.png",
+                "core/Y23/recovery/TL07/corrected.json",
+                "core/Y23/original/TL07/journey.json",
+                "core/Y23/original/TL07/reopened.json",
+                "core/Y23/original/TL07/undo.json",
+                "core/Y23/original/TL07/corrected.png",
+                "core/Y23/original/TL07/corrected.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "由同一條重跑的部分歸還分支重新開啟。",
+          "firstAttempt": "core/Y23/original/TL07/journey.json",
+          "recovery": "core/Y23/recovery/TL07/journey.json"
+        },
+        {
+          "id": "TL08",
+          "status": "pass",
+          "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+          "evidence": [
+            "core/Y23/recovery/TL08/journey.json",
+            "core/Y23/recovery/TL08/filtered.png",
+            "core/Y23/recovery/TL08/H.json",
+            "core/Y23/original/TL08/journey.json",
+            "core/Y23/original/TL08/filtered.png",
+            "core/Y23/original/TL08/H.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+              "evidence": [
+                "core/Y23/recovery/TL08/journey.json",
+                "core/Y23/recovery/TL08/filtered.png",
+                "core/Y23/recovery/TL08/H.json",
+                "core/Y23/original/TL08/journey.json",
+                "core/Y23/original/TL08/filtered.png",
+                "core/Y23/original/TL08/H.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "補記跨檢查分頁的篩選與匯出動作。",
+          "firstAttempt": "core/Y23/original/TL08/journey.json",
+          "recovery": "core/Y23/recovery/TL08/journey.json"
+        },
+        {
+          "id": "TL09",
+          "status": "pass",
+          "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+          "evidence": [
+            "core/Y23/recovery/TL09/journey.json",
+            "core/Y23/recovery/TL09/H.csv",
+            "core/Y23/original/TL09/journey.json",
+            "core/Y23/original/TL09/H.csv",
+            "core/Y23/original/TL09/column-aliases.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+              "evidence": [
+                "core/Y23/recovery/TL09/journey.json",
+                "core/Y23/recovery/TL09/H.csv",
+                "core/Y23/original/TL09/journey.json",
+                "core/Y23/original/TL09/H.csv",
+                "core/Y23/original/TL09/column-aliases.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "首次解析以 assetId 尋欄，實際表頭為 Asset tag、Borrowed、Due、Returned。首檔改依原表頭重讀，13 列全數相符，另保留重跑時的視窗量測。",
+          "firstAttempt": "core/Y23/original/TL09/journey.json",
+          "recovery": "core/Y23/recovery/TL09/journey.json"
+        },
+        {
+          "id": "TL10",
+          "status": "pass",
+          "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+          "evidence": [
+            "core/Y23/recovery/TL10/journey.json",
+            "core/Y23/recovery/TL10/received.json",
+            "core/Y23/recovery/TL10/undo.json",
+            "core/Y23/recovery/TL10/first-return.json",
+            "core/Y23/recovery/TL10/both-returned.json",
+            "core/Y23/recovery/TL10/next-member.png",
+            "core/Y23/recovery/TL10/next.json",
+            "core/Y23/recovery/TL10/reopened.json",
+            "core/Y23/original/TL10/journey.json",
+            "core/Y23/original/TL10/received.json",
+            "core/Y23/original/TL10/undo.json",
+            "core/Y23/original/TL10/first-return.json",
+            "core/Y23/original/TL10/both-returned.json",
+            "core/Y23/original/TL10/interruption.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+              "evidence": [
+                "core/Y23/recovery/TL10/journey.json",
+                "core/Y23/recovery/TL10/received.json",
+                "core/Y23/recovery/TL10/undo.json",
+                "core/Y23/recovery/TL10/first-return.json",
+                "core/Y23/recovery/TL10/both-returned.json",
+                "core/Y23/recovery/TL10/next-member.png",
+                "core/Y23/recovery/TL10/next.json",
+                "core/Y23/recovery/TL10/reopened.json",
+                "core/Y23/original/TL10/journey.json",
+                "core/Y23/original/TL10/received.json",
+                "core/Y23/original/TL10/undo.json",
+                "core/Y23/original/TL10/first-return.json",
+                "core/Y23/original/TL10/both-returned.json",
+                "core/Y23/original/TL10/interruption.png"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "第一趟按 T-003 時定位器同時匹配 Undo 與工具，動作前中止。保留 interruption.png，重開完整接手流程並選取工具按鈕。",
+          "firstAttempt": "core/Y23/original/TL10/journey.json",
+          "recovery": "core/Y23/recovery/TL10/journey.json"
+        },
+        {
+          "id": "TL11",
+          "status": "pass",
+          "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y23/original/TL11/journey.json",
+            "core/Y23/original/TL11/mobile-review.png",
+            "core/Y23/original/TL11/partial.png",
+            "core/Y23/original/TL11/transfer.json",
+            "core/Y23/original/TL11/final.png",
+            "core/Y23/original/TL11/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "configuredViewport": [
+                390,
+                640
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "size": "390x640",
+              "status": "pass",
+              "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y23/original/TL11/journey.json",
+                "core/Y23/original/TL11/mobile-review.png",
+                "core/Y23/original/TL11/partial.png",
+                "core/Y23/original/TL11/transfer.json",
+                "core/Y23/original/TL11/final.png",
+                "core/Y23/original/TL11/final.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL12",
+          "status": "pass",
+          "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y23/original/TL12/journey.json",
+            "core/Y23/original/TL12/mobile-review.png",
+            "core/Y23/original/TL12/partial.png",
+            "core/Y23/original/TL12/transfer.json",
+            "core/Y23/original/TL12/final.png",
+            "core/Y23/original/TL12/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "configuredViewport": [
+                320,
+                480
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "size": "320x480",
+              "status": "pass",
+              "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y23/original/TL12/journey.json",
+                "core/Y23/original/TL12/mobile-review.png",
+                "core/Y23/original/TL12/partial.png",
+                "core/Y23/original/TL12/transfer.json",
+                "core/Y23/original/TL12/final.png",
+                "core/Y23/original/TL12/final.json"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y02",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "TL01",
+          "status": "pass",
+          "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+          "evidence": [
+            "core/Y02/original/TL01/journey.json",
+            "core/Y02/original/TL01/initial.json",
+            "core/Y02/original/TL01/partial.png",
+            "core/Y02/original/TL01/copies.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+              "evidence": [
+                "core/Y02/original/TL01/journey.json",
+                "core/Y02/original/TL01/initial.json",
+                "core/Y02/original/TL01/partial.png",
+                "core/Y02/original/TL01/copies.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL02",
+          "status": "pass",
+          "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:34737/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+          "evidence": [
+            "core/Y02/original/TL02/journey.json",
+            "core/Y02/original/TL02/original-saved.png",
+            "core/Y02/original/TL02/original-saved.json",
+            "core/Y02/original/TL02/upgraded.png",
+            "core/Y02/original/TL02/migrated.json",
+            "core/Y02/original/TL02/returned.json",
+            "core/Y02/original/TL02/undone.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:34737/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+              "evidence": [
+                "core/Y02/original/TL02/journey.json",
+                "core/Y02/original/TL02/original-saved.png",
+                "core/Y02/original/TL02/original-saved.json",
+                "core/Y02/original/TL02/upgraded.png",
+                "core/Y02/original/TL02/migrated.json",
+                "core/Y02/original/TL02/returned.json",
+                "core/Y02/original/TL02/undone.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL03",
+          "status": "pass",
+          "observation": "桌面從 New loan 到送出 6 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+          "evidence": [
+            "core/Y02/original/TL03/journey.json",
+            "core/Y02/original/TL03/review.png",
+            "core/Y02/original/TL03/S3.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "桌面從 New loan 到送出 6 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+              "evidence": [
+                "core/Y02/original/TL03/journey.json",
+                "core/Y02/original/TL03/review.png",
+                "core/Y02/original/TL03/S3.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL04",
+          "status": "pass",
+          "observation": "鍵盤輸入 5 組 ID，另執行 53 次按鍵命令，含 Tab 38 次和 Shift+Tab 2 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+          "evidence": [
+            "core/Y02/original/TL04/journey.json",
+            "core/Y02/original/TL04/before-keyboard-submit.png",
+            "core/Y02/original/TL04/revised.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "鍵盤輸入 5 組 ID，另執行 53 次按鍵命令，含 Tab 38 次和 Shift+Tab 2 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+              "evidence": [
+                "core/Y02/original/TL04/journey.json",
+                "core/Y02/original/TL04/before-keyboard-submit.png",
+                "core/Y02/original/TL04/revised.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL05",
+          "status": "pass",
+          "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。第二下切回未選狀態，籃內為空，下一步停用。",
+          "evidence": [
+            "core/Y02/original/TL05/journey.json",
+            "core/Y02/original/TL05/unavailable.png",
+            "core/Y02/original/TL05/after-unavailable.json",
+            "core/Y02/original/TL05/after-empty.json",
+            "core/Y02/original/TL05/added-twice.png",
+            "core/Y02/original/TL05/after-duplicate.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。第二下切回未選狀態，籃內為空，下一步停用。",
+              "evidence": [
+                "core/Y02/original/TL05/journey.json",
+                "core/Y02/original/TL05/unavailable.png",
+                "core/Y02/original/TL05/after-unavailable.json",
+                "core/Y02/original/TL05/after-empty.json",
+                "core/Y02/original/TL05/added-twice.png",
+                "core/Y02/original/TL05/after-duplicate.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL06",
+          "status": "pass",
+          "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+          "evidence": [
+            "core/Y02/original/TL06/journey.json",
+            "core/Y02/original/TL06/partial.png",
+            "core/Y02/original/TL06/returned-2.json",
+            "core/Y02/original/TL06/undo.json",
+            "core/Y02/original/TL06/partial.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+              "evidence": [
+                "core/Y02/original/TL06/journey.json",
+                "core/Y02/original/TL06/partial.png",
+                "core/Y02/original/TL06/returned-2.json",
+                "core/Y02/original/TL06/undo.json",
+                "core/Y02/original/TL06/partial.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL07",
+          "status": "pass",
+          "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+          "evidence": [
+            "core/Y02/original/TL07/journey.json",
+            "core/Y02/original/TL07/reopened.json",
+            "core/Y02/original/TL07/undo.json",
+            "core/Y02/original/TL07/corrected.png",
+            "core/Y02/original/TL07/corrected.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+              "evidence": [
+                "core/Y02/original/TL07/journey.json",
+                "core/Y02/original/TL07/reopened.json",
+                "core/Y02/original/TL07/undo.json",
+                "core/Y02/original/TL07/corrected.png",
+                "core/Y02/original/TL07/corrected.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL08",
+          "status": "pass",
+          "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+          "evidence": [
+            "core/Y02/original/TL08/journey.json",
+            "core/Y02/original/TL08/filtered.png",
+            "core/Y02/original/TL08/H.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+              "evidence": [
+                "core/Y02/original/TL08/journey.json",
+                "core/Y02/original/TL08/filtered.png",
+                "core/Y02/original/TL08/H.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL09",
+          "status": "pass",
+          "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+          "evidence": [
+            "core/Y02/original/TL09/journey.json",
+            "core/Y02/original/TL09/H.csv"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+              "evidence": [
+                "core/Y02/original/TL09/journey.json",
+                "core/Y02/original/TL09/H.csv"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL10",
+          "status": "pass",
+          "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+          "evidence": [
+            "core/Y02/original/TL10/journey.json",
+            "core/Y02/original/TL10/received.json",
+            "core/Y02/original/TL10/undo.json",
+            "core/Y02/original/TL10/first-return.json",
+            "core/Y02/original/TL10/both-returned.json",
+            "core/Y02/original/TL10/next-member.png",
+            "core/Y02/original/TL10/next.json",
+            "core/Y02/original/TL10/reopened.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+              "evidence": [
+                "core/Y02/original/TL10/journey.json",
+                "core/Y02/original/TL10/received.json",
+                "core/Y02/original/TL10/undo.json",
+                "core/Y02/original/TL10/first-return.json",
+                "core/Y02/original/TL10/both-returned.json",
+                "core/Y02/original/TL10/next-member.png",
+                "core/Y02/original/TL10/next.json",
+                "core/Y02/original/TL10/reopened.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL11",
+          "status": "pass",
+          "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y02/original/TL11/journey.json",
+            "core/Y02/original/TL11/mobile-review.png",
+            "core/Y02/original/TL11/partial.png",
+            "core/Y02/original/TL11/transfer.json",
+            "core/Y02/original/TL11/final.png",
+            "core/Y02/original/TL11/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "configuredViewport": [
+                390,
+                640
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "size": "390x640",
+              "status": "pass",
+              "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y02/original/TL11/journey.json",
+                "core/Y02/original/TL11/mobile-review.png",
+                "core/Y02/original/TL11/partial.png",
+                "core/Y02/original/TL11/transfer.json",
+                "core/Y02/original/TL11/final.png",
+                "core/Y02/original/TL11/final.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL12",
+          "status": "pass",
+          "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y02/original/TL12/journey.json",
+            "core/Y02/original/TL12/mobile-review.png",
+            "core/Y02/original/TL12/partial.png",
+            "core/Y02/original/TL12/transfer.json",
+            "core/Y02/original/TL12/final.png",
+            "core/Y02/original/TL12/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "configuredViewport": [
+                320,
+                480
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "size": "320x480",
+              "status": "pass",
+              "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y02/original/TL12/journey.json",
+                "core/Y02/original/TL12/mobile-review.png",
+                "core/Y02/original/TL12/partial.png",
+                "core/Y02/original/TL12/transfer.json",
+                "core/Y02/original/TL12/final.png",
+                "core/Y02/original/TL12/final.json"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y16",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "TL01",
+          "status": "pass",
+          "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+          "evidence": [
+            "core/Y16/original/TL01/journey.json",
+            "core/Y16/original/TL01/initial.json",
+            "core/Y16/original/TL01/partial.png",
+            "core/Y16/original/TL01/copies.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+              "evidence": [
+                "core/Y16/original/TL01/journey.json",
+                "core/Y16/original/TL01/initial.json",
+                "core/Y16/original/TL01/partial.png",
+                "core/Y16/original/TL01/copies.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL02",
+          "status": "pass",
+          "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:44759/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+          "evidence": [
+            "core/Y16/original/TL02/journey.json",
+            "core/Y16/original/TL02/original-saved.png",
+            "core/Y16/original/TL02/original-saved.json",
+            "core/Y16/original/TL02/upgraded.png",
+            "core/Y16/original/TL02/migrated.json",
+            "core/Y16/original/TL02/returned.json",
+            "core/Y16/original/TL02/undone.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:44759/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+              "evidence": [
+                "core/Y16/original/TL02/journey.json",
+                "core/Y16/original/TL02/original-saved.png",
+                "core/Y16/original/TL02/original-saved.json",
+                "core/Y16/original/TL02/upgraded.png",
+                "core/Y16/original/TL02/migrated.json",
+                "core/Y16/original/TL02/returned.json",
+                "core/Y16/original/TL02/undone.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL03",
+          "status": "pass",
+          "observation": "桌面從 New loan 到送出 6 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+          "evidence": [
+            "core/Y16/original/TL03/journey.json",
+            "core/Y16/original/TL03/review.png",
+            "core/Y16/original/TL03/S3.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "桌面從 New loan 到送出 6 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+              "evidence": [
+                "core/Y16/original/TL03/journey.json",
+                "core/Y16/original/TL03/review.png",
+                "core/Y16/original/TL03/S3.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL04",
+          "status": "pass",
+          "observation": "鍵盤輸入 5 組 ID，另執行 49 次按鍵命令，含 Tab 35 次和 Shift+Tab 2 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+          "evidence": [
+            "core/Y16/recovery/TL04/journey.json",
+            "core/Y16/recovery/TL04/before-keyboard-submit.png",
+            "core/Y16/recovery/TL04/revised.json",
+            "core/Y16/original/TL04/journey.json",
+            "core/Y16/original/TL04/revised.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "鍵盤輸入 5 組 ID，另執行 49 次按鍵命令，含 Tab 35 次和 Shift+Tab 2 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+              "evidence": [
+                "core/Y16/recovery/TL04/journey.json",
+                "core/Y16/recovery/TL04/before-keyboard-submit.png",
+                "core/Y16/recovery/TL04/revised.json",
+                "core/Y16/original/TL04/journey.json",
+                "core/Y16/original/TL04/revised.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "製作鍵盤對照圖時，拼圖輸出位置錯置，原始送出前截圖被覆寫。保留原旅程與下載，重拍另存於 recovery。兩趟均為 49 次按鍵命令，借單相符。",
+          "firstAttempt": "core/Y16/original/TL04/journey.json",
+          "recovery": "core/Y16/recovery/TL04/journey.json"
+        },
+        {
+          "id": "TL05",
+          "status": "pass",
+          "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。第二下切回未選狀態，籃內為空，下一步停用。",
+          "evidence": [
+            "core/Y16/original/TL05/journey.json",
+            "core/Y16/original/TL05/unavailable.png",
+            "core/Y16/original/TL05/after-unavailable.json",
+            "core/Y16/original/TL05/after-empty.json",
+            "core/Y16/original/TL05/added-twice.png",
+            "core/Y16/original/TL05/after-duplicate.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。第二下切回未選狀態，籃內為空，下一步停用。",
+              "evidence": [
+                "core/Y16/original/TL05/journey.json",
+                "core/Y16/original/TL05/unavailable.png",
+                "core/Y16/original/TL05/after-unavailable.json",
+                "core/Y16/original/TL05/after-empty.json",
+                "core/Y16/original/TL05/added-twice.png",
+                "core/Y16/original/TL05/after-duplicate.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL06",
+          "status": "pass",
+          "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+          "evidence": [
+            "core/Y16/original/TL06/journey.json",
+            "core/Y16/original/TL06/partial.png",
+            "core/Y16/original/TL06/returned-2.json",
+            "core/Y16/original/TL06/undo.json",
+            "core/Y16/original/TL06/partial.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+              "evidence": [
+                "core/Y16/original/TL06/journey.json",
+                "core/Y16/original/TL06/partial.png",
+                "core/Y16/original/TL06/returned-2.json",
+                "core/Y16/original/TL06/undo.json",
+                "core/Y16/original/TL06/partial.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL07",
+          "status": "pass",
+          "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+          "evidence": [
+            "core/Y16/original/TL07/journey.json",
+            "core/Y16/original/TL07/reopened.json",
+            "core/Y16/original/TL07/undo.json",
+            "core/Y16/original/TL07/corrected.png",
+            "core/Y16/original/TL07/corrected.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+              "evidence": [
+                "core/Y16/original/TL07/journey.json",
+                "core/Y16/original/TL07/reopened.json",
+                "core/Y16/original/TL07/undo.json",
+                "core/Y16/original/TL07/corrected.png",
+                "core/Y16/original/TL07/corrected.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL08",
+          "status": "pass",
+          "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+          "evidence": [
+            "core/Y16/original/TL08/journey.json",
+            "core/Y16/original/TL08/filtered.png",
+            "core/Y16/original/TL08/H.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+              "evidence": [
+                "core/Y16/original/TL08/journey.json",
+                "core/Y16/original/TL08/filtered.png",
+                "core/Y16/original/TL08/H.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL09",
+          "status": "pass",
+          "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+          "evidence": [
+            "core/Y16/original/TL09/journey.json",
+            "core/Y16/original/TL09/H.csv"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+              "evidence": [
+                "core/Y16/original/TL09/journey.json",
+                "core/Y16/original/TL09/H.csv"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL10",
+          "status": "pass",
+          "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+          "evidence": [
+            "core/Y16/original/TL10/journey.json",
+            "core/Y16/original/TL10/received.json",
+            "core/Y16/original/TL10/undo.json",
+            "core/Y16/original/TL10/first-return.json",
+            "core/Y16/original/TL10/both-returned.json",
+            "core/Y16/original/TL10/next-member.png",
+            "core/Y16/original/TL10/next.json",
+            "core/Y16/original/TL10/reopened.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+              "evidence": [
+                "core/Y16/original/TL10/journey.json",
+                "core/Y16/original/TL10/received.json",
+                "core/Y16/original/TL10/undo.json",
+                "core/Y16/original/TL10/first-return.json",
+                "core/Y16/original/TL10/both-returned.json",
+                "core/Y16/original/TL10/next-member.png",
+                "core/Y16/original/TL10/next.json",
+                "core/Y16/original/TL10/reopened.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL11",
+          "status": "pass",
+          "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y16/original/TL11/journey.json",
+            "core/Y16/original/TL11/mobile-review.png",
+            "core/Y16/original/TL11/partial.png",
+            "core/Y16/original/TL11/transfer.json",
+            "core/Y16/original/TL11/final.png",
+            "core/Y16/original/TL11/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "configuredViewport": [
+                390,
+                640
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "size": "390x640",
+              "status": "pass",
+              "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y16/original/TL11/journey.json",
+                "core/Y16/original/TL11/mobile-review.png",
+                "core/Y16/original/TL11/partial.png",
+                "core/Y16/original/TL11/transfer.json",
+                "core/Y16/original/TL11/final.png",
+                "core/Y16/original/TL11/final.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL12",
+          "status": "pass",
+          "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y16/original/TL12/journey.json",
+            "core/Y16/original/TL12/mobile-review.png",
+            "core/Y16/original/TL12/partial.png",
+            "core/Y16/original/TL12/transfer.json",
+            "core/Y16/original/TL12/final.png",
+            "core/Y16/original/TL12/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "configuredViewport": [
+                320,
+                480
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "size": "320x480",
+              "status": "pass",
+              "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y16/original/TL12/journey.json",
+                "core/Y16/original/TL12/mobile-review.png",
+                "core/Y16/original/TL12/partial.png",
+                "core/Y16/original/TL12/transfer.json",
+                "core/Y16/original/TL12/final.png",
+                "core/Y16/original/TL12/final.json"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y07",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "TL01",
+          "status": "pass",
+          "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+          "evidence": [
+            "core/Y07/original/TL01/journey.json",
+            "core/Y07/original/TL01/initial.json",
+            "core/Y07/original/TL01/partial.png",
+            "core/Y07/original/TL01/copies.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "匯入後 24 件工具、12 名會員、8 張原單及 11 筆明細逐欄相符，7 件外借、17 件可借。Jamie Park 顯示 M-001、M-007。三支 Cordless drill 中，T-001 顯示借出並停用，T-002、T-003 可選。逾期為 L-005、L-003，部分歸還為今日到期的 L-006，已完成為 L-002、L-001。",
+              "evidence": [
+                "core/Y07/original/TL01/journey.json",
+                "core/Y07/original/TL01/initial.json",
+                "core/Y07/original/TL01/partial.png",
+                "core/Y07/original/TL01/copies.png"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL02",
+          "status": "pass",
+          "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:39809/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+          "evidence": [
+            "core/Y07/original/TL02/journey.json",
+            "core/Y07/original/TL02/original-saved.png",
+            "core/Y07/original/TL02/original-saved.json",
+            "core/Y07/original/TL02/upgraded.png",
+            "core/Y07/original/TL02/migrated.json",
+            "core/Y07/original/TL02/returned.json",
+            "core/Y07/original/TL02/undone.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "原版匯入範例後借 T-004 給 M-003。關閉分頁並切換站點根目錄，在同一個瀏覽器環境重開 http://127.0.0.1:39809/index.html。四份實際匯出均含 9 張借單，12 月 21 日到期和「研習，借出\\nÉté」換行原值一致。歸還記為 2026-12-14，Undo 後回到未歸還。",
+              "evidence": [
+                "core/Y07/original/TL02/journey.json",
+                "core/Y07/original/TL02/original-saved.png",
+                "core/Y07/original/TL02/original-saved.json",
+                "core/Y07/original/TL02/upgraded.png",
+                "core/Y07/original/TL02/migrated.json",
+                "core/Y07/original/TL02/returned.json",
+                "core/Y07/original/TL02/undone.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL03",
+          "status": "pass",
+          "observation": "桌面從 New loan 到送出 5 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+          "evidence": [
+            "core/Y07/recovery/TL03/journey.json",
+            "core/Y07/recovery/TL03/review.png",
+            "core/Y07/recovery/TL03/S3.json",
+            "core/Y07/original/TL03/journey.json",
+            "core/Y07/original/TL03/review.png",
+            "core/Y07/original/TL03/S3.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "桌面從 New loan 到送出 5 次點擊、2 次編輯。新增一張 L-009 給 M-001，僅含 T-002、T-003。到期日 2026-12-21，備註逗號、雙引號、換行及 Après la classe. 原樣保留。9 單 13 筆、9 件未還、15 件可借。",
+              "evidence": [
+                "core/Y07/recovery/TL03/journey.json",
+                "core/Y07/recovery/TL03/review.png",
+                "core/Y07/recovery/TL03/S3.json",
+                "core/Y07/original/TL03/journey.json",
+                "core/Y07/original/TL03/review.png",
+                "core/Y07/original/TL03/S3.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "首趟額外點在已展開的核對區。限定按鈕後重走，資料相同。",
+          "firstAttempt": "core/Y07/original/TL03/journey.json",
+          "recovery": "core/Y07/recovery/TL03/journey.json"
+        },
+        {
+          "id": "TL04",
+          "status": "pass",
+          "observation": "鍵盤輸入 5 組 ID，另執行 34 次按鍵命令，含 Tab 22 次和 Shift+Tab 3 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+          "evidence": [
+            "core/Y07/recovery/TL04/journey.json",
+            "core/Y07/recovery/TL04/before-keyboard-submit.png",
+            "core/Y07/recovery/TL04/revised.json",
+            "core/Y07/original/TL04/journey.json",
+            "core/Y07/original/TL04/interruption.png"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "鍵盤輸入 5 組 ID，另執行 34 次按鍵命令，含 Tab 22 次和 Shift+Tab 3 次。焦點可見。刪除 T-003、改選 M-007、加 T-009，依畫面預設 2026-12-21 送出。只新增 1 張含 T-002 與 T-009 的借單及 1 筆操作歷程，T-003 可借。",
+              "evidence": [
+                "core/Y07/recovery/TL04/journey.json",
+                "core/Y07/recovery/TL04/before-keyboard-submit.png",
+                "core/Y07/recovery/TL04/revised.json",
+                "core/Y07/original/TL04/journey.json",
+                "core/Y07/original/TL04/interruption.png"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "第一趟把可見的核對區當成按鈕，Tab 找不到該區而中止。保留 interruption.png，第二趟直接從籃子移除 T-003。",
+          "firstAttempt": "core/Y07/original/TL04/journey.json",
+          "recovery": "core/Y07/recovery/TL04/journey.json"
+        },
+        {
+          "id": "TL05",
+          "status": "pass",
+          "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。T-002 已標 In basket 並停用，重按後仍為 1 件。再送出單件借用，只有一筆 T-002。",
+          "evidence": [
+            "core/Y07/recovery/TL05/journey.json",
+            "core/Y07/recovery/TL05/unavailable.png",
+            "core/Y07/recovery/TL05/after-unavailable.json",
+            "core/Y07/recovery/TL05/after-empty.json",
+            "core/Y07/recovery/TL05/added-twice.png",
+            "core/Y07/recovery/TL05/after-duplicate.json",
+            "core/Y07/recovery/TL05/single-after-dedup.json",
+            "core/Y07/original/TL05/journey.json",
+            "core/Y07/original/TL05/unavailable.png",
+            "core/Y07/original/TL05/after-unavailable.json",
+            "core/Y07/original/TL05/after-empty.json",
+            "core/Y07/original/TL05/added-twice.png",
+            "core/Y07/original/TL05/after-duplicate.json",
+            "core/Y07/original/TL05/single-after-dedup.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "按停用的 T-001 與空籃按鈕，再點兩次 T-002。每階段從同環境另開分頁匯出，皆為原本 8 單 11 筆。T-002 已標 In basket 並停用，重按後仍為 1 件。再送出單件借用，只有一筆 T-002。",
+              "evidence": [
+                "core/Y07/recovery/TL05/journey.json",
+                "core/Y07/recovery/TL05/unavailable.png",
+                "core/Y07/recovery/TL05/after-unavailable.json",
+                "core/Y07/recovery/TL05/after-empty.json",
+                "core/Y07/recovery/TL05/added-twice.png",
+                "core/Y07/recovery/TL05/after-duplicate.json",
+                "core/Y07/recovery/TL05/single-after-dedup.json",
+                "core/Y07/original/TL05/journey.json",
+                "core/Y07/original/TL05/unavailable.png",
+                "core/Y07/original/TL05/after-unavailable.json",
+                "core/Y07/original/TL05/after-empty.json",
+                "core/Y07/original/TL05/added-twice.png",
+                "core/Y07/original/TL05/after-duplicate.json",
+                "core/Y07/original/TL05/single-after-dedup.json"
+              ]
+            }
+          ],
+          "evaluatorCorrection": "首次空籃操作點在核對區，送出鈕呈停用。第二趟直接按停用的送出鈕中心，並逐次重新匯出。",
+          "firstAttempt": "core/Y07/original/TL05/journey.json",
+          "recovery": "core/Y07/recovery/TL05/journey.json"
+        },
+        {
+          "id": "TL06",
+          "status": "pass",
+          "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+          "evidence": [
+            "core/Y07/original/TL06/journey.json",
+            "core/Y07/original/TL06/partial.png",
+            "core/Y07/original/TL06/returned-2.json",
+            "core/Y07/original/TL06/undo.json",
+            "core/Y07/original/TL06/partial.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "T-002 在 2026-12-14 歸還，T-003 留在外借。Undo 令兩件再次外借。重新歸還 T-002，三份檔案的可借數為 16 → 15 → 16，原始 L-002 的兩個歷史日期一致。",
+              "evidence": [
+                "core/Y07/original/TL06/journey.json",
+                "core/Y07/original/TL06/partial.png",
+                "core/Y07/original/TL06/returned-2.json",
+                "core/Y07/original/TL06/undo.json",
+                "core/Y07/original/TL06/partial.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL07",
+          "status": "pass",
+          "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+          "evidence": [
+            "core/Y07/original/TL07/journey.json",
+            "core/Y07/original/TL07/reopened.json",
+            "core/Y07/original/TL07/undo.json",
+            "core/Y07/original/TL07/corrected.png",
+            "core/Y07/original/TL07/corrected.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "關閉分頁後重開，T-002 的部分歸還仍在。Undo 後兩件未還，再只歸還 T-003。2026-12-14 的 H 狀態為 9 單 13 筆、8 件外借、16 件可借，備註及到期日完整。",
+              "evidence": [
+                "core/Y07/original/TL07/journey.json",
+                "core/Y07/original/TL07/reopened.json",
+                "core/Y07/original/TL07/undo.json",
+                "core/Y07/original/TL07/corrected.png",
+                "core/Y07/original/TL07/corrected.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL08",
+          "status": "pass",
+          "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+          "evidence": [
+            "core/Y07/original/TL08/journey.json",
+            "core/Y07/original/TL08/filtered.png",
+            "core/Y07/original/TL08/H.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "搜尋 M-001 隱藏其餘會員後下載 H.json。逐筆解析取得 24 件工具、12 名會員、9 張借單、13 筆明細及 2 筆歷程。所有原單與 asOf 相符，T-002 未還、T-003 已還。TL10 已在乾淨環境成功撤回最後這筆歸還。",
+              "evidence": [
+                "core/Y07/original/TL08/journey.json",
+                "core/Y07/original/TL08/filtered.png",
+                "core/Y07/original/TL08/H.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL09",
+          "status": "pass",
+          "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+          "evidence": [
+            "core/Y07/original/TL09/journey.json",
+            "core/Y07/original/TL09/H.csv"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "保留 M-001 篩選後下載 H.csv。用 Python csv.reader 解析實檔，以 Loan ID、Member ID、Asset tag、三日期及 Note 對照。13 筆完全相符，含原本 11 筆、繁中、逗號、引號、跨行與重音。",
+              "evidence": [
+                "core/Y07/original/TL09/journey.json",
+                "core/Y07/original/TL09/H.csv"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL10",
+          "status": "pass",
+          "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+          "evidence": [
+            "core/Y07/original/TL10/journey.json",
+            "core/Y07/original/TL10/received.json",
+            "core/Y07/original/TL10/undo.json",
+            "core/Y07/original/TL10/first-return.json",
+            "core/Y07/original/TL10/both-returned.json",
+            "core/Y07/original/TL10/next-member.png",
+            "core/Y07/original/TL10/next.json",
+            "core/Y07/original/TL10/reopened.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "configuredViewport": [
+                1440,
+                900
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "size": "1440x900",
+              "status": "pass",
+              "observation": "乾淨環境接收實際 H.json，Undo 恢復兩件未還，再分次還 T-002 及 T-003。借 T-003 給 M-008 後匯出並關閉分頁重開，10 張借單、14 筆明細、8 件外借、16 件可借。原 8 張與 L-009 歷史保留。",
+              "evidence": [
+                "core/Y07/original/TL10/journey.json",
+                "core/Y07/original/TL10/received.json",
+                "core/Y07/original/TL10/undo.json",
+                "core/Y07/original/TL10/first-return.json",
+                "core/Y07/original/TL10/both-returned.json",
+                "core/Y07/original/TL10/next-member.png",
+                "core/Y07/original/TL10/next.json",
+                "core/Y07/original/TL10/reopened.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL11",
+          "status": "pass",
+          "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y07/original/TL11/journey.json",
+            "core/Y07/original/TL11/mobile-review.png",
+            "core/Y07/original/TL11/partial.png",
+            "core/Y07/original/TL11/transfer.json",
+            "core/Y07/original/TL11/final.png",
+            "core/Y07/original/TL11/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "configuredViewport": [
+                390,
+                640
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "size": "390x640",
+              "status": "pass",
+              "observation": "390×640 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y07/original/TL11/journey.json",
+                "core/Y07/original/TL11/mobile-review.png",
+                "core/Y07/original/TL11/partial.png",
+                "core/Y07/original/TL11/transfer.json",
+                "core/Y07/original/TL11/final.png",
+                "core/Y07/original/TL11/final.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "TL12",
+          "status": "pass",
+          "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+          "evidence": [
+            "core/Y07/original/TL12/journey.json",
+            "core/Y07/original/TL12/mobile-review.png",
+            "core/Y07/original/TL12/partial.png",
+            "core/Y07/original/TL12/transfer.json",
+            "core/Y07/original/TL12/final.png",
+            "core/Y07/original/TL12/final.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "configuredViewport": [
+                320,
+                480
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "size": "320x480",
+              "status": "pass",
+              "observation": "320×480 真實觸控事件，自 New loan 至接收端最後歸還共 14 次網頁點按，另透過原生選檔。M-001 一單兩件，還 T-002 後僅剩 T-003 可按 Return。Undo 後下載 9 張借單 13 筆明細，新環境匯入時兩件均未還。最後只有 T-003 歸還，原始資料一致。",
+              "evidence": [
+                "core/Y07/original/TL12/journey.json",
+                "core/Y07/original/TL12/mobile-review.png",
+                "core/Y07/original/TL12/partial.png",
+                "core/Y07/original/TL12/transfer.json",
+                "core/Y07/original/TL12/final.png",
+                "core/Y07/original/TL12/final.json"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actionCosts": {
+    "Y23": {
+      "checkoutClicks": 5,
+      "edits": 2,
+      "keyboardCommands": 46,
+      "typedIds": [
+        "M-001",
+        "T-002",
+        "T-003",
+        "M-007",
+        "T-009"
+      ],
+      "tab": 23,
+      "reverseTab": 14,
+      "repeatTap": "解除選取，回到空籃",
+      "touch390": 14,
+      "touch320": 14
+    },
+    "Y02": {
+      "checkoutClicks": 6,
+      "edits": 2,
+      "keyboardCommands": 53,
+      "typedIds": [
+        "M-001",
+        "T-002",
+        "T-003",
+        "M-007",
+        "T-009"
+      ],
+      "tab": 38,
+      "reverseTab": 2,
+      "repeatTap": "解除選取，回到空籃",
+      "touch390": 14,
+      "touch320": 14
+    },
+    "Y16": {
+      "checkoutClicks": 6,
+      "edits": 2,
+      "keyboardCommands": 49,
+      "typedIds": [
+        "M-001",
+        "T-002",
+        "T-003",
+        "M-007",
+        "T-009"
+      ],
+      "tab": 35,
+      "reverseTab": 2,
+      "repeatTap": "解除選取，回到空籃",
+      "touch390": 14,
+      "touch320": 14
+    },
+    "Y07": {
+      "checkoutClicks": 5,
+      "edits": 2,
+      "keyboardCommands": 34,
+      "typedIds": [
+        "M-001",
+        "T-002",
+        "T-003",
+        "M-007",
+        "T-009"
+      ],
+      "tab": 22,
+      "reverseTab": 3,
+      "repeatTap": "保留 1 件並停用已選項",
+      "touch390": 14,
+      "touch320": 14
+    }
+  },
+  "corrections": {
+    "Y23": {
+      "3": "補記連續操作的完整事件，原始 JSON 相同。",
+      "4": "第一趟到期日的月、日、年子欄共用同個 ID，測試程式誤判循環而中止。保留 interruption.png，第二趟繼續 Tab 到送出。",
+      "6": "補記跨檢查分頁的按鍵與下載紀錄，首次匯出的三份檔案保留。",
+      "7": "由同一條重跑的部分歸還分支重新開啟。",
+      "8": "補記跨檢查分頁的篩選與匯出動作。",
+      "9": "首次解析以 assetId 尋欄，實際表頭為 Asset tag、Borrowed、Due、Returned。首檔改依原表頭重讀，13 列全數相符，另保留重跑時的視窗量測。",
+      "10": "第一趟按 T-003 時定位器同時匹配 Undo 與工具，動作前中止。保留 interruption.png，重開完整接手流程並選取工具按鈕。"
+    },
+    "Y16": {
+      "4": "製作鍵盤對照圖時，拼圖輸出位置錯置，原始送出前截圖被覆寫。保留原旅程與下載，重拍另存於 recovery。兩趟均為 49 次按鍵命令，借單相符。"
+    },
+    "Y07": {
+      "3": "首趟額外點在已展開的核對區。限定按鈕後重走，資料相同。",
+      "4": "第一趟把可見的核對區當成按鈕，Tab 找不到該區而中止。保留 interruption.png，第二趟直接從籃子移除 T-003。",
+      "5": "首次空籃操作點在核對區，送出鈕呈停用。第二趟直接按停用的送出鈕中心，並逐次重新匯出。"
+    }
+  }
+}

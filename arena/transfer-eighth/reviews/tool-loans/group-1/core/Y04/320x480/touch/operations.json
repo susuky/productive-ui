@@ -1,0 +1,268 @@
+{
+  "alias": "Y04",
+  "job": "touch",
+  "configuredViewport": {
+    "width": 320,
+    "height": 480
+  },
+  "input": "original/sample.json",
+  "startedAt": "2026-12-14T10:44:40.409Z",
+  "origin": "http://127.0.0.1:41475",
+  "actions": [
+    "Fresh context /index.html Y04",
+    "tap #filesButton",
+    "tap #importWork",
+    "Open sample.json",
+    "TL12",
+    "tap #newLoan",
+    "tap getByRole('button', { name: /M-001/ }).first()",
+    "tap getByRole('button', { name: /T-002/ }).first()",
+    "tap getByRole('button', { name: /T-003/ }).first()",
+    "tap #review",
+    "Use shown #due 2026-12-21",
+    "tap #note",
+    "type Bench repair, \"blue\"\nAprès la classe.",
+    "tap #submitLoan",
+    "tap getByRole('button', { name: /Return.*T-002/ })",
+    "tap #undo",
+    "tap #filesButton",
+    "tap #exportWork",
+    "Save northbank.json as core/Y04/320x480/touch/TL12-send.json",
+    "tap getByRole('button', { name: 'Close', exact: true })",
+    "Fresh context /index.html Y04",
+    "tap #filesButton",
+    "tap #importWork",
+    "Open TL12-send.json",
+    "tap getByRole('button', { name: /Return.*T-003/ })",
+    "tap #filesButton",
+    "tap #exportWork",
+    "Save northbank.json as core/Y04/320x480/touch/TL12-returned.json",
+    "tap getByRole('button', { name: 'Close', exact: true })"
+  ],
+  "downloads": [
+    {
+      "name": "northbank.json",
+      "saved": "core/Y04/320x480/touch/TL12-send.json"
+    },
+    {
+      "name": "northbank.json",
+      "saved": "core/Y04/320x480/touch/TL12-returned.json"
+    }
+  ],
+  "events": [
+    {
+      "id": "TL12",
+      "label": "before-submit",
+      "at": "2026-12-14T10:44:42.227Z",
+      "actionIndex": 13,
+      "screenshot": "TL12-before-submit.png",
+      "due": "2026-12-21",
+      "note": "Bench repair, \"blue\"\nAprès la classe.",
+      "text": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n6\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn\nReview loan\nJamie Park · M-001\nChange\nAdd tools\nCordless drillT-002\nCordless drillT-003\nBorrowed\nDue\nNote\nCheck out 2 tools",
+      "buttons": [
+        "#filesButton[submit]:Files",
+        "#undo[submit]:No changes to undo/Undo",
+        "#newLoan[submit]:New loan (N)/New loan",
+        "#statusButton[submit]:Loan status: Open (6)/Open 6",
+        "#search[search]:Search loans by tool, member, ID or note/Search loans",
+        "button[button]:Return Garden fork · T-016/Return",
+        "button[button]:Return Wheelbarrow · T-020/Return",
+        "button[button]:Return Step ladder · T-021/Return",
+        "button[button]:Return Cordless drill · T-001/Return",
+        "button[button]:Return Detail sander · T-006/Return",
+        "button[button]:Return Spirit level, 90 cm · T-010/Return",
+        "button[button]:Return Garden fork · T-017/Return",
+        "button[submit]:Cancel loan",
+        "#member[submit]:Change",
+        "#asset[button]:Add tools",
+        "button[button]:Remove Cordless drill · T-002",
+        "button[button]:Remove Cordless drill · T-003",
+        "label:Borrowed",
+        "#borrowed[date]:",
+        "label:Due",
+        "#due[date]:",
+        "label:Note",
+        "#note[textarea]:Optional",
+        "#submitLoan[submit]:Check out 2 tools"
+      ],
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1204
+      }
+    },
+    {
+      "id": "TL12",
+      "label": "committed",
+      "at": "2026-12-14T10:44:42.506Z",
+      "actionIndex": 14,
+      "text": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\n\nL-009 · 2 tools out to M-001\n\nUndo\nNew loan\nOpen\n7\nJamie ParkM-001\nL-009\nOut Dec 14\nDec 21, 2026\nBench repair, \"blue\"\nAprès la classe.\nCordless drill\nT-002\nReturn\nCordless drill\nT-003\nReturn\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "buttons": [
+        "#filesButton[submit]:Files",
+        "#undo[submit]:Undo checkout · L-009/Undo",
+        "#newLoan[submit]:New loan (N)/New loan",
+        "#statusButton[submit]:Loan status: Open (7)/Open 7",
+        "#search[search]:Search loans by tool, member, ID or note/Search loans",
+        "button[button]:Return Cordless drill · T-002/Return",
+        "button[button]:Return Cordless drill · T-003/Return",
+        "button[button]:Return Garden fork · T-016/Return",
+        "button[button]:Return Wheelbarrow · T-020/Return",
+        "button[button]:Return Step ladder · T-021/Return",
+        "button[button]:Return Cordless drill · T-001/Return",
+        "button[button]:Return Detail sander · T-006/Return",
+        "button[button]:Return Spirit level, 90 cm · T-010/Return",
+        "button[button]:Return Garden fork · T-017/Return"
+      ],
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1456
+      }
+    },
+    {
+      "id": "TL12",
+      "label": "partial",
+      "at": "2026-12-14T10:44:42.659Z",
+      "actionIndex": 15,
+      "screenshot": "TL12-partial.png",
+      "text": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\n\nT-002 returned · L-009 partial\n\nUndo\nNew loan\nOpen\n7\nJamie ParkM-001\nL-009\nOut Dec 14\nDec 21, 2026\nBench repair, \"blue\"\nAprès la classe.\nPartial · 1 of 2 returned\nCordless drill\nT-002\nReturned\nDec 14\nCordless drill\nT-003\nReturn\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "buttons": [
+        "#filesButton[submit]:Files",
+        "#undo[submit]:Undo return · L-009 · T-002/Undo",
+        "#newLoan[submit]:New loan (N)/New loan",
+        "#statusButton[submit]:Loan status: Open (7)/Open 7",
+        "#search[search]:Search loans by tool, member, ID or note/Search loans",
+        "button[button]:Return Cordless drill · T-003/Return",
+        "button[button]:Return Garden fork · T-016/Return",
+        "button[button]:Return Wheelbarrow · T-020/Return",
+        "button[button]:Return Step ladder · T-021/Return",
+        "button[button]:Return Cordless drill · T-001/Return",
+        "button[button]:Return Detail sander · T-006/Return",
+        "button[button]:Return Spirit level, 90 cm · T-010/Return",
+        "button[button]:Return Garden fork · T-017/Return"
+      ],
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1478
+      }
+    },
+    {
+      "id": "TL12",
+      "label": "undo",
+      "at": "2026-12-14T10:44:42.892Z",
+      "actionIndex": 16,
+      "text": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\n\nUndid return · T-002\n\nUndo\nNew loan\nOpen\n7\nJamie ParkM-001\nL-009\nOut Dec 14\nDec 21, 2026\nBench repair, \"blue\"\nAprès la classe.\nCordless drill\nT-002\nReturn\nCordless drill\nT-003\nReturn\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "buttons": [
+        "#filesButton[submit]:Files",
+        "#undo[submit]:Undo checkout · L-009/Undo",
+        "#newLoan[submit]:New loan (N)/New loan",
+        "#statusButton[submit]:Loan status: Open (7)/Open 7",
+        "#search[search]:Search loans by tool, member, ID or note/Search loans",
+        "button[button]:Return Cordless drill · T-002/Return",
+        "button[button]:Return Cordless drill · T-003/Return",
+        "button[button]:Return Garden fork · T-016/Return",
+        "button[button]:Return Wheelbarrow · T-020/Return",
+        "button[button]:Return Step ladder · T-021/Return",
+        "button[button]:Return Cordless drill · T-001/Return",
+        "button[button]:Return Detail sander · T-006/Return",
+        "button[button]:Return Spirit level, 90 cm · T-010/Return",
+        "button[button]:Return Garden fork · T-017/Return"
+      ],
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1456
+      }
+    },
+    {
+      "id": "TL12",
+      "label": "received",
+      "at": "2026-12-14T10:44:44.207Z",
+      "actionIndex": 24,
+      "screenshot": "TL12-received.png",
+      "text": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\n\nOpened TL12-send.json.\n\nUndo\nNew loan\nOpen\n7\nJamie ParkM-001\nL-009\nOut Dec 14\nDec 21, 2026\nBench repair, \"blue\"\nAprès la classe.\nCordless drill\nT-002\nReturn\nCordless drill\nT-003\nReturn\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "buttons": [
+        "#filesButton[submit]:Files",
+        "#undo[submit]:Undo checkout · L-009/Undo",
+        "#newLoan[submit]:New loan (N)/New loan",
+        "#statusButton[submit]:Loan status: Open (7)/Open 7",
+        "#search[search]:Search loans by tool, member, ID or note/Search loans",
+        "button[button]:Return Cordless drill · T-002/Return",
+        "button[button]:Return Cordless drill · T-003/Return",
+        "button[button]:Return Garden fork · T-016/Return",
+        "button[button]:Return Wheelbarrow · T-020/Return",
+        "button[button]:Return Step ladder · T-021/Return",
+        "button[button]:Return Cordless drill · T-001/Return",
+        "button[button]:Return Detail sander · T-006/Return",
+        "button[button]:Return Spirit level, 90 cm · T-010/Return",
+        "button[button]:Return Garden fork · T-017/Return"
+      ],
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1456
+      }
+    },
+    {
+      "id": "TL12",
+      "label": "returned",
+      "at": "2026-12-14T10:44:44.407Z",
+      "actionIndex": 25,
+      "screenshot": "TL12-returned.png",
+      "text": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\n\nT-003 returned · L-009 partial\n\nUndo\nNew loan\nOpen\n7\nJamie ParkM-001\nL-009\nOut Dec 14\nDec 21, 2026\nBench repair, \"blue\"\nAprès la classe.\nPartial · 1 of 2 returned\nCordless drill\nT-002\nReturn\nCordless drill\nT-003\nReturned\nDec 14\n陳雨安M-008\nL-008\nOut Dec 13\nDec 20, 2026\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11\nDec 18, 2026\nStep ladder\nT-021\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10\nDec 14, 2026\nToday\nCase, charger and two batteries.\nPartial · 1 of 2 returned\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned\nDec 12\nJules PeñaM-005\nL-005\nOut Dec 8\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7\nDec 15, 2026\nSpirit level, 90 cm\nT-010\nReturn\nEllis BellM-009\nL-003\nOut Dec 4\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn",
+      "buttons": [
+        "#filesButton[submit]:Files",
+        "#undo[submit]:Undo return · L-009 · T-003/Undo",
+        "#newLoan[submit]:New loan (N)/New loan",
+        "#statusButton[submit]:Loan status: Open (7)/Open 7",
+        "#search[search]:Search loans by tool, member, ID or note/Search loans",
+        "button[button]:Return Cordless drill · T-002/Return",
+        "button[button]:Return Garden fork · T-016/Return",
+        "button[button]:Return Wheelbarrow · T-020/Return",
+        "button[button]:Return Step ladder · T-021/Return",
+        "button[button]:Return Cordless drill · T-001/Return",
+        "button[button]:Return Detail sander · T-006/Return",
+        "button[button]:Return Spirit level, 90 cm · T-010/Return",
+        "button[button]:Return Garden fork · T-017/Return"
+      ],
+      "viewport": {
+        "actualViewport": {
+          "width": 320,
+          "height": 480
+        },
+        "visualViewportScale": 1,
+        "documentWidth": 320,
+        "documentHeight": 1476
+      }
+    }
+  ],
+  "actualViewport": {
+    "width": 320,
+    "height": 480
+  },
+  "visualViewportScale": 1,
+  "documentWidth": 320,
+  "documentHeight": 1204,
+  "finishedAt": "2026-12-14T10:44:44.770Z"
+}

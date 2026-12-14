@@ -1,0 +1,53 @@
+{
+  "id": "SW09",
+  "alias": "Y01",
+  "size": "320x480",
+  "viewport": [
+    320,
+    480
+  ],
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:07:29.527Z",
+  "views": [
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "tap #download-query",
+    "download Attendance — 木刻.sql to core/Y01/320x480/A2.sql"
+  ],
+  "evidence": [
+    "core/Y01/320x480/SW09.json",
+    "core/Y01/320x480/A2.sql",
+    "core/Y01/320x480/A2.sql.parsed.json"
+  ],
+  "details": {
+    "beforeSqlDownload": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": "workshop.sqlite\nOpen File\nWorkspace\nQueries\nAttendance — 木刻\nNote\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nDeleted “Verification”\nUndo\nRun SQL query to see the results"
+    },
+    "afterSqlDownload": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": "workshop.sqlite\nOpen File\nWorkspace\nQueries\nAttendance — 木刻\nNote\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nDeleted “Verification”\nUndo\nRun SQL query to see the results"
+    }
+  },
+  "errors": [],
+  "observation": "原生 UTF-8 .sql 逐字保留 A2 註解及 workshop_id=12。Python sqlite3 在獨立 H 副本得 3、4、8，各 1250；畫面結果與草稿未變。",
+  "status": "pass",
+  "finished": "2026-12-14T11:07:29.724Z"
+}

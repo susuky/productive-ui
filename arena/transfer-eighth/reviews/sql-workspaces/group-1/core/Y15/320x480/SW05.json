@@ -1,0 +1,125 @@
+{
+  "id": "SW05",
+  "alias": "Y15",
+  "size": "320x480",
+  "viewport": [
+    320,
+    480
+  ],
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:05:17.155Z",
+  "views": [
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "tap #browse",
+    "tap #new-query",
+    "edit #query-name → Correct booking 105",
+    "tap #submit-query",
+    "edit #editor → SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+    "Ctrl+End, Shift+Left × 49",
+    "Ctrl+Enter",
+    "tap #show-tables",
+    "tap locator('#result button').filter({ hasText: 'workshops' }).first()",
+    "tap #browse",
+    "tap locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #workspace",
+    "tap #export-workspace",
+    "download workshop.sqlite.sqlime.json to core/Y15/320x480/after-selection.json"
+  ],
+  "evidence": [
+    "core/Y15/320x480/SW05.json",
+    "core/Y15/320x480/SW05-selected-run.png",
+    "core/Y15/320x480/after-selection.json",
+    "core/Y15/320x480/after-selection.json.parsed.json",
+    "core/Y15/320x480/SW05-first-blocked.png"
+  ],
+  "details": {
+    "selectionBeforeExecution": "SELECT COUNT(*) AS workshop_count FROM workshops;",
+    "selectedResult": [
+      [
+        "workshop_count"
+      ],
+      [
+        "5"
+      ]
+    ],
+    "workshops": {
+      "tables": [
+        [
+          "table"
+        ],
+        [
+          "\n                \n                    people\n                \n            "
+        ],
+        [
+          "\n                \n                    workshops\n                \n            "
+        ],
+        [
+          "\n                \n                    bookings\n                \n            "
+        ]
+      ],
+      "columns": [
+        [
+          "pk",
+          "name",
+          "type",
+          "null?"
+        ],
+        [
+          "✓",
+          "workshop_id",
+          "INTEGER",
+          "✓"
+        ],
+        [
+          "",
+          "title",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "starts_on",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "capacity",
+          "INTEGER",
+          ""
+        ],
+        [
+          "",
+          "fee_twd",
+          "INTEGER",
+          ""
+        ]
+      ]
+    }
+  },
+  "errors": [
+    "缺少 table people",
+    "缺少 table bookings",
+    "缺少 table workshops"
+  ],
+  "observation": "缺少 table people / 缺少 table bookings / 缺少 table workshops",
+  "status": "fail",
+  "finalVisibleText": "workshop.sqlite\nWorkspace ▾\nQueries ▾\nAttendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun \n share\n tables\n .sql\n✓ Saved locally\nRun SQL query to see the results",
+  "finished": "2026-12-14T11:05:18.586Z"
+}

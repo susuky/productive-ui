@@ -1,0 +1,40 @@
+import run from './browser.mjs';
+import assert from 'node:assert/strict'
+await run(async(create,url)=>{
+const p=await create(1440),k=p.keyboard;
+const health=()=>p.waitForSelector('#save-state:not(:empty)');
+const sql=()=>p.evaluate(()=>app.ui.editor.value);
+const hit=async id=>p.locator('#'+id).click();
+const edit=async text=>{await hit('editor');await k.press('Control+a');await k.insertText(text)};
+const script=async text=>{await edit(text);await k.press('Control+Enter')};
+await p.goto(url+'#fixtures/workshop.sqlite');await health();
+const marker="select 111;\nselect 222;";
+await edit(marker);await k.press('Control+Home');await k.press('Shift+End');
+await k.press('Control+Enter');
+console.log('selected result',await p.locator('#result').innerText());assert.match(await p.locator('#result').innerText(),/111/);
+await p.reload();await health();
+console.log('selection restored on reload',await p.evaluate(()=>getSelection().toString()),await sql());
+await edit('select 5;');await k.press('Enter');await k.press('Enter');await k.type('-- ok');
+console.log('typed',JSON.stringify(await sql()),await p.locator('#editor').innerHTML());
+await edit('');await k.press('Control+a');await k.press('Backspace');await k.press('Enter');await k.type('select 999;');
+console.log('leading break',JSON.stringify(await sql()),await p.locator('#editor').innerHTML());
+await edit('SELECT 1;\n\n');await k.type('-- yes');
+console.log('trailing blank',JSON.stringify(await sql()),await p.locator('#editor').innerHTML());
+await script("BEGIN; DELETE FROM bookings WHERE booking_id=101;");
+console.log('open transaction',await p.locator('#save-state').innerText());
+await p.reload();await health();await script('select count(*) n from bookings;');
+assert.match(await p.locator('#result').innerText(),/17/);console.log('uncommitted delete excluded');
+await p.evaluate(()=>{window.setOriginal=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith('sqlime.workspace'))throw new DOMException('Full','QuotaExceededError');window.setOriginal.call(this,k,v)}});
+await edit("select 'local retry 我' as task;");
+await p.waitForSelector('#retry');
+console.log('save failure',await p.locator('#save-state').innerText());
+await p.evaluate(()=>Storage.prototype.setItem=window.setOriginal);await hit('retry');
+await p.reload();await health();assert.match(await sql(),/local retry/);
+console.log('retry reloaded',await sql());
+await hit('workspace');await p.locator('#json-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"queries":[]}')});
+await p.locator('#summary').filter({hasText:'Could not'}).waitFor();await k.press('Escape');
+assert.match(await sql(),/local retry/);console.log('invalid import retained work');
+await p.locator('#toolbar a[href="settings.html"]').click();await p.waitForSelector('#settings');await p.locator('a').filter({hasText:'back'}).click();await health();
+assert.match(await sql(),/local retry/);console.log('Settings and back preserved');
+await p.context().close();
+})

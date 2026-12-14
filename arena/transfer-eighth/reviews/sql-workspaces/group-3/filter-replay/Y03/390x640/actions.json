@@ -1,0 +1,1471 @@
+{
+  "alias": "Y03",
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "start": "2026-12-14T13:18:11.655Z",
+  "steps": [
+    {
+      "id": "SW02",
+      "start": "2026-12-14T13:18:11.655Z",
+      "images": [],
+      "actions": [
+        "Clean browser Y03/#fixtures/workshop.sqlite",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type -- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+        "Tap locator('#save-query')",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Attendance — 木刻",
+        "Tap locator('#query-note')",
+        "Key Control+a",
+        "Type Morning roster, \"blue\"\n待確認",
+        "Tap locator('#submit-query')",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap getByRole('button', { name: 'Cancel', exact: true })",
+        "Tap run"
+      ],
+      "initial": {
+        "sql": "select * from people limit 10",
+        "rows": [
+          [
+            "person_id",
+            "name",
+            "email"
+          ],
+          [
+            "1",
+            "林若晴",
+            "ruo@lantern.example"
+          ],
+          [
+            "2",
+            "Alex Lin",
+            "alex.n@lantern.example"
+          ],
+          [
+            "3",
+            "Inés Vidal",
+            "ines@lantern.example"
+          ],
+          [
+            "4",
+            "Mina Shah",
+            "mina@lantern.example"
+          ],
+          [
+            "5",
+            "Alex Lin",
+            "alex.r@lantern.example"
+          ],
+          [
+            "6",
+            "吳予安",
+            "yuan@lantern.example"
+          ],
+          [
+            "7",
+            "Noé Martin",
+            "noe@lantern.example"
+          ],
+          [
+            "8",
+            "Eli O'Neil",
+            "eli@lantern.example"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Untitled\nSave query\nselect * from people limit 10\nRun\nShare\nTables\nSaved\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example"
+      },
+      "saved": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+        "rows": [
+          [
+            "person_id",
+            "name",
+            "email"
+          ],
+          [
+            "1",
+            "林若晴",
+            "ruo@lantern.example"
+          ],
+          [
+            "2",
+            "Alex Lin",
+            "alex.n@lantern.example"
+          ],
+          [
+            "3",
+            "Inés Vidal",
+            "ines@lantern.example"
+          ],
+          [
+            "4",
+            "Mina Shah",
+            "mina@lantern.example"
+          ],
+          [
+            "5",
+            "Alex Lin",
+            "alex.r@lantern.example"
+          ],
+          [
+            "6",
+            "吳予安",
+            "yuan@lantern.example"
+          ],
+          [
+            "7",
+            "Noé Martin",
+            "noe@lantern.example"
+          ],
+          [
+            "8",
+            "Eli O'Neil",
+            "eli@lantern.example"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nShare\nTables\nSaved\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n"
+      },
+      "props": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+        "name": "Attendance — 木刻",
+        "note": "Morning roster, \"blue\"\n待確認"
+      },
+      "executed": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+        "rows": [
+          [
+            "person_id",
+            "name",
+            "paid_twd"
+          ],
+          [
+            "1",
+            "林若晴",
+            "900"
+          ],
+          [
+            "2",
+            "Alex Lin",
+            "900"
+          ],
+          [
+            "5",
+            "Alex Lin",
+            "900"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nShare\nTables\nSaved\n3 rows, took 2 ms\nperson_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:16.405Z"
+    },
+    {
+      "id": "SW03",
+      "start": "2026-12-14T13:18:16.405Z",
+      "images": [],
+      "actions": [
+        "Tap locator('#save-query')",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Unpaid seats",
+        "Tap locator('#query-note')",
+        "Key Control+a",
+        "Type Call back, après lunch.",
+        "Tap locator('#submit-query')",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type -- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Unpaid seats/ })",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap getByRole('button', { name: 'Cancel', exact: true })",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap getByRole('button', { name: 'Cancel', exact: true })"
+      ],
+      "b0": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid seats\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "a0": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "changed": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "b": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "name": "Unpaid seats",
+        "note": "Call back, après lunch."
+      },
+      "bDisplay": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid seats\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "a": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "name": "Attendance — 木刻",
+        "note": "Morning roster, \"blue\"\n待確認"
+      },
+      "aDisplay": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:20.202Z"
+    },
+    {
+      "id": "SW04",
+      "start": "2026-12-14T13:18:20.202Z",
+      "images": [
+        "SW04-undo.png"
+      ],
+      "actions": [
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Unpaid seats/ })",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Unpaid — review",
+        "Tap locator('#submit-query')",
+        "Tap locator('#query-menu')",
+        "Tap locator('#delete-query')",
+        "Tap getByRole('button', { name: /^Undo/i })",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap getByRole('button', { name: 'Cancel', exact: true })",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap getByRole('button', { name: 'Cancel', exact: true })",
+        "Tap locator('#files')",
+        "Tap locator('#export-workspace')",
+        "Download workshop.sqlime.json → SW04-undo.json"
+      ],
+      "before": {
+        "name": "Unpaid seats",
+        "note": "Call back, après lunch."
+      },
+      "renamed": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "removed": [
+        "Removed “Unpaid — review”",
+        "Undo"
+      ],
+      "afterRemoval": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Unpaid — review”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "afterUndo": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "b": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "name": "Unpaid — review",
+        "note": "Call back, après lunch."
+      },
+      "a": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "name": "Attendance — 木刻",
+        "note": "Morning roster, \"blue\"\n待確認"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:23.291Z"
+    },
+    {
+      "id": "SW05",
+      "start": "2026-12-14T13:18:23.291Z",
+      "images": [
+        "SW05-selection.png"
+      ],
+      "actions": [
+        "Tap locator('#save-query')",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Correct booking 105",
+        "Tap locator('#query-note')",
+        "Key Control+a",
+        "Key Backspace",
+        "Tap locator('#submit-query')",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+        "Tap locator('#editor')",
+        "Key Control+End",
+        "Shift+ArrowLeft × 49",
+        "Key Control+Enter",
+        "Tap locator('#show-tables')",
+        "Tap getByRole('button', { name: /^workshops$/i })",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap getByRole('button', { name: 'Cancel', exact: true })"
+      ],
+      "selected": "SELECT COUNT(*) AS workshop_count FROM workshops;",
+      "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+      "execution": {
+        "sql": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+        "rows": [
+          [
+            "workshop_count"
+          ],
+          [
+            "5"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Correct booking 105\nSave as\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nShare\nTables\nSaved\n1 row, took 1 ms\nworkshop_count\n5"
+      },
+      "schema": {
+        "tables": [
+          [
+            "table"
+          ],
+          [
+            "people"
+          ],
+          [
+            "workshops"
+          ],
+          [
+            "bookings"
+          ]
+        ],
+        "fields": [
+          [
+            "pk",
+            "name",
+            "type",
+            "null?"
+          ],
+          [
+            "✓",
+            "workshop_id",
+            "INTEGER",
+            "✓"
+          ],
+          [
+            "",
+            "title",
+            "TEXT",
+            ""
+          ],
+          [
+            "",
+            "starts_on",
+            "TEXT",
+            ""
+          ],
+          [
+            "",
+            "capacity",
+            "INTEGER",
+            ""
+          ],
+          [
+            "",
+            "fee_twd",
+            "INTEGER",
+            ""
+          ]
+        ]
+      },
+      "a": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "name": "Attendance — 木刻",
+        "note": "Morning roster, \"blue\"\n待確認"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:26.369Z"
+    },
+    {
+      "id": "SW06",
+      "start": "2026-12-14T13:18:26.370Z",
+      "images": [
+        "SW06-run.png"
+      ],
+      "actions": [
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Correct booking 105/ })",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#save-query')",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Verification",
+        "Tap locator('#query-note')",
+        "Key Control+a",
+        "Key Backspace",
+        "Tap locator('#submit-query')",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT booking_id,status,paid_twd,coalesce(note,'<NULL>') AS memo,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed,(SELECT sum(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+        "Tap run",
+        "Tap locator('#query-menu')",
+        "Tap locator('#delete-query')",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Correct booking 105/ })",
+        "Tap run",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })"
+      ],
+      "before": {
+        "sql": "SELECT booking_id,status,paid_twd,coalesce(note,'<NULL>') AS memo,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed,(SELECT sum(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+        "result": [
+          [
+            "booking_id",
+            "status",
+            "paid_twd",
+            "memo",
+            "people",
+            "workshops",
+            "bookings",
+            "confirmed",
+            "total"
+          ],
+          [
+            "105",
+            "waitlisted",
+            "0",
+            "<NULL>",
+            "8",
+            "5",
+            "17",
+            "11",
+            "10000"
+          ]
+        ],
+        "removed": [
+          "Removed “Verification”",
+          "Undo"
+        ]
+      },
+      "ready": {
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Correct booking 105\nSave as\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "result": {
+        "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+        "rows": [
+          [
+            "booking_id",
+            "status",
+            "paid_twd",
+            "note"
+          ],
+          [
+            "105",
+            "confirmed",
+            "900",
+            "已補款, café"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Correct booking 105\nSave as\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\n1 row, took 6 ms\nbooking_id\tstatus\tpaid_twd\tnote\n105\tconfirmed\t900\t已補款, café"
+      },
+      "final": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:31.683Z"
+    },
+    {
+      "id": "SW07",
+      "start": "2026-12-14T13:18:31.683Z",
+      "images": [
+        "SW07-reopen.png"
+      ],
+      "actions": [
+        "Close H tab",
+        "Reopen Y03/index.html",
+        "Tap locator('#query-menu')",
+        "Tap locator('#edit-query')",
+        "Tap getByRole('button', { name: 'Cancel', exact: true })",
+        "Tap locator('#save-query')",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Verification",
+        "Tap locator('#query-note')",
+        "Key Control+a",
+        "Key Backspace",
+        "Tap locator('#submit-query')",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT booking_id,status,paid_twd,coalesce(note,'<NULL>') AS memo,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed,(SELECT sum(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+        "Tap run",
+        "Tap locator('#query-menu')",
+        "Tap locator('#delete-query')",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })"
+      ],
+      "reopened": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "a": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "name": "Attendance — 木刻",
+        "note": "Morning roster, \"blue\"\n待確認"
+      },
+      "verify": {
+        "sql": "SELECT booking_id,status,paid_twd,coalesce(note,'<NULL>') AS memo,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed,(SELECT sum(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+        "result": [
+          [
+            "booking_id",
+            "status",
+            "paid_twd",
+            "memo",
+            "people",
+            "workshops",
+            "bookings",
+            "confirmed",
+            "total"
+          ],
+          [
+            "105",
+            "confirmed",
+            "900",
+            "已補款, café",
+            "8",
+            "5",
+            "17",
+            "12",
+            "10900"
+          ]
+        ],
+        "removed": [
+          "Removed “Verification”",
+          "Undo"
+        ]
+      },
+      "final": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:35.923Z"
+    },
+    {
+      "id": "SW08",
+      "start": "2026-12-14T13:18:35.923Z",
+      "images": [
+        "SW08-filter.png"
+      ],
+      "actions": [
+        "Tap locator('#switch-query')",
+        "Tap getByRole('searchbox')",
+        "Key Control+a",
+        "Type Attendance",
+        "Tap getByRole('button', { name: /^Close quer/i })",
+        "Tap locator('#files')",
+        "Tap locator('#export-workspace')",
+        "Download workshop.sqlime.json → H.json"
+      ],
+      "filter": {
+        "input": "Attendance",
+        "listed": [
+          "  - button \"Files and workspace\": Files",
+          "  - button \"Queries, current query Attendance — 木刻\": Attendance — 木刻",
+          "  - button \"Save as\"",
+          "  - button \"Edit query note\"",
+          "  - button \"More query actions\"",
+          "  - button \"Morning roster, \\\"blue\\\" 待確認\"",
+          "    - button \"run\"",
+          "    - button \"share\"",
+          "    - button \"tables\"",
+          "  - button \"Undo\"",
+          "  - button \"Dismiss\": ×",
+          "    - button \"New query\"",
+          "    - button \"Close queries\": ×",
+          "    - searchbox \"Find queries\": Attendance",
+          "    - button \"Attendance — 木刻 Morning roster, \\\"blue\\\" 待確認\":"
+        ]
+      },
+      "active": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:36.919Z"
+    },
+    {
+      "id": "SW09",
+      "start": "2026-12-14T13:18:36.919Z",
+      "images": [],
+      "actions": [
+        "Tap locator('#query-menu')",
+        "Tap getByRole('button', { name: /Download query/i })",
+        "Download Attendance — 木刻.sql → A.sql"
+      ],
+      "after": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:37.230Z"
+    },
+    {
+      "id": "SW10",
+      "start": "2026-12-14T13:18:37.231Z",
+      "images": [],
+      "actions": [
+        "Clean browser Y03/index.html",
+        "Tap locator('#files')",
+        "Tap locator('#import-workspace')",
+        "Choose H.json",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Unpaid — review/ })",
+        "Tap run",
+        "Tap locator('#save-query')",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Verification",
+        "Tap locator('#query-note')",
+        "Key Control+a",
+        "Key Backspace",
+        "Tap locator('#submit-query')",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT booking_id,status,paid_twd,coalesce(note,'<NULL>') AS memo,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed,(SELECT sum(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+        "Tap run",
+        "Tap locator('#query-menu')",
+        "Tap locator('#delete-query')",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#files')",
+        "Tap locator('#export-workspace')",
+        "Download workshop.sqlime.json → received.json"
+      ],
+      "open": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "b": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "runB": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "rows": [
+          [
+            "booking_id",
+            "person_id",
+            "workshop_id",
+            "status"
+          ],
+          [
+            "104",
+            "7",
+            "11",
+            "cancelled"
+          ],
+          [
+            "109",
+            "6",
+            "12",
+            "waitlisted"
+          ],
+          [
+            "112",
+            "1",
+            "13",
+            "cancelled"
+          ],
+          [
+            "115",
+            "3",
+            "14",
+            "cancelled"
+          ],
+          [
+            "117",
+            "4",
+            "15",
+            "cancelled"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nSaved\n5 rows, took 5 ms\nbooking_id\tperson_id\tworkshop_id\tstatus\n104\t7\t11\tcancelled\n109\t6\t12\twaitlisted\n112\t1\t13\tcancelled\n115\t3\t14\tcancelled\n117\t4\t15\tcancelled"
+      },
+      "verify": {
+        "sql": "SELECT booking_id,status,paid_twd,coalesce(note,'<NULL>') AS memo,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed,(SELECT sum(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+        "result": [
+          [
+            "booking_id",
+            "status",
+            "paid_twd",
+            "memo",
+            "people",
+            "workshops",
+            "bookings",
+            "confirmed",
+            "total"
+          ],
+          [
+            "105",
+            "confirmed",
+            "900",
+            "已補款, café",
+            "8",
+            "5",
+            "17",
+            "12",
+            "10900"
+          ]
+        ],
+        "removed": [
+          "Removed “Verification”",
+          "Undo"
+        ]
+      },
+      "a": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:43.358Z"
+    },
+    {
+      "id": "SW11",
+      "start": "2026-12-14T13:18:43.358Z",
+      "images": [
+        "SW11-focus.png"
+      ],
+      "actions": [
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Control+a",
+        "Type Notes — 回訪",
+        "Key Tab",
+        "Key Control+a",
+        "Key Backspace",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Control+a",
+        "Type SELECT note FROM bookings WHERE booking_id = 105;",
+        "Key Escape",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Enter",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Control+Enter",
+        "Key Escape",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Tab",
+        "Key Enter",
+        "Key Control+a",
+        "Type Notes — 回訪完成",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Tab",
+        "Key Escape",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Tab",
+        "Key Enter",
+        "Tap locator('#files')",
+        "Tap locator('#export-workspace')",
+        "Download workshop.sqlime.json → renamed.json"
+      ],
+      "keyboard": [
+        {
+          "control": "save-query",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            234.78125,
+            52.1875,
+            69.625,
+            42
+          ],
+          "inViewport": true,
+          "via": [
+            "files",
+            "switch-query"
+          ]
+        },
+        {
+          "control": "query-name",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            29,
+            243.625,
+            332,
+            41.984375
+          ],
+          "inViewport": true,
+          "via": []
+        },
+        {
+          "control": "query-note",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            29,
+            320.796875,
+            332,
+            86.765625
+          ],
+          "inViewport": true,
+          "via": [
+            "query-name"
+          ]
+        },
+        {
+          "control": "submit-query",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            245.828125,
+            423.5625,
+            115.171875,
+            42.390625
+          ],
+          "inViewport": true,
+          "via": [
+            "query-note",
+            "Cancel"
+          ]
+        },
+        {
+          "control": "editor",
+          "focusVisible": true,
+          "outline": "3px none rgb(23, 37, 54)",
+          "shadow": "rgb(6, 95, 184) 3px 0px 0px 0px inset",
+          "rect": [
+            0,
+            96.375,
+            390,
+            135.9375
+          ],
+          "inViewport": true,
+          "via": [
+            "save-query",
+            "note",
+            "query-menu"
+          ]
+        },
+        {
+          "control": "switch-query",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            5.59375,
+            52.1875,
+            229.1875,
+            42
+          ],
+          "inViewport": true,
+          "via": [
+            "editor",
+            "execute",
+            "save",
+            "show-tables",
+            "undo",
+            "hide-undo",
+            "result",
+            "workshop.sql",
+            "reset",
+            "db-name",
+            "files"
+          ]
+        },
+        {
+          "control": "Attendance — 木刻\nMorning roster, \"blue\" 待確認",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            22.1875,
+            227.53125,
+            345.625,
+            68.765625
+          ],
+          "inViewport": true,
+          "via": [
+            "Notes — 回訪\nS",
+            "workshop.sql",
+            "new-query",
+            "Close queries",
+            "filter"
+          ]
+        },
+        {
+          "control": "switch-query",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            5.59375,
+            52.1875,
+            229.1875,
+            42
+          ],
+          "inViewport": true,
+          "via": []
+        },
+        {
+          "control": "Notes — 回訪\nSELECT note FROM bookings WHERE booking_id = 105;",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            22.1875,
+            445.828125,
+            345.625,
+            68.765625
+          ],
+          "inViewport": true,
+          "via": [
+            "Attendance —",
+            "Unpaid — rev",
+            "Correct book"
+          ]
+        },
+        {
+          "control": "editor",
+          "focusVisible": true,
+          "outline": "3px none rgb(23, 37, 54)",
+          "shadow": "rgb(6, 95, 184) 3px 0px 0px 0px inset",
+          "rect": [
+            0,
+            96.375,
+            390,
+            128
+          ],
+          "inViewport": true,
+          "via": [
+            "switch-query",
+            "save-query",
+            "note",
+            "query-menu"
+          ]
+        },
+        {
+          "control": "query-menu",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            344.40625,
+            52.1875,
+            40,
+            42
+          ],
+          "inViewport": true,
+          "via": [
+            "editor",
+            "execute",
+            "save",
+            "show-tables",
+            "undo",
+            "hide-undo",
+            "result",
+            "workshop.sql",
+            "reset",
+            "db-name",
+            "files",
+            "switch-query",
+            "save-query",
+            "note"
+          ]
+        },
+        {
+          "control": "edit-query",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            29,
+            226.796875,
+            332,
+            45.59375
+          ],
+          "inViewport": true,
+          "via": [
+            "Close query actions"
+          ]
+        },
+        {
+          "control": "query-name",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            29,
+            243.625,
+            332,
+            41.984375
+          ],
+          "inViewport": true,
+          "via": []
+        },
+        {
+          "control": "submit-query",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            226.625,
+            423.5625,
+            134.375,
+            42.390625
+          ],
+          "inViewport": true,
+          "via": [
+            "query-name",
+            "query-note",
+            "Cancel"
+          ]
+        },
+        {
+          "control": "switch-query",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            5.59375,
+            52.1875,
+            229.1875,
+            42
+          ],
+          "inViewport": true,
+          "via": [
+            "query-menu",
+            "editor",
+            "execute",
+            "save",
+            "show-tables",
+            "undo",
+            "hide-undo",
+            "result",
+            "workshop.sql",
+            "reset",
+            "db-name",
+            "files"
+          ]
+        },
+        {
+          "control": "Attendance — 木刻\nMorning roster, \"blue\" 待確認",
+          "focusVisible": true,
+          "outline": "2px solid rgb(6, 95, 184)",
+          "shadow": "none",
+          "rect": [
+            22.1875,
+            227.53125,
+            345.625,
+            68.765625
+          ],
+          "inViewport": true,
+          "via": [
+            "Notes — 回訪完成",
+            "workshop.sql",
+            "new-query",
+            "Close queries",
+            "filter"
+          ]
+        }
+      ],
+      "focusShot": true,
+      "before": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "executed": {
+        "sql": "SELECT note FROM bookings WHERE booking_id = 105;",
+        "rows": [
+          [
+            "note"
+          ],
+          [
+            "已補款, café"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Notes — 回訪\nSave as\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\n1 row, took 0 ms\nnote\n已補款, café"
+      },
+      "rename": {
+        "name": "Notes — 回訪",
+        "note": ""
+      },
+      "afterRename": {
+        "sql": "SELECT note FROM bookings WHERE booking_id = 105;",
+        "rows": [
+          [
+            "note"
+          ],
+          [
+            "已補款, café"
+          ]
+        ],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Notes — 回訪完成\nSave as\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\n1 row, took 0 ms\nnote\n已補款, café"
+      },
+      "final": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRemoved “Verification”\nUndo\n×\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:48.242Z"
+    },
+    {
+      "id": "SW12",
+      "start": "2026-12-14T13:18:48.242Z",
+      "images": [
+        "SW12-received.png"
+      ],
+      "actions": [
+        "Clean browser Y03/index.html",
+        "Tap locator('#files')",
+        "Tap locator('#import-workspace')",
+        "Choose H.json",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Unpaid — review/ })",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Unpaid — review/ })",
+        "Tap locator('#files')",
+        "Tap locator('#export-workspace')",
+        "Download workshop.sqlime.json → descending.json",
+        "Clean browser Y03/index.html",
+        "Tap locator('#files')",
+        "Tap locator('#import-workspace')",
+        "Choose descending.json",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('region', { name: /Queries/ }).getByRole('button', { name: /^Unpaid — review/ })",
+        "Tap locator('#files')",
+        "Tap locator('#export-workspace')",
+        "Download workshop.sqlime.json → continued.json"
+      ],
+      "open": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "b0": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "changed": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "a": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "b": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "received": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "a2": {
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Attendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "b2": {
+        "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+        "rows": [],
+        "actualViewport": [
+          390,
+          640
+        ],
+        "visualViewportScale": 1,
+        "display": "Unpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nShare\nTables\nSaved\nRun SQL query to see the results"
+      },
+      "completed": true,
+      "end": "2026-12-14T13:18:56.356Z"
+    }
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "end": "2026-12-14T13:18:56.357Z"
+}

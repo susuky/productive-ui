@@ -1,0 +1,344 @@
+/* Extend Sqlime's native layout and controls. */
+:root {
+    --sqlime-background: #f7f9fc;
+    --sqlime-blue: #065fb8;
+    --sqlime-text: #172536;
+    --sqlime-dark-gray: #647284;
+    --sqlime-gray: #ced9e4;
+    --sqlime-red: #b22c37;
+    --quiet: #536379;
+    --selected: #e8f3ff;
+    --rule: #e3e9ef;
+    --primary: #0764be;
+    --subtle: #f2f6fa;
+    --success: #1b6b4d;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --sqlime-background: #13181e;
+        --sqlime-blue: #86c6ff;
+        --sqlime-gray: #405061;
+        --sqlime-text: #f1f6f9;
+        --sqlime-surface: #1c232c;
+        --sqlime-dark-gray: #9faebb;
+        --sqlime-red: #ff8888;
+        --quiet: #b6c3d1;
+        --selected: #1b3856;
+        --rule: #35414e;
+        --subtle: #232e3a;
+        --success: #88d9b1;
+    }
+}
+body {padding: 0 2.5vw; font-size: 1rem}
+[hidden] {display:none !important}
+button, input, textarea {font: inherit; color: inherit}
+button {cursor: pointer}
+button, a, label, input, textarea, [contenteditable] {touch-action: manipulation}
+button, input, textarea {border: 0; background: none}
+button, a, h1, h2 {overflow-wrap: anywhere}
+:focus-visible, .sqlime-editor:focus-visible, .db-name.ready:focus-visible {
+    outline: 2px solid var(--sqlime-blue);
+    outline-offset: -2px;
+}
+.grid {margin:auto; max-width: 84rem}
+.header, #tools, .bar, .action, .toolbar, .toolbar .button, .notice, #commands, .buttons {
+    display:flex; align-items:center; gap: .375rem;
+}
+.header {padding:.7rem 0; flex-wrap:nowrap; gap:.75rem}
+.header h1 {min-width:0; line-height:1.5}
+.header-logo {margin-right:.25rem}
+.header .slash {color:var(--sqlime-dark-gray); font-weight:400}
+.db-name {max-width:100%; color:var(--quiet); min-width:2rem; font-weight:500; cursor:text}
+.db-name.ready::after {color:var(--sqlime-blue); font-size:.875em}
+.toolbar {margin:0; flex-wrap:wrap; justify-content:end}
+.toolbar .button, .action, .menu-item {
+    margin:0;
+    min-height:2.4rem;
+    height:auto;
+    padding:.4rem .65rem;
+    border:none;
+    border-radius:6px;
+    font-size:.9rem;
+    font-weight:500;
+    line-height:1.25;
+    color:var(--sqlime-blue);
+    background:none;
+    cursor:pointer;
+    text-decoration:none;
+}
+.toolbar .button {padding-inline:.5rem}
+.action {flex-shrink:0}
+#tools, .toolbar {min-width:0}
+#tools {flex-wrap:wrap; justify-content:end}
+.toolbar .button:hover, .action:hover, .menu-item:hover, .sqlime-commandbar > button:hover {
+    background:var(--selected) !important;
+    color:var(--sqlime-blue) !important;
+}
+.action svg, .query-item svg {
+    width:1.15rem; height:1.15rem;
+    stroke:currentColor; fill:none;
+    stroke-linecap:round; stroke-linejoin:round;
+    stroke-width:1.75;
+    flex:none;
+    pointer-events:none;
+}
+#files {border:1px solid var(--sqlime-gray); background:var(--sqlime-surface); font-weight:600}
+#layout {
+    display:grid;
+    grid-template-columns:clamp(14rem,22vw,18rem) minmax(0,1fr);
+    gap:1.25rem;
+    align-items:start;
+    padding-bottom:2rem;
+}
+#side {position:sticky; top:.5rem; min-width:0; max-height:calc(100dvh - 1rem); overflow:auto}
+.bar {justify-content:space-between}
+h2 {margin:0; font-size:1.05rem; line-height:1.25; letter-spacing:-.01em}
+#library .bar {padding:.375rem 0 .375rem .625rem}
+#count {font-variant-numeric:tabular-nums; font-size:.85em; font-weight:500; color:var(--quiet); margin-left:.25rem}
+#new-query {margin-left:auto; font-weight:600}
+#search-box {padding:.125rem .25rem .7rem}
+#filter {font-size:.9rem; min-height:2.35rem; margin:0}
+#query-list {display:grid; gap:.25rem}
+.query-item {
+    width:100%;
+    text-align:left;
+    padding:.825rem .65rem;
+    border-radius:7px;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    gap:.28rem .6rem;
+    color:var(--quiet);
+}
+.query-item strong {color:var(--sqlime-text); font-size:.94rem; line-height:1.3; font-weight:600}
+.query-item svg {align-self:start; margin-top:.025rem}
+.query-item small {
+    grid-column:2;
+    font-size:.82rem;
+    line-height:1.4;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.query-item:hover {background:var(--rule)}
+.query-item[aria-current=true] {
+    background:var(--selected);
+    box-shadow:inset 3px 0 0 var(--sqlime-blue);
+}
+.query-item[aria-current=true] :is(strong,svg) {color:var(--sqlime-blue)}
+main {min-width:0}
+.editor-frame {
+    background:var(--sqlime-surface);
+    border:1px solid var(--sqlime-gray);
+    border-radius:9px;
+    overflow:hidden;
+}
+#query-bar {padding:.35rem .625rem; border-bottom:1px solid var(--rule); gap:.25rem}
+#rename, #switch-query {
+    color:var(--sqlime-text);
+    font-size:1rem;
+    font-weight:600;
+    flex-shrink:1;
+    min-width:0;
+    margin-right:auto;
+    text-align:left;
+    line-height:1.4;
+    padding-left:.35rem;
+}
+#rename svg {color:var(--quiet); width:1rem}
+#save-query {font-weight:600}
+#query-menu {padding-inline:.55rem}
+#note-preview {
+    display:block;
+    width:100%;
+    text-align:left;
+    font-size:.875rem;
+    line-height:1.5;
+    background:var(--subtle);
+    color:var(--quiet);
+    padding:.46rem 1rem;
+    white-space:pre-wrap;
+    max-height:6rem;
+    overflow:auto;
+}
+#note-preview:hover {color:var(--sqlime-blue)}
+.sqlime-editor-section {padding:0}
+.sqlime-editor {
+    border:0;
+    min-height:11.5rem;
+    max-height:55dvh;
+    overflow:auto;
+    overflow-wrap:anywhere;
+    padding:1rem;
+    line-height:1.55;
+    font-size:1.05rem;
+    font-variant-ligatures:none;
+    tab-size:2;
+}
+.sqlime-editor:focus-visible {outline:none; box-shadow: inset 3px 0 0 var(--sqlime-blue)}
+.sqlime-editor::after {display:none}
+#commands {
+    justify-content:space-between;
+    padding:.5rem .75rem;
+    border-top:1px solid var(--rule);
+    flex-wrap:wrap;
+}
+.sqlime-commandbar {position:static; align-items:center; gap:.25rem; flex-wrap:wrap}
+.sqlime-commandbar > button {
+    display:flex;
+    align-items:center; justify-content:center;
+    gap:.4rem;
+    margin:0;
+    padding:.55rem .8rem;
+    height:auto;
+    min-height:2.4rem;
+    border:none;
+    border-radius:6px;
+    font-size:.93rem;
+    font-weight:500;
+    line-height:1.2;
+    text-transform:capitalize;
+}
+.sqlime-commandbar > button:first-child, .action.primary {
+    flex-grow:0;
+    flex-direction:row-reverse;
+    background:var(--primary);
+    color:#fff;
+    font-weight:600;
+    padding-inline:1.2rem;
+}
+#execute:hover, .action.primary:hover {color:white !important; background:#004f9f !important}
+.sqlime-commandbar svg {height:.95em; width:.95em; pointer-events:none}
+#sync {font-size:.8rem; color:var(--quiet); white-space:nowrap}
+#sync:not(:empty)::before {content:"✓"; color:var(--success); margin-right:.35em}
+.sqlime-result-section {padding:0; min-width:0}
+.sqlime-status {margin:0; padding:.95rem 0 .75rem; font-size:.9rem; color:var(--quiet); overflow-wrap:anywhere}
+.sql-status--error, #import-error {color:var(--sqlime-red)}
+.sqlime-result {overflow:auto; border-radius:7px}
+.sqlime-result table {
+    width:auto;
+    min-width:min(100%, 27rem);
+    border:0;
+    border-spacing:0;
+    border-collapse:separate;
+    font-size:.94rem;
+    line-height:1.4;
+}
+.sqlime-result table :is(td,th) {
+    border-bottom:1px solid var(--rule);
+    padding:.48rem .9rem;
+    vertical-align:top;
+    text-align:left;
+    white-space:nowrap;
+}
+.sqlime-result table th {color:var(--quiet); background:var(--rule); font-size:max(.75rem, .92em)}
+.sqlime-result tbody tr:hover {background:var(--selected)}
+.sqlime-link {min-height:1.65rem; font-family:inherit}
+.sqlime-result a, .sqlime-status a {color:var(--sqlime-blue)}
+.notice {justify-content:space-between; flex-wrap:wrap; background:var(--selected); border-radius:7px; margin-top:.625rem; font-size:.9rem; padding:.25rem .5rem .25rem .875rem}
+.notice span {flex:1; overflow-wrap:anywhere}
+.notice .action {font-weight:600}
+#write-error {color:var(--sqlime-red)}
+dialog {
+    width:min(24rem, calc(100vw - 1.25rem));
+    margin:auto;
+    padding:.65rem 1.125rem 1.125rem;
+    max-height:calc(100dvh - 1.5rem);
+    max-width:100%;
+    border:1px solid var(--sqlime-gray);
+    border-radius:12px;
+    background:var(--sqlime-surface);
+    color:var(--sqlime-text);
+    box-shadow:0 10px 60px rgb(12 35 57 / .14);
+}
+dialog::backdrop {background:rgb(12 26 43 / .34)}
+dialog .bar {margin-bottom:.45rem}
+.close {font-size:1.45rem; padding:0; width:2.5rem; min-height:2.5rem; justify-content:center; color:var(--quiet)}
+.menu-item {display:flex; align-items:center; gap:.5rem; justify-content:space-between; text-align:left; width:100%; min-height:2.85rem; font-size:1rem}
+.menu-item code {color:var(--quiet); font-size:.875rem}
+#delete-query {color:var(--sqlime-red)}
+#query-form {width:min(28rem, calc(100vw - 1.25rem))}
+form label {display:block; font-size:.9rem; font-weight:600; margin-top:.825rem; margin-bottom:.375rem}
+input:not([type=checkbox]), textarea {
+    font-size:1rem;
+    line-height:1.4;
+    background:var(--sqlime-surface);
+    display:block;
+    width:100%;
+    padding:.55rem .625rem;
+    border:1px solid var(--sqlime-dark-gray);
+    border-radius:5px;
+    min-width:0;
+}
+textarea {resize:vertical; min-height:4rem}
+input::placeholder {color:var(--quiet)}
+.check {display:flex; align-items:center; gap:.5rem; margin:.5rem 0 0; min-height:2.35rem; font-weight:400; overflow-wrap:anywhere}
+.check input {margin:0; width:1.15rem; height:1.15rem; flex:none}
+.buttons {justify-content:flex-end; margin-top:1rem; flex-wrap:wrap}
+.buttons .action {min-height:2.65rem}
+.compact {display:none}
+@media (max-width:52rem) {
+    body {padding:0}
+    #layout {display:block}
+    .wide, #side, .header h1 span {display:none}
+    .compact {display:flex}
+    .header {padding:.25rem .65rem; flex-wrap:wrap; gap:.25rem}
+    .header h1 {display:flex; align-items:center; flex:1; font-size:.95rem}
+    .db-name {font-weight:600; color:var(--sqlime-text); line-height:1.25; padding:.5rem .18rem}
+    .header-logo {flex:none; margin-right:.15rem}
+    #files {border:none; background:transparent; font-weight:600; padding:.5rem .2rem; gap:.2rem}
+    #tools {margin-left:auto}
+    .toolbar {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.25rem; margin:0 0 .4rem; padding-bottom:.6rem; border-bottom:1px solid var(--rule)}
+    .toolbar .button {min-height:2.75rem; font-size:.96rem; text-transform:capitalize; justify-content:center; background:var(--subtle)}
+    .button-help::after {content:"About"}
+    #library .bar {padding:0; gap:.15rem; flex-wrap:wrap}
+    #query-picker {padding:.7rem}
+    #new-query {padding-inline:.4rem; gap:.12rem}
+    .action {min-height:2.625rem}
+    .editor-frame {border-radius:0; border-inline:0}
+    #query-bar {padding:.075rem .35rem; flex-wrap:wrap; gap:0; background:var(--subtle)}
+    #switch-query {flex:1; gap:.32rem; min-width:6rem}
+    #switch-query svg {color:var(--sqlime-blue)}
+    #mobile-title {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+    #save-query {padding-inline:.5rem}
+    #note, #query-menu {justify-content:center; width:2.5rem; padding:0}
+    #note-preview {padding:.375rem .875rem; max-height:3.5rem}
+    .sqlime-editor {min-height:clamp(5rem,20dvh,10rem); max-height:40dvh; padding:.625rem .8rem; font-size:1rem; line-height:1.45}
+    #commands {padding:.25rem .5rem; gap:.25rem}
+    .sqlime-commandbar {gap:.1rem; flex:1}
+    .sqlime-commandbar > button {font-size:.9rem; min-height:2.6rem; gap:.28rem; padding:.45rem .58rem}
+    .sqlime-commandbar > button:first-child {padding-inline:1rem}
+    #sync {font-size:.76rem}
+    .notice {margin:.5rem .5rem 0}
+    .sqlime-result-section {padding-inline:.75rem}
+    .sqlime-status {font-size:.84rem; padding:.6rem 0}
+    .sqlime-result table {font-size:.83rem; min-width:100%}
+    .sqlime-result table :is(td,th) {padding:.425rem .45rem}
+    .sqlime-result table .sqlime-link {min-height:2.32rem}
+}
+@media (max-width: 23rem) {
+    #query-bar {padding-inline:.2rem}
+    #query-bar .action {font-size:.875rem}
+    #query-bar #switch-query {padding-inline:.3rem; gap:.2rem}
+    #switch-query svg {width:1rem}
+    .sqlime-commandbar > button {padding-inline:.4rem; font-size:.875rem}
+    .sqlime-commandbar > button:first-child {padding-inline:.8rem}
+    .sqlime-result-section {padding-inline:.55rem}
+    .sqlime-result table {font-size:.8rem}
+    .sqlime-result table :is(td,th) {padding-inline:.38rem}
+}
+
+@media (max-width:52rem) {
+    .header h1 {min-width:min(10rem, 100%)}
+    .header .db-name {overflow-wrap:anywhere; min-width:0}
+    #tools {flex:none}
+    #commands {container-type:inline-size}
+    #query-bar, .header, #library {container-type:inline-size}
+    #query-bar {row-gap:.15rem}
+}
+@container (max-width:17rem) {
+    #switch-query {min-width:100%; justify-content:flex-start}
+    #mobile-title {white-space:normal; overflow-wrap:anywhere}
+    #new-query span {display:none}
+    #commands .sqlime-commandbar {flex-basis:100%}
+}
