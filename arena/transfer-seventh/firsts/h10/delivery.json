@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-12-14T02:57:29Z",
+  "endedAt": "2026-12-14T03:11:38Z",
+  "observedWorkingSeconds": 849,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Passed local HTTP at nested /accounts/studio/march/ using Playwright Chromium, en-US and scale 1. Blocked remote requests. No outbound attempts or console/page errors in final runs.",
+    "Desktop CSS 1440x900. Tab, arrows, Enter and keyboard text. Both Ari Lee invoices distinguished by ID and project. One receipt split across invoices and one invoice paid by multiple receipts. Preview, search, status filters, filtered-out selection and amount retained while working.",
+    "Passed rejection without any stored change for missing selections, empty amount, zero, negative, incomplete decimal, excessive precision, exponential notation, receipt and invoice overdraw, and an additional cent against settled balances.",
+    "Passed local reload and undo, removal of an older entry and undo after reload. Two filtered lists each showing one result still exported all four current allocations as integer cents in CSV. Workspace JSON matched original fields and complete history. Rejected inconsistent import and cancelled replacement without loss.",
+    "Fresh browser context opened exported JSON, undid latest allocation and continued with 1 cent and 33875 cents. All six receipts and five invoices additionally exercised via seven allocations totaling 134875 cents, with 5000 cents available and zero owed. Removed earliest entry, reloaded, restored, and reversed all seven allocations successfully.",
+    "Phone CSS 390x640 and 320x480, isMobile and hasTouch, device scale 1. Taps and touch swipes, inserted text into tapped fields, filtered selection, overdraw rejection, Max, reload, undo, multi-receipt allocation, JSON and CSV download, desktop JSON replacement, undo, continue, remove and restore all passed. Receipt list swipes moved 21 and 166 CSS pixels respectively.",
+    "Visual self-review and final screenshot lint at all three sizes passed with no overflow or lint flags. Filter terms last for the page session. Matching work and undo history persist across reloads. No extra reviewer per work order. Local test servers and browsers closed."
+  ],
+  "interventions": [],
+  "failures": [
+    "Chromium was outside PATH. Two initial guide screenshot launches failed due to Chromium sandbox availability and a long temporary socket path. Used installed Chromium with a workspace-local relative temporary directory. Initial visual lint flagged heavy balance typography. Adjusted the weight and reran successfully.",
+    "First desktop test identified 6px overflow within allocation rows. Removed negative button margin. Evidence in output/desktop-check/report.json.",
+    "Initial phone test incorrectly expected the search query to survive a reload. Re-entered the query after reload and verified persistence while navigating and matching in the same session. Evidence in output/all-check/report.json. Replaced narrow-screen success overlay with inline status and reran both sizes."
+  ],
+  "unfinished": [],
+  "timingNote": "One screenshot command briefly returned queued with no separately measurable queue interval. No elapsed time deducted.",
+  "evidence": [
+    "output/design.md",
+    "output/check.cjs",
+    "output/final/report.json",
+    "output/final-visual/report.json",
+    "output/full-ledger/report.json",
+    "output/final/workspace.json",
+    "output/final/allocations.csv"
+  ]
+}

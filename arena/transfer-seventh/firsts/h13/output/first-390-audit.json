@@ -1,0 +1,524 @@
+{
+ "opts": {
+  "root": "body",
+  "targetPx": 24,
+  "minTextPx": 12
+ },
+ "audit": {
+  "viewport": {
+   "width": 390,
+   "height": 640
+  },
+  "observed": {
+   "textNodes": 51,
+   "controls": 17
+  },
+  "targets": {
+   "minTextPx": 12,
+   "targetPx": 24
+  },
+  "findings": [
+   {
+    "rule": "control-name",
+    "selector": "#files"
+   }
+  ],
+  "manual": []
+ },
+ "violations": [
+  {
+   "id": "button-name",
+   "impact": "critical",
+   "tags": [
+    "cat.name-role-value",
+    "wcag2a",
+    "wcag412",
+    "section508",
+    "section508.22.a",
+    "TTv5",
+    "TT6.a",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "ACT",
+    "RGAAv4",
+    "RGAA-11.9.1"
+   ],
+   "description": "Ensure buttons have discernible text",
+   "help": "Buttons must have discernible text",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "button-has-visible-text",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Element does not have inner text that is visible to screen readers"
+      },
+      {
+       "id": "aria-label",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "aria-label attribute does not exist or is empty"
+      },
+      {
+       "id": "aria-labelledby",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+      },
+      {
+       "id": "non-empty-title",
+       "data": {
+        "messageKey": "noAttr"
+       },
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Element has no title attribute"
+      },
+      {
+       "id": "implicit-label",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Element does not have an implicit (wrapped) <label>"
+      },
+      {
+       "id": "explicit-label",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Element does not have an explicit <label>"
+      },
+      {
+       "id": "presentational-role",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "critical",
+     "html": "<button id=\"files\" aria-haspopup=\"dialog\"><svg><use href=\"#open\"></use></svg><span>Files</span><svg><use href=\"#down\"></use></svg></button>",
+     "target": [
+      "#files"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+    }
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "tags": [
+    "cat.semantics",
+    "wcag21a",
+    "wcag253",
+    "EN-301-549",
+    "EN-9.2.5.3",
+    "RGAAv4",
+    "RGAA-6.1.5"
+   ],
+   "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button id=\"history\" aria-label=\"Allocations (1)\" title=\"View allocations · $123.45\"><svg><use href=\"#list\"></use></svg><span>Allocations</span><b id=\"count\">1</b></button>",
+     "target": [
+      "#history"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button class=\"row\" type=\"button\" data-id=\"INV-2401\" title=\"Keep the original PO: NM-72.\" data-state=\"open\" aria-pressed=\"false\" aria-label=\"North Mill, INV-2401, Spring signs. $450.00 owed of $450.00. Unallocated.\">",
+     "target": [
+      "button[data-id=\"INV-2401\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button class=\"row\" type=\"button\" data-id=\"INV-2402\" title=\"Print run, ”blue” edition.\" data-state=\"open\" aria-pressed=\"false\" aria-label=\"Ari Lee, INV-2402, Print edition. $175.00 owed of $175.00. Unallocated.\">",
+     "target": [
+      "button[data-id=\"INV-2402\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button class=\"row\" type=\"button\" data-id=\"INV-2403\" title=\"Two sessions\nContact: Zoë\" data-state=\"partial\" aria-pressed=\"true\" aria-label=\"Ari Lee, INV-2403, Workshop. $136.55 owed of $260.00. Partial.\">",
+     "target": [
+      "button[data-id=\"INV-2403\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button class=\"row\" type=\"button\" data-id=\"INV-2404\" title=\"Use façade lettering reference.\" data-state=\"open\" aria-pressed=\"false\" aria-label=\"Côte Studio, INV-2404, Window lettering. $338.75 owed of $338.75. Unallocated.\">",
+     "target": [
+      "button[data-id=\"INV-2404\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+     "any": [
+      {
+       "id": "label-content-name-mismatch",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Text inside the element is not included in the accessible name"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<button class=\"row\" type=\"button\" data-id=\"INV-2405\" title=\"Final 25 copies.\" data-state=\"open\" aria-pressed=\"false\" aria-label=\"Atlas Co, INV-2405, Catalog. $125.00 owed of $125.00. Unallocated.\">",
+     "target": [
+      "button[data-id=\"INV-2405\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    }
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.8pt (13px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<strong>INV-2401</strong>",
+     "target": [
+      "button[data-id=\"INV-2401\"] > .id > strong"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.8pt (13px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<strong>INV-2402</strong>",
+     "target": [
+      "button[data-id=\"INV-2402\"] > .id > strong"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.8pt (13px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<strong>INV-2403</strong>",
+     "target": [
+      "button[data-id=\"INV-2403\"] > .id > strong"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.8pt (13px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<strong>INV-2404</strong>",
+     "target": [
+      "button[data-id=\"INV-2404\"] > .id > strong"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.8pt (13px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<strong>INV-2405</strong>",
+     "target": [
+      "button[data-id=\"INV-2405\"] > .id > strong"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "12.0pt (16px)",
+        "fontWeight": "normal",
+        "messageKey": "elmPartiallyObscured",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<section id=\"invoicePane\" aria-labelledby=\"invoiceTitle\">",
+         "target": [
+          "#invoicePane"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it's partially obscured by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<strong>Atlas Co</strong>",
+     "target": [
+      "button[data-id=\"INV-2405\"] > .who > strong"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.8pt (13px)",
+        "fontWeight": "normal",
+        "messageKey": "elmPartiallyObscured",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<section id=\"invoicePane\" aria-labelledby=\"invoiceTitle\">",
+         "target": [
+          "#invoicePane"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it's partially obscured by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<small>Catalog</small>",
+     "target": [
+      "button[data-id=\"INV-2405\"] > .who > small"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "12.0pt (16px)",
+        "fontWeight": "normal",
+        "messageKey": "elmPartiallyObscured",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<section id=\"invoicePane\" aria-labelledby=\"invoiceTitle\">",
+         "target": [
+          "#invoicePane"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it's partially obscured by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<strong>$125.00</strong>",
+     "target": [
+      "button[data-id=\"INV-2405\"] > .value > strong"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "elmPartiallyObscured",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<section id=\"invoicePane\" aria-labelledby=\"invoiceTitle\">",
+         "target": [
+          "#invoicePane"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it's partially obscured by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<small>Owed</small>",
+     "target": [
+      "button[data-id=\"INV-2405\"] > .value > small"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+    }
+   ]
+  }
+ ]
+}

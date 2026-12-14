@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-12-14T01:54:21.493595Z",
+  "endedAt": "2026-12-14T02:08:53.843597Z",
+  "observedWorkingSeconds": 872.350002,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "actualTokens": null,
+  "costUSD": null,
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "observedQueueSeconds": 0,
+  "queueObservation": "No explicit runner queue interval observed. All elapsed time including tool round trips counted as work.",
+  "checks": [
+    {
+      "outcome": "pass",
+      "check": "Static assets under a nested loopback HTTP path, with off-origin page requests blocked. No external requests, browser exceptions or console errors in test suites. Test browser and local servers closed.",
+      "evidence": "output/browser.cjs"
+    },
+    {
+      "outcome": "pass",
+      "check": "Actual CSS viewports and scroll widths were 1440x900 / 1440, 390x640 / 390, 320x480 / 320 at DPR 1 en-US. Mobile contexts had isMobile and hasTouch enabled. Desktop keyboard Tab and Enter selected a pair and focused amount.",
+      "evidence": "output/final.log"
+    },
+    {
+      "outcome": "pass",
+      "check": "The initial editable workspace matched the complete supplied ledger. Distinct Ari Lee IDs and projects, accent-insensitive search, filtered selection and draft preservation, open / partial / full status, split and shared allocations, and receipt and invoice limits passed.",
+      "evidence": "output/check.cjs"
+    },
+    {
+      "outcome": "pass",
+      "check": "Missing pair plus twelve invalid inputs rejected with the complete saved workspace unchanged. An additional cent beyond the already reduced receipt balance and a cent beyond the remaining invoice were rejected.",
+      "evidence": "output/final.log"
+    },
+    {
+      "outcome": "pass",
+      "check": "Local reload + undo, removal + reload + undo, exact unfiltered CSV and complete JSON while filters hid matches, invalid import and cancellation preserving data. Clean browser contexts at both mobile sizes opened the desktop export, undid, continued matching and exported again.",
+      "evidence": "output/final.log"
+    },
+    {
+      "outcome": "pass",
+      "check": "Six touch allocations on 320x480 fully paid all invoices (134875 cents), with 5000 cents remaining. The submit button bottom was y=469 for all six. Reload and six undos restored the initial ledger. Cent-sized repeated allocations, removal in the middle, JSON handoff and undo restored original order.",
+      "evidence": "output/complete.log"
+    },
+    {
+      "outcome": "pass",
+      "check": "Final visual captures at all three sizes for initial, receipt-only, review, and partial states. Reviewed the compact phone layout, status, amount and remaining balances.",
+      "evidence": "output/final-*.png"
+    }
+  ],
+  "initialIssues": [
+    "First 320x480 capture showed a 526px tall review, with the submit button extending below the viewport from y=463 to y=511. Dialog paragraph margins and mobile spacing were reduced. The final submit button ended at y=469.",
+    "The first phone confirmation obscured a record, and the mobile list repeated counts on a separate line. Confirmation moved to the title area, balances went into the two list switches, and selected-record controls were updated to reflect the active list.",
+    "The initial capture files were reused during visual iteration. Original observed issues are described here. Output screenshots prefixed final- represent the delivered build."
+  ]
+}

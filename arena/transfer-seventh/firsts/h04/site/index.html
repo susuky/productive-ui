@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#133e3a">
+<title>March studio receipts · Tandem</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="mark.svg" width="32" height="32" alt=""><span>Tandem</span></div>
+    <div id="save" role="status"></div>
+    <div class="files desktop">
+      <button data-file="open" data-icon="folder">Open JSON</button>
+      <button data-file="json" data-icon="download">Download JSON</button>
+      <button data-file="csv" data-icon="table">Export CSV</button>
+    </div>
+    <input type="file" accept="application/json,.json" id="chooser" hidden aria-label="Open workspace JSON">
+  </div>
+</header>
+<main class="wrap">
+  <div class="head">
+    <div class="identity">
+      <h1 id="title">March studio receipts</h1>
+      <span id="code">STUDIO-0327</span>
+    </div>
+    <div class="actions">
+      <button id="undo" data-icon="undo" aria-label="Undo" disabled><span class="desktop">Undo</span></button>
+      <button id="redo" data-icon="redo" aria-label="Redo" hidden></button>
+      <button id="history" data-icon="history" title="View allocations"><span class="history-label">Allocations</span> <span id="count">0</span></button>
+      <button class="mobile" id="files" data-icon="folder" aria-label="Files and exports" title="Files and exports"></button>
+    </div>
+  </div>
+  <div id="problem" role="alert" hidden></div>
+  <div class="board">
+    <div class="switch mobile">
+      <button id="showReceipts" data-icon="receipt" aria-controls="receipts" aria-pressed="true">Receipts</button>
+      <button id="showInvoices" data-icon="invoice" aria-controls="invoices" aria-pressed="false">Invoices</button>
+    </div>
+    <div class="panes">
+      <svg id="bridge" aria-hidden="true"><path id="connection"/></svg>
+      <section id="receipts" aria-label="Bank receipts"></section>
+      <section id="invoices" aria-label="Invoices"></section>
+    </div>
+    <form id="match" novalidate aria-label="Allocate receipt to invoice">
+      <div class="pair">
+        <button id="from" type="button"></button>
+        <span id="arrow" aria-hidden="true"></span>
+        <button id="to" type="button"></button>
+      </div>
+      <div class="money">
+        <div class="input-wrap">
+          <label for="amount"><span class="desktop">Amount </span>USD</label>
+          <span class="currency" aria-hidden="true">$</span>
+          <input aria-label="Amount in USD" id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" enterkeyhint="done">
+          <button type="button" id="max" disabled>Max</button>
+        </div>
+        <button id="allocate" type="submit">Allocate</button>
+      </div>
+      <div id="error" role="alert" hidden></div>
+    </form>
+  </div>
+  <div class="foot">
+    <span id="message" role="status"></span>
+    <span id="stats"></span>
+  </div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialog-head">
+    <h2 id="dialogTitle"></h2>
+    <button data-icon="close" title="Close" aria-label="Close" id="close"></button>
+  </div>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

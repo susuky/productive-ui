@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-14T02:42:03Z",
+  "endedAt": "2026-12-14T02:56:49Z",
+  "observedWorkingSeconds": 885,
+  "observedQueueSeconds": 1,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before changes, ran the supplied product, opened input/session.json, played and paused, sought R02 at 4.2s, added, deleted, undid, edited R03 and downloaded the session. See output/original.log and original-save.json.",
+    "Final Chromium runs used one local HTTP origin under /field/ with nonlocal requests blocked, en-US, DPR 1. Actual CSS width/height and scroll width 1440x900/1440, 390x640/390 and 320x480/320. Mobile contexts used isMobile and hasTouch.",
+    "Passed Tab and keyboard activation including original field-notes:v1 edit recovery and undo, full playback, seek, filtering, precision edit, invalid input rejection, draft retention on Escape/selection/filter/reload, keyboard shift/trim and undo, bounded preview 9.201–10.502s, add/delete/undo, filtered JSON and CSV. Clean import of actual downloaded session, undo, further edit, reload and undo passed.",
+    "Passed desktop mouse and both phone touchStart/touchMove/touchEnd tests on R03. Move kept 1300ms, both handles changed only the target endpoint, a crossing was rejected, consecutive undo, overlap, reload, precise note/time commit and bounded preview passed. Tested whole-region clamping at both recording edges.",
+    "320 touch filtered export included R03 10952–12252ms and four other regions. Actual JSON opened in clean 390 context with R03 selected. Undo returned the complete original session. Preview to 20000ms passed. Both CSV downloads matched every JSON record with a strict CSV reader, including Unicode, newlines, commas and quotes. Full results in output/final.log.",
+    "Reviewed desktop and phone screenshots. Final guide lint passed at all three sizes. See output/lint-final.log, output/lint/, output/phone-filtered.png and output/overlap-320.png. Independent review excluded by work order. All test servers and browsers closed."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "failures": [
+    "First screenshot lint browser exited during launch. Retained output/lint-first.log. Relaunched with shorter temporary profile path and passed.",
+    "First mobile runs missed one Undo click immediately after a drag on both sizes. See output/test1.log and debug.log. Scoped touchstart prevention to the drag controls and verified all three clicks on both phones in output/debug2.log and final.log."
+  ],
+  "queueNote": "Counted only one full second from the explicitly queued observation job issued at 02:52:15.743 UTC with runner date 02:52:17 UTC. No transport, test runtime or browser startup deducted.",
+  "decisions": [
+    "Selection, search and drafts are local UI state. The downloaded JSON preserves the existing complete editable session and history. Upon import the latest edited region is selected when present.",
+    "Touch checks used Chromium touch input with mobile viewports. Preview was measured against the media element clock."
+  ]
+}

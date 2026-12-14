@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>March studio receipts · Matchbook</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8m-8 4h8m-8 4h4"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 3v18l4-2 4 2 4-2 4 2V3ZM8 8h8m-8 5h5"/></symbol>
+<symbol id="i-invoice" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm9 0v5h5M9 12h6m-6 4h4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v13l-5-5m5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header>
+<div class="frame bar">
+<div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path fill="#bbec99" d="M2 7h19v20l-4-3-4 3-4-3-4 3-3-3Z"/><path fill="#fff" stroke="#153a32" stroke-width="2" d="M12 3h21v28l-5-3-5 3-5-3-6 3Z"/><path stroke="#153a32" stroke-width="2.5" d="M17 11h11M17 17h7"/></svg><strong>Matchbook</strong></div>
+<h1>March studio receipts</h1>
+<span id="saved" role="status">Local workspace</span>
+<div class="tools">
+<button id="undo" aria-label="Undo last action" disabled><svg><use href="#i-undo"/></svg><span>Undo</span></button>
+<button id="redo" aria-label="Redo last action" disabled><svg><use href="#i-undo"/></svg></button>
+<button id="log" aria-label="Allocations" aria-haspopup="dialog"><svg><use href="#i-log"/></svg><span>Allocations</span> <b id="count">0</b></button>
+<button id="files" aria-haspopup="dialog"><svg><use href="#i-folder"/></svg>Files</button>
+</div></div>
+</header>
+<main class="frame">
+<div id="tabs" aria-label="Choose a list" role="group">
+<button id="tab-receipt" aria-controls="receipts"></button>
+<button id="tab-invoice" aria-controls="invoices"></button>
+</div>
+<div id="sheets"><svg id="bridge" aria-hidden="true"></svg></div>
+<form id="ticket" novalidate>
+<div id="from" class="endpoint"></div>
+<div id="to" class="endpoint"></div>
+<div class="posting">
+<div class="heading"><label for="amount">Amount (USD)</label><button id="max" type="button" disabled>Use max</button></div>
+<div class="fields"><div class="dollars"><span>$</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="notice" required></div>
+<button class="primary" id="allocate">Allocate <svg><use href="#i-arrow"/></svg></button></div>
+<p id="notice" role="status"></p>
+</div>
+</form>
+</main>
+<dialog id="fileBox" aria-labelledby="fileTitle">
+<div class="dialogHead"><h2 id="fileTitle">Workspace files</h2><button class="close" aria-label="Close files"><svg><use href="#i-close"/></svg></button></div>
+<div id="fileActions">
+<button id="open"><svg><use href="#i-folder"/></svg>Open workspace (JSON)</button>
+<input type="file" id="reader" accept=".json,application/json" hidden>
+<button id="download"><svg><use href="#i-down"/></svg>Download workspace (JSON)</button>
+<button id="csv"><svg><use href="#i-down"/></svg>Export allocations (CSV)</button>
+</div>
+<div id="confirm" hidden><p id="summary"></p><div class="actions"><button id="cancelOpen">Cancel</button><button class="primary" id="replace">Open workspace</button></div></div>
+<p role="status" id="fileNotice"></p>
+</dialog>
+<dialog id="records" aria-labelledby="logTitle">
+<div class="dialogHead"><h2 id="logTitle">Allocations</h2><button class="close" aria-label="Close allocations"><svg><use href="#i-close"/></svg></button></div>
+<div id="entries"></div><p role="status" id="logNotice"></p>
+</dialog>
+<dialog id="editBox" aria-labelledby="editTitle">
+<div class="dialogHead"><h2 id="editTitle">Edit allocation</h2><button class="close" aria-label="Cancel edit"><svg><use href="#i-close"/></svg></button></div>
+<form id="editForm" novalidate><p id="editInfo"></p>
+<label for="editAmount">Amount (USD)</label>
+<div class="dollars"><span>$</span><input id="editAmount" type="text" inputmode="decimal" aria-describedby="editError" required></div>
+<p role="alert" id="editError"></p>
+<div class="actions"><button type="button" id="remove">Remove</button><button class="primary">Save change</button></div>
+</form>
+</dialog>
+</body>
+</html>

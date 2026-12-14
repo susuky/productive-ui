@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="x-ua-compatible" content="IE=edge" />
+	<title>miniPaint - image editor</title>
+	<meta name="description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta name="keywords" content="photo, image, picture, transparent, layers, free, edit, html5, canvas, javascript, online, photoshop, gimp, effects, sharpen, blur, magic eraser tool, clone tool, rotate, resize, photoshop online, online tools, tilt shift, sprites, keypoints" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0" />
+	<link rel="icon" sizes="192x192" href="images/favicon.png">
+	<!-- <link rel="manifest" href="dist/manifest.json"> -->
+	<!-- Google -->
+	<meta itemprop="name" content="miniPaint" />
+	<meta itemprop="description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta itemprop="image" content="https://viliusle.github.io/miniPaint/images/preview.jpg?v=2" />
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="miniPaint" />
+	<meta name="twitter:description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta name="twitter:image" content="https://viliusle.github.io/miniPaint/images/preview.jpg?v=2" />
+	<meta name="twitter:image:alt" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<!-- Facebook, Pinterest -->
+	<meta property="og:title" content="miniPaint" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://viliusle.github.io/miniPaint/" />
+	<meta property="og:image" content="https://viliusle.github.io/miniPaint/images/preview.jpg?v=2" />
+	<meta property="og:description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta property="og:site_name" content="miniPaint" />
+	
+	<script src="dist/bundle.js"></script>
+	<link rel="stylesheet" href="proof.css">
+	<script defer src="proof.js"></script>
+</head>
+<body>
+	<div class="wrapper">
+
+		<div class="middle_area" id="middle_area">
+
+			<canvas class="ruler_left" id="ruler_left"></canvas>
+			<canvas class="ruler_top" id="ruler_top"></canvas>
+
+			<div class="main_wrapper" id="main_wrapper">
+				<div class="canvas_wrapper" id="canvas_wrapper">
+					<div id="mouse"></div>
+					<div class="transparent-grid" id="canvas_minipaint_background"></div>
+					<canvas id="canvas_minipaint">
+						<div class="trn error">
+							Your browser does not support canvas or JavaScript is not enabled.
+						</div>
+					</canvas>
+				</div>
+				<canvas class="canvas_minipaint_overlay" id="canvas_minipaint_overlay"></canvas>
+			</div>
+		</div>
+
+		<header class="editor-bar">
+			<nav aria-label="Main Menu" class="main_menu" id="main_menu"></nav>
+			<button id="more-menus" class="pf-btn" aria-label="More menus" aria-expanded="false" aria-controls="main_menu" data-icon="more"></button>
+			<div class="editor-actions">
+				<button class="pf-btn" id="open-art" title="Open image or project (O)" aria-label="Open file" data-icon="folder"><span>Open</span></button>
+				<input id="open-local" type="file" multiple accept="image/*,.json" hidden>
+				<button class="pf-btn" id="pin-art" data-icon="pin" title="Pin the visible artwork as Before">
+					<canvas width="32" height="24" hidden></canvas><span>Pin before</span>
+				</button>
+				<button class="pf-btn" id="compare-art" data-icon="split" aria-haspopup="dialog">Compare</button>
+			</div>
+		</header>
+		
+		<div class="submenu">
+			<a class="logo" href="#">miniPaint</a>
+			<button class="pf-btn" id="left_mobile_menu_button" aria-label="Drawing tools" aria-controls="tools_container" aria-expanded="false" data-icon="tools"></button>
+			<div class="block attributes" id="action_attributes"></div>
+			<button class="pf-btn" id="undo_button" aria-label="Undo" title="Undo (Ctrl+Z)" data-icon="undo"></button>
+			<button class="pf-btn" id="redo_button" aria-label="Redo" title="Redo (Ctrl+Y)" data-icon="redo"></button>
+			<button class="pf-btn" id="mobile_menu_button" aria-label="Layers and colors" aria-controls="layers_base" aria-expanded="false" data-icon="layers"></button>
+		</div>
+		
+		<div class="sidebar_left" id="tools_container"></div>
+
+
+		<div class="sidebar_right">
+			<div class="preview block">
+				<h2 class="trn toggle" data-target="toggle_preview">Preview</h2>
+				<div id="toggle_preview"></div>
+			</div>
+			
+			<div class="colors block">
+				<h2 class="trn toggle" data-target="toggle_colors">Colors</h2>
+				<div class="content" id="toggle_colors"></div>
+			</div>
+			
+			<div class="block" id="info_base">
+				<h2 class="trn toggle toggle-full" data-target="toggle_info">Information</h2>
+				<div class="content" id="toggle_info"></div>
+			</div>
+			
+			<div class="details block" id="details_base">
+				<h2 class="trn toggle toggle-full" data-target="toggle_details">Layer details</h2>
+				<div class="content details-content" id="toggle_details"></div>
+			</div>
+			
+			<div class="layers block">
+				<h2 class="trn">Layers</h2>
+				<div class="content" id="layers_base"></div>
+			</div>
+		</div>
+	</div>
+	<div class="hidden" id="tmp"></div>
+	<div id="popups"></div>
+	<dialog id="proof" aria-label="Compare artwork">
+		<header class="proof-bar">
+			<button class="pf-btn" id="back-to-edit" title="Return to editing (Esc)" data-icon="back" autofocus>Edit</button>
+			<div class="proof-modes" role="group" aria-label="View">
+				<button class="pf-btn" data-mode="before" aria-pressed="false">Before</button>
+				<button class="pf-btn" data-mode="split" data-icon="split" aria-pressed="true">Split</button>
+				<button class="pf-btn" data-mode="after" aria-pressed="false">After</button>
+			</div>
+			<button class="pf-btn pf-primary" id="export-proof" data-icon="download">Export split PNG</button>
+		</header>
+		<div class="proof-stage">
+			<div class="proof-frame">
+				<div class="proof-legend" aria-hidden="true">
+					<span><i data-icon="pin"></i>Before</span>
+					<span>After</span>
+				</div>
+				<div id="proof-art">
+					<canvas id="proof-before" aria-label="Pinned before"></canvas>
+					<canvas id="proof-after" aria-label="Current artwork"></canvas>
+					<div id="divider" tabindex="0" role="slider" aria-label="Split position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+						<span data-icon="grip"></span>
+					</div>
+				</div>
+				<div class="proof-metrics">
+					<span id="art-size"></span>
+					<output id="split-value" for="divider"></output>
+				</div>
+			</div>
+		</div>
+		<footer class="proof-footer">
+			<button class="pf-btn" id="replace-pin" data-icon="pin">Replace before</button>
+			<button class="pf-btn" id="save-project" data-icon="save">
+				<span>Save project <small>JSON · Layers, before &amp; split</small></span>
+			</button>
+		</footer>
+		<div class="pf-notice" role="status" hidden></div>
+	</dialog>
+	<dialog id="pin-confirm" aria-labelledby="pin-title">
+		<h2 id="pin-title">Replace before?</h2>
+		<p id="pin-explanation"></p>
+		<div>
+			<button class="pf-btn" id="cancel-pin" autofocus>Cancel</button>
+			<button class="pf-btn pf-primary" id="confirm-pin">Replace before</button>
+		</div>
+	</dialog>
+	<div class="pf-notice" id="pin-notice" role="status" hidden></div>
+</body>
+</html>

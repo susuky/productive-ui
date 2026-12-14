@@ -1,0 +1,148 @@
+viewport [ 1440, 900, 1440, 0, 'en-US' ]
+Original local edit loaded, then undone via keyboard
+viewport [ 1440, 900, 1440, 0, 'en-US' ]
+Open, play, pause, seek to R02 [ 4.2, true ]
+Filter, selection, note & time draft through Escape, switching rows, reopening and reload
+Empty, negative, equal, crossed, out of bounds, fractional edits rejected
+Exact times and notes saved. Keyboard move/end/start and Ctrl+Z x3 passed
+Preview [ 9.201, false ] to [ 10.502, true ]
+Full playback resumed beyond preview boundary. Add, delete, undo delete, undo add passed
+One visible row. Downloaded complete JSON, CSV
+viewport [ 1440, 900, 1440, 0, 'en-US' ]
+Clean browser imported actual download. Undo, new edit, reload and undo passed
+PASS keyboard
+viewport [ 1440, 900, 1440, 0, 'en-US' ]
+1440 move 10175 11475
+1440 start / end after trim 9200 12450
+1440 crossing rejected, undo x3, overlap, reload, undo passed
+PASS 1440
+viewport [ 390, 640, 390, 1, 'en-US' ]
+390 move 10284 11584
+390 start / end after trim 9200 12668
+FAIL 390 AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
++   history: [
++     {
++       after: {
++         endMs: 11584,
++         id: 'R03',
++         label: 'Bell',
++         note: 'Second bell — east gate.',
++         startMs: 10284,
++         tags: [
++           'east'
++         ]
++       },
++       before: {
++         endMs: 10500,
++         id: 'R03',
++         label: 'Bell',
++         note: 'Second bell — east gate.',
++         startMs: 9200,
++         tags: [
++           'east'
++         ]
++       },
++       id: 'R03',
++       type: 'edit'
++     }
++   ],
+-   history: [],
+    recording: {
+      channels: 1,
+      description: 'Original synthetic tones for repeatable editing; no recorded people.',
+      durationMs: 20000,
+      file: 'recording.wav',
+...
+      {
++       endMs: 11584,
+-       endMs: 10500,
+        id: 'R03',
+        label: 'Bell',
+        note: 'Second bell — east gate.',
++       startMs: 10284,
+-       startMs: 9200,
+        tags: [
+          'east'
+        ]
+      },
+      {
+
+    at interactions (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h08/output/test.cjs:137:66)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h08/output/test.cjs:159:9
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h08/output/runner.cjs:22:3) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+viewport [ 320, 480, 320, 1, 'en-US' ]
+320 move 10514 11814
+320 start / end after trim 9200 13128
+FAIL 320 AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
++   history: [
++     {
++       after: {
++         endMs: 11814,
++         id: 'R03',
++         label: 'Bell',
++         note: 'Second bell — east gate.',
++         startMs: 10514,
++         tags: [
++           'east'
++         ]
++       },
++       before: {
++         endMs: 10500,
++         id: 'R03',
++         label: 'Bell',
++         note: 'Second bell — east gate.',
++         startMs: 9200,
++         tags: [
++           'east'
++         ]
++       },
++       id: 'R03',
++       type: 'edit'
++     }
++   ],
+-   history: [],
+    recording: {
+      channels: 1,
+      description: 'Original synthetic tones for repeatable editing; no recorded people.',
+      durationMs: 20000,
+      file: 'recording.wav',
+...
+      {
++       endMs: 11814,
+-       endMs: 10500,
+        id: 'R03',
+        label: 'Bell',
+        note: 'Second bell — east gate.',
++       startMs: 10514,
+-       startMs: 9200,
+        tags: [
+          'east'
+        ]
+      },
+      {
+
+    at interactions (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h08/output/test.cjs:137:66)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h08/output/test.cjs:159:9
+    at async module.exports (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h08/output/runner.cjs:22:3) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
