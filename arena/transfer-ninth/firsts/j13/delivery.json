@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-14T17:38:27Z",
+  "endedAt": "2026-12-14T17:52:58Z",
+  "observedWorkingSeconds": 871,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Node 24.15 and Playwright 1.65.2 ran headless Chromium 159 with GPU disabled, en-US, scale 1, service workers blocked and an origin-limited HTTP server under /studio/. Observed CSS viewports 1440x900, 390x640 and 320x480. Browser contexts and local HTTP server closed after each test script.",
+    "Inspected output/finished-1440.png, finished-390.png and finished-320.png. No document horizontal overflow or clipped controls on load. Long job names ellipsize in the toolbar and wrap on paper.",
+    "All three viewports passed output/release.log. Breakwater has 224 ends, 28 cm width, 265 cm per end and an I07 shortage of 3.20 m. Dusk has 108 ends, 21.6 cm, 210 cm per end and an I09 shortage of 3.60 m.",
+    "Mouse and phone taps selected preview stripes, switched repeats, edited yarn and counts, moved, copied and deleted stripes, adjusted all settings, checked all cones, rolled back changes and redid them. Tested desktop Tab, Enter, Escape, Ctrl+Z and Ctrl+Shift+Z.",
+    "Downloaded original and edited JSON, compared parsed contents with expected cards, reloaded and resumed, switched plans, rejected invalid imports, imported the download as an independent editable plan and verified the source remained intact. Also created, renamed, duplicated and deleted plans.",
+    "Inspected A4 PDF text for the sample and a longer eight-stripe job. Both printed on one sheet. The longer job kept adjacent I07 stripes separate, aggregated by lot, and produced the expected 288 cm length with fractional allowances. See output/release-sheet.pdf and output/verify-sheet.pdf.",
+    "Final input and touch tests passed in output/verify.log, including invalid schema, malformed JSON, zero repeat, non-integer counts, negative ends, empty stripes, final yarn picker choice, exact second adjacent stripe selection and invalid typed decimal rollback."
+  ],
+  "failures": [
+    "The first 390px import test sampled the error before async file reading finished. The captured failure image contains the message. The test now waits for it before checking text.",
+    "Typing 1.5 into an integer field originally committed the leading 1. Fixed whole-edit rollback and retested on all three viewports. A long winding sheet orphaned its shortage summary on page two. Adjusted print spacing and reprinted.",
+    "The 390px scrolled preview target intersected the sticky header after switching modes. The switch now reveals the whole preview. Retested the same target using elementFromPoint and a real tap. Original failures and run logs are in output/."
+  ],
+  "interventions": [],
+  "notes": "The product uses a woven preview, a desktop three-column editor and mobile tabs. Selection updates the preview directly. Dialogs have a short entrance with reduced-motion support. Drafts and up to 100 undo entries per plan persist in this browser. JSON transfers an editable plan. Original records and license plus the locally packaged font license ship in site/. Self-reviewed only as required for independent work. No separately measurable queue interval was deducted."
+}

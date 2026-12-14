@@ -1,0 +1,623 @@
+/* ==========================================================================
+   Top bar — floating, content-fit, terminal aesthetic with box-drawing
+   ========================================================================== */
+
+.topBarWrapper {
+  position: fixed;
+  top: var(--space-xl);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding: 0 var(--space-xl);
+  box-sizing: border-box;
+}
+
+.topBar {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg);
+  border: var(--border);
+  user-select: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+/* --- Primary row --- */
+
+.topRow {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-md);
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+/* --- Secondary row (contextual: file list, help, export, freeform chars) --- */
+
+.secondRow {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg);
+  border: var(--border);
+  border-top: none;
+  margin-top: -1px;
+  padding: var(--space-md);
+  white-space: normal;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+/* --- Branding --- */
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.brand:hover {
+  opacity: 0.7;
+}
+
+/* --- Plain text menu triggers --- */
+
+.menuBarBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-md);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  outline: none;
+}
+
+.menuBarBtn:hover {
+  color: var(--color-text);
+}
+
+.menuBarBtnActive {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+/* --- Separator: box-drawing vertical │ --- */
+
+.sep {
+  color: var(--color-border);
+  padding: 0 var(--space-sm);
+  line-height: 1;
+  font-size: var(--font-size);
+}
+
+/* --- Tool tabs --- */
+
+.toolTab {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-sm);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  line-height: 1;
+  outline: none;
+}
+
+.toolTab:hover {
+  color: var(--color-text);
+}
+
+.toolTabActive {
+  font-weight: bold;
+}
+
+/* --- Bracket-wrapped action buttons --- */
+
+.actionBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: 0 var(--space-xs);
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  outline: none;
+}
+
+.actionBtn:hover {
+  opacity: 0.7;
+}
+
+/* --- Shared drawing banner --- */
+
+.sharedBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+/* --- File list (in second row) --- */
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.fileRowActive {
+  font-weight: bold;
+}
+
+.fileRowName {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  outline: none;
+  white-space: pre;
+}
+
+.fileRowName:hover {
+  color: var(--color-accent);
+}
+
+.fileRowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+}
+
+.fileRowAction {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0 var(--space-xs);
+  outline: none;
+}
+
+.fileRowAction:hover {
+  color: var(--color-text);
+}
+
+/* --- Inline rename input --- */
+
+.fileRowRenameInput {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.fileRowRenameInput::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* --- Inline confirm (delete confirmation) --- */
+
+.fileRowConfirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+  color: var(--color-danger);
+  font-size: var(--font-size);
+}
+
+/* --- Draw panel (in second row) --- */
+
+.drawPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.drawHint {
+  color: var(--color-text-muted);
+}
+
+.drawExpandBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  outline: none;
+}
+
+.drawExpandBtn:hover {
+  color: var(--color-text);
+}
+
+/* --- Character picker (in second row) --- */
+
+.charPicker {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.charBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.charBtn:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-light);
+}
+
+.charBtnActive {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* --- Help content (inline in second row, table layout) --- */
+
+.helpContent {
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.helpGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--space-md);
+}
+
+.helpGrid > span {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.helpGrid > span:nth-child(odd) {
+  white-space: nowrap;
+}
+
+.helpSection {
+  color: var(--color-text-muted);
+  font-weight: bold;
+}
+
+.helpDivider {
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-xs) 0;
+}
+
+.helpExplainer {
+  color: var(--color-text-muted);
+}
+
+.helpLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.helpLink:hover {
+  opacity: 0.7;
+}
+
+/* --- View panel (in second row) --- */
+
+.viewPanel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+
+.viewLabel {
+  color: var(--color-text-muted);
+}
+
+.viewValue {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+/* --- Mobile: responsive top bar --- */
+
+@media (max-width: 768px) {
+  .topBarWrapper {
+    top: var(--space-sm);
+    padding: 0 var(--space-sm);
+  }
+
+}
+
+/* Keep the toolbar operable with enlarged type, even on short screens. */
+.topBarWrapper {
+  --color-text-muted: var(--ink-muted);
+  --color-cyan: var(--ink-cyan);
+  --color-purple: var(--ink-purple);
+  --color-success: var(--ink-green);
+  --color-warning: var(--ink-yellow);
+  --color-orange: var(--ink-orange);
+  --color-danger: var(--ink-red);
+  max-height: calc(100dvh - 2 * var(--space-xl));
+  overflow: auto;
+}
+.topBar, .secondRow {
+  flex: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  color: var(--color-text);
+}
+.groupBreak { display: none; }
+
+.topBarWrapper :is(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: -2px;
+}
+.topRow > :is(a, button) { min-height: 32px; box-sizing: border-box; }
+.topRow > .menuBarBtnActive { box-shadow: inset 0 -2px var(--ink-blue); color: var(--ink-blue); }
+.topRow > .menuBarBtn:hover, .topRow > .toolTab:hover { background: var(--color-bg-hover); }
+
+@media (max-width: 800px) {
+  .topBarWrapper { top: 4px; max-height: calc(100dvh - 8px); padding: 0 4px; }
+  .topBar { width: 100%; }
+  .topRow { padding: 0 4px; justify-content: space-evenly; }
+  .topRow > .sep { display: none; }
+  .topRow > :is(a, button) { padding: 4px 3px; min-height: 36px; }
+}
+@media (max-width: 580px) {
+  .topBarWrapper { --font-size: 14px; }
+  .topRow > :is(a, button) { flex: 1 0 auto; text-align: center; padding: 4px 2px; }
+  .groupBreak { display: block; flex-basis: 100%; }
+}
+
+/* Export options and the two renderings of one configured drawing. */
+.exportPanel {
+  --control-height: 36px;
+  font-size: 14px;
+  color: var(--color-text);
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.exportPanel button {
+  color: inherit;
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  min-height: var(--control-height);
+  padding: 0 4px;
+  line-height: 1.3;
+}
+.exportPanel button:disabled { cursor: default; opacity: .55; }
+.exportPanel button:not(:disabled):hover { background: var(--color-bg-hover); }
+.exportRow, .exportOptions, .exportActions, .svgFooter, .svgZoom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.exportRow, .exportActions, .exportOptions { justify-content: space-between; }
+.exportRow { padding-bottom: 6px; gap: 0 8px; }
+.exportOptions { gap: 0 12px; }
+.exportActions { gap: 0 6px; }
+.exportSelect { position: relative; }
+.exportPanel .customSelectTrigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  text-align: left;
+}
+.exportSelectLabel { font-weight: 400; color: var(--color-text-muted); font-size: 13px; }
+.customSelectPanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 32px);
+  max-height: min(44dvh, 344px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-bg);
+  border: var(--border);
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgb(32 49 74 / 18%);
+}
+.exportSelect:last-child .customSelectPanel { left: auto; right: 0; }
+.exportPanel .customSelectOption {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding: 4px 12px 4px 6px;
+  text-align: left;
+}
+.customSelectOption > span { width: 1ch; }
+.exportPanel .customSelectOption[aria-pressed="true"] {
+  background: var(--color-bg-raised);
+  color: var(--ink-blue);
+  font-weight: bold;
+}
+.exportPanel .previewChoice { color: var(--color-text-muted); }
+.exportPanel .previewChoice[aria-pressed="true"], .svgZoom button[aria-pressed="true"] {
+  color: var(--ink-blue);
+  font-weight: bold;
+  box-shadow: inset 0 -2px var(--ink-blue);
+}
+.exportPanel .copyText { color: var(--ink-green); min-width: 11ch; }
+
+
+.svgStage, .exportPreview, .emptyDrawing {
+  box-sizing: border-box;
+  border: var(--border);
+  overflow: auto;
+  overscroll-behavior: contain;
+  height: clamp(188px, 46dvh, 520px);
+  background: var(--preview-bed);
+  padding: 14px;
+}
+.svgStage:not([hidden]) { display: flex; }
+.svgStage > svg {
+  display: block;
+  background: white;
+  flex: none;
+  margin: auto;
+  box-shadow: 0 1px 4px rgb(35 49 72 / 16%);
+  user-select: text;
+  cursor: text;
+}
+.svgStage[data-scale="fit"] > svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+.exportPreview, .emptyDrawing { background: var(--color-bg-raised); }
+.exportPreviewText {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  white-space: pre;
+  line-height: 1.32;
+  margin: 0;
+}
+.emptyDrawing {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--color-text-muted);
+  height: clamp(124px, 30dvh, 240px);
+}
+.svgFooter { gap: 6px 16px; padding-top: 8px; }
+.svgName {
+  flex: 0 1 auto;
+  white-space: nowrap;
+  max-width: 38%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.svgSize { color: var(--color-text-muted); font-size: 13px; white-space: nowrap; }
+.svgZoom { margin-left: auto; gap: 4px; }
+.svgZoom > button { min-width: 44px; padding-inline: 6px; }
+.exportPanel .download {
+  padding: 4px 13px;
+  color: var(--ink-paper);
+  background: var(--ink-blue);
+  font-weight: bold;
+  white-space: nowrap;
+}
+.exportPanel .download:not(:disabled):hover { background: var(--ink-cyan); }
+.exportPanel .download:focus-visible { outline-color: var(--ink-paper); outline-offset: -4px; }
+.svgFooter > :not(.svgZoom) + .download { margin-left: auto; }
+
+@container (max-width: 710px) {
+  .exportRow { gap: 0; }
+  .exportOptions, .exportActions { width: 100%; }
+  .exportOptions { border-bottom: 1px solid var(--color-border); }
+  .exportActions { gap: 0; }
+  .exportPanel .customSelectTrigger { flex-wrap: wrap; }
+  .svgName { display: none; }
+  .svgZoom { margin-left: 0; }
+  .svgFooter { justify-content: space-between; gap: 4px; }
+}
+@container (max-width: 450px) {
+  .exportOptions { gap: 0; }
+  .exportSelect { flex: 1; }
+  .exportPanel .customSelectTrigger {
+    flex-direction: column;
+    gap: 1px;
+    align-items: flex-start;
+    padding-block: 4px;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .exportSelectLabel { font-size: 12px; }
+  .exportActions button { padding-inline: 0; font-size: clamp(13px, 4.25cqi, 15px); }
+  .svgSize { display: none; }
+  .svgStage, .exportPreview { height: clamp(150px, calc(100dvh - 245px), 500px); padding: 8px; }
+  .exportPanel .download { padding-inline: 10px; }
+  .svgFooter { padding-top: 6px; }
+}
+@media (pointer: coarse) {
+  .exportPanel { --control-height: 40px; }
+}
+
+.topRow > .brand { min-width: 24px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 340px) {
+  .topBarWrapper { --font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .topBarWrapper:has(.exportPanel) {
+    top: 0;
+    max-height: 100dvh;
+    height: 100dvh;
+    padding: 0;
+    pointer-events: auto;
+    background: var(--color-bg);
+  }
+  .topBarWrapper:has(.exportPanel) :is(.topBar, .secondRow) { border: 0; }
+  .topBarWrapper:has(.exportPanel) .secondRow { border-top: var(--border); }
+  .topBarWrapper:has(.exportPanel) .menuBarBtnActive::after { content: " ×"; }
+  .svgStage, .exportPreview { height: clamp(140px, calc(100dvh - 230px), 610px); }
+}
+.svgStage { container-type: size; }
+.svgStage[data-scale="fit"] > svg {
+  width: min(100cqw, calc(100cqh * var(--ratio)), var(--double));
+}

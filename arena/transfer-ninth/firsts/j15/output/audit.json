@@ -1,0 +1,2284 @@
+{
+  "1440-normal": {
+    "r": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 45,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "a"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.76,
+          "required": 4.5,
+          "foreground": "rgb(156, 105, 146)",
+          "text": "f"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "box"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(5)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(9)",
+          "kind": "text",
+          "ratio": 3.28,
+          "required": 4.5,
+          "foreground": "rgb(106, 142, 63)",
+          "text": "[ undo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(10)",
+          "kind": "text",
+          "ratio": 3.55,
+          "required": 4.5,
+          "foreground": "rgb(191, 97, 106)",
+          "text": "[ redo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(6)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(7)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        }
+      ],
+      "manual": []
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#2e8b8b",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.51,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m R\" data-testid=\"tool-boxes\" style=\"color: var(--color-cyan);\">box</button>",
+            "target": [
+              ".R"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#6a8e3f",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.28,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Undo\" style=\"color: var(--color-success);\">[undo]</button>",
+            "target": [
+              "button[title=\"Undo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#bf616a",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.54,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Redo\" style=\"color: var(--color-danger);\">[redo]</button>",
+            "target": [
+              "button[title=\"Redo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "320-normal": {
+    "r": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 37,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "target-size",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "width": 22.44,
+          "height": 36,
+          "targetPx": 24
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "a"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.76,
+          "required": 4.5,
+          "foreground": "rgb(156, 105, 146)",
+          "text": "f"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "box"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(9)",
+          "kind": "text",
+          "ratio": 3.28,
+          "required": 4.5,
+          "foreground": "rgb(106, 142, 63)",
+          "text": "[ undo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(10)",
+          "kind": "text",
+          "ratio": 3.55,
+          "required": 4.5,
+          "foreground": "rgb(191, 97, 106)",
+          "text": "[ redo ]"
+        }
+      ],
+      "manual": []
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#2e8b8b",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.51,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m R\" data-testid=\"tool-boxes\" style=\"color: var(--color-cyan);\">box</button>",
+            "target": [
+              ".R"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#6a8e3f",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.28,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Undo\" style=\"color: var(--color-success);\">[undo]</button>",
+            "target": [
+              "button[title=\"Undo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#bf616a",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.54,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Redo\" style=\"color: var(--color-danger);\">[redo]</button>",
+            "target": [
+              "button[title=\"Redo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "390-normal": {
+    "r": {
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 37,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 4.41,
+          "required": 4.5,
+          "foreground": "rgb(180, 142, 173)",
+          "text": "f"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "files"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "select"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "draw"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "arrow"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(6)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "line"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(7)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "text"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(10)",
+          "kind": "text",
+          "ratio": 3.05,
+          "required": 4.5,
+          "foreground": "rgb(191, 97, 106)",
+          "text": "[ redo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(11)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "view"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(12)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "help"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "character set:"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "wrap:"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "text"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "[preview]"
+        }
+      ],
+      "manual": []
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"f\" aria-expanded=\"false\" data-testid=\"file-button\">files</button>",
+            "target": [
+              "button[data-testid=\"file-button\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-select---move\">select</button>",
+            "target": [
+              "button[data-testid=\"tool-select---move\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-freeform\">draw</button>",
+            "target": [
+              "button[data-testid=\"tool-freeform\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-arrow\">arrow</button>",
+            "target": [
+              "button[data-testid=\"tool-arrow\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-line\">line</button>",
+            "target": [
+              "button[data-testid=\"tool-line\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-text\">text</button>",
+            "target": [
+              "button[data-testid=\"tool-text\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#bf616a",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.05,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.05 (foreground color: #bf616a, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Redo\" style=\"color: var(--color-danger);\">[redo]</button>",
+            "target": [
+              "button[title=\"Redo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.05 (foreground color: #bf616a, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"f\" aria-expanded=\"false\" data-testid=\"view-button\">view</button>",
+            "target": [
+              "button[data-testid=\"view-button\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"f\" aria-expanded=\"false\" data-testid=\"help-button\">help</button>",
+            "target": [
+              "button[data-testid=\"help-button\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"s\" style=\"width: 390px;\">",
+                    "target": [
+                      ".s"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"D\">character set:</span>",
+            "target": [
+              "button[aria-label=\"character set: extended\"] > .D"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"s\" style=\"width: 390px;\">",
+                    "target": [
+                      ".s"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"D\">wrap:</span>",
+            "target": [
+              "button[aria-label=\"wrap: none\"] > .D"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"s\" style=\"width: 390px;\">",
+                    "target": [
+                      ".s"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"F\" aria-pressed=\"false\" aria-label=\"text preview\">text <span>[preview]</span></button>",
+            "target": [
+              "button[aria-label=\"text preview\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"s\" style=\"width: 390px;\">",
+                    "target": [
+                      ".s"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span>[preview]</span>",
+            "target": [
+              "button[aria-label=\"text preview\"] > span"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "1440-open": {
+    "r": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 57,
+        "controls": 33
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "a"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.76,
+          "required": 4.5,
+          "foreground": "rgb(156, 105, 146)",
+          "text": "f"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "box"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(5)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(9)",
+          "kind": "text",
+          "ratio": 3.28,
+          "required": 4.5,
+          "foreground": "rgb(106, 142, 63)",
+          "text": "[ undo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(10)",
+          "kind": "text",
+          "ratio": 3.55,
+          "required": 4.5,
+          "foreground": "rgb(191, 97, 106)",
+          "text": "[ redo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(6)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(7)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 4.5,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        }
+      ],
+      "manual": []
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#2e8b8b",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.51,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m R\" data-testid=\"tool-boxes\" style=\"color: var(--color-cyan);\">box</button>",
+            "target": [
+              ".R"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#6a8e3f",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.28,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Undo\" style=\"color: var(--color-success);\">[undo]</button>",
+            "target": [
+              "button[title=\"Undo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#bf616a",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.54,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Redo\" style=\"color: var(--color-danger);\">[redo]</button>",
+            "target": [
+              "button[title=\"Redo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "1440-large-0": {
+    "r": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 45,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(5)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(6)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(7)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        }
+      ],
+      "manual": []
+    }
+  },
+  "390-open": {
+    "r": {
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 49,
+        "controls": 33
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 4.41,
+          "required": 4.5,
+          "foreground": "rgb(180, 142, 173)",
+          "text": "f"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "files"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(3)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "select"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(4)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "draw"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(5)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "arrow"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(6)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "line"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(7)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "text"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(10)",
+          "kind": "text",
+          "ratio": 3.05,
+          "required": 4.5,
+          "foreground": "rgb(191, 97, 106)",
+          "text": "[ redo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(11)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "view"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(12)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "help"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "character set:"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 2.42,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "wrap:"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "text"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "#export-panel > div:nth-of-type(1) > div:nth-of-type(2) > button:nth-of-type(2) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.5,
+          "required": 4.5,
+          "foreground": "rgb(123, 136, 161)",
+          "text": "[preview]"
+        }
+      ],
+      "manual": []
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"f\" aria-expanded=\"false\" data-testid=\"file-button\">files</button>",
+            "target": [
+              "button[data-testid=\"file-button\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-select---move\">select</button>",
+            "target": [
+              "button[data-testid=\"tool-select---move\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-freeform\">draw</button>",
+            "target": [
+              "button[data-testid=\"tool-freeform\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-arrow\">arrow</button>",
+            "target": [
+              "button[data-testid=\"tool-arrow\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-line\">line</button>",
+            "target": [
+              "button[data-testid=\"tool-line\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m\" data-testid=\"tool-text\">text</button>",
+            "target": [
+              "button[data-testid=\"tool-text\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#bf616a",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.05,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.05 (foreground color: #bf616a, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Redo\" style=\"color: var(--color-danger);\">[redo]</button>",
+            "target": [
+              "button[title=\"Redo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.05 (foreground color: #bf616a, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"f\" aria-expanded=\"false\" data-testid=\"view-button\">view</button>",
+            "target": [
+              "button[data-testid=\"view-button\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"f\" aria-expanded=\"false\" data-testid=\"help-button\">help</button>",
+            "target": [
+              "button[data-testid=\"help-button\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"s\" style=\"width: 390px;\">",
+                    "target": [
+                      ".s"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"D\">character set:</span>",
+            "target": [
+              "button[aria-label=\"character set: extended\"] > .D"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#434c5e",
+                  "contrastRatio": 2.41,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<button class=\"y\" aria-expanded=\"true\" aria-label=\"wrap: none\"><span class=\"D\">wrap:</span><span style=\"color: var(--ink-purple);\">none <span aria-hidden=\"true\">▴</span></span></button>",
+                    "target": [
+                      "button[aria-label=\"wrap: none\"]"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.41 (foreground color: #7b88a1, background color: #434c5e, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"D\">wrap:</span>",
+            "target": [
+              "button[aria-label=\"wrap: none\"] > .D"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.41 (foreground color: #7b88a1, background color: #434c5e, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7b88a1",
+                  "bgColor": "#2e3440",
+                  "contrastRatio": 3.49,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"s\" style=\"width: 390px;\">",
+                    "target": [
+                      ".s"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"F\" aria-pressed=\"false\" aria-label=\"text preview\">text <span>[preview]</span></button>",
+            "target": [
+              "button[aria-label=\"text preview\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.49 (foreground color: #7b88a1, background color: #2e3440, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "320-open": {
+    "r": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 49,
+        "controls": 33
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "target-size",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "width": 22.44,
+          "height": 36,
+          "targetPx": 24
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "a"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.76,
+          "required": 4.5,
+          "foreground": "rgb(156, 105, 146)",
+          "text": "f"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 3.52,
+          "required": 4.5,
+          "foreground": "rgb(46, 139, 139)",
+          "text": "box"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(9)",
+          "kind": "text",
+          "ratio": 3.28,
+          "required": 4.5,
+          "foreground": "rgb(106, 142, 63)",
+          "text": "[ undo ]"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(10)",
+          "kind": "text",
+          "ratio": 3.55,
+          "required": 4.5,
+          "foreground": "rgb(191, 97, 106)",
+          "text": "[ redo ]"
+        }
+      ],
+      "manual": []
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#2e8b8b",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.51,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"m R\" data-testid=\"tool-boxes\" style=\"color: var(--color-cyan);\">box</button>",
+            "target": [
+              ".R"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.51 (foreground color: #2e8b8b, background color: #eceff4, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#6a8e3f",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.28,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Undo\" style=\"color: var(--color-success);\">[undo]</button>",
+            "target": [
+              "button[title=\"Undo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.28 (foreground color: #6a8e3f, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#bf616a",
+                  "bgColor": "#eceff4",
+                  "contrastRatio": 3.54,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<div class=\"p\">",
+                    "target": [
+                      ".p"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button class=\"X\" title=\"Redo\" style=\"color: var(--color-danger);\">[redo]</button>",
+            "target": [
+              "button[title=\"Redo\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.54 (foreground color: #bf616a, background color: #eceff4, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  "1440-large-1": {
+    "r": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "observed": {
+        "textNodes": 45,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(4)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(5)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(6)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        },
+        {
+          "rule": "text-contrast",
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(7)",
+          "kind": "text",
+          "ratio": 1.73,
+          "required": 3,
+          "foreground": "rgb(176, 184, 200)",
+          "text": "│"
+        }
+      ],
+      "manual": []
+    }
+  },
+  "320-large-0": {
+    "r": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 37,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    }
+  },
+  "390-large-0": {
+    "r": {
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 37,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    }
+  },
+  "390-large-1": {
+    "r": {
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "observed": {
+        "textNodes": 37,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    }
+  },
+  "320-large-1": {
+    "r": {
+      "viewport": {
+        "width": 320,
+        "height": 480
+      },
+      "observed": {
+        "textNodes": 37,
+        "controls": 21
+      },
+      "targets": {
+        "minTextPx": 12,
+        "targetPx": 24
+      },
+      "findings": [],
+      "manual": []
+    }
+  }
+}

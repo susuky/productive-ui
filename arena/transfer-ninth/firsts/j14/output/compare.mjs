@@ -1,0 +1,48 @@
+import {run,download,json} from './env.mjs';
+import assert from 'node:assert/strict';
+await run(async open=>{
+  for(const version of ['standard','compact']){
+    const p=await open(320);
+    await p.waitForSelector('#review:enabled');
+    if (version==='compact') await p.addStyleTag({content:'.report {border:0}.report button span, .feedback {display:none} .report button {width:44px}.decision {display:flex;align-items:center;gap:4px}.options {flex:1;gap:4px}.advance {display:none}'});
+    await p.tap('#review');
+    await p.tap('#approve');
+    await p.waitForTimeout(200);
+    await p.screenshot({path:'output/'+version+'-after.png'});
+    assert.equal(await p.innerText('#key'),'guide.intro');
+    await p.tap('#skip');
+    assert.equal(await p.innerText('#key'),'tour.progress');
+    await p.tap('#editorUndo');
+    assert.equal(await p.innerText('#key'),'guide.hello');
+    await p.tap('#approve');
+    await p.tap('#editorUndo');
+    assert.equal(await p.innerText('#key'),'guide.hello');
+    await p.fill('#target','{guest}，您好！');
+    await p.tap('#approve');
+    assert.equal(await p.innerText('#key'),'tour.progress');
+    console.log(version,'continuation and correction passed');
+  }
+  const p=await open();
+  const input=await json('input/inputs/catalogs/fr.json');
+  input.extra='delivery-state';
+  input.entries[3].externalKey=712;
+  input.entries[3].source='Stop {index} / {total}, label {index}';
+  await p.setInputFiles('#file',{name:'custom.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(input))});
+  await p.getByText('Maison du phare').waitFor();
+  await p.keyboard.press('r');
+  await p.keyboard.press('Control+Enter');
+  assert.match(await p.innerText('#problem'),/Missing \{index\}/);
+  await p.keyboard.press('Control+s');
+  assert.equal(await p.innerText('#key'),'tour.next');
+  await p.keyboard.press('Alt+ArrowUp');
+  await p.fill('#target','{total} : {index} et {index}');
+  await p.keyboard.press('Control+Enter');
+  assert.equal(await p.innerText('#key'),'tour.next');
+  await p.keyboard.press('Escape');
+  await p.selectOption('#filter','empty');
+  await p.fill('#search','lante');
+  const copy=(await download(p,'#copy','extended')).data;
+  Object.assign(input.entries[3],{target:'{total} : {index} et {index}',status:'approved'});
+  assert.deepEqual(copy,input);
+  console.log('Repeated source tokens, reordered matching translation, extra fields and full export while filtered passed');
+});
