@@ -221,3 +221,8 @@ cd .artifacts/svg-v11-replay
 第 32 版公開封存包已在新目錄完成原始鍵盤與下載流程重播，21 個狀態與真正 SVG 讀回正確，見 [公開重播](publication-replay-v32/README.md)。
 
 第 32 版已於固定版本 d250e02 正式發布；[正式站原生存檔與全新瀏覽器續編驗證](../../../transfer-seventh/publication/live-d250/README.md)通過，部署與完整 CI 均有實際回傳紀錄。
+
+
+## 歷史重播副本
+
+已完成的 v1–v3 重播所用網站副本，連結至[原先提交的完整目錄](https://github.com/susuky/productive-ui/tree/5536a6fd8bae68aa84289a88b7880d7b9601e043/arena/transfer-fifth/follow-up/f03-focus)；[副本目錄](historical-replay-copies.json)列出路徑及版本。目前保留全部版本封存包、重播程式、輸入、原生輸出與原始失敗。依上列 `prepare-replay.py` 指令可在新目錄重建選定版本。
