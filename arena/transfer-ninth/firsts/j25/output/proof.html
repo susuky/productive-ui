@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample</title>
+<style>
+body{margin:0;background:#faf8f3;color:#243830;font:14px Arial}header{display:flex;justify-content:space-between;font:bold 21px Georgia;padding:12px;border-bottom:1px solid #cfc9bf}section{margin:12px}article{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #dedbd4}b{font-size:18px}small{display:block;font-size:12px;color:#555}i{display:inline-block;width:46px;vertical-align:middle;height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #0002}aside{display:flex;justify-content:space-between;text-align:center}main{height:87px;display:flex;box-shadow:0 4px 8px #0002;margin-block:12px;position:relative}main:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to right,#fff3 0 0.5px,#0001 0.5px 1.5px,transparent 1.5px 3px),repeating-linear-gradient(transparent 0px 1px,#fff2 1px 2px)}em{font-style:normal;padding:7px 0;color:#9d3d25}strong{background:#24473b;padding:8px 10px;color:white;border-radius:6px}
+</style>
+<header>Breakwater ▾ <span>↶　↷　⋯</span></header>
+<section><aside><div><b>224</b><small>Ends</small></div><div><b>28 cm</b><small>Width</small></div><div><b>265 cm</b><small>Per end</small></div></aside>
+<main></main><aside id="bands">1 　　　　 2 　　　 3 　　　 4</aside></section><article><strong>Stripes</strong> Setup <em>Stock · 1 short</em></article>
+<script>
+let B=location.search; const s=[14,12,4,10,4,12],y=['C01','I07','T11','I07','R03','C01'],co=['#F4E9D5','#253B61','#BB5138','#253B61','#829458','#F4E9D5'];
+for(let i=0;i<(B?1:4);i++) s.forEach((v,k)=>document.querySelector('main').insertAdjacentHTML('beforeend','<div style="flex:'+v+';background:'+co[k]+'"></div>'));
+if(B){document.querySelector('#bands').innerHTML='One repeat · 56 ends <span>× 4</span>';document.querySelector('main').style.height='68px'}
+s.forEach((v,k)=>document.body.insertAdjacentHTML('beforeend','<article>'+ (k+1)+'　<i style="background:'+co[k]+'"></i> '+y[k]+' ▾ <b>−　'+v+'　+</b> ⋯</article>'))
+</script>
