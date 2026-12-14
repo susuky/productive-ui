@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>Reed room · Warp planner</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="reed.svg">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="app">
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+ <g fill="none" stroke="#174b40" stroke-width="5.8">
+  <path d="M2 10H38M2 20H38M2 30H38M10 2V38M20 2V38M30 2V38"/>
+  <path d="M10 5V15M30 5V15M20 15V25M10 25V35M30 25V35" stroke-width="9" stroke="#faf9f4"/>
+  <path d="M10 4V16M30 4V16M20 14V26M10 24V36M30 24V36"/>
+  <path d="M20 15V25" stroke="#bc542e"/>
+ </g>
+</svg><span>Reed room</span></div>
+  <button data-action="plans" class="plans"><i data-icon="folder"></i>Plans<i data-icon="down"></i></button>
+  <span class="saved" id="saved" role="status"></span>
+  <button data-action="import" class="desktop"><i data-icon="upload"></i>Import</button>
+  <button data-action="export" class="desktop"><i data-icon="download"></i>Export JSON</button>
+  <button data-action="sheet" class="primary desktop"><i data-icon="print"></i>Winding sheet</button>
+  <button data-action="share" class="primary mobile"><i data-icon="share"></i>Share</button>
+  <input type="file" hidden id="file" accept=".json,application/json" aria-label="Import warp plan">
+</div></header>
+<main class="wrap" id="main">
+ <div id="saveError" class="error" role="alert" hidden>Changes are in memory. Local save failed. <button data-action="retry">Retry save</button></div>
+ <div class="title">
+   <h1><button data-action="rename" id="name" title="Rename plan"></button></h1>
+   <div class="history">
+    <button data-action="undo" aria-keyshortcuts="Control+z Meta+z"><i data-icon="undo"></i><span>Undo</span></button>
+    <button data-action="redo" aria-keyshortcuts="Control+Shift+z Meta+Shift+z"><i data-icon="redo"></i><span>Redo</span></button>
+   </div>
+ </div>
+ <div id="invalid" class="error" role="alert" hidden></div>
+ <div class="desk">
+   <section class="sample" aria-label="Warp preview">
+     <div id="ruler" aria-hidden="true"></div>
+     <canvas id="warp" role="img" aria-label="Stripe preview"></canvas>
+     <div class="sample-foot">
+       <span id="repeatNote"></span>
+       <button data-action="zoom" id="zoom"></button>
+     </div>
+     <dl id="metrics"></dl>
+   </section>
+   <nav class="mobile" aria-label="Plan sections">
+    <button data-panel="stripes" aria-pressed="true">Stripes</button>
+    <button data-panel="settings" aria-pressed="false">Settings</button>
+    <button data-panel="stock" aria-pressed="false">Stock<span id="count"></span></button>
+   </nav>
+   <div class="editor">
+     <section id="stripes" aria-label="Stripes" class="panel">
+       <div class="section-head">
+         <h2 class="desktop">Stripe order</h2>
+         <label class="repeats">Repeat<span id="repeatInput"></span></label>
+         <button data-action="add" class="mobile add"><i data-icon="plus"></i>Add stripe</button>
+       </div>
+       <div class="stripes-label" aria-hidden="true"><span>#</span><span>Yarn</span><span>Ends</span></div>
+       <ol id="rows"></ol>
+       <button data-action="add" class="desktop add"><i data-icon="plus"></i>Add stripe</button>
+     </section>
+     <section id="settings" class="panel" aria-label="Warp settings">
+       <h2 class="desktop">Warp settings</h2>
+       <div id="fields"></div>
+       <details><summary>Length per end</summary><div id="explain"></div></details>
+     </section>
+   </div>
+   <section id="stock" class="panel" aria-label="Yarn stock"></section>
+ </div>
+ <div class="sr" role="status" id="feedback"></div>
+</main>
+<dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
+</div>
+<div id="print"></div>
+</body>
+</html>

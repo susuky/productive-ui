@@ -1,0 +1,221 @@
+- banner:
+  - text: Reed room
+  - button "Plans"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - region "Warp preview":
+    - heading "Rename plan, Breakwater" [level=1]:
+      - button "Rename plan, Breakwater": Breakwater
+    - status: Saved locally
+    - text: 37.5 cm wide 300 ends 1.94 m / end 582.00 m total
+    - img "Full warp, 300 ends from left to right. C01 × 14, I07 × 12, T11 × 8, I07 × 10, R03 × 4, C01 × 12"
+    - text: 01 · C01 · 14 ends
+    - button "Full warp" [pressed]
+    - button "1 repeat"
+  - heading "Stripes" [level=2]
+  - text: Repeat
+  - button "Decrease Repeat"
+  - textbox "Repeat": "5"
+  - button "Increase Repeat"
+  - button "Add stripe"
+  - text: "# Yarn Ends Order"
+  - list:
+    - listitem:
+      - text: "01"
+      - button "Stripe 1 yarn, Chalk C01": Chalk C01
+      - button "Decrease Stripe 1 ends"
+      - textbox "Stripe 1 ends": "14"
+      - button "Increase Stripe 1 ends"
+      - button "Move up stripe 1" [disabled]
+      - button "Move down stripe 1"
+      - button "Actions for stripe 1"
+    - listitem:
+      - text: "02"
+      - button "Stripe 2 yarn, Indigo I07": Indigo I07
+      - button "Decrease Stripe 2 ends"
+      - textbox "Stripe 2 ends": "12"
+      - button "Increase Stripe 2 ends"
+      - button "Move up stripe 2"
+      - button "Move down stripe 2"
+      - button "Actions for stripe 2"
+    - listitem:
+      - text: "03"
+      - button "Stripe 3 yarn, Terracotta T11": Terracotta T11
+      - button "Decrease Stripe 3 ends"
+      - textbox "Stripe 3 ends": "8"
+      - button "Increase Stripe 3 ends"
+      - button "Move up stripe 3"
+      - button "Move down stripe 3"
+      - button "Actions for stripe 3"
+    - listitem:
+      - text: "04"
+      - button "Stripe 4 yarn, Indigo I07": Indigo I07
+      - button "Decrease Stripe 4 ends"
+      - textbox "Stripe 4 ends": "10"
+      - button "Increase Stripe 4 ends"
+      - button "Move up stripe 4"
+      - button "Move down stripe 4"
+      - button "Actions for stripe 4"
+    - listitem:
+      - text: "05"
+      - button "Stripe 5 yarn, Reed R03": Reed R03
+      - button "Decrease Stripe 5 ends"
+      - textbox "Stripe 5 ends": "4"
+      - button "Increase Stripe 5 ends"
+      - button "Move up stripe 5"
+      - button "Move down stripe 5"
+      - button "Actions for stripe 5"
+    - listitem:
+      - text: "06"
+      - button "Stripe 6 yarn, Chalk C01": Chalk C01
+      - button "Decrease Stripe 6 ends"
+      - textbox "Stripe 6 ends": "12"
+      - button "Increase Stripe 6 ends"
+      - button "Move up stripe 6"
+      - button "Move down stripe 6" [disabled]
+      - button "Actions for stripe 6"
+  - text: 60 ends × 5 repeats = 300 ends
+  - heading "Warp setup" [level=2]
+  - text: Sett
+  - textbox "Sett": "8"
+  - text: ends/cm Cloth per piece
+  - textbox "Cloth per piece": "62"
+  - text: cm Pieces
+  - textbox "Pieces": "2"
+  - text: Gap between pieces
+  - textbox "Gap between pieces": "4"
+  - text: cm Loom waste
+  - textbox "Loom waste": "56"
+  - text: cm Take-up
+  - textbox "Take-up": "8"
+  - text: "%"
+  - group: Length calculation
+  - heading "Yarn stock" [level=2]
+  - checkbox "All cones"
+  - text: All cones
+  - table:
+    - rowgroup:
+      - row "Yarn Pull (m) Stock (m) Left (m)":
+        - columnheader "Yarn"
+        - columnheader "Pull (m)"
+        - columnheader "Stock (m)"
+        - columnheader "Left (m)"
+    - rowgroup:
+      - row "Chalk C01 252.20 300.00 47.80":
+        - cell "Chalk C01"
+        - cell "252.20"
+        - cell "300.00"
+        - cell "47.80"
+      - row "Indigo I07 213.40 230.00 16.60":
+        - cell "Indigo I07"
+        - cell "213.40"
+        - cell "230.00"
+        - cell "16.60"
+      - row "Terracotta T11 77.60 65.00 -12.60":
+        - cell "Terracotta T11"
+        - cell "77.60"
+        - cell "65.00"
+        - cell "-12.60"
+      - row "Reed R03 38.80 53.00 14.20":
+        - cell "Reed R03"
+        - cell "38.80"
+        - cell "53.00"
+        - cell "14.20"
+  - status: T11 short by 12.60 m
+- dialog "Winding sheet":
+  - heading "Winding sheet" [level=2]
+  - button "Close"
+  - button "Print / Save PDF"
+  - heading "Breakwater" [level=1]
+  - term: Width
+  - definition: 37.5 cm
+  - term: Sett
+  - definition: 8 ends/cm
+  - term: Ends
+  - definition: "300"
+  - term: Per end
+  - definition: 194 cm
+  - term: Pieces
+  - definition: "2"
+  - term: Cloth each
+  - definition: 62 cm
+  - term: Take-up
+  - definition: 8%
+  - term: Total
+  - definition: 582.00 m
+  - heading "Winding order" [level=2]
+  - paragraph:
+    - text: Wind left to right. Work the 60-end sequence
+    - strong: 5 times
+    - text: in total.
+  - table:
+    - rowgroup:
+      - row "# Yarn Ends × 5":
+        - columnheader "#"
+        - columnheader "Yarn"
+        - columnheader "Ends"
+        - columnheader "× 5"
+    - rowgroup:
+      - row "01 Chalk C01 14 70":
+        - cell "01"
+        - cell "Chalk C01"
+        - cell "14"
+        - cell "70"
+      - row "02 Indigo I07 12 60":
+        - cell "02"
+        - cell "Indigo I07"
+        - cell "12"
+        - cell "60"
+      - row "03 Terracotta T11 8 40":
+        - cell "03"
+        - cell "Terracotta T11"
+        - cell "8"
+        - cell "40"
+      - row "04 Indigo I07 10 50":
+        - cell "04"
+        - cell "Indigo I07"
+        - cell "10"
+        - cell "50"
+      - row "05 Reed R03 4 20":
+        - cell "05"
+        - cell "Reed R03"
+        - cell "4"
+        - cell "20"
+      - row "06 Chalk C01 12 60":
+        - cell "06"
+        - cell "Chalk C01"
+        - cell "12"
+        - cell "60"
+  - heading "Yarn to pull" [level=2]
+  - table:
+    - rowgroup:
+      - row "Yarn Ends Pull (m) Short (m)":
+        - columnheader "Yarn"
+        - columnheader "Ends"
+        - columnheader "Pull (m)"
+        - columnheader "Short (m)"
+    - rowgroup:
+      - row "Chalk C01 130 252.20 —":
+        - cell "Chalk C01"
+        - cell "130"
+        - cell "252.20"
+        - cell "—"
+      - row "Indigo I07 110 213.40 —":
+        - cell "Indigo I07"
+        - cell "110"
+        - cell "213.40"
+        - cell "—"
+      - row "Terracotta T11 40 77.60 12.60":
+        - cell "Terracotta T11"
+        - cell "40"
+        - cell "77.60"
+        - cell "12.60"
+      - row "Reed R03 20 38.80 —":
+        - cell "Reed R03"
+        - cell "20"
+        - cell "38.80"
+        - cell "—"
+  - paragraph: T11 short by 12.60 m

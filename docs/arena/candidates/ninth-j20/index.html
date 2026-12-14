@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#163e38">
+  <title>Gallery Desk</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="editor.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l2 3h8a1 1 0 0 1 1 1v3M3 19l3-8h16l-3 9H4Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-pack" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path stroke-width="3.5" d="M5 12h.1M12 12h.1M19 12h.1"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M4 9h11a5.5 5.5 0 0 1 0 11h-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="m3 14 11-11 7 7-10 10H9zM8 9l7 7m-5 4h11"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="1.4" y="5" width="21.2" height="14" rx="2"/><path d="M5 9h.2M9.5 9h.2M14 9h.2M18.5 9h.2M5 12h.2M9.5 12h.2M14 12h.2M18.5 12h.2M8 15h8"/></symbol>
+</svg>
+<header class="appbar">
+  <div class="brand">
+    <svg viewBox="0 0 34 34" aria-hidden="true" class="logo">
+      <path d="M3 31V16a14 14 0 1 1 28 0v15M8 31V16a9 9 0 1 1 18 0v15M13 31V16a4 4 0 1 1 8 0v15M1 31h32"/>
+    </svg>
+    <h1>Gallery Desk</h1>
+  </div>
+  <div class="project">
+    <button id="queue" aria-controls="library" aria-expanded="false">
+      <svg><use href="#i-list"/></svg>
+      <span><b id="mobileProject"></b><span id="mobileCount"></span></span>
+    </button>
+    <span id="project"></span>
+    <span id="locale"></span>
+  </div>
+  <span id="saved" role="status"></span>
+  <div class="history">
+    <button id="undo" title="Undo last change" aria-label="Undo" disabled><svg><use href="#i-undo"/></svg><span>Undo</span></button>
+    <button id="redo" title="Redo last change" aria-label="Redo" disabled><svg><use href="#i-undo"/></svg><span>Redo</span></button>
+  </div>
+  <button id="options" aria-expanded="false" aria-controls="files" aria-label="Catalog actions"><svg><use href="#i-more"/></svg></button>
+  <nav id="files" aria-label="Catalog">
+    <button id="open"><svg><use href="#i-open"/></svg>Open catalog</button>
+    <input id="file" type="file" accept=".json" hidden>
+    <button id="copy"><svg><use href="#i-save"/></svg>Save copy</button>
+    <button id="publish"><svg><use href="#i-pack"/></svg>Language pack</button>
+    <a id="visitor" href="guide/" target="_blank" rel="noopener" aria-label="Open visitor guide" title="Open visitor guide in a new tab"><svg><use href="#i-link"/></svg><span>Visitor guide</span></a>
+  </nav>
+</header>
+<main>
+  <aside id="library" aria-label="Translation list">
+    <div class="tools">
+      <div class="summary">
+        <h2>Translations</h2>
+        <span id="count"></span>
+      </div>
+      <progress id="progress" aria-label="Approved translations" value="0" max="1"></progress>
+      <div class="filters">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="search" aria-label="Search translations" type="search" placeholder="Search key or text" autocomplete="off" spellcheck="false"></label>
+        <select id="filter" aria-label="Status">
+          <option value="unfinished">Unfinished</option>
+          <option value="all">All</option>
+          <option value="draft">Draft</option>
+          <option value="empty">Empty</option>
+          <option value="approved">Approved</option>
+        </select>
+      </div>
+    </div>
+    <ol id="rows"></ol>
+    <div id="noRows" class="empty" hidden>
+      <p id="listMessage"></p>
+      <button id="reset"></button>
+    </div>
+  </aside>
+  <section id="workspace" aria-label="Review translations">
+    <div class="toolbar">
+      <div id="entryInfo">
+        <h2 id="key" tabindex="-1"></h2>
+        <span id="state" class="status"></span>
+      </div>
+      <div id="navigation">
+        <button id="prev" aria-label="Previous translation" title="Previous translation (Alt + ↑)"><svg><use href="#i-back"/></svg></button>
+        <span id="position"></span>
+        <button id="next" aria-label="Next translation" title="Next translation (Alt + ↓)"><svg><use href="#i-next"/></svg></button>
+      </div>
+      <button id="shortcuts" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (Ctrl + /)"><svg><use href="#i-keys"/></svg><span>Shortcuts</span></button>
+    </div>
+    <form id="editor" hidden>
+      <div class="paper">
+        <div class="content">
+          <div class="original">
+            <div class="field-title">English</div>
+            <blockquote id="source" lang="en" dir="auto"></blockquote>
+            <p id="note"></p>
+          </div>
+          <div class="translation">
+            <div class="line">
+              <label for="target" class="field-title">Translation <span id="language"></span></label>
+              <button id="cancel" type="button" hidden>Cancel</button>
+            </div>
+            <textarea id="target" rows="4" placeholder="Enter translation" dir="auto" aria-describedby="problem match" aria-keyshortcuts="Control+Enter Meta+Enter"></textarea>
+            <p id="problem" role="alert"></p>
+            <p id="match"></p>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="clear" type="button" aria-label="Clear translation" title="Clear translation"><svg><use href="#i-clear"/></svg><span>Clear</span></button>
+        <button id="draft" type="button">Save draft <kbd data-mod>Ctrl S</kbd></button>
+        <button id="approve" type="submit" class="primary"><svg><use href="#i-check"/></svg><span id="approveText">Approve &amp; next</span><kbd data-mod>Ctrl ↵</kbd></button>
+      </div>
+    </form>
+    <div id="finished" class="empty" hidden>
+      <svg aria-hidden="true"><use id="resultIcon" href="#i-ok"/></svg>
+      <h2 id="result" tabindex="-1"></h2>
+      <p id="summary"></p>
+      <div>
+        <button id="showAll">View all</button>
+        <button id="getPack" class="primary">Download language pack</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="sr" id="announce" aria-live="polite" aria-atomic="true"></div>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="line">
+    <h2 id="helpTitle">Keyboard shortcuts</h2>
+    <button aria-label="Close" id="close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <dl>
+    <dt>Approve and continue</dt><dd><kbd data-mod>Ctrl Enter</kbd></dd>
+    <dt>Save draft and continue</dt><dd><kbd data-mod>Ctrl S</kbd></dd>
+    <dt>Previous / next translation</dt><dd><kbd>Alt ↑</kbd> <kbd>Alt ↓</kbd></dd>
+    <dt>Search translations</dt><dd><kbd data-mod>Ctrl K</kbd></dd>
+    <dt>Edit selected translation</dt><dd><kbd>Enter</kbd></dd>
+    <dt>Cancel edit / return to list</dt><dd><kbd>Esc</kbd></dd>
+    <dt>Undo / redo saved change</dt><dd><kbd data-mod>Ctrl Z</kbd> <kbd data-mod>Ctrl Shift Z</kbd></dd>
+    <dt>Show shortcuts</dt><dd><kbd data-mod>Ctrl /</kbd></dd>
+  </dl>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,330 @@
+{
+  "startedAt": "2026-12-14T18:49:21.614Z",
+  "configuredViewport": {
+    "width": 1440,
+    "height": 900,
+    "isMobile": false,
+    "hasTouch": false
+  },
+  "alias": "Z16",
+  "steps": [],
+  "events": [
+    [
+      "2026-12-14T18:49:21.728Z",
+      "goto",
+      "http://127.0.0.1:32769/blind/translate/original/index.html"
+    ],
+    [
+      "2026-12-14T18:49:22.247Z",
+      "checkpoint",
+      "T01-original"
+    ],
+    [
+      "2026-12-14T18:49:22.303Z",
+      "Tab",
+      4,
+      "locator('input[type=search]').visible().first()",
+      [
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Save copy"
+        ],
+        [
+          "BUTTON",
+          "Language pack"
+        ],
+        [
+          "INPUT",
+          ""
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:49:22.394Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:49:22.397Z",
+      "insertText",
+      "guide.intro"
+    ],
+    [
+      "2026-12-14T18:49:22.527Z",
+      "Tab",
+      2,
+      "getByRole('button', { name: /^Edit$/ }).visible().first()",
+      [
+        [
+          "SELECT",
+          "All\nEmpty\nDraft\nApproved"
+        ],
+        [
+          "BUTTON",
+          "Edit"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:49:22.527Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:49:22.629Z",
+      "Tab",
+      0,
+      "locator('textarea').visible().first()",
+      []
+    ],
+    [
+      "2026-12-14T18:49:22.720Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:49:22.722Z",
+      "insertText",
+      "館員的備註"
+    ],
+    [
+      "2026-12-14T18:49:22.847Z",
+      "Tab",
+      1,
+      "getByRole('button', { name: /^Save draft/i }).visible().first()",
+      [
+        [
+          "BUTTON",
+          "Save draft"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:49:22.847Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:49:23.319Z",
+      "checkpoint",
+      "T01-old-saved"
+    ],
+    [
+      "2026-12-14T18:49:23.326Z",
+      "close tab"
+    ],
+    [
+      "2026-12-14T18:49:23.387Z",
+      "goto",
+      "http://127.0.0.1:32769/blind/translate/Z16/index.html"
+    ],
+    [
+      "2026-12-14T18:49:23.943Z",
+      "checkpoint",
+      "T01-inherited"
+    ],
+    [
+      "2026-12-14T18:49:23.994Z",
+      "Tab",
+      2,
+      "getByRole('button', { name: /^Save copy/i }).visible().first()",
+      [
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Save copy"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:49:23.994Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:49:24.000Z",
+      "download",
+      "core/legacy/Z16/1440x900/T01-received--zh-Hant-catalog.json"
+    ],
+    [
+      "2026-12-14T18:49:24.093Z",
+      "native",
+      {
+        "id": "T01-received",
+        "at": "2026-12-14T18:49:24.093Z",
+        "file": "core/legacy/Z16/1440x900/T01-received--zh-Hant-catalog.json",
+        "readback": "core/legacy/Z16/1440x900/T01-received.readback.json",
+        "counts": [
+          12,
+          6,
+          2
+        ],
+        "fields": 105,
+        "diff": []
+      }
+    ],
+    [
+      "2026-12-14T18:49:24.130Z",
+      "Tab",
+      4,
+      "locator('select').visible().first()",
+      [
+        [
+          "BUTTON",
+          "Language pack"
+        ],
+        [
+          "BUTTON",
+          "Keyboard shortcuts"
+        ],
+        [
+          "INPUT",
+          "Search"
+        ],
+        [
+          "SELECT",
+          "Status"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:49:24.220Z",
+      "key",
+      "Home"
+    ],
+    [
+      "2026-12-14T18:49:24.222Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:49:24.233Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:49:24.242Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:49:24.442Z",
+      "select",
+      "Draft (6)"
+    ],
+    [
+      "2026-12-14T18:49:24.512Z",
+      "Tab",
+      13,
+      "locator('input[type=search]').visible().first()",
+      [
+        [
+          "SELECT",
+          "Status"
+        ],
+        [
+          "BUTTON",
+          "guide.hello\nDraft\nWelcome, {guest}!\n嗨，{guest}！"
+        ],
+        [
+          "BUTTON",
+          "Next translation"
+        ],
+        [
+          "BUTTON",
+          "Clear translation and mark empty"
+        ],
+        [
+          "TEXTAREA",
+          ""
+        ],
+        [
+          "BUTTON",
+          "Save draft & continue to guide.intro"
+        ],
+        [
+          "BUTTON",
+          "Approve & next\nCtrl ↵"
+        ],
+        [
+          "BODY",
+          "Gallery Desk\n6 shown\nUndo\nRedo\nOpen catalog\nSave c"
+        ],
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Save copy"
+        ],
+        [
+          "BUTTON",
+          "Language pack"
+        ],
+        [
+          "BUTTON",
+          "Keyboard shortcuts"
+        ],
+        [
+          "INPUT",
+          "Search"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:49:24.602Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:49:24.606Z",
+      "insertText",
+      "guide.intro"
+    ],
+    [
+      "2026-12-14T18:49:24.875Z",
+      "Tab",
+      2,
+      "locator('button').filter({ hasText: 'guide.intro' }).visible().first()",
+      [
+        [
+          "SELECT",
+          "Status"
+        ],
+        [
+          "BUTTON",
+          "guide.intro\nDraft\nThree objects from a working har"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:49:24.876Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:49:25.360Z",
+      "checkpoint",
+      "T01-draft"
+    ],
+    [
+      "2026-12-14T18:49:25.361Z",
+      "close context"
+    ]
+  ],
+  "actualViewport": {
+    "width": 1440,
+    "height": 900,
+    "scale": 1,
+    "visualWidth": 1440,
+    "visualHeight": 900
+  }
+}

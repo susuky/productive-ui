@@ -1,0 +1,1159 @@
+{
+  "case": "svg-keyboard-z34",
+  "verdict": "PASS",
+  "status": "complete",
+  "model": null,
+  "token": null,
+  "tokens": null,
+  "actual_model": null,
+  "actual_tokens": null,
+  "summary": "三個尺寸的核定操作通過。手機觸控開啟匯出後，Esc 收合並將焦點送回按鈕，直接 Delete 只移除所選框，Undo 可完整復原。",
+  "task_id": "1214cc40ec59459d9398ea927fad13c1",
+  "blind_decision": "blind-decision.md",
+  "candidate": "../working-touch/site/",
+  "baseline": "arena/transfer-ninth/inputs/svg/inputs/asciiflow-original-site/",
+  "browser": "Chromium 159.0.8154.6",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "device_scale_factor": 1,
+  "touch": "Chromium hasTouch + isMobile，觸控拖曳與單點，採受信任事件的 timeStamp",
+  "checks": [
+    {
+      "number": 1,
+      "name": "匯出收合與快捷鍵",
+      "verdict": "PASS",
+      "observation": "再按 export 收合後，第一鍵 Ctrl+Z、Ctrl+Shift+Z、Ctrl+Y、Alt+6 皆有效。觸控後 Esc 也能收合。",
+      "evidence": [
+        "first-*.jsonl",
+        "replay-*.jsonl",
+        "fresh-esc-*.jsonl",
+        "natural-*.jsonl"
+      ]
+    },
+    {
+      "number": 2,
+      "name": "選區、Delete、Undo、方向鍵",
+      "verdict": "PASS",
+      "observation": "直接刪除與再次按 export 收合後刪除一致，第二框內容和位置保留。以 Esc 收合同樣生效。文字游標向左兩次、向右一次再輸入 D，ABC 成為 ABD，復原回 ABC。",
+      "evidence": [
+        "focus-*.jsonl",
+        "base-focus-*.jsonl",
+        "fresh-esc-*.jsonl",
+        "base-retry-*.jsonl"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "文字編輯與匯出",
+      "verdict": "PASS",
+      "observation": "三尺寸各測 Enter、直接匯出、切換 select。預覽、剪貼簿與 SVG 保留 X7、原框線、箭頭、A&B <C>、空白和行列。",
+      "evidence": [
+        "flow-*.jsonl",
+        "format-*.jsonl",
+        "offline.jsonl"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "重載第一個快捷鍵",
+      "verdict": "PASS",
+      "observation": "三種文字結束方式後直接重載，BODY 原焦點先按 Ctrl+Z，再重做。另測 Tab 到 Undo 後 Enter、Tab 到 Redo 後 Space，以及手機重載後單點 select 接續 Ctrl+Z。其他圖稿保留。",
+      "evidence": [
+        "first-*.jsonl",
+        "flow-*.jsonl"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "畫框後短間隔觸控",
+      "verdict": "PASS",
+      "observation": "12 組各有一次按鈕 click。文字可接著輸入，匯出展開，Undo 移除剛畫的框且可重做。",
+      "evidence": [
+        "fast-*.jsonl"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "離線 SVG",
+      "verdict": "PASS",
+      "observation": "17 份實際檔案全數逐行與原生文字預覽一致。每份在全新離線工作階段檢查字型、字元、邊界、位置與拖選複製。",
+      "evidence": [
+        "offline.jsonl",
+        "offline-status.json",
+        "format-*.svg",
+        "flow-*.svg"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "原生傳輸與副本",
+      "verdict": "PASS",
+      "observation": "新環境以分享連結讀回唯讀內容，fork & edit 命名 DeskCopy，輸入 F8，復原、重做、重載。再由第三環境開原連結、回傳送端核對皆完整。",
+      "evidence": [
+        "flow-*.jsonl"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "選單與輸入欄位",
+      "verdict": "PASS",
+      "observation": "選單支援鍵盤、滑鼠、觸控。Escape 回到選單按鈕並維持原選項，Enter 套用新選項。",
+      "evidence": [
+        "format-*.jsonl",
+        "first-*.jsonl",
+        "flow-*.jsonl"
+      ]
+    }
+  ],
+  "escape": [
+    {
+      "viewport": 320,
+      "open_focus": "BUTTON Text export",
+      "click_ms": 5708.7,
+      "esc_ms": 6510.5,
+      "delay_ms": 801.8,
+      "post_esc_focus": "BUTTON export-button",
+      "post_esc_panel": false,
+      "history_before": 2,
+      "history_after_delete": 3,
+      "post_delete": "┌───────┐\n│       │\n│       │\n│       │\n│       │\n└───────┘",
+      "repeat_delay_ms": 661.3,
+      "repeat_delete_history": 3,
+      "recovery_delete_history": null,
+      "after_undo": 2,
+      "verdict": "PASS"
+    },
+    {
+      "viewport": 390,
+      "open_focus": "BUTTON Text export",
+      "click_ms": 5627.4,
+      "esc_ms": 6443.6,
+      "delay_ms": 816.2,
+      "post_esc_focus": "BUTTON export-button",
+      "post_esc_panel": false,
+      "history_before": 2,
+      "history_after_delete": 3,
+      "post_delete": "┌────────┐\n│        │\n│        │\n│        │\n└────────┘",
+      "repeat_delay_ms": 657.4,
+      "repeat_delete_history": 3,
+      "recovery_delete_history": null,
+      "after_undo": 2,
+      "verdict": "PASS"
+    }
+  ],
+  "rapid_touch": [
+    {
+      "width": 320,
+      "target": "text",
+      "nominal_ms": 20,
+      "actual_ms": 39.3,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON tool-text",
+      "verdict": "PASS",
+      "evidence": "fast-text-20-320.jsonl"
+    },
+    {
+      "width": 320,
+      "target": "export",
+      "nominal_ms": 20,
+      "actual_ms": 31.8,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Text export",
+      "verdict": "PASS",
+      "evidence": "fast-export-20-320.jsonl"
+    },
+    {
+      "width": 320,
+      "target": "undo",
+      "nominal_ms": 20,
+      "actual_ms": 33.7,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Undo",
+      "verdict": "PASS",
+      "evidence": "fast-undo-20-320.jsonl"
+    },
+    {
+      "width": 320,
+      "target": "text",
+      "nominal_ms": 80,
+      "actual_ms": 95.9,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON tool-text",
+      "verdict": "PASS",
+      "evidence": "fast-text-80-320.jsonl"
+    },
+    {
+      "width": 320,
+      "target": "export",
+      "nominal_ms": 80,
+      "actual_ms": 103.5,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Text export",
+      "verdict": "PASS",
+      "evidence": "fast-export-80-320.jsonl"
+    },
+    {
+      "width": 320,
+      "target": "undo",
+      "nominal_ms": 80,
+      "actual_ms": 100.1,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Undo",
+      "verdict": "PASS",
+      "evidence": "fast-undo-80-320.jsonl"
+    },
+    {
+      "width": 390,
+      "target": "text",
+      "nominal_ms": 20,
+      "actual_ms": 34.5,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON tool-text",
+      "verdict": "PASS",
+      "evidence": "fast-text-20-390.jsonl"
+    },
+    {
+      "width": 390,
+      "target": "export",
+      "nominal_ms": 20,
+      "actual_ms": 39.3,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Text export",
+      "verdict": "PASS",
+      "evidence": "fast-export-20-390.jsonl"
+    },
+    {
+      "width": 390,
+      "target": "undo",
+      "nominal_ms": 20,
+      "actual_ms": 35.4,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Undo",
+      "verdict": "PASS",
+      "evidence": "fast-undo-20-390.jsonl"
+    },
+    {
+      "width": 390,
+      "target": "text",
+      "nominal_ms": 80,
+      "actual_ms": 98.9,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON tool-text",
+      "verdict": "PASS",
+      "evidence": "fast-text-80-390.jsonl"
+    },
+    {
+      "width": 390,
+      "target": "export",
+      "nominal_ms": 80,
+      "actual_ms": 108.7,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Text export",
+      "verdict": "PASS",
+      "evidence": "fast-export-80-390.jsonl"
+    },
+    {
+      "width": 390,
+      "target": "undo",
+      "nominal_ms": 80,
+      "actual_ms": 98.1,
+      "clicks": 1,
+      "trusted": true,
+      "first_focus": "BUTTON Undo",
+      "verdict": "PASS",
+      "evidence": "fast-undo-80-390.jsonl"
+    }
+  ],
+  "workflows": [
+    {
+      "viewport": "1440x900",
+      "mode": "enter",
+      "verdict": "PASS",
+      "evidence": "flow-enter-1440.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        3
+      ],
+      "at_export": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌────────────────────┐\n│        F8          │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   "
+    },
+    {
+      "viewport": "1440x900",
+      "mode": "direct",
+      "verdict": "PASS",
+      "evidence": "flow-direct-1440.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        3
+      ],
+      "at_export": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌────────────────────┐\n│        F8          │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   "
+    },
+    {
+      "viewport": "1440x900",
+      "mode": "switch",
+      "verdict": "PASS",
+      "evidence": "flow-switch-1440.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        3
+      ],
+      "at_export": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌────────────────────┐\n│        F8          │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   "
+    },
+    {
+      "viewport": "390x640",
+      "mode": "enter",
+      "verdict": "PASS",
+      "evidence": "flow-enter-390.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        3
+      ],
+      "at_export": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌────────────────────┐\n│       F8           │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    "
+    },
+    {
+      "viewport": "390x640",
+      "mode": "direct",
+      "verdict": "PASS",
+      "evidence": "flow-direct-390.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        3
+      ],
+      "at_export": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌────────────────────┐\n│       F8           │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    "
+    },
+    {
+      "viewport": "390x640",
+      "mode": "switch",
+      "verdict": "PASS",
+      "evidence": "flow-switch-390.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        3
+      ],
+      "at_export": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌────────────────────┐\n│       F8           │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    "
+    },
+    {
+      "viewport": "320x480",
+      "mode": "enter",
+      "verdict": "PASS",
+      "evidence": "flow-enter-320.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        4
+      ],
+      "at_export": "┌─────────────────────┐\n│                     │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌─────────────────────┐\n│        F8           │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    "
+    },
+    {
+      "viewport": "320x480",
+      "mode": "direct",
+      "verdict": "PASS",
+      "evidence": "flow-direct-320.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        4
+      ],
+      "at_export": "┌─────────────────────┐\n│                     │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌─────────────────────┐\n│        F8           │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    "
+    },
+    {
+      "viewport": "320x480",
+      "mode": "switch",
+      "verdict": "PASS",
+      "evidence": "flow-switch-320.jsonl",
+      "before_undo": "BODY",
+      "x7_position_one_based": [
+        5,
+        4
+      ],
+      "at_export": "┌─────────────────────┐\n│                     │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    ",
+      "fork_name": "#/local/DeskCopy",
+      "reloaded_copy": "┌─────────────────────┐\n│        F8           │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    "
+    }
+  ],
+  "downloads": [
+    {
+      "file": "flow-direct-1440-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-direct-1440-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-direct-320-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-direct-320-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-direct-390-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-direct-390-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-enter-1440-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-enter-1440-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-enter-320-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-enter-320-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-enter-390-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-enter-390-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-switch-1440-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-switch-1440-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-switch-320-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-switch-320-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "flow-switch-390-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///flow-switch-390-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-key-1440-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-key-1440-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-key-1440-basic.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-key-1440-basic.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-mouse-1440-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-mouse-1440-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-mouse-1440-basic.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-mouse-1440-basic.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-touch-320-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-touch-320-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-touch-320-basic.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-touch-320-basic.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-touch-390-extended.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-touch-390-extended.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    },
+    {
+      "file": "format-touch-390-basic.svg",
+      "verdict": "PASS",
+      "checks": {
+        "airplane": true,
+        "lines": true,
+        "length": true,
+        "fonts": true,
+        "bounds": true,
+        "spacing": true,
+        "A&B <C>": true,
+        "X7": true,
+        "selections": true
+      },
+      "grid": {
+        "dx": 12,
+        "dy": 24,
+        "maxError": 0
+      },
+      "fonts": [
+        {
+          "family": "ASCIIFlowExport",
+          "status": "loaded"
+        }
+      ],
+      "rows": 11,
+      "requests": [
+        "file:///format-touch-390-basic.svg"
+      ],
+      "selection": [
+        {
+          "term": "A&B <C>",
+          "selected": "A&B <C>",
+          "clipboard": "A&B <C>"
+        },
+        {
+          "term": "X7",
+          "selected": "X7",
+          "clipboard": "X7"
+        }
+      ]
+    }
+  ],
+  "first_attempts": [
+    {
+      "evidence": "natural-390.jsonl",
+      "classification": "測具預期錯誤",
+      "reason": "390 的框高為 8 行，首輪以 7 行預測 Undo。replay 改用同圖畫箭頭前原文。"
+    },
+    {
+      "evidence": "life-direct-{1440,320}.jsonl",
+      "classification": "測具中斷",
+      "reason": "原生 fork & edit 先開命名對話框，首輪未按其中的 fork。320 的文字起始欄實際是第 4 欄。flow 完成命名並以原文字欄位核對。"
+    },
+    {
+      "evidence": "select-*.jsonl",
+      "classification": "錯誤的選區預期",
+      "reason": "原版 DrawSelect.handleKey 處理 Backspace 及 Delete，ArrowRight 沒有搬框，也沒有歷史步驟。首輪後續 Undo 誤撤前一操作。focus 改核對 keydown、keyup 皆維持框，以及文字游標覆寫。"
+    },
+    {
+      "evidence": "base-select-*.jsonl、base-esc-*.jsonl",
+      "classification": "原版觸控初次結果",
+      "reason": "原版部分首觸未產生 click。base-focus 明確確認選取工具，再圈選。base-retry 保留第一次失敗及第二次開啟。"
+    }
+  ],
+  "baseline_note": "原版與試件都會在焦點留於 export 按鈕時以 Enter 再次啟動該按鈕。移動文字游標再輸入 D，Enter 後文字是 ABD，面板會重新展開。點畫布續編時焦點回到畫布。",
+  "post_blind_source": "盲審後檢視試件內的 bundle.js.map。client/export.tsx 開啟後自動聚焦文字格式按鈕，面板處理 Escape 並將焦點送回 export，與實際事件一致。",
+  "closed": true
+}

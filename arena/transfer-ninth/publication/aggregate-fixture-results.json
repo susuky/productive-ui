@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-14T16:40:13.077607+00:00",
+  "kind": "synthetic-statistical-rule-checks",
+  "notProductEvidence": true,
+  "beforePatch": {
+    "case": "before_patch_reproducer",
+    "syntheticOnly": true,
+    "exitCode": 0,
+    "acceptedContradiction": true
+  },
+  "cases": [
+    {
+      "case": "complete_three_viewports",
+      "expected": "accept fixture",
+      "exitCode": 0,
+      "stderr": "",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "unobserved_pair_precedes_tiers",
+      "expected": "accept fixture",
+      "exitCode": 0,
+      "stderr": "",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "ties_keep_nine_pair_denominator",
+      "expected": "accept fixture",
+      "exitCode": 0,
+      "stderr": "",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "core_fail_with_all_pass",
+      "expected": "reject contradictory fixture",
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/synthetic-recompute-mu8ydq_6/recompute.py\", line 146, in <module>\n    assert status == \"pass\", (row[\"alias\"], check[\"id\"], \"three passes require an observed core pass\")\n           ^^^^^^^^^^^^^^^^\nAssertionError: ('unit-warp-1-candidate', 'W01', 'three passes require an observed core pass')\n",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "core_fail_with_only_blocked",
+      "expected": "reject contradictory fixture",
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/synthetic-recompute-mu8ydq_6/recompute.py\", line 148, in <module>\n    assert status in {\"blocked\", \"unobserved\"}, (row[\"alias\"], check[\"id\"], \"unresolved viewports are not an observed failure\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('unit-warp-1-candidate', 'W01', 'unresolved viewports are not an observed failure')\n",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "core_pass_with_blocked",
+      "expected": "reject contradictory fixture",
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/synthetic-recompute-mu8ydq_6/recompute.py\", line 134, in <module>\n    assert observed_status == \"pass\", (row[\"alias\"], check[\"id\"], \"core pass with incomplete viewport\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('unit-warp-1-candidate', 'W01', 'core pass with incomplete viewport')\n",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "core_pass_with_failure",
+      "expected": "reject contradictory fixture",
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/synthetic-recompute-mu8ydq_6/recompute.py\", line 134, in <module>\n    assert observed_status == \"pass\", (row[\"alias\"], check[\"id\"], \"core pass with incomplete viewport\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('unit-warp-1-candidate', 'W01', 'core pass with incomplete viewport')\n",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "core_blocked_with_all_pass",
+      "expected": "reject contradictory fixture",
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/synthetic-recompute-mu8ydq_6/recompute.py\", line 146, in <module>\n    assert status == \"pass\", (row[\"alias\"], check[\"id\"], \"three passes require an observed core pass\")\n           ^^^^^^^^^^^^^^^^\nAssertionError: ('unit-warp-1-candidate', 'W01', 'three passes require an observed core pass')\n",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "missing_viewport",
+      "expected": "reject contradictory fixture",
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/publication/synthetic-recompute-mu8ydq_6/recompute.py\", line 141, in <module>\n    assert observed_sizes == required, (row[\"alias\"], check[\"id\"], observed_sizes, required)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('unit-warp-1-candidate', 'W01', {(390, 640), (1440, 900)}, {(320, 480), (390, 640), (1440, 900)})\n",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "no_observed_candidate_result",
+      "expected": "accept fixture",
+      "exitCode": 0,
+      "stderr": "",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "confirmed_both_all_fail",
+      "expected": "accept fixture",
+      "exitCode": 0,
+      "stderr": "",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "one_viewport_regression",
+      "expected": "accept fixture",
+      "exitCode": 0,
+      "stderr": "",
+      "syntheticOnly": true,
+      "passed": true
+    },
+    {
+      "case": "candidate_major_loss",
+      "expected": "accept fixture",
+      "exitCode": 0,
+      "stderr": "",
+      "syntheticOnly": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,1 @@
+globalThis.d1=await native(()=>tool('[download SVG]'),'extended-none');info(d1);await wait(1400);if(await btn('export').getAttribute('aria-expanded')==='true'){await key('Escape');await wait(500)};if(await btn('export').getAttribute('aria-expanded')!=='true')await tool('export');await tool('character set: extended');info(await describe())

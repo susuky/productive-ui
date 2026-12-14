@@ -1,0 +1,203 @@
+{
+  "startedAt": "2026-12-14T18:48:06.889Z",
+  "configuredViewport": {
+    "width": 1440,
+    "height": 900,
+    "isMobile": false,
+    "hasTouch": false
+  },
+  "alias": "Z36",
+  "steps": [],
+  "events": [
+    [
+      "2026-12-14T18:48:06.999Z",
+      "goto",
+      "http://127.0.0.1:42985/blind/translate/Z36/index.html"
+    ],
+    [
+      "2026-12-14T18:48:07.564Z",
+      "checkpoint",
+      "T12-initial"
+    ],
+    [
+      "2026-12-14T18:48:07.610Z",
+      "Tab",
+      6,
+      "locator('select').visible().first()",
+      [
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Save copy"
+        ],
+        [
+          "BUTTON",
+          "Language pack"
+        ],
+        [
+          "BUTTON",
+          "Review drafts and empty entries"
+        ],
+        [
+          "INPUT",
+          "Search"
+        ],
+        [
+          "SELECT",
+          "Status"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:48:07.610Z",
+      "key",
+      "d"
+    ],
+    [
+      "2026-12-14T18:48:07.615Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:48:08.013Z",
+      "checkpoint",
+      "T12-draft-list"
+    ],
+    [
+      "2026-12-14T18:48:08.014Z",
+      "key",
+      "r"
+    ],
+    [
+      "2026-12-14T18:48:08.195Z",
+      "Shift+Tab",
+      3,
+      "getByRole('button', { name: /Review.*(?:draft|unfinished)/i }).visible().first()",
+      [
+        [
+          "SELECT",
+          "Status"
+        ],
+        [
+          "INPUT",
+          "Search"
+        ],
+        [
+          "BUTTON",
+          "Review unfinished entries in these results"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:48:08.195Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:48:08.829Z",
+      "checkpoint",
+      "T12-review-1"
+    ],
+    [
+      "2026-12-14T18:48:08.830Z",
+      "key",
+      "Control+Enter"
+    ],
+    [
+      "2026-12-14T18:48:09.498Z",
+      "checkpoint",
+      "T12-review-2"
+    ],
+    [
+      "2026-12-14T18:48:09.499Z",
+      "key",
+      "Control+Enter"
+    ],
+    [
+      "2026-12-14T18:48:10.178Z",
+      "checkpoint",
+      "T12-review-3"
+    ],
+    [
+      "2026-12-14T18:48:10.178Z",
+      "key",
+      "Control+Enter"
+    ],
+    [
+      "2026-12-14T18:48:10.697Z",
+      "checkpoint",
+      "T12-after"
+    ],
+    [
+      "2026-12-14T18:48:10.697Z",
+      "close tab"
+    ],
+    [
+      "2026-12-14T18:48:10.797Z",
+      "goto",
+      "http://127.0.0.1:42985/blind/translate/Z36/index.html"
+    ],
+    [
+      "2026-12-14T18:48:11.382Z",
+      "checkpoint",
+      "T12-reopened"
+    ],
+    [
+      "2026-12-14T18:48:11.429Z",
+      "Tab",
+      2,
+      "getByRole('button', { name: /^Save copy/i }).visible().first()",
+      [
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Save copy"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:48:11.429Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:48:11.434Z",
+      "download",
+      "core/three/Z36/1440x900/T12-kept--zh-Hant-catalog.json"
+    ],
+    [
+      "2026-12-14T18:48:11.525Z",
+      "native",
+      {
+        "id": "T12-kept",
+        "at": "2026-12-14T18:48:11.525Z",
+        "file": "core/three/Z36/1440x900/T12-kept--zh-Hant-catalog.json",
+        "readback": "core/three/Z36/1440x900/T12-kept.readback.json",
+        "counts": [
+          15,
+          2,
+          3
+        ],
+        "fields": 105,
+        "diff": []
+      }
+    ],
+    [
+      "2026-12-14T18:48:11.526Z",
+      "close context"
+    ]
+  ],
+  "actualViewport": {
+    "width": 1440,
+    "height": 900,
+    "scale": 1,
+    "visualWidth": 1440,
+    "visualHeight": 900
+  }
+}

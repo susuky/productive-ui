@@ -1,0 +1,111 @@
+- banner:
+  - text: Reed
+  - button "Plans · Breakwater": Breakwater
+  - status: Saved locally
+  - button "Undo (Ctrl+Z)" [disabled]
+  - button "Redo (Ctrl+Shift+Z)" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - heading "Reed warp planner" [level=1]
+  - region "Warp preview":
+    - text: 28 cm wide 224 ends 265 cm / end 8 ends / cm
+    - group "Preview width":
+      - button "Full warp" [pressed]
+      - button "1 repeat"
+    - button "Plan settings"
+    - img "Full warp from left to right, 4 × 14 C01, 12 I07, 4 T11, 10 I07, 4 R03, 12 C01"
+  - region "Stripe order":
+    - heading "Stripe order" [level=2]
+    - text: Repeat
+    - button "Decrease repeat count"
+    - textbox "Repeat count": "4"
+    - button "Increase repeat count"
+    - button "Add stripe"
+    - text: No. Yarn Ends Order 1
+    - button "Change yarn for stripe 1, Chalk C01"
+    - button "Decrease ends for stripe 1"
+    - textbox "Ends for stripe 1": "14"
+    - button "Increase ends for stripe 1"
+    - button "Move stripe 1 earlier" [disabled]
+    - button "Move stripe 1 later"
+    - button "More actions for stripe 1"
+    - text: "2"
+    - button "Change yarn for stripe 2, Indigo I07"
+    - button "Decrease ends for stripe 2"
+    - textbox "Ends for stripe 2": "12"
+    - button "Increase ends for stripe 2"
+    - button "Move stripe 2 earlier"
+    - button "Move stripe 2 later"
+    - button "More actions for stripe 2"
+    - text: "3"
+    - button "Change yarn for stripe 3, Terracotta T11"
+    - button "Decrease ends for stripe 3"
+    - textbox "Ends for stripe 3": "4"
+    - button "Increase ends for stripe 3"
+    - button "Move stripe 3 earlier"
+    - button "Move stripe 3 later"
+    - button "More actions for stripe 3"
+    - text: "4"
+    - button "Change yarn for stripe 4, Indigo I07"
+    - button "Decrease ends for stripe 4"
+    - textbox "Ends for stripe 4": "10"
+    - button "Increase ends for stripe 4"
+    - button "Move stripe 4 earlier"
+    - button "Move stripe 4 later"
+    - button "More actions for stripe 4"
+    - text: "5"
+    - button "Change yarn for stripe 5, Reed R03"
+    - button "Decrease ends for stripe 5"
+    - textbox "Ends for stripe 5": "4"
+    - button "Increase ends for stripe 5"
+    - button "Move stripe 5 earlier"
+    - button "Move stripe 5 later"
+    - button "More actions for stripe 5"
+    - text: "6"
+    - button "Change yarn for stripe 6, Chalk C01"
+    - button "Decrease ends for stripe 6"
+    - textbox "Ends for stripe 6": "12"
+    - button "Increase ends for stripe 6"
+    - button "Move stripe 6 earlier"
+    - button "Move stripe 6 later" [disabled]
+    - button "More actions for stripe 6"
+    - text: 56 ends × 4 repeats 224 ends
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - strong: 1 short
+    - table:
+      - rowgroup:
+        - row "Yarn Ends Pull (m) Stock (m) Balance":
+          - columnheader "Yarn"
+          - columnheader "Ends"
+          - columnheader "Pull (m)"
+          - columnheader "Stock (m)"
+          - columnheader "Balance"
+      - rowgroup:
+        - row "Chalk C01 104 275.60 300.00 24.40 m left":
+          - rowheader "Chalk C01"
+          - cell "104"
+          - cell "275.60"
+          - cell "300.00"
+          - cell "24.40 m left"
+        - row "Indigo I07 88 233.20 230.00 3.20 m short":
+          - rowheader "Indigo I07"
+          - cell "88"
+          - cell "233.20"
+          - cell "230.00"
+          - cell "3.20 m short"
+        - row "Terracotta T11 16 42.40 65.00 22.60 m left":
+          - rowheader "Terracotta T11"
+          - cell "16"
+          - cell "42.40"
+          - cell "65.00"
+          - cell "22.60 m left"
+        - row "Reed R03 16 42.40 53.00 10.60 m left":
+          - rowheader "Reed R03"
+          - cell "16"
+          - cell "42.40"
+          - cell "53.00"
+          - cell "10.60 m left"
+    - text: Total yarn 593.60 m
+- status

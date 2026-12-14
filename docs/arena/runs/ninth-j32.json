@@ -1,0 +1,443 @@
+{
+  "kind": "agent-evaluation",
+  "id": "ninth-j32",
+  "task": "ninth-translate",
+  "studyTask": "translate",
+  "entry": "index.html",
+  "prompt": "arena/transfer-ninth/inputs/translate/TASK.md",
+  "candidate": "docs/arena/candidates/ninth-j32",
+  "status": "completed",
+  "cohort": "skill-transfer-ninth-2026-12-14",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "modelIdentityBasis": "Requested dispatch parameters; Host runtime receipt unavailable.",
+  "runtimeModelReceipt": null,
+  "fixtureRevision": "transfer-ninth-inputs-2026-12-14",
+  "arm": "oil-ui",
+  "armName": "Oil UI",
+  "condition": "oil-ui",
+  "skillRevision": "a772af1462db73c28fec763797fa893eccb6936c",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 802.922,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "j32",
+    "startedAt": "2026-12-14T19:00:54.553Z",
+    "endedAt": "2026-12-14T19:14:17.475Z",
+    "elapsedSeconds": 802.922,
+    "workingSeconds": 802.922,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/j32/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [
+    "Intermittent WebCodex connection timeouts and internal errors, including two initial reads of TASK.md, three retries while reading the source, source writing, screenshot and check retrieval. Retried with the same request IDs. No observed queue interval deducted.",
+    "One oversized combined write returned INVALID_ARGUMENT. Split into smaller commands.",
+    "The initial visual harness duplicated a closing brace when extracting the assigned shoot.mjs lintPage for Playwright. SyntaxError at all three sizes retained in output/visual-start.log with failure screenshots."
+  ],
+  "interventions": [],
+  "generationNotes": {
+    "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/firsts/j32/delivery.json",
+    "fields": {}
+  },
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-ninth-translate-v1",
+  "generatedAt": "2026-12-14T19:14:17.475Z",
+  "published": true,
+  "environment": {
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "executablePath": "/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "gpu": false,
+    "headless": true,
+    "origin": "http://127.0.0.1:39477",
+    "network": "同源指定路徑及本機 Blob，外部請求封鎖",
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 900,
+        "isMobile": false,
+        "hasTouch": false
+      },
+      {
+        "width": 390,
+        "height": 640,
+        "isMobile": true,
+        "hasTouch": true
+      },
+      {
+        "width": 320,
+        "height": 480,
+        "isMobile": true,
+        "hasTouch": true
+      }
+    ],
+    "receivers": "原版編輯器和導覽各用獨立新工作階段，與來源檔相同尺寸。",
+    "evidenceRoot": "review/group-3/",
+    "input": "桌面用鍵盤，手機用觸控與中文輸入，選單先觸控再選取項目。"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-ninth/protocol.json",
+    "states": [
+      {
+        "id": "TV1",
+        "name": "接手原稿",
+        "at": "乾淨環境開啟原始繁中目錄，尚未開始修改。"
+      },
+      {
+        "id": "TV2",
+        "name": "修正缺漏",
+        "at": "T03，問候缺少 {guest}，正要修正。若原生提示先出現，記錄該提示及返回修改處。"
+      },
+      {
+        "id": "TV3",
+        "name": "多變數校閱",
+        "at": "T06，已輸入新順序，核准前的可操作畫面。"
+      },
+      {
+        "id": "TV4",
+        "name": "交接稿",
+        "at": "T07，交接稿重新開啟後，回到準備交接的位置。"
+      }
+    ],
+    "review": "arena/transfer-ninth/reviews/translate/group-3"
+  },
+  "checks": [
+    {
+      "key": "T01",
+      "name": "T01 · 保留舊工作",
+      "status": "passed",
+      "observation": "原版存下 guide.intro 草稿後換入口，可聚焦編輯「館員的備註」。另開新環境讀入冬季繁中原卡，20 條中 12 核准、5 草稿、3 空白，舊稿與原卡各自下載均吻合。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T02",
+      "name": "T02 · 找出待審項目",
+      "status": "passed",
+      "observation": "草稿清單含問候、站序、觀展提示、燈籠故事與鐘的說明共 5 條。以 Welcome 縮到問候，可讀舊譯「嗨，{guest}！」及訪客名字的用途。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T03",
+      "name": "T03 · 保護動態欄位",
+      "status": "passed",
+      "observation": "「午安！」留在編輯區並指出缺少 {guest}。補為「午安，{guest}！」後進度升至 13，問候退出待審草稿。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T04",
+      "name": "T04 · 復原及重做",
+      "status": "passed",
+      "observation": "Undo 後回到 12 筆核准，Welcome 查詢重新顯示原草稿。Redo 後 13 筆核准，可從全部項目讀到新問候。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T05",
+      "name": "T05 · 空白補譯",
+      "status": "passed",
+      "observation": "從 3 筆空白找到明信片，存「冬港明信片」後空白剩 2、核准維持 13。草稿清單可找回，核准升為 14。下載比對保留原附註。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T06",
+      "name": "T06 · 調換變數次序",
+      "status": "passed",
+      "observation": "核准「共 {total} 站，目前第 {index} 站」後，已核准 15、草稿 3、空白 2，下載全欄吻合。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T07",
+      "name": "T07 · 保護字稿並重新開啟",
+      "status": "passed",
+      "observation": "清除後 14 筆核准，復原明信片後 15 筆。取消 temporary 後館名為「燈塔館」。關頁重開下載，三筆修改與原本 17 筆皆保留。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T08",
+      "name": "T08 · 可編目錄交接",
+      "status": "passed",
+      "observation": "實際下載 gallery-catalog/1，4 項頂層資料、筆數及 20 × 5 欄正確。全新原版接手後核准「港口的三件藏品。」，再下載核對，核准共 16。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T09",
+      "name": "T09 · 原生語言包",
+      "status": "passed",
+      "observation": "於原交接工作階段下載 zh-Hant 語言包。20 鍵逐一吻合，15 個已核准譯文、5 個英文原文，導言仍為英文。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T10",
+      "name": "T10 · 展場讀回",
+      "status": "passed",
+      "observation": "獨立導覽載入下載檔後顯示「午安，Mina！」及第一站英文故事。第二站明信片、站序與「紙上的墨與鹽。」吻合，第三站為黃銅鐘與 End of tour，返回第二站內容完整。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T11",
+      "name": "T11 · 切換真實目錄",
+      "status": "passed",
+      "observation": "切換原版 fr.json 後，20 筆中 15 核准、3 草稿、2 空白，搜尋 guide.hello 讀到 Bienvenue, {guest} !，清單及下載無繁中殘留。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    },
+    {
+      "key": "T12",
+      "name": "T12 · 連續校閱的改善",
+      "status": "passed",
+      "observation": "三條均逐一核閱，僅狀態改變。1440x900 為 12 + 3，少 9 次，390x640 為 3 + 3，少 2 次，320x480 為 3 + 3，少 2 次。",
+      "evidence": [
+        "core/Z13/1440x900/actions.ndjson",
+        "core/Z13/390x640/actions.ndjson",
+        "core/Z13/320x480/actions.ndjson"
+      ],
+      "detail": "",
+      "reviewHistory": {},
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "Z13",
+    "blockedPreviews": [],
+    "previewHistory": [],
+    "reviewHistory": [],
+    "firstFailures": null,
+    "recovery": null,
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": [
+        "core/Z13/1440x900/T08-catalog-readback.json",
+        "core/Z13/390x640/T08-catalog-readback.json",
+        "core/Z13/320x480/T08-catalog-readback.json"
+      ]
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-ninth/j32-1440x900-initial.webp",
+    "mobile": "images/transfer-ninth/j32-390x640-initial.webp",
+    "short": "images/transfer-ninth/j32-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-ninth/j32-1440x900-active.webp",
+    "mobile": "images/transfer-ninth/j32-390x640-active.webp",
+    "short": "images/transfer-ninth/j32-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": null,
+      "requestedModel": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T20:15:15.254156+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/reviews/translate/group-3/visual.json",
+      "alias": "Z13",
+      "visualOrder": [
+        [
+          "Z27"
+        ],
+        [
+          "Z17"
+        ],
+        [
+          "Z20"
+        ],
+        [
+          "Z13"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "Z27"
+        ],
+        [
+          "Z17"
+        ],
+        [
+          "Z13"
+        ],
+        [
+          "Z20"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "Z27"
+        ],
+        [
+          "Z17"
+        ],
+        [
+          "Z20"
+        ],
+        [
+          "Z13"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE",
+    "LICENSE-Productive-UI.txt",
+    "README.md",
+    "catalogs/fr.json",
+    "catalogs/zh-Hant.json",
+    "editor.js",
+    "guide/en.json",
+    "guide/guide.js",
+    "guide/index.html",
+    "index.html",
+    "style.css"
+  ],
+  "source": "candidates/ninth-j32/index.html",
+  "editableSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-ninth/firsts/j32",
+  "rebuildInstructions": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/SOURCE.md",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/firsts/j32/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T22:05:47.206021+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-ninth/firsts/j32/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": null
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-ninth/guides/oil-ui/GUIDE.md"
+}

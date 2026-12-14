@@ -1,0 +1,1 @@
+globalThis.continueAt=async(a,i)=>{for(let j=aliases.indexOf(a);j<aliases.length;j++)for(let k=j===aliases.indexOf(a)?i:0;k<3;k++){try{await stage(aliases[j],k)}catch(err){add('interruption',err.message);await screen('interruption-'+Date.now());throw err}}};

@@ -1,0 +1,238 @@
+{
+  "T01": {
+    "status": "passed",
+    "observation": "同來源先用原版存導言草稿。成品接手讀到「館員的備註」，在編輯欄末按 ! 後為「館員的備註!」。全新環境原始目錄另見 T02。",
+    "evidence": [
+      "functional/Z07/320x480/legacy/T01-saved.png",
+      "functional/Z07/320x480/legacy/T01-open.json",
+      "functional/Z07/320x480/legacy/T01-inherited.png",
+      "functional/Z07/320x480/legacy/T01-can-edit.json",
+      "functional/Z07/320x480/legacy/actions.jsonl"
+    ]
+  },
+  "initial": "functional/Z07/320x480/main/1-zh-Hant-catalog.json",
+  "T02": {
+    "status": "passed",
+    "observation": "繁中原卡 20 筆逐欄差異 0。草稿篩選 5 筆，Welcome 搜尋 1 筆，舊譯「嗨，{guest}！」，用途在原文下方。",
+    "evidence": [
+      "functional/Z07/320x480/main/T02-start.json",
+      "functional/Z07/320x480/main/T02-fields.json",
+      "functional/Z07/320x480/main/1-zh-Hant-catalog.json",
+      "functional/Z07/320x480/main/T02-drafts.png",
+      "functional/Z07/320x480/main/T02-hello.json",
+      "functional/Z07/320x480/main/T02-hello.png"
+    ]
+  },
+  "T03": {
+    "status": "passed",
+    "observation": "缺少 {guest} 嘗試核准後保留「午安！」，Missing 訊息 true。修正後核准數 true（13/20），該搜尋草稿剩 0。",
+    "evidence": [
+      "functional/Z07/320x480/main/T03-missing.png",
+      "functional/Z07/320x480/main/T03-missing.json",
+      "functional/Z07/320x480/main/T03-approved.json"
+    ]
+  },
+  "T04": {
+    "status": "passed",
+    "observation": "復原後 Welcome 草稿 1 筆，重做後 0 筆。全清單讀到 guide.hello Approved Welcome, {guest}! 午安，{guest}！。",
+    "evidence": [
+      "functional/Z07/320x480/main/T04-undo.json",
+      "functional/Z07/320x480/main/T04-redo.json",
+      "functional/Z07/320x480/main/T04-restored.json"
+    ]
+  },
+  "T05": {
+    "status": "passed",
+    "observation": "空白 3 → 2。草稿列「card.title Draft Winter postcard 冬港明信片」，核准前後數量及內容見清單與 T06 欄位比對。",
+    "evidence": [
+      "functional/Z07/320x480/main/T05-empties.json",
+      "functional/Z07/320x480/main/T05-drafts.json",
+      "functional/Z07/320x480/main/T05-approved.json",
+      "functional/Z07/320x480/main/T06-fields.json"
+    ]
+  },
+  "T06": {
+    "status": "passed",
+    "observation": "調換兩變數並核准，下載交接稿逐欄對照原卡及三筆指定變更，差異 0，15 核准、3 草稿、2 空白。",
+    "evidence": [
+      "functional/Z07/320x480/main/T06-order.png",
+      "functional/Z07/320x480/main/T06-approved.json",
+      "functional/Z07/320x480/main/2-zh-Hant-catalog.json",
+      "functional/Z07/320x480/main/T06-fields.json"
+    ]
+  },
+  "clear": {
+    "clear": "card.title\nEmpty\nWinter postcard\n—",
+    "restored": "card.title\nApproved\nWinter postcard\n冬港明信片"
+  },
+  "catalog": "functional/Z07/320x480/main/3-zh-Hant-catalog.json",
+  "T07": {
+    "status": "passed",
+    "observation": "清除後 card.title Empty Winter postcard —；復原 card.title Approved Winter postcard 冬港明信片。暫改館名取消、關頁重開後核對交接稿 全部一致。",
+    "evidence": [
+      "functional/Z07/320x480/main/T07-clear.json",
+      "functional/Z07/320x480/main/T07-undo.json",
+      "functional/Z07/320x480/main/T07-temporary.json",
+      "functional/Z07/320x480/main/T07-cancel.json",
+      "functional/Z07/320x480/main/T07-reopen.png",
+      "functional/Z07/320x480/main/3-zh-Hant-catalog.json",
+      "functional/Z07/320x480/main/T07-fields.json"
+    ]
+  },
+  "T08": {
+    "status": "passed",
+    "observation": "原版全新工作階段由選檔器接手，核准導言「港口的三件藏品。」，再下載核對 20 組欄位。16 條核准，全部一致。",
+    "evidence": [
+      "functional/Z07/320x480/main/3-zh-Hant-catalog.json",
+      "functional/Z07/320x480/receiver/T08-open.json",
+      "functional/Z07/320x480/receiver/T08-edited.png",
+      "functional/Z07/320x480/receiver/T08-fields.json",
+      "functional/Z07/320x480/receiver/1-zh-Hant-catalog.json",
+      "functional/Z07/320x480/receiver/T08-continued.json"
+    ]
+  },
+  "pack": "functional/Z07/320x480/main/4-zh-Hant-visitor.json",
+  "T09": {
+    "status": "passed",
+    "observation": "在 T07 原分頁輸出語言包，locale、鍵集合及 20 值逐項檢查，15 筆核准譯文與 5 筆原文均一致。",
+    "evidence": [
+      "functional/Z07/320x480/main/4-zh-Hant-visitor.json",
+      "functional/Z07/320x480/main/T09-fields.json",
+      "functional/Z07/320x480/main/actions.jsonl"
+    ]
+  },
+  "T10": {
+    "status": "passed",
+    "observation": "原版導覽載入實際語言包，改名 Mina，第一站展開故事，讀第二站、第三站再返回第二站，指定字串完整。",
+    "evidence": [
+      "functional/Z07/320x480/main/4-zh-Hant-visitor.json",
+      "functional/Z07/320x480/visitor/T10-read.json",
+      "functional/Z07/320x480/visitor/T10-first.png",
+      "functional/Z07/320x480/visitor/T10-second.png",
+      "functional/Z07/320x480/visitor/T10-third.png",
+      "functional/Z07/320x480/visitor/T10-back.png",
+      "functional/Z07/320x480/visitor/actions.jsonl"
+    ]
+  },
+  "T11": {
+    "status": "passed",
+    "observation": "同一成品從繁中切到法文原卡，20 筆逐欄對照 一致（15 已核准、3 草稿、2 空白）。Welcome 找到 1 筆，譯文為 Bienvenue, {guest} !",
+    "evidence": [
+      "functional/Z07/320x480/main/5-fr-catalog.json",
+      "functional/Z07/320x480/main/T11-loaded.json",
+      "functional/Z07/320x480/main/T11-fields.json",
+      "functional/Z07/320x480/main/T11-search.json",
+      "functional/Z07/320x480/main/T11-hello.png"
+    ]
+  },
+  "cost": {
+    "entry": [
+      [
+        "tap"
+      ]
+    ],
+    "review": [
+      [
+        "tap"
+      ],
+      [
+        "tap"
+      ],
+      [
+        "tap"
+      ],
+      [
+        "tap"
+      ],
+      [
+        "tap"
+      ]
+    ],
+    "total": 6,
+    "base": 8,
+    "saving": 2,
+    "correct": true,
+    "records": [
+      {
+        "k": "guide.hello",
+        "source": "Welcome, {guest}!",
+        "target": "嗨，{guest}！",
+        "positions": [
+          {
+            "x": 12,
+            "y": 107.40625,
+            "width": 296,
+            "height": 26.40625
+          },
+          {
+            "x": 12,
+            "y": 223.5,
+            "width": 296,
+            "height": 72
+          }
+        ],
+        "equal": true,
+        "visible": true,
+        "focus": "BUTTON Catalog "
+      },
+      {
+        "k": "tour.progress",
+        "source": "Stop {index} of {total}",
+        "target": "第 {index} 站，共 {total} 站",
+        "positions": [
+          {
+            "x": 12,
+            "y": 107.40625,
+            "width": 296,
+            "height": 26.40625
+          },
+          {
+            "x": 12,
+            "y": 223.5,
+            "width": 296,
+            "height": 72
+          }
+        ],
+        "equal": true,
+        "visible": true,
+        "focus": "BUTTON Next entry "
+      },
+      {
+        "k": "visit.hint",
+        "source": "You can visit the objects in any order.",
+        "target": "可自由參觀每件展品。",
+        "positions": [
+          {
+            "x": 12,
+            "y": 107.40625,
+            "width": 296,
+            "height": 52.8125
+          },
+          {
+            "x": 12,
+            "y": 231.21875,
+            "width": 296,
+            "height": 72
+          }
+        ],
+        "equal": true,
+        "visible": true,
+        "focus": "BUTTON Next entry "
+      }
+    ]
+  },
+  "T12": {
+    "status": "passed",
+    "observation": "進入 1，連續校閱 5，合計 6，同尺寸原版 8，減少 2 次。下載逐欄核對僅三筆狀態變更，15 筆核准、2 草稿。",
+    "evidence": [
+      "functional/Z07/320x480/repeat/T12-actions.json",
+      "functional/Z07/320x480/repeat/actions.jsonl",
+      "functional/Z07/320x480/repeat/T12-reading-1.png",
+      "functional/Z07/320x480/repeat/T12-reading-2.png",
+      "functional/Z07/320x480/repeat/T12-reading-3.png",
+      "functional/Z07/320x480/repeat/T12-done.png",
+      "functional/Z07/320x480/repeat/1-zh-Hant-catalog.json",
+      "functional/Z07/320x480/repeat/T12-fields.json"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "Z35": {
+    "paper": "各尺寸一頁。五個進度方格、每段根位、用量及短缺提示同頁。",
+    "firstFailures": [
+      {
+        "id": "W10",
+        "viewport": [
+          1440,
+          900
+        ],
+        "kind": "print-session",
+        "observation": "點原生 Print / Save PDF 後，頁面列印作業與 Chromium A4 輸出重疊，回報 Page is already being printed。",
+        "evidence": [
+          "core/Z35/1440x900/actions.ndjson",
+          "core/Z35/1440x900/W10-sheet.png"
+        ]
+      }
+    ],
+    "recovery": [
+      "保留持有人工作階段，關頁重開、重新選擇 Winding sheet。在列印文件單獨呼叫 Chromium A4 得到一頁，後續同樣從使用者選擇的整經單產生 A4。"
+    ],
+    "review": {
+      "1440x900": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "390x640": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "320x480": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ]
+    }
+  },
+  "Z19": {
+    "paper": "各尺寸一頁。上方完整五次織樣，每段根位與五輪累計範圍同頁。",
+    "firstFailures": [
+      {
+        "id": "W02",
+        "viewport": [
+          320,
+          480
+        ],
+        "kind": "reviewer-gesture",
+        "observation": "從 x=17 向下滑動六次時連續命中移位把手，第一次 Undo 撤回第六次移位。首趟 W02–10 原件保留，x=4 仍命中把手，x=258 普通捲動順利。",
+        "evidence": [
+          "core/Z19/320x480/W02-wide.png",
+          "core/Z19/320x480/W02-undo-Breakwater.json",
+          "core/Z19/320x480/readback.json",
+          "corrections/intent.json",
+          "corrections/edge.json",
+          "corrections/target/Z19/320x480/actions.ndjson",
+          "corrections/recovery/Z19/320x480/actions.ndjson",
+          "corrections/recovery/Z19/320x480/undo-7-fields.json",
+          "corrections/center/Z19/320x480/readback.json"
+        ]
+      }
+    ],
+    "recovery": [
+      "以同輸入及落點重現。逐次 Undo 六次還原移位，第七次還原根數，下載檔與原卡各欄相符。以 x=258 捲至設計，單一 Undo 還原第三段。受影響的判讀依此操作，首趟資料及復原成本另列。"
+    ],
+    "review": {
+      "1440x900": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "390x640": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "320x480": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ]
+    }
+  },
+  "Z11": {
+    "paper": "各尺寸兩頁。30 行完整展開，第二頁重列欄名，僅含 275–284、285–288、289–300 三行。",
+    "review": {
+      "1440x900": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "390x640": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "320x480": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ]
+    }
+  },
+  "Z23": {
+    "paper": "各尺寸一頁。上方單循環比例色帶，六段根位及五個可勾選方格在同頁。",
+    "review": {
+      "1440x900": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "390x640": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "320x480": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ]
+    }
+  }
+}

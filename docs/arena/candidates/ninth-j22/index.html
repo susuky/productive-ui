@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
+<title>Reed room · Warp planner</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="room.css">
+<script type="module" src="room.js"></script>
+</head>
+<body>
+<header class="toolbar">
+  <div class="wrap tools">
+    <span class="brand"><img src="mark.svg" alt="" width="33" height="33"><span>Reed room</span></span>
+    <button id="plans" class="subtle" aria-haspopup="dialog"><i data-icon="folder"></i>Plans<i data-icon="chev"></i></button>
+    <span class="space"></span>
+    <span id="save" role="status" title="Saved on this device"><i data-icon="check"></i><span>Saved</span></span>
+    <button class="icon" id="undo" title="Undo (Ctrl or ⌘ Z)" aria-label="Undo" disabled><i data-icon="undo"></i></button>
+    <button class="icon" id="redo" title="Redo (Ctrl or ⌘ Shift Z)" aria-label="Redo" disabled><i data-icon="redo"></i></button>
+    <button class="outline" id="export" title="Export editable plan as JSON" aria-label="Export JSON"><i data-icon="download"></i><span>Export JSON</span></button>
+    <button class="primary" id="sheet" title="Winding sheet" aria-label="Winding sheet" aria-haspopup="dialog"><i data-icon="print"></i><span>Winding sheet</span></button>
+  </div>
+</header>
+<main class="wrap" id="desk">
+  <section class="overview" aria-label="Plan summary">
+    <div class="namebox">
+      <label class="name"><input id="name" aria-label="Plan name" type="text" autocomplete="off" placeholder="Plan name" required><i data-icon="pen"></i></label>
+      <span class="name-error field-error"></span>
+    </div>
+    <dl class="numbers">
+      <div><dt>Warp ends</dt><dd id="total"></dd></div>
+      <div><dt>Width</dt><dd id="width"></dd></div>
+      <div><dt>Per end</dt><dd id="length"></dd></div>
+    </dl>
+    <button id="availability" aria-label="Check yarn stock"></button>
+  </section>
+  <section class="swatch" aria-label="Warp preview">
+    <div class="cloth">
+      <canvas id="fabric" role="img" aria-label="Warp preview"></canvas>
+      <div id="selected"></div>
+      <div id="tip" hidden></div>
+      <div class="view">
+        <button id="zoom" title="Show one repeat" aria-label="Show one repeat" aria-pressed="false"><i data-icon="zoom"></i><span>1 repeat</span></button>
+      </div>
+    </div>
+    <div id="ruler" aria-hidden="true"></div>
+  </section>
+  <nav id="tabs" aria-label="Planner sections">
+    <button data-tab="stripes" aria-pressed="true">Stripes</button>
+    <button data-tab="setup" aria-pressed="false">Setup</button>
+    <button data-tab="stock" aria-pressed="false">Stock<span class="dot"></span></button>
+  </nav>
+  <div id="panels" data-view="stripes">
+    <section class="panel current" id="stripes" aria-label="Stripes">
+      <div class="headline">
+        <h2>Stripes</h2>
+        <div class="motif"><strong id="motif"></strong> ends</div>
+        <span class="space"></span>
+        <label for="repeat">Repeats</label><div id="rep-step"></div>
+      </div>
+      <div class="stripe grid captions" aria-hidden="true"><span>#</span><span>Yarn</span><span>Ends</span><span></span></div>
+      <div id="sequence"></div>
+      <button id="add"><i data-icon="plus"></i>Add stripe</button>
+    </section>
+    <section class="panel" id="setup" aria-label="Setup">
+      <div class="headline"><h2>Setup</h2></div>
+      <div id="settings"></div>
+      <details id="breakdown">
+        <summary><i data-icon="ruler"></i>Length per end<b id="result"></b><i data-icon="chev"></i></summary>
+        <dl id="math"></dl>
+      </details>
+    </section>
+    <section class="panel" id="stock" aria-label="Yarn stock" tabindex="-1">
+      <div class="headline"><h2>Yarn stock</h2><span class="space"></span>
+        <label class="toggle"><input type="checkbox" id="all">All cones</label>
+      </div>
+      <div id="stock-note"></div>
+      <table class="ledger"><thead><tr><th>Yarn</th><th>Ends</th><th>Pull (m)</th><th>Have (m)</th><th>Left (m)</th></tr></thead>
+        <tbody id="stock-lines"></tbody><tfoot id="stock-foot"></tfoot>
+      </table>
+    </section>
+  </div>
+  <p id="message" role="status"></p>
+</main>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="dialog-hd"><h2 id="library-title">Plans</h2><button class="icon" data-close title="Close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div class="dialog-bd">
+    <div class="plan-actions">
+      <button class="primary" id="new"><i data-icon="plus"></i>New plan</button>
+      <button class="outline" id="import"><i data-icon="upload"></i>Import JSON</button>
+      <input id="file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="problem" id="import-error" role="alert"></p>
+    <div id="cards"></div>
+    <div class="plan-actions" id="active-actions">
+      <button id="copy" class="subtle"><i data-icon="copy"></i>Duplicate</button>
+      <button id="restore" class="subtle"></button>
+    </div>
+    <div id="confirm" hidden>
+      <p id="confirm-text"></p><div class="plan-actions">
+      <button id="cancel" class="outline">Cancel</button><button id="proceed" class="danger"></button></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="actions" aria-labelledby="action-title">
+  <div class="dialog-hd"><h2 id="action-title">Stripe</h2><button class="icon" data-close title="Close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <div class="dialog-bd" id="stripe-actions"></div>
+</dialog>
+<dialog id="winding" aria-labelledby="sheet-title">
+  <div class="dialog-hd"><h2 id="sheet-title">Winding sheet</h2>
+    <button class="primary" id="print"><i data-icon="print"></i>Print</button>
+    <button class="icon" data-close title="Close" aria-label="Close"><i data-icon="x"></i></button></div>
+  <article id="paper"></article>
+</dialog>
+</body>
+</html>

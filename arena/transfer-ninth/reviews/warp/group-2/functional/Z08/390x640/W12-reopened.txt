@@ -1,0 +1,60 @@
+- banner:
+  - button "Plans"
+  - status "Saved on this device"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - region "Plan summary":
+    - textbox "Plan name": Steps
+    - term: Warp ends
+    - definition: "48"
+    - term: Width
+    - definition: 12 cm
+    - term: Per end
+    - definition: 125 cm
+    - button "In stock · Check stock": In stock
+  - region "Warp preview":
+    - 'img "Warp preview · 3 × 16 ends. Left to right: 10 I09, 6 S08"'
+    - button "Show one repeat": 1 repeat
+  - navigation "Planner sections":
+    - button "Stripes" [pressed]
+    - button "Setup"
+    - button "Stock"
+  - region "Stripes":
+    - strong: "16"
+    - text: ends Repeats
+    - button "Decrease Repeats"
+    - spinbutton "Repeats": "3"
+    - button "Increase Repeats"
+    - text: "1"
+    - combobox "Stripe 1 yarn":
+      - option "Chalk · C01"
+      - option "Indigo · I07"
+      - option "Terracotta · T11"
+      - option "Reed · R03"
+      - option "Madder · M15"
+      - option "Indigo · I09" [selected]
+      - option "Saffron · S08"
+      - option "Fog · F04"
+    - button "Decrease Stripe 1 ends"
+    - spinbutton "Stripe 1 ends": "10"
+    - button "Increase Stripe 1 ends"
+    - button "Stripe 1 actions"
+    - text: "2"
+    - combobox "Stripe 2 yarn":
+      - option "Chalk · C01"
+      - option "Indigo · I07"
+      - option "Terracotta · T11"
+      - option "Reed · R03"
+      - option "Madder · M15"
+      - option "Indigo · I09"
+      - option "Saffron · S08" [selected]
+      - option "Fog · F04"
+    - button "Decrease Stripe 2 ends"
+    - spinbutton "Stripe 2 ends": "6"
+    - button "Increase Stripe 2 ends"
+    - button "Stripe 2 actions"
+    - button "Add stripe"
+  - status

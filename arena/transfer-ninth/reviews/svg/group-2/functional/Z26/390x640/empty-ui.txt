@@ -1,0 +1,38 @@
+- link "a f":
+  - /url: https://github.com/lewish/asciiflow
+- button "files"
+- button "box"
+- button "select"
+- button "draw"
+- button "arrow"
+- button "line"
+- button "text"
+- button "export" [expanded]
+- button "[undo]"
+- button "[redo]"
+- button "view"
+- button "help"
+- region "Export":
+  - text: character set
+  - combobox "character set":
+    - option "extended"
+    - option "basic" [selected]
+  - text: wrap
+  - combobox "wrap":
+    - option "none"
+    - option "/* */"
+    - option "/***/"
+    - option "\"\"\" \"\"\""
+    - option "# hash" [selected]
+    - option "// slash"
+    - option "/// triple"
+    - option "-- dash"
+    - option "' apostrophe"
+    - 'option "``` backticks"'
+    - option "indent"
+    - option "; semicolon"
+  - text: text
+  - button "Copy text to clipboard" [disabled]: "[copy]"
+  - button "Text preview" [pressed]: "[preview]"
+  - button "SVG preview"
+  - region "Text preview": Draw or paste on the canvas to export.

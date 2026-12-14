@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed room · Warp planner</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="work">
+<header>
+<div class="wrap toolbar">
+<div class="brand"><img src="mark.svg" alt="" width="34" height="34"><span>Reed room</span></div>
+<button data-act="plans" class="planlink phone" aria-label="Open plans"><span class="job"></span><i data-icon="down"></i></button>
+<button data-act="plans" class="desk plain"><i data-icon="folder"></i>Plans</button>
+<div class="spacer"></div>
+<div id="saved" role="status"></div>
+<button class="ico" data-act="undo" title="Undo" aria-label="Undo"><i data-icon="undo"></i></button>
+<button class="ico" data-act="redo" title="Redo" aria-label="Redo"><i data-icon="redo"></i></button>
+<span class="rule desk"></span>
+<button data-act="import" class="desk plain"><i data-icon="import"></i>Import</button>
+<button data-act="export" class="desk plain"><i data-icon="export"></i>Export JSON</button>
+<button data-act="sheet" class="desk primary"><i data-icon="print"></i>Winding sheet</button>
+<button data-act="menu" class="phone ico" aria-label="More options, import, export and winding sheet" title="More options"><i data-icon="more"></i></button>
+</div>
+</header>
+<main class="wrap">
+<div id="writeIssue" role="alert" hidden></div>
+<h1 class="phone sr">Warp planner</h1>
+<div class="summary">
+<h1><button data-act="plans" class="planlink"><span class="job"></span><i data-icon="down"></i></button></h1>
+<div id="stats"></div>
+<button data-act="setup" class="outlined" aria-label="Plan setup"><i data-icon="settings"></i>Setup</button>
+</div>
+<section id="cloth" aria-label="Warp preview">
+<div id="ruler" aria-hidden="true"></div>
+<button id="warp" data-act="locate"><canvas id="fabric"></canvas><span id="markers"></span></button>
+<div id="brackets" aria-hidden="true"></div>
+</section>
+<div class="below">
+<section id="sequence" aria-label="Stripe order">
+<div class="tools">
+<h2 class="desk">Stripe order</h2>
+<div id="repeatGroup"><label for="repeat">Repeats</label><div id="repeatStep"></div></div>
+<span id="per"></span>
+<button data-act="zoom" class="plain" aria-pressed="false"></button>
+<div class="spacer"></div>
+<button data-act="add" class="accent desk"><i data-icon="plus"></i>Add stripe</button>
+</div>
+<nav aria-label="Workspace" class="phone">
+<button data-act="sequence" aria-pressed="true">Stripes</button>
+<button data-act="stock" aria-pressed="false">Stock <span id="shortFlag"></span></button>
+<div class="spacer"></div>
+<button data-act="add" class="accent"><i data-icon="plus"></i>Stripe</button>
+</nav>
+<div id="orders">
+<div class="grid cols"><span>#</span><span>Yarn</span><span>Ends</span><span>Range</span><span></span></div>
+<div id="rows"></div>
+</div>
+</section>
+<section id="stock" aria-label="Yarn stock">
+<div class="tools"><h2>Yarn stock</h2><span id="shortage"></span><div class="spacer"></div><b id="total"></b></div>
+<div id="inventory"></div>
+</section>
+</div>
+<div class="sr" id="announce" role="status"></div>
+</main>
+</div>
+<div id="paper" role="main"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<dialog id="modal" aria-labelledby="dialogName"></dialog>
+</body></html>

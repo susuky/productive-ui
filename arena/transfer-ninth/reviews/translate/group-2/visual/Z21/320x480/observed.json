@@ -1,0 +1,626 @@
+{
+  "startedAt": "2026-12-14T18:32:39.983Z",
+  "configuredViewport": {
+    "width": 320,
+    "height": 480,
+    "isMobile": true,
+    "hasTouch": true
+  },
+  "alias": "Z21",
+  "steps": [
+    {
+      "step": 1,
+      "state": "TV1",
+      "status": "observed",
+      "screenshot": "TV1.png",
+      "waitMs": 700,
+      "observation": "首次已載入 Beacon House 繁中目錄。",
+      "capturedAt": "2026-12-14T18:32:41.116Z",
+      "actualViewport": {
+        "width": 320,
+        "height": 480,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480
+      },
+      "eventsCount": 1
+    },
+    {
+      "step": 2,
+      "state": "TV2",
+      "status": "observed",
+      "screenshot": "TV2.png",
+      "waitMs": 3201,
+      "observation": "從草稿以 Welcome 找到問候，輸入午安！後嘗試核准。",
+      "capturedAt": "2026-12-14T18:32:45.530Z",
+      "actualViewport": {
+        "width": 320,
+        "height": 480,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480
+      },
+      "eventsCount": 16
+    },
+    {
+      "step": 3,
+      "state": "TV3",
+      "status": "observed",
+      "screenshot": "TV3.png",
+      "waitMs": 3200,
+      "observation": "問候與明信片已核准，進度變數已換序、核准前。",
+      "capturedAt": "2026-12-14T18:32:51.898Z",
+      "actualViewport": {
+        "width": 320,
+        "height": 480,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480
+      },
+      "eventsCount": 51
+    },
+    {
+      "step": 4,
+      "state": "TV4",
+      "status": "observed",
+      "screenshot": "TV4.png",
+      "waitMs": 1400,
+      "observation": "核准進度，清除明信片並復原，取消館名改動，同工作階段重開。",
+      "capturedAt": "2026-12-14T18:32:56.065Z",
+      "actualViewport": {
+        "width": 320,
+        "height": 480,
+        "scale": 1,
+        "visualWidth": 320,
+        "visualHeight": 480
+      },
+      "eventsCount": 72
+    }
+  ],
+  "events": [
+    [
+      "2026-12-14T18:32:40.063Z",
+      "goto",
+      "http://127.0.0.1:33967/blind/translate/Z21/index.html"
+    ],
+    [
+      "2026-12-14T18:32:41.151Z",
+      "tap",
+      "locator('select').visible().first()",
+      {
+        "x": 185,
+        "y": 213.40625,
+        "width": 116,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:41.274Z",
+      "key",
+      "Home"
+    ],
+    [
+      "2026-12-14T18:32:41.276Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:32:41.278Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:32:41.279Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:32:41.280Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:32:41.470Z",
+      "select",
+      "Draft"
+    ],
+    [
+      "2026-12-14T18:32:41.482Z",
+      "tap",
+      "locator('input[type=search]').visible().first()",
+      {
+        "x": 19,
+        "y": 213.40625,
+        "width": 160,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:41.605Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:41.608Z",
+      "insertText",
+      "Welcome"
+    ],
+    [
+      "2026-12-14T18:32:41.734Z",
+      "tap",
+      "locator('button').filter({ hasText: 'guide.hello' }).visible().first()",
+      {
+        "x": 11,
+        "y": 265.40625,
+        "width": 298,
+        "height": 103.171875
+      }
+    ],
+    [
+      "2026-12-14T18:32:41.890Z",
+      "tap",
+      "locator('textarea').visible().first()",
+      {
+        "x": 12,
+        "y": 233.53125,
+        "width": 296,
+        "height": 80
+      }
+    ],
+    [
+      "2026-12-14T18:32:42.033Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:42.036Z",
+      "insertText",
+      "午安！"
+    ],
+    [
+      "2026-12-14T18:32:42.169Z",
+      "tap",
+      "getByRole('button', { name: /^Approve\\b/i }).visible().first()",
+      {
+        "x": 165.5,
+        "y": 428,
+        "width": 142.5,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:45.544Z",
+      "tap",
+      "locator('textarea').visible().first()",
+      {
+        "x": 12,
+        "y": 233.53125,
+        "width": 296,
+        "height": 80
+      }
+    ],
+    [
+      "2026-12-14T18:32:45.682Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:45.686Z",
+      "insertText",
+      "午安，{guest}！"
+    ],
+    [
+      "2026-12-14T18:32:45.811Z",
+      "tap",
+      "getByRole('button', { name: /^Approve\\b/i }).visible().first()",
+      {
+        "x": 165.5,
+        "y": 428,
+        "width": 142.5,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:45.948Z",
+      "tap",
+      "locator('select').visible().first()",
+      {
+        "x": 185,
+        "y": 213.40625,
+        "width": 116,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:46.071Z",
+      "key",
+      "Home"
+    ],
+    [
+      "2026-12-14T18:32:46.073Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:32:46.262Z",
+      "select",
+      "All"
+    ],
+    [
+      "2026-12-14T18:32:46.269Z",
+      "tap",
+      "locator('input[type=search]').visible().first()",
+      {
+        "x": 19,
+        "y": 213.40625,
+        "width": 160,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:46.399Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:46.404Z",
+      "insertText",
+      "card.title"
+    ],
+    [
+      "2026-12-14T18:32:46.530Z",
+      "tap",
+      "locator('button').filter({ hasText: 'card.title' }).visible().first()",
+      {
+        "x": 11,
+        "y": 265.40625,
+        "width": 298,
+        "height": 101.3125
+      }
+    ],
+    [
+      "2026-12-14T18:32:46.666Z",
+      "tap",
+      "locator('textarea').visible().first()",
+      {
+        "x": 12,
+        "y": 206.796875,
+        "width": 296,
+        "height": 80
+      }
+    ],
+    [
+      "2026-12-14T18:32:46.800Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:46.807Z",
+      "insertText",
+      "冬港明信片"
+    ],
+    [
+      "2026-12-14T18:32:46.935Z",
+      "tap",
+      "getByRole('button', { name: /^Save draft/i }).visible().first()",
+      {
+        "x": 12,
+        "y": 428,
+        "width": 144.5,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:47.100Z",
+      "tap",
+      "locator('select').visible().first()",
+      {
+        "x": 185,
+        "y": 213.40625,
+        "width": 116,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:47.242Z",
+      "key",
+      "Home"
+    ],
+    [
+      "2026-12-14T18:32:47.245Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:32:47.247Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:32:47.251Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:32:47.253Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:32:47.453Z",
+      "select",
+      "Draft"
+    ],
+    [
+      "2026-12-14T18:32:47.467Z",
+      "tap",
+      "locator('input[type=search]').visible().first()",
+      {
+        "x": 19,
+        "y": 213.40625,
+        "width": 160,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:47.584Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:47.589Z",
+      "insertText",
+      "card.title"
+    ],
+    [
+      "2026-12-14T18:32:47.715Z",
+      "tap",
+      "locator('button').filter({ hasText: 'card.title' }).visible().first()",
+      {
+        "x": 11,
+        "y": 265.40625,
+        "width": 298,
+        "height": 103.171875
+      }
+    ],
+    [
+      "2026-12-14T18:32:47.851Z",
+      "tap",
+      "getByRole('button', { name: /^Approve\\b/i }).visible().first()",
+      {
+        "x": 165.5,
+        "y": 428,
+        "width": 142.5,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:48.021Z",
+      "tap",
+      "locator('input[type=search]').visible().first()",
+      {
+        "x": 19,
+        "y": 213.40625,
+        "width": 160,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:48.149Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:48.153Z",
+      "insertText",
+      "tour.progress"
+    ],
+    [
+      "2026-12-14T18:32:48.276Z",
+      "tap",
+      "locator('button').filter({ hasText: 'tour.progress' }).visible().first()",
+      {
+        "x": 11,
+        "y": 265.40625,
+        "width": 298,
+        "height": 103.171875
+      }
+    ],
+    [
+      "2026-12-14T18:32:48.421Z",
+      "tap",
+      "locator('textarea').visible().first()",
+      {
+        "x": 12,
+        "y": 233.53125,
+        "width": 296,
+        "height": 80
+      }
+    ],
+    [
+      "2026-12-14T18:32:48.566Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:48.569Z",
+      "insertText",
+      "共 {total} 站，目前第 {index} 站"
+    ],
+    [
+      "2026-12-14T18:32:51.912Z",
+      "tap",
+      "getByRole('button', { name: /^Approve\\b/i }).visible().first()",
+      {
+        "x": 165.5,
+        "y": 428,
+        "width": 142.5,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:52.066Z",
+      "tap",
+      "locator('select').visible().first()",
+      {
+        "x": 185,
+        "y": 213.40625,
+        "width": 116,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:52.189Z",
+      "key",
+      "Home"
+    ],
+    [
+      "2026-12-14T18:32:52.191Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:32:52.381Z",
+      "select",
+      "All"
+    ],
+    [
+      "2026-12-14T18:32:52.389Z",
+      "tap",
+      "locator('input[type=search]').visible().first()",
+      {
+        "x": 19,
+        "y": 213.40625,
+        "width": 160,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:52.516Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:52.521Z",
+      "insertText",
+      "card.title"
+    ],
+    [
+      "2026-12-14T18:32:52.647Z",
+      "tap",
+      "locator('button').filter({ hasText: 'card.title' }).visible().first()",
+      {
+        "x": 11,
+        "y": 265.40625,
+        "width": 298,
+        "height": 103.171875
+      }
+    ],
+    [
+      "2026-12-14T18:32:52.787Z",
+      "tap",
+      "getByRole('button', { name: /^Clear\\b/ }).visible().first()",
+      {
+        "x": 266.4375,
+        "y": 162.796875,
+        "width": 41.5625,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:53.133Z",
+      "tap",
+      "getByRole('button', { name: /^Undo\\b/ }).visible().first()",
+      {
+        "x": 172.09375,
+        "y": 6,
+        "width": 44,
+        "height": 42
+      }
+    ],
+    [
+      "2026-12-14T18:32:53.271Z",
+      "tap",
+      "locator('input[type=search]').visible().first()",
+      {
+        "x": 19,
+        "y": 213.40625,
+        "width": 160,
+        "height": 44
+      }
+    ],
+    [
+      "2026-12-14T18:32:53.417Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:53.422Z",
+      "insertText",
+      "guide.title"
+    ],
+    [
+      "2026-12-14T18:32:53.546Z",
+      "tap",
+      "locator('button').filter({ hasText: 'guide.title' }).visible().first()",
+      {
+        "x": 11,
+        "y": 265.40625,
+        "width": 298,
+        "height": 103.171875
+      }
+    ],
+    [
+      "2026-12-14T18:32:53.680Z",
+      "tap",
+      "locator('textarea').visible().first()",
+      {
+        "x": 12,
+        "y": 206.796875,
+        "width": 296,
+        "height": 80
+      }
+    ],
+    [
+      "2026-12-14T18:32:53.817Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:32:53.821Z",
+      "insertText",
+      "temporary"
+    ],
+    [
+      "2026-12-14T18:32:53.950Z",
+      "tap",
+      "getByRole('button', { name: /^Cancel\\b/i }).visible().first()",
+      {
+        "x": 8,
+        "y": 3,
+        "width": 82.5,
+        "height": 42
+      }
+    ],
+    [
+      "2026-12-14T18:32:54.271Z",
+      "close tab"
+    ],
+    [
+      "2026-12-14T18:32:54.329Z",
+      "goto",
+      "http://127.0.0.1:33967/blind/translate/Z21/index.html"
+    ],
+    [
+      "2026-12-14T18:32:56.068Z",
+      "close context"
+    ]
+  ],
+  "actualViewport": {
+    "width": 320,
+    "height": 480,
+    "scale": 1,
+    "visualWidth": 320,
+    "visualHeight": 480
+  }
+}

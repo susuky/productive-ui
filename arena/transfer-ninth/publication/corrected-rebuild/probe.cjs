@@ -1,0 +1,19 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const id=process.argv[2],root=path.resolve(process.argv[3]),out=path.join(__dirname,id);fs.mkdirSync(out,{recursive:true});
+const row={id,at:new Date().toISOString(),pageErrors:[],outside:[],badResponses:[]};
+const srv=http.createServer((req,res)=>{const u=decodeURIComponent(new URL(req.url,'http://localhost').pathname),f=path.join(root,u.endsWith('/')?u+'index.html':u);if(!fs.existsSync(f)||!fs.statSync(f).isFile())return res.writeHead(404).end();res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml','.json':'application/json'})[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)});
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));let b;
+try{b=await chromium.launch({headless:true,executablePath:'/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',args:['--disable-gpu']});const origin='http://127.0.0.1:'+srv.address().port;
+const c=await b.newContext({viewport:{width:1440,height:900},locale:'en-US',deviceScaleFactor:1,serviceWorkers:'block'});const p=await c.newPage();p.setDefaultTimeout(7000);
+p.on('pageerror',e=>row.pageErrors.push(String(e)));p.on('response',r=>{if(r.status()>=400)row.badResponses.push([r.url(),r.status()])});await c.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():(row.outside.push(r.request().url()),r.abort()));
+await p.goto(origin+'/');await p.waitForTimeout(3200);await p.getByTestId('tool-text').click();await p.mouse.click(80,210);await p.keyboard.type('Build & Check');await p.keyboard.press('Enter');await p.getByTestId('export-button').click();
+await p.locator('select').first().waitFor();
+const preview=p.getByRole('button',{name:/(?:preview SVG|SVG preview)/i});const download=p.getByRole('button',{name:/download.*SVG/i}).or(p.getByRole('link',{name:/download.*SVG/i})).first();if(!(await download.isVisible()) && await preview.count())await preview.first().click();
+await p.screenshot({path:path.join(out,'preview.png')});fs.writeFileSync(path.join(out,'controls.txt'),await p.locator('body').ariaSnapshot());
+const [d]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:/download.*SVG/i}).or(p.getByRole('link',{name:/download.*SVG/i})).first().click()]);const file=path.join(out,'export.svg');await d.saveAs(file);row.download={filename:d.suggestedFilename(),bytes:fs.statSync(file).size};
+const receiver=await b.newContext({viewport:{width:800,height:300},serviceWorkers:'block',offline:true});const rp=await receiver.newPage();await rp.goto('file://'+file);await rp.evaluate(()=>document.fonts.ready);await rp.locator('text').first().click();await rp.keyboard.press('Control+a');
+row.artifact=await rp.evaluate(()=>({root:document.documentElement.localName,text:[...document.querySelectorAll('text')].map(x=>x.textContent).join('\n'),selection:String(getSelection()),parseErrors:document.querySelectorAll('parsererror').length,fonts:[...document.fonts].map(f=>({family:f.family,status:f.status}))}));await rp.screenshot({path:path.join(out,'offline.png')});
+assert.equal(row.artifact.root,'svg');assert(row.artifact.text.includes('Build & Check'));assert(row.artifact.selection.includes('Build & Check'));assert.equal(row.artifact.parseErrors,0);assert.equal(row.pageErrors.length,0);assert.equal(row.badResponses.length,0);assert.equal(row.outside.length,0);row.status='pass';row.browser=b.version();await receiver.close();await c.close();
+}catch(e){row.status='failed';row.error=String(e);process.exitCode=1;}
+finally{if(b)await b.close();srv.closeAllConnections?.();await new Promise(r=>srv.close(r));row.endedAt=new Date().toISOString();fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(row,null,2)+'\n');console.log(JSON.stringify(row));}
+})();

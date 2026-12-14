@@ -1,0 +1,55 @@
+- banner:
+  - button "Plans"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - region "Plan summary":
+    - textbox "Plan name": Steps
+    - term: Warp ends
+    - definition: "48"
+    - term: Width
+    - definition: 12 cm
+    - term: Per end
+    - definition: 125 cm
+    - button "In stock · Check stock": In stock
+  - region "Warp preview":
+    - 'img "Warp preview · 3 × 16 ends. Left to right: 10 I09, 6 S08"'
+    - button "Show one repeat": 1 repeat
+  - navigation "Planner sections":
+    - button "Stripes"
+    - button "Setup"
+    - button "Stock" [pressed]
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - checkbox "All cones"
+    - text: All cones Enough yarn for this warp
+    - table:
+      - rowgroup:
+        - row "Yarn Ends Pull (m) Have (m) Left (m)":
+          - columnheader "Yarn"
+          - columnheader "Ends"
+          - columnheader "Pull (m)"
+          - columnheader "Have (m)"
+          - columnheader "Left (m)"
+      - rowgroup:
+        - row "Indigo I09 30 37.50 72.00 34.50":
+          - rowheader "Indigo I09"
+          - cell "30"
+          - cell "37.50"
+          - cell "72.00"
+          - cell "34.50"
+        - row "Saffron S08 18 22.50 34.50 12.00":
+          - rowheader "Saffron S08"
+          - cell "18"
+          - cell "22.50"
+          - cell "34.50"
+          - cell "12.00"
+      - rowgroup:
+        - row "Total 48 60.00":
+          - rowheader "Total"
+          - cell "48"
+          - cell "60.00"
+          - cell
+  - status

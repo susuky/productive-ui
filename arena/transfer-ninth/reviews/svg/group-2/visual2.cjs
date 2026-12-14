@@ -1,0 +1,1 @@
+globalThis.describe=async()=>[await visible(),await labels(),await focus()];globalThis.watchDialog=(name)=>p.once('dialog',async d=>{note('dialog',d.type(),d.message(),name);await d.accept(name)});watchDialog('Desk');await tool('[new drawing]');info(await describe())

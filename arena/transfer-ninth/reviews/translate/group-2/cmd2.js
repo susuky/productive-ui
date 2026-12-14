@@ -1,0 +1,1 @@
+const {select,hit,type,button,loc}=actions.for(u);await hit(loc("button").filter({hasText:'guide.hello'}).or(p.locator("button").filter({hasText:'guide.hello'})).first());await u.dump();await type('textarea','午安！');if(await button(/^Approve\b/i).isEnabled({timeout:700}))await hit(/^Approve\b/i);await u.capture(2,'observed','草稿中搜尋 Welcome，輸入午安！後嘗試核准。');await u.dump()
