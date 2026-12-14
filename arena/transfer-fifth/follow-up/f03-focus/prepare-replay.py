@@ -40,12 +40,15 @@ shutil.copy2(ROOT/"arena/transfer-fifth/inputs/svg-palettes/samples/harbor.svg",
 (dest/"helpers").mkdir()
 shutil.copy2(HERE/"replay-support/editor.cjs",dest/"helpers/editor.cjs")
 for source in HERE.glob("*.svg"):shutil.copy2(source,dest/source.name)
-# Restore older recorded screenshots from the revisions that already contain them.
+# Restore recorded screenshots and larger action traces from their published revisions.
 media=json.loads((HERE/"historical-review-screens.json").read_text())
 screens=set()
+traces=set()
 screen_revisions=[]
-for batch in [media,*media.get("additionalArchives",[])]:
-    selected={x["path"] for x in batch["screens"] if x["path"].startswith(review_name+"/")}
+trace_revisions=[]
+trace_archive=json.loads((HERE/"historical-review-traces.json").read_text())
+for batch in [media,*media.get("additionalArchives",[]),trace_archive]:
+    selected={x["path"] for x in batch.get("screens",batch.get("records",[])) if x["path"].startswith(review_name+"/")}
     if not selected:continue
     prefix=batch.get("location",media["location"])+"/"
     command=["git","archive",batch["revision"],"--",prefix+review_name]
@@ -57,9 +60,13 @@ for batch in [media,*media.get("additionalArchives",[])]:
                 out=dest/"recorded-review"/Path(relative).relative_to(review_name)
                 out.parent.mkdir(parents=True,exist_ok=True)
                 with archive.extractfile(member) as source,out.open("wb") as target:shutil.copyfileobj(source,target)
-    if proc.wait():raise RuntimeError("Recorded screenshots could not be restored.")
-    screens.update(selected)
-    screen_revisions.append(batch["revision"])
+    if proc.wait():raise RuntimeError("Recorded review files could not be restored.")
+    if "records" in batch:
+        traces.update(selected)
+        trace_revisions.append(batch["revision"])
+    else:
+        screens.update(selected)
+        screen_revisions.append(batch["revision"])
 review=dest/"review";review.mkdir()
 if args.version=="v27":shutil.copytree(HERE/review_name/"inputs",review/"inputs")
 if args.version=="v11":
@@ -119,6 +126,7 @@ for source in sources:
 record={"version":args.version,"recordedReview":str((HERE/review_name).relative_to(ROOT)),
  "recordedSite":str(site.relative_to(ROOT)),"recordedSnapshot":str((site.parent/"snapshot.tar.xz").relative_to(ROOT)) if (site.parent/"snapshot.tar.xz").is_file() else None,"preparedDirectory":str(dest),
  "restoredRecordedScreenshots":len(screens),"recordedScreenshotsRevision":screen_revisions[0] if len(screen_revisions)==1 else None,"recordedScreenshotsRevisions":screen_revisions,
+ "restoredRecordedTraces":len(traces),"recordedTracesRevisions":trace_revisions,
  "modifiedPreparedScriptPaths":changed,"sourceChange":"Only copied helper, fixture and version entry paths change. Original scripts, judgments, outputs and product files are retained."}
 (dest/"preparation.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
 if args.version=="v1":
