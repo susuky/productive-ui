@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-14T18:39:55.648Z",
+  "endedAt": "2026-12-14T18:57:25.981Z",
+  "observedWorkingSeconds": 1050.333,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Original Gallery Desk 1.0. Opened zh-Hant, searched and filtered; invalid placeholders blocked approval; valid edit, undo, redo and reload, catalog and pack downloads, opening French and reimporting, visitor Ari and expanded story, phone Clear and Undo passed. Original filtered approval left no editor focus. See output/baseline.log.",
+    "Compared stacked and aligned source–target frames on 320×480 with tour.progress. Selected inline insertable substitutions and aligned source/target.",
+    "Used headless Chromium 159 with --disable-gpu, Playwright and Node, en-US, scale 1, touch plus mobile mode for both phones, service workers blocked, requests limited to the temporary loopback server. CSS viewports were 1440×900, 390×640 and 320×480. Harness closes the browser and server in finally.",
+    "Phone walkthroughs at both sizes passed. Tapped row text and approval edge, saved a draft, undid/redid, corrected missing substitution via tap, skipped and returned to pending text, cancelled it, approved the last entry, undid, downloaded, opened French via picker, approved all five remaining rows, undid the final one and reloaded. See output/mobile-first.log.",
+    "Initial rendered audit and both 200% text variants reported zero findings. Initial axe reported page-has-heading-one in the mobile editor at both phone sizes. At 320 px Clear wrapped onto a separate line. Original captures and audit reports retained.",
+    "First desktop check failed because updating the row preview during native typing split Undo after each character. Intermediate correction left the first character after Undo. Moved pending indicators to stable nodes and changed row text on blur. Same native typing, Ctrl+Z and Ctrl+Shift+Z passed in output/check-replay.log. Both original failures are retained in output/check-final.log and output/check-fixed.log.",
+    "Fixed the duplicate phone List control, wrapping Clear and phone heading. Intermediate heading-order and small-text issues are retained in output/final.log. Final list and editor at all three sizes passed rendered audit and axe. Replayed 200% text with included then fixed root at all sizes without rendered findings or horizontal overflow. See output/replay.log.",
+    "Desktop keyboard and saved history passed. Filtered to guest, attempted invalid then valid approval, inserted a slot, restored and replayed across an unchanged save, checked forward focus, multiline pending text through navigation and reload, duplicate and reordered placeholders, invalid draft save and reload, Clear, Cancel, Undo and Redo.",
+    "Both phone journeys passed again in output/mobile-replay.log. At 320×480 the tested progress entry and invalid state fit the 324 px editor body, and the bottom of Approve was at y=473.",
+    "Compared complete downloaded catalog, untouched neighbors and every visitor string with saved entries while filtered. Loaded the actual pack in the original visitor guide, checked name, stop, floor, story, next and previous. Opened French, exported French pack, rejected a visitor pack as a catalog without losing work, reopened the downloaded Chinese catalog and matched all entries. Simulated a rejected localStorage write, checked the preserved text and prior data, retried successfully."
+  ],
+  "interventions": [],
+  "notes": "Repeated WebCodex MCP connection timeouts interrupted reads, writes and test collection. One combined command was rejected as INVALID_ARGUMENT and split for transmission. The target of 900 seconds was exceeded. No complete measured waiting-only interval was deducted. Request and response timeouts are included. No changes to supplied catalogs, license or visitor guide. Review text, position and history are retained in the tab. Saved catalog stays in gallery-desk/current-v1."
+}
