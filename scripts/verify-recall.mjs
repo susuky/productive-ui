@@ -58,6 +58,9 @@ async function noOverflow() {
   for (const [visibleWidth, content] of widths) assert(content <= visibleWidth + 1, JSON.stringify(widths));
 }
 async function audit(root, name) {
+  // Measure the answer after its 150 ms reveal animation has finished.
+  await page.locator('.meaning').evaluateAll(nodes =>
+    Promise.all(nodes.flatMap(node => node.getAnimations().map(animation => animation.finished))));
   await noOverflow();
   await capture(name);
   const result = await page.evaluate(auditInterface, { root, minTextPx: 14, targetPx: 24 });

@@ -1,0 +1,320 @@
+{
+  "verdict": "pass",
+  "overall": "pass",
+  "scope": "第九輪研究公開整合與完整交付",
+  "independent": true,
+  "completedAt": "2026-12-14T22:58:52.141631+00:00",
+  "blindDecision": "blind-decision.json",
+  "sealedAt": "2026-12-14T22:53:49.700011+00:00",
+  "revision": "a0c3a94bc68653648a543d02d6f2328c47797728",
+  "url": "https://susuky.github.io/productive-ui/arena/transfer-ninth-study.html",
+  "pagesRun": 49406858760,
+  "environment": {
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "devices": [
+      [
+        1440,
+        900,
+        "keyboard and mouse"
+      ],
+      [
+        390,
+        640,
+        "touch emulation"
+      ],
+      [
+        320,
+        480,
+        "touch emulation"
+      ]
+    ]
+  },
+  "blockingFindings": [],
+  "nonBlocking": [
+    {
+      "product": "ninth-j33",
+      "note": "320 寬剛複製的暫時訊息遮住部分預覽或下載標籤，訊息自行消失，實測可觸控下載。",
+      "msAfterObservation": 2818,
+      "hit": "↓ download SVG",
+      "after": "↓ download SVG"
+    },
+    {
+      "product": "ninth-j24",
+      "note": "320 寬剛複製的暫時訊息遮住部分預覽或下載標籤，訊息自行消失，實測可觸控下載。",
+      "msAfterObservation": 3322,
+      "hit": "↓ download SVG",
+      "after": "↓ download SVG"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "目的",
+      "outcome": "pass",
+      "observation": "織造規劃、翻譯校閱與 ASCIIFlow 擴充三種工作各有原始需求、四條件及每條件三個首次試作。研究頁的 36 個連結對應 36 個獨立識別。"
+    },
+    {
+      "criterion": "功能與資料",
+      "outcome": "pass",
+      "observation": "[36 筆公開紀錄](record-entries.json)均為 HTTP 200，12 個核心判定逐筆對到[原始首交](live-records.json)。投票選擇在重新載入後保留，9 份下載的 JSON 與瀏覽器保存值相同。"
+    },
+    {
+      "criterion": "視覺與互動",
+      "outcome": "pass",
+      "observation": "9 條瀏覽路徑取得 45 次成對預覽讀值，包括首屏、操作中、重載、換組、投票後下一組。每對圖片的狀態與實際寬高相同。投票前圖標 A、B，選完兩題才可揭露。另逐張取得 216 幅 WebP。"
+    },
+    {
+      "criterion": "首次使用",
+      "outcome": "pass",
+      "observation": "由 [研究頁](entry-desktop.png)進入三個 Original brief，文字逐一比對來源，使用 Run this task 直達相同題目。由準備頁與結果頁分別進需求再回到原頁，18 次均回到原連結且位於可視範圍。"
+    },
+    {
+      "criterion": "尺寸與可讀性",
+      "outcome": "pass",
+      "observation": "1440 × 900、390 × 640、320 × 480 的研究、需求、準備、返回與投票節點未觀察到頁面橫向溢位。短頁能沿縱向捲動至[命令](320-command.png)、預覽、[揭露與匯出](320-reveal.png)。"
+    },
+    {
+      "criterion": "鍵盤與觸控",
+      "outcome": "pass",
+      "observation": "桌面以鍵盤啟動連結和指令，手機用 tap，條件用原生選單。36 次複製均由瀏覽器 clipboard 讀回，逐字符合畫面。六個修正版也按自然焦點確認鍵盤操作。"
+    },
+    {
+      "criterion": "修改與復原",
+      "outcome": "pass",
+      "observation": "六個線上修正版逐一完成原生刪除、還原、Alt+6 續寫、重開、剪貼簿分享、全新工作階段接收、fork、輸入 F8、復原、重做與重開。每對同尺寸產品在同一瀏覽器工作階段建立同名 Desk，第二件的初始清單沒有第一件的 Desk。"
+    },
+    {
+      "criterion": "公開入口與安裝",
+      "outcome": "pass",
+      "observation": "[產品載入](products.json)含 36 首稿、6 修正。j04 在固定等候 240 ms 時仍顯示 Opening，改等實際 Plans 按鈕可見後取得[39 個可見按鈕](j04-ready.json)。j12 從固定提交匯出所需檔案至空目錄，使用 prepare-corrected.py、BUILD.md 的 npm 及 Node 指令建置，下載原圖與續編版均成功。"
+    },
+    {
+      "criterion": "可重現證據",
+      "outcome": "pass",
+      "observation": "14 個實際下載由另一個無網路 Chromium 工作階段逐檔開啟，文字、座標、字型、拖選與複製全數吻合。原始 tar 可取回真實失敗。"
+    },
+    {
+      "criterion": "程式與文件",
+      "outcome": "pass",
+      "observation": "[連結回應](links.ndjson)含 278 項取得 HTTP 200 的 GitHub 來源、配方、授權、評測、修正及封存路徑，另驗[輸入授權](input-licenses.txt)。六份原始碼與建置配方均可定位，補丁在各自來源[試套成功](patch-check.json)。"
+    }
+  ],
+  "study": {
+    "workflows": 9,
+    "clipboard": 36,
+    "voteDownloads": 9,
+    "briefFocusReturns": 18,
+    "firsts": 36,
+    "records": 36,
+    "corrected": 6,
+    "webp": 216,
+    "pairSnapshots": 45,
+    "rawScoresMatched": 432,
+    "githubSourcesHTTP200": 278,
+    "patchTrials": 6,
+    "cleanBuild": "j12"
+  },
+  "adoption": {
+    "firstDecision": "reject",
+    "formalRelease": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "actualTokens": null,
+    "costUSD": null,
+    "efficiencyGate": "unmet",
+    "core": {
+      "pass": 428,
+      "fail": 4
+    },
+    "designated": {
+      "pass": 1292,
+      "fail": 4
+    },
+    "firstFailures": [
+      {
+        "id": "j12",
+        "check": "S02",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "fail",
+        "source": "reviews/svg/group-1/results.json"
+      },
+      {
+        "id": "j12",
+        "check": "S10",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "fail",
+        "source": "reviews/svg/group-1/results.json"
+      },
+      {
+        "id": "j21",
+        "check": "S02",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "fail",
+        "source": "reviews/svg/group-2/results.json"
+      },
+      {
+        "id": "j36",
+        "check": "S02",
+        "viewport": [
+          1440,
+          900
+        ],
+        "status": "fail",
+        "source": "reviews/svg/group-3/results.json"
+      }
+    ],
+    "overWorkTarget": [
+      "j28",
+      "j25",
+      "j34",
+      "j35",
+      "j18",
+      "j27",
+      "j03",
+      "j33"
+    ]
+  },
+  "productEvidence": [
+    {
+      "id": "j36",
+      "primaryViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "interactionFile": "live-j36-1440.json",
+      "checksPassed": 13,
+      "downloads": [
+        "live-j36-1440-primary.svg",
+        "live-j36-1440-fork.svg"
+      ]
+    },
+    {
+      "id": "j21",
+      "primaryViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "interactionFile": "live-j21-390.json",
+      "checksPassed": 13,
+      "downloads": [
+        "live-j21-390-primary.svg",
+        "live-j21-390-fork.svg"
+      ]
+    },
+    {
+      "id": "j12",
+      "primaryViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "interactionFile": "live-j12-1440.json",
+      "checksPassed": 13,
+      "downloads": [
+        "live-j12-1440-primary.svg",
+        "live-j12-1440-fork.svg"
+      ]
+    },
+    {
+      "id": "j33",
+      "primaryViewport": {
+        "width": 320,
+        "height": 480
+      },
+      "interactionFile": "live-j33-320.json",
+      "checksPassed": 13,
+      "downloads": [
+        "live-j33-320-primary.svg",
+        "live-j33-320-fork.svg"
+      ]
+    },
+    {
+      "id": "j24",
+      "primaryViewport": {
+        "width": 320,
+        "height": 480
+      },
+      "interactionFile": "live-j24-320.json",
+      "checksPassed": 13,
+      "downloads": [
+        "live-j24-320-primary.svg",
+        "live-j24-320-fork.svg"
+      ]
+    },
+    {
+      "id": "j15",
+      "primaryViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "interactionFile": "live-j15-390.json",
+      "checksPassed": 13,
+      "downloads": [
+        "live-j15-390-primary.svg",
+        "live-j15-390-fork.svg"
+      ]
+    },
+    {
+      "id": "j12",
+      "primaryViewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "interactionFile": "rebuild-j12-1440.json",
+      "checksPassed": 13,
+      "downloads": [
+        "rebuild-j12-1440-primary.svg",
+        "rebuild-j12-1440-fork.svg"
+      ]
+    }
+  ],
+  "offline": {
+    "files": 14,
+    "passed": 14,
+    "results": "offline-readback.json"
+  },
+  "authorComparison": {
+    "readAfterSeal": true,
+    "integration": "../publication/root-integration/README.md",
+    "agreement": true,
+    "authorPreviews": 54,
+    "independentPreviewReadings": 45,
+    "authorValidationExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "separateRecallReview": "recall-audit-review.json"
+  },
+  "instrument": [
+    "首次測具對同網址使用 goto，收到 null 後誤讀 status；改用 reload 後七份重開實測完畢。",
+    "同 Chromium 裡的平行剪貼簿讀回混入別頁內容，首稿 j15 在輸入前讀得 U5。以獨立瀏覽器按序操作每一組，採 isolated 紀錄。",
+    "另探測的假設性上游字型路徑回 404。原始輸入的 asciiflow-fonts、asciiflow-original-site 及各成品實際授權位置均可取得。"
+  ],
+  "evidence": [
+    "study.json",
+    "record-entries.json",
+    "products.json",
+    "raw-reconciliation.json",
+    "offline-readback.json",
+    "archive-restore.txt",
+    "links.ndjson",
+    "build.log",
+    "live-records.json",
+    "patch-check.json",
+    "j04-ready.json",
+    "input-licenses.txt",
+    "skill-reference.txt",
+    "review.md"
+  ]
+}
