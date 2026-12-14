@@ -1,0 +1,310 @@
+--- a/packages/svgcanvas/core/elem-get-set.js
++++ b/packages/svgcanvas/core/elem-get-set.js
+@@ -982,12 +982,13 @@
+ * Updates the text element with the given string.
+ * @function module:svgcanvas.SvgCanvas#setTextContent
+ * @param {string} val - String with the new text
+-* @returns {void}
++* @returns {module:history.BatchCommand} The text change
+ */
+ const setTextContentMethod = (val) => {
+-  svgCanvas.changeSelectedAttribute('#text', val)
++  const command = svgCanvas.changeSelectedAttribute('#text', val)
+   svgCanvas.textActions.init(val)
+   svgCanvas.textActions.setCursor()
++  return command
+ }
+ 
+ /**
+--- a/packages/svgcanvas/core/history.js
++++ b/packages/svgcanvas/core/history.js
+@@ -607,23 +607,25 @@
+ 
+   /**
+   * Performs an undo step.
+-  * @returns {void}
++  * @returns {Command|undefined} The undone command
+   */
+   undo () {
+     if (this.undoStackPointer > 0) {
+       const cmd = this.undoStack[--this.undoStackPointer]
+       cmd.unapply(this.handler_)
++      return cmd
+     }
+   }
+ 
+   /**
+   * Performs a redo step.
+-  * @returns {void}
++  * @returns {Command|undefined} The redone command
+   */
+   redo () {
+     if (this.undoStackPointer < this.undoStack.length && this.undoStack.length > 0) {
+       const cmd = this.undoStack[this.undoStackPointer++]
+       cmd.apply(this.handler_)
++      return cmd
+     }
+   }
+ 
+--- a/packages/svgcanvas/core/text-actions.js
++++ b/packages/svgcanvas/core/text-actions.js
+@@ -121,8 +121,8 @@
+       }, 600)
+     }
+ 
+-    const startPt = this.#ptToScreen(charbb.x, this.#textbb.y)
+-    const endPt = this.#ptToScreen(charbb.x, this.#textbb.y + this.#textbb.height)
++    const startPt = this.#ptToScreen(charbb.x, charbb.y)
++    const endPt = this.#ptToScreen(charbb.x, charbb.y + charbb.height)
+ 
+     assignAttributes(this.#cursor, {
+       x1: startPt.x,
+@@ -143,17 +143,18 @@
+    * @param {Integer} start
+    * @param {Integer} end
+    * @param {boolean} skipInput
++   * @param {string} [direction] Direction of a drag selection
+    * @returns {void}
+    * @private
+    */
+-  #setSelection = (start, end, skipInput) => {
++  #setSelection = (start, end, skipInput, direction = 'forward') => {
+     if (start === end) {
+       this.#setCursor(end)
+       return
+     }
+ 
+     if (!skipInput) {
+-      this.#textinput.setSelectionRange(start, end)
++      this.#textinput.setSelectionRange(start, end, direction)
+     }
+ 
+     this.#selblock = getElement('text_selectblock')
+@@ -168,40 +169,24 @@
+       getElement('selectorParentGroup').append(this.#selblock)
+     }
+ 
+-    const startbb = this.#chardata[start]
+-    const endbb = this.#chardata[end]
+-
+     this.#cursor.setAttribute('visibility', 'hidden')
+ 
+-    const tl = this.#ptToScreen(startbb.x, this.#textbb.y)
+-    const tr = this.#ptToScreen(startbb.x + (endbb.x - startbb.x), this.#textbb.y)
+-    const bl = this.#ptToScreen(startbb.x, this.#textbb.y + this.#textbb.height)
+-    const br = this.#ptToScreen(
+-      startbb.x + (endbb.x - startbb.x),
+-      this.#textbb.y + this.#textbb.height
+-    )
+-
+-    const dstr =
+-      'M' +
+-      tl.x +
+-      ',' +
+-      tl.y +
+-      ' L' +
+-      tr.x +
+-      ',' +
+-      tr.y +
+-      ' ' +
+-      br.x +
+-      ',' +
+-      br.y +
+-      ' ' +
+-      bl.x +
+-      ',' +
+-      bl.y +
+-      'z'
++    // A selection can cross rows or explicit per-glyph positions. Its end
++    // offset may be the start of another line, not the end of the last glyph.
++    const paths = []
++    for (let i = start; i < end; i++) {
++      const glyph = this.#chardata[i]
++      if (glyph === this.#chardata[i + 1]) continue // collapsed whitespace
++      const { x, y, width, height } = glyph
++      const tl = this.#ptToScreen(x, y)
++      const tr = this.#ptToScreen(x + width, y)
++      const bl = this.#ptToScreen(x, y + height)
++      const br = this.#ptToScreen(x + width, y + height)
++      paths.push(`M${tl.x},${tl.y}L${tr.x},${tr.y} ${br.x},${br.y} ${bl.x},${bl.y}z`)
++    }
+ 
+     assignAttributes(this.#selblock, {
+-      d: dstr,
++      d: paths.join(''),
+       display: 'inline'
+     })
+   }
+@@ -267,7 +252,7 @@
+ 
+     const start = Math.min(i1, i2)
+     const end = Math.max(i1, i2)
+-    this.#setSelection(start, end, !apply)
++    this.#setSelection(start, end, !apply, i1 > i2 ? 'backward' : 'forward')
+   }
+ 
+   /**
+@@ -591,23 +576,13 @@
+         end.x /= zoom
+       }
+ 
+-      // Get a "bbox" equivalent for each character. Uses the
+-      // bbox data of the actual text for y, height purposes
+-
+-      // TODO: Decide if y, width and height are actually necessary
+-      this.#chardata[i] = {
+-        x: start.x,
+-        y: this.#textbb.y, // start.y?
+-        width: end.x - start.x,
+-        height: this.#textbb.height
+-      }
++      const { y, height } = this.#curtext.getExtentOfChar(i)
++      this.#chardata[i] = { x: start.x, y, width: end.x - start.x, height }
+     }
+ 
+-    // Add a last bbox for cursor at end of text
+-    this.#chardata.push({
+-      x: end.x,
+-      width: 0
+-    })
++    // The insertion point after the final character belongs to its row.
++    const last = this.#chardata[len - 1] || this.#textbb
++    this.#chardata.push({ x: end.x, y: last.y, width: 0, height: last.height })
+     // Input offsets include whitespace that SVG collapses. Keep those offsets
+     // mapped to rendered glyphs without rewriting the text or its tspan nodes.
+     const rendered = this.#chardata
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -311,7 +311,7 @@
+ * @param {string} attr - String with the attribute name
+ * @param {string|Float} val - String or number with the new attribute value
+ * @param {Element[]} elems - The DOM elements to apply the change to
+-* @returns {void}
++* @returns {module:history.BatchCommand} The resulting change
+ */
+ export const changeSelectedAttributeMethod = (attr, val, elems) => {
+   const selectedElements = svgCanvas.getSelectedElements()
+@@ -330,7 +330,7 @@
+ 
+   const batchCmd = svgCanvas.undoMgr.finishUndoableChange()
+   if (!batchCmd.isEmpty()) {
+-    // svgCanvas.addCommandToHistory(batchCmd);
+     svgCanvas.undoMgr.addCommandToHistory(batchCmd)
+   }
++  return batchCmd
+ }
+--- a/src/editor/EditorStartup.js
++++ b/src/editor/EditorStartup.js
+@@ -275,7 +275,19 @@
+     }
+ 
+     const textInput = $id('text')
++    const readSelection = () => [textInput.selectionStart, textInput.selectionEnd, textInput.selectionDirection]
++    let beforeInput = null
+     let composition = null
++    // Remember the actual range, including its direction, before the browser edits it.
++    textInput.addEventListener('beforeinput', () => {
++      if (!composition) beforeInput = readSelection()
++    })
++    const recordSelection = (command) => {
++      if (beforeInput && !command.isEmpty()) {
++        command.textSelection = { before: beforeInput, after: readSelection() }
++      }
++      beforeInput = null
++    }
+     const previewComposition = () => {
+       this.svgCanvas.changeSelectedAttributeNoUndo('#text', textInput.value, [composition.elem])
+       this.svgCanvas.textActions.init()
+@@ -283,22 +295,31 @@
+     }
+     textInput.addEventListener('compositionstart', () => {
+       const elem = this.svgCanvas.getSelectedElements()[0]
++      beforeInput = readSelection()
+       composition = { elem, value: elem.textContent, nodes: [...elem.childNodes] }
+       this.svgCanvas.undoMgr.beginUndoableChange('#text', [elem])
+     })
+-    textInput.addEventListener('compositionend', () => {
++    textInput.addEventListener('compositionend', (evt) => {
+       if (!composition) return
+-      previewComposition()
+-      if (textInput.value === composition.value) {
++      // Cancelling preedit can leave a replaced selection deleted in the input.
++      if (evt.data === '') {
++        textInput.value = composition.value
++        textInput.setSelectionRange(...beforeInput)
++      }
++      if (evt.data === '' || textInput.value === composition.value) {
+         composition.elem.replaceChildren(...composition.nodes)
++        this.svgCanvas.textActions.init()
++      } else {
++        previewComposition()
+       }
+       const command = this.svgCanvas.undoMgr.finishUndoableChange()
++      recordSelection(command)
+       if (!command.isEmpty()) this.svgCanvas.addCommandToHistory(command)
+       composition = null
+     })
+     textInput.addEventListener('input', (evt) => {
+       if (composition) previewComposition()
+-      else this.svgCanvas.setTextContent(evt.currentTarget.value)
++      else recordSelection(this.svgCanvas.setTextContent(evt.currentTarget.value))
+     })
+     textInput.addEventListener('keyup', () => {
+       if (this.svgCanvas.getCurrentMode() !== 'textedit') return
+@@ -313,11 +334,16 @@
+       evt.preventDefault()
+       evt.stopImmediatePropagation()
+       const editingText = evt.target === textInput ? this.svgCanvas.getSelectedElements()[0] : null
+-      if (key === 'y' || evt.shiftKey) this.topPanel.clickRedo()
+-      else this.topPanel.clickUndo()
+-      if (editingText?.tagName === 'text' && this.svgCanvas.getSvgContent().contains(editingText)) {
++      const current = editingText && readSelection()
++      const redo = key === 'y' || evt.shiftKey
++      const command = redo ? this.topPanel.clickRedo() : this.topPanel.clickUndo()
++      if (command && editingText?.tagName === 'text' && this.svgCanvas.getSvgContent().contains(editingText)) {
++        const range = command.textSelection && command.elements().includes(editingText)
++          ? command.textSelection[redo ? 'after' : 'before']
++          : current
+         this.svgCanvas.selectOnly([editingText])
+         textInput.value = editingText.textContent
++        textInput.setSelectionRange(...range)
+         this.svgCanvas.textActions.start(editingText)
+       }
+     }, true)
+--- a/src/editor/panels/TopPanel.js
++++ b/src/editor/panels/TopPanel.js
+@@ -512,28 +512,30 @@
+ 
+   /**
+    *
+-   * @returns {void}
++   * @returns {module:history.Command|undefined} The undone command
+    */
+   clickUndo () {
+     const { undoMgr, textActions } = this.editor.svgCanvas
+     if (undoMgr.getUndoStackSize() > 0) {
+-      undoMgr.undo()
++      const command = undoMgr.undo()
+       this.editor.layersPanel.populateLayers()
+       if (this.editor.svgCanvas.getMode() === 'textedit') {
+         textActions.clear()
+       }
++      return command
+     }
+   }
+ 
+   /**
+    *
+-   * @returns {void}
++   * @returns {module:history.Command|undefined} The redone command
+    */
+   clickRedo () {
+     const { undoMgr } = this.editor.svgCanvas
+     if (undoMgr.getRedoStackSize() > 0) {
+-      undoMgr.redo()
++      const command = undoMgr.redo()
+       this.editor.layersPanel.populateLayers()
++      return command
+     }
+   }
+ 

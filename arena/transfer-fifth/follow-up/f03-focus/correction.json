@@ -4,7 +4,7 @@
   "purpose": "Restore canvas arrow movement after pointer-activated history actions, while keeping keyboard toolbar focus.",
   "firstSubmissionChanged": false,
   "frozenSkillChanged": false,
-  "reviewStatus": "failed independent-v19",
+  "reviewStatus": "failed independent-v20",
   "localVerification": {
     "observedAt": "2026-12-13T17:45:53.945Z",
     "originalReproductions": 3,
@@ -12,7 +12,7 @@
     "nativeSvgDownloads": 5,
     "keyboardToolbarFocusRetained": true,
     "browserErrors": 0,
-    "textContinuation": "Original and corrected: Harbor 港灣 survives native SVG save and fresh editor reopen.",
+    "textContinuation": "Original and corrected: Harbor \u6e2f\u7063 survives native SVG save and fresh editor reopen.",
     "evidence": [
       "output/check-final/results.json",
       "output/native-text/results.json"
@@ -23,35 +23,43 @@
     ],
     "independentReview": "pending"
   },
-  "revision": "document-history-v19",
+  "revision": "document-history-v20",
   "localValidation": {
     "status": "passed-author-checks",
-    "evidence": "output/v19/accepted-readback.json",
-    "checks": 387,
-    "nativeSvg": 42
+    "evidence": "output/v20/accepted-readback.json",
+    "groups": 94,
+    "targetedChecks": 1500,
+    "nativeSvg": 246,
+    "nativeJSON": 3,
+    "unitComparison": "output/v20/unit-comparison.json",
+    "record": "output/v20/change.md"
   },
-  "updatedAt": "2026-12-14T02:05:35.437235+00:00",
-  "independentReview": "independent-v19",
-  "previousVersion": "reviewed-v18",
+  "updatedAt": "2026-12-14T02:47:28.560996+00:00",
+  "independentReview": "independent-v20",
+  "previousVersion": "reviewed-v19",
   "typingRepair": "Remove delayed automatic selection after new text creation; retain native textActions cursor.",
-  "patch": "reviewed-v19/first-to-v19.patch",
-  "change": "Keep exact unit conversion through stepping, range validation and root SVG dimensions.",
-  "incrementalPatch": "reviewed-v19/v18-to-v19.patch",
+  "patch": "reviewed-v20/first-to-v20.patch",
+  "change": "Preserve insertion points, selection ranges and direction on document history commands. Restore cancelled preedit and match cursor and highlighting to the rendered glyphs.",
+  "incrementalPatch": "reviewed-v20/v19-to-v20.patch",
   "remainingObservedProblems": [
-    "Undo and redo move the actual text selection to the end; continued middle editing is written at the wrong position."
+    "Clicking a tspan exits text editing and loses the next typed character.",
+    "Deselecting shapes leaves the palette selection count and disabled state stale."
   ],
   "status": "failed-independent-review",
-  "reviewEntry": "reviewed-v19/site/index.html",
-  "reviewContract": "REVIEW-v19.md",
-  "frozenAt": "2026-12-14T01:45:02.913985+00:00",
-  "previousObservedProblems": "independent-v18/FINAL",
+  "reviewEntry": "reviewed-v20/site/index.html",
+  "reviewContract": "REVIEW-v20.md",
+  "frozenAt": "2026-12-14T02:18:26.771775+00:00",
+  "previousObservedProblems": "independent-v19/FINAL",
   "latestIndependent": {
-    "version": "v19",
-    "status": "failed",
-    "evidence": "independent-v19/FINAL"
-  },
-  "currentDevelopment": {
     "version": "v20",
-    "status": "implementation in progress"
+    "status": "failed",
+    "evidence": "independent-v20/FINAL",
+    "results": "independent-v20/results.json"
+  },
+  "upstreamPatch": "reviewed-v20/upstream-to-v20.patch",
+  "currentDevelopment": {
+    "version": "v21",
+    "status": "pending independent review",
+    "frozenAt": "2026-12-14T02:42:37.710447+00:00"
   }
 }

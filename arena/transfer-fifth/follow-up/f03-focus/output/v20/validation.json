@@ -1,0 +1,60 @@
+[
+  {
+    "check": "node --check",
+    "exit": 0,
+    "files": [
+      "packages/svgcanvas/core/elem-get-set.js",
+      "packages/svgcanvas/core/history.js",
+      "packages/svgcanvas/core/text-actions.js",
+      "packages/svgcanvas/core/undo.js",
+      "src/editor/EditorStartup.js",
+      "src/editor/panels/TopPanel.js"
+    ]
+  },
+  {
+    "check": "standard",
+    "command": "npm run lint --offline",
+    "exit": 0,
+    "log": "standard.log"
+  },
+  {
+    "check": "build",
+    "command": "npm run build --offline",
+    "exit": 0,
+    "log": "build.log"
+  },
+  {
+    "check": "project",
+    "command": "python3 scripts/check.py",
+    "exit": 0,
+    "log": "project-check.log"
+  },
+  {
+    "check": "patch --dry-run --batch -p1",
+    "exit": 0,
+    "files": [
+      "v19-to-v20.patch",
+      "first-to-v20.patch",
+      "upstream-to-v20.patch"
+    ],
+    "log": "patch-dry-run.log"
+  },
+  {
+    "check": "vitest",
+    "command": "./node_modules/.bin/vitest run --maxWorkers 3",
+    "exit": 1,
+    "v19Passed": 593,
+    "v20Passed": 593,
+    "tests": 629,
+    "newFailures": 0,
+    "comparison": "unit-comparison.json"
+  },
+  {
+    "check": "native workflows",
+    "exit": 0,
+    "groups": 94,
+    "nativeSvg": 246,
+    "nativeJSON": 3,
+    "record": "accepted-readback.json"
+  }
+]
