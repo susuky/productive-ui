@@ -1,0 +1,45 @@
+{
+  "reviewer": "final_journeys",
+  "verdict": "No product finding in the completed scoped journeys. Review freeze released.",
+  "process": {
+    "id": "7fa5f111c5c04059971535a02e53a6e2",
+    "exit_code": 1,
+    "cleanup": true
+  },
+  "assertions": {
+    "passed": 42,
+    "failed": 0,
+    "productAssertions": 41,
+    "fixtureAssertions": 1,
+    "area": 28,
+    "subtitleProduct": 13
+  },
+  "completed": [
+    "Area: pointer held during keyboard cut completion, Escape cancellation, and Reset; subsequent pointer release leaves persisted steps and drawn pieces consistent.",
+    "Area: pointer drag mixed with a keyboard move; the saved displacement and rendered polygon agree, and the next ordinary drag works.",
+    "Area: completed rectangle, correct answer, explanation, actual Files JSON download, Reset/Undo, Files reopen, browser reload, and the next saved move/Undo.",
+    "Subtitle: Files restore of early JSON with no payload fields in either current cues or Undo history; old Undo, subsequent timing edit, text editing Undo and browser reload.",
+    "Subtitle: actual VTT, SRT and project JSON downloads. SRT file contents have sequential cue numbers, expected literal text and corrected times.",
+    "Subtitle: downloaded VTT loaded via the shipped native player's file input; browser TextTrack exposes all four expected cue texts/times and retains untouched italic/bold formatting while the rewritten literal tags stay plain text."
+  ],
+  "originalFailure": {
+    "kind": "test playback wait",
+    "location": "journeys.mjs:158",
+    "message": "page.waitForFunction: Timeout 3500ms exceeded.",
+    "observed": "The test set native video currentTime to 3.6 immediately after track parsing. The final screenshot remained at 0:00 and the active-cue wait did not reach the requested playhead. All earlier 42 assertions passed.",
+    "interpretation": "The uncompleted active-playback screenshot step is recorded separately from successful native track parsing; it is not a demonstrated product defect.",
+    "notExecuted": "FFmpeg SRT-consumer block after this timeout.",
+    "followup": "No second browser program or additional test was started; the lead requested completion using the existing native parser result."
+  },
+  "evidenceViewed": [
+    "area-final-reopened.jpg",
+    "subtitle-final-editor.jpg",
+    "fatal-screen.jpg"
+  ],
+  "rawEvidence": "raw-results.json",
+  "productChanges": false,
+  "maintenanceTestsRun": false,
+  "priorReportsRead": false,
+  "commitOrPush": false,
+  "cleanup": "The single browser process ran its finally block, helper done() closed its browser/server, and the process exited. raw-results.json records cleanup=true and no browser errors."
+}

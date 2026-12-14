@@ -1,0 +1,51 @@
+{
+  "decision": "PASS",
+  "context": "完成指定操作與補測，尚未閱讀產品來源或評審紀錄。",
+  "checks": [
+    {
+      "id": "legacy",
+      "verdict": "PASS",
+      "evidence": "Files 開啟四則字幕，第二則 3.100–5.200／Undo 回 3.000–5.100。未動直接存 JSON，乾淨環境重開並 Undo 亦相同。原格式、中文、時間保留。"
+    },
+    {
+      "id": "controls",
+      "verdict": "PASS",
+      "evidence": "桌機時間欄 Enter，]、Ctrl+Z、K，兩手機真觸控調時、Undo、上一／下一則、播放暫停與下載。手機欄位輸入為鍵盤輔助。"
+    },
+    {
+      "id": "save",
+      "verdict": "PASS",
+      "evidence": "三視口自動保存、重載、下載 JSON 於新環境還原、+100 ms 續編與依序撤回時間、文字、原有時間。"
+    },
+    {
+      "id": "download",
+      "verdict": "PASS",
+      "evidence": "三端實際 VTT 和 SRT 與兩例檔逐字相符。另行調整至 3.2–5.3 後下載正確。"
+    },
+    {
+      "id": "native",
+      "verdict": "PASS",
+      "evidence": "Chromium native 影片與匯出軌解析、顯示四則，進入前 3.04 無，3.16、4.2、5.14 有，離開後 5.26 無。實播 3.101292／5.200871，續編後 3.200673／5.300898。保留原有樣式、箭頭、中文、字面 &lt; 和 <i>this</i>。"
+    },
+    {
+      "id": "srt",
+      "verdict": "PASS",
+      "evidence": "按按鈕 plain text 契約。FFmpeg 直接渲染 SRT 保留箭頭、中文、&lt;，<i>this</i> 為斜體。手寫例子與提供原檔相同。匯回編輯器亦辨識為格式，保留在再匯出的 VTT 中。原第三則以 SRT 純文字輸出。"
+    },
+    {
+      "id": "transcode",
+      "verdict": "OBSERVED_EXTERNAL_FAILURE",
+      "evidence": "FFmpeg 另轉出的 VTT 有原樣 -->，Chromium 讀得有效時間、空文字。手寫 SRT 僅 File --> Open. 亦同，去除 > 的對照可見。產品直接產生的 VTT 已轉義箭頭。"
+    }
+  ],
+  "environment": [
+    "初探定位到兩個 video，manrope 字型路徑不在初版 HTTP 範圍，分別針對可見影片與本地字型修正。",
+    "首次 desktop.json 與測試紀錄同名，當次已讀取真實 JSON 續編，關閉時該路徑留下紀錄。另用 desktop2.json 單獨保留下載檔。",
+    "原生播放器首幀可見載入圖示，已保留，另以相同來源增加等候確認。",
+    "本機沒有 Python playwright、PyAV 或 libav 開發套件，採 Node Playwright、FFmpeg CLI 與 ffprobe。"
+  ],
+  "model": null,
+  "reasoning": null,
+  "tokens": null,
+  "cost": null
+}

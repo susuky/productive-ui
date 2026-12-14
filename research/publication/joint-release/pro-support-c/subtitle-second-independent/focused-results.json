@@ -1,0 +1,601 @@
+{
+  "started": "2026-12-14T19:48:40.573Z",
+  "purpose": "Resolve the original NOTE-fixture expectation and verify real playback after the original native media seek stayed at zero. Original results.json and screenshots are retained unchanged.",
+  "checks": [
+    {
+      "name": "Conforming production NOTE is metadata in Files import",
+      "pass": true,
+      "actual": {
+        "imported": {
+          "rows": [
+            "00:00.800Morning & light",
+            "00:03.000Second bell",
+            "00:06.000Close the day."
+          ],
+          "caption": "Morning & light"
+        },
+        "native": [
+          {
+            "id": "opening",
+            "start": 0.8,
+            "end": 2.6,
+            "text": "Morning & light",
+            "payload": "<v Ada><i>Morning</i> &amp; <b>light</b>",
+            "html": "<span title=\"Ada\"><i>Morning</i> &amp; <b>light</b></span>"
+          },
+          {
+            "id": "NOTEbook-02",
+            "start": 3,
+            "end": 5.5,
+            "text": "Second bell",
+            "payload": "<v Mira><c.bell>Second <00:00:03.900>bell</c>",
+            "html": "<span title=\"Mira\"><span class=\"bell\">Second <?timestamp 00:00:03.900?>bell</span></span>"
+          },
+          {
+            "id": "closing-03",
+            "start": 6,
+            "end": 9.5,
+            "text": "Close the day.",
+            "payload": "Close <00:00:07.000>the <00:00:08.000>day.",
+            "html": "Close <?timestamp 00:00:07.000?>the <?timestamp 00:00:08.000?>day."
+          }
+        ]
+      },
+      "expected": {
+        "cueCount": 3,
+        "commentExcluded": true
+      }
+    },
+    {
+      "name": "Native renderer displays the moved caption at 3.950 s",
+      "pass": true,
+      "actual": {
+        "requested": 3.95,
+        "at": 3.95,
+        "readyState": 4,
+        "active": [
+          {
+            "id": "NOTEbook-02",
+            "start": 3.1,
+            "end": 5.6,
+            "text": "Second bell"
+          }
+        ]
+      },
+      "expected": {
+        "time": 3.95,
+        "active": [
+          "Second bell"
+        ]
+      }
+    },
+    {
+      "name": "Native playback follows exported start/end boundaries",
+      "pass": true,
+      "actual": [
+        {
+          "requested": 3.05,
+          "at": 3.05,
+          "readyState": 4,
+          "active": []
+        },
+        {
+          "requested": 3.11,
+          "at": 3.11,
+          "readyState": 4,
+          "active": [
+            {
+              "id": "NOTEbook-02",
+              "start": 3.1,
+              "end": 5.6,
+              "text": "Second bell"
+            }
+          ]
+        },
+        {
+          "requested": 5.59,
+          "at": 5.59,
+          "readyState": 4,
+          "active": [
+            {
+              "id": "NOTEbook-02",
+              "start": 3.1,
+              "end": 5.6,
+              "text": "Second bell"
+            }
+          ]
+        },
+        {
+          "requested": 5.61,
+          "at": 5.61,
+          "readyState": 4,
+          "active": []
+        }
+      ],
+      "expected": {
+        "beforeStart": 0,
+        "afterStart": 1,
+        "beforeEnd": 1,
+        "afterEnd": 0
+      }
+    },
+    {
+      "name": "Native cue parser recognizes the shifted word timestamp",
+      "pass": true,
+      "actual": {
+        "id": "NOTEbook-02",
+        "start": 3.1,
+        "end": 5.6,
+        "text": "Second bell",
+        "payload": "<v Mira><c.bell>Second <00:00:04.000>bell</c>",
+        "html": "<span title=\"Mira\"><span class=\"bell\">Second <?timestamp 00:00:04.000?>bell</span></span>"
+      },
+      "expected": {
+        "start": 3.1,
+        "end": 5.6,
+        "wordTime": 4
+      }
+    },
+    {
+      "name": "Export retains complete NOTE block without spoken output",
+      "pass": true,
+      "actual": [
+        {
+          "id": "opening",
+          "start": 0.8,
+          "end": 2.6,
+          "text": "Morning & light",
+          "payload": "<v Ada><i>Morning</i> &amp; <b>light</b>",
+          "html": "<span title=\"Ada\"><i>Morning</i> &amp; <b>light</b></span>"
+        },
+        {
+          "id": "NOTEbook-02",
+          "start": 3.1,
+          "end": 5.6,
+          "text": "Second bell",
+          "payload": "<v Mira><c.bell>Second <00:00:04.000>bell</c>",
+          "html": "<span title=\"Mira\"><span class=\"bell\">Second <?timestamp 00:00:04.000?>bell</span></span>"
+        },
+        {
+          "id": "closing-03",
+          "start": 6,
+          "end": 9.5,
+          "text": "Close the day.",
+          "payload": "Close <00:00:07.000>the <00:00:08.000>day.",
+          "html": "Close <?timestamp 00:00:07.000?>the <?timestamp 00:00:08.000?>day."
+        }
+      ],
+      "expected": {
+        "notesRetainedInFile": true,
+        "playableCueCount": 3
+      }
+    },
+    {
+      "name": "FFmpeg SRT decoding retains only real captions",
+      "pass": true,
+      "actual": [
+        {
+          "start": "0:00:00.80",
+          "end": "0:00:02.60",
+          "readable": "Morning & light"
+        },
+        {
+          "start": "0:00:03.10",
+          "end": "0:00:05.60",
+          "readable": "Second bell"
+        },
+        {
+          "start": "0:00:06.00",
+          "end": "0:00:09.50",
+          "readable": "Close the day."
+        }
+      ],
+      "expected": [
+        "Morning & light",
+        "Second bell",
+        "Close the day."
+      ]
+    },
+    {
+      "name": "legacy-restored.vtt actual playback",
+      "pass": true,
+      "actual": {
+        "parsed": {
+          "cues": [
+            {
+              "id": "legacy-opening",
+              "start": 0.8,
+              "end": 2.6,
+              "text": "Tickets < $5 & morning light",
+              "payload": "Tickets &lt; $5 & <i>morning light</i>",
+              "html": "Tickets &lt; $5 &amp; <i>morning light</i>"
+            },
+            {
+              "id": "legacy-bell",
+              "start": 3.1,
+              "end": 5.6,
+              "text": "Second bell",
+              "payload": "<v Mira>Second <00:00:04.000>bell",
+              "html": "<span title=\"Mira\">Second <?timestamp 00:00:04.000?>bell</span>"
+            }
+          ],
+          "media": {
+            "duration": 12.008,
+            "readyState": 4,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          }
+        },
+        "active": {
+          "requested": 3.95,
+          "at": 3.95,
+          "readyState": 4,
+          "active": [
+            {
+              "id": "legacy-bell",
+              "start": 3.1,
+              "end": 5.6,
+              "text": "Second bell"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "visible": "Second bell",
+        "time": 3.95,
+        "wordTime": "00:00:04.000"
+      }
+    },
+    {
+      "name": "legacy-undo.vtt actual playback",
+      "pass": true,
+      "actual": {
+        "parsed": {
+          "cues": [
+            {
+              "id": "legacy-opening",
+              "start": 0.8,
+              "end": 2.6,
+              "text": "Tickets < $5 & morning light",
+              "payload": "Tickets &lt; $5 & <i>morning light</i>",
+              "html": "Tickets &lt; $5 &amp; <i>morning light</i>"
+            },
+            {
+              "id": "legacy-bell",
+              "start": 3,
+              "end": 5.5,
+              "text": "Second bell",
+              "payload": "<v Mira>Second <00:00:03.900>bell",
+              "html": "<span title=\"Mira\">Second <?timestamp 00:00:03.900?>bell</span>"
+            }
+          ],
+          "media": {
+            "duration": 12.008,
+            "readyState": 4,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          }
+        },
+        "active": {
+          "requested": 3.95,
+          "at": 3.95,
+          "readyState": 4,
+          "active": [
+            {
+              "id": "legacy-bell",
+              "start": 3,
+              "end": 5.5,
+              "text": "Second bell"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "visible": "Second bell",
+        "time": 3.95,
+        "wordTime": "00:00:03.900"
+      }
+    },
+    {
+      "name": "Focused follow-up has no page script errors",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    }
+  ],
+  "observations": {
+    "baseline": {
+      "cues": [
+        {
+          "id": "opening",
+          "start": 0.8,
+          "end": 2.6,
+          "text": "Morning & light",
+          "payload": "<v Ada><i>Morning</i> &amp; <b>light</b>",
+          "html": "<span title=\"Ada\"><i>Morning</i> &amp; <b>light</b></span>"
+        },
+        {
+          "id": "NOTEbook-02",
+          "start": 3,
+          "end": 5.5,
+          "text": "Second bell",
+          "payload": "<v Mira><c.bell>Second <00:00:03.900>bell</c>",
+          "html": "<span title=\"Mira\"><span class=\"bell\">Second <?timestamp 00:00:03.900?>bell</span></span>"
+        },
+        {
+          "id": "closing-03",
+          "start": 6,
+          "end": 9.5,
+          "text": "Close the day.",
+          "payload": "Close <00:00:07.000>the <00:00:08.000>day.",
+          "html": "Close <?timestamp 00:00:07.000?>the <?timestamp 00:00:08.000?>day."
+        }
+      ],
+      "media": {
+        "duration": 12.008,
+        "readyState": 4,
+        "seekable": [
+          [
+            0,
+            12.008
+          ]
+        ]
+      }
+    },
+    "imported": {
+      "rows": [
+        "00:00.800Morning & light",
+        "00:03.000Second bell",
+        "00:06.000Close the day."
+      ],
+      "caption": "Morning & light"
+    },
+    "moved": {
+      "cues": [
+        {
+          "id": "opening",
+          "start": 0.8,
+          "end": 2.6,
+          "text": "Morning & light",
+          "payload": "<v Ada><i>Morning</i> &amp; <b>light</b>",
+          "html": "<span title=\"Ada\"><i>Morning</i> &amp; <b>light</b></span>"
+        },
+        {
+          "id": "NOTEbook-02",
+          "start": 3.1,
+          "end": 5.6,
+          "text": "Second bell",
+          "payload": "<v Mira><c.bell>Second <00:00:04.000>bell</c>",
+          "html": "<span title=\"Mira\"><span class=\"bell\">Second <?timestamp 00:00:04.000?>bell</span></span>"
+        },
+        {
+          "id": "closing-03",
+          "start": 6,
+          "end": 9.5,
+          "text": "Close the day.",
+          "payload": "Close <00:00:07.000>the <00:00:08.000>day.",
+          "html": "Close <?timestamp 00:00:07.000?>the <?timestamp 00:00:08.000?>day."
+        }
+      ],
+      "media": {
+        "duration": 12.008,
+        "readyState": 4,
+        "seekable": [
+          [
+            0,
+            12.008
+          ]
+        ]
+      }
+    },
+    "beforeWord": {
+      "requested": 3.95,
+      "at": 3.95,
+      "readyState": 4,
+      "active": [
+        {
+          "id": "NOTEbook-02",
+          "start": 3.1,
+          "end": 5.6,
+          "text": "Second bell"
+        }
+      ]
+    },
+    "afterWord": {
+      "requested": 4.05,
+      "at": 4.05,
+      "readyState": 4,
+      "active": [
+        {
+          "id": "NOTEbook-02",
+          "start": 3.1,
+          "end": 5.6,
+          "text": "Second bell"
+        }
+      ]
+    },
+    "boundary": [
+      {
+        "requested": 3.05,
+        "at": 3.05,
+        "readyState": 4,
+        "active": []
+      },
+      {
+        "requested": 3.11,
+        "at": 3.11,
+        "readyState": 4,
+        "active": [
+          {
+            "id": "NOTEbook-02",
+            "start": 3.1,
+            "end": 5.6,
+            "text": "Second bell"
+          }
+        ]
+      },
+      {
+        "requested": 5.59,
+        "at": 5.59,
+        "readyState": 4,
+        "active": [
+          {
+            "id": "NOTEbook-02",
+            "start": 3.1,
+            "end": 5.6,
+            "text": "Second bell"
+          }
+        ]
+      },
+      {
+        "requested": 5.61,
+        "at": 5.61,
+        "readyState": 4,
+        "active": []
+      }
+    ],
+    "ffmpeg": {
+      "args": [
+        "-y",
+        "-hide_banner",
+        "-loglevel",
+        "warning",
+        "-i",
+        "/home/nvidia/ping/productive-ui/.artifacts/support-c/subtitle-second-independent/valid-notes-moved.srt",
+        "-f",
+        "ass",
+        "/home/nvidia/ping/productive-ui/.artifacts/support-c/subtitle-second-independent/valid-notes-srt.ass"
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "srtDecoded": {
+      "raw": "[Script Info]\r\n; Script generated by FFmpeg/Lavc60.31.102\r\nScriptType: v4.00+\r\nPlayResX: 384\r\nPlayResY: 288\r\nScaledBorderAndShadow: yes\r\nYCbCr Matrix: None\r\n\r\n[V4+ Styles]\r\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\r\nStyle: Default,Arial,16,&Hffffff,&Hffffff,&H0,&H0,0,0,0,0,100,100,0,0,1,1,0,2,10,10,10,1\r\n\r\n[Events]\r\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\r\nDialogue: 0,0:00:00.80,0:00:02.60,Default,,0,0,0,,Morning & light\r\nDialogue: 0,0:00:03.10,0:00:05.60,Default,,0,0,0,,Second bell\r\nDialogue: 0,0:00:06.00,0:00:09.50,Default,,0,0,0,,Close the day.\r\n",
+      "cues": [
+        {
+          "start": "0:00:00.80",
+          "end": "0:00:02.60",
+          "readable": "Morning & light"
+        },
+        {
+          "start": "0:00:03.10",
+          "end": "0:00:05.60",
+          "readable": "Second bell"
+        },
+        {
+          "start": "0:00:06.00",
+          "end": "0:00:09.50",
+          "readable": "Close the day."
+        }
+      ]
+    },
+    "legacy-restored.vtt": {
+      "parsed": {
+        "cues": [
+          {
+            "id": "legacy-opening",
+            "start": 0.8,
+            "end": 2.6,
+            "text": "Tickets < $5 & morning light",
+            "payload": "Tickets &lt; $5 & <i>morning light</i>",
+            "html": "Tickets &lt; $5 &amp; <i>morning light</i>"
+          },
+          {
+            "id": "legacy-bell",
+            "start": 3.1,
+            "end": 5.6,
+            "text": "Second bell",
+            "payload": "<v Mira>Second <00:00:04.000>bell",
+            "html": "<span title=\"Mira\">Second <?timestamp 00:00:04.000?>bell</span>"
+          }
+        ],
+        "media": {
+          "duration": 12.008,
+          "readyState": 4,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        }
+      },
+      "active": {
+        "requested": 3.95,
+        "at": 3.95,
+        "readyState": 4,
+        "active": [
+          {
+            "id": "legacy-bell",
+            "start": 3.1,
+            "end": 5.6,
+            "text": "Second bell"
+          }
+        ]
+      }
+    },
+    "legacy-undo.vtt": {
+      "parsed": {
+        "cues": [
+          {
+            "id": "legacy-opening",
+            "start": 0.8,
+            "end": 2.6,
+            "text": "Tickets < $5 & morning light",
+            "payload": "Tickets &lt; $5 & <i>morning light</i>",
+            "html": "Tickets &lt; $5 &amp; <i>morning light</i>"
+          },
+          {
+            "id": "legacy-bell",
+            "start": 3,
+            "end": 5.5,
+            "text": "Second bell",
+            "payload": "<v Mira>Second <00:00:03.900>bell",
+            "html": "<span title=\"Mira\">Second <?timestamp 00:00:03.900?>bell</span>"
+          }
+        ],
+        "media": {
+          "duration": 12.008,
+          "readyState": 4,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        }
+      },
+      "active": {
+        "requested": 3.95,
+        "at": 3.95,
+        "readyState": 4,
+        "active": [
+          {
+            "id": "legacy-bell",
+            "start": 3,
+            "end": 5.5,
+            "text": "Second bell"
+          }
+        ]
+      }
+    }
+  },
+  "runtimeErrors": [],
+  "finished": "2026-12-14T19:48:45.125Z",
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "runtimeErrors": 0,
+    "browserClosed": true,
+    "serverClosed": true
+  }
+}

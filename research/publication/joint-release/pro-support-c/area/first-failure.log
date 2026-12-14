@@ -1,0 +1,72 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Saving one lesson must preserve the other tab’s lesson.
++ actual - expected
+
+  {
++   actions: [],
++   guess: '',
++   mode: 'cut',
++   note: '',
++   selected: 0,
+-   actions: [
+-     {
+-       a: [
+-         2,
+-         5
+-       ],
+-       b: [
+-         6,
+-         5
+-       ],
+-       kind: 'cut'
+-     },
+-     {
+-       id: 1,
+-       kind: 'turn'
+-     },
+-     {
+-       dx: 4,
+-       dy: 3,
+-       id: 1,
+-       kind: 'move'
+-     }
+-   ],
+-   guess: '24',
+-   mode: 'move',
+-   note: 'The triangle keeps its base and halves its height.',
+-   selected: 1,
+    task: 1
+  }
+
+    at notebookTabs (file:///home/nvidia/ping/productive-ui/.artifacts/support-c/area/tabs-regression.mjs:56:9)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/support-c/area/tabs-regression.mjs:103:5 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    task: 1,
+    actions: [],
+    selected: 0,
+    mode: 'cut',
+    note: '',
+    guess: ''
+  },
+  expected: {
+    task: 1,
+    actions: [
+      { kind: 'cut', a: [ 2, 5 ], b: [ 6, 5 ] },
+      { kind: 'turn', id: 1 },
+      { kind: 'move', id: 1, dx: 4, dy: 3 }
+    ],
+    selected: 1,
+    mode: 'move',
+    note: 'The triangle keeps its base and halves its height.',
+    guess: '24'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

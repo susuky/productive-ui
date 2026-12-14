@@ -6,7 +6,7 @@ For a sustained session while the person is away, use [autonomous work](autonomo
 
 ## Scale the effort to the decision
 
-Use the scope and [verification table](../SKILL.md#verify-the-delivered-result) in the main instructions. A local fix inherits the successful grammar. A new flow starts with one complete slice and its return. A broad visual request includes a decisive composition choice and a useful task improvement. Keep reference gathering tied to the decision it will settle.
+Use the scope and [verification steps](../SKILL.md#verify-the-delivered-product) in the main instructions. A local fix inherits the successful grammar. A new flow starts with one complete slice and its return. A broad visual request includes a decisive composition choice and a useful task improvement. Keep reference gathering tied to the decision it will settle.
 
 ## Establish the target in the work
 

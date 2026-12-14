@@ -1,0 +1,1400 @@
+{
+  "started": "2026-12-14T19:58:16.843Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "checks": [
+    {
+      "name": "Area held cut + ArrowDown + Enter saves intended endpoints",
+      "pass": true,
+      "actual": [
+        {
+          "kind": "cut",
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            7
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "kind": "cut",
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Area held cut renders the committed pieces",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "4,2 4,7 1,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "4,2 4,7 1,7"
+      ]
+    },
+    {
+      "name": "Area pointer release after Enter adds no extra step",
+      "pass": true,
+      "actual": [
+        {
+          "kind": "cut",
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            7
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "kind": "cut",
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Area pointer release after Enter keeps committed geometry",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "4,2 4,7 1,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "4,2 4,7 1,7"
+      ]
+    },
+    {
+      "name": "Area next normal drag completes rectangle",
+      "pass": true,
+      "actual": "Rectangle complete",
+      "expected": "Rectangle complete"
+    },
+    {
+      "name": "Area next normal drag saves exactly one displacement",
+      "pass": true,
+      "actual": {
+        "kind": "move",
+        "id": 1,
+        "dx": 7,
+        "dy": 0
+      },
+      "expected": {
+        "kind": "move",
+        "id": 1,
+        "dx": 7,
+        "dy": 0
+      }
+    },
+    {
+      "name": "Area Escape during held cut leaves no saved action",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Area Escape during held cut restores the whole shape",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 1,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 1,7"
+      ]
+    },
+    {
+      "name": "Area keyboard reaches Reset while pointer remains held",
+      "pass": true,
+      "actual": "reset",
+      "expected": "reset"
+    },
+    {
+      "name": "Area Reset clears an unfinished first cut",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 1,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 1,7"
+      ]
+    },
+    {
+      "name": "Area Reset while held saves no accidental cut",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Area first normal cut after Reset succeeds",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "4,2 4,7 1,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "4,2 4,7 1,7"
+      ]
+    },
+    {
+      "name": "Area keyboard move while held records one left step",
+      "pass": true,
+      "actual": {
+        "kind": "move",
+        "id": 1,
+        "dx": -1,
+        "dy": 0
+      },
+      "expected": {
+        "kind": "move",
+        "id": 1,
+        "dx": -1,
+        "dy": 0
+      }
+    },
+    {
+      "name": "Area keyboard move while held matches saved location",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "3,2 3,7 0,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "3,2 3,7 0,7"
+      ]
+    },
+    {
+      "name": "Area mixed move release leaves saved steps unchanged",
+      "pass": true,
+      "actual": [
+        {
+          "kind": "cut",
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            7
+          ]
+        },
+        {
+          "kind": "move",
+          "id": 1,
+          "dx": -1,
+          "dy": 0
+        }
+      ],
+      "expected": [
+        {
+          "kind": "cut",
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            7
+          ]
+        },
+        {
+          "kind": "move",
+          "id": 1,
+          "dx": -1,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "name": "Area mixed move release leaves drawn position unchanged",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "3,2 3,7 0,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "3,2 3,7 0,7"
+      ]
+    },
+    {
+      "name": "Area normal next drag after mixed input solves rectangle",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "11,2 11,7 8,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "11,2 11,7 8,7"
+      ]
+    },
+    {
+      "name": "Area normal next drag records correct displacement",
+      "pass": true,
+      "actual": {
+        "kind": "move",
+        "id": 1,
+        "dx": 8,
+        "dy": 0
+      },
+      "expected": {
+        "kind": "move",
+        "id": 1,
+        "dx": 8,
+        "dy": 0
+      }
+    },
+    {
+      "name": "Area answer agrees with completed construction",
+      "pass": true,
+      "actual": "Correct! 7 × 5 = 35 square units. The same pieces fill the rectangle.",
+      "expected": "Correct! 7 × 5 = 35 square units. The same pieces fill the rectangle."
+    },
+    {
+      "name": "Area actual JSON download contains three committed steps",
+      "pass": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "name": "Area Reset clears saved construction",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "name": "Area Undo restores reset work and explanation",
+      "pass": true,
+      "actual": {
+        "actions": [
+          {
+            "kind": "cut",
+            "a": [
+              4,
+              2
+            ],
+            "b": [
+              4,
+              7
+            ]
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": -1,
+            "dy": 0
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": 8,
+            "dy": 0
+          }
+        ],
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35"
+      },
+      "expected": {
+        "actions": [
+          {
+            "kind": "cut",
+            "a": [
+              4,
+              2
+            ],
+            "b": [
+              4,
+              7
+            ]
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": -1,
+            "dy": 0
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": 8,
+            "dy": 0
+          }
+        ],
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35"
+      }
+    },
+    {
+      "name": "Area Files reopen restores downloaded project",
+      "pass": true,
+      "actual": {
+        "task": 0,
+        "actions": [
+          {
+            "kind": "cut",
+            "a": [
+              4,
+              2
+            ],
+            "b": [
+              4,
+              7
+            ]
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": -1,
+            "dy": 0
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": 8,
+            "dy": 0
+          }
+        ],
+        "selected": 1,
+        "mode": "move",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35"
+      },
+      "expected": {
+        "task": 0,
+        "actions": [
+          {
+            "kind": "cut",
+            "a": [
+              4,
+              2
+            ],
+            "b": [
+              4,
+              7
+            ]
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": -1,
+            "dy": 0
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": 8,
+            "dy": 0
+          }
+        ],
+        "selected": 1,
+        "mode": "move",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35"
+      }
+    },
+    {
+      "name": "Area Files reopen draws saved geometry",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "11,2 11,7 8,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "11,2 11,7 8,7"
+      ]
+    },
+    {
+      "name": "Area reload retains project",
+      "pass": true,
+      "actual": {
+        "task": 0,
+        "actions": [
+          {
+            "kind": "cut",
+            "a": [
+              4,
+              2
+            ],
+            "b": [
+              4,
+              7
+            ]
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": -1,
+            "dy": 0
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": 8,
+            "dy": 0
+          }
+        ],
+        "selected": 1,
+        "mode": "move",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35"
+      },
+      "expected": {
+        "task": 0,
+        "actions": [
+          {
+            "kind": "cut",
+            "a": [
+              4,
+              2
+            ],
+            "b": [
+              4,
+              7
+            ]
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": -1,
+            "dy": 0
+          },
+          {
+            "kind": "move",
+            "id": 1,
+            "dx": 8,
+            "dy": 0
+          }
+        ],
+        "selected": 1,
+        "mode": "move",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35"
+      }
+    },
+    {
+      "name": "Area next action after reopen saves normally",
+      "pass": true,
+      "actual": {
+        "kind": "move",
+        "id": 1,
+        "dx": 0,
+        "dy": 1
+      },
+      "expected": {
+        "kind": "move",
+        "id": 1,
+        "dx": 0,
+        "dy": 1
+      }
+    },
+    {
+      "name": "Area next action after reopen draws saved step",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "11,3 11,8 8,8"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "11,3 11,8 8,8"
+      ]
+    },
+    {
+      "name": "Area final saved work is consistent after Undo",
+      "pass": true,
+      "actual": [
+        "4,2 11,2 8,7 4,7",
+        "11,2 11,7 8,7"
+      ],
+      "expected": [
+        "4,2 11,2 8,7 4,7",
+        "11,2 11,7 8,7"
+      ]
+    },
+    {
+      "name": "Subtitle fixture has no payload fields in current or Undo records",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "Subtitle early JSON restores current cue text",
+      "pass": true,
+      "actual": "Tickets < $5 & coffee is free.\nFile --> Open.",
+      "expected": "Tickets < $5 & coffee is free.\nFile --> Open."
+    },
+    {
+      "name": "Subtitle early JSON restores current timing",
+      "pass": true,
+      "actual": [
+        "00:03.100",
+        "00:05.200"
+      ],
+      "expected": [
+        "00:03.100",
+        "00:05.200"
+      ]
+    },
+    {
+      "name": "Subtitle imported old Undo restores timing",
+      "pass": true,
+      "actual": [
+        "00:03.000",
+        "00:05.100"
+      ],
+      "expected": [
+        "00:03.000",
+        "00:05.100"
+      ]
+    },
+    {
+      "name": "Subtitle imported old Undo preserves literal signs",
+      "pass": true,
+      "actual": "Tickets < $5 & coffee is free.\nFile --> Open.",
+      "expected": "Tickets < $5 & coffee is free.\nFile --> Open."
+    },
+    {
+      "name": "Subtitle next timing change after old Undo works",
+      "pass": true,
+      "actual": [
+        "00:03.100",
+        "00:05.200"
+      ],
+      "expected": [
+        "00:03.100",
+        "00:05.200"
+      ]
+    },
+    {
+      "name": "Subtitle old formatting is shown as readable caption text",
+      "pass": true,
+      "actual": "Walk slowly; look up & smile.",
+      "expected": "Walk slowly; look up & smile."
+    },
+    {
+      "name": "Subtitle normal Undo after migration restores prior words",
+      "pass": true,
+      "actual": "Tickets < $5 & coffee is free.\nFile --> Open.",
+      "expected": "Tickets < $5 & coffee is free.\nFile --> Open."
+    },
+    {
+      "name": "Subtitle reload keeps the literal rewrite",
+      "pass": true,
+      "actual": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+      "expected": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed."
+    },
+    {
+      "name": "Subtitle VTT retains untouched italic and bold markup",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Subtitle SRT download has sequential numbering",
+      "pass": true,
+      "actual": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "expected": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "Subtitle SRT download retains rewritten literal text",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Subtitle SRT download has corrected time",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "Subtitle actual downloaded VTT preserves native text, timing and formatting",
+      "pass": true,
+      "actual": [
+        {
+          "id": "arrival",
+          "start": 0.4,
+          "end": 2.2,
+          "text": "We met beside the old bridge.",
+          "markup": []
+        },
+        {
+          "id": "sign",
+          "start": 3.1,
+          "end": 5.2,
+          "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "markup": []
+        },
+        {
+          "id": "emphasis",
+          "start": 6,
+          "end": 8.2,
+          "text": "Walk slowly; look up & smile.",
+          "markup": [
+            "i",
+            "b"
+          ]
+        },
+        {
+          "id": "later",
+          "start": 8.8,
+          "end": 11,
+          "text": "夜色已深，回家吧。",
+          "markup": []
+        }
+      ],
+      "expected": [
+        {
+          "id": "arrival",
+          "start": 0.4,
+          "end": 2.2,
+          "text": "We met beside the old bridge.",
+          "markup": []
+        },
+        {
+          "id": "sign",
+          "start": 3.1,
+          "end": 5.2,
+          "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "markup": []
+        },
+        {
+          "id": "emphasis",
+          "start": 6,
+          "end": 8.2,
+          "text": "Walk slowly; look up & smile.",
+          "markup": [
+            "i",
+            "b"
+          ]
+        },
+        {
+          "id": "later",
+          "start": 8.8,
+          "end": 11,
+          "text": "夜色已深，回家吧。",
+          "markup": []
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "kind": "area-keyboard-cut-while-pointer-held",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "4,2 4,7 1,7"
+        ],
+        "result": "2 pieces · Area preserved",
+        "help": "Move B into the dashed outline. Drag or use the arrows.",
+        "summary": "My steps (1)",
+        "note": "",
+        "guess": "",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "area-after-enter-release",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "4,2 4,7 1,7"
+        ],
+        "result": "2 pieces · Area preserved",
+        "help": "Move B into the dashed outline. Drag or use the arrows.",
+        "summary": "My steps (1)",
+        "note": "",
+        "guess": "",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "area-normal-next-drag",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": 7,
+              "dy": 0
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "11,2 11,7 8,7"
+        ],
+        "result": "Rectangle complete",
+        "help": "It fits! Count the rows and columns in your rectangle.",
+        "summary": "My steps (2)",
+        "note": "",
+        "guess": "",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "area-escape-cancel-and-release",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [],
+          "selected": 0,
+          "mode": "cut",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 1,7"
+        ],
+        "result": "One grid square is one square unit.",
+        "help": "Cut from edge to edge. Drag or tap two grid points.",
+        "summary": "My steps (0)",
+        "note": "",
+        "guess": "",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "area-empty-reset-during-held-cut",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [],
+          "selected": 0,
+          "mode": "cut",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 1,7"
+        ],
+        "result": "One grid square is one square unit.",
+        "help": "Cut from edge to edge. Drag or tap two grid points.",
+        "summary": "My steps (0)",
+        "note": "",
+        "guess": "",
+        "focus": "reset"
+      }
+    },
+    {
+      "kind": "area-move-keyboard-while-pointer-held",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": -1,
+              "dy": 0
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "3,2 3,7 0,7"
+        ],
+        "result": "2 pieces · Area preserved",
+        "help": "Move B into the dashed outline. Drag or use the arrows.",
+        "summary": "My steps (2)",
+        "note": "",
+        "guess": "",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "area-after-mixed-move-release",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": -1,
+              "dy": 0
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "3,2 3,7 0,7"
+        ],
+        "result": "2 pieces · Area preserved",
+        "help": "Move B into the dashed outline. Drag or use the arrows.",
+        "summary": "My steps (2)",
+        "note": "",
+        "guess": "",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "area-next-drag-after-mixed-input",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": -1,
+              "dy": 0
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": 8,
+              "dy": 0
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "",
+          "guess": ""
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "11,2 11,7 8,7"
+        ],
+        "result": "Rectangle complete",
+        "help": "It fits! Count the rows and columns in your rectangle.",
+        "summary": "My steps (3)",
+        "note": "",
+        "guess": "",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "area-reset-undo",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": -1,
+              "dy": 0
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": 8,
+              "dy": 0
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+          "guess": "35"
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "11,2 11,7 8,7"
+        ],
+        "result": "Rectangle complete",
+        "help": "It fits! Count the rows and columns in your rectangle.",
+        "summary": "My steps (3)",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35",
+        "focus": "undo"
+      }
+    },
+    {
+      "kind": "area-files-reopen",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": -1,
+              "dy": 0
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": 8,
+              "dy": 0
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+          "guess": "35"
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "11,2 11,7 8,7"
+        ],
+        "result": "Rectangle complete",
+        "help": "It fits! Count the rows and columns in your rectangle.",
+        "summary": "My steps (3)",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35",
+        "focus": "files"
+      }
+    },
+    {
+      "kind": "area-browser-reload",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": -1,
+              "dy": 0
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": 8,
+              "dy": 0
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+          "guess": "35"
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "11,2 11,7 8,7"
+        ],
+        "result": "Rectangle complete",
+        "help": "It fits! Count the rows and columns in your rectangle.",
+        "summary": "My steps (3)",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35",
+        "focus": ""
+      }
+    },
+    {
+      "kind": "area-next-action-after-reopen",
+      "state": {
+        "saved": {
+          "task": 0,
+          "actions": [
+            {
+              "kind": "cut",
+              "a": [
+                4,
+                2
+              ],
+              "b": [
+                4,
+                7
+              ]
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": -1,
+              "dy": 0
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": 8,
+              "dy": 0
+            },
+            {
+              "kind": "move",
+              "id": 1,
+              "dx": 0,
+              "dy": 1
+            }
+          ],
+          "selected": 1,
+          "mode": "move",
+          "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+          "guess": "35"
+        },
+        "polygons": [
+          "4,2 11,2 8,7 4,7",
+          "11,3 11,8 8,8"
+        ],
+        "result": "2 pieces · Area preserved",
+        "help": "Move B into the dashed outline. Drag or use the arrows.",
+        "summary": "My steps (4)",
+        "note": "The same two pieces cover 7 columns and 5 rows, without overlap.",
+        "guess": "35",
+        "focus": "board"
+      }
+    },
+    {
+      "kind": "subtitle-restored-final-project",
+      "project": {
+        "track": {
+          "name": "evening-walk.vtt",
+          "header": "WEBVTT",
+          "extras": [
+            "NOTE Independent evening walk"
+          ],
+          "selected": 1,
+          "cues": [
+            {
+              "id": "arrival",
+              "start": 400,
+              "end": 2200,
+              "text": "We met beside the old bridge.",
+              "settings": "",
+              "payload": "We met beside the old bridge."
+            },
+            {
+              "id": "sign",
+              "start": 3100,
+              "end": 5200,
+              "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+              "settings": "",
+              "payload": "Tickets &lt; $5 & coffee is free.\nFile --> Open."
+            },
+            {
+              "id": "emphasis",
+              "start": 6000,
+              "end": 8200,
+              "text": "Walk slowly; look up & smile.",
+              "settings": " align:start",
+              "payload": "<i>Walk slowly</i>; <b>look up</b> & smile."
+            },
+            {
+              "id": "later",
+              "start": 8800,
+              "end": 11000,
+              "text": "夜色已深，回家吧。",
+              "settings": "",
+              "payload": "夜色已深，回家吧。"
+            }
+          ]
+        },
+        "history": [
+          {
+            "action": "timing change",
+            "track": {
+              "name": "evening-walk.vtt",
+              "header": "WEBVTT",
+              "extras": [
+                "NOTE Independent evening walk"
+              ],
+              "selected": 1,
+              "cues": [
+                {
+                  "id": "arrival",
+                  "start": 400,
+                  "end": 2200,
+                  "text": "We met beside the old bridge.",
+                  "settings": "",
+                  "payload": "We met beside the old bridge."
+                },
+                {
+                  "id": "sign",
+                  "start": 3000,
+                  "end": 5100,
+                  "text": "Tickets < $5 & coffee is free.\nFile --> Open.",
+                  "settings": "",
+                  "payload": "Tickets &lt; $5 & coffee is free.\nFile --> Open."
+                },
+                {
+                  "id": "emphasis",
+                  "start": 6000,
+                  "end": 8200,
+                  "text": "Walk slowly; look up & smile.",
+                  "settings": " align:start",
+                  "payload": "<i>Walk slowly</i>; <b>look up</b> & smile."
+                },
+                {
+                  "id": "later",
+                  "start": 8800,
+                  "end": 11000,
+                  "text": "夜色已深，回家吧。",
+                  "settings": "",
+                  "payload": "夜色已深，回家吧。"
+                }
+              ]
+            },
+            "at": 3000
+          },
+          {
+            "action": "caption edit",
+            "track": {
+              "name": "evening-walk.vtt",
+              "header": "WEBVTT",
+              "extras": [
+                "NOTE Independent evening walk"
+              ],
+              "selected": 1,
+              "cues": [
+                {
+                  "id": "arrival",
+                  "start": 400,
+                  "end": 2200,
+                  "text": "We met beside the old bridge.",
+                  "settings": "",
+                  "payload": "We met beside the old bridge."
+                },
+                {
+                  "id": "sign",
+                  "start": 3100,
+                  "end": 5200,
+                  "text": "Tickets < $5 & coffee is free.\nFile --> Open.",
+                  "settings": "",
+                  "payload": "Tickets &lt; $5 & coffee is free.\nFile --> Open."
+                },
+                {
+                  "id": "emphasis",
+                  "start": 6000,
+                  "end": 8200,
+                  "text": "Walk slowly; look up & smile.",
+                  "settings": " align:start",
+                  "payload": "<i>Walk slowly</i>; <b>look up</b> & smile."
+                },
+                {
+                  "id": "later",
+                  "start": 8800,
+                  "end": 11000,
+                  "text": "夜色已深，回家吧。",
+                  "settings": "",
+                  "payload": "夜色已深，回家吧。"
+                }
+              ]
+            },
+            "at": 3100
+          }
+        ],
+        "video": "Sundown.webm",
+        "demo": true,
+        "at": 3100
+      },
+      "vtt": "WEBVTT\n\nNOTE Independent evening walk\n\narrival\n00:00:00.400 --> 00:00:02.200\nWe met beside the old bridge.\n\nsign\n00:00:03.100 --> 00:00:05.200\nTickets &lt; $5; use File --&gt; Open &amp; type &amp;lt;.\nKeep &lt;i>this&lt;/i> as typed.\n\nemphasis\n00:00:06.000 --> 00:00:08.200 align:start\n<i>Walk slowly</i>; <b>look up</b> & smile.\n\nlater\n00:00:08.800 --> 00:00:11.000\n夜色已深，回家吧。\n",
+      "srt": "1\n00:00:00,400 --> 00:00:02,200\nWe met beside the old bridge.\n\n2\n00:00:03,100 --> 00:00:05,200\nTickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.\n\n3\n00:00:06,000 --> 00:00:08,200\nWalk slowly; look up & smile.\n\n4\n00:00:08,800 --> 00:00:11,000\n夜色已深，回家吧。\n"
+    },
+    {
+      "kind": "subtitle-native-vtt",
+      "cues": [
+        {
+          "id": "arrival",
+          "start": 0.4,
+          "end": 2.2,
+          "text": "We met beside the old bridge.",
+          "markup": []
+        },
+        {
+          "id": "sign",
+          "start": 3.1,
+          "end": 5.2,
+          "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "markup": []
+        },
+        {
+          "id": "emphasis",
+          "start": 6,
+          "end": 8.2,
+          "text": "Walk slowly; look up & smile.",
+          "markup": [
+            "i",
+            "b"
+          ]
+        },
+        {
+          "id": "later",
+          "start": 8.8,
+          "end": 11,
+          "text": "夜色已深，回家吧。",
+          "markup": []
+        }
+      ]
+    }
+  ],
+  "downloads": [
+    "area-held-keyboard.json",
+    "evening-final.vtt",
+    "evening-final.srt",
+    "subtitle-final-project.json"
+  ],
+  "screenshots": [
+    "area-final-reopened.jpg",
+    "subtitle-final-editor.jpg",
+    "fatal-screen.jpg"
+  ],
+  "cleanup": true,
+  "fatal": {
+    "message": "page.waitForFunction: Timeout 3500ms exceeded.",
+    "stack": "page.waitForFunction: Timeout 3500ms exceeded.\n    at /home/nvidia/ping/productive-ui/.artifacts/support-c/final-independent/journeys.mjs:158:11"
+  },
+  "browserErrors": [],
+  "finished": "2026-12-14T19:58:23.886Z",
+  "pass": false
+}

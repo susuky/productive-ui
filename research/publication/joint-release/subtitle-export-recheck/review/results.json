@@ -1,0 +1,1696 @@
+{
+  "task_id": "1214cc40ec59459d9398ea927fad13c1",
+  "commit": "360c0f1071505eea1b8053c1a2cec9c9a2c7c7fb",
+  "verdict": "PASS",
+  "status": "completed",
+  "conclusion": "指定操作與字幕交件均通過。FFmpeg 另轉出的 VTT 會保留原樣箭頭並導致 Chromium 空白，原始 SRT 直接渲染與產品 WebVTT 正常。",
+  "preSourceDecision": "preliminary.json",
+  "preSourceDecisionAt": "Mon Dec 14 08:27:37 PM UTC 2026",
+  "sourceReview": "維持原判。產品以純文字輸出 SRT，WebVTT 保留未編輯的原格式並轉義箭頭。",
+  "checks": [
+    {
+      "id": "legacy",
+      "verdict": "PASS",
+      "evidence": "Files 開啟四則字幕，第二則 3.100–5.200／Undo 回 3.000–5.100。未動直接存 JSON，乾淨環境重開並 Undo 亦相同。原格式、中文、時間保留。"
+    },
+    {
+      "id": "controls",
+      "verdict": "PASS",
+      "evidence": "桌機時間欄 Enter，]、Ctrl+Z、K，兩手機真觸控調時、Undo、上一／下一則、播放暫停與下載。手機欄位輸入為鍵盤輔助。"
+    },
+    {
+      "id": "save",
+      "verdict": "PASS",
+      "evidence": "三視口自動保存、重載、下載 JSON 於新環境還原、+100 ms 續編與依序撤回時間、文字、原有時間。"
+    },
+    {
+      "id": "download",
+      "verdict": "PASS",
+      "evidence": "三端實際 VTT 和 SRT 與兩例檔逐字相符。另行調整至 3.2–5.3 後下載正確。"
+    },
+    {
+      "id": "native",
+      "verdict": "PASS",
+      "evidence": "Chromium native 影片與匯出軌解析、顯示四則，進入前 3.04 無，3.16、4.2、5.14 有，離開後 5.26 無。實播 3.101292／5.200871，續編後 3.200673／5.300898。保留原有樣式、箭頭、中文、字面 &lt; 和 <i>this</i>。"
+    },
+    {
+      "id": "srt",
+      "verdict": "PASS",
+      "evidence": "按按鈕 plain text 契約。FFmpeg 直接渲染 SRT 保留箭頭、中文、&lt;，<i>this</i> 為斜體。手寫例子與提供原檔相同。匯回編輯器亦辨識為格式，保留在再匯出的 VTT 中。原第三則以 SRT 純文字輸出。"
+    },
+    {
+      "id": "transcode",
+      "verdict": "OBSERVED_EXTERNAL_FAILURE",
+      "evidence": "FFmpeg 另轉出的 VTT 有原樣 -->，Chromium 讀得有效時間、空文字。手寫 SRT 僅 File --> Open. 亦同，去除 > 的對照可見。產品直接產生的 VTT 已轉義箭頭。"
+    }
+  ],
+  "editor": [
+    {
+      "file": "desktop2",
+      "viewport": {
+        "url": "http://127.0.0.1:43289/assess/nested/docs/apps/subtitle-studio/index.html",
+        "inner": [
+          1440,
+          900
+        ],
+        "visual": [
+          1440,
+          900
+        ],
+        "dpr": 1,
+        "touch": 0,
+        "lang": "en-US"
+      },
+      "trustedTouchPresses": 0,
+      "old": {
+        "label": "desktop2-old",
+        "media": {
+          "currentTime": 3.1,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo timing change",
+        "width": 1440,
+        "playhead": "3100",
+        "status": [
+          "Saved locally",
+          "00:03.100",
+          "2.100 s"
+        ]
+      },
+      "inheritedUndo": {
+        "label": "desktop2-inherited-undo",
+        "media": {
+          "currentTime": 3,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.000",
+        "end": "00:05.100",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo",
+        "width": 1440,
+        "playhead": "3000",
+        "status": [
+          "Saved locally",
+          "00:03.000",
+          "Undid timing change."
+        ]
+      },
+      "adjust": {
+        "label": "desktop2-field",
+        "media": {
+          "currentTime": 3.25,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.250",
+        "end": "00:05.200",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo timing change",
+        "width": 1440,
+        "playhead": "3250",
+        "status": [
+          "Saved locally",
+          "00:03.250",
+          "1.950 s"
+        ]
+      },
+      "reload": {
+        "label": "desktop2-reopen",
+        "media": {
+          "currentTime": 3.419,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+        "undo": "Undo caption edit",
+        "width": 1440,
+        "playhead": "3419",
+        "status": [
+          "",
+          "00:03.419",
+          "2.100 s"
+        ]
+      },
+      "cleanEnvironment": {
+        "label": "fresh2-restore",
+        "media": {
+          "currentTime": 3.419,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+        "undo": "Undo caption edit",
+        "width": 1440,
+        "playhead": "3419",
+        "status": [
+          "Saved locally",
+          "00:03.419",
+          "2.100 s"
+        ]
+      },
+      "continuedAndUndo": [
+        {
+          "label": "fresh2-continued",
+          "media": {
+            "currentTime": 3.2,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.200",
+          "end": "00:05.300",
+          "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "undo": "Undo timing change",
+          "width": 1440,
+          "playhead": "3200",
+          "status": [
+            "Saved locally",
+            "00:03.200",
+            "2.100 s"
+          ]
+        },
+        {
+          "label": "fresh2-undo-new",
+          "media": {
+            "currentTime": 3.419,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.100",
+          "end": "00:05.200",
+          "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "undo": "Undo caption edit",
+          "width": 1440,
+          "playhead": "3419",
+          "status": [
+            "Saved locally",
+            "00:03.419",
+            "Undid timing change."
+          ]
+        },
+        {
+          "label": "fresh2-undo-text",
+          "media": {
+            "currentTime": 3.419,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.100",
+          "end": "00:05.200",
+          "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+          "undo": "Undo timing change",
+          "width": 1440,
+          "playhead": "3419",
+          "status": [
+            "Saved locally",
+            "00:03.419",
+            "Undid caption edit."
+          ]
+        },
+        {
+          "label": "fresh2-undo-time",
+          "media": {
+            "currentTime": 3,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.000",
+          "end": "00:05.100",
+          "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+          "undo": "Undo",
+          "width": 1440,
+          "playhead": "3000",
+          "status": [
+            "Saved locally",
+            "00:03.000",
+            "Undid timing change."
+          ]
+        }
+      ],
+      "primaryDownloads": [
+        {
+          "requested": "vtt",
+          "filename": "evening-walk-timed.vtt",
+          "saved": "desktop2.vtt",
+          "sameAsReference": true
+        },
+        {
+          "requested": "srt",
+          "filename": "evening-walk-timed.srt",
+          "saved": "desktop2.srt",
+          "sameAsReference": true
+        },
+        {
+          "requested": "json",
+          "filename": "subtitle-project.json",
+          "saved": "desktop2.json",
+          "sameAsReference": null
+        }
+      ],
+      "nativeMatchesProjectTextAndTimes": true,
+      "examplesMatch": true,
+      "positions": [
+        3419,
+        3419,
+        3419
+      ],
+      "preservedHistory": [
+        "timing change",
+        "caption edit"
+      ]
+    },
+    {
+      "file": "mobile390",
+      "viewport": {
+        "url": "http://127.0.0.1:39429/assess/nested/docs/apps/subtitle-studio/index.html",
+        "inner": [
+          390,
+          640
+        ],
+        "visual": [
+          390,
+          640
+        ],
+        "dpr": 1,
+        "touch": 1,
+        "lang": "en-US"
+      },
+      "trustedTouchPresses": 27,
+      "old": {
+        "label": "mobile390-old",
+        "media": {
+          "currentTime": 3.1,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo timing change",
+        "width": 390,
+        "playhead": "3100",
+        "status": [
+          "00:03.100",
+          "2.100 s"
+        ]
+      },
+      "inheritedUndo": {
+        "label": "mobile390-inherited-undo",
+        "media": {
+          "currentTime": 3,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.000",
+        "end": "00:05.100",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo",
+        "width": 390,
+        "playhead": "3000",
+        "status": [
+          "00:03.000",
+          "Undid timing change."
+        ]
+      },
+      "adjust": {
+        "label": "mobile390-field",
+        "media": {
+          "currentTime": 5.399,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.400",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo timing change",
+        "width": 390,
+        "playhead": "5399",
+        "status": [
+          "00:05.399",
+          "2.300 s"
+        ]
+      },
+      "reload": {
+        "label": "mobile390-reopen",
+        "media": {
+          "currentTime": 3.699,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+        "undo": "Undo caption edit",
+        "width": 390,
+        "playhead": "3699",
+        "status": [
+          "00:03.699",
+          "2.100 s"
+        ]
+      },
+      "cleanEnvironment": {
+        "label": "mobile390-fresh-restore",
+        "media": {
+          "currentTime": 3.699,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+        "undo": "Undo caption edit",
+        "width": 390,
+        "playhead": "3699",
+        "status": [
+          "00:03.699",
+          "2.100 s"
+        ]
+      },
+      "continuedAndUndo": [
+        {
+          "label": "mobile390-fresh-continued",
+          "media": {
+            "currentTime": 3.2,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.200",
+          "end": "00:05.300",
+          "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "undo": "Undo timing change",
+          "width": 390,
+          "playhead": "3200",
+          "status": [
+            "00:03.200",
+            "2.100 s"
+          ]
+        },
+        {
+          "label": "mobile390-fresh-undo-new",
+          "media": {
+            "currentTime": 3.699,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.100",
+          "end": "00:05.200",
+          "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "undo": "Undo caption edit",
+          "width": 390,
+          "playhead": "3699",
+          "status": [
+            "00:03.699",
+            "Undid timing change."
+          ]
+        },
+        {
+          "label": "mobile390-fresh-undo-text",
+          "media": {
+            "currentTime": 3.699,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.100",
+          "end": "00:05.200",
+          "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+          "undo": "Undo timing change",
+          "width": 390,
+          "playhead": "3699",
+          "status": [
+            "00:03.699",
+            "Undid caption edit."
+          ]
+        },
+        {
+          "label": "mobile390-fresh-undo-time",
+          "media": {
+            "currentTime": 3,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.000",
+          "end": "00:05.100",
+          "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+          "undo": "Undo",
+          "width": 390,
+          "playhead": "3000",
+          "status": [
+            "00:03.000",
+            "Undid timing change."
+          ]
+        }
+      ],
+      "primaryDownloads": [
+        {
+          "requested": "vtt",
+          "filename": "evening-walk-timed.vtt",
+          "saved": "mobile390.vtt",
+          "sameAsReference": true
+        },
+        {
+          "requested": "srt",
+          "filename": "evening-walk-timed.srt",
+          "saved": "mobile390.srt",
+          "sameAsReference": true
+        },
+        {
+          "requested": "json",
+          "filename": "subtitle-project.json",
+          "saved": "mobile390.json",
+          "sameAsReference": null
+        }
+      ],
+      "nativeMatchesProjectTextAndTimes": true,
+      "examplesMatch": true,
+      "positions": [
+        3699,
+        3699,
+        3699
+      ],
+      "preservedHistory": [
+        "timing change",
+        "caption edit"
+      ]
+    },
+    {
+      "file": "mobile320",
+      "viewport": {
+        "url": "http://127.0.0.1:32897/assess/nested/docs/apps/subtitle-studio/index.html",
+        "inner": [
+          320,
+          480
+        ],
+        "visual": [
+          320,
+          480
+        ],
+        "dpr": 1,
+        "touch": 1,
+        "lang": "en-US"
+      },
+      "trustedTouchPresses": 27,
+      "old": {
+        "label": "mobile320-old",
+        "media": {
+          "currentTime": 3.1,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo timing change",
+        "width": 320,
+        "playhead": "3100",
+        "status": [
+          "00:03.100",
+          "2.100 s"
+        ]
+      },
+      "inheritedUndo": {
+        "label": "mobile320-inherited-undo",
+        "media": {
+          "currentTime": 3,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.000",
+        "end": "00:05.100",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo",
+        "width": 320,
+        "playhead": "3000",
+        "status": [
+          "00:03.000",
+          "Undid timing change."
+        ]
+      },
+      "adjust": {
+        "label": "mobile320-field",
+        "media": {
+          "currentTime": 5.399,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.400",
+        "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+        "undo": "Undo timing change",
+        "width": 320,
+        "playhead": "5399",
+        "status": [
+          "00:05.399",
+          "2.300 s"
+        ]
+      },
+      "reload": {
+        "label": "mobile320-reopen",
+        "media": {
+          "currentTime": 3.68,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+        "undo": "Undo caption edit",
+        "width": 320,
+        "playhead": "3680",
+        "status": [
+          "00:03.680",
+          "2.100 s"
+        ]
+      },
+      "cleanEnvironment": {
+        "label": "mobile320-fresh-restore",
+        "media": {
+          "currentTime": 3.68,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        },
+        "selection": "Cue 2 / 4",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+        "undo": "Undo caption edit",
+        "width": 320,
+        "playhead": "3680",
+        "status": [
+          "00:03.680",
+          "2.100 s"
+        ]
+      },
+      "continuedAndUndo": [
+        {
+          "label": "mobile320-fresh-continued",
+          "media": {
+            "currentTime": 3.2,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.200",
+          "end": "00:05.300",
+          "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "undo": "Undo timing change",
+          "width": 320,
+          "playhead": "3200",
+          "status": [
+            "00:03.200",
+            "2.100 s"
+          ]
+        },
+        {
+          "label": "mobile320-fresh-undo-new",
+          "media": {
+            "currentTime": 3.68,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.100",
+          "end": "00:05.200",
+          "value": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "undo": "Undo caption edit",
+          "width": 320,
+          "playhead": "3680",
+          "status": [
+            "00:03.680",
+            "Undid timing change."
+          ]
+        },
+        {
+          "label": "mobile320-fresh-undo-text",
+          "media": {
+            "currentTime": 3.68,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.100",
+          "end": "00:05.200",
+          "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+          "undo": "Undo timing change",
+          "width": 320,
+          "playhead": "3680",
+          "status": [
+            "00:03.680",
+            "Undid caption edit."
+          ]
+        },
+        {
+          "label": "mobile320-fresh-undo-time",
+          "media": {
+            "currentTime": 3,
+            "duration": 12.008,
+            "readyState": 4,
+            "paused": true,
+            "width": 960,
+            "height": 540,
+            "seekable": [
+              [
+                0,
+                12.008
+              ]
+            ]
+          },
+          "selection": "Cue 2 / 4",
+          "start": "00:03.000",
+          "end": "00:05.100",
+          "value": "Tickets < $5 & coffee is free.\nFile --> Open.",
+          "undo": "Undo",
+          "width": 320,
+          "playhead": "3000",
+          "status": [
+            "00:03.000",
+            "Undid timing change."
+          ]
+        }
+      ],
+      "primaryDownloads": [
+        {
+          "requested": "vtt",
+          "filename": "evening-walk-timed.vtt",
+          "saved": "mobile320.vtt",
+          "sameAsReference": true
+        },
+        {
+          "requested": "srt",
+          "filename": "evening-walk-timed.srt",
+          "saved": "mobile320.srt",
+          "sameAsReference": true
+        },
+        {
+          "requested": "json",
+          "filename": "subtitle-project.json",
+          "saved": "mobile320.json",
+          "sameAsReference": null
+        }
+      ],
+      "nativeMatchesProjectTextAndTimes": true,
+      "examplesMatch": true,
+      "positions": [
+        3680,
+        3680,
+        3680
+      ],
+      "preservedHistory": [
+        "timing change",
+        "caption edit"
+      ]
+    }
+  ],
+  "independentPlayer": {
+    "browser": "159.0.8154.6",
+    "media": [
+      {
+        "name": "native-desktop2",
+        "currentTime": 0,
+        "duration": 12.008,
+        "readyState": 4,
+        "paused": true,
+        "width": 960,
+        "height": 540,
+        "seekable": [
+          [
+            0,
+            12.008
+          ]
+        ]
+      },
+      {
+        "name": "native-fresh2-continued",
+        "currentTime": 0,
+        "duration": 12.008,
+        "readyState": 4,
+        "paused": true,
+        "width": 960,
+        "height": 540,
+        "seekable": [
+          [
+            0,
+            12.008
+          ]
+        ]
+      },
+      {
+        "name": "native-mobile320",
+        "currentTime": 0,
+        "duration": 12.008,
+        "readyState": 4,
+        "paused": true,
+        "width": 960,
+        "height": 540,
+        "seekable": [
+          [
+            0,
+            12.008
+          ]
+        ]
+      },
+      {
+        "name": "native-mobile390",
+        "currentTime": 0,
+        "duration": 12.008,
+        "readyState": 4,
+        "paused": true,
+        "width": 960,
+        "height": 540,
+        "seekable": [
+          [
+            0,
+            12.008
+          ]
+        ]
+      },
+      {
+        "name": "native-evening-final",
+        "currentTime": 0,
+        "duration": 12.008,
+        "readyState": 4,
+        "paused": true,
+        "width": 960,
+        "height": 540,
+        "seekable": [
+          [
+            0,
+            12.008
+          ]
+        ]
+      }
+    ],
+    "http": [
+      {
+        "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+        "range": "bytes=0-",
+        "status": 206,
+        "contentRange": "bytes 0-610684/610685",
+        "bytes": 610685
+      },
+      {
+        "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+        "range": "bytes=0-",
+        "status": 206,
+        "contentRange": "bytes 0-610684/610685",
+        "bytes": 610685
+      },
+      {
+        "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+        "range": "bytes=0-",
+        "status": 206,
+        "contentRange": "bytes 0-610684/610685",
+        "bytes": 610685
+      },
+      {
+        "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+        "range": "bytes=0-",
+        "status": 206,
+        "contentRange": "bytes 0-610684/610685",
+        "bytes": 610685
+      },
+      {
+        "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+        "range": "bytes=0-",
+        "status": 206,
+        "contentRange": "bytes 0-610684/610685",
+        "bytes": 610685
+      }
+    ],
+    "playback": [
+      {
+        "name": "native-desktop2",
+        "changes": [
+          {
+            "event": "before",
+            "at": 2.82,
+            "ids": []
+          },
+          {
+            "event": "cuechange",
+            "at": 3.101292,
+            "ids": [
+              "sign"
+            ]
+          },
+          {
+            "event": "cuechange",
+            "at": 5.200871,
+            "ids": []
+          },
+          {
+            "event": "after",
+            "at": 5.46458,
+            "ids": []
+          }
+        ]
+      },
+      {
+        "name": "native-fresh2-continued",
+        "changes": [
+          {
+            "event": "before",
+            "at": 2.92,
+            "ids": []
+          },
+          {
+            "event": "cuechange",
+            "at": 3.200673,
+            "ids": [
+              "sign"
+            ]
+          },
+          {
+            "event": "cuechange",
+            "at": 5.300898,
+            "ids": []
+          },
+          {
+            "event": "after",
+            "at": 5.562851,
+            "ids": []
+          }
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "name": "native-desktop2",
+        "k": "before",
+        "target": 3.04,
+        "time": 3.04,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": []
+      },
+      {
+        "name": "native-desktop2",
+        "k": "onset",
+        "target": 3.16,
+        "time": 3.16,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": [
+          {
+            "id": "sign",
+            "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed."
+          }
+        ]
+      },
+      {
+        "name": "native-desktop2",
+        "k": "inside",
+        "target": 4.2,
+        "time": 4.2,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": [
+          {
+            "id": "sign",
+            "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed."
+          }
+        ]
+      },
+      {
+        "name": "native-desktop2",
+        "k": "late",
+        "target": 5.140000000000001,
+        "time": 5.14,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": [
+          {
+            "id": "sign",
+            "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed."
+          }
+        ]
+      },
+      {
+        "name": "native-desktop2",
+        "k": "after",
+        "target": 5.26,
+        "time": 5.26,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": []
+      },
+      {
+        "name": "native-desktop2",
+        "k": "format",
+        "target": 6.5,
+        "time": 6.5,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": [
+          {
+            "id": "emphasis",
+            "text": "Walk slowly; look up & smile."
+          }
+        ]
+      },
+      {
+        "name": "native-desktop2",
+        "k": "chinese",
+        "target": 9.5,
+        "time": 9.5,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": [
+          {
+            "id": "later",
+            "text": "夜色已深，回家吧。"
+          }
+        ]
+      },
+      {
+        "name": "native-desktop2",
+        "k": "first",
+        "target": 1.5,
+        "time": 1.5,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": [
+          {
+            "id": "arrival",
+            "text": "We met beside the old bridge."
+          }
+        ]
+      },
+      {
+        "name": "native-desktop2",
+        "k": "last",
+        "target": 11.1,
+        "time": 11.1,
+        "seeking": false,
+        "readyState": 4,
+        "paused": true,
+        "active": []
+      }
+    ],
+    "parsed": {
+      "label": "Your export",
+      "kind": "captions",
+      "mode": "showing",
+      "cues": [
+        {
+          "id": "arrival",
+          "from": 0.4,
+          "to": 2.2,
+          "align": "center",
+          "raw": "We met beside the old bridge.",
+          "plain": "We met beside the old bridge.",
+          "html": "We met beside the old bridge."
+        },
+        {
+          "id": "sign",
+          "from": 3.1,
+          "to": 5.2,
+          "align": "center",
+          "raw": "Tickets &lt; $5; use File --&gt; Open &amp; type &amp;lt;.\nKeep &lt;i>this&lt;/i> as typed.",
+          "plain": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed.",
+          "html": "Tickets &lt; $5; use File --&gt; Open &amp; type &amp;lt;.\nKeep &lt;i&gt;this&lt;/i&gt; as typed."
+        },
+        {
+          "id": "emphasis",
+          "from": 6,
+          "to": 8.2,
+          "align": "start",
+          "raw": "<i>Walk slowly</i>; <b>look up</b> & smile.",
+          "plain": "Walk slowly; look up & smile.",
+          "html": "<i>Walk slowly</i>; <b>look up</b> &amp; smile."
+        },
+        {
+          "id": "later",
+          "from": 8.8,
+          "to": 11,
+          "align": "center",
+          "raw": "夜色已深，回家吧。",
+          "plain": "夜色已深，回家吧。",
+          "html": "夜色已深，回家吧。"
+        }
+      ]
+    },
+    "rendered": [
+      "stable-desktop2-before.png",
+      "stable-desktop2-inside.png",
+      "stable-desktop2-after.png",
+      "native-desktop2-format.png",
+      "native-desktop2-chinese.png"
+    ],
+    "supplementaryHTTP": [
+      {
+        "time": "2026-12-14T20:26:46.976Z",
+        "event": "mediaHttp",
+        "value": {
+          "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+          "range": "bytes=0-",
+          "status": 206,
+          "contentRange": "bytes 0-610684/610685",
+          "bytes": 610685
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:47.048Z",
+        "event": "requestFailed",
+        "value": {
+          "url": "http://127.0.0.1:40365/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+          "reason": "net::ERR_ABORTED"
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:47.054Z",
+        "event": "mediaHttp",
+        "value": {
+          "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+          "range": "bytes=589824-",
+          "status": 206,
+          "contentRange": "bytes 589824-610684/610685",
+          "bytes": 20861
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:47.111Z",
+        "event": "beforeMedia",
+        "value": {
+          "name": "stable-desktop2",
+          "currentTime": 0,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:47.121Z",
+        "event": "mediaHttp",
+        "value": {
+          "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+          "range": "bytes=163840-",
+          "status": 206,
+          "contentRange": "bytes 163840-610684/610685",
+          "bytes": 446845
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:47.130Z",
+        "event": "ready",
+        "value": {
+          "name": "stable-desktop2",
+          "currentTime": 0,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:54.131Z",
+        "event": "mediaHttp",
+        "value": {
+          "filepath": "/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+          "range": "bytes=0-",
+          "status": 206,
+          "contentRange": "bytes 0-610684/610685",
+          "bytes": 610685
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:54.210Z",
+        "event": "beforeMedia",
+        "value": {
+          "name": "stable-srt-mini-arrow",
+          "currentTime": 0,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        }
+      },
+      {
+        "time": "2026-12-14T20:26:54.218Z",
+        "event": "ready",
+        "value": {
+          "name": "stable-srt-mini-arrow",
+          "currentTime": 0,
+          "duration": 12.008,
+          "readyState": 4,
+          "paused": true,
+          "width": 960,
+          "height": 540,
+          "seekable": [
+            [
+              0,
+              12.008
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "srt": {
+    "version": "6.1.1-3ubuntu5",
+    "frames": [
+      {
+        "type": "subtitle",
+        "media_type": "subtitle",
+        "pts": 400000,
+        "pts_time": "0.400000",
+        "format": 1,
+        "start_display_time": 0,
+        "end_display_time": 1800,
+        "num_rects": 1
+      },
+      {
+        "type": "subtitle",
+        "media_type": "subtitle",
+        "pts": 3100000,
+        "pts_time": "3.100000",
+        "format": 1,
+        "start_display_time": 0,
+        "end_display_time": 2100,
+        "num_rects": 1
+      },
+      {
+        "type": "subtitle",
+        "media_type": "subtitle",
+        "pts": 6000000,
+        "pts_time": "6.000000",
+        "format": 1,
+        "start_display_time": 0,
+        "end_display_time": 2200,
+        "num_rects": 1
+      },
+      {
+        "type": "subtitle",
+        "media_type": "subtitle",
+        "pts": 8800000,
+        "pts_time": "8.800000",
+        "format": 1,
+        "start_display_time": 0,
+        "end_display_time": 2200,
+        "num_rects": 1
+      }
+    ],
+    "directRender": [
+      "srt-desktop2-2.png",
+      "srt-desktop2-5.png"
+    ],
+    "reference": "srt-evening-final-2.png",
+    "minimal": "srt-minimal-2.png",
+    "independentTranscode": {
+      "id": "",
+      "from": 3.1,
+      "to": 5.2,
+      "align": "center",
+      "raw": "",
+      "plain": "",
+      "html": ""
+    },
+    "minimalTranscode": [
+      {
+        "id": "",
+        "from": 3.1,
+        "to": 5.2,
+        "align": "center",
+        "raw": "",
+        "plain": "",
+        "html": ""
+      },
+      {
+        "id": "",
+        "from": 6,
+        "to": 8.2,
+        "align": "center",
+        "raw": "File -- Open.",
+        "plain": "File -- Open.",
+        "html": "File -- Open."
+      }
+    ],
+    "productReimport": [
+      {
+        "ext": "vtt",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep <i>this</i> as typed."
+      },
+      {
+        "ext": "srt",
+        "start": "00:03.100",
+        "end": "00:05.200",
+        "text": "Tickets < $5; use File --> Open & type &lt;.\nKeep this as typed."
+      }
+    ]
+  },
+  "environmentNotes": [
+    "初探定位到兩個 video，manrope 字型路徑不在初版 HTTP 範圍，分別針對可見影片與本地字型修正。",
+    "首次 desktop.json 與測試紀錄同名，當次已讀取真實 JSON 續編，關閉時該路徑留下紀錄。另用 desktop2.json 單獨保留下載檔。",
+    "原生播放器首幀可見載入圖示，已保留，另以相同來源增加等候確認。",
+    "本機沒有 Python playwright、PyAV 或 libav 開發套件，採 Node Playwright、FFmpeg CLI 與 ffprobe。",
+    "補拍首筆影片請求中止，後續兩個 Range 請求成功取得 206，readyState 4 且可定位。"
+  ],
+  "runs": [
+    {
+      "file": "discover.json",
+      "started": "2026-12-14T20:21:52.923Z",
+      "finished": "2026-12-14T20:21:53.648Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [
+        "locator.evaluate: Error: strict mode violation: locator('video') resolved to 2 elements:\n    1) <video muted=\"\" playsinline=\"\" preload=\"metadata\" aria-hidden=\"true\" src=\"sundown.webm#t=3.1\"></video> aka getByRole('button', { name: '▶ Try Sundown 12 s · 4 cues' })\n    2) <video id=\"film\" playsinline=\"\" preload=\"auto\" aria-label=\"Video preview\"></video> aka getByLabel('Video preview')\n\nCall log:\n\u001b[2m  - waiting for locator('video')\u001b[22m\n\n    at video (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/subtitle-export-recheck/review/environment.cjs:45:51)\n    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/subtitle-export-recheck/review/discover.cjs:2:198\n    at async execute (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/subtitle-export-recheck/review/environment.cjs:39:3)"
+      ],
+      "networkFailures": [
+        {
+          "url": "http://127.0.0.1:42309/assess/nested/docs/assets/fonts/manrope-latin.woff2",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "pilot.json",
+      "started": "2026-12-14T20:22:08.348Z",
+      "finished": "2026-12-14T20:22:09.829Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "restore-pilot.json",
+      "started": "2026-12-14T20:22:24.903Z",
+      "finished": "2026-12-14T20:22:26.852Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "desktop.json",
+      "started": "2026-12-14T20:23:22.150Z",
+      "finished": "2026-12-14T20:23:30.273Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "desktop2-run.json",
+      "started": "2026-12-14T20:23:54.464Z",
+      "finished": "2026-12-14T20:24:03.819Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "mobile320-run.json",
+      "started": "2026-12-14T20:23:54.444Z",
+      "finished": "2026-12-14T20:24:03.470Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "mobile390-run.json",
+      "started": "2026-12-14T20:23:54.417Z",
+      "finished": "2026-12-14T20:24:03.615Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "native-run.json",
+      "started": "2026-12-14T20:24:34.471Z",
+      "finished": "2026-12-14T20:24:57.763Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "transcode-run.json",
+      "started": "2026-12-14T20:26:11.004Z",
+      "finished": "2026-12-14T20:26:21.322Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    },
+    {
+      "file": "stable-run.json",
+      "started": "2026-12-14T20:26:46.868Z",
+      "finished": "2026-12-14T20:27:01.062Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [
+        {
+          "url": "http://127.0.0.1:40365/assess/nested/docs/apps/subtitle-studio/sundown.webm",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "file": "reimport-run.json",
+      "started": "2026-12-14T20:26:46.888Z",
+      "finished": "2026-12-14T20:26:52.012Z",
+      "closed": {
+        "server": true,
+        "browser": true
+      },
+      "failures": [],
+      "networkFailures": [],
+      "errors": []
+    }
+  ],
+  "productDefects": [],
+  "unfinished": [],
+  "scope": "Chromium 159.0.8154.6，en-US，DPR 1。手機視口採可信觸控事件，文字與時間欄以鍵盤輔助輸入。",
+  "model": null,
+  "reasoning": null,
+  "tokens": null,
+  "cost": null
+}

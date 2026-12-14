@@ -1,0 +1,27 @@
+{"editor":"File --> Open.\nTickets < $5.","vtt":"WEBVTT\n\nlegacy\n00:00:01.000 --> 00:00:03.000\nFile --> Open.\nTickets &lt; $5.\n","native":[{"text":"","start":1,"end":3}]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    {
+      end: 3,
+      start: 1,
++     text: ''
+-     text: 'File --> Open.\nTickets < $5.'
+    }
+  ]
+
+    at file:///home/nvidia/ping/productive-ui/.artifacts/support-c/legacy-arrow-before/repro.mjs:28:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ { text: '', start: 1, end: 3 } ],
+  expected: [ { text: 'File --> Open.\nTickets < $5.', start: 1, end: 3 } ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.15.0
