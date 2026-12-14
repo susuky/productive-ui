@@ -1,0 +1,99 @@
+{
+  "startedAt": "2026-12-14T03:43:27Z",
+  "endedAt": "2026-12-14T03:58:01Z",
+  "observedWorkingSeconds": 874,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "check": "Layered draft, local PNG, review, native saves and portable round trip",
+      "actualCSSViewport": [
+        1440,
+        900
+      ],
+      "browser": "Chromium, en-US, device scale 1, single loopback HTTP origin at /paint/, external requests blocked",
+      "input": "Desktop keyboard and mouse",
+      "outcome": "Passed. Full views and split updated after painting, undo, redo and toggling visibility. Reviewed again with select tool, non-default zoom and base image selected. Selection, project data, tool, zoom and history retained. Replacement and cancellation tested.",
+      "downloads": "PNG at 240 x 160, split column 164. Zero pixel differences initially and after editing a restored three-layer comparison in a fresh context. Native Export matched full artwork, native Save As reopened with layers.",
+      "failures": [],
+      "browserErrors": [],
+      "outsideRequests": [],
+      "evidence": [
+        "output/final/1440/checks.json",
+        "output/advanced/1440-result.json"
+      ]
+    },
+    {
+      "check": "Layered draft, local PNG, review, native saves and portable round trip",
+      "actualCSSViewport": [
+        390,
+        640
+      ],
+      "browser": "Chromium, en-US, device scale 1, single loopback HTTP origin at /paint/, external requests blocked",
+      "input": "isMobile and hasTouch, touch taps including native file selection, Chromium touchStart/Move/End gestures",
+      "outcome": "Passed. Full views and split updated after painting, undo, redo and toggling visibility. Reviewed again with select tool, non-default zoom and base image selected. Selection, project data, tool, zoom and history retained. Replacement and cancellation tested.",
+      "downloads": "PNG at 240 x 160, split column 164. Zero pixel differences initially and after editing a restored three-layer comparison in a fresh context. Native Export matched full artwork, native Save As reopened with layers.",
+      "failures": [],
+      "browserErrors": [],
+      "outsideRequests": [],
+      "evidence": [
+        "output/final/390/checks.json",
+        "output/advanced/390-result.json"
+      ]
+    },
+    {
+      "check": "Layered draft, local PNG, review, native saves and portable round trip",
+      "actualCSSViewport": [
+        320,
+        480
+      ],
+      "browser": "Chromium, en-US, device scale 1, single loopback HTTP origin at /paint/, external requests blocked",
+      "input": "isMobile and hasTouch, touch taps including native file selection, Chromium touchStart/Move/End gestures",
+      "outcome": "Passed. Full views and split updated after painting, undo, redo and toggling visibility. Reviewed again with select tool, non-default zoom and base image selected. Selection, project data, tool, zoom and history retained. Replacement and cancellation tested.",
+      "downloads": "PNG at 240 x 160, split column 164. Zero pixel differences initially and after editing a restored three-layer comparison in a fresh context. Native Export matched full artwork, native Save As reopened with layers.",
+      "failures": [],
+      "browserErrors": [],
+      "outsideRequests": [],
+      "evidence": [
+        "output/final/320/checks.json",
+        "output/advanced/320-result.json"
+      ]
+    },
+    {
+      "check": "Unmodified supplied miniPaint",
+      "outcome": "Both ordinary JSON and comparison JSON opened in the original editor with three layers, active ID 4, zero differing color channels. Drew a fourth layer in each.",
+      "evidence": "output/stock-final.log"
+    },
+    {
+      "check": "Transparent 197 x 111 artwork",
+      "outcome": "Split at column 77. Zero incorrect pixels in downloaded PNG and after restoring the comparison from desktop to a fresh 390 x 640 context.",
+      "evidence": "output/advanced/alpha-check.json"
+    },
+    {
+      "check": "Keyboard-only review",
+      "outcome": "Opened layered file by menu, used Tab and Enter to pin and compare, moved split, saved editable comparison and PNG with Space and Enter. Escape returned to original editor state.",
+      "evidence": "output/keyboard.log"
+    },
+    {
+      "check": "Initial inspection",
+      "outcome": "Early preview had its divider behind the canvas and two notifications overlapped. Corrected stacking and notice handling. The exploratory visibility selector matched several layers, causing strict locator failures. Later checks targeted individual native eye buttons and passed. The initial transparent grid tile appeared only once. Added background repetition and visually checked the restored artwork.",
+      "evidence": [
+        "output/inspect.log",
+        "output/moved-320.png",
+        "output/final/320/03-split.png",
+        "output/advanced/transparent-restored.png"
+      ]
+    },
+    {
+      "check": "Phone controls",
+      "outcome": "Adjusted pressure control spacing after the main suite. Verified the control ends inside the toolbar at 390 CSS pixels.",
+      "evidence": "output/controls-390.png"
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinishedWork": []
+}

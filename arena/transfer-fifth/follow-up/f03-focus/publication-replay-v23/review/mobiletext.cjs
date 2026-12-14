@@ -1,0 +1,10 @@
+const {run,e}=require('./run.cjs')
+run('mobiletext',async a=>{await a.open();const log=async n=>{let s=await a.state(n,'foam');console.log(n,s.active,s.sel,s.text,await a.p.evaluate(()=>[document.querySelector('#text').getBoundingClientRect().x,window.svgEditor.svgCanvas.getMode()]))}
+await a.pick('foam');await log('single');await a.keys('Enter');await log('enter');await a.keys('Escape')
+let box=await a.p.locator('#foam').boundingBox()
+await a.point(box.x+8,box.y+9);await a.point(box.x+8,box.y+9);await log('double-tap')
+await a.keys('Escape');await a.ui('#tool_text');await log('tool')
+await a.point(box.x+8,box.y+9);await log('tool+tap')
+await a.point(box.x+8,box.y+9);await log('tool+tap2')
+await a.keys('Escape');await a.ui('#tool_text');await a.point(183,277);await log('new');await a.type('T42');await log('newtyped')
+},[e.screens[2]])

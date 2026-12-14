@@ -1,0 +1,74 @@
+{
+  "startedAt": "2026-12-14T03:53:04Z",
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Desktop keyboard",
+      "result": "passed",
+      "evidence": [
+        "output/desktop-final.log",
+        "output/desktop.png",
+        "output/rejected.png",
+        "output/status-filtered.png",
+        "output/review.png"
+      ],
+      "observed": "1440×900 CSS px. Tab navigation, search, status filters, Enter to select and submit, explicit cents and Use max. Split a receipt across two invoices and funded one invoice from two receipts. Verified $0.01 owed. Missing side, blank, negative, zero, unfinished decimal, subcent, text, exponent and both over-limit cases left matching data unchanged."
+    },
+    {
+      "name": "Local storage, correction and handoff",
+      "result": "passed",
+      "evidence": [
+        "output/desktop-final.log",
+        "output/handoff.json",
+        "output/handoff.csv"
+      ],
+      "observed": "Reloaded and undid a match. Removed a specific earlier match and undid removal. Filtered JSON retained all original fields, notes, special characters, 6 receipts, 5 invoices, allocations and actions. CSV contained all three allocations in integer cents. A clean context opened the download, undid the last allocation and continued. Invalid imported amounts were rejected. Cancel and confirm worked for replacing existing work."
+    },
+    {
+      "name": "Phone touch",
+      "result": "passed",
+      "evidence": [
+        "output/phones-final.log",
+        "output/phone-ari-320.png",
+        "output/phone-error-320.png",
+        "output/phone-details-320.png",
+        "output/phone-form-390.png"
+      ],
+      "observed": "Actual 390×640 and 320×480 CSS px. Chromium isMobile and hasTouch, trusted touch events, taps and swipes. Verified accented-name lookup, Ari Lee project and ID selection, one-cent overage rejection, explicit and max amounts, retained filters, both split directions, local undo, complete downloads, imported undo, one-cent continuation, removal and restoration."
+    },
+    {
+      "name": "Separate browser transfer",
+      "result": "passed",
+      "evidence": [
+        "output/transfer.log",
+        "output/desktop-to-phone.png",
+        "output/continued.csv"
+      ],
+      "observed": "A separate Chromium process opened the desktop JSON through the 320×480 touch UI, undid 12499 cents, replaced it with 12500 cents and exported all three CSV lines."
+    },
+    {
+      "name": "Offline HTTP and layout",
+      "result": "passed",
+      "evidence": [
+        "output/environment.cjs",
+        "output/layout-recheck.log",
+        "output/layout-recheck/report.json"
+      ],
+      "observed": "Served under /work/march/ on 127.0.0.1 with other origins blocked. No external requests or page errors. Chromium 159.0.8154.6, en-US, device scale 1. Inspected desktop and phone screenshots. Fixed placeholder contrast, mobile select size and panel framing. Final layout pass reported no warnings or horizontal overflow. Test servers and browsers closed."
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "failures": [
+    "Initial guide screenshot launcher exited early. Standalone Chromium reported unavailable sandbox support. Retried locally with the same launch mode as Playwright. A second startup failed due to the long temporary socket path. Using a shorter path to the same output folder resolved it. Logs in output/initial-check.log, output/layout.log and output/chromium-startup.log.",
+    "An intermediate command-construction syntax error occurred before executing a source change. Corrected the command and reran both syntax and browser checks."
+  ],
+  "notes": "Side-by-side lists keep both balances visible on desktop. Phone tabs retain selections and open a sheet for the explicit amount. Selection color, dialog transitions and a live balance preview show the effect of matching. Review was by the implementer in keeping with the independent work order. Touch was tested in mobile Chromium, with text input supplied through Playwright.",
+  "endedAt": "2026-12-14T04:07:50Z",
+  "observedWorkingSeconds": 886
+}

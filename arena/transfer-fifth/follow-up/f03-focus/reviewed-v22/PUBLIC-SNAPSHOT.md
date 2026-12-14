@@ -1,0 +1,1 @@
+The fixed site and source are preserved in arena/transfer-fifth/follow-up/f03-focus/reviewed-v22/snapshot.tar.xz. Prepare a new replay through the public prepare-replay.py. Original review and outputs remain preserved.

@@ -1,0 +1,11 @@
+const {run}=require('./run.cjs')
+run('sample',async a=>{
+await a.open();await a.pick('ice')
+let s=await a.state('selected');console.log(a.w,s.props,s.doc)
+await a.field('rect_rx','3.87mm');await a.keys('Enter');await a.settle();s=await a.state('r');console.log(a.w,s.props,s.shape.ice)
+await a.undo();await a.redo();await a.save('rx')
+await a.dbl('blue');s=await a.state('db','shore');console.log(a.w,s.active,s.text);await a.keys('Home','Shift+End');s=await a.state('all','shore');console.log(a.w,s.marks.slice(-4));await a.shot('highlight');await a.keys('Escape')
+await a.ui('#palette-toggle');await a.ui('#palette-new')
+if(a.w===1440)console.log(await a.p.evaluate(()=>Array.from(document.querySelectorAll('dialog')).map(x=>x.outerHTML.slice(0,2400))))
+await a.shot('palette')
+})
