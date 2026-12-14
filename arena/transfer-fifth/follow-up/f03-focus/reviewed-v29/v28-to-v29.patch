@@ -1,0 +1,14 @@
+--- a/packages/svgcanvas/core/touch.js
++++ b/packages/svgcanvas/core/touch.js
+@@ -9,6 +9,11 @@
+   let start
+   let previous
+   const reset = () => { previous = start = null }
++  // A toolbar action or key starts a different interaction, not a second tap.
++  document.addEventListener('pointerdown', ev => {
++    if (!svgCanvas.svgroot.contains(ev.target)) reset()
++  }, true)
++  document.addEventListener('keydown', reset, true)
+ 
+   const touchHandler = (ev) => {
+     ev.preventDefault()

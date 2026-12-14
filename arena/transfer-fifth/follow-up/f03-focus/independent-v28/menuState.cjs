@@ -1,0 +1,16 @@
+const {run}=require('./lab.cjs')
+run(async(go,w)=>{
+for(let kind of ['direct','item','escape','updirect','upitem'])await go('state-'+kind,async h=>{let {open,act,p,k,log,save,download,shot,loc}=h
+await open();let report=async()=>p.evaluate(()=>{let e=document.querySelector('#main_button').shadowRoot.querySelector('#MenuButton'),s=document.querySelector('#tool_save');return [performance.now(),e.opened,e.hasAttribute('opened'),!!s.getClientRects().length,document.activeElement.id,e.shadowRoot.activeElement?.id]})
+await act('#main_button')
+if(kind.endsWith('item')||kind==='escape')await loc('#tool_save').waitFor({state:'visible'})
+let first=await report();await k.press('Escape');let esc=await report();if(kind==='escape')await loc('#tool_save').waitFor({state:'hidden',timeout:700}).catch(()=>{})
+await act('#main_button');let again=await report();let openNow=await loc('#tool_save').waitFor({state:'visible',timeout:760}).then(()=>true,()=>false)
+await log('result',{first,esc,again,openNow,final:await report()});await shot('final')
+if(!openNow)await act('#main_button')
+if(!kind.startsWith('up'))await download('#tool_save_as','retry.svg')
+},{up:kind.startsWith('up')})
+await go('saved-fresh',async h=>{let {open,log,obj,save,k,hit}=h;await open('secure5-'+w+'/Atlas.svg');await log('new');await hit('off',7,2,.21);await k.type('S');await log('edit');await save('from-secure')})
+await go('fresh-ids',async h=>{let {open,log,obj,save,k}=h;await open('id-'+w+'-id.svg','Harbor93');await log('new');await obj('Harbor93');await k.press('ArrowRight');await log('edit');await save('ids')})
+await go('move-clean',async h=>{let {open,glyph,drag,log,save,undo,redo}=h;await open();let [x,y]=await glyph('atoms',2);await drag(x,y,x+11,y-16);await log('drag');await undo();await log('undo');await redo();await log('redo');await save('shift')})
+})

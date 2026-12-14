@@ -1,0 +1,9 @@
+const fs=require('fs');process.chdir(__dirname)
+const base=require('./preliminary.json'),cli=require('./cli.json')
+const observations=[]
+for(let w of [1440,390,320]){let {rec,events,errors}=require('./'+w+'.walk.json'),m=require('./'+w+'.more.json'),legacy=require('./'+w+'.legacy.json'),tests=base.tests.find(x=>x.w===w)
+let empty=m.records.filter(x=>x.label==='afterPrepare'),mismatch=legacy.filter(x=>x.label==='picker'&&/visual-2|task-facts/.test(x.run))
+observations.push({viewport:rec[0].viewport.slice(0,2),roundTrip:tests.summary,freshAndReload:rec.filter(x=>/ (new|reload)$/.test(x.label)).length,blind:m.records.filter(x=>x.label==='results').map(r=>[r.task,r.arm,r.run]),explicit:rec.filter(x=>/^direct [^ ]+$/.test(x.label)).map(r=>[r.label,r.picker,r.arm,r.task]),emptyCTA:empty,legacyMismatch:mismatch,queueFallback:legacy.at(-1),events:events.length+m.events.length,firstInterruption:errors.map(x=>x.split('\n')[0]),refs:[w+'.walk.json',w+'.more.json',w+'.legacy.json']})}
+let data={scope:'local docs/arena',HEAD:'adab0c2b97f640d2001265ba98df1efd4dc45785',verdict:'需修正',preliminary:'preliminary.json',observations,checkedPaths:base.paths,cli,issues:[{summary:'空結果畫面上的 Prepare a comparison 未保留所選 task/arm',reproduced:'6/6',source:'docs/arena/arena.js:79',recovery:'從 Run 分頁進入'},{summary:'舊版 queue feedback run 會帶入前一次 Skill，重整後改為 no-skill',reproduced:'6/6',source:'docs/arena/arena.js:133-142,193-202',recovery:'以 run 直連讀原成品。重跑時明確另選目標 Skill。'},{summary:'queue × no-skill 預設落入原始 fixture，未顯示真正的 No skill 生成結果',reproduced:'3/3',source:'docs/arena/arena.js:133-134',recovery:'結果下拉指定 queue-v08-no-skill-2'}]}
+fs.writeFileSync('results.json',JSON.stringify(data,null,2));console.log(observations.map(x=>[x.viewport,x.freshAndReload,x.events,x.legacyMismatch.length,x.queueFallback.run]));console.log(observations[0].roundTrip)
+

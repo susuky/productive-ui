@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-14T06:55:05.590Z",
+  "endedAt": "2026-12-14T07:09:52.273Z",
+  "observedWorkingSeconds": 886.683,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before site changes, exercised the supplied product on all three viewport sizes. Open, play/pause, seek, add, delete, undo, edit, filter, JSON download and reload passed. Retained original app, assets and license under site/original/. Evidence in output/starter.log and starter-saved-*.json.",
+    "Actual browser CSS sizes were 1440x900, 390x640 and 320x480 with matching document widths, en-US, device scale 1. Phone contexts used isMobile and hasTouch with trusted CDP touch sequences. Local HTTP /site/ with external requests blocked. See output/final-e2e.log and final-gestures.log.",
+    "Initial visual review flagged too many framed groups. Removed redundant shadows and joined the selected summary to the mobile transport. Final screenshot review passed with no lint, console, asset or horizontal overflow errors. See output/review.log, final-review.log and final-review/.",
+    "First gesture test failed on 320px immediately tapping R02 following a drag of R03 into overlap. Reproduced in output/gestures-1.log through gestures-3.log, passed with an extra delay in gestures-4.log. Stable marker lanes alone still failed in gestures-5.log. Handling completed touch taps on markers directly fixed this. Original sequence passed on both phones and desktop, including invalid crossings, pointer cancellation, moving without duration changes, both endpoint drags, overlap, immediate reselection, reload and undo. See output/gestures-6.log, final-gestures.log and final-events-*.json.",
+    "Desktop normal Tab/Enter, Alt+Arrow, Arrow and Shift+Arrow changed start, end or move by 1, 10 and 100 ms. Keyboard undo restored originals. Equal, negative, blank, fractional and over-duration inputs left session and history unchanged. Empty search, deleting all and restoring all in order passed. See output/final-keys.log.",
+    "All sizes passed preserving a starter v1 edit and undo, R03 seek and preview from 9.200 through 10.500, unbounded play past 10.650, exact 9111 ms edit, drafts and selection through search, switching and reload. Native controls play, pause and dismissal also passed. See output/final-e2e.log and native.log.",
+    "Exported from a one-match filter on all sizes. Each downloaded JSON equaled the full committed session and opened in an independent clean context. Undo restored the original sample including tags, notes, metadata and order. Continued with a one millisecond addition, deletion and two undos. Python CSV parsing matched all five fields of all five regions, including newlines, embedded quotes, comma and Unicode. See output/final-saved-* and parse.log."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "timingNote": "A guide read returned queued once, with no separately measured queue interval. No deduction.",
+  "design": "Waveform, rows and editor share a teal selection. The start, move and end grips occupy separate vertical positions for narrow regions. Live movement commits once on release. Drafts remain local to the device and saved edits travel in the original session format. Screenshots self-reviewed under the independent work order."
+}
