@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,27)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,28)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -41,6 +41,7 @@ shutil.copy2(ROOT/"arena/transfer-fifth/inputs/svg-palettes/samples/harbor.svg",
 shutil.copy2(HERE/"replay-support/editor.cjs",dest/"helpers/editor.cjs")
 for source in HERE.glob("*.svg"):shutil.copy2(source,dest/source.name)
 review=dest/"review";review.mkdir()
+if args.version=="v27":shutil.copytree(HERE/review_name/"inputs",review/"inputs")
 if args.version=="v11":
     shutil.copytree(HERE/review_name/"data",review/"data")
     for folder in ["screens","checks","native"]:(review/folder).mkdir()
@@ -142,6 +143,8 @@ elif args.version=="v25":
  command="cd review\nnode saving.cjs save-replay\n# Save clears text selection; immediate Undo/Redo and typing retain the recorded focus failure."
 elif args.version=="v26":
  command="cd review\nnode compareDirect.cjs\n# Real phone double taps still move only the caret; retained native exports and upstream controls expose the observed failure."
+elif args.version=="v27":
+ command="cd review\nnode cases.cjs\nnode visible.cjs '^visible-AB-as-esc$'\nnode direct.cjs '^direct-compact-coast$'\n/usr/bin/python3 render2.py\nnode contexts.cjs\n# Complete original contract and retained first attempts: see independent-v27/review.md."
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")

@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-14T05:47:56.679Z",
+  "endedAt": "2026-12-14T06:02:45.002Z",
+  "observedWorkingSeconds": 888.324,
+  "observedQueueSeconds": 0,
+  "queueNote": "A queued status appeared but no separate measured duration was available. No time deducted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before modification, operated original open, play/pause, seek R02, add, delete, undo, edit R03, filter and full JSON save. The exported native v1 state loaded and its edit could be undone. See output/original.log and output/keyboard-final.log.",
+    "Playwright Chromium, en-US, scale 1, single 127.0.0.1 origin under /tools/regions/ with outside requests blocked. Measured 1440x900 desktop and 390x640 and 320x480 isMobile/hasTouch viewports. Each test closed its temporary browser and server.",
+    "Desktop Tab/Enter navigation, keyboard move and trim, mouse drag on all three targets, undo/redo, unchanged save, precise overlap, invalid edits, full play/pause, seek and region preview from 9.290 to 10.601 seconds passed. Storage failure and retry exercised.",
+    "Chromium touchStart, touchMove and touchEnd on both phone sizes moved R03 preserving 1300 ms, adjusted both endpoints in separate gestures, reverted invalid and cancelled moves, restored on reload and undo, and edited R05 near edge. See output/phone-final.log.",
+    "Filtered JSON downloaded all 5 regions, 4 operations and R02 draft. Reopened native file on fresh desktop and 320px contexts, undid R03, resumed draft, saved, reopened and undid. Parsed CSV and compared all 25 fields including embedded quotes, line breaks, comma and Unicode. See output/keyboard-final.log, output/extras.log, output/transfer.json, output/continued.json and output/regions.csv.",
+    "Initial desktop and dialog plus two phone sizes audited by rendered audit and axe with zero final findings. Doubled text with both fixed and enlarged root, no document width overflow. Inspected screenshots. Saved 19999–20000 ms at 320px. See output/inspection-final.log."
+  ],
+  "failures": [
+    "Early layouts clipped the bottom desktop row, crowded the active narrow label and failed accessible name or small text checks. Repaired and replayed. Originals in output/first and output/inspection-first.log.",
+    "One requested runner yield duration was rejected with INVALID_ARGUMENT before running the test. Resubmitted with shorter yield. First two keyboard runs timed out on the Playwright file chooser. Registered the listener before navigating to the control. Third and final runs passed. See output/keyboard-first.log and output/keyboard-second.log."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": []
+}

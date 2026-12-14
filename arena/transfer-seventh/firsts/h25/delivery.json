@@ -1,0 +1,94 @@
+{
+  "startedAt": "2026-12-14T05:33:01.849Z",
+  "endedAt": "2026-12-14T05:47:05.490Z",
+  "observedWorkingSeconds": 843.641,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "check": "Final browser conditions",
+      "outcome": "passed",
+      "result": "Playwright Chromium, en-US, scale 1. Served under /accounts/march/pairbook/ on loopback HTTP with outside requests blocked. Actual CSS viewports 1440×900 desktop, 390×640 and 320×480 with isMobile and hasTouch. No browser errors or outside requests in either final run. Tests closed Chromium and their temporary servers.",
+      "evidence": [
+        "output/final/results.json",
+        "output/final-settlement/results.json"
+      ]
+    },
+    {
+      "check": "Desktop keyboard matching",
+      "outcome": "passed",
+      "result": "Tab, arrows, Space, Enter and typing. Rejected missing selection, missing amount, zero, negative, incomplete decimals, excess precision, exponent and overruns on each side. Tested explicit cents, repeated pair, splitting one receipt, multiple receipts per invoice, both Ari Lee projects, partial and full filters, continued with hidden selections, reload, undo and correction of an earlier match.",
+      "evidence": [
+        "output/checks.cjs",
+        "output/final/desktop-limit.png",
+        "output/final/desktop-preview.png",
+        "output/final/desktop-filtered.png"
+      ]
+    },
+    {
+      "check": "Handoff and export",
+      "outcome": "passed",
+      "result": "Compared all original supplied fields to the downloaded JSON. Exact CSV contained every current allocation in integer cents while filtered. A new isolated context opened the file, undid the last allocation, continued with $10.01 and persisted. Invalid import preserved the workspace.",
+      "evidence": [
+        "output/final/handoff.json",
+        "output/final/allocations.csv",
+        "output/final/desktop-continued.png",
+        "output/final/desktop-import-error.png"
+      ]
+    },
+    {
+      "check": "Phone touch matching",
+      "outcome": "passed",
+      "result": "At both phone sizes Playwright touch taps selected, rejected over-allocation, confirmed amounts, used max, examined allocation details, undid after reload, continued and exported. Typed digits into touch-focused fields. Native OS soft keyboard not exercised.",
+      "evidence": [
+        "output/final/320-preview.png",
+        "output/final/320-over.png",
+        "output/final/390-long-text.png",
+        "output/final/390-allocations.png"
+      ]
+    },
+    {
+      "check": "All records and correction transfer",
+      "outcome": "passed",
+      "result": "Keyboard applied all six receipts across all five invoices. $1,348.75 allocated, $50.00 available on PAY-901, $0.00 owed. Removed the earlier Workshop match and transferred the file to both clean phone contexts. Touch restored the removed match, cleared an empty search, inspected settled records, rematched and exported six CSV rows.",
+      "evidence": [
+        "output/settlement.cjs",
+        "output/final-settlement/desktop-settled.png",
+        "output/final-settlement/removed.json",
+        "output/final-settlement/320-settled.csv",
+        "output/final-settlement/390-settled.csv"
+      ]
+    },
+    {
+      "check": "Visual review",
+      "outcome": "passed",
+      "result": "Reviewed screenshots directly. Final screenshot lint clean at all three sizes. Initial placeholder contrast and 320px status display corrected. Self-review only under the independent work order.",
+      "evidence": [
+        "output/initial.log",
+        "output/final-review/report.json",
+        "output/approach.md"
+      ]
+    },
+    {
+      "check": "Prior test failures retained",
+      "outcome": "resolved",
+      "result": "First desktop pass deselected a reselected receipt after Undo. A selector typo during that change broke row selection on the second pass. Both fixed. The third pass timed out awaiting a second file chooser; the harness attached a chooser listener from page creation and used Space. Fourth pass and final reruns passed.",
+      "evidence": [
+        "output/first-pass.log",
+        "output/second-pass.log",
+        "output/third-pass.log",
+        "output/fourth-pass.log",
+        "output/final.log",
+        "output/final-settlement.log"
+      ]
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "timingNote": "One command briefly returned queued. No separate measured waiting interval was available. No queue time deducted.",
+  "toolingNote": "A combined write/test call returned INVALID_ARGUMENT. Split writes and tests succeeded."
+}

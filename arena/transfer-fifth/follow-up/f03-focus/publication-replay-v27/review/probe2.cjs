@@ -1,0 +1,5 @@
+const {run}=require('./common.cjs')
+run({properties:async t=>{let {open,shape,act,mark,p,out}=t;await open();await shape("jetty");await mark('selected',true)
+console.log(await p.locator('#rect_width').evaluate(e=>e.shadowRoot.querySelector('elix-number-spin-box').shadowRoot.innerHTML.replace(/<style[\s\S]*?<\/style>/g,'')))
+await act('#main_button');await act('#tool_editor_prefs');await p.locator('#base_unit').waitFor({state:'visible'});await mark("prefs",true);console.log(await p.locator('button:visible, se-button:visible, elix-button:visible').evaluateAll(els=>els.filter(e=>e.closest('elix-dialog')||e.id.includes('ok')).map(e=>e.outerHTML.slice(0,100))))},
+cursor:async t=>{let {open,shape,act,mark,p,out,key,point,abs}=t;await open();await point(await abs(43,166));let a=await mark('one',true);await point(await abs(56,166));let b=await mark('two',true);console.log([a.selected,a.focus,a.text,b.selected,b.focus,b.text,b.cursor]);console.log(await p.evaluate(()=>[...document.querySelectorAll('#svgroot > *')].map(e=>e.outerHTML.slice(-320))))}})
