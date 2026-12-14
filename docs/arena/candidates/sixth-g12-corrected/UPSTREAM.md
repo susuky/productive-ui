@@ -1,26 +1,38 @@
 # GraphvizOnline
 
-[Original project](https://github.com/dreampuf/GraphvizOnline) · [master revision ecaf161aade6111e60f49abf03a5442a6f6beec5](https://github.com/dreampuf/GraphvizOnline/tree/ecaf161aade6111e60f49abf03a5442a6f6beec5) · 2026-03-16 · [BSD 3-Clause](product/LICENSE)
+[Original project](https://github.com/dreampuf/GraphvizOnline) · [master revision ecaf161aade6111e60f49abf03a5442a6f6beec5](https://github.com/dreampuf/GraphvizOnline/tree/ecaf161aade6111e60f49abf03a5442a6f6beec5) · 2026-03-16 · [BSD 3-Clause](LICENSE)
 
 ## Run
 
-From the directory containing this file, start a static HTTP server.
+From the Productive UI repository root, serve the published site:
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
-Open [the app](http://127.0.0.1:8000/product/). Stop the server with Ctrl+C. To serve under another path, copy the entire `product/` directory and open its directory URL with a trailing slash. The app has no build step.
+Open [Graph Review](http://127.0.0.1:8000/arena/candidates/sixth-g12-corrected/).
+The supplied [example graph](dependencies.dot) can be opened locally.
+Stop the server with Ctrl+C.
 
 ## Distribution
 
-`product/` contains the [original README](product/README.md), license, HTML, CSS, scripts and full Ace directory from the pinned revision. Git metadata and the GitHub CI workflow are excluded. The only change to the original files is in `index.html`. The script source for [lz-string 1.5.0](https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js) now names the local copy `lz-string.min.js` downloaded from that exact URL. All other attributes are as shipped.
+This is the independently reviewed Graph Review extension and search correction.
+Its [complete standalone source and runtime](https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/follow-up/graph-search/reviewed-v1/site)
+remain in the recorded version. For a standalone copy, download that complete
+directory and serve it over local HTTP.
 
-The original Share action requests a short URL via [AllOrigins](https://api.allorigins.win/get) and [is.gd](https://is.gd/create.php). On network failure its existing code builds a compressed URL locally. Loading a remote graph with `?url=` uses the supplied URL. Editing, graph layout and image export run locally.
+The published website shares unchanged libraries from
+[the local Graphviz runtime](../../shared/graphviz-ecaf161/) across the recorded
+products. Keep that directory at its relative location when copying the published
+site. The original [README](README.md), [license](LICENSE) and
+[third-party notices](third-party/) are included here.
+
+The original Share action requests a short URL through AllOrigins and is.gd and
+uses its local compressed-URL fallback on network failure. Loading a graph through
+a remote URL requests that URL. Ordinary editing, layout and image exports run
+locally.
 
 ## Dependencies and notices
 
-All runtime scripts except lz-string come directly from the pinned GraphvizOnline revision. The following links identify the sources of the accompanying [license files](product/third-party/).
+All runtime scripts except lz-string come directly from the pinned GraphvizOnline revision. The following links identify the sources of the accompanying [license files](third-party/).
 
 | Component | Files in the app | Source |
 | --- | --- | --- |

@@ -1,0 +1,5509 @@
+{
+  "id": "Y08",
+  "startedAt": "2026-12-14T00:36:05.364Z",
+  "browser": "159.0.8154.6",
+  "options": {
+    "locale": "en-US",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "isMobile": false,
+    "hasTouch": false,
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "permissions": [
+      "clipboard-read",
+      "clipboard-write"
+    ]
+  },
+  "origin": "http://localhost",
+  "entry": "http://localhost/g11/index.html",
+  "fixture": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+  "sender": {
+    "storageBeforeNavigation": {
+      "cookies": [],
+      "origins": []
+    },
+    "navigation": "http://localhost/g11/index.html",
+    "startedAt": "2026-12-14T00:36:05.446Z",
+    "network": [
+      {
+        "time": "2026-12-14T00:36:05.647Z",
+        "url": "http://localhost/g11/index.html",
+        "type": "document",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.691Z",
+        "url": "http://localhost/g11/review.css",
+        "type": "stylesheet",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.697Z",
+        "url": "http://localhost/g11/ace/ace.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.698Z",
+        "url": "http://localhost/g11/ace/ext-settings_menu.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.699Z",
+        "url": "http://localhost/g11/ace/ext-searchbox.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.699Z",
+        "url": "http://localhost/g11/lz-string.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.702Z",
+        "url": "http://localhost/g11/viz-global.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.703Z",
+        "url": "http://localhost/g11/svg-pan-zoom.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.703Z",
+        "url": "http://localhost/g11/hammer.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.703Z",
+        "url": "http://localhost/g11/review.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.897Z",
+        "url": "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:05.897Z",
+        "url": "http://localhost/g11/ace/mode-dot.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      }
+    ],
+    "errors": [],
+    "actions": [
+      {
+        "time": "2026-12-14T00:36:06.782Z",
+        "action": "Load index.html, inspect visible controls"
+      },
+      {
+        "time": "2026-12-14T00:36:06.877Z",
+        "action": "Click Ace, Ctrl+A, paste graph-review.dot through Ctrl+V"
+      },
+      {
+        "time": "2026-12-14T00:36:07.833Z",
+        "action": "Select neato from visible #engine select"
+      },
+      {
+        "time": "2026-12-14T00:36:08.907Z",
+        "action": "Read Ace via click, Ctrl+A, Ctrl+C and readText"
+      },
+      {
+        "time": "2026-12-14T00:36:09.232Z",
+        "action": "Click #share by ordinary pointer action"
+      },
+      {
+        "time": "2026-12-14T00:36:09.339Z",
+        "action": "Inspect and copy the actual visible #shareurl field with Ctrl+A, Ctrl+C"
+      }
+    ],
+    "initial": {
+      "engine": "dot",
+      "nodes": [
+        "intake",
+        "check_east",
+        "check_west",
+        "records",
+        "publish"
+      ],
+      "edges": [
+        "intake->check_east",
+        "intake->check_west",
+        "check_east->records",
+        "check_west->records",
+        "records->publish"
+      ],
+      "graph": [
+        "review"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "review.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "initialDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "Open review or example",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          222.515625,
+          13,
+          106.78125,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          587.671875,
+          15,
+          103.03125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "Split",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          692.703125,
+          15,
+          79.171875,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          773.875,
+          15,
+          78.453125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review file",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1188.78125,
+          13,
+          131.296875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1330.078125,
+          13,
+          87.921875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          341,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          378,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          452,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Engine",
+        "text": "dot",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          575.484375,
+          73.5,
+          104,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "export",
+        "label": "Export graph",
+        "text": "Export",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          746.65625,
+          73.5,
+          83,
+          33
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          847.65625,
+          82.5,
+          15,
+          15
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "blob:http://localhost/2a11e553-e41d-4370-a3fa-bfca8ff5e94b",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1308.890625,
+          73.5,
+          113.109375,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "minus",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1259,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "scale",
+        "label": "Reset zoom",
+        "text": "100%",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1291,
+          659,
+          50,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "plus",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1341,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1376,
+          659,
+          37,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "back",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Selected node",
+        "text": "check_east",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          533,
+          732.59375,
+          187.328125,
+          30.796875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "previous",
+        "label": "Previous node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          880,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "next",
+        "label": "Next node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "intake",
+        "text": "Intake\nintake",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          533,
+          807,
+          200.5,
+          52.984375
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "records",
+        "text": "Records\nrecords",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          747.5,
+          807,
+          200.5,
+          52.984375
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "choose",
+        "label": "",
+        "text": "Open review or DOT file",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GraphvizOnline on GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "Review link",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "copy",
+        "label": "",
+        "text": "Copy link",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bootTrace": [
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKL",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKLMNOPQRSTUVWXY",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 615,
+        "calls": 1,
+        "excerpt": "'use strict';\n(() => {\n  const $ = selector => document.querySelector(selector);\n  const all = selector => [...document.querySelectorAl",
+        "ranges": [
+          [
+            1,
+            615,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 2,
+        "endLine": 614,
+        "calls": 1,
+        "excerpt": "() => {\n  const $ = selector => document.querySelector(selector);\n  const all = selector => [...document.querySelectorAll(selector)];\n ",
+        "ranges": [
+          [
+            2,
+            614,
+            1
+          ],
+          [
+            602,
+            602,
+            0
+          ],
+          [
+            603,
+            603,
+            0
+          ],
+          [
+            604,
+            610,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "$",
+        "line": 3,
+        "endLine": 3,
+        "calls": 73,
+        "excerpt": "selector => document.querySelector(selector)",
+        "ranges": [
+          [
+            3,
+            3,
+            73
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "all",
+        "line": 4,
+        "endLine": 4,
+        "calls": 5,
+        "excerpt": "selector => [...document.querySelectorAll(selector)]",
+        "ranges": [
+          [
+            4,
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "dom",
+        "line": 5,
+        "endLine": 10,
+        "calls": 8,
+        "excerpt": "(tag, text, className) => {\n    const el = document.createElement(tag);\n    if (text !== undefined) el.textContent = text;\n    if (clas",
+        "ranges": [
+          [
+            5,
+            10,
+            8
+          ],
+          [
+            7,
+            7,
+            6
+          ],
+          [
+            8,
+            8,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "icon",
+        "line": 11,
+        "endLine": 11,
+        "calls": 28,
+        "excerpt": "id => '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#i-' + id + '\"/></svg>'",
+        "ranges": [
+          [
+            11,
+            11,
+            28
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 12,
+        "endLine": 12,
+        "calls": 28,
+        "excerpt": "el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon))",
+        "ranges": [
+          [
+            12,
+            12,
+            28
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 13,
+        "endLine": 13,
+        "calls": 2,
+        "excerpt": "el => el.setAttribute('viewBox','0 0 24 24')",
+        "ranges": [
+          [
+            13,
+            13,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "snapshot",
+        "line": 36,
+        "endLine": 36,
+        "calls": 2,
+        "excerpt": "() => ({dot:editor.getValue(), engine:engine.value, selected, notes:Object.fromEntries(notes), name})",
+        "ranges": [
+          [
+            36,
+            36,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "persist",
+        "line": 51,
+        "endLine": 68,
+        "calls": 2,
+        "excerpt": "function persist() {\n    if (loading) return;\n    try {\n      localStorage.setItem(key,JSON.stringify(snapshot()));\n      $('#saved').t",
+        "ranges": [
+          [
+            51,
+            68,
+            2
+          ],
+          [
+            52,
+            52,
+            0
+          ],
+          [
+            56,
+            58,
+            0
+          ],
+          [
+            59,
+            67,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "displayCursor",
+        "line": 69,
+        "endLine": 72,
+        "calls": 3,
+        "excerpt": "function displayCursor() {\n    const {row,column} = editor.getCursorPosition();\n    $('#line').textContent = 'Ln ' + (row+1) + ', Col '",
+        "ranges": [
+          [
+            69,
+            72,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "MutationObserver.observe.childList",
+        "line": 78,
+        "endLine": 85,
+        "calls": 1,
+        "excerpt": "() => {\n    const menu = $('#ace_settingsmenu');\n    if (!menu || $('#closeSettings')) return;\n    const close = dom('button','Done');\n",
+        "ranges": [
+          [
+            78,
+            85,
+            1
+          ],
+          [
+            80,
+            80,
+            0
+          ],
+          [
+            80,
+            85,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showView",
+        "line": 86,
+        "endLine": 98,
+        "calls": 1,
+        "excerpt": "function showView(mode, focus=false) {\n    if (narrow.matches && mode==='split') mode='diagram';\n    if (mode!=='dot') lastView=mode;\n ",
+        "ranges": [
+          [
+            86,
+            98,
+            1
+          ],
+          [
+            87,
+            87,
+            0
+          ],
+          [
+            87,
+            87,
+            0
+          ],
+          [
+            93,
+            93,
+            0
+          ],
+          [
+            93,
+            93,
+            0
+          ],
+          [
+            95,
+            95,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 90,
+        "endLine": 90,
+        "calls": 3,
+        "excerpt": "b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode))",
+        "ranges": [
+          [
+            90,
+            90,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 99,
+        "endLine": 103,
+        "calls": 3,
+        "excerpt": "btn=>btn.onclick=()=>{\n    const view=btn.dataset.mode;\n    if(view==='diagram' && $('#back').hidden===false) restoreDiagram();\n    sho",
+        "ranges": [
+          [
+            99,
+            103,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 119,
+        "endLine": 119,
+        "calls": 1,
+        "excerpt": "()=>{if($('#editor').clientWidth)editor.resize(true)}",
+        "ranges": [
+          [
+            119,
+            119,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "closeExport",
+        "line": 120,
+        "endLine": 120,
+        "calls": 1,
+        "excerpt": "function closeExport() {$('#export').setAttribute('aria-expanded','false')}",
+        "ranges": [
+          [
+            120,
+            120,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "resetZoom",
+        "line": 134,
+        "endLine": 141,
+        "calls": 1,
+        "excerpt": "function resetZoom() {\n    if (!pan) return;\n    pan.resize().fit();\n    pan.zoom(pan.getZoom()*padding());\n    pan.center();\n    zoomB",
+        "ranges": [
+          [
+            134,
+            141,
+            1
+          ],
+          [
+            135,
+            135,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "padding",
+        "line": 142,
+        "endLine": 142,
+        "calls": 1,
+        "excerpt": "function padding(){return phone.matches ? .955 : .89}",
+        "ranges": [
+          [
+            142,
+            142,
+            1
+          ],
+          [
+            142,
+            142,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "updateScale",
+        "line": 144,
+        "endLine": 146,
+        "calls": 2,
+        "excerpt": "function updateScale() {\n    if (pan) $('#scale').textContent = Math.round(100*pan.getZoom()/zoomBase)+'%';\n  }",
+        "ranges": [
+          [
+            144,
+            146,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "resizeCanvas",
+        "line": 147,
+        "endLine": 219,
+        "calls": 3,
+        "excerpt": "function resizeCanvas() {\n    const w=canvas.clientWidth,h=canvas.clientHeight;\n    if(!w||!h||!current) return;\n    markSelection();\n ",
+        "ranges": [
+          [
+            147,
+            219,
+            3
+          ],
+          [
+            149,
+            149,
+            2
+          ],
+          [
+            149,
+            209,
+            1
+          ],
+          [
+            209,
+            210,
+            0
+          ],
+          [
+            210,
+            219,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "init",
+        "line": 158,
+        "endLine": 202,
+        "calls": 1,
+        "excerpt": "function (options) {\n            var instance = options.instance\n              , initialScale = 1\n              , pannedX = 0\n         ",
+        "ranges": [
+          [
+            158,
+            202,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "markSelection",
+        "line": 225,
+        "endLine": 249,
+        "calls": 3,
+        "excerpt": "function markSelection() {\n    const item = graph.get(selected);\n    for (const n of graph.values()) {\n      if (!n.el) continue;\n     ",
+        "ranges": [
+          [
+            225,
+            249,
+            3
+          ],
+          [
+            227,
+            244,
+            10
+          ],
+          [
+            228,
+            228,
+            0
+          ],
+          [
+            230,
+            230,
+            2
+          ],
+          [
+            230,
+            232,
+            8
+          ],
+          [
+            231,
+            231,
+            2
+          ],
+          [
+            231,
+            232,
+            6
+          ],
+          [
+            232,
+            232,
+            2
+          ],
+          [
+            235,
+            235,
+            0
+          ],
+          [
+            235,
+            243,
+            0
+          ],
+          [
+            245,
+            248,
+            10
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "options",
+        "line": 250,
+        "endLine": 258,
+        "calls": 2,
+        "excerpt": "function options() {\n    nodes.replaceChildren();\n    if (!graph.has(selected)) nodes.add(new Option(graph.size?'Select a node':'No nod",
+        "ranges": [
+          [
+            250,
+            258,
+            2
+          ],
+          [
+            252,
+            252,
+            1
+          ],
+          [
+            252,
+            252,
+            0
+          ],
+          [
+            253,
+            256,
+            5
+          ],
+          [
+            254,
+            254,
+            0
+          ],
+          [
+            255,
+            255,
+            0
+          ],
+          [
+            257,
+            257,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "list",
+        "line": 259,
+        "endLine": 274,
+        "calls": 4,
+        "excerpt": "function list(id,ids) {\n    const target=$(id==='in'?'#incoming':'#outgoing');\n    target.replaceChildren();\n    $('#'+id+'-count').tex",
+        "ranges": [
+          [
+            259,
+            274,
+            4
+          ],
+          [
+            260,
+            260,
+            2
+          ],
+          [
+            263,
+            263,
+            2
+          ],
+          [
+            264,
+            272,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showNode",
+        "line": 275,
+        "endLine": 290,
+        "calls": 2,
+        "excerpt": "function showNode() {\n    const item=graph.get(selected);\n    $('#label').textContent=item?.label??(graph.size?'Select a node':'No node",
+        "ranges": [
+          [
+            275,
+            290,
+            2
+          ],
+          [
+            277,
+            277,
+            1
+          ],
+          [
+            277,
+            277,
+            0
+          ],
+          [
+            278,
+            278,
+            1
+          ],
+          [
+            282,
+            282,
+            1
+          ],
+          [
+            283,
+            283,
+            1
+          ],
+          [
+            284,
+            284,
+            1
+          ],
+          [
+            287,
+            287,
+            0
+          ],
+          [
+            288,
+            288,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "buildGraph",
+        "line": 315,
+        "endLine": 384,
+        "calls": 1,
+        "excerpt": "function buildGraph(svg,model) {\n    graph=new Map();links=[];\n    const objects=model.objects??[];\n    const groups=new Map([...svg.qu",
+        "ranges": [
+          [
+            315,
+            384,
+            1
+          ],
+          [
+            317,
+            317,
+            0
+          ],
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            320,
+            325,
+            5
+          ],
+          [
+            322,
+            322,
+            0
+          ],
+          [
+            322,
+            322,
+            0
+          ],
+          [
+            323,
+            323,
+            4
+          ],
+          [
+            326,
+            356,
+            5
+          ],
+          [
+            328,
+            328,
+            0
+          ],
+          [
+            332,
+            332,
+            0
+          ],
+          [
+            344,
+            344,
+            2
+          ],
+          [
+            344,
+            345,
+            2
+          ],
+          [
+            345,
+            345,
+            2
+          ],
+          [
+            345,
+            346,
+            2
+          ],
+          [
+            346,
+            346,
+            2
+          ],
+          [
+            346,
+            355,
+            2
+          ],
+          [
+            359,
+            363,
+            5
+          ],
+          [
+            364,
+            364,
+            0
+          ],
+          [
+            364,
+            375,
+            5
+          ],
+          [
+            366,
+            366,
+            0
+          ],
+          [
+            369,
+            372,
+            0
+          ],
+          [
+            373,
+            373,
+            0
+          ],
+          [
+            373,
+            373,
+            0
+          ],
+          [
+            373,
+            373,
+            0
+          ],
+          [
+            378,
+            378,
+            0
+          ],
+          [
+            381,
+            381,
+            0
+          ],
+          [
+            382,
+            382,
+            0
+          ],
+          [
+            382,
+            382,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 318,
+        "endLine": 318,
+        "calls": 5,
+        "excerpt": "el=>[el.querySelector('title')?.textContent,el]",
+        "ranges": [
+          [
+            318,
+            318,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 322,
+        "endLine": 322,
+        "calls": 5,
+        "excerpt": "t=>t.textContent",
+        "ranges": [
+          [
+            322,
+            322,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 377,
+        "endLine": 377,
+        "calls": 2,
+        "excerpt": "n=>labels.get(n.label)>1",
+        "ranges": [
+          [
+            377,
+            377,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "renderGraph",
+        "line": 398,
+        "endLine": 427,
+        "calls": 1,
+        "excerpt": "async function renderGraph() {\n    clearTimeout(renderTimer);renderTimer=null;\n    const dot=editor.getValue(),layout=engine.value;\n   ",
+        "ranges": [
+          [
+            398,
+            427,
+            1
+          ],
+          [
+            402,
+            402,
+            0
+          ],
+          [
+            406,
+            406,
+            0
+          ],
+          [
+            406,
+            409,
+            0
+          ],
+          [
+            411,
+            411,
+            0
+          ],
+          [
+            415,
+            415,
+            0
+          ],
+          [
+            426,
+            426,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 405,
+        "endLine": 405,
+        "calls": 1,
+        "excerpt": "x=>x.level==='error'",
+        "ranges": [
+          [
+            405,
+            405,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 413,
+        "endLine": 413,
+        "calls": 5,
+        "excerpt": "n=>n.fillcolor==='#e7edff'",
+        "ranges": [
+          [
+            413,
+            413,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "download",
+        "line": 428,
+        "endLine": 433,
+        "calls": 1,
+        "excerpt": "function download(content,mime,ext) {\n    if(outputUrl)URL.revokeObjectURL(outputUrl);\n    outputUrl=URL.createObjectURL(content instan",
+        "ranges": [
+          [
+            428,
+            433,
+            1
+          ],
+          [
+            429,
+            429,
+            0
+          ],
+          [
+            430,
+            430,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "updateOutput",
+        "line": 435,
+        "endLine": 478,
+        "calls": 1,
+        "excerpt": "function updateOutput() {\n    if(!renderer||!rendered||error)return;\n    const version=++outputVersion, kind=format.value;\n    raw.disa",
+        "ranges": [
+          [
+            435,
+            478,
+            1
+          ],
+          [
+            436,
+            436,
+            0
+          ],
+          [
+            449,
+            450,
+            0
+          ],
+          [
+            451,
+            475,
+            0
+          ],
+          [
+            477,
+            477,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 482,
+        "endLine": 489,
+        "calls": 1,
+        "excerpt": "()=>{\n    if (loading)return;\n    clearTimeout(renderTimer);\n    $('#edit-status').textContent='Rendering…';\n    $('#download').removeA",
+        "ranges": [
+          [
+            482,
+            489,
+            1
+          ],
+          [
+            483,
+            489,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "loadReview",
+        "line": 495,
+        "endLine": 531,
+        "calls": 1,
+        "excerpt": "function loadReview(state, startup=false) {\n    if(!state||typeof state.dot!=='string')throw new Error('Choose a Graphviz review JSON o",
+        "ranges": [
+          [
+            495,
+            531,
+            1
+          ],
+          [
+            496,
+            496,
+            0
+          ],
+          [
+            500,
+            500,
+            0
+          ],
+          [
+            506,
+            506,
+            0
+          ],
+          [
+            508,
+            508,
+            0
+          ],
+          [
+            509,
+            509,
+            0
+          ],
+          [
+            511,
+            511,
+            0
+          ],
+          [
+            513,
+            513,
+            0
+          ],
+          [
+            520,
+            526,
+            0
+          ],
+          [
+            529,
+            529,
+            0
+          ],
+          [
+            530,
+            530,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 572,
+        "endLine": 572,
+        "calls": 2,
+        "excerpt": "button=>button.onclick=()=>button.closest('dialog').close()",
+        "ranges": [
+          [
+            572,
+            572,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "fromURL",
+        "line": 573,
+        "endLine": 600,
+        "calls": 1,
+        "excerpt": "async function fromURL(){\n    const q=new URLSearchParams(location.search);\n    const state={engine:q.get('engine')||'dot',name:'graph.",
+        "ranges": [
+          [
+            573,
+            600,
+            1
+          ],
+          [
+            577,
+            577,
+            0
+          ],
+          [
+            578,
+            584,
+            0
+          ],
+          [
+            584,
+            590,
+            0
+          ],
+          [
+            590,
+            590,
+            0
+          ],
+          [
+            595,
+            595,
+            0
+          ],
+          [
+            598,
+            600,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 612,
+        "endLine": 612,
+        "calls": 1,
+        "excerpt": "state=>loadReview(state,true)",
+        "ranges": [
+          [
+            612,
+            612,
+            1
+          ]
+        ]
+      }
+    ],
+    "state": {
+      "engine": "neato",
+      "nodes": [
+        "start",
+        "east",
+        "west",
+        "archive",
+        "north",
+        "publish",
+        "standby"
+      ],
+      "edges": [
+        "start->east",
+        "start->west",
+        "east->archive",
+        "east->north",
+        "west->archive",
+        "archive->east",
+        "archive->publish",
+        "north->publish",
+        "standby->west"
+      ],
+      "graph": [
+        "evening"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "review.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "exactFixture": true,
+    "preShareDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "Open review or example",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          222.515625,
+          13,
+          106.78125,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          587.671875,
+          15,
+          103.03125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "Split",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          692.703125,
+          15,
+          79.171875,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          773.875,
+          15,
+          78.453125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review file",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1188.78125,
+          13,
+          131.296875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1330.078125,
+          13,
+          87.921875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          341,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          378,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          452,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Engine",
+        "text": "neato",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          575.484375,
+          73.5,
+          104,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "export",
+        "label": "Export graph",
+        "text": "Export",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          746.65625,
+          73.5,
+          83,
+          33
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          847.65625,
+          82.5,
+          15,
+          15
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "blob:http://localhost/9228527a-0016-4c3b-a411-65ea64d80c96",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1308.890625,
+          73.5,
+          113.109375,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "minus",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1259,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "scale",
+        "label": "Reset zoom",
+        "text": "100%",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1291,
+          659,
+          50,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "plus",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1341,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1376,
+          659,
+          37,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "back",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Selected node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          533,
+          732.59375,
+          158.03125,
+          30.796875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "previous",
+        "label": "Previous node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          880,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "next",
+        "label": "Next node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "choose",
+        "label": "",
+        "text": "Open review or DOT file",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GraphvizOnline on GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "Review link",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "copy",
+        "label": "",
+        "text": "Copy link",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "preSharePageUrl": "http://localhost/g11/index.html",
+    "entryDOM": {
+      "tag": "BUTTON",
+      "text": "Share",
+      "aria": null,
+      "title": null,
+      "disabled": false,
+      "bounds": {
+        "x": 1330.078125,
+        "y": 13,
+        "width": 87.921875,
+        "height": 37,
+        "top": 13,
+        "right": 1418,
+        "bottom": 50,
+        "left": 1330.078125
+      }
+    },
+    "networkAtClick": 12,
+    "firstFieldAt": "2026-12-14T00:36:09.306Z",
+    "field": {
+      "tag": "INPUT",
+      "id": "shareurl",
+      "aria": "Review link",
+      "type": "text",
+      "readonly": true,
+      "rect": {
+        "x": 542.5,
+        "y": 453.796875,
+        "width": 355,
+        "height": 41.59375,
+        "top": 453.796875,
+        "right": 897.5,
+        "bottom": 495.390625,
+        "left": 542.5
+      },
+      "value": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4IgzgpgNhDGAuEAmIBcA7ArlKAaE6A9omGsAL77oCGAthGiEhAA4TrPqwCWEYAdEmIhyQA",
+      "dialog": "Share review\n\nAnyone with this link can open a copy of the graph, notes, layout engine and selected node.\n\n \nCopy link"
+    },
+    "shareTrace": [
+      {
+        "file": "lz-string.min.js",
+        "function": "compressToEncodedURIComponent",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(r){return null==r?\"\":i._compress(r,6,function(r){return n.charAt(r)})}",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 532,
+        "excerpt": "function(r){return n.charAt(r)}",
+        "ranges": [
+          [
+            1,
+            1,
+            532
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "_compress",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(r,o,n){if(null==r)return\"\";var e,t,i,s={},u={},a=\"\",p=\"\",c=\"\",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            600
+          ],
+          [
+            1,
+            1,
+            62
+          ],
+          [
+            1,
+            1,
+            245
+          ],
+          [
+            1,
+            1,
+            355
+          ],
+          [
+            1,
+            1,
+            62
+          ],
+          [
+            1,
+            1,
+            356
+          ],
+          [
+            1,
+            1,
+            61
+          ],
+          [
+            1,
+            1,
+            295
+          ],
+          [
+            1,
+            1,
+            496
+          ],
+          [
+            1,
+            1,
+            81
+          ],
+          [
+            1,
+            1,
+            415
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            293
+          ],
+          [
+            1,
+            1,
+            2298
+          ],
+          [
+            1,
+            1,
+            382
+          ],
+          [
+            1,
+            1,
+            1916
+          ],
+          [
+            1,
+            1,
+            9
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            16
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            16
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "$",
+        "line": 3,
+        "endLine": 3,
+        "calls": 5,
+        "excerpt": "selector => document.querySelector(selector)",
+        "ranges": [
+          [
+            3,
+            3,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "icon",
+        "line": 11,
+        "endLine": 11,
+        "calls": 1,
+        "excerpt": "id => '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#i-' + id + '\"/></svg>'",
+        "ranges": [
+          [
+            11,
+            11,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "pack",
+        "line": 37,
+        "endLine": 37,
+        "calls": 2,
+        "excerpt": "text => LZString.compressToEncodedURIComponent(text)",
+        "ranges": [
+          [
+            37,
+            37,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "reviewURL",
+        "line": 39,
+        "endLine": 45,
+        "calls": 1,
+        "excerpt": "function reviewURL() {\n    const url = new URL(location.pathname,location.origin);\n    url.searchParams.set('engine',engine.value);\n   ",
+        "ranges": [
+          [
+            39,
+            45,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "closeExport",
+        "line": 120,
+        "endLine": 120,
+        "calls": 1,
+        "excerpt": "function closeExport() {$('#export').setAttribute('aria-expanded','false')}",
+        "ranges": [
+          [
+            120,
+            120,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 122,
+        "endLine": 122,
+        "calls": 1,
+        "excerpt": "e=>{if(!e.target.closest('#exports,#export'))closeExport()}",
+        "ranges": [
+          [
+            122,
+            122,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "$.onclick",
+        "line": 555,
+        "endLine": 560,
+        "calls": 1,
+        "excerpt": "()=>{\n    $('#shareurl').value=reviewURL();\n    $('#copy').innerHTML=icon('copy')+'Copy link';\n    $('#share-dialog').showModal();\n    ",
+        "ranges": [
+          [
+            555,
+            560,
+            1
+          ]
+        ]
+      }
+    ],
+    "afterShareDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "Open review or example",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          222.515625,
+          13,
+          106.78125,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          587.671875,
+          15,
+          103.03125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "Split",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          692.703125,
+          15,
+          79.171875,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          773.875,
+          15,
+          78.453125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review file",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1188.78125,
+          13,
+          131.296875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1330.078125,
+          13,
+          87.921875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          341,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          378,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          452,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Engine",
+        "text": "neato",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          575.484375,
+          73.5,
+          104,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "export",
+        "label": "Export graph",
+        "text": "Export",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          746.65625,
+          73.5,
+          83,
+          33
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          847.65625,
+          82.5,
+          15,
+          15
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "blob:http://localhost/9228527a-0016-4c3b-a411-65ea64d80c96",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1308.890625,
+          73.5,
+          113.109375,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "minus",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1259,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "scale",
+        "label": "Reset zoom",
+        "text": "100%",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1291,
+          659,
+          50,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "plus",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1341,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1376,
+          659,
+          37,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "back",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Selected node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          533,
+          732.59375,
+          158.03125,
+          30.796875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "previous",
+        "label": "Previous node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          880,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "next",
+        "label": "Next node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "choose",
+        "label": "",
+        "text": "Open review or DOT file",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GraphvizOnline on GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          861.5,
+          347.609375,
+          36,
+          37
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "Review link",
+        "text": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAG",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          542.5,
+          453.796875,
+          355,
+          41.59375
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "copy",
+        "label": "",
+        "text": "Copy link",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          542.5,
+          508.390625,
+          355,
+          44
+        ]
+      }
+    ],
+    "externalDuringShare": [],
+    "externalRequestCount": 0,
+    "actualURL": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4IgzgpgNhDGAuEAmIBcA7ArlKAaE6A9omGsAL77oCGAthGiEhAA4TrPqwCWEYAdEmIhyQA",
+    "clipboardURL": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4IgzgpgNhDGAuEAmIBcA7ArlKAaE6A9omGsAL77oCGAthGiEhAA4TrPqwCWEYAdEmIhyQA",
+    "clipboardMatches": true,
+    "decoded": {
+      "engine": "neato",
+      "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+      "exactDOT": true,
+      "exactEngine": true,
+      "queryKeys": [
+        "engine",
+        "compressed"
+      ]
+    }
+  },
+  "recipient": {
+    "storageBeforeNavigation": {
+      "cookies": [],
+      "origins": []
+    },
+    "navigation": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4IgzgpgNhDGAuEAmIBcA7ArlKAaE6A9omGsAL77oCGAthGiEhAA4TrPqwCWEYAdEmIhyQA",
+    "startedAt": "2026-12-14T00:36:09.610Z",
+    "network": [
+      {
+        "time": "2026-12-14T00:36:09.756Z",
+        "url": "http://localhost/g11/index.html?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA",
+        "type": "document",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.790Z",
+        "url": "http://localhost/g11/review.css",
+        "type": "stylesheet",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.792Z",
+        "url": "http://localhost/g11/ace/ace.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.792Z",
+        "url": "http://localhost/g11/ace/ext-settings_menu.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.792Z",
+        "url": "http://localhost/g11/ace/ext-searchbox.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.792Z",
+        "url": "http://localhost/g11/lz-string.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.792Z",
+        "url": "http://localhost/g11/viz-global.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.793Z",
+        "url": "http://localhost/g11/svg-pan-zoom.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.793Z",
+        "url": "http://localhost/g11/hammer.min.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.794Z",
+        "url": "http://localhost/g11/review.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.940Z",
+        "url": "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      },
+      {
+        "time": "2026-12-14T00:36:09.940Z",
+        "url": "http://localhost/g11/ace/mode-dot.js",
+        "type": "script",
+        "method": "GET",
+        "action": "local"
+      }
+    ],
+    "errors": [],
+    "actions": [
+      {
+        "time": "2026-12-14T00:36:10.783Z",
+        "action": "New blank context, navigate to actual visible field value unchanged"
+      },
+      {
+        "time": "2026-12-14T00:36:10.862Z",
+        "action": "Read Ace via click, Ctrl+A, Ctrl+C and readText"
+      }
+    ],
+    "initial": {
+      "engine": "neato",
+      "nodes": [
+        "start",
+        "east",
+        "west",
+        "archive",
+        "north",
+        "publish",
+        "standby"
+      ],
+      "edges": [
+        "start->east",
+        "start->west",
+        "east->archive",
+        "east->north",
+        "west->archive",
+        "archive->east",
+        "archive->publish",
+        "north->publish",
+        "standby->west"
+      ],
+      "graph": [
+        "evening"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "review.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "initialDOM": [
+      {
+        "tag": "BUTTON",
+        "id": "open",
+        "label": "Open review or example",
+        "text": "Open",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          222.515625,
+          13,
+          106.78125,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          587.671875,
+          15,
+          103.03125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "toggle-btn",
+        "label": "",
+        "text": "Split",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          692.703125,
+          15,
+          79.171875,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "",
+        "text": "DOT",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          773.875,
+          15,
+          78.453125,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "save",
+        "label": "Save review file",
+        "text": "Save\nreview",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1188.78125,
+          13,
+          131.296875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "share",
+        "label": "",
+        "text": "Share",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1330.078125,
+          13,
+          87.921875,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "undo",
+        "label": "Undo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          341,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "redo",
+        "label": "Redo",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          378,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "search",
+        "label": "Find in DOT",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          415,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "settings",
+        "label": "Editor settings",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          452,
+          71.5,
+          34,
+          37
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Engine",
+        "text": "neato",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          575.484375,
+          73.5,
+          104,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "export",
+        "label": "Export graph",
+        "text": "Export",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "",
+        "label": "Format",
+        "text": "svg",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          746.65625,
+          73.5,
+          83,
+          33
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "",
+        "label": "",
+        "text": "on",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          847.65625,
+          82.5,
+          15,
+          15
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "download",
+        "label": "",
+        "text": "Download",
+        "href": "blob:http://localhost/e657089a-ce81-452e-826b-a51e46d42e48",
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1308.890625,
+          73.5,
+          113.109375,
+          33
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "minus",
+        "label": "Zoom out",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1259,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "scale",
+        "label": "Reset zoom",
+        "text": "100%",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1291,
+          659,
+          50,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "plus",
+        "label": "Zoom in",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1341,
+          659,
+          32,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "fit",
+        "label": "Fit graph",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          1376,
+          659,
+          37,
+          31
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "back",
+        "label": "",
+        "text": "Diagram",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "SELECT",
+        "id": "nodes",
+        "label": "Selected node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          533,
+          732.59375,
+          158.03125,
+          30.796875
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "previous",
+        "label": "Previous node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          880,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "next",
+        "label": "Next node",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": true,
+        "rect": [
+          916,
+          732,
+          32,
+          32
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "choose",
+        "label": "",
+        "text": "Open review or DOT file",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "file",
+        "label": "",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "dependencies",
+        "label": "",
+        "text": "Dependencies",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "original",
+        "label": "",
+        "text": "Original Graphviz example",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "A",
+        "id": "github-link",
+        "label": "",
+        "text": "GraphvizOnline on GitHub ↗",
+        "href": "https://github.com/dreampuf/GraphvizOnline",
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "label": "Close",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "INPUT",
+        "id": "shareurl",
+        "label": "Review link",
+        "text": "",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tag": "BUTTON",
+        "id": "copy",
+        "label": "",
+        "text": "Copy link",
+        "href": null,
+        "disabled": false,
+        "visible": false,
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bootTrace": [
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "var LZString=function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKL",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 1,
+        "excerpt": "function(){var r=String.fromCharCode,o=\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\",n=\"ABCDEFGHIJKLMNOPQRSTUVWXY",
+        "ranges": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "t",
+        "line": 1,
+        "endLine": 1,
+        "calls": 532,
+        "excerpt": "function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}",
+        "ranges": [
+          [
+            1,
+            1,
+            532
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            65
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "compressToEncodedURIComponent",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(r){return null==r?\"\":i._compress(r,6,function(r){return n.charAt(r)})}",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 532,
+        "excerpt": "function(r){return n.charAt(r)}",
+        "ranges": [
+          [
+            1,
+            1,
+            532
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "decompressFromEncodedURIComponent",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(r){return null==r?\"\":\"\"==r?null:(r=r.replace(/ /g,\"+\"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))}",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 1,
+        "calls": 532,
+        "excerpt": "function(o){return t(n,r.charAt(o))}",
+        "ranges": [
+          [
+            1,
+            1,
+            532
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "_compress",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(r,o,n){if(null==r)return\"\";var e,t,i,s={},u={},a=\"\",p=\"\",c=\"\",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            600
+          ],
+          [
+            1,
+            1,
+            62
+          ],
+          [
+            1,
+            1,
+            245
+          ],
+          [
+            1,
+            1,
+            355
+          ],
+          [
+            1,
+            1,
+            62
+          ],
+          [
+            1,
+            1,
+            356
+          ],
+          [
+            1,
+            1,
+            61
+          ],
+          [
+            1,
+            1,
+            295
+          ],
+          [
+            1,
+            1,
+            496
+          ],
+          [
+            1,
+            1,
+            81
+          ],
+          [
+            1,
+            1,
+            415
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            293
+          ],
+          [
+            1,
+            1,
+            2298
+          ],
+          [
+            1,
+            1,
+            382
+          ],
+          [
+            1,
+            1,
+            1916
+          ],
+          [
+            1,
+            1,
+            9
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            16
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            16
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            13
+          ],
+          [
+            1,
+            1,
+            10
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "file": "lz-string.min.js",
+        "function": "_decompress",
+        "line": 1,
+        "endLine": 1,
+        "calls": 2,
+        "excerpt": "function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m=\"\",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow",
+        "ranges": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            6
+          ],
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            16
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            9
+          ],
+          [
+            1,
+            1,
+            7
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            357
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            2682
+          ],
+          [
+            1,
+            1,
+            449
+          ],
+          [
+            1,
+            1,
+            983
+          ],
+          [
+            1,
+            1,
+            1699
+          ],
+          [
+            1,
+            1,
+            60
+          ],
+          [
+            1,
+            1,
+            480
+          ],
+          [
+            1,
+            1,
+            79
+          ],
+          [
+            1,
+            1,
+            247
+          ],
+          [
+            1,
+            1,
+            233
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            355
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            1,
+            1,
+            355
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            355
+          ],
+          [
+            1,
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 1,
+        "endLine": 615,
+        "calls": 1,
+        "excerpt": "'use strict';\n(() => {\n  const $ = selector => document.querySelector(selector);\n  const all = selector => [...document.querySelectorAl",
+        "ranges": [
+          [
+            1,
+            615,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 2,
+        "endLine": 614,
+        "calls": 1,
+        "excerpt": "() => {\n  const $ = selector => document.querySelector(selector);\n  const all = selector => [...document.querySelectorAll(selector)];\n ",
+        "ranges": [
+          [
+            2,
+            614,
+            1
+          ],
+          [
+            602,
+            602,
+            0
+          ],
+          [
+            603,
+            603,
+            0
+          ],
+          [
+            604,
+            610,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "$",
+        "line": 3,
+        "endLine": 3,
+        "calls": 73,
+        "excerpt": "selector => document.querySelector(selector)",
+        "ranges": [
+          [
+            3,
+            3,
+            73
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "all",
+        "line": 4,
+        "endLine": 4,
+        "calls": 5,
+        "excerpt": "selector => [...document.querySelectorAll(selector)]",
+        "ranges": [
+          [
+            4,
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "dom",
+        "line": 5,
+        "endLine": 10,
+        "calls": 4,
+        "excerpt": "(tag, text, className) => {\n    const el = document.createElement(tag);\n    if (text !== undefined) el.textContent = text;\n    if (clas",
+        "ranges": [
+          [
+            5,
+            10,
+            4
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "icon",
+        "line": 11,
+        "endLine": 11,
+        "calls": 28,
+        "excerpt": "id => '<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#i-' + id + '\"/></svg>'",
+        "ranges": [
+          [
+            11,
+            11,
+            28
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 12,
+        "endLine": 12,
+        "calls": 28,
+        "excerpt": "el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon))",
+        "ranges": [
+          [
+            12,
+            12,
+            28
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 13,
+        "endLine": 13,
+        "calls": 2,
+        "excerpt": "el => el.setAttribute('viewBox','0 0 24 24')",
+        "ranges": [
+          [
+            13,
+            13,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "snapshot",
+        "line": 36,
+        "endLine": 36,
+        "calls": 2,
+        "excerpt": "() => ({dot:editor.getValue(), engine:engine.value, selected, notes:Object.fromEntries(notes), name})",
+        "ranges": [
+          [
+            36,
+            36,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "pack",
+        "line": 37,
+        "endLine": 37,
+        "calls": 2,
+        "excerpt": "text => LZString.compressToEncodedURIComponent(text)",
+        "ranges": [
+          [
+            37,
+            37,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "unpack",
+        "line": 38,
+        "endLine": 38,
+        "calls": 2,
+        "excerpt": "text => LZString.decompressFromEncodedURIComponent(text)",
+        "ranges": [
+          [
+            38,
+            38,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "reviewURL",
+        "line": 39,
+        "endLine": 45,
+        "calls": 1,
+        "excerpt": "function reviewURL() {\n    const url = new URL(location.pathname,location.origin);\n    url.searchParams.set('engine',engine.value);\n   ",
+        "ranges": [
+          [
+            39,
+            45,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "persist",
+        "line": 51,
+        "endLine": 68,
+        "calls": 2,
+        "excerpt": "function persist() {\n    if (loading) return;\n    try {\n      localStorage.setItem(key,JSON.stringify(snapshot()));\n      $('#saved').t",
+        "ranges": [
+          [
+            51,
+            68,
+            2
+          ],
+          [
+            52,
+            52,
+            0
+          ],
+          [
+            56,
+            58,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 61,
+        "endLine": 66,
+        "calls": 1,
+        "excerpt": "() => {\n        if (!api.dispatchEvent(new Event('updateState',{cancelable:true}))) return;\n        const url = new URL(reviewURL());\n ",
+        "ranges": [
+          [
+            61,
+            66,
+            1
+          ],
+          [
+            62,
+            62,
+            0
+          ],
+          [
+            64,
+            64,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "displayCursor",
+        "line": 69,
+        "endLine": 72,
+        "calls": 3,
+        "excerpt": "function displayCursor() {\n    const {row,column} = editor.getCursorPosition();\n    $('#line').textContent = 'Ln ' + (row+1) + ', Col '",
+        "ranges": [
+          [
+            69,
+            72,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "MutationObserver.observe.childList",
+        "line": 78,
+        "endLine": 85,
+        "calls": 1,
+        "excerpt": "() => {\n    const menu = $('#ace_settingsmenu');\n    if (!menu || $('#closeSettings')) return;\n    const close = dom('button','Done');\n",
+        "ranges": [
+          [
+            78,
+            85,
+            1
+          ],
+          [
+            80,
+            80,
+            0
+          ],
+          [
+            80,
+            85,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showView",
+        "line": 86,
+        "endLine": 98,
+        "calls": 1,
+        "excerpt": "function showView(mode, focus=false) {\n    if (narrow.matches && mode==='split') mode='diagram';\n    if (mode!=='dot') lastView=mode;\n ",
+        "ranges": [
+          [
+            86,
+            98,
+            1
+          ],
+          [
+            87,
+            87,
+            0
+          ],
+          [
+            87,
+            87,
+            0
+          ],
+          [
+            93,
+            93,
+            0
+          ],
+          [
+            93,
+            93,
+            0
+          ],
+          [
+            95,
+            95,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 90,
+        "endLine": 90,
+        "calls": 3,
+        "excerpt": "b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode))",
+        "ranges": [
+          [
+            90,
+            90,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 99,
+        "endLine": 103,
+        "calls": 3,
+        "excerpt": "btn=>btn.onclick=()=>{\n    const view=btn.dataset.mode;\n    if(view==='diagram' && $('#back').hidden===false) restoreDiagram();\n    sho",
+        "ranges": [
+          [
+            99,
+            103,
+            3
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 119,
+        "endLine": 119,
+        "calls": 1,
+        "excerpt": "()=>{if($('#editor').clientWidth)editor.resize(true)}",
+        "ranges": [
+          [
+            119,
+            119,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "closeExport",
+        "line": 120,
+        "endLine": 120,
+        "calls": 1,
+        "excerpt": "function closeExport() {$('#export').setAttribute('aria-expanded','false')}",
+        "ranges": [
+          [
+            120,
+            120,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "resetZoom",
+        "line": 134,
+        "endLine": 141,
+        "calls": 1,
+        "excerpt": "function resetZoom() {\n    if (!pan) return;\n    pan.resize().fit();\n    pan.zoom(pan.getZoom()*padding());\n    pan.center();\n    zoomB",
+        "ranges": [
+          [
+            134,
+            141,
+            1
+          ],
+          [
+            135,
+            135,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "padding",
+        "line": 142,
+        "endLine": 142,
+        "calls": 1,
+        "excerpt": "function padding(){return phone.matches ? .955 : .89}",
+        "ranges": [
+          [
+            142,
+            142,
+            1
+          ],
+          [
+            142,
+            142,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "updateScale",
+        "line": 144,
+        "endLine": 146,
+        "calls": 2,
+        "excerpt": "function updateScale() {\n    if (pan) $('#scale').textContent = Math.round(100*pan.getZoom()/zoomBase)+'%';\n  }",
+        "ranges": [
+          [
+            144,
+            146,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "resizeCanvas",
+        "line": 147,
+        "endLine": 219,
+        "calls": 3,
+        "excerpt": "function resizeCanvas() {\n    const w=canvas.clientWidth,h=canvas.clientHeight;\n    if(!w||!h||!current) return;\n    markSelection();\n ",
+        "ranges": [
+          [
+            147,
+            219,
+            3
+          ],
+          [
+            149,
+            149,
+            2
+          ],
+          [
+            149,
+            209,
+            1
+          ],
+          [
+            209,
+            210,
+            0
+          ],
+          [
+            210,
+            219,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "init",
+        "line": 158,
+        "endLine": 202,
+        "calls": 1,
+        "excerpt": "function (options) {\n            var instance = options.instance\n              , initialScale = 1\n              , pannedX = 0\n         ",
+        "ranges": [
+          [
+            158,
+            202,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "markSelection",
+        "line": 225,
+        "endLine": 249,
+        "calls": 3,
+        "excerpt": "function markSelection() {\n    const item = graph.get(selected);\n    for (const n of graph.values()) {\n      if (!n.el) continue;\n     ",
+        "ranges": [
+          [
+            225,
+            249,
+            3
+          ],
+          [
+            227,
+            244,
+            14
+          ],
+          [
+            228,
+            228,
+            0
+          ],
+          [
+            230,
+            230,
+            0
+          ],
+          [
+            231,
+            231,
+            0
+          ],
+          [
+            231,
+            231,
+            0
+          ],
+          [
+            232,
+            232,
+            0
+          ],
+          [
+            232,
+            232,
+            0
+          ],
+          [
+            235,
+            235,
+            0
+          ],
+          [
+            235,
+            243,
+            0
+          ],
+          [
+            245,
+            248,
+            18
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "options",
+        "line": 250,
+        "endLine": 258,
+        "calls": 2,
+        "excerpt": "function options() {\n    nodes.replaceChildren();\n    if (!graph.has(selected)) nodes.add(new Option(graph.size?'Select a node':'No nod",
+        "ranges": [
+          [
+            250,
+            258,
+            2
+          ],
+          [
+            252,
+            252,
+            1
+          ],
+          [
+            253,
+            256,
+            7
+          ],
+          [
+            254,
+            254,
+            0
+          ],
+          [
+            255,
+            255,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "list",
+        "line": 259,
+        "endLine": 274,
+        "calls": 4,
+        "excerpt": "function list(id,ids) {\n    const target=$(id==='in'?'#incoming':'#outgoing');\n    target.replaceChildren();\n    $('#'+id+'-count').tex",
+        "ranges": [
+          [
+            259,
+            274,
+            4
+          ],
+          [
+            260,
+            260,
+            2
+          ],
+          [
+            264,
+            272,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "showNode",
+        "line": 275,
+        "endLine": 290,
+        "calls": 2,
+        "excerpt": "function showNode() {\n    const item=graph.get(selected);\n    $('#label').textContent=item?.label??(graph.size?'Select a node':'No node",
+        "ranges": [
+          [
+            275,
+            290,
+            2
+          ],
+          [
+            277,
+            277,
+            0
+          ],
+          [
+            277,
+            277,
+            1
+          ],
+          [
+            278,
+            278,
+            0
+          ],
+          [
+            283,
+            283,
+            0
+          ],
+          [
+            284,
+            284,
+            0
+          ],
+          [
+            287,
+            287,
+            0
+          ],
+          [
+            288,
+            288,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "buildGraph",
+        "line": 315,
+        "endLine": 384,
+        "calls": 1,
+        "excerpt": "function buildGraph(svg,model) {\n    graph=new Map();links=[];\n    const objects=model.objects??[];\n    const groups=new Map([...svg.qu",
+        "ranges": [
+          [
+            315,
+            384,
+            1
+          ],
+          [
+            317,
+            317,
+            0
+          ],
+          [
+            320,
+            320,
+            0
+          ],
+          [
+            320,
+            325,
+            7
+          ],
+          [
+            322,
+            322,
+            0
+          ],
+          [
+            322,
+            322,
+            0
+          ],
+          [
+            323,
+            323,
+            6
+          ],
+          [
+            326,
+            356,
+            7
+          ],
+          [
+            328,
+            328,
+            0
+          ],
+          [
+            332,
+            332,
+            0
+          ],
+          [
+            344,
+            344,
+            2
+          ],
+          [
+            344,
+            345,
+            2
+          ],
+          [
+            345,
+            345,
+            2
+          ],
+          [
+            345,
+            346,
+            2
+          ],
+          [
+            346,
+            346,
+            2
+          ],
+          [
+            346,
+            355,
+            2
+          ],
+          [
+            359,
+            363,
+            9
+          ],
+          [
+            364,
+            364,
+            0
+          ],
+          [
+            364,
+            375,
+            9
+          ],
+          [
+            366,
+            366,
+            0
+          ],
+          [
+            369,
+            372,
+            0
+          ],
+          [
+            373,
+            373,
+            0
+          ],
+          [
+            373,
+            373,
+            0
+          ],
+          [
+            373,
+            373,
+            0
+          ],
+          [
+            376,
+            376,
+            0
+          ],
+          [
+            376,
+            379,
+            0
+          ],
+          [
+            382,
+            382,
+            0
+          ],
+          [
+            382,
+            382,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 318,
+        "endLine": 318,
+        "calls": 7,
+        "excerpt": "el=>[el.querySelector('title')?.textContent,el]",
+        "ranges": [
+          [
+            318,
+            318,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 322,
+        "endLine": 322,
+        "calls": 7,
+        "excerpt": "t=>t.textContent",
+        "ranges": [
+          [
+            322,
+            322,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "renderGraph",
+        "line": 398,
+        "endLine": 427,
+        "calls": 1,
+        "excerpt": "async function renderGraph() {\n    clearTimeout(renderTimer);renderTimer=null;\n    const dot=editor.getValue(),layout=engine.value;\n   ",
+        "ranges": [
+          [
+            398,
+            427,
+            1
+          ],
+          [
+            402,
+            402,
+            0
+          ],
+          [
+            406,
+            406,
+            0
+          ],
+          [
+            406,
+            409,
+            0
+          ],
+          [
+            411,
+            411,
+            0
+          ],
+          [
+            415,
+            415,
+            0
+          ],
+          [
+            426,
+            426,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 405,
+        "endLine": 405,
+        "calls": 1,
+        "excerpt": "x=>x.level==='error'",
+        "ranges": [
+          [
+            405,
+            405,
+            1
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 413,
+        "endLine": 413,
+        "calls": 7,
+        "excerpt": "n=>n.fillcolor==='#e7edff'",
+        "ranges": [
+          [
+            413,
+            413,
+            7
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "download",
+        "line": 428,
+        "endLine": 433,
+        "calls": 1,
+        "excerpt": "function download(content,mime,ext) {\n    if(outputUrl)URL.revokeObjectURL(outputUrl);\n    outputUrl=URL.createObjectURL(content instan",
+        "ranges": [
+          [
+            428,
+            433,
+            1
+          ],
+          [
+            429,
+            429,
+            0
+          ],
+          [
+            430,
+            430,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "updateOutput",
+        "line": 435,
+        "endLine": 478,
+        "calls": 1,
+        "excerpt": "function updateOutput() {\n    if(!renderer||!rendered||error)return;\n    const version=++outputVersion, kind=format.value;\n    raw.disa",
+        "ranges": [
+          [
+            435,
+            478,
+            1
+          ],
+          [
+            436,
+            436,
+            0
+          ],
+          [
+            449,
+            450,
+            0
+          ],
+          [
+            451,
+            475,
+            0
+          ],
+          [
+            477,
+            477,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 482,
+        "endLine": 489,
+        "calls": 1,
+        "excerpt": "()=>{\n    if (loading)return;\n    clearTimeout(renderTimer);\n    $('#edit-status').textContent='Rendering…';\n    $('#download').removeA",
+        "ranges": [
+          [
+            482,
+            489,
+            1
+          ],
+          [
+            483,
+            489,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "loadReview",
+        "line": 495,
+        "endLine": 531,
+        "calls": 1,
+        "excerpt": "function loadReview(state, startup=false) {\n    if(!state||typeof state.dot!=='string')throw new Error('Choose a Graphviz review JSON o",
+        "ranges": [
+          [
+            495,
+            531,
+            1
+          ],
+          [
+            496,
+            496,
+            0
+          ],
+          [
+            500,
+            500,
+            0
+          ],
+          [
+            505,
+            505,
+            0
+          ],
+          [
+            506,
+            506,
+            0
+          ],
+          [
+            508,
+            508,
+            0
+          ],
+          [
+            509,
+            509,
+            0
+          ],
+          [
+            511,
+            511,
+            0
+          ],
+          [
+            513,
+            513,
+            0
+          ],
+          [
+            520,
+            526,
+            0
+          ],
+          [
+            529,
+            529,
+            0
+          ],
+          [
+            530,
+            530,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 572,
+        "endLine": 572,
+        "calls": 2,
+        "excerpt": "button=>button.onclick=()=>button.closest('dialog').close()",
+        "ranges": [
+          [
+            572,
+            572,
+            2
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "fromURL",
+        "line": 573,
+        "endLine": 600,
+        "calls": 1,
+        "excerpt": "async function fromURL(){\n    const q=new URLSearchParams(location.search);\n    const state={engine:q.get('engine')||'dot',name:'graph.",
+        "ranges": [
+          [
+            573,
+            600,
+            1
+          ],
+          [
+            575,
+            575,
+            0
+          ],
+          [
+            577,
+            577,
+            0
+          ],
+          [
+            584,
+            598,
+            0
+          ]
+        ]
+      },
+      {
+        "file": "review.js",
+        "function": "(anonymous)",
+        "line": 612,
+        "endLine": 612,
+        "calls": 1,
+        "excerpt": "state=>loadReview(state,true)",
+        "ranges": [
+          [
+            612,
+            612,
+            1
+          ]
+        ]
+      }
+    ],
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "state": {
+      "engine": "neato",
+      "nodes": [
+        "start",
+        "east",
+        "west",
+        "archive",
+        "north",
+        "publish",
+        "standby"
+      ],
+      "edges": [
+        "start->east",
+        "start->west",
+        "east->archive",
+        "east->north",
+        "west->archive",
+        "archive->east",
+        "archive->publish",
+        "north->publish",
+        "standby->west"
+      ],
+      "graph": [
+        "evening"
+      ],
+      "scripts": [
+        "http://localhost/g11/ace/theme-tomorrow_night.js",
+        "http://localhost/g11/ace/mode-dot.js",
+        "ace/ace.js",
+        "ace/ext-settings_menu.js",
+        "ace/ext-searchbox.js",
+        "lz-string.min.js",
+        "viz-global.js",
+        "svg-pan-zoom.min.js",
+        "hammer.min.js",
+        "review.js"
+      ],
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "devicePixelRatio": 1
+      }
+    },
+    "exactDOT": true,
+    "exactEngine": true
+  },
+  "originalAttempt": true,
+  "finishedAt": "2026-12-14T00:36:11.070Z"
+}

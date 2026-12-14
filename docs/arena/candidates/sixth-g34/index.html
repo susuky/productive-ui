@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heat Sheet · Riverside Club Meet</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./swim.svg" type="image/svg+xml">
+  <script defer src="./meet.js"></script>
+  <script defer src="./desk.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11c4 0 7 3 7 9"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 4 6 6-6 6m6-6H10c-4 0-7 3-7 9"/></symbol>
+      <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5m0 9h2a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2m0-4h12v8H6zM18 11h.5"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m4 14H3l4 4"/></symbol>
+      <symbol id="i-reseed" viewBox="0 0 24 24"><path d="M3 9a9.4 9.4 0 0 1 16-3l2 3m0-6v6h-6M21 15a9.4 9.4 0 0 1-16 3l-2-3m0 6v-6h6"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="i-done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5"/></symbol>
+      <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="i-in" viewBox="0 0 24 24"><path d="M3 5v11h17m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+  <div id="screen">
+    <header>
+      <div class="limit bar">
+        <div class="wordmark"><img alt="" src="./swim.svg" width="50" height="36"><span>Heat Sheet</span></div>
+        <div id="saveState" role="status"></div>
+        <div class="tools">
+          <button id="undo" aria-label="Undo" disabled><svg aria-hidden="true"><use href="#i-undo"/></svg><span>Undo</span></button>
+          <button id="redo" aria-label="Redo" disabled><svg aria-hidden="true"><use href="#i-redo"/></svg><span>Redo</span></button>
+          <button id="open" aria-label="Import"><svg aria-hidden="true"><use href="#i-import"/></svg>Import</button>
+          <button id="export" aria-label="Export"><svg aria-hidden="true"><use href="#i-export"/></svg>Export</button>
+          <button id="print" title="Print all heat sheets" aria-label="Print sheets"><svg aria-hidden="true"><use href="#i-print"/></svg>Print<span>&nbsp;sheets</span></button>
+        </div>
+      </div>
+    </header>
+    <main class="limit">
+      <div id="failure" role="alert" hidden></div>
+      <div class="titleLine"><h1>Riverside Club Meet</h1><time></time></div>
+      <div id="controls"></div>
+      <div class="sr" id="announcer" role="status"></div>
+      <div id="boards" aria-label="Heat sheets">Loading entries…</div>
+    </main>
+    <dialog id="sheet" aria-labelledby="dialogTitle"></dialog>
+  </div>
+  <div id="paper"></div>
+</body>
+</html>

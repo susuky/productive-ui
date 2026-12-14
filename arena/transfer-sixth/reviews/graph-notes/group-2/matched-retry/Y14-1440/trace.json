@@ -1,0 +1,251 @@
+{
+  "errors": [],
+  "missing": [],
+  "blocked": [],
+  "steps": [
+    [
+      "click",
+      "#open"
+    ],
+    [
+      "click",
+      "#example"
+    ],
+    [
+      "screenshot",
+      "01-original",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "",
+        "engine": "dot",
+        "graph": [
+          "a0",
+          "a1",
+          "a2",
+          "b3",
+          "a3",
+          "end",
+          "b0",
+          "b1",
+          "b2",
+          "start"
+        ],
+        "visible": "26\n27\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nG\n10 nodes · 13 edges\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart\na0\na0\na1\na2\na3\nb0\nb1\nb2\nb3\nstart\nend\nShow in DOT\nIncoming\n2\nstart\na3\nOutgoing\n1\na1\nNote"
+      }
+    ],
+    [
+      "click",
+      "button[data-view=\"split\"]"
+    ],
+    [
+      "click",
+      "#editor .ace_content"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n"
+    ],
+    [
+      "screenshot",
+      "02-graph",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "",
+        "engine": "dot",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "s\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nevening\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nSelect a node\nIntake · start\nReview · east\nReview · west\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nShow in DOT\nIncoming\n0\nNone\nOutgoing\n0\nNone\nNote\nSaved locally"
+      }
+    ],
+    [
+      "click node",
+      "east"
+    ],
+    [
+      "click",
+      "#note"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "click node",
+      "west"
+    ],
+    [
+      "click",
+      "#note"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "West review; separate record."
+    ],
+    [
+      "click node",
+      "east"
+    ],
+    [
+      "screenshot",
+      "03-notes",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "dot",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nevening\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nReview\neast\nIntake · start\nReview · east · Note\nReview · west · Note\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nShow in DOT\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nSaved locally"
+      }
+    ],
+    [
+      "select",
+      "#engine select",
+      "neato"
+    ],
+    [
+      "click",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "click",
+      "button[data-view=\"split\"]"
+    ],
+    [
+      "screenshot",
+      "04-neato",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nevening\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nReview\neast\nIntake · start\nReview · east · Note\nReview · west · Note\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nShow in DOT\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nSaved locally"
+      }
+    ],
+    [
+      "click",
+      "#share"
+    ],
+    [
+      "click",
+      "#save"
+    ],
+    [
+      "download",
+      "matched-retry/Y14-1440/review-graphviz-review.json",
+      808
+    ],
+    [
+      "click",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "click",
+      "#open"
+    ],
+    [
+      "click",
+      "#upload"
+    ],
+    [
+      "filechooser",
+      "matched-retry/Y14-1440/review-graphviz-review.json"
+    ],
+    [
+      "screenshot",
+      "05-receiver",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nevening\n7 nodes · 9 edges\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\nReview\neast\nIntake · start\nReview · east · Note\nReview · west · Note\nRecords · archive\nNotes, North · north\nRelease · publish\nStandby · standby\nShow in DOT\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nSaved locally"
+      }
+    ],
+    [
+      "click",
+      "#note"
+    ]
+  ],
+  "finished": true
+}

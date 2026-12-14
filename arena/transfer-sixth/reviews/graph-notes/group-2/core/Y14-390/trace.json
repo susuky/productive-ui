@@ -1,0 +1,6038 @@
+{
+  "errors": [],
+  "missing": [],
+  "blocked": [],
+  "started": "2026-12-14T00:03:18.845Z",
+  "alias": "Y14",
+  "size": [
+    390,
+    640
+  ],
+  "steps": [
+    [
+      "new context",
+      "sender",
+      [
+        390,
+        640
+      ],
+      "http://localhost:8731/"
+    ],
+    [
+      "viewport",
+      "sender",
+      {
+        "innerWidth": 390,
+        "innerHeight": 640,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 390,
+        "visualHeight": 640,
+        "lang": "en-US",
+        "touch": 1
+      }
+    ],
+    [
+      "tap",
+      "#open"
+    ],
+    [
+      "tap",
+      "#example"
+    ],
+    [
+      "capture",
+      "01-example",
+      "",
+      ""
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#editor .ace_content"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "02-loaded",
+      "",
+      ""
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "02-dot",
+      "",
+      ""
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "native link",
+      "svg",
+      {
+        "href": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%",
+        "suggest": "graphviz.svg",
+        "visible": true
+      }
+    ],
+    [
+      "tap",
+      "#download"
+    ],
+    [
+      "download",
+      "core/Y14-390/02-dot-graphviz.svg",
+      6800
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "capture",
+      "03-east",
+      "east",
+      ""
+    ],
+    [
+      "tap",
+      "#note"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "capture",
+      "04-east",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap node",
+      "west"
+    ],
+    [
+      "capture",
+      "04-west-initial",
+      "west",
+      ""
+    ],
+    [
+      "tap",
+      "#note"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "West review; separate record."
+    ],
+    [
+      "capture",
+      "04-west",
+      "west",
+      "West review; separate record."
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "capture",
+      "04-east-back",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap node",
+      "west"
+    ],
+    [
+      "capture",
+      "04-west-back",
+      "west",
+      "West review; separate record."
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "capture",
+      "04-reselected",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#editor .ace_scroller"
+    ],
+    [
+      "key",
+      "Control+End"
+    ],
+    [
+      "DOT append",
+      "// 05-dot 北場"
+    ],
+    [
+      "capture",
+      "05-dot-added",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "05-dot-rerender",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#undo"
+    ],
+    [
+      "capture",
+      "05-dot-undo",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "05-dot-restored",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "capture",
+      "05-eastern",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "select",
+      "#engine select",
+      "neato"
+    ],
+    [
+      "capture",
+      "06-neato",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[aria-label=\"Zoom in\"]"
+    ],
+    [
+      "pan gesture",
+      [
+        100,
+        174,
+        "polygon"
+      ],
+      36,
+      20
+    ],
+    [
+      "capture",
+      "06-pan",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "capture",
+      "06-dot",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "06-back",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "button[aria-label^=\"Fit \"]"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "tap",
+      "#raw"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "06-raw",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "tap",
+      "#raw"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "06-return",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "capture",
+      "07-ready",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/07-saved-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "capture",
+      "07-local-reopen",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/07-reopened-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "capture",
+      "11-share",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "#copy"
+    ],
+    [
+      "capture",
+      "11-copy",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "new context",
+      "file receiver",
+      [
+        390,
+        640
+      ],
+      "http://localhost:8731/"
+    ],
+    [
+      "viewport",
+      "file receiver",
+      {
+        "innerWidth": 390,
+        "innerHeight": 640,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 390,
+        "visualHeight": 640,
+        "lang": "en-US",
+        "touch": 1
+      }
+    ],
+    [
+      "tap",
+      "#open"
+    ],
+    [
+      "tap",
+      "#upload"
+    ],
+    [
+      "filechooser",
+      "core/Y14-390/07-saved-graphviz-review.json"
+    ],
+    [
+      "capture",
+      "08-file-receiver",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/08-received-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "tap",
+      "#note"
+    ],
+    [
+      "key",
+      "Control+End"
+    ],
+    [
+      "key",
+      "Shift+Home"
+    ],
+    [
+      "replace final line",
+      "已核，保留原圖"
+    ],
+    [
+      "capture",
+      "09-edited",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap node",
+      "west"
+    ],
+    [
+      "capture",
+      "09-west",
+      "west",
+      "West review; separate record."
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "capture",
+      "09-east-back",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/09-edited-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "new context",
+      "edited file receiver",
+      [
+        390,
+        640
+      ],
+      "http://localhost:8731/"
+    ],
+    [
+      "viewport",
+      "edited file receiver",
+      {
+        "innerWidth": 390,
+        "innerHeight": 640,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 390,
+        "visualHeight": 640,
+        "lang": "en-US",
+        "touch": 1
+      }
+    ],
+    [
+      "tap",
+      "#open"
+    ],
+    [
+      "tap",
+      "#upload"
+    ],
+    [
+      "filechooser",
+      "core/Y14-390/09-edited-graphviz-review.json"
+    ],
+    [
+      "capture",
+      "09-reopened",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#editor .ace_scroller"
+    ],
+    [
+      "key",
+      "Control+End"
+    ],
+    [
+      "DOT append",
+      "// 09-native 北場"
+    ],
+    [
+      "capture",
+      "09-native-added",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "09-native-rerender",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#undo"
+    ],
+    [
+      "capture",
+      "09-native-undo",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "09-native-restored",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/09-final-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "10-svg",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "native link",
+      "svg",
+      {
+        "href": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%",
+        "suggest": "graphviz.svg",
+        "visible": true
+      }
+    ],
+    [
+      "tap",
+      "#download"
+    ],
+    [
+      "download",
+      "core/Y14-390/10-svg-graphviz.svg",
+      7312
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "select",
+      "#format select",
+      "png"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "10-png",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "native link",
+      "png",
+      {
+        "href": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXcAAAExCAYAAACHweKPAAAQAElEQVR4AexdBUAVSxQ9",
+        "suggest": "graphviz.png",
+        "visible": true
+      }
+    ],
+    [
+      "tap",
+      "#download"
+    ],
+    [
+      "download",
+      "core/Y14-390/10-png-graphviz.png",
+      31538
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "select",
+      "#format select",
+      "json"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "10-json",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "native link",
+      "json",
+      {
+        "href": "data:application/json;charset=utf-8,%7B%0A%20%20%22name%22%3A%20%22evening%22%2C%0A%20%20%",
+        "suggest": "graphviz.json",
+        "visible": true
+      }
+    ],
+    [
+      "tap",
+      "#download"
+    ],
+    [
+      "download",
+      "core/Y14-390/10-json-graphviz.json",
+      18634
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "select",
+      "#format select",
+      "xdot"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "10-xdot",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "native link",
+      "xdot",
+      {
+        "href": "data:text/plain;charset=utf-8,digraph%20evening%20%7B%0A%09graph%20%5B_draw_%3D%22c%209%20",
+        "suggest": "graphviz.xdot",
+        "visible": true
+      }
+    ],
+    [
+      "tap",
+      "#download"
+    ],
+    [
+      "download",
+      "core/Y14-390/10-xdot-graphviz.xdot",
+      6626
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "select",
+      "#format select",
+      "plain"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "10-plain",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "native link",
+      "plain",
+      {
+        "href": "data:text/plain;charset=utf-8,graph%201%203.7963%203.0628%0Anode%20start%202.4119%200.4277",
+        "suggest": "graphviz.plain",
+        "visible": true
+      }
+    ],
+    [
+      "tap",
+      "#download"
+    ],
+    [
+      "download",
+      "core/Y14-390/10-plain-graphviz.plain",
+      1410
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "select",
+      "#format select",
+      "ps"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "10-ps",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "native link",
+      "ps",
+      {
+        "href": "data:application/postscript;charset=utf-8,%25!PS-Adobe-3.0%0A%25%25Creator%3A%20graphviz%2",
+        "suggest": "graphviz.ps",
+        "visible": true
+      }
+    ],
+    [
+      "tap",
+      "#download"
+    ],
+    [
+      "download",
+      "core/Y14-390/10-ps-graphviz.ps",
+      15229
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "select",
+      "#format select",
+      "svg"
+    ],
+    [
+      "tap",
+      "#export"
+    ],
+    [
+      "capture",
+      "10-return",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/10-review-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "new context",
+      "URL receiver",
+      [
+        1440,
+        900
+      ],
+      "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    ],
+    [
+      "viewport",
+      "URL receiver",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      }
+    ],
+    [
+      "capture",
+      "11-url-opened",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "click",
+      "#share"
+    ],
+    [
+      "click",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/11-url-received-graphviz-review.json",
+      808
+    ],
+    [
+      "click",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "click node",
+      "west"
+    ],
+    [
+      "capture",
+      "11-west",
+      "west",
+      "West review; separate record."
+    ],
+    [
+      "click node",
+      "east"
+    ],
+    [
+      "capture",
+      "11-east",
+      "east",
+      "Draft, \"北場\"\n先核對兩條回路"
+    ],
+    [
+      "click",
+      "#note"
+    ],
+    [
+      "keyboard",
+      "Control+a",
+      "insertText",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "capture",
+      "11-edited",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "click",
+      "#share"
+    ],
+    [
+      "click",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/11-url-edited-graphviz-review.json",
+      808
+    ],
+    [
+      "click",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "new context",
+      "URL edit file receiver",
+      [
+        390,
+        640
+      ],
+      "http://localhost:8731/"
+    ],
+    [
+      "viewport",
+      "URL edit file receiver",
+      {
+        "innerWidth": 390,
+        "innerHeight": 640,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 390,
+        "visualHeight": 640,
+        "lang": "en-US",
+        "touch": 1
+      }
+    ],
+    [
+      "tap",
+      "#open"
+    ],
+    [
+      "tap",
+      "#upload"
+    ],
+    [
+      "filechooser",
+      "core/Y14-390/11-url-edited-graphviz-review.json"
+    ],
+    [
+      "capture",
+      "11-reopened",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/11-url-final-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ],
+    [
+      "tap node",
+      "east"
+    ],
+    [
+      "capture",
+      "12-target",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#editor .ace_scroller"
+    ],
+    [
+      "key",
+      "Control+End"
+    ],
+    [
+      "DOT append",
+      "// 12-after 北場"
+    ],
+    [
+      "capture",
+      "12-after-added",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "12-after-rerender",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"dot\"]"
+    ],
+    [
+      "tap",
+      "#undo"
+    ],
+    [
+      "capture",
+      "12-after-undo",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "button[data-view=\"diagram\"]"
+    ],
+    [
+      "capture",
+      "12-after-restored",
+      "east",
+      "Draft, \"北場\"\n已核，保留原圖"
+    ],
+    [
+      "tap",
+      "#share"
+    ],
+    [
+      "tap",
+      "#save"
+    ],
+    [
+      "download",
+      "core/Y14-390/12-final-graphviz-review.json",
+      808
+    ],
+    [
+      "tap",
+      "dialog[open] [aria-label=\"Close\"]"
+    ]
+  ],
+  "observed": {
+    "01-example": {
+      "id": "",
+      "label": "a0",
+      "note": "",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "start\na3",
+      "outgoing": "a1",
+      "matrix": "matrix(0.5232273838630807,0,0,0.5232273838630807,124.89853300733498,0)",
+      "svgBounds": [
+        11.69,
+        103.13,
+        366.63,
+        214.23
+      ],
+      "nodes": [
+        [
+          "a0",
+          "a0",
+          [
+            156.21,
+            144.09,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "a1",
+          "a1",
+          [
+            156.21,
+            181.77,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "a2",
+          "a2",
+          [
+            156.21,
+            219.44,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "b3",
+          "b3",
+          [
+            211.15,
+            257.11,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "a3",
+          "a3",
+          [
+            156.21,
+            257.11,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "end",
+          "end",
+          [
+            188.07,
+            294.78,
+            21.57,
+            21.56
+          ]
+        ],
+        [
+          "b0",
+          "b0",
+          [
+            211.15,
+            144.09,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "b1",
+          "b1",
+          [
+            212.19,
+            181.77,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "b2",
+          "b2",
+          [
+            213.76,
+            219.44,
+            30.87,
+            21.45
+          ]
+        ],
+        [
+          "start",
+          "start",
+          [
+            177.07,
+            103.91,
+            43.55,
+            21.45
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "",
+      "output": "process #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgOIIN4Ch0IQZwK4BGksiAxgDZ44AuAphAPoAMaW2u1AnubQLwBmIcj2ABuNtlIB7clIi9y4ONUi1O49ggB2U4LQQBtGtz6DhtYABpps%2BQHc4IOgF0N7KCwC0APgRQAjAg%2BfgBMQb5QAMxu2ORQBLTkCLwIAEQwEFKktDg4CADE-qluAL6Y2PhE0PAIFFR0jIEYmjp6hsY8AkIirhIIBF6%2BBIHBBGGj0X1xCUkp6ZnZuQUhxX02crwElLRsZRXUUBDU4X5MbjSHx6NnbAEnBJPYYydRblEvN9jvwbRaYmwPE6-f5sC5HdpwWB8ACyoCgAFspH9ethgRCobxoTgAI54Q60XolIA#review=N4Igdg9gLgpgziAXAbQLoBoRxgGxgY1gBMkQBDABhAF8g"
+    },
+    "02-loaded": {
+      "id": "",
+      "label": "Select a node",
+      "note": "",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "None",
+      "outgoing": "None",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        104.66,
+        366.63,
+        260.14
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            204.95,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east",
+          [
+            99.41,
+            202.33,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west",
+          [
+            99.41,
+            256.5,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            227.67,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            176.98,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            204.95,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            256.5,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbQLoBoRxgGxgY1gBMkQBDABhAF8g"
+    },
+    "02-dot": {
+      "id": "",
+      "label": "Select a node",
+      "note": "",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "None",
+      "outgoing": "None",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        104.66,
+        366.63,
+        260.14
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            204.95,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east",
+          [
+            99.41,
+            202.33,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west",
+          [
+            99.41,
+            256.5,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            227.67,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            176.98,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            204.95,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            256.5,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbQLoBoRxgGxgY1gBMkQBDABhAF8g"
+    },
+    "03-east": {
+      "id": "east",
+      "label": "Review",
+      "note": "",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbQLoBoRxgGxgY1gBMkQYBDOKEAXyA"
+    },
+    "04-east": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdEfjgwANjADGsACZJ0WHAF8gA"
+    },
+    "04-west-initial": {
+      "id": "west",
+      "label": "Review",
+      "note": "",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nStandby\nstandby",
+      "outgoing": "Records\narchive",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdEfjgwANjADGsACZIQAd3g4AvkA"
+    },
+    "04-west": {
+      "id": "west",
+      "label": "Review",
+      "note": "West review; separate record.",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nStandby\nstandby",
+      "outgoing": "Records\narchive",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWkIKdhABfIA"
+    },
+    "04-east-back": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "04-west-back": {
+      "id": "west",
+      "label": "Review",
+      "note": "West review; separate record.",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nStandby\nstandby",
+      "outgoing": "Records\narchive",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWkIKdhABfIA"
+    },
+    "04-reselected": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "05-dot-added": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "svgBounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodes": [
+        [
+          "start",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "east",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "west",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "archive",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "north",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "publish",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "standby",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(146px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style\n      =\"rounded,filled\", \n      fillcolor=\"#e7edff\", \n      fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label\n      =\"draft\"];\n  east -> north;\n  archive -> east [label\n      =\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n// 05-dot 北場",
+      "focus": "ace_text-input",
+      "output": "evening\n\n\n\nstart\n\nIntake\n\n\n\neast\n\nReview\n\n\n\nstart->east\n\n\n\n\n\nwest\n\nReview\n\n\n\nstart->west\n\n\n\n\n\narchive\n\nRecords\n\n\n\neast->archive\n\n\ndraft\n\n\n\nnorth\n\nNotes, North\n\n\n\neast->north\n\n\n\n\n\nw",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffAAeiNCAADABWTLAG4IQDoyoAWDSAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "05-dot-rerender": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(146px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}// 05-dot 北場",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffAAeiNCAADABWTLAG4IQDoyoAWDSAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "05-dot-undo": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "svgBounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodes": [
+        [
+          "start",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "east",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "west",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "archive",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "north",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "publish",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "standby",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style\n      =\"rounded,filled\", \n      fillcolor=\"#e7edff\", \n      fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label\n      =\"draft\"];\n  east -> north;\n  archive -> east [label\n      =\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "ace_text-input",
+      "output": "evening\n\n\n\nstart\n\nIntake\n\n\n\neast\n\nReview\n\n\n\nstart->east\n\n\n\n\n\nwest\n\nReview\n\n\n\nstart->west\n\n\n\n\n\narchive\n\nRecords\n\n\n\neast->archive\n\n\ndraft\n\n\n\nnorth\n\nNotes, North\n\n\n\neast->north\n\n\n\n\n\nw",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "05-dot-restored": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "05-eastern": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "dot",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8738095238095238,0,0,0.8738095238095238,0,71.01785714285714)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            16.44,
+            202.93,
+            51.55,
+            35.83
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            99.41,
+            200.31,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            99.41,
+            254.49,
+            55.72,
+            35.83
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            222.98,
+            225.65,
+            58.43,
+            35.83
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            211.42,
+            174.97,
+            81.55,
+            35.83
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            320.94,
+            202.93,
+            56.39,
+            35.83
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            13,
+            254.49,
+            58.45,
+            35.83
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=dot&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "06-neato": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "06-pan": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.9558952172250207,0,0,0.9558952172250207,85.1967219798846,10.049997627735138)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            238.51,
+            278.27,
+            56.4,
+            39.19
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            265.97,
+            208.77,
+            60.95,
+            39.19
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            162.67,
+            254.58,
+            60.96,
+            39.19
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            188.44,
+            184.14,
+            63.92,
+            39.19
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            275.17,
+            137.29,
+            89.2,
+            39.19
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            215.78,
+            114.12,
+            61.68,
+            39.19
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            98.32,
+            290.51,
+            63.94,
+            39.19
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "plus",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "06-dot": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "matrix": "matrix(0.9558952172250207,0,0,0.9558952172250207,85.1967219798846,10.049997627735138)",
+      "svgBounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style\n      =\"rounded,filled\", \n      fillcolor=\"#e7edff\", \n      fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label\n      =\"draft\"];\n  east -> north;\n  archive -> east [label\n      =\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "dot",
+      "output": "evening\n\n\n\nstart\n\nIntake\n\n\n\neast\n\nReview\neast\n\n\nstart->east\n\n\n\n\n\nwest\n\nReview\nwest\n\n\nstart->west\n\n\n\n\n\narchive\n\nRecords\n\n\n\neast->archive\n\n\ndraft\n\n\n\nnorth\n\nNotes, North\n\n\n\neast->nort",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "06-back": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.9558952172250207,0,0,0.9558952172250207,85.1967219798846,10.049997627735138)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            238.51,
+            278.27,
+            56.4,
+            39.19
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            265.97,
+            208.77,
+            60.95,
+            39.19
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            162.67,
+            254.58,
+            60.96,
+            39.19
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            188.44,
+            184.14,
+            63.92,
+            39.19
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            275.17,
+            137.29,
+            89.2,
+            39.19
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            215.78,
+            114.12,
+            61.68,
+            39.19
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            98.32,
+            290.51,
+            63.94,
+            39.19
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "06-raw": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "nodes": [],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"281pt\" height=\"229pt\" viewBox=\"0.00 0.00 281.00 229.00\">\n<g id=\"graph0\" class=\"graph\" tran",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "06-return": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "07-ready": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "07-local-reopen": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "11-share": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "11-copy": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "shareurl",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "08-file-receiver": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "09-edited": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "09-west": {
+      "id": "west",
+      "label": "Review",
+      "note": "West review; separate record.",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nStandby\nstandby",
+      "outgoing": "Records\narchive",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWkIKdhABfIA"
+    },
+    "09-east-back": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "09-reopened": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "09-native-added": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "svgBounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodes": [
+        [
+          "start",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "east",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "west",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "archive",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "north",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "publish",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "standby",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(175px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style\n      =\"rounded,filled\", \n      fillcolor=\"#e7edff\", \n      fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label\n      =\"draft\"];\n  east -> north;\n  archive -> east [label\n      =\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n// 09-native 北場",
+      "focus": "ace_text-input",
+      "output": "evening\n\n\n\nstart\n\nIntake\n\n\n\neast\n\nReview\n\n\n\nstart->east\n\n\n\n\n\nwest\n\nReview\n\n\n\nstart->west\n\n\n\n\n\narchive\n\nRecords\n\n\n\neast->archive\n\n\ndraft\n\n\n\nnorth\n\nNotes, North\n\n\n\neast->north\n\n\n\n\n\nw",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffAAeiNCAADABOTKJCzshCAdGVACwaQA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "09-native-rerender": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(175px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}// 09-native 北場",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffAAeiNCAADABOTKJCzshCAdGVACwaQA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "09-native-undo": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "svgBounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodes": [
+        [
+          "start",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "east",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "west",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "archive",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "north",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "publish",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "standby",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style\n      =\"rounded,filled\", \n      fillcolor=\"#e7edff\", \n      fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label\n      =\"draft\"];\n  east -> north;\n  archive -> east [label\n      =\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "ace_text-input",
+      "output": "evening\n\n\n\nstart\n\nIntake\n\n\n\neast\n\nReview\n\n\n\nstart->east\n\n\n\n\n\nwest\n\nReview\n\n\n\nstart->west\n\n\n\n\n\narchive\n\nRecords\n\n\n\neast->archive\n\n\ndraft\n\n\n\nnorth\n\nNotes, North\n\n\n\neast->north\n\n\n\n\n\nw",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "09-native-restored": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "10-svg": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "10-png": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "png",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "nodes": [],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "10-json": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "json",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "nodes": [],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "{\n  \"name\": \"evening\",\n  \"directed\": true,\n  \"strict\": false,\n  \"_draw_\": \n  [\n    {\n      \"op\": \"c\",\n      \"grad\": \"none\",\n      \"color\": \"#fffffe00\"\n    },\n    {\n      \"op\": \"C\",",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "10-xdot": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "xdot",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "nodes": [],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "digraph evening {\n\tgraph [_draw_=\"c 9 -#fffffe00 C 7 -#f7f8fb P 4 0 0 0 220.52 273.33 220.52 273.33 0 \",\n\t\tbb=\"0,0,273.33,220.52\",\n\t\tbgcolor=\"#f7f8fb\",\n\t\trankdir=LR,\n\t\txdotversion=",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "10-plain": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "plain",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "nodes": [],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "graph 1 3.7963 3.0628\nnode start 2.4119 0.42773 0.75 0.5 Intake rounded,filled box black #e7edff\nnode east 2.844 1.4376 0.81619 0.5 Review rounded,filled box black #e7edff\nnode wes",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "10-ps": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "ps",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "nodes": [],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "%!PS-Adobe-3.0\n%%Creator: graphviz version 13.1.2 (20250808.2320)\n%%Title: evening\n%%Pages: (atend)\n%%BoundingBox: (atend)\n%%EndComments\nsave\n%%BeginProlog\n/DotDict 200 dict def\nDo",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "10-return": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "export",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "11-url-opened": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(2.096069868995633,0,0,2.096069868995633,104.50218340611355,0)",
+      "svgBounds": [
+        597.52,
+        123.77,
+        798.16,
+        479.56
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            1012.57,
+            486.85,
+            123.67,
+            85.94
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            1072.79,
+            334.44,
+            133.65,
+            85.94
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            846.27,
+            434.91,
+            133.67,
+            85.94
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            902.78,
+            280.45,
+            140.16,
+            85.94
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            1092.96,
+            177.7,
+            195.61,
+            85.94
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            962.73,
+            126.91,
+            135.26,
+            85.94
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            705.16,
+            513.68,
+            140.21,
+            85.94
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 0px); width: 8px; height: 22.6719px;",
+      "editor": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor\n      =\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "11-west": {
+      "id": "west",
+      "label": "Review",
+      "note": "West review; separate record.",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nStandby\nstandby",
+      "outgoing": "Records\narchive",
+      "matrix": "matrix(2.096069868995633,0,0,2.096069868995633,104.50218340611355,0)",
+      "svgBounds": [
+        597.52,
+        123.77,
+        798.16,
+        479.56
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            1012.57,
+            486.85,
+            123.67,
+            85.94
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            1072.79,
+            334.44,
+            133.65,
+            85.94
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            846.27,
+            434.91,
+            133.67,
+            85.94
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            902.78,
+            280.45,
+            140.16,
+            85.94
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            1092.96,
+            177.7,
+            195.61,
+            85.94
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            962.73,
+            126.91,
+            135.26,
+            85.94
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            705.16,
+            513.68,
+            140.21,
+            85.94
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 0px); width: 8px; height: 22.6719px;",
+      "editor": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor\n      =\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "share",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWkIKdhABfIA"
+    },
+    "11-east": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(2.096069868995633,0,0,2.096069868995633,104.50218340611355,0)",
+      "svgBounds": [
+        597.52,
+        123.77,
+        798.16,
+        479.56
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            1012.57,
+            486.85,
+            123.67,
+            85.94
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            1072.79,
+            334.44,
+            133.65,
+            85.94
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            846.27,
+            434.91,
+            133.67,
+            85.94
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            902.78,
+            280.45,
+            140.16,
+            85.94
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            1092.96,
+            177.7,
+            195.61,
+            85.94
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            962.73,
+            126.91,
+            135.26,
+            85.94
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            705.16,
+            513.68,
+            140.21,
+            85.94
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 0px); width: 8px; height: 22.6719px;",
+      "editor": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor\n      =\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "share",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "11-edited": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(2.096069868995633,0,0,2.096069868995633,104.50218340611355,0)",
+      "svgBounds": [
+        597.52,
+        123.77,
+        798.16,
+        479.56
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            1012.57,
+            486.85,
+            123.67,
+            85.94
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            1072.79,
+            334.44,
+            133.65,
+            85.94
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            846.27,
+            434.91,
+            133.67,
+            85.94
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            902.78,
+            280.45,
+            140.16,
+            85.94
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            1092.96,
+            177.7,
+            195.61,
+            85.94
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            962.73,
+            126.91,
+            135.26,
+            85.94
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            705.16,
+            513.68,
+            140.21,
+            85.94
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 0px); width: 8px; height: 22.6719px;",
+      "editor": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor\n      =\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "note",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "11-reopened": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "12-target": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(4px, 0px); width: 10px; height: 24px;",
+      "editor": "digraph     review {  graph       [rankdi      r=LR,       bgcolor      =\"#f7f8      fb\"];  node [shape      =box,       style      =\"round      ed      ,filled      \",       fillcol      or      =\"#e7ed      ff\",       fontnam      e=\"sans      -serif\"      ];",
+      "focus": "share",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "12-after-added": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "svgBounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodes": [
+        [
+          "start",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "east",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "west",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "archive",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "north",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "publish",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "standby",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(166px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style\n      =\"rounded,filled\", \n      fillcolor=\"#e7edff\", \n      fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label\n      =\"draft\"];\n  east -> north;\n  archive -> east [label\n      =\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n// 12-after 北場",
+      "focus": "ace_text-input",
+      "output": "evening\n\n\n\nstart\n\nIntake\n\n\n\neast\n\nReview\n\n\n\nstart->east\n\n\n\n\n\nwest\n\nReview\n\n\n\nstart->west\n\n\n\n\n\narchive\n\nRecords\n\n\n\neast->archive\n\n\ndraft\n\n\n\nnorth\n\nNotes, North\n\n\n\neast->north\n\n\n\n\n\nw",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffAAeiNCAAjAAmTJQGm5BCAdGVACwaQA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "12-after-rerender": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(166px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}// 12-after 北場",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffAAeiNCAAjAAmTJQGm5BCAdGVACwaQA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "12-after-undo": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "IntakestartRecordsarchive",
+      "outgoing": "RecordsarchiveNotes, Northnorth",
+      "svgBounds": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "nodes": [
+        [
+          "start",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "east",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "west",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "archive",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "north",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "publish",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "standby",
+          null,
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style\n      =\"rounded,filled\", \n      fillcolor=\"#e7edff\", \n      fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label\n      =\"draft\"];\n  east -> north;\n  archive -> east [label\n      =\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}",
+      "focus": "ace_text-input",
+      "output": "evening\n\n\n\nstart\n\nIntake\n\n\n\neast\n\nReview\n\n\n\nstart->east\n\n\n\n\n\nwest\n\nReview\n\n\n\nstart->west\n\n\n\n\n\narchive\n\nRecords\n\n\n\neast->archive\n\n\ndraft\n\n\n\nnorth\n\nNotes, North\n\n\n\neast->north\n\n\n\n\n\nw",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "12-after-restored": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n已核，保留原圖",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViBPuoBwWgMP+C78oJqug+cqA0dRABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    }
+  },
+  "failures": [],
+  "downloads": [
+    {
+      "name": "02-dot",
+      "format": "svg",
+      "path": "core/Y14-390/02-dot-graphviz.svg"
+    },
+    {
+      "name": "07-saved",
+      "format": "review",
+      "path": "core/Y14-390/07-saved-graphviz-review.json"
+    },
+    {
+      "name": "07-reopened",
+      "format": "review",
+      "path": "core/Y14-390/07-reopened-graphviz-review.json"
+    },
+    {
+      "name": "08-received",
+      "format": "review",
+      "path": "core/Y14-390/08-received-graphviz-review.json"
+    },
+    {
+      "name": "09-edited",
+      "format": "review",
+      "path": "core/Y14-390/09-edited-graphviz-review.json"
+    },
+    {
+      "name": "09-final",
+      "format": "review",
+      "path": "core/Y14-390/09-final-graphviz-review.json"
+    },
+    {
+      "name": "10-svg",
+      "format": "svg",
+      "path": "core/Y14-390/10-svg-graphviz.svg"
+    },
+    {
+      "name": "10-png",
+      "format": "png",
+      "path": "core/Y14-390/10-png-graphviz.png"
+    },
+    {
+      "name": "10-json",
+      "format": "json",
+      "path": "core/Y14-390/10-json-graphviz.json"
+    },
+    {
+      "name": "10-xdot",
+      "format": "xdot",
+      "path": "core/Y14-390/10-xdot-graphviz.xdot"
+    },
+    {
+      "name": "10-plain",
+      "format": "plain",
+      "path": "core/Y14-390/10-plain-graphviz.plain"
+    },
+    {
+      "name": "10-ps",
+      "format": "ps",
+      "path": "core/Y14-390/10-ps-graphviz.ps"
+    },
+    {
+      "name": "10-review",
+      "format": "review",
+      "path": "core/Y14-390/10-review-graphviz-review.json"
+    },
+    {
+      "name": "11-url-received",
+      "format": "review",
+      "path": "core/Y14-390/11-url-received-graphviz-review.json"
+    },
+    {
+      "name": "11-url-edited",
+      "format": "review",
+      "path": "core/Y14-390/11-url-edited-graphviz-review.json"
+    },
+    {
+      "name": "11-url-final",
+      "format": "review",
+      "path": "core/Y14-390/11-url-final-graphviz-review.json"
+    },
+    {
+      "name": "12-final",
+      "format": "review",
+      "path": "core/Y14-390/12-final-graphviz-review.json"
+    }
+  ],
+  "viewport": {
+    "innerWidth": 390,
+    "innerHeight": 640,
+    "dpr": 1,
+    "scale": 1,
+    "visualWidth": 390,
+    "visualHeight": 640,
+    "lang": "en-US",
+    "touch": 1
+  },
+  "camera": {
+    "before": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.868995633187773,0,0,0.868995633187773,61.4061135371179,0)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "zoom": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.9558952172250207,0,0,0.9558952172250207,49.1967219798846,-9.950002372264862)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            202.51,
+            258.27,
+            56.4,
+            39.19
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            229.97,
+            188.77,
+            60.95,
+            39.19
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            126.67,
+            234.58,
+            60.96,
+            39.19
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            152.44,
+            164.14,
+            63.92,
+            39.19
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            239.17,
+            117.29,
+            89.2,
+            39.19
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            179.78,
+            94.12,
+            61.68,
+            39.19
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            62.32,
+            270.51,
+            63.94,
+            39.19
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "plus",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "pan": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.9558952172250207,0,0,0.9558952172250207,85.1967219798846,10.049997627735138)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            238.51,
+            278.27,
+            56.4,
+            39.19
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            265.97,
+            208.77,
+            60.95,
+            39.19
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            162.67,
+            254.58,
+            60.96,
+            39.19
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            188.44,
+            184.14,
+            63.92,
+            39.19
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            275.17,
+            137.29,
+            89.2,
+            39.19
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            215.78,
+            114.12,
+            61.68,
+            39.19
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            98.32,
+            290.51,
+            63.94,
+            39.19
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "plus",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "back": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.9558952172250207,0,0,0.9558952172250207,85.1967219798846,10.049997627735138)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            238.51,
+            278.27,
+            56.4,
+            39.19
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            265.97,
+            208.77,
+            60.95,
+            39.19
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            162.67,
+            254.58,
+            60.96,
+            39.19
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            188.44,
+            184.14,
+            63.92,
+            39.19
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            275.17,
+            137.29,
+            89.2,
+            39.19
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            215.78,
+            114.12,
+            61.68,
+            39.19
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            98.32,
+            290.51,
+            63.94,
+            39.19
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "diagram",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    },
+    "fit": {
+      "id": "east",
+      "label": "Review",
+      "note": "Draft, \"北場\"\n先核對兩條回路",
+      "engine": "neato",
+      "format": "svg",
+      "incoming": "Intake\nstart\nRecords\narchive",
+      "outgoing": "Records\narchive\nNotes, North\nnorth",
+      "matrix": "matrix(0.8689956209450398,0,0,0.8689956209450398,61.40611525722191,0.0000014017929430565346)",
+      "svgBounds": [
+        11.69,
+        102.64,
+        366.63,
+        199.3
+      ],
+      "nodes": [
+        [
+          "start",
+          "Intake · start",
+          [
+            201.84,
+            253.17,
+            51.27,
+            35.63
+          ]
+        ],
+        [
+          "east",
+          "Review · east · Note",
+          [
+            226.81,
+            189.98,
+            55.41,
+            35.63
+          ]
+        ],
+        [
+          "west",
+          "Review · west · Note",
+          [
+            132.9,
+            231.63,
+            55.42,
+            35.63
+          ]
+        ],
+        [
+          "archive",
+          "Records · archive",
+          [
+            156.33,
+            167.6,
+            58.11,
+            35.63
+          ]
+        ],
+        [
+          "north",
+          "Notes, North · north",
+          [
+            235.17,
+            125,
+            81.09,
+            35.63
+          ]
+        ],
+        [
+          "publish",
+          "Release · publish",
+          [
+            181.18,
+            103.94,
+            56.08,
+            35.63
+          ]
+        ],
+        [
+          "standby",
+          "Standby · standby",
+          [
+            74.4,
+            264.29,
+            58.13,
+            35.63
+          ]
+        ]
+      ],
+      "dotCursor": "display: block; transform: translate(12px, 544px); width: 10px; height: 23.6719px; animation-duration: 1000ms;",
+      "editor": "node [shape=box, style      =\"rounded,filled\",       fillcolor=\"#e7edff\",       fontname=\"sans-serif\"];  start [label=\"Intake\"];  east [label=\"Review\"];  west [label=\"Review\"];  archive [label=\"Records\"];  north [label=\"Notes, North\"];  publish [label=\"Release\"];  standby [label=\"Standby\"];  start -> east;  start -> west;  east -> archive [label      =\"draft\"];  east -> north;  archive -> east [label      =\"return\"];  archive -> publish;  west -> archive;  north -> publish;  standby -> west;}",
+      "focus": "fit",
+      "output": "Intake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby",
+      "url": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA"
+    }
+  },
+  "savedURL": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA",
+  "shareURL": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA",
+  "shareRequests": [],
+  "copiedURL": "http://localhost:8731/?engine=neato&compressed=CYSw5gTghgDgFgAgKYDckDsTrAg3gKAQUlkQG1p0BrUCAXgBkAlAGgQCMwBjAewBse9AEQBiAGYB2MQA4x7IQF0A3IQToewJAjIBnOLCR12PAB5sdAFwCefQ0Ig8Aruk3AWYkH1vAhbD194BYREkCSRgMTFfBDEedAt0KABbOx0odB0AWh0kCBAo5VVLKAgLbT4odiQ%2BOiEASXioKiRFFSIkKEtyyuraplQQJAB3VtUhpC6yCqqaoX6UQZHCohKuOBA0bpm%2BpF4IYB1RonVS8mneoQA5HgsJtmvTo4QYR3Y%2BED0ti-7bTpblhDFFzsKxfWYAZQs6WAIKexVKCEyAD5kJ0LG1AVCEciEONLBiOl0cat1pspj1ZsBoGILE9CWUcScLHAMSSNlocfSwbUIEgLI4IOgnmzNjiXm8PiyxhMGSiRUgMUzEGLXu89BigTDQTi8ej8ABffBAA#review=N4Igdg9gLgpgziAXAbWSGBDOUQBoQAiAThgGZS4AEAOiIOjKgLBq3ViASioBwWgsDqCWioLkWge2qB72JABdXGgDu8HPgDq0ykRgA3AJYwJAbkpwYABwwlYimAGMIRACYA6UWJC6ANmdiWk6LDgC+QA",
+  "finished": "2026-12-14T00:03:56.823Z"
+}

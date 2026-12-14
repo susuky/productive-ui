@@ -1,0 +1,688 @@
+{
+  "alias": "Y25",
+  "configured": [
+    1440,
+    900
+  ],
+  "started": "2026-12-14T01:05:43.338Z",
+  "browser": "159.0.8154.6",
+  "events": [
+    {
+      "time": "2026-12-14T01:05:43.431Z",
+      "tag": "original",
+      "type": "new clean context",
+      "what": "http://product.test/site/index.html"
+    },
+    {
+      "time": "2026-12-14T01:05:44.151Z",
+      "tag": "original",
+      "type": "click",
+      "what": "locator('#editor .ace_scroller').first()"
+    },
+    {
+      "time": "2026-12-14T01:05:44.279Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Control+Home"
+    },
+    {
+      "time": "2026-12-14T01:05:44.284Z",
+      "tag": "original",
+      "type": "keyboard.insertText",
+      "what": "// native undo\n"
+    },
+    {
+      "time": "2026-12-14T01:05:44.897Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Control+z"
+    },
+    {
+      "time": "2026-12-14T01:05:45.476Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Control+Shift+z"
+    },
+    {
+      "time": "2026-12-14T01:05:46.066Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Control+z"
+    },
+    {
+      "time": "2026-12-14T01:05:46.661Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Control+f"
+    },
+    {
+      "time": "2026-12-14T01:05:47.095Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Control+a"
+    },
+    {
+      "time": "2026-12-14T01:05:47.097Z",
+      "tag": "original",
+      "type": "keyboard.insertText",
+      "what": "cluster_1"
+    },
+    {
+      "time": "2026-12-14T01:05:47.098Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Enter"
+    },
+    {
+      "time": "2026-12-14T01:05:47.340Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Escape"
+    },
+    {
+      "time": "2026-12-14T01:05:47.341Z",
+      "tag": "original",
+      "type": "key",
+      "what": "Control+Comma"
+    }
+  ],
+  "states": {
+    "01-original": {
+      "time": "2026-12-14T01:05:43.967Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "",
+      "cursor": {
+        "row": 0,
+        "column": 0
+      },
+      "selection": "",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "digraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart\ndone",
+      "file": "01-original.png"
+    },
+    "02-typed": {
+      "time": "2026-12-14T01:05:44.897Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "ace_text-input",
+      "cursor": {
+        "row": 1,
+        "column": 0
+      },
+      "selection": "",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "// native undo\ndigraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n// native undo\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart",
+      "file": "02-typed.png"
+    },
+    "03-undo": {
+      "time": "2026-12-14T01:05:45.476Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "ace_text-input",
+      "cursor": {
+        "row": 0,
+        "column": 0
+      },
+      "selection": "",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "digraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart",
+      "file": "03-undo.png"
+    },
+    "04-redo": {
+      "time": "2026-12-14T01:05:46.066Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "ace_text-input",
+      "cursor": {
+        "row": 1,
+        "column": 0
+      },
+      "selection": "// native undo\n",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "// native undo\ndigraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n// native undo\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart",
+      "file": "04-redo.png"
+    },
+    "05-restored": {
+      "time": "2026-12-14T01:05:46.661Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "ace_text-input",
+      "cursor": {
+        "row": 0,
+        "column": 0
+      },
+      "selection": "",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "digraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart",
+      "file": "05-restored.png"
+    },
+    "06-ctrl-f": {
+      "time": "2026-12-14T01:05:47.091Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "ace_search_field",
+      "cursor": {
+        "row": 0,
+        "column": 0
+      },
+      "selection": "",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "digraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nAll\n+\n0 of 0\n.*Aa\\bS\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart",
+      "file": "06-ctrl-f.png"
+    },
+    "07-find": {
+      "time": "2026-12-14T01:05:47.340Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "ace_search_field",
+      "cursor": {
+        "row": 10,
+        "column": 20
+      },
+      "selection": "cluster_1",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "digraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nAll\n+\n1 of 1\n.*Aa\\bS\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart",
+      "file": "07-find.png"
+    },
+    "08-settings": {
+      "time": "2026-12-14T01:05:48.013Z",
+      "tag": "original",
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "visualViewport": {
+          "width": 1440,
+          "height": 900,
+          "scale": 1
+        }
+      },
+      "engine": "dot",
+      "format": "svg",
+      "raw": false,
+      "nodeIds": [
+        "a0",
+        "a1",
+        "a2",
+        "b3",
+        "a3",
+        "end",
+        "b0",
+        "b1",
+        "b2",
+        "start"
+      ],
+      "edges": [
+        "a0->a1",
+        "a1->a2",
+        "a1->b3",
+        "a2->a3",
+        "a3->a0",
+        "a3->end",
+        "b0->b1",
+        "b1->b2",
+        "b2->a3",
+        "b2->b3",
+        "b3->end",
+        "start->a0",
+        "start->b0"
+      ],
+      "focus": "ace_text-input",
+      "cursor": {
+        "row": 10,
+        "column": 20
+      },
+      "selection": "cluster_1",
+      "transform": "matrix(2.0806845965770173,0,0,2.0806845965770173,126.96332518337405,-5.684341886080802e-14)",
+      "graphBounds": {
+        "x": 846.9633178710938,
+        "y": 49,
+        "width": 466.07330322265625,
+        "height": 851.0208129882812,
+        "top": 49,
+        "right": 1313.03662109375,
+        "bottom": 900.0208129882812,
+        "left": 846.9633178710938
+      },
+      "sourceScroll": 0,
+      "dot": "digraph G {\n\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      "text": " 0\n 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}\nEngine:\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat:\nsvg\npng\njson\nxdot\nplain\nps\nShow raw output\nDownload\nprocess #1\nprocess #2\na0\na1\na2\nb3\na3\nend\nb0\nb1\nb2\nstart\ndone",
+      "file": "08-settings.png"
+    }
+  },
+  "downloads": [],
+  "errors": [],
+  "blocked": [],
+  "firstFailures": [
+    "no settings via shortcut"
+  ],
+  "recovery": [],
+  "requests": [
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.443Z",
+      "requested": "/site/index.html",
+      "file": "/upstream/index.html.txt"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.462Z",
+      "requested": "/site/style.css",
+      "file": "/upstream/style.css"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.465Z",
+      "requested": "/site/ace/ace.js",
+      "file": "/ace/ace.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.465Z",
+      "requested": "/site/lz-string.min.js",
+      "file": "/lz-string.min.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.465Z",
+      "requested": "/site/viz-global.js",
+      "file": "/viz-global.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.465Z",
+      "requested": "/site/svg-pan-zoom.min.js",
+      "file": "/svg-pan-zoom.min.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.465Z",
+      "requested": "/site/hammer.min.js",
+      "file": "/hammer.min.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.466Z",
+      "requested": "/site/main.js",
+      "file": "/upstream/main.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.536Z",
+      "requested": "/site/ace/theme-twilight.js",
+      "file": "/ace/theme-twilight.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:43.536Z",
+      "requested": "/site/ace/mode-dot.js",
+      "file": "/ace/mode-dot.js"
+    },
+    {
+      "tag": "original",
+      "time": "2026-12-14T01:05:46.664Z",
+      "requested": "/site/ace/ext-searchbox.js",
+      "file": "/ace/ext-searchbox.js"
+    }
+  ],
+  "settings": [],
+  "finished": "2026-12-14T01:05:48.032Z"
+}

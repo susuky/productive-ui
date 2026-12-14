@@ -14,6 +14,18 @@
 
 ## 重播與原始資料
 
+[完整原始評審與逐步截圖](https://github.com/susuky/productive-ui/tree/805f1c487506a0766f51c0a46e928c739f74dec0/arena/transfer-cohort/reviews)保留各組首次失敗、重試與修正。`prepare-replay.py` 使用 `git archive` 從本機歷史取回指定任務的完整評審，放入新建的重播目錄。若使用淺層複製，先在專案根目錄取得該版。
+
+```bash
+git fetch --depth=1 origin 805f1c487506a0766f51c0a46e928c739f74dec0
+```
+
+以稀釋工作表為例，在專案根目錄執行下列指令，再依終端列出的各組腳本重播。
+
+```bash
+python3 arena/transfer-cohort/prepare-replay.py dilution-desk --output .artifacts/cohort-dilution-replay
+```
+
 - [預先登錄條件](protocol.json)、[最初版本](protocol.initial.json)、[原訂語意檢查](semantic-checks.json)。
 - [36 份首次交付](builders/)、[完整結果](results.json)、[身分揭露](identity-reveal.json)。
 - [匿名評審程序與實際偏離](REVIEW.md)、[原始判決、操作及下載](reviews/)。

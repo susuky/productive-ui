@@ -41,6 +41,12 @@
 
 ## 重播與用量
 
+[完整原始評審與逐步截圖](https://github.com/susuky/productive-ui/tree/805f1c487506a0766f51c0a46e928c739f74dec0/arena/transfer-fourth/reviews)保留各組首次失敗、重試與修正。`prepare-replay.py` 使用 `git archive` 從本機歷史取回指定任務的完整評審，放入新建的重播目錄。若使用淺層複製，先在專案根目錄取得該版。
+
+```bash
+git fetch --depth=1 origin 805f1c487506a0766f51c0a46e928c739f74dec0
+```
+
 在已安裝 Node、Playwright、Chromium 與 Python 的 checkout 中，以 `python3 arena/transfer-fourth/prepare-replay.py <task> --output <new-directory>` 準備同一匿名資料。八組由各組 replay.sh 與 review.md 提供原生下載核對及重新操作步驟；報到第二組依 reviews/checkin-desk/group-2/review.md 執行 node replay.cjs 及 python3 assess.py。部分比較圖腳本另使用 Pillow 或 ImageMagick，實際依賴會隨可攜重播驗證一併記錄。
 
 每個建構者的 UTC 起訖、工作秒數、排隊與介入原文均保留於 [firsts](firsts/)。900 秒是所有條件相同的軟目標。Host 沒有實測 Token 或成本，所有欄位維持 `null`，20% 效率門檻仍未完成。

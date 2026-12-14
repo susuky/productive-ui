@@ -1,0 +1,48 @@
+cases.units=async({start,width,same,check,events})=>{
+ const t=await start();await t.open();const {p,L,snap,shape,a,k,key,edit,undo,redo,save,native}=t
+ const rows=[['rect_height','height','15.75px',15.75],['rect_width','width','11.43mm',43.2],['selected_y','y','0.3175cm',12],['rect_height','height','0.3125in',30],['selected_x','x','15.375pt',20.5],['rect_width','width','2.4375pc',39],['rect_height','height','17.5%',194*.175],['rect_width','width','19%',222*.19],['selected_x','x','11%',222*.11],['selected_y','y','7%',194*.07]]
+ const expect=(v,k)=>v.ob.brick.box[['x','y','width','height'].indexOf(k)],chk=(n,v,k,want)=>check(n,near(expect(v,k),want),[expect(v,k),v.ob.brick.a[k]],want)
+ let current=await snap('before')
+ for(const [i,[field,k,val,num]] of rows.entries()){
+ const tag='unit-'+i,how=['type','paste','clipboard'][i%3],finish=['Enter','Tab','#sloop'][Math.floor(i/3)%3]
+ if(!current.sel.includes('brick'))await shape('brick')
+ const before=await snap(tag+'-before'),draft=await edit(field,val,finish,how);same(tag+' draft',draft,val)
+ const v=await snap(tag,true);chk(tag,v,k,num);same(tag+' one step',v.undo,before.undo+1)
+ const b=await undo(tag+'-undo');chk(tag+' undo',b,k,expect(before,k));const r=await redo(tag+'-redo');chk(tag+' redo',r,k,num)
+ const {f,orig}=await save(tag,i%2===0);same(tag+' name',orig,'Harbor.svg');const xml=await native(tag);chk(tag+' XML',xml,k,num)
+ const x=await start();await x.open(f,'brick');const z=await x.snap(tag+'-reopened');chk(tag+' reopen',z,k,num);await x.p.context().close();current=await snap(tag+'-continue')
+ }
+}
+cases.spinner=async({start,same,check})=>{
+ const t=await start();await t.open();const {p,L,snap,shape,a,k,key,edit,undo,redo,save,native}=t
+ for(const [i,[val,finish,expected]] of [['19.625','ArrowUp',20.625],['10.16mm','ArrowDown',37.4],['18.125px','#rect_width #upButton button',19.125],['2.25pc','#rect_width #downButton button',35],['23.47mm','Escape',null],['0','Enter',1]].entries()){
+ const tag='spin-'+i
+ if(!(await w.selection(p)).includes('brick'))await shape('brick');const before=await snap(tag+'-before');await edit('rect_width',val,finish);const v=await snap(tag,true),target=expected??before.ob.brick.box[2]
+ check(tag,near(v.ob.brick.box[2],target),v.ob.brick.box[2],target);same(tag+' history',v.undo,before.undo+(expected==null?0:1))
+ if(v.undo>before.undo){const u=await undo(tag+'-undo');check(tag+' undo',near(u.ob.brick.box[2],before.ob.brick.box[2]),u.ob.brick.box[2],before.ob.brick.box[2]);const r=await redo(tag+'-redo');check(tag+' redo',near(r.ob.brick.box[2],target),r.ob.brick.box[2],target)}
+ }
+ await shape('brick');await edit('opacity','129','Enter');const max=await snap('max');check('opacity max',+max.ob.brick.visible[2]===1,max.ob.brick.visible)
+ await edit('opacity','0','ArrowDown');const min=await snap('min');check('opacity min',+min.ob.brick.visible[2]===0,min.ob.brick.visible)
+}
+cases.identity=async({start,same,check,width,mob})=>{
+ const t=await start();await t.open();const {p,L,snap,shape,a,k,key,edit,undo,redo,save,native}=t
+ await shape('brick');const original=await snap('old');await edit('elem_id','sloop','Enter');const duplicate=await snap('duplicate',true);same('keep ID',duplicate.sel,['brick']);same('no duplicate',duplicate.duplicate,[]);same('duplicate history',duplicate.undo,original.undo)
+ const id='reed-'+width
+ await edit('elem_id',id,'Tab');const renamed=await snap('renamed',true);same('new ID',renamed.sel,[id]);same('ID Tab',renamed.focus,'elem_class');const rundo=await undo('id-undo');check('ID undo',!!rundo.ob.brick&&!rundo.ob[id]);const rredo=await redo('id-redo');check('ID redo',!!rredo.ob[id]&&!rredo.ob.brick)
+ await shape(id);await edit('elem_class','reef bay','Enter');const c=await snap('class');same('class',c.ob[id]?.a.class,'reef bay');same('class undo',(await undo('class-undo')).ob[id]?.a.class,undefined);same('class redo',(await redo('class-redo')).ob[id]?.a.class,'reef bay')
+ await shape(id);await edit('selected_x','107.25','Tab');const x=await snap('coord-tab');same('coord tab',x.focus,'selected_y');check('typed x',near(x.ob[id]?.box[0],107.25),x.ob[id]?.box)
+ await shape('sloop');const other=await snap('now-path');await key('ArrowLeft');const move=await snap('path-moved');check('move path',near(move.ob.sloop.box[0],other.ob.sloop.box[0]-1),move.ob.sloop.box)
+ await edit('elem_class','hull','Tab');same('next input',(await snap('next')).ob.sloop.a.class,'hull')
+ const {f}=await save('names');const q=await native('names');same('saved class',q.ob[id]?.a.class,'reef bay');same('saved second class',q.ob.sloop.a.class,'hull');const r=await start();await r.open(f,id);await r.shape(id);await r.key('ArrowLeft');const n=await r.snap('renamed-moved',true);check('continue',near(n.ob[id]?.box[0],106.25),n.ob[id]?.box)
+}
+cases.focus=async({start,same,check,width,mob,events})=>{
+ const t=await start();await t.open();const {p,L,snap,shape,a,k,key,edit,undo,redo,save,native}=t
+ await shape('brick');await key('ArrowRight');await key('ArrowRight');const v=await snap('right');same('x',v.ob.brick.a.x,'14')
+ if(mob){await t.drag(width-21,19,117,20);const after=await snap('swipe',true);same('swipe no command',[after.undo,after.ob.brick.a.x],[v.undo,'14']);check('scroll',after.scroll>v.scroll,[v.scroll,after.scroll])}
+ const tab=async id=>{const ids=[];for(let j=0;j<45;j++){await key('Tab');const f=await p.evaluate(()=>document.activeElement.id);ids.push(f);if(f===id)break}events.push({tab:ids});return ids.at(-1)}
+ same('tab undo',await tab('tool_undo'),'tool_undo');let n=await t.change('Enter','undo-key',true);same('undo focus and x',[n.focus,n.ob.brick.a.x],['tool_undo','13']);n=await t.change('Space','undo-space');same('undo focus and x 2',[n.focus,n.ob.brick.a.x],['tool_undo','12'])
+ same('tab redo',await tab('tool_redo'),'tool_redo');n=await t.change('Space','redo-space');same('redo focus and x',[n.focus,n.ob.brick.a.x],['tool_redo','13']);n=await t.change('Enter','redo-key');same('redo focus and x 2',[n.focus,n.ob.brick.a.x],['tool_redo','14'])
+ n=await t.change('Escape','leave');check('leave history',['body','workarea'].includes(n.focus),n.focus);if(!n.sel.includes('brick'))await shape('brick');n=await t.change('ArrowDown','down');same('arrow after escape',n.ob.brick.a.y,'10')
+ const b=await undo('pointer-undo');check('pointer undo leaves toolbar',['body','workarea'].includes(b.focus),b.focus);const f=await redo('pointer-redo');check('pointer redo leaves toolbar',['body','workarea'].includes(f.focus),f.focus);if(!f.sel.includes('brick'))await shape('brick');same('arrow after pointer',(await t.change('ArrowDown','next-down')).ob.brick.a.y,'11')
+}
+

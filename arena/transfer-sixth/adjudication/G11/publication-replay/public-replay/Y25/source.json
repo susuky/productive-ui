@@ -1,0 +1,942 @@
+{
+  "index.html": [
+    [
+      8,
+      "<link rel=\"stylesheet\" href=\"style.css\">"
+    ],
+    [
+      9,
+      "<link rel=\"icon\" href=\"data:,\">"
+    ],
+    [
+      21,
+      "    <label id=\"engine\">Engine <select>"
+    ],
+    [
+      46,
+      "  <button id=\"share\" class=\"primary\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-share\"/></svg> Share</button>"
+    ],
+    [
+      110,
+      "<dialog id=\"share-dialog\">"
+    ],
+    [
+      111,
+      "  <div class=\"bar\"><h1>Share graph</h1><button class=\"square close\" aria-label=\"Close\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-close\"/></svg></button></div>"
+    ],
+    [
+      113,
+      "  <div class=\"copyrow\"><input id=\"shareurl\" aria-label=\"Share URL\" readonly><button id=\"copy\" class=\"primary\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"/></svg> Copy link</button></div>"
+    ],
+    [
+      119,
+      "  <button class=\"item\" id=\"original\">Original GraphvizOnline example <svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-next\"/></svg></button>"
+    ],
+    [
+      127,
+      "<template id=\"original-dot\">digraph G {"
+    ],
+    [
+      156,
+      "  <p>Original project by Dreampuf</p>"
+    ],
+    [
+      158,
+      "  <p><a href=\"LICENSE\" download>BSD 3-Clause license</a> · <a href=\"upstream/UPSTREAM.md\" download>Third-party notices</a></p>"
+    ],
+    [
+      161,
+      "<script src=\"ace/ace.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      162,
+      "  <script src=\"lz-string.min.js\""
+    ],
+    [
+      165,
+      "  <script src=\"viz-global.js\"></script>"
+    ],
+    [
+      166,
+      "  <script src=\"svg-pan-zoom.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      167,
+      "  <script src=\"hammer.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      168,
+      "  <script src=\"review.js\"></script>"
+    ],
+    [
+      169,
+      "  <script src=\"main.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ]
+  ],
+  "main.js": [
+    [
+      63,
+      "    formatEl = document.querySelector(\"#format select\"),"
+    ],
+    [
+      64,
+      "    engineEl = document.querySelector(\"#engine select\"),"
+    ],
+    [
+      65,
+      "    rawEl = document.querySelector(\"#raw input\"),"
+    ],
+    [
+      66,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      67,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      68,
+      "    errorEl = document.querySelector(\"#error\");"
+    ],
+    [
+      69,
+      ""
+    ],
+    [
+      70,
+      "  const review = createGraphReview({"
+    ],
+    [
+      71,
+      "    editor, engineEl, formatEl, rawEl, shareURLEl, updateState, renderGraph,"
+    ],
+    [
+      72,
+      "    show_status, panZoom: () => panZoom"
+    ],
+    [
+      73,
+      "  });"
+    ],
+    [
+      74,
+      ""
+    ],
+    [
+      108,
+      "      var context = canvas.getContext(\"2d\");"
+    ],
+    [
+      109,
+      "      context.drawImage(svgImage, 0, 0, canvas.width, canvas.height);"
+    ],
+    [
+      110,
+      ""
+    ],
+    [
+      111,
+      "      pngImage.src = canvas.toDataURL(\"image/png\");"
+    ],
+    [
+      112,
+      "      pngImage.width = svgImage.width;"
+    ],
+    [
+      113,
+      "      pngImage.height = svgImage.height;"
+    ],
+    [
+      114,
+      ""
+    ],
+    [
+      122,
+      "        callback(e);"
+    ],
+    [
+      123,
+      "      }"
+    ],
+    [
+      124,
+      "    }"
+    ],
+    [
+      125,
+      "    svgImage.src = svgXml;"
+    ],
+    [
+      126,
+      "  }"
+    ],
+    [
+      127,
+      ""
+    ],
+    [
+      128,
+      "  // Local compressed URL from the upstream Share fallback."
+    ],
+    [
+      129,
+      "  function copyShareURL() {"
+    ],
+    [
+      130,
+      "    const rawContent = editor.getSession().getDocument().getValue();"
+    ],
+    [
+      131,
+      "    const compressedContent = LZString.compressToEncodedURIComponent(rawContent);"
+    ],
+    [
+      132,
+      "    const compressedUrl = new URL(location.href);"
+    ],
+    [
+      133,
+      "    for (const key of [\"raw\", \"url\", \"compressed\"]) compressedUrl.searchParams.delete(key);"
+    ],
+    [
+      134,
+      "    compressedUrl.searchParams.set(\"engine\", engineEl.value);"
+    ],
+    [
+      135,
+      "    compressedUrl.searchParams.set(\"compressed\", compressedContent);"
+    ],
+    [
+      136,
+      "    review.share(compressedUrl);"
+    ],
+    [
+      137,
+      "  }"
+    ],
+    [
+      138,
+      ""
+    ],
+    [
+      139,
+      "  const vizReady = Viz.instance();"
+    ],
+    [
+      173,
+      "    const updateStateEvent = new Event('updateState', {cancelable: true});"
+    ],
+    [
+      174,
+      "    GraphvizOnline.dispatchEvent(updateStateEvent);"
+    ],
+    [
+      175,
+      "    if (updateStateEvent.defaultPrevented) return;"
+    ],
+    [
+      176,
+      "    const updatedUrl = new URL(location.href);"
+    ],
+    [
+      177,
+      "    const content = encodeURIComponent(editor.getValue());"
+    ],
+    [
+      178,
+      "    const meta = review.meta();"
+    ],
+    [
+      179,
+      "    updatedUrl.hash = content + (meta ? '#review=' + meta : '');"
+    ],
+    [
+      180,
+      "    for (const key of ['raw', 'url', 'compressed']) updatedUrl.searchParams.delete(key);"
+    ],
+    [
+      181,
+      "    updatedUrl.searchParams.set('engine', engineEl.value);"
+    ],
+    [
+      182,
+      "    if (updatedUrl.searchParams.has('format')) updatedUrl.searchParams.set('format', formatEl.value);"
+    ],
+    [
+      183,
+      "    updatedUrl.search = updatedUrl.searchParams.toString().replaceAll('%2C', ',');"
+    ],
+    [
+      184,
+      "    const method = replace || !history.state || updatedUrl.href === location.href ? 'replaceState' : 'pushState';"
+    ],
+    [
+      380,
+      "  formatEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      381,
+      "  engineEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      382,
+      "  rawEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      383,
+      "  shareEl.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      384,
+      ""
+    ],
+    [
+      385,
+      "  // Since apparently HTMLCollection does not implement the oh so convenient array functions"
+    ],
+    [
+      386,
+      "  HTMLOptionsCollection.prototype.indexOf = function (name) {"
+    ],
+    [
+      405,
+      "  /* parsing from URL sharing */"
+    ],
+    [
+      406,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      407,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      408,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      409,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      410,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      411,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      451,
+      "  }"
+    ],
+    [
+      452,
+      "  if (params.has('raw')) {"
+    ],
+    [
+      453,
+      "    editor.getSession().setValueAndRenderGraphImmediately(params.get('raw'));"
+    ],
+    [
+      454,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      455,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      456,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ],
+    [
+      457,
+      "  } else if (params.has('url')) {"
+    ],
+    [
+      458,
+      "    const url = params.get('url');"
+    ],
+    [
+      459,
+      "    let ok = false;"
+    ]
+  ],
+  "review.js": [
+    [
+      1,
+      "'use strict';"
+    ],
+    [
+      2,
+      ""
+    ],
+    [
+      3,
+      "function createGraphReview({editor, engineEl, formatEl, rawEl, shareURLEl, updateState,"
+    ],
+    [
+      4,
+      "                            renderGraph, show_status, panZoom}) {"
+    ],
+    [
+      5,
+      "  const ui = new Map([...document.querySelectorAll('[id]')].map(el => [el.id, el]));"
+    ],
+    [
+      6,
+      "  const $ = id => ui.get(id);"
+    ],
+    [
+      20,
+      "  let filterNotes = false;"
+    ],
+    [
+      21,
+      "  let presentation = false;"
+    ],
+    [
+      22,
+      "  let pendingState;"
+    ],
+    [
+      23,
+      "  let shareURL;"
+    ],
+    [
+      24,
+      ""
+    ],
+    [
+      25,
+      "  function meta() {"
+    ],
+    [
+      26,
+      "    if (selected === null && !notes.size) return '';"
+    ],
+    [
+      27,
+      "    return LZString.compressToEncodedURIComponent(JSON.stringify({selected, notes: Object.fromEntries(notes)}));"
+    ],
+    [
+      28,
+      "  }"
+    ],
+    [
+      29,
+      ""
+    ],
+    [
+      30,
+      "  function restore(encoded) {"
+    ],
+    [
+      31,
+      "    clearTimeout(pendingState);"
+    ],
+    [
+      32,
+      "    const state = encoded ? JSON.parse(LZString.decompressFromEncodedURIComponent(encoded)) : {};"
+    ],
+    [
+      33,
+      "    notes = new Map(Object.entries(state.notes || {}));"
+    ],
+    [
+      34,
+      "    selected = state.selected ?? null;"
+    ],
+    [
+      35,
+      "  }"
+    ],
+    [
+      271,
+      "  }"
+    ],
+    [
+      272,
+      ""
+    ],
+    [
+      273,
+      "  function populateLink() {"
+    ],
+    [
+      274,
+      "    shareURL.hash = $('include').checked ? '#review=' + meta() : '';"
+    ],
+    [
+      275,
+      "    shareURLEl.value = shareURL.href;"
+    ],
+    [
+      276,
+      "    $('copy-message').textContent = $('include').checked ?"
+    ],
+    [
+      277,
+      "      'Open the link on another device to continue.' : 'This link includes the graph and layout engine.';"
+    ],
+    [
+      278,
+      "  }"
+    ],
+    [
+      279,
+      ""
+    ],
+    [
+      280,
+      "  function share(url) {"
+    ],
+    [
+      281,
+      "    shareURL = url;"
+    ],
+    [
+      282,
+      "    $('include').checked = true;"
+    ],
+    [
+      283,
+      "    populateLink();"
+    ],
+    [
+      284,
+      "    $('share-dialog').showModal();"
+    ],
+    [
+      285,
+      "    shareURLEl.focus();"
+    ],
+    [
+      286,
+      "    shareURLEl.select();"
+    ],
+    [
+      287,
+      "  }"
+    ],
+    [
+      288,
+      ""
+    ],
+    [
+      289,
+      "  function init(params) {"
+    ],
+    [
+      383,
+      "      }"
+    ],
+    [
+      384,
+      "    };"
+    ],
+    [
+      385,
+      "    $('include').onchange = populateLink;"
+    ],
+    [
+      386,
+      "    shareURLEl.onclick = () => shareURLEl.select();"
+    ],
+    [
+      387,
+      "    $('copy').onclick = async () => {"
+    ],
+    [
+      388,
+      "      let copied;"
+    ],
+    [
+      389,
+      "      try {"
+    ],
+    [
+      390,
+      "        await navigator.clipboard.writeText(shareURLEl.value);"
+    ],
+    [
+      391,
+      "        copied = true;"
+    ],
+    [
+      392,
+      "      } catch {"
+    ],
+    [
+      393,
+      "        shareURLEl.focus();"
+    ],
+    [
+      394,
+      "        shareURLEl.select();"
+    ],
+    [
+      395,
+      "        copied = document.execCommand('copy');"
+    ],
+    [
+      396,
+      "      }"
+    ],
+    [
+      397,
+      "      $('copy-message').textContent = copied ? 'Link copied' : 'Select the link and copy it.';"
+    ]
+  ],
+  "upstream/main.js": [
+    [
+      99,
+      "    formatEl = document.querySelector(\"#format select\"),"
+    ],
+    [
+      100,
+      "    engineEl = document.querySelector(\"#engine select\"),"
+    ],
+    [
+      101,
+      "    rawEl = document.querySelector(\"#raw input\"),"
+    ],
+    [
+      102,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      103,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      104,
+      "    errorEl = document.querySelector(\"#error\");"
+    ],
+    [
+      105,
+      ""
+    ],
+    [
+      106,
+      "  // if the editor is initally hidden in presentation mode,"
+    ],
+    [
+      144,
+      "      var context = canvas.getContext(\"2d\");"
+    ],
+    [
+      145,
+      "      context.drawImage(svgImage, 0, 0, canvas.width, canvas.height);"
+    ],
+    [
+      146,
+      ""
+    ],
+    [
+      147,
+      "      pngImage.src = canvas.toDataURL(\"image/png\");"
+    ],
+    [
+      148,
+      "      pngImage.width = svgImage.width;"
+    ],
+    [
+      149,
+      "      pngImage.height = svgImage.height;"
+    ],
+    [
+      150,
+      ""
+    ],
+    [
+      158,
+      "        callback(e);"
+    ],
+    [
+      159,
+      "      }"
+    ],
+    [
+      160,
+      "    }"
+    ],
+    [
+      161,
+      "    svgImage.src = svgXml;"
+    ],
+    [
+      162,
+      "  }"
+    ],
+    [
+      163,
+      ""
+    ],
+    [
+      164,
+      "  function copyShareURL(e) {"
+    ],
+    [
+      165,
+      "    let content = encodeURIComponent(editor.getSession().getDocument().getValue());"
+    ],
+    [
+      166,
+      "    const longUrl = new URL(location.href);"
+    ],
+    [
+      167,
+      "    longUrl.hash = content;"
+    ],
+    [
+      168,
+      "    // encode preserved commas from updateState()"
+    ],
+    [
+      169,
+      "    longUrl.search = longUrl.searchParams.toString();"
+    ],
+    [
+      170,
+      ""
+    ],
+    [
+      171,
+      "    shareEl.disabled = true;"
+    ],
+    [
+      172,
+      "    let n = 0;"
+    ],
+    [
+      173,
+      "    let animateId = setInterval(()=> { shareEl.value = \"Loading\" + \".\".repeat(n++%3)}, 300)"
+    ],
+    [
+      174,
+      "    // cors for is.gd"
+    ],
+    [
+      175,
+      "    fetch(\"https://api.allorigins.win/get?url=\" + encodeURIComponent(\"https://is.gd/create.php?\" + new URLSearchParams({"
+    ],
+    [
+      176,
+      "      format: 'simple',"
+    ],
+    [
+      177,
+      "      url: longUrl.toString(),"
+    ],
+    [
+      178,
+      "    }).toString()))"
+    ],
+    [
+      181,
+      "        return new Error(\"network issues\");"
+    ],
+    [
+      182,
+      "      })"
+    ],
+    [
+      183,
+      "      .then((rs) => {"
+    ],
+    [
+      184,
+      "        shareURLEl.style.display = \"inline\";"
+    ],
+    [
+      185,
+      "        shareURLEl.value = rs.contents;"
+    ],
+    [
+      186,
+      "      }).catch((err) => {"
+    ],
+    [
+      187,
+      "        const rawContent = editor.getSession().getDocument().getValue();"
+    ],
+    [
+      188,
+      "        const compressedContent = LZString.compressToEncodedURIComponent(rawContent);"
+    ],
+    [
+      189,
+      ""
+    ],
+    [
+      190,
+      "        const compressedUrl = new URL(location.href);"
+    ],
+    [
+      191,
+      "        compressedUrl.searchParams.append(\"compressed\", compressedContent);"
+    ],
+    [
+      192,
+      "        compressedUrl.hash = \"\";"
+    ],
+    [
+      193,
+      "        shareURLEl.style.display = \"inline\";"
+    ],
+    [
+      194,
+      "        shareURLEl.value = compressedUrl.toString();"
+    ],
+    [
+      195,
+      "      }).finally(()=>{"
+    ],
+    [
+      196,
+      "        clearInterval(animateId);"
+    ],
+    [
+      197,
+      "        shareEl.value = \"Share\";"
+    ],
+    [
+      198,
+      "        shareEl.disabled = false;"
+    ],
+    [
+      199,
+      "      })"
+    ],
+    [
+      200,
+      "  }"
+    ],
+    [
+      201,
+      ""
+    ],
+    [
+      262,
+      "    const content = encodeURIComponent(editor.getSession().getDocument().getValue());"
+    ],
+    [
+      263,
+      "    updatedUrl.hash = content"
+    ],
+    [
+      264,
+      "    // Search params"
+    ],
+    [
+      265,
+      "    updatedUrl.searchParams.set(\"engine\", engineEl.value);"
+    ],
+    [
+      266,
+      "    // preserve commas in search params"
+    ],
+    [
+      267,
+      "    updatedUrl.search = updatedUrl.searchParams.toString().replaceAll('%2C', ',');"
+    ],
+    [
+      268,
+      "    history.pushState({ \"content\": content, \"engine\": engineEl.value }, \"\", updatedUrl.toString())"
+    ],
+    [
+      462,
+      "  formatEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      463,
+      "  engineEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      464,
+      "  rawEl.addEventListener(\"change\", renderGraph);"
+    ],
+    [
+      465,
+      "  share.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      466,
+      ""
+    ],
+    [
+      467,
+      "  // Since apparently HTMLCollection does not implement the oh so convenient array functions"
+    ],
+    [
+      468,
+      "  HTMLOptionsCollection.prototype.indexOf = function (name) {"
+    ],
+    [
+      487,
+      "  /* parsing from URL sharing */"
+    ],
+    [
+      488,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      489,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      490,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      491,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      492,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      493,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      522,
+      ""
+    ],
+    [
+      523,
+      "  if (params.has('raw')) {"
+    ],
+    [
+      524,
+      "    editor.getSession().setValueAndRenderGraphImmediately(params.get('raw'));"
+    ],
+    [
+      525,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      526,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      527,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ],
+    [
+      528,
+      "  } else if (params.has('url')) {"
+    ],
+    [
+      529,
+      "    const url = params.get('url');"
+    ],
+    [
+      530,
+      "    let ok = false;"
+    ]
+  ]
+}

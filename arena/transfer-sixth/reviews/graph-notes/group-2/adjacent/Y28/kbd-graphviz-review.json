@@ -1,0 +1,9 @@
+{
+  "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+  "engine": "neato",
+  "selected": "west",
+  "notes": {
+    "east": "Draft, \"北場\"\n先核對兩條回路",
+    "west": "West review; separate record."
+  }
+}

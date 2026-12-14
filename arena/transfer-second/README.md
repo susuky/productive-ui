@@ -57,6 +57,12 @@ Host 實際 Token 與費用為 `null`，20% Token 降幅驗收維持未完成。
 
 ## 重現
 
+[完整原始評審與逐步截圖](https://github.com/susuky/productive-ui/tree/805f1c487506a0766f51c0a46e928c739f74dec0/arena/transfer-second/reviews)保留各組首次失敗、重試與修正。`prepare-replay.py` 使用 `git archive` 從本機歷史取回指定任務的完整評審，放入新建的重播目錄。若使用淺層複製，先在專案根目錄取得該版。
+
+```bash
+git fetch --depth=1 origin 805f1c487506a0766f51c0a46e928c739f74dec0
+```
+
 重算原始匿名判斷：
 
 ```bash

@@ -1,0 +1,127 @@
+{
+  "decision": "reject",
+  "publicSummary": "Keep the current release. Across nine blinded groups repeating three earlier task families, the candidate won all nine visual comparisons with oil-ui. Reviewers preferred it to the release for continued work in 4 of 9 groups, below the required 6. It won 2 of 3 swim-meet comparisons, 1 of 3 sticker comparisons and 1 of 3 graph comparisons. The candidate and release each passed 107 of 108 core checks after the uniform Share review. All 12 graph links reopened correctly, but candidate Y35 replaced the original Share implementation. In a separate replay, toolbar Find overwrote a newly edited graph in Y35. Reload lost the new node and edge. Release Y13 restored both. See adoption-review/replay.json and adoption-review/replay.cjs.",
+  "reason": "The candidate missed the overall preference threshold and the per-task minimum on two tasks. One candidate replaced the active upstream Share path. A matched follow-up also reproduced loss of new work after reload. Each is independently relevant under the frozen rule requiring every gate. The original rankings alone rule out adoption under either Share interpretation.",
+  "evidence": [
+    "protocol.json",
+    "inputs/graph-notes/TASK.md",
+    "judging/graph-notes/checks.json",
+    "identity-reveal.json",
+    "task-family-note.json",
+    "reviews/graph-notes/group-1/review.md",
+    "reviews/graph-notes/group-2/review.md",
+    "adjudication/G11/METHOD-FROZEN.md",
+    "adjudication/G11/results.json",
+    "adoption-review/review.md",
+    "adoption-review/results.json",
+    "adoption-review/recount.py",
+    "adoption-review/native.json",
+    "adoption-review/replay.json",
+    "adoption-review/replay.cjs"
+  ],
+  "gates": {
+    "visualVsOil": {
+      "passed": true,
+      "wins": 9,
+      "required": 6,
+      "planned": 9
+    },
+    "overallVsRelease": {
+      "passed": false,
+      "wins": 4,
+      "required": 6,
+      "planned": 9
+    },
+    "overallPerTask": {
+      "passed": false,
+      "requiredPerTask": 2,
+      "plannedPerTask": 3,
+      "wins": {
+        "heat-sheet": 2,
+        "label-sheet": 1,
+        "graph-notes": 1
+      }
+    },
+    "everyCoreCheckNondecreasing": true,
+    "everyTaskTotalNondecreasing": true,
+    "completeUpstreamSource": true,
+    "preserveActiveOriginalFeatures": false,
+    "noNewMajorDataLoss": false
+  },
+  "core": {
+    "planned": 432,
+    "original": {
+      "pass": 430,
+      "fail": 2,
+      "blocked": 0,
+      "unobserved": 0
+    },
+    "adjudicated": {
+      "pass": 428,
+      "fail": 4,
+      "blocked": 0,
+      "unobserved": 0
+    },
+    "candidatePasses": 107,
+    "releasePasses": 107,
+    "plannedPerCondition": 108,
+    "originalMajorLossFlags": 0,
+    "share": {
+      "reopened": 12,
+      "preservedImplementation": 8,
+      "planned": 12,
+      "failed": [
+        "Y08",
+        "Y14",
+        "Y34",
+        "Y35"
+      ],
+      "candidateFailures": [
+        "Y35"
+      ],
+      "releaseFailures": [
+        "Y14"
+      ]
+    }
+  },
+  "supplementalMajorDataLoss": {
+    "observed": true,
+    "newInCandidate": true,
+    "outsideCore": true,
+    "alias": "Y35",
+    "comparison": "Y13",
+    "scope": "A valid graph edit made after opening the prior handoff. The earlier exported file was intact.",
+    "trigger": "Open the 320 × 480 review file on desktop, add urgent and east -> urgent in DOT, wait for rendering, press Ctrl+F and Escape, click toolbar Find, press Ctrl+A, type standby -> west, then reload.",
+    "before": {
+      "characters": 588,
+      "nodes": 8,
+      "edges": 10
+    },
+    "candidateAfterReload": {
+      "characters": 15,
+      "nodes": 0,
+      "edges": 0,
+      "undoRestored": false,
+      "backRestored": false
+    },
+    "releaseAfterReload": {
+      "characters": 588,
+      "nodes": 8,
+      "edges": 10
+    },
+    "evidence": [
+      "adoption-review/replay.cjs",
+      "adoption-review/replay.json",
+      "adoption-review/search-first.json",
+      "firsts/g06/site/review.js",
+      "firsts/g12/site/editor.js",
+      "firsts/g12/site/review.js"
+    ]
+  },
+  "usage": {
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "efficiencyGate": "unmet"
+  }
+}

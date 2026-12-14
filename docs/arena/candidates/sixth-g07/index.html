@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Heat Sheet · Riverside Club Meet</title>
+<meta name="theme-color" content="#092c42">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./pool.css">
+<script defer src="./meet.js"></script>
+</head>
+<body>
+<div class="workspace">
+<header>
+  <div class="wrap bar">
+    <div class="logo"><svg width="42" height="34" viewBox="0 0 44 34" fill="none" aria-hidden="true">
+      <path d="m6 17 12-7 8 6m-7-6 8-7 8 3" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="34" cy="14" r="4" fill="currentColor"/>
+      <path d="M3 22q5 4 10 0t10 0 10 0 8 0M3 29q5 4 10 0t10 0 10 0 8 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </svg>Heat Sheet</div>
+    <span id="saved"></span>
+    <button id="undo" data-action="undo" disabled title="Undo (Ctrl+Z)" aria-label="Undo" data-icon="undo"><span>Undo</span></button>
+    <button class="wide" data-action="import" data-icon="upload">Import</button>
+    <button class="wide" data-action="export" data-icon="download">Export</button>
+    <button class="wide highlight" data-action="print" data-icon="print">Print sheets</button>
+    <button class="small highlight" data-action="files" data-icon="folder">Files</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="heading"></div>
+  <nav aria-label="Meet events" id="events"></nav>
+  <div id="toolbar"></div>
+  <div id="board" aria-label="Event sheets">Loading meet…</div>
+</main>
+<div id="message" role="status" aria-live="polite"></div>
+</div>
+<dialog aria-labelledby="caption" id="panel"></dialog>
+<div id="paper"></div>
+</body>
+</html>

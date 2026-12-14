@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <link rel="icon" href="mark.svg">
+  <title>Graphviz Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="workspace.css">
+</head>
+
+<body>
+<header id="top">
+  <h1 class="brand" aria-label="Graphviz Online"><img src="mark.svg" width="32" height="32" alt=""><span>Graphviz<b>Online</b></span></h1>
+  <nav aria-label="Workspace" id="views">
+    <button id="diagram-btn" data-view="diagram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8v5H8zM3 15h7v5H3zM14 15h7v5h-7zM12 11v2H6v2m6-2h6v2"/></svg>Diagram</button>
+    <button id="toggle-btn" data-view="split"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM11 4v16"/></svg>Split</button>
+    <button id="dot-btn" data-view="dot"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>DOT</button>
+  </nav>
+  <div class="space"></div>
+  <div id="options"><label id="engine">
+        Engine
+        <select aria-label="Engine">
+          <option>circo</option>
+          <option selected="">dot</option>
+          <option>fdp</option>
+          <option>nop</option>
+          <option>nop2</option>
+          <option>neato</option>
+          <option>sfdp</option>
+          <option>twopi</option>
+          <option>osage</option>
+          <option>patchwork</option>
+        </select>
+      </label>
+
+      <label id="format">
+        Format
+        <select aria-label="Format">
+          <option selected="">svg</option>
+          <option>png</option>
+          <option>json</option>
+          <option>xdot</option>
+          <option>plain</option>
+          <option>ps</option>
+        </select>
+      </label>
+
+      <label id="raw" class="disabled">
+        <input type="checkbox" disabled=""> Raw SVG
+      </label>
+
+      
+    <a href="#" id="download"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download</a>
+  </div>
+  <button id="share" class="primary" title="Save or share review"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share</button>
+  <button id="tools" aria-expanded="false" aria-controls="menu" title="Graph options, downloads and examples" aria-label="More options"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.1M12 12h.1M19 12h.1"/><path stroke-width="3.8" d="M5 12h.1M12 12h.1M19 12h.1"/></svg></button>
+  <div id="menu" hidden>
+    <div id="small-options"></div>
+    <button id="open-review">Open review file…</button>
+    <button id="save-review">Save review file</button>
+    <hr>
+    <a id="dependency-example">Dependency example</a>
+    <a id="original-example">Original example</a>
+    <hr>
+    <a id="github-link" href="https://github.com/dreampuf/GraphvizOnline" target="_blank" rel="noopener">GraphvizOnline on GitHub ↗</a>
+  </div>
+</header>
+<main>
+  <section id="editor-pane" aria-label="DOT editor">
+    <div id="editor-tools">
+      <strong><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>DOT</strong>
+      <div class="space"></div>
+      <button title="Undo" aria-label="Undo" id="undo"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h10a6 6 0 1 1 0 12h-3M9 6l-5 5 5 5"/></svg></button>
+      <button title="Redo" aria-label="Redo" id="redo"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11H10a6 6 0 1 0 0 12h3M15 6l5 5-5 5"/></svg></button>
+      <button title="Find" aria-label="Find" id="find"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0M15 15l6 6"/></svg></button>
+      <button title="Editor settings" aria-label="Editor settings" id="settings"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h10m4 0h4M7 4h4v4H7zM13 10h4v4h-4zM13 16h4v4h-4z"/></svg></button>
+    </div>
+    <pre id="editor">digraph review {
+  graph [rankdir=LR, bgcolor=&quot;#f7f8fb&quot;];
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#e7edff&quot;, fontname=&quot;sans-serif&quot;];
+  intake [label=&quot;Intake&quot;];
+  check_east [label=&quot;Check&quot;];
+  check_west [label=&quot;Check&quot;];
+  records [label=&quot;Records&quot;];
+  publish [label=&quot;Publish&quot;];
+  intake -&gt; check_east;
+  intake -&gt; check_west;
+  check_east -&gt; records;
+  check_west -&gt; records;
+  records -&gt; publish;
+}
+</pre>
+    <div id="editor-error" role="alert" hidden></div>
+  </section>
+  <div id="splitter" role="separator" aria-valuemin="10" aria-valuemax="90" aria-valuenow="38" aria-orientation="vertical" aria-label="Resize editor" tabindex="0"></div>
+  <section id="review-pane" aria-label="Graph review">
+    <div id="review">
+      <div id="error" role="alert"></div>
+      <div id="canvas-tools" hidden>
+        <span id="graph-name"></span><span id="stats"></span>
+        <div class="space"></div>
+        <div id="zoom">
+          <button title="Zoom out" aria-label="Zoom out" id="zoom-out"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+          <button id="fit" title="Fit graph to view"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Fit</button>
+          <button title="Zoom in" aria-label="Zoom in" id="zoom-in"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <aside id="inspector" aria-label="Node review" hidden>
+      <div class="node-bar">
+        <label id="pick" title="Select a node">
+          <strong id="selected-label"></strong><code id="selected-id"></code>
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><select aria-label="Select node" id="node-list"></select>
+        </label>
+        <div class="space"></div>
+        <button title="Previous node" aria-label="Previous node" id="prev"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button title="Next node" aria-label="Next node" id="next"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <section class="direction incoming"><h2><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l14 14M8 19h10V9"/></svg>Incoming <span id="in-count"></span></h2><div id="in-list"></div></section>
+      <section class="direction outgoing"><h2><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L18 5M8 5h10v10"/></svg>Outgoing <span id="out-count"></span></h2><div id="out-list"></div></section>
+      <section id="writing">
+        <h2><label for="note"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l4 4M4 16l13-13 4 4-13 13-5 1zM13 21h8"/></svg>Note</label><span id="saved" role="status"></span></h2>
+        <textarea rows="3" id="note" placeholder="Add a note for this node…" dir="auto"></textarea>
+      </section>
+    </aside>
+  </section>
+</main>
+<div id="status" aria-live="polite"></div>
+<dialog id="transfer" aria-labelledby="transfer-title">
+  <form method="dialog"><button aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+  <h1 id="transfer-title">Save or share review</h1>
+  <p id="summary"></p>
+  <label for="shareurl">Review link</label>
+  <div class="copy-row"><input type="text" id="shareurl" readonly><button class="primary" id="copy" autofocus>Copy link</button></div>
+  <p>Open this link on another device to continue. Copy a new link after edits.</p>
+  <hr>
+  <div class="files"><button id="download-review">Save review file</button><button id="import">Open review file</button></div>
+  <p id="transfer-msg" role="status"></p>
+</dialog>
+<input type="file" accept=".json,application/json" id="file" hidden>
+<template id="original">digraph G {
+
+  subgraph cluster_0 {
+    style=filled;
+    color=lightgrey;
+    node [style=filled,color=white];
+    a0 -&gt; a1 -&gt; a2 -&gt; a3;
+    label = &quot;process #1&quot;;
+  }
+
+  subgraph cluster_1 {
+    node [style=filled];
+    b0 -&gt; b1 -&gt; b2 -&gt; b3;
+    label = &quot;process #2&quot;;
+    color=blue
+  }
+  start -&gt; a0;
+  start -&gt; b0;
+  a1 -&gt; b3;
+  b2 -&gt; a3;
+  a3 -&gt; a0;
+  a3 -&gt; end;
+  b3 -&gt; end;
+
+  start [shape=Mdiamond];
+  end [shape=Msquare];
+}</template>
+  <script src="../../shared/graphviz-ecaf161/ace/ace.js" type="text/javascript" charset="utf-8"></script>
+  <script src="../../shared/graphviz-ecaf161/lz-string.min.js"
+    integrity="sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="../../shared/graphviz-ecaf161/viz-global.js"></script>
+  <script src="../../shared/graphviz-ecaf161/svg-pan-zoom.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="../../shared/graphviz-ecaf161/hammer.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="../../shared/graphviz-ecaf161/ace/ext-settings_menu.js"></script>
+  <script src="review.js"></script>
+  <script src="main.js" type="text/javascript" charset="utf-8"></script>
+</body>
+
+</html>

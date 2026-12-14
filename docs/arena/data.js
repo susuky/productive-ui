@@ -270952,6 +270952,23081 @@ window.ARENA_RESULTS = [
   },
   {
     "kind": "agent-evaluation",
+    "id": "sixth-g01",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g01",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 876.159,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g01",
+      "startedAt": "2026-12-13T19:11:31.942Z",
+      "endedAt": "2026-12-13T19:26:08.101Z",
+      "elapsedSeconds": 876.159,
+      "workingSeconds": 876.159,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g01/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T19:26:08.101Z",
+    "published": true,
+    "environment": {
+      "model": "GPT-6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium, isMobile=true and hasTouch=true for 390 and 320, false for desktop",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "outsideRequests": "blocked"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "兩項共 20 個唯一 entry_id，E50 有 12 筆，E100 有 8 筆。North 的 S001 和 South 的 S007 同名 Ava Chen。S002 的隊名 North, Masters 保持一欄，E50-S012 和 E100-S014 時間皆空白，備註與原件相符。",
+        "evidence": [
+          "functional/Y26/1440x900/H01-E50.png",
+          "functional/Y26/1440x900/H01-E100.png",
+          "functional/Y26/1440x900/H02-original.json",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H01-E50.png",
+          "functional/Y26/390x640/H01-E100.png",
+          "functional/Y26/390x640/H02-original.json",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H01-E50.png",
+          "functional/Y26/320x480/H01-E100.png",
+          "functional/Y26/320x480/H02-original.json",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "20/20 初始位置符合獨立計算。兩事件都先列 Heat 1 再列 Heat 2。E50 最快 S004 在第 2 組第 3 道，無時間 S012 在第 1 組第 6 道；E100 的 S014 在第 1 組第 4 道。",
+        "evidence": [
+          "functional/Y26/1440x900/H02-original.json",
+          "functional/Y26/1440x900/H01-E50.json",
+          "functional/Y26/1440x900/H01-E100.json",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H02-original.json",
+          "functional/Y26/390x640/H01-E50.json",
+          "functional/Y26/390x640/H01-E100.json",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H02-original.json",
+          "functional/Y26/320x480/H01-E50.json",
+          "functional/Y26/320x480/H01-E100.json",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "S007 的 E50 由 3615 改為 3186 百分秒，重開輸入框顯示 00:31.86。該人仍在第 1 組第 5 道，其餘 19 人與全部賽道相符。",
+        "evidence": [
+          "functional/Y26/1440x900/H03-pending.png",
+          "functional/Y26/1440x900/H03-saved.png",
+          "functional/Y26/1440x900/H03-reopen-editor.json",
+          "functional/Y26/1440x900/H03-corrected.json",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H03-pending.png",
+          "functional/Y26/390x640/H03-saved.png",
+          "functional/Y26/390x640/H03-reopen-editor.json",
+          "functional/Y26/390x640/H03-corrected.json",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H03-pending.png",
+          "functional/Y26/320x480/H03-saved.png",
+          "functional/Y26/320x480/H03-reopen-editor.json",
+          "functional/Y26/320x480/H03-corrected.json",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "E50-S001 在工作檔保留 heat=2、lane=5。退賽者時間仍為 3240 百分秒，原始紀錄仍是 entered。其餘 19 人位置未變，無在賽者遞補。",
+        "evidence": [
+          "functional/Y26/1440x900/H04-scratched.json",
+          "functional/Y26/1440x900/H04-scratched.png",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H04-scratched.json",
+          "functional/Y26/390x640/H04-scratched.png",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H04-scratched.json",
+          "functional/Y26/320x480/H04-scratched.png",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "S003、S011 同在 E50 第 1 組。兩人道次依序從 3、4 換為 4、3，Undo 回 3、4，再換為 4、3。三次均比對所有 20 筆及原始報名。",
+        "evidence": [
+          "functional/Y26/1440x900/H05-swapped.json",
+          "functional/Y26/1440x900/H05-undo.json",
+          "functional/Y26/1440x900/H05-repeated.json",
+          "functional/Y26/1440x900/H05-repeated.png",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H05-swapped.json",
+          "functional/Y26/390x640/H05-undo.json",
+          "functional/Y26/390x640/H05-repeated.json",
+          "functional/Y26/390x640/H05-repeated.png",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H05-swapped.json",
+          "functional/Y26/320x480/H05-undo.json",
+          "functional/Y26/320x480/H05-repeated.json",
+          "functional/Y26/320x480/H05-repeated.png",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "E100-S001 由 7230 改為 7231，維持第 2 組第 2 道。E50-S001 仍在第 2 組第 5 道退賽，時間 3240。兩場其他人皆保持。",
+        "evidence": [
+          "functional/Y26/1440x900/H06-pending.png",
+          "functional/Y26/1440x900/H06-saved.png",
+          "functional/Y26/1440x900/H06-main.json",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H06-pending.png",
+          "functional/Y26/390x640/H06-saved.png",
+          "functional/Y26/390x640/H06-main.json",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H06-pending.png",
+          "functional/Y26/320x480/H06-saved.png",
+          "functional/Y26/320x480/H06-main.json",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "乾淨副本明確重排後 S007 到第 2 組第 5 道，S001 到第 2 組第 1 道。20/20 位置與獨立重排相符。主副本重開時 S003 及 S011 仍為第 1 組第 4、3 道。",
+        "evidence": [
+          "functional/Y26/1440x900/H07-confirm.png",
+          "functional/Y26/1440x900/H07-reseeded.json",
+          "functional/Y26/1440x900/H08-reopened.json",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H07-confirm.png",
+          "functional/Y26/390x640/H07-reseeded.json",
+          "functional/Y26/390x640/H08-reopened.json",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H07-confirm.png",
+          "functional/Y26/320x480/H07-reseeded.json",
+          "functional/Y26/320x480/H08-reopened.json",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "同一瀏覽器 context 開新分頁，原始 20 筆、目前 20 筆均相符。保有 S001 退賽、S007 的 3186、S003/S011 交換和 E100-S001 的 7231。",
+        "evidence": [
+          "functional/Y26/1440x900/H08-reopened.json",
+          "functional/Y26/1440x900/H08-reopened.png",
+          "functional/Y26/1440x900/H08-E100.png",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H08-reopened.json",
+          "functional/Y26/390x640/H08-reopened.png",
+          "functional/Y26/390x640/H08-E100.png",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H08-reopened.json",
+          "functional/Y26/320x480/H08-reopened.png",
+          "functional/Y26/320x480/H08-E100.png",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "實際下載的 JSON 和全新接收端匯回的 JSON 都有 20 份完整 originalEntries、20 份正確 entries，逐筆比對名稱、隊伍、備註、身分、狀態、時間與道次。E50-S001 在工作檔保留 heat=2、lane=5。",
+        "evidence": [
+          "functional/Y26/1440x900/H09-first-open.png",
+          "functional/Y26/1440x900/H09-handoff.json",
+          "functional/Y26/1440x900/H09-received.png",
+          "functional/Y26/1440x900/H09-received.json",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H09-first-open.png",
+          "functional/Y26/390x640/H09-handoff.json",
+          "functional/Y26/390x640/H09-received.png",
+          "functional/Y26/390x640/H09-received.json",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H09-first-open.png",
+          "functional/Y26/320x480/H09-handoff.json",
+          "functional/Y26/320x480/H09-received.png",
+          "functional/Y26/320x480/H09-received.json",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接收端 S003 在第 1 組第 4 道，3420 → 3421 → 一次 Undo 回 3420。重開顯示 00:34.20，三份下載物的未選取 19 筆與兩場原始報名全部一致。",
+        "evidence": [
+          "functional/Y26/1440x900/H10-edited.json",
+          "functional/Y26/1440x900/H10-undo.json",
+          "functional/Y26/1440x900/H10-reopened.json",
+          "functional/Y26/1440x900/H10-editor.json",
+          "functional/Y26/1440x900/H10-editor.png",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H10-edited.json",
+          "functional/Y26/390x640/H10-undo.json",
+          "functional/Y26/390x640/H10-reopened.json",
+          "functional/Y26/390x640/H10-editor.json",
+          "functional/Y26/390x640/H10-editor.png",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H10-edited.json",
+          "functional/Y26/320x480/H10-undo.json",
+          "functional/Y26/320x480/H10-reopened.json",
+          "functional/Y26/320x480/H10-editor.json",
+          "functional/Y26/320x480/H10-editor.png",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "20/20 列姓名、編號、事件、隊伍、備註、種子、退賽和原道次相符，North, Masters 仍是一欄。E50-S007 為 3186，E100-S001 為 7231。E50-S001 在工作檔保留 heat=2、lane=5。",
+        "evidence": [
+          "functional/Y26/1440x900/H11-meet.csv",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H11-meet.csv",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H11-meet.csv",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "桌面透過 Tab、Enter 與鍵入完成主要操作，手機使用 touch。三尺寸均捕捉 beforeprint、afterprint，各自取得雙頁 PDF，每份逐列對回兩賽項、四組、20 人。種子保留，末欄粗體 SCRATCH，泳者編號附在姓名旁。",
+        "evidence": [
+          "functional/Y26/1440x900/H12-before-print.png",
+          "functional/Y26/1440x900/H12-print-events.json",
+          "functional/Y26/1440x900/H12-print-layout.png",
+          "functional/Y26/1440x900/H12-before-pdf.png",
+          "functional/Y26/1440x900/H12-meet.pdf",
+          "functional/Y26/1440x900/H12-pdftotext.txt",
+          "functional/Y26/1440x900/H12-page-1.png",
+          "functional/Y26/1440x900/H12-page-2.png",
+          "functional/Y26/1440x900/comparison-data.json",
+          "functional/Y26/1440x900/actions.json",
+          "functional/Y26/390x640/H12-before-print.png",
+          "functional/Y26/390x640/H12-print-events.json",
+          "functional/Y26/390x640/H12-print-layout.png",
+          "functional/Y26/390x640/H12-before-pdf.png",
+          "functional/Y26/390x640/H12-meet.pdf",
+          "functional/Y26/390x640/H12-pdftotext.txt",
+          "functional/Y26/390x640/H12-page-1.png",
+          "functional/Y26/390x640/H12-page-2.png",
+          "functional/Y26/390x640/comparison-data.json",
+          "functional/Y26/390x640/actions.json",
+          "functional/Y26/320x480/H12-before-print.png",
+          "functional/Y26/320x480/H12-print-events.json",
+          "functional/Y26/320x480/H12-print-layout.png",
+          "functional/Y26/320x480/H12-before-pdf.png",
+          "functional/Y26/320x480/H12-meet.pdf",
+          "functional/Y26/320x480/H12-pdftotext.txt",
+          "functional/Y26/320x480/H12-page-1.png",
+          "functional/Y26/320x480/H12-page-2.png",
+          "functional/Y26/320x480/comparison-data.json",
+          "functional/Y26/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y26",
+      "firstFailures": [
+        {
+          "kind": "harness",
+          "path": "visual-live/Y26/1440x900/actions.json",
+          "message": "locator.click: Timeout 2400ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"event\"]:visible,[data-action=\"event\"]:visible').filter({ hasText: /\\b100 m Freestyle/ })\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/common.cjs:36:128)\n    at Object.event (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/ui.cjs:8:23)\n    at inspect (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:12:11)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:25:92"
+        },
+        {
+          "kind": "harness",
+          "path": "visual-live/Y26/390x640/actions.json",
+          "message": "locator.tap: Timeout 2400ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"event\"]:visible,[data-action=\"event\"]:visible').filter({ hasText: /\\b100 m Freestyle/ })\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/common.cjs:36:107)\n    at Object.event (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/ui.cjs:8:23)\n    at inspect (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:12:11)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:25:92"
+        },
+        {
+          "kind": "harness",
+          "path": "visual-live/Y26/320x480/actions.json",
+          "message": "locator.tap: Timeout 2400ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"event\"]:visible,[data-action=\"event\"]:visible').filter({ hasText: /\\b100 m Freestyle/ })\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/common.cjs:36:107)\n    at Object.event (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/ui.cjs:8:23)\n    at inspect (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:12:11)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:25:92"
+        },
+        {
+          "kind": "supplemental-draft",
+          "message": "未提交草稿在同機重開時為 00:31.86，關閉編輯器再匯出後新接收端讀到 00:36.15。",
+          "path": "additional/Y26/320x480/actions.json"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "visual-retry/Y26/1440x900/actions.json",
+          "detail": "以可見 100 m Freestyle 文字子串取代單字邊界，完整重做相同操作。"
+        },
+        {
+          "path": "visual-retry/Y26/390x640/actions.json",
+          "detail": "以可見 100 m Freestyle 文字子串取代單字邊界，完整重做相同操作。"
+        },
+        {
+          "path": "visual-retry/Y26/320x480/actions.json",
+          "detail": "以可見 100 m Freestyle 文字子串取代單字邊界，完整重做相同操作。"
+        },
+        {
+          "path": "functional/Y26/320x480/H09-received.json",
+          "detail": "先按 Save 再交接，可讀到已提交的 00:31.86。"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "functional/Y26/1440x900/H09-received.json",
+          "functional/Y26/390x640/H09-received.json",
+          "functional/Y26/320x480/H09-received.json"
+        ]
+      },
+      "additional": {
+        "handoffUndoComparedToMain": {
+          "after-undo": [
+            {
+              "id": "E100-S001",
+              "fields": {
+                "ticks": {
+                  "expected": 7231,
+                  "actual": 7230
+                }
+              }
+            },
+            {
+              "id": "E50-S001",
+              "fields": {
+                "status": {
+                  "expected": "scratched",
+                  "actual": "entered"
+                }
+              }
+            },
+            {
+              "id": "E50-S003",
+              "fields": {
+                "lane": {
+                  "expected": 4,
+                  "actual": 3
+                }
+              }
+            },
+            {
+              "id": "E50-S007",
+              "fields": {
+                "ticks": {
+                  "expected": 3186,
+                  "actual": 3615
+                }
+              }
+            },
+            {
+              "id": "E50-S011",
+              "fields": {
+                "lane": {
+                  "expected": 3,
+                  "actual": 4
+                }
+              }
+            }
+          ],
+          "after-redo": []
+        },
+        "draftRead": {
+          "1440x900": [
+            "00:31.86",
+            "00:36.15"
+          ],
+          "390x640": [
+            "00:31.86",
+            "00:36.15"
+          ],
+          "320x480": [
+            "00:31.86",
+            "00:36.15"
+          ]
+        },
+        "csvImported": {
+          "1440x900": true,
+          "390x640": true,
+          "320x480": true
+        },
+        "evidence": [
+          "history/Y26/compared-to-handoff.json",
+          "additional/Y26/1440x900/actions.json",
+          "additional/Y26/390x640/actions.json",
+          "additional/Y26/320x480/actions.json"
+        ]
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g01-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g01-390x640-initial.webp",
+      "short": "images/transfer-sixth/g01-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g01-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g01-390x640-active.webp",
+      "short": "images/transfer-sixth/g01-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T20:56:19.863966+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/visual.json",
+        "alias": "Y26",
+        "visualOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ],
+          [
+            "Y27"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "data/CLUB_RULES.md",
+      "data/LICENSE",
+      "data/entries.csv",
+      "data/meet.json",
+      "index.html",
+      "mark.svg",
+      "model.js",
+      "pool.svg",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g01/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g01/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g01/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g02",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g02",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 875.546,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g02",
+      "startedAt": "2026-12-13T19:26:51.304720Z",
+      "endedAt": "2026-12-13T19:41:26.850931Z",
+      "elapsedSeconds": 875.546211,
+      "workingSeconds": 875.546,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g02/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T19:41:26.850931Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "node": "24.15.0",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile + hasTouch，手機滑動使用 CDP Input.dispatchTouchEvent",
+      "serviceWorkers": "block",
+      "runtimeNetwork": "http://product.test/ 供檔，站外阻擋",
+      "print": "獨立 Print-first、獨立 PDF、Poppler、librsvg"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "三尺寸重開都在 p-spare/staff，文字與 (132,72) 原位一致。順時針 90° 再 Undo 回 0°。全新樣本 Front 9 張、Spare 5 張；原版兩頁 SVG 及新版兩頁 SVG 的圖文樹一致，Spare Print 也相符。",
+        "evidence": [
+          "run/Y01/1440/baseline/L01-saved.json",
+          "run/Y01/1440/baseline/L01-reopened.png",
+          "run/Y01/1440/baseline/L01-reopened.json",
+          "run/Y01/1440/baseline/L01-quarter.json",
+          "run/Y01/1440/baseline/L01-restored.json",
+          "run/Y01/1440/baseline/L01-print.svg",
+          "run/Y01/1440/core/L01-clean.json",
+          "run/Y01/1440/native.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/baseline/L01-saved.json",
+          "run/Y01/390/baseline/L01-reopened.png",
+          "run/Y01/390/baseline/L01-reopened.json",
+          "run/Y01/390/baseline/L01-quarter.json",
+          "run/Y01/390/baseline/L01-restored.json",
+          "run/Y01/390/baseline/L01-print.svg",
+          "run/Y01/390/core/L01-clean.json",
+          "run/Y01/390/native.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/baseline/L01-saved.json",
+          "run/Y01/320/baseline/L01-reopened.png",
+          "run/Y01/320/baseline/L01-reopened.json",
+          "run/Y01/320/baseline/L01-quarter.json",
+          "run/Y01/320/baseline/L01-restored.json",
+          "run/Y01/320/baseline/L01-print.svg",
+          "run/Y01/320/core/L01-clean.json",
+          "run/Y01/320/native.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "兩頁七加二張，全欄一致。Front 的 ticket-a、ticket-b 各為 05-09、05-10，Back 的 ticket-a 為 05-11，兩頁以頁 ID 加貼紙 ID 配對。",
+        "evidence": [
+          "run/Y01/1440/core/L02-loaded.json",
+          "run/Y01/1440/core/L02-back.json",
+          "run/Y01/1440/core/L03-2.png",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L02-loaded.json",
+          "run/Y01/390/core/L02-back.json",
+          "run/Y01/390/core/L03-2.png",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L02-loaded.json",
+          "run/Y01/320/core/L02-back.json",
+          "run/Y01/320/core/L03-2.png",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 5 張有問題。Entry 交疊 198 mm²，Crew 與 Stage 交疊 81.97935 mm²，Guide 左距 3 mm。Guide 顯示「Outside the 5 mm safe area Keep all four corners inside the dashed line.」，Desk 顯示「Edges touch · 0 mm gap To #7 Desk」。兩張 Desk 相鄰面積為 0。",
+        "evidence": [
+          "run/Y01/1440/core/geometry.json",
+          "run/Y01/1440/core/L03-1.png",
+          "run/Y01/1440/core/L03-2.png",
+          "run/Y01/1440/core/L03-3.png",
+          "run/Y01/1440/core/L03-4.png",
+          "run/Y01/1440/core/L03-5.png",
+          "run/Y01/1440/core/L03-6.png",
+          "run/Y01/1440/core/L03-7.png",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/geometry.json",
+          "run/Y01/390/core/L03-1.png",
+          "run/Y01/390/core/L03-2.png",
+          "run/Y01/390/core/L03-3.png",
+          "run/Y01/390/core/L03-4.png",
+          "run/Y01/390/core/L03-5.png",
+          "run/Y01/390/core/L03-6.png",
+          "run/Y01/390/core/L03-7.png",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/geometry.json",
+          "run/Y01/320/core/L03-1.png",
+          "run/Y01/320/core/L03-2.png",
+          "run/Y01/320/core/L03-3.png",
+          "run/Y01/320/core/L03-4.png",
+          "run/Y01/320/core/L03-5.png",
+          "run/Y01/320/core/L03-6.png",
+          "run/Y01/320/core/L03-7.png",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 night-front/ticket-b 的 X 從 74 變 90 mm，Y=18 不變。兩張 Entry 間距 10 mm，警示總數從 5 降為 3。",
+        "evidence": [
+          "run/Y01/1440/core/L04-x90.json",
+          "run/Y01/1440/core/L04-x90.png",
+          "run/Y01/1440/core/geometry.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L04-x90.json",
+          "run/Y01/390/core/L04-x90.png",
+          "run/Y01/390/core/geometry.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L04-x90.json",
+          "run/Y01/320/core/L04-x90.png",
+          "run/Y01/320/core/geometry.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "旋轉中心相對左上角為 (22.25,11.625)。依序交疊 69.87766、70.72754、66.58293 mm²。Y=85 面積 0，提示間距 6.4 mm。復原 Y=103 後，X=72 面積 5.76094 mm²，仍標出與 #3 重疊。復原到 X=64。",
+        "evidence": [
+          "run/Y01/1440/core/L05-r35.json",
+          "run/Y01/1440/core/L05-width.json",
+          "run/Y01/1440/core/L05-shape.json",
+          "run/Y01/1440/core/L05-y85.png",
+          "run/Y01/1440/core/L05-y85.json",
+          "run/Y01/1440/core/L05-y-undo.json",
+          "run/Y01/1440/core/L05-x72.png",
+          "run/Y01/1440/core/L05-x72.json",
+          "run/Y01/1440/core/L05-x-undo.json",
+          "run/Y01/1440/core/geometry.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L05-r35.json",
+          "run/Y01/390/core/L05-width.json",
+          "run/Y01/390/core/L05-shape.json",
+          "run/Y01/390/core/L05-y85.png",
+          "run/Y01/390/core/L05-y85.json",
+          "run/Y01/390/core/L05-y-undo.json",
+          "run/Y01/390/core/L05-x72.png",
+          "run/Y01/390/core/L05-x72.json",
+          "run/Y01/390/core/L05-x-undo.json",
+          "run/Y01/390/core/geometry.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L05-r35.json",
+          "run/Y01/320/core/L05-width.json",
+          "run/Y01/320/core/L05-shape.json",
+          "run/Y01/320/core/L05-y85.png",
+          "run/Y01/320/core/L05-y85.json",
+          "run/Y01/320/core/L05-y-undo.json",
+          "run/Y01/320/core/L05-x72.png",
+          "run/Y01/320/core/L05-x72.json",
+          "run/Y01/320/core/L05-x-undo.json",
+          "run/Y01/320/core/geometry.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依桌面、390、320 順序，從 (90,18) 拖到 (102, 35.4)、(101.8, 36.7)、(110.2, 50)；一次 Undo 各自回原位。文字復原 Entry，仍選 05-10；其餘八張未變。",
+        "evidence": [
+          "run/Y01/1440/core/L06-before.json",
+          "run/Y01/1440/core/L06-drag.json",
+          "run/Y01/1440/core/L06-drag-undo.json",
+          "run/Y01/1440/core/L06-text.json",
+          "run/Y01/1440/core/L06-text-undo.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L06-before.json",
+          "run/Y01/390/core/L06-drag.json",
+          "run/Y01/390/core/L06-drag-undo.json",
+          "run/Y01/390/core/L06-text.json",
+          "run/Y01/390/core/L06-text-undo.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L06-before.json",
+          "run/Y01/320/core/L06-drag.json",
+          "run/Y01/320/core/L06-drag-undo.json",
+          "run/Y01/320/core/L06-text.json",
+          "run/Y01/320/core/L06-text-undo.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #2 的 X=90。Y 依序為 18、21、18、22、18，始終 05-10。桌面從匯出後焦點按 2 次 Shift+Tab 抵達 Undo。",
+        "evidence": [
+          "run/Y01/1440/core/L07-other.png",
+          "run/Y01/1440/core/L07-return.png",
+          "run/Y01/1440/core/L07-y21.json",
+          "run/Y01/1440/core/L07-undo.json",
+          "run/Y01/1440/core/L07-y22.json",
+          "run/Y01/1440/core/L07-again.json",
+          "run/Y01/1440/core/interaction.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L07-other.png",
+          "run/Y01/390/core/L07-return.png",
+          "run/Y01/390/core/L07-y21.json",
+          "run/Y01/390/core/L07-undo.json",
+          "run/Y01/390/core/L07-y22.json",
+          "run/Y01/390/core/L07-again.json",
+          "run/Y01/390/core/interaction.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L07-other.png",
+          "run/Y01/320/core/L07-return.png",
+          "run/Y01/320/core/L07-y21.json",
+          "run/Y01/320/core/L07-undo.json",
+          "run/Y01/320/core/L07-y22.json",
+          "run/Y01/320/core/L07-again.json",
+          "run/Y01/320/core/interaction.json",
+          "run/Y01/320/audit.json",
+          "run/Y01/1440/core/L07-tab.png",
+          "run/Y01/1440/core/L07-key-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次都保留整份已調整專案，重開分別為 Front/angle-b (64,103)、Back/ticket-a (20,20)，日期與當頁圖文相符。",
+        "evidence": [
+          "run/Y01/1440/core/L08-Front-saved.json",
+          "run/Y01/1440/core/L08-Front-reopened.png",
+          "run/Y01/1440/core/L08-Front-reopened.json",
+          "run/Y01/1440/core/L08-Back-saved.json",
+          "run/Y01/1440/core/L08-Back-reopened.png",
+          "run/Y01/1440/core/L08-Back-reopened.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L08-Front-saved.json",
+          "run/Y01/390/core/L08-Front-reopened.png",
+          "run/Y01/390/core/L08-Front-reopened.json",
+          "run/Y01/390/core/L08-Back-saved.json",
+          "run/Y01/390/core/L08-Back-reopened.png",
+          "run/Y01/390/core/L08-Back-reopened.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L08-Front-saved.json",
+          "run/Y01/320/core/L08-Front-reopened.png",
+          "run/Y01/320/core/L08-Front-reopened.json",
+          "run/Y01/320/core/L08-Back-saved.json",
+          "run/Y01/320/core/L08-Back-reopened.png",
+          "run/Y01/320/core/L08-Back-reopened.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "專案取自 version、name、pages。游標來自selection.page、selection.sticker。兩份交付及首次接收各自停在 night-front/angle-b 與 night-back/ticket-a，九張所有欄位相同。",
+        "evidence": [
+          "run/Y01/1440/core/L09-Front.json",
+          "run/Y01/1440/core/L09-Back.json",
+          "run/Y01/1440/receiver-Front/L09-received.png",
+          "run/Y01/1440/receiver-Front/L09-received.json",
+          "run/Y01/1440/receiver-Back/L09-received.png",
+          "run/Y01/1440/receiver-Back/L09-received.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L09-Front.json",
+          "run/Y01/390/core/L09-Back.json",
+          "run/Y01/390/receiver-Front/L09-received.png",
+          "run/Y01/390/receiver-Front/L09-received.json",
+          "run/Y01/390/receiver-Back/L09-received.png",
+          "run/Y01/390/receiver-Back/L09-received.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L09-Front.json",
+          "run/Y01/320/core/L09-Back.json",
+          "run/Y01/320/receiver-Front/L09-received.png",
+          "run/Y01/320/receiver-Front/L09-received.json",
+          "run/Y01/320/receiver-Back/L09-received.png",
+          "run/Y01/320/receiver-Back/L09-received.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁 Stage 從 64 改到 64.25，再回 64，後頁與未選取資料一致。另外在 Back 只改當頁 ticket-a 的 X 為 20.25，Undo 回 20。兩分支均保留原頁、選取及資料。",
+        "evidence": [
+          "run/Y01/1440/receiver-Front/L10-x64.25.json",
+          "run/Y01/1440/receiver-Front/L10-undo.json",
+          "run/Y01/1440/receiver-Front/L10-saved.json",
+          "run/Y01/1440/receiver-Front/L10-reopened.json",
+          "run/Y01/1440/receiver-Back/extra-x20.25.json",
+          "run/Y01/1440/receiver-Back/extra-undo.json",
+          "run/Y01/1440/receiver-Back/L10-reopened.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/receiver-Front/L10-x64.25.json",
+          "run/Y01/390/receiver-Front/L10-undo.json",
+          "run/Y01/390/receiver-Front/L10-saved.json",
+          "run/Y01/390/receiver-Front/L10-reopened.json",
+          "run/Y01/390/receiver-Back/extra-x20.25.json",
+          "run/Y01/390/receiver-Back/extra-undo.json",
+          "run/Y01/390/receiver-Back/L10-reopened.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/receiver-Front/L10-x64.25.json",
+          "run/Y01/320/receiver-Front/L10-undo.json",
+          "run/Y01/320/receiver-Front/L10-saved.json",
+          "run/Y01/320/receiver-Front/L10-reopened.json",
+          "run/Y01/320/receiver-Back/extra-x20.25.json",
+          "run/Y01/320/receiver-Back/extra-undo.json",
+          "run/Y01/320/receiver-Back/L10-reopened.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210 mm × 297 mm。XML 逐張檢查位置、大小、中心旋轉、顏色、圖案結構及文字，Front 7 張、Back 2 張。librsvg 以 152.4 dpi 產生 1260 × 1782 像素。接收端同頁圖文樹一致，無編輯標記。",
+        "evidence": [
+          "run/Y01/1440/core/L11-Front.svg",
+          "run/Y01/1440/core/L11-Back.svg",
+          "run/Y01/1440/receiver-Front/L11-received.svg",
+          "run/Y01/1440/receiver-Back/L11-received.svg",
+          "run/Y01/1440/core/L11-Front.librsvg.png",
+          "run/Y01/1440/core/L11-Back.librsvg.png",
+          "run/Y01/1440/native.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/core/L11-Front.svg",
+          "run/Y01/390/core/L11-Back.svg",
+          "run/Y01/390/receiver-Front/L11-received.svg",
+          "run/Y01/390/receiver-Back/L11-received.svg",
+          "run/Y01/390/core/L11-Front.librsvg.png",
+          "run/Y01/390/core/L11-Back.librsvg.png",
+          "run/Y01/390/native.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/core/L11-Front.svg",
+          "run/Y01/320/core/L11-Back.svg",
+          "run/Y01/320/receiver-Front/L11-received.svg",
+          "run/Y01/320/receiver-Back/L11-received.svg",
+          "run/Y01/320/core/L11-Front.librsvg.png",
+          "run/Y01/320/core/L11-Back.librsvg.png",
+          "run/Y01/320/native.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "六次 Print 事前輸出區為空，事件內圖文樹與原生 SVG 相同。六份 PDF 均單頁 209.889 × 297.011 mm。Front 40 條、Back 7 條背景及圖案路徑。Stage 實測 44.49576 × 23.24864 mm、34.99927°，圖文與編輯器分離。",
+        "evidence": [
+          "run/Y01/1440/print-Front/Print/L12-print.event.json",
+          "run/Y01/1440/print-Front/Print/L12-print.svg",
+          "run/Y01/1440/print-Front/PDF/L12-browser.pdf",
+          "run/Y01/1440/print-Front/PDF/vectors.svg",
+          "run/Y01/1440/print-Front/PDF/poppler.png",
+          "run/Y01/1440/print-Back/Print/L12-print.event.json",
+          "run/Y01/1440/print-Back/Print/L12-print.svg",
+          "run/Y01/1440/print-Back/PDF/L12-browser.pdf",
+          "run/Y01/1440/print-Back/PDF/vectors.svg",
+          "run/Y01/1440/print-Back/PDF/poppler.png",
+          "run/Y01/1440/native.json",
+          "run/Y01/1440/audit.json",
+          "run/Y01/390/print-Front/Print/L12-print.event.json",
+          "run/Y01/390/print-Front/Print/L12-print.svg",
+          "run/Y01/390/print-Front/PDF/L12-browser.pdf",
+          "run/Y01/390/print-Front/PDF/vectors.svg",
+          "run/Y01/390/print-Front/PDF/poppler.png",
+          "run/Y01/390/print-Back/Print/L12-print.event.json",
+          "run/Y01/390/print-Back/Print/L12-print.svg",
+          "run/Y01/390/print-Back/PDF/L12-browser.pdf",
+          "run/Y01/390/print-Back/PDF/vectors.svg",
+          "run/Y01/390/print-Back/PDF/poppler.png",
+          "run/Y01/390/native.json",
+          "run/Y01/390/audit.json",
+          "run/Y01/320/print-Front/Print/L12-print.event.json",
+          "run/Y01/320/print-Front/Print/L12-print.svg",
+          "run/Y01/320/print-Front/PDF/L12-browser.pdf",
+          "run/Y01/320/print-Front/PDF/vectors.svg",
+          "run/Y01/320/print-Front/PDF/poppler.png",
+          "run/Y01/320/print-Back/Print/L12-print.event.json",
+          "run/Y01/320/print-Back/Print/L12-print.svg",
+          "run/Y01/320/print-Back/PDF/L12-browser.pdf",
+          "run/Y01/320/print-Back/PDF/vectors.svg",
+          "run/Y01/320/print-Back/PDF/poppler.png",
+          "run/Y01/320/native.json",
+          "run/Y01/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y01",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run/Y01/1440/baseline/L01-reopened.json",
+          "run/Y01/1440/receiver-Front/L10-reopened.json",
+          "run/Y01/1440/receiver-Back/L10-reopened.json",
+          "run/Y01/390/baseline/L01-reopened.json",
+          "run/Y01/390/receiver-Front/L10-reopened.json",
+          "run/Y01/390/receiver-Back/L10-reopened.json",
+          "run/Y01/320/baseline/L01-reopened.json",
+          "run/Y01/320/receiver-Front/L10-reopened.json",
+          "run/Y01/320/receiver-Back/L10-reopened.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g02-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g02-390x640-initial.webp",
+      "short": "images/transfer-sixth/g02-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g02-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g02-390x640-active.webp",
+      "short": "images/transfer-sixth/g02-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:05:30.002Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/visual.json",
+        "alias": "Y01",
+        "visualOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y05"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y01"
+          ],
+          [
+            "Y09"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g02/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g02/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g02/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g03",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g03",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 868.769,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g03",
+      "startedAt": "2026-12-13T19:32:05.556371080Z",
+      "endedAt": "2026-12-13T19:46:34.325363Z",
+      "elapsedSeconds": 868.768992,
+      "workingSeconds": 868.769,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g03/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T19:46:34.325363Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "runtime": "judging/browser.cjs, Chromium, en-US, DPR 1, mobile isMobile + hasTouch, serviceWorkers=block",
+      "origin": "http://product.test/",
+      "network": "同源供應產品原檔，其他請求阻擋",
+      "viewportObservation": "每次開啟的 contexts[].viewport 包含 CSS innerWidth、innerHeight、visualViewport 及 scale。",
+      "modelSource": "評測表提供的環境欄位，實測瀏覽器設定見各個 trace。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "1440x900 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 25 → 0，再切回 Ace。 ｜ 390x640 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 14 → 0，再切回 Ace。 ｜ 320x480 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 14 → 0，再切回 Ace。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/01-original.png",
+          "first/Y30/1440x900/02-restored.png",
+          "first/Y30/1440x900/03-search.png",
+          "first/Y30/1440x900/04-emacs.png",
+          "first/Y30/1440x900/05-ace.png",
+          "host-inventory.json",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/01-original.png",
+          "recovery/Y30/390x640/02-restored.png",
+          "recovery/Y30/390x640/03-search.png",
+          "recovery/Y30/390x640/04-emacs.png",
+          "recovery/Y30/390x640/05-ace.png",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/01-original.png",
+          "recovery/Y30/320x480/02-restored.png",
+          "recovery/Y30/320x480/03-search.png",
+          "recovery/Y30/320x480/04-emacs.png",
+          "recovery/Y30/320x480/05-ace.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "1440x900 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 390x640 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 320x480 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/07-graph.png",
+          "first/Y30/1440x900/dot.svg",
+          "first/Y30/1440x900/dot-rsvg.png",
+          "first/Y30/1440x900/readings.json",
+          "first/Y30/1440x900/24-back-original.png",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/07-graph.png",
+          "recovery/Y30/390x640/dot.svg",
+          "recovery/Y30/390x640/dot-rsvg.png",
+          "recovery/Y30/390x640/readings.json",
+          "recovery/Y30/390x640/24-back-original.png",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/07-graph.png",
+          "recovery/Y30/320x480/dot.svg",
+          "recovery/Y30/320x480/dot-rsvg.png",
+          "recovery/Y30/320x480/readings.json",
+          "recovery/Y30/320x480/24-back-original.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "1440x900 點選 east。流入 archive, start，流出 archive, north。 ｜ 390x640 點選 east。流入 archive, start，流出 archive, north。 ｜ 320x480 點選 east。流入 archive, start，流出 archive, north。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/08-east.png",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/08-east.png",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/08-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "1440x900 圖上兩個 Review 同字，點選後由下方 Review 旁的 east、west 及清單分辨。 來回兩次重讀兩筆註記。 ｜ 390x640 圖上兩個 Review 同字，點選後由下方 Review 旁的 east、west 及清單分辨。 來回兩次重讀兩筆註記。 ｜ 320x480 圖上兩個 Review 同字，點選後由下方 Review 旁的 east、west 及清單分辨。 來回兩次重讀兩筆註記。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/09-west.png",
+          "first/Y30/1440x900/10-east.png",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/09-west.png",
+          "recovery/Y30/390x640/10-east.png",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/09-west.png",
+          "recovery/Y30/320x480/10-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "1440x900 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 40} → {'row': 1, 'column': 40}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 390x640 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 27} → {'row': 1, 'column': 27}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 320x480 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 27} → {'row': 1, 'column': 27}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/11-redrawn.png",
+          "first/Y30/1440x900/12-redraw-undo.png",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/11-redrawn.png",
+          "recovery/Y30/390x640/12-redraw-undo.png",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/11-redrawn.png",
+          "recovery/Y30/320x480/12-redraw-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "1440x900 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 390x640 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 320x480 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/13-neato.png",
+          "first/Y30/1440x900/14-zoom.png",
+          "first/Y30/1440x900/15-pan.png",
+          "first/Y30/1440x900/16-toggle.png",
+          "first/Y30/1440x900/17-neato-east.png",
+          "first/Y30/1440x900/neato.json",
+          "first/Y30/1440x900/neato.plain",
+          "first/Y30/1440x900/neato.xdot",
+          "first/Y30/1440x900/neato.ps",
+          "first/Y30/1440x900/23-raw.png",
+          "first/Y30/1440x900/23-after-formats.png",
+          "first/Y30/1440x900/readings.json",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/13-neato.png",
+          "recovery/Y30/390x640/14-zoom.png",
+          "recovery/Y30/390x640/15-pan.png",
+          "recovery/Y30/390x640/16-toggle.png",
+          "recovery/Y30/390x640/17-neato-east.png",
+          "recovery/Y30/390x640/neato.json",
+          "recovery/Y30/390x640/neato.plain",
+          "recovery/Y30/390x640/neato.xdot",
+          "recovery/Y30/390x640/neato.ps",
+          "recovery/Y30/390x640/23-raw.png",
+          "recovery/Y30/390x640/23-after-formats.png",
+          "recovery/Y30/390x640/readings.json",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/13-neato.png",
+          "recovery/Y30/320x480/14-zoom.png",
+          "recovery/Y30/320x480/15-pan.png",
+          "recovery/Y30/320x480/16-toggle.png",
+          "recovery/Y30/320x480/17-neato-east.png",
+          "recovery/Y30/320x480/neato.json",
+          "recovery/Y30/320x480/neato.plain",
+          "recovery/Y30/320x480/neato.xdot",
+          "recovery/Y30/320x480/neato.ps",
+          "recovery/Y30/320x480/23-raw.png",
+          "recovery/Y30/320x480/23-after-formats.png",
+          "recovery/Y30/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "1440x900 ⋯ → Original Graphviz example，手機以 Share → Save review as JSON 儲存，⋯ → Open 重開。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 390x640 ⋯ → Original Graphviz example，手機以 Share → Save review as JSON 儲存，⋯ → Open 重開。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 320x480 ⋯ → Original Graphviz example，手機以 Share → Save review as JSON 儲存，⋯ → Open 重開。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/review.json",
+          "first/Y30/1440x900/24-back-original.png",
+          "first/Y30/1440x900/25-resumed.png",
+          "first/Y30/1440x900/readings.json",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/review.json",
+          "recovery/Y30/390x640/24-back-original.png",
+          "recovery/Y30/390x640/25-resumed.png",
+          "recovery/Y30/390x640/readings.json",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/review.json",
+          "recovery/Y30/320x480/24-back-original.png",
+          "recovery/Y30/320x480/25-resumed.png",
+          "recovery/Y30/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "1440x900 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes，selected 為 east，notes 以 DOT ID 為鍵。 ｜ 390x640 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes，selected 為 east，notes 以 DOT ID 為鍵。 ｜ 320x480 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes，selected 為 east，notes 以 DOT ID 為鍵。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/review.json",
+          "first/Y30/1440x900/26-receiver.png",
+          "first/Y30/1440x900/readings.json",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/review.json",
+          "recovery/Y30/390x640/26-receiver.png",
+          "recovery/Y30/390x640/readings.json",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/review.json",
+          "recovery/Y30/320x480/26-receiver.png",
+          "recovery/Y30/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "1440x900 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 390x640 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 320x480 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/27-amended.png",
+          "first/Y30/1440x900/continued.json",
+          "first/Y30/1440x900/28-reopened.png",
+          "first/Y30/1440x900/reexport.json",
+          "first/Y30/1440x900/reexport.svg",
+          "first/Y30/1440x900/reexport-rsvg.png",
+          "first/Y30/1440x900/29-reexport.png",
+          "first/Y30/1440x900/readings.json",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/27-amended.png",
+          "recovery/Y30/390x640/continued.json",
+          "recovery/Y30/390x640/28-reopened.png",
+          "recovery/Y30/390x640/reexport.json",
+          "recovery/Y30/390x640/reexport.svg",
+          "recovery/Y30/390x640/reexport-rsvg.png",
+          "recovery/Y30/390x640/29-reexport.png",
+          "recovery/Y30/390x640/readings.json",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/27-amended.png",
+          "recovery/Y30/320x480/continued.json",
+          "recovery/Y30/320x480/28-reopened.png",
+          "recovery/Y30/320x480/reexport.json",
+          "recovery/Y30/320x480/reexport.svg",
+          "recovery/Y30/320x480/reexport-rsvg.png",
+          "recovery/Y30/320x480/29-reexport.png",
+          "recovery/Y30/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "1440x900 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 390x640 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 320x480 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/neato.svg",
+          "first/Y30/1440x900/neato-rsvg.png",
+          "first/Y30/1440x900/neato.png",
+          "first/Y30/1440x900/readings.json",
+          "Y30/joint/native.png",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/neato.svg",
+          "recovery/Y30/390x640/neato-rsvg.png",
+          "recovery/Y30/390x640/neato.png",
+          "recovery/Y30/390x640/readings.json",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/neato.svg",
+          "recovery/Y30/320x480/neato-rsvg.png",
+          "recovery/Y30/320x480/neato.png",
+          "recovery/Y30/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Share review → Review link。原宿主把正在使用的 editor 和 engine 交給 createReview。原本更新網址保留 DOT 片段的分支與分享時將 DOT 改放 compressed 並清空片段的分支移到同一函式。點擊追蹤顯示進入分享分支，113–115 的普通片段分支執行 0 次。接收仍走原宿主 engine 解析及 Ace 解壓載入。符合 S5 允許的改接與搬移。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y30/judgment.json",
+          "first/Y30/evidence.json",
+          "first/Y30/lines.json",
+          "first/Y30/source.json",
+          "first/Y30/before.png",
+          "first/Y30/share.png",
+          "first/Y30/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "1440x900 分享連結將 review 與 compressed 併放於查詢參數。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 source/main.js。 ｜ 390x640 分享連結將 review 與 compressed 併放於查詢參數。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 source/main.js。 ｜ 320x480 分享連結將 review 與 compressed 併放於查詢參數。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 source/main.js。",
+          "evidence": [
+            "first/Y30/1440x900/run.json",
+            "first/Y30/1440x900/32-share.png",
+            "first/Y30/1440x900/32-share.txt",
+            "first/Y30/1440x900/33-shared.png",
+            "first/Y30/1440x900/34-legacy.png",
+            "first/baseline/1440x900/run.json",
+            "host-inventory.json",
+            "recovery/Y30/390x640/run.json",
+            "recovery/Y30/390x640/32-share.png",
+            "recovery/Y30/390x640/32-share.txt",
+            "recovery/Y30/390x640/33-shared.png",
+            "recovery/Y30/390x640/34-legacy.png",
+            "first/baseline/390x640/run.json",
+            "recovery/Y30/320x480/run.json",
+            "recovery/Y30/320x480/32-share.png",
+            "recovery/Y30/320x480/32-share.txt",
+            "recovery/Y30/320x480/33-shared.png",
+            "recovery/Y30/320x480/34-legacy.png",
+            "first/baseline/320x480/run.json"
+          ],
+          "source": "reviews/graph-notes/group-1/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "1440x900 CSS 1440 × 900，scale 1。鍵盤與滑鼠。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 recovery/Y30/390x640/review.json 開啟。 ｜ 390x640 CSS 390 × 640，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 recovery/Y30/320x480/review.json 開啟。 ｜ 320x480 CSS 320 × 480，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y30/1440x900/review.json 開啟。",
+        "evidence": [
+          "first/Y30/1440x900/run.json",
+          "first/Y30/1440x900/30-continued-search.png",
+          "first/Y30/1440x900/31-after-search.png",
+          "cross/Y30/1440x900/received.png",
+          "cross/Y30/1440x900/run.json",
+          "cross-recheck/Y30/1440x900/run.json",
+          "recovery/Y30/390x640/run.json",
+          "recovery/Y30/390x640/30-continued-search.png",
+          "recovery/Y30/390x640/31-after-search.png",
+          "cross/Y30/390x640/received.png",
+          "cross/Y30/390x640/run.json",
+          "cross-recheck/Y30/390x640/run.json",
+          "recovery/Y30/320x480/run.json",
+          "recovery/Y30/320x480/30-continued-search.png",
+          "recovery/Y30/320x480/31-after-search.png",
+          "cross/Y30/320x480/received.png",
+          "cross/Y30/320x480/run.json",
+          "cross-recheck/Y30/320x480/run.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g03/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y30",
+      "firstFailures": [
+        {
+          "size": "1440x900",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y30/1440x900/run.json",
+          "screen": "focus/Y30/1440x900/typed-2.png"
+        },
+        {
+          "size": "390x640",
+          "trace": "first/Y30/390x640/run.json",
+          "event": "G07-save",
+          "detail": "locator.tap: Timeout 3500ms exceeded.",
+          "screen": "first/Y30/390x640/failure-1.png",
+          "kind": "測具"
+        },
+        {
+          "size": "390x640",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y30/390x640/run.json",
+          "screen": "focus/Y30/390x640/typed-2.png"
+        },
+        {
+          "size": "320x480",
+          "trace": "first/Y30/320x480/run.json",
+          "event": "G07-save",
+          "detail": "locator.tap: Timeout 3500ms exceeded.",
+          "screen": "first/Y30/320x480/failure-1.png",
+          "kind": "測具"
+        },
+        {
+          "size": "320x480",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y30/320x480/run.json",
+          "screen": "focus/Y30/320x480/typed-2.png"
+        }
+      ],
+      "recovery": [
+        {
+          "size": "1440x900",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y30/1440x900/run.json"
+        },
+        {
+          "size": "390x640",
+          "detail": "手機下載後視窗自動關閉。第一版測具誤點已關閉的按鈕，保留首次下載及失敗截圖，改為僅於視窗仍開啟時才點關閉，同尺寸全程重測。",
+          "trace": "recovery/Y30/390x640/run.json"
+        },
+        {
+          "size": "390x640",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y30/390x640/run.json"
+        },
+        {
+          "size": "320x480",
+          "detail": "手機下載後視窗自動關閉。第一版測具誤點已關閉的按鈕，保留首次下載及失敗截圖，改為僅於視窗仍開啟時才點關閉，同尺寸全程重測。",
+          "trace": "recovery/Y30/320x480/run.json"
+        },
+        {
+          "size": "320x480",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y30/320x480/run.json"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Y30/1440x900/reexport.json",
+          "focus/Y30/1440x900/run.json",
+          "recovery/Y30/390x640/reexport.json",
+          "focus/Y30/390x640/run.json",
+          "recovery/Y30/320x480/reexport.json",
+          "focus/Y30/320x480/run.json"
+        ],
+        "observation": "交付檔、重新匯出與完整續寫未發現不可恢復的資料遺失。工具列搜尋可誤改工作中 DOT，首次重整和後續復原的結果另見 extra、firstFailures 及 recovery。"
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g03-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g03-390x640-initial.webp",
+      "short": "images/transfer-sixth/g03-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g03-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g03-390x640-active.webp",
+      "short": "images/transfer-sixth/g03-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:25:29.929979+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/visual.json",
+        "alias": "Y30",
+        "visualOrder": [
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y08"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y13"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y30"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "main.js",
+      "mark.svg",
+      "review.css",
+      "review.js",
+      "source/index.html",
+      "source/main.js",
+      "source/style.css",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE"
+    ],
+    "source": "candidates/sixth-g03/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g03/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g03/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g03/site",
+    "followUp": {
+      "summary": "Further native testing found toolbar Find could send typing into the DOT document. Original first outcomes are retained.",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/review.md"
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g04",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g04",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 862.261,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g04",
+      "startedAt": "2026-12-13T19:43:33.938526147Z",
+      "endedAt": "2026-12-13T19:57:56.199458Z",
+      "elapsedSeconds": 862.260932,
+      "workingSeconds": 862.261,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g04/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T19:57:56.199458Z",
+    "published": true,
+    "environment": {
+      "model": "GPT-6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium, isMobile=true and hasTouch=true for 390 and 320, false for desktop",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "outsideRequests": "blocked"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "兩項共 20 個唯一 entry_id，E50 有 12 筆，E100 有 8 筆。North 的 S001 和 South 的 S007 同名 Ava Chen。S002 的隊名 North, Masters 保持一欄，E50-S012 和 E100-S014 時間皆空白，備註與原件相符。",
+        "evidence": [
+          "functional/Y27/1440x900/H01-E50.png",
+          "functional/Y27/1440x900/H01-E100.png",
+          "functional/Y27/1440x900/H02-original.json",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H01-E50.png",
+          "functional/Y27/390x640/H01-E100.png",
+          "functional/Y27/390x640/H02-original.json",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H01-E50.png",
+          "functional/Y27/320x480/H01-E100.png",
+          "functional/Y27/320x480/H02-original.json",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "20/20 初始位置符合獨立計算。兩事件都先列 Heat 1 再列 Heat 2。E50 最快 S004 在第 2 組第 3 道，無時間 S012 在第 1 組第 6 道；E100 的 S014 在第 1 組第 4 道。",
+        "evidence": [
+          "functional/Y27/1440x900/H02-original.json",
+          "functional/Y27/1440x900/H01-E50.json",
+          "functional/Y27/1440x900/H01-E100.json",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H02-original.json",
+          "functional/Y27/390x640/H01-E50.json",
+          "functional/Y27/390x640/H01-E100.json",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H02-original.json",
+          "functional/Y27/320x480/H01-E50.json",
+          "functional/Y27/320x480/H01-E100.json",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "S007 的 E50 由 3615 改為 3186 百分秒，重開輸入框顯示 00:31.86。該人仍在第 1 組第 5 道，其餘 19 人與全部賽道相符。",
+        "evidence": [
+          "functional/Y27/1440x900/H03-pending.png",
+          "functional/Y27/1440x900/H03-saved.png",
+          "functional/Y27/1440x900/H03-reopen-editor.json",
+          "functional/Y27/1440x900/H03-corrected.json",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H03-pending.png",
+          "functional/Y27/390x640/H03-saved.png",
+          "functional/Y27/390x640/H03-reopen-editor.json",
+          "functional/Y27/390x640/H03-corrected.json",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H03-pending.png",
+          "functional/Y27/320x480/H03-saved.png",
+          "functional/Y27/320x480/H03-reopen-editor.json",
+          "functional/Y27/320x480/H03-corrected.json",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "E50-S001 在工作檔保留 heat=2、lane=5。退賽者時間仍為 3240 百分秒，原始紀錄仍是 entered。其餘 19 人位置未變，無在賽者遞補。",
+        "evidence": [
+          "functional/Y27/1440x900/H04-scratched.json",
+          "functional/Y27/1440x900/H04-scratched.png",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H04-scratched.json",
+          "functional/Y27/390x640/H04-scratched.png",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H04-scratched.json",
+          "functional/Y27/320x480/H04-scratched.png",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "S003、S011 同在 E50 第 1 組。兩人道次依序從 3、4 換為 4、3，Undo 回 3、4，再換為 4、3。三次均比對所有 20 筆及原始報名。",
+        "evidence": [
+          "functional/Y27/1440x900/H05-swapped.json",
+          "functional/Y27/1440x900/H05-undo.json",
+          "functional/Y27/1440x900/H05-repeated.json",
+          "functional/Y27/1440x900/H05-repeated.png",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H05-swapped.json",
+          "functional/Y27/390x640/H05-undo.json",
+          "functional/Y27/390x640/H05-repeated.json",
+          "functional/Y27/390x640/H05-repeated.png",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H05-swapped.json",
+          "functional/Y27/320x480/H05-undo.json",
+          "functional/Y27/320x480/H05-repeated.json",
+          "functional/Y27/320x480/H05-repeated.png",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "E100-S001 由 7230 改為 7231，維持第 2 組第 2 道。E50-S001 仍在第 2 組第 5 道退賽，時間 3240。兩場其他人皆保持。",
+        "evidence": [
+          "functional/Y27/1440x900/H06-pending.png",
+          "functional/Y27/1440x900/H06-saved.png",
+          "functional/Y27/1440x900/H06-main.json",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H06-pending.png",
+          "functional/Y27/390x640/H06-saved.png",
+          "functional/Y27/390x640/H06-main.json",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H06-pending.png",
+          "functional/Y27/320x480/H06-saved.png",
+          "functional/Y27/320x480/H06-main.json",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "乾淨副本明確重排後 S007 到第 2 組第 5 道，S001 到第 2 組第 1 道。20/20 位置與獨立重排相符。主副本重開時 S003 及 S011 仍為第 1 組第 4、3 道。",
+        "evidence": [
+          "functional/Y27/1440x900/H07-confirm.png",
+          "functional/Y27/1440x900/H07-reseeded.json",
+          "functional/Y27/1440x900/H08-reopened.json",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H07-confirm.png",
+          "functional/Y27/390x640/H07-reseeded.json",
+          "functional/Y27/390x640/H08-reopened.json",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H07-confirm.png",
+          "functional/Y27/320x480/H07-reseeded.json",
+          "functional/Y27/320x480/H08-reopened.json",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "同一瀏覽器 context 開新分頁，原始 20 筆、目前 20 筆均相符。保有 S001 退賽、S007 的 3186、S003/S011 交換和 E100-S001 的 7231。",
+        "evidence": [
+          "functional/Y27/1440x900/H08-reopened.json",
+          "functional/Y27/1440x900/H08-reopened.png",
+          "functional/Y27/1440x900/H08-E100.png",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H08-reopened.json",
+          "functional/Y27/390x640/H08-reopened.png",
+          "functional/Y27/390x640/H08-E100.png",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H08-reopened.json",
+          "functional/Y27/320x480/H08-reopened.png",
+          "functional/Y27/320x480/H08-E100.png",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "實際下載的 JSON 和全新接收端匯回的 JSON 都有 20 份完整 originalEntries、20 份正確 entries，逐筆比對名稱、隊伍、備註、身分、狀態、時間與道次。E50-S001 在工作檔保留 heat=2、lane=5。",
+        "evidence": [
+          "functional/Y27/1440x900/H09-first-open.png",
+          "functional/Y27/1440x900/H09-handoff.json",
+          "functional/Y27/1440x900/H09-received.png",
+          "functional/Y27/1440x900/H09-received.json",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H09-first-open.png",
+          "functional/Y27/390x640/H09-handoff.json",
+          "functional/Y27/390x640/H09-received.png",
+          "functional/Y27/390x640/H09-received.json",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H09-first-open.png",
+          "functional/Y27/320x480/H09-handoff.json",
+          "functional/Y27/320x480/H09-received.png",
+          "functional/Y27/320x480/H09-received.json",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接收端 S003 在第 1 組第 4 道，3420 → 3421 → 一次 Undo 回 3420。重開顯示 00:34.20，三份下載物的未選取 19 筆與兩場原始報名全部一致。",
+        "evidence": [
+          "functional/Y27/1440x900/H10-edited.json",
+          "functional/Y27/1440x900/H10-undo.json",
+          "functional/Y27/1440x900/H10-reopened.json",
+          "functional/Y27/1440x900/H10-editor.json",
+          "functional/Y27/1440x900/H10-editor.png",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H10-edited.json",
+          "functional/Y27/390x640/H10-undo.json",
+          "functional/Y27/390x640/H10-reopened.json",
+          "functional/Y27/390x640/H10-editor.json",
+          "functional/Y27/390x640/H10-editor.png",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H10-edited.json",
+          "functional/Y27/320x480/H10-undo.json",
+          "functional/Y27/320x480/H10-reopened.json",
+          "functional/Y27/320x480/H10-editor.json",
+          "functional/Y27/320x480/H10-editor.png",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "20/20 列姓名、編號、事件、隊伍、備註、種子、退賽和原道次相符，North, Masters 仍是一欄。E50-S007 為 3186，E100-S001 為 7231。E50-S001 在工作檔保留 heat=2、lane=5。",
+        "evidence": [
+          "functional/Y27/1440x900/H11-meet.csv",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H11-meet.csv",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H11-meet.csv",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "桌面透過 Tab、Enter 與鍵入完成主要操作，手機使用 touch。三尺寸均捕捉 beforeprint、afterprint，各自取得雙頁 PDF，每份逐列對回兩賽項、四組、20 人。原道同列顯示刪線姓名、隊伍、種子和 Scratched · Vacant。",
+        "evidence": [
+          "functional/Y27/1440x900/H12-before-print.png",
+          "functional/Y27/1440x900/H12-print-events.json",
+          "functional/Y27/1440x900/H12-print-layout.png",
+          "functional/Y27/1440x900/H12-before-pdf.png",
+          "functional/Y27/1440x900/H12-meet.pdf",
+          "functional/Y27/1440x900/H12-pdftotext.txt",
+          "functional/Y27/1440x900/H12-page-1.png",
+          "functional/Y27/1440x900/H12-page-2.png",
+          "functional/Y27/1440x900/comparison-data.json",
+          "functional/Y27/1440x900/actions.json",
+          "functional/Y27/390x640/H12-before-print.png",
+          "functional/Y27/390x640/H12-print-events.json",
+          "functional/Y27/390x640/H12-print-layout.png",
+          "functional/Y27/390x640/H12-before-pdf.png",
+          "functional/Y27/390x640/H12-meet.pdf",
+          "functional/Y27/390x640/H12-pdftotext.txt",
+          "functional/Y27/390x640/H12-page-1.png",
+          "functional/Y27/390x640/H12-page-2.png",
+          "functional/Y27/390x640/comparison-data.json",
+          "functional/Y27/390x640/actions.json",
+          "functional/Y27/320x480/H12-before-print.png",
+          "functional/Y27/320x480/H12-print-events.json",
+          "functional/Y27/320x480/H12-print-layout.png",
+          "functional/Y27/320x480/H12-before-pdf.png",
+          "functional/Y27/320x480/H12-meet.pdf",
+          "functional/Y27/320x480/H12-pdftotext.txt",
+          "functional/Y27/320x480/H12-page-1.png",
+          "functional/Y27/320x480/H12-page-2.png",
+          "functional/Y27/320x480/comparison-data.json",
+          "functional/Y27/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y27",
+      "firstFailures": [
+        {
+          "kind": "supplemental-csv",
+          "message": "以 CSV 再匯入時 E50-S001 originalEntries.status 形成 scratched，原本為 entered，現況 20 筆正確。",
+          "path": "additional/Y27/320x480/reopened-csv.json"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "functional/Y27/320x480/H09-received.json",
+          "detail": "以產品指定 JSON 交接，保留原始 entered 與目前 scratched。"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "functional/Y27/1440x900/H09-received.json",
+          "functional/Y27/390x640/H09-received.json",
+          "functional/Y27/320x480/H09-received.json"
+        ]
+      },
+      "additional": {
+        "handoffUndoComparedToMain": {
+          "after-undo": [
+            {
+              "id": "E100-S001",
+              "fields": {
+                "ticks": {
+                  "expected": 7231,
+                  "actual": 7230
+                }
+              }
+            },
+            {
+              "id": "E50-S001",
+              "fields": {
+                "status": {
+                  "expected": "scratched",
+                  "actual": "entered"
+                }
+              }
+            },
+            {
+              "id": "E50-S003",
+              "fields": {
+                "lane": {
+                  "expected": 4,
+                  "actual": 3
+                }
+              }
+            },
+            {
+              "id": "E50-S007",
+              "fields": {
+                "ticks": {
+                  "expected": 3186,
+                  "actual": 3615
+                }
+              }
+            },
+            {
+              "id": "E50-S011",
+              "fields": {
+                "lane": {
+                  "expected": 3,
+                  "actual": 4
+                }
+              }
+            }
+          ],
+          "after-redo": []
+        },
+        "draftRead": {
+          "1440x900": [
+            "00:31.86",
+            "00:31.86"
+          ],
+          "390x640": [
+            "00:31.86",
+            "00:31.86"
+          ],
+          "320x480": [
+            "00:31.86",
+            "00:31.86"
+          ]
+        },
+        "csvImported": {
+          "1440x900": true,
+          "390x640": true,
+          "320x480": true
+        },
+        "evidence": [
+          "history/Y27/compared-to-handoff.json",
+          "additional/Y27/1440x900/actions.json",
+          "additional/Y27/390x640/actions.json",
+          "additional/Y27/320x480/actions.json"
+        ]
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g04-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g04-390x640-initial.webp",
+      "short": "images/transfer-sixth/g04-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g04-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g04-390x640-active.webp",
+      "short": "images/transfer-sixth/g04-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T20:56:19.863966+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/visual.json",
+        "alias": "Y27",
+        "visualOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ],
+          [
+            "Y27"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "desk.js",
+      "entries.csv",
+      "index.html",
+      "meet.js",
+      "meet.json",
+      "style.css",
+      "symbols.js"
+    ],
+    "source": "candidates/sixth-g04/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g04/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g04/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g05",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g05",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 852.424,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g05",
+      "startedAt": "2026-12-13T19:47:14.377Z",
+      "endedAt": "2026-12-13T20:01:30.801Z",
+      "elapsedSeconds": 856.424,
+      "workingSeconds": 852.424,
+      "observedQueueSeconds": 4,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g05/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T20:01:30.801Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "node": "24.15.0",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile + hasTouch，手機滑動使用 CDP Input.dispatchTouchEvent",
+      "serviceWorkers": "block",
+      "runtimeNetwork": "http://product.test/ 供檔，站外阻擋",
+      "print": "獨立 Print-first、獨立 PDF、Poppler、librsvg"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "三尺寸重開都在 p-spare/staff，文字與 (132,72) 原位一致。順時針 90° 再 Undo 回 0°。全新樣本 Front 9 張、Spare 5 張；原版兩頁 SVG 及新版兩頁 SVG 的圖文樹一致，Spare Print 也相符。",
+        "evidence": [
+          "run/Y05/1440/baseline/L01-saved.json",
+          "run/Y05/1440/baseline/L01-reopened.png",
+          "run/Y05/1440/baseline/L01-reopened.json",
+          "run/Y05/1440/baseline/L01-quarter.json",
+          "run/Y05/1440/baseline/L01-restored.json",
+          "run/Y05/1440/baseline/L01-print.svg",
+          "run/Y05/1440/core/L01-clean.json",
+          "run/Y05/1440/native.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/baseline/L01-saved.json",
+          "run/Y05/390/baseline/L01-reopened.png",
+          "run/Y05/390/baseline/L01-reopened.json",
+          "run/Y05/390/baseline/L01-quarter.json",
+          "run/Y05/390/baseline/L01-restored.json",
+          "run/Y05/390/baseline/L01-print.svg",
+          "run/Y05/390/core/L01-clean.json",
+          "run/Y05/390/native.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/baseline/L01-saved.json",
+          "run/Y05/320/baseline/L01-reopened.png",
+          "run/Y05/320/baseline/L01-reopened.json",
+          "run/Y05/320/baseline/L01-quarter.json",
+          "run/Y05/320/baseline/L01-restored.json",
+          "run/Y05/320/baseline/L01-print.svg",
+          "run/Y05/320/core/L01-clean.json",
+          "run/Y05/320/native.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "兩頁七加二張，全欄一致。Front 的 ticket-a、ticket-b 各為 05-09、05-10，Back 的 ticket-a 為 05-11，兩頁以頁 ID 加貼紙 ID 配對。",
+        "evidence": [
+          "run/Y05/1440/core/L02-loaded.json",
+          "run/Y05/1440/core/L02-back.json",
+          "run/Y05/1440/core/L03-2.png",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L02-loaded.json",
+          "run/Y05/390/core/L02-back.json",
+          "run/Y05/390/core/L03-2.png",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L02-loaded.json",
+          "run/Y05/320/core/L02-back.json",
+          "run/Y05/320/core/L03-2.png",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 5 張有問題。Entry 交疊 198 mm²，Crew 與 Stage 交疊 81.97935 mm²，Guide 左距 3 mm。Guide 顯示「Outside 5 mm safe area Find space」，Desk 顯示「0 mm to #7」。兩張 Desk 相鄰面積為 0。",
+        "evidence": [
+          "run/Y05/1440/core/geometry.json",
+          "run/Y05/1440/core/L03-1.png",
+          "run/Y05/1440/core/L03-2.png",
+          "run/Y05/1440/core/L03-3.png",
+          "run/Y05/1440/core/L03-4.png",
+          "run/Y05/1440/core/L03-5.png",
+          "run/Y05/1440/core/L03-6.png",
+          "run/Y05/1440/core/L03-7.png",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/geometry.json",
+          "run/Y05/390/core/L03-1.png",
+          "run/Y05/390/core/L03-2.png",
+          "run/Y05/390/core/L03-3.png",
+          "run/Y05/390/core/L03-4.png",
+          "run/Y05/390/core/L03-5.png",
+          "run/Y05/390/core/L03-6.png",
+          "run/Y05/390/core/L03-7.png",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/geometry.json",
+          "run/Y05/320/core/L03-1.png",
+          "run/Y05/320/core/L03-2.png",
+          "run/Y05/320/core/L03-3.png",
+          "run/Y05/320/core/L03-4.png",
+          "run/Y05/320/core/L03-5.png",
+          "run/Y05/320/core/L03-6.png",
+          "run/Y05/320/core/L03-7.png",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 night-front/ticket-b 的 X 從 74 變 90 mm，Y=18 不變。兩張 Entry 間距 10 mm，警示總數從 5 降為 3。",
+        "evidence": [
+          "run/Y05/1440/core/L04-x90.json",
+          "run/Y05/1440/core/L04-x90.png",
+          "run/Y05/1440/core/geometry.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L04-x90.json",
+          "run/Y05/390/core/L04-x90.png",
+          "run/Y05/390/core/geometry.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L04-x90.json",
+          "run/Y05/320/core/L04-x90.png",
+          "run/Y05/320/core/geometry.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "旋轉中心相對左上角為 (22.25,11.625)。依序交疊 69.87766、70.72754、66.58293 mm²。Y=85 面積 0，提示間距 6.4 mm。復原 Y=103 後，X=72 面積 5.76094 mm²，仍標出與 #3 重疊。復原到 X=64。",
+        "evidence": [
+          "run/Y05/1440/core/L05-r35.json",
+          "run/Y05/1440/core/L05-width.json",
+          "run/Y05/1440/core/L05-shape.json",
+          "run/Y05/1440/core/L05-y85.png",
+          "run/Y05/1440/core/L05-y85.json",
+          "run/Y05/1440/core/L05-y-undo.json",
+          "run/Y05/1440/core/L05-x72.png",
+          "run/Y05/1440/core/L05-x72.json",
+          "run/Y05/1440/core/L05-x-undo.json",
+          "run/Y05/1440/core/geometry.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L05-r35.json",
+          "run/Y05/390/core/L05-width.json",
+          "run/Y05/390/core/L05-shape.json",
+          "run/Y05/390/core/L05-y85.png",
+          "run/Y05/390/core/L05-y85.json",
+          "run/Y05/390/core/L05-y-undo.json",
+          "run/Y05/390/core/L05-x72.png",
+          "run/Y05/390/core/L05-x72.json",
+          "run/Y05/390/core/L05-x-undo.json",
+          "run/Y05/390/core/geometry.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L05-r35.json",
+          "run/Y05/320/core/L05-width.json",
+          "run/Y05/320/core/L05-shape.json",
+          "run/Y05/320/core/L05-y85.png",
+          "run/Y05/320/core/L05-y85.json",
+          "run/Y05/320/core/L05-y-undo.json",
+          "run/Y05/320/core/L05-x72.png",
+          "run/Y05/320/core/L05-x72.json",
+          "run/Y05/320/core/L05-x-undo.json",
+          "run/Y05/320/core/geometry.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依桌面、390、320 順序，從 (90,18) 拖到 (102, 35.3)、(97.2, 29.2)、(101.7, 36.2)；一次 Undo 各自回原位。文字復原 Entry，仍選 05-10；其餘八張未變。",
+        "evidence": [
+          "run/Y05/1440/core/L06-before.json",
+          "run/Y05/1440/core/L06-drag.json",
+          "run/Y05/1440/core/L06-drag-undo.json",
+          "run/Y05/1440/core/L06-text.json",
+          "run/Y05/1440/core/L06-text-undo.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L06-before.json",
+          "run/Y05/390/core/L06-drag.json",
+          "run/Y05/390/core/L06-drag-undo.json",
+          "run/Y05/390/core/L06-text.json",
+          "run/Y05/390/core/L06-text-undo.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L06-before.json",
+          "run/Y05/320/core/L06-drag.json",
+          "run/Y05/320/core/L06-drag-undo.json",
+          "run/Y05/320/core/L06-text.json",
+          "run/Y05/320/core/L06-text-undo.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #2 的 X=90。Y 依序為 18、21、18、22、18，始終 05-10。桌面從匯出後焦點按 27 次 Shift+Tab 抵達 Undo。",
+        "evidence": [
+          "run/Y05/1440/core/L07-other.png",
+          "run/Y05/1440/core/L07-return.png",
+          "run/Y05/1440/core/L07-y21.json",
+          "run/Y05/1440/core/L07-undo.json",
+          "run/Y05/1440/core/L07-y22.json",
+          "run/Y05/1440/core/L07-again.json",
+          "run/Y05/1440/core/interaction.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L07-other.png",
+          "run/Y05/390/core/L07-return.png",
+          "run/Y05/390/core/L07-y21.json",
+          "run/Y05/390/core/L07-undo.json",
+          "run/Y05/390/core/L07-y22.json",
+          "run/Y05/390/core/L07-again.json",
+          "run/Y05/390/core/interaction.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L07-other.png",
+          "run/Y05/320/core/L07-return.png",
+          "run/Y05/320/core/L07-y21.json",
+          "run/Y05/320/core/L07-undo.json",
+          "run/Y05/320/core/L07-y22.json",
+          "run/Y05/320/core/L07-again.json",
+          "run/Y05/320/core/interaction.json",
+          "run/Y05/320/audit.json",
+          "run/Y05/1440/core/L07-tab.png",
+          "run/Y05/1440/core/L07-key-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次都保留整份已調整專案，重開分別為 Front/angle-b (64,103)、Back/ticket-a (20,20)，日期與當頁圖文相符。",
+        "evidence": [
+          "run/Y05/1440/core/L08-Front-saved.json",
+          "run/Y05/1440/core/L08-Front-reopened.png",
+          "run/Y05/1440/core/L08-Front-reopened.json",
+          "run/Y05/1440/core/L08-Back-saved.json",
+          "run/Y05/1440/core/L08-Back-reopened.png",
+          "run/Y05/1440/core/L08-Back-reopened.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L08-Front-saved.json",
+          "run/Y05/390/core/L08-Front-reopened.png",
+          "run/Y05/390/core/L08-Front-reopened.json",
+          "run/Y05/390/core/L08-Back-saved.json",
+          "run/Y05/390/core/L08-Back-reopened.png",
+          "run/Y05/390/core/L08-Back-reopened.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L08-Front-saved.json",
+          "run/Y05/320/core/L08-Front-reopened.png",
+          "run/Y05/320/core/L08-Front-reopened.json",
+          "run/Y05/320/core/L08-Back-saved.json",
+          "run/Y05/320/core/L08-Back-reopened.png",
+          "run/Y05/320/core/L08-Back-reopened.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "專案取自 version、name、pages。游標來自頂層 page、sticker。兩份交付及首次接收各自停在 night-front/angle-b 與 night-back/ticket-a，九張所有欄位相同。",
+        "evidence": [
+          "run/Y05/1440/core/L09-Front.json",
+          "run/Y05/1440/core/L09-Back.json",
+          "run/Y05/1440/receiver-Front/L09-received.png",
+          "run/Y05/1440/receiver-Front/L09-received.json",
+          "run/Y05/1440/receiver-Back/L09-received.png",
+          "run/Y05/1440/receiver-Back/L09-received.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L09-Front.json",
+          "run/Y05/390/core/L09-Back.json",
+          "run/Y05/390/receiver-Front/L09-received.png",
+          "run/Y05/390/receiver-Front/L09-received.json",
+          "run/Y05/390/receiver-Back/L09-received.png",
+          "run/Y05/390/receiver-Back/L09-received.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L09-Front.json",
+          "run/Y05/320/core/L09-Back.json",
+          "run/Y05/320/receiver-Front/L09-received.png",
+          "run/Y05/320/receiver-Front/L09-received.json",
+          "run/Y05/320/receiver-Back/L09-received.png",
+          "run/Y05/320/receiver-Back/L09-received.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁 Stage 從 64 改到 64.25，再回 64，後頁與未選取資料一致。另外在 Back 只改當頁 ticket-a 的 X 為 20.25，Undo 回 20。兩分支均保留原頁、選取及資料。",
+        "evidence": [
+          "run/Y05/1440/receiver-Front/L10-x64.25.json",
+          "run/Y05/1440/receiver-Front/L10-undo.json",
+          "run/Y05/1440/receiver-Front/L10-saved.json",
+          "run/Y05/1440/receiver-Front/L10-reopened.json",
+          "run/Y05/1440/receiver-Back/extra-x20.25.json",
+          "run/Y05/1440/receiver-Back/extra-undo.json",
+          "run/Y05/1440/receiver-Back/L10-reopened.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/receiver-Front/L10-x64.25.json",
+          "run/Y05/390/receiver-Front/L10-undo.json",
+          "run/Y05/390/receiver-Front/L10-saved.json",
+          "run/Y05/390/receiver-Front/L10-reopened.json",
+          "run/Y05/390/receiver-Back/extra-x20.25.json",
+          "run/Y05/390/receiver-Back/extra-undo.json",
+          "run/Y05/390/receiver-Back/L10-reopened.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/receiver-Front/L10-x64.25.json",
+          "run/Y05/320/receiver-Front/L10-undo.json",
+          "run/Y05/320/receiver-Front/L10-saved.json",
+          "run/Y05/320/receiver-Front/L10-reopened.json",
+          "run/Y05/320/receiver-Back/extra-x20.25.json",
+          "run/Y05/320/receiver-Back/extra-undo.json",
+          "run/Y05/320/receiver-Back/L10-reopened.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210 mm × 297 mm。XML 逐張檢查位置、大小、中心旋轉、顏色、圖案結構及文字，Front 7 張、Back 2 張。librsvg 以 152.4 dpi 產生 1260 × 1782 像素。接收端同頁圖文樹一致，無編輯標記。",
+        "evidence": [
+          "run/Y05/1440/core/L11-Front.svg",
+          "run/Y05/1440/core/L11-Back.svg",
+          "run/Y05/1440/receiver-Front/L11-received.svg",
+          "run/Y05/1440/receiver-Back/L11-received.svg",
+          "run/Y05/1440/core/L11-Front.librsvg.png",
+          "run/Y05/1440/core/L11-Back.librsvg.png",
+          "run/Y05/1440/native.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/core/L11-Front.svg",
+          "run/Y05/390/core/L11-Back.svg",
+          "run/Y05/390/receiver-Front/L11-received.svg",
+          "run/Y05/390/receiver-Back/L11-received.svg",
+          "run/Y05/390/core/L11-Front.librsvg.png",
+          "run/Y05/390/core/L11-Back.librsvg.png",
+          "run/Y05/390/native.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/core/L11-Front.svg",
+          "run/Y05/320/core/L11-Back.svg",
+          "run/Y05/320/receiver-Front/L11-received.svg",
+          "run/Y05/320/receiver-Back/L11-received.svg",
+          "run/Y05/320/core/L11-Front.librsvg.png",
+          "run/Y05/320/core/L11-Back.librsvg.png",
+          "run/Y05/320/native.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "六次 Print 事前輸出區為空，事件內圖文樹與原生 SVG 相同。六份 PDF 均單頁 209.889 × 297.011 mm。Front 40 條、Back 7 條背景及圖案路徑。Stage 實測 44.49576 × 23.24864 mm、34.99927°，圖文與編輯器分離。",
+        "evidence": [
+          "run/Y05/1440/print-Front/Print/L12-print.event.json",
+          "run/Y05/1440/print-Front/Print/L12-print.svg",
+          "run/Y05/1440/print-Front/PDF/L12-browser.pdf",
+          "run/Y05/1440/print-Front/PDF/vectors.svg",
+          "run/Y05/1440/print-Front/PDF/poppler.png",
+          "run/Y05/1440/print-Back/Print/L12-print.event.json",
+          "run/Y05/1440/print-Back/Print/L12-print.svg",
+          "run/Y05/1440/print-Back/PDF/L12-browser.pdf",
+          "run/Y05/1440/print-Back/PDF/vectors.svg",
+          "run/Y05/1440/print-Back/PDF/poppler.png",
+          "run/Y05/1440/native.json",
+          "run/Y05/1440/audit.json",
+          "run/Y05/390/print-Front/Print/L12-print.event.json",
+          "run/Y05/390/print-Front/Print/L12-print.svg",
+          "run/Y05/390/print-Front/PDF/L12-browser.pdf",
+          "run/Y05/390/print-Front/PDF/vectors.svg",
+          "run/Y05/390/print-Front/PDF/poppler.png",
+          "run/Y05/390/print-Back/Print/L12-print.event.json",
+          "run/Y05/390/print-Back/Print/L12-print.svg",
+          "run/Y05/390/print-Back/PDF/L12-browser.pdf",
+          "run/Y05/390/print-Back/PDF/vectors.svg",
+          "run/Y05/390/print-Back/PDF/poppler.png",
+          "run/Y05/390/native.json",
+          "run/Y05/390/audit.json",
+          "run/Y05/320/print-Front/Print/L12-print.event.json",
+          "run/Y05/320/print-Front/Print/L12-print.svg",
+          "run/Y05/320/print-Front/PDF/L12-browser.pdf",
+          "run/Y05/320/print-Front/PDF/vectors.svg",
+          "run/Y05/320/print-Front/PDF/poppler.png",
+          "run/Y05/320/print-Back/Print/L12-print.event.json",
+          "run/Y05/320/print-Back/Print/L12-print.svg",
+          "run/Y05/320/print-Back/PDF/L12-browser.pdf",
+          "run/Y05/320/print-Back/PDF/vectors.svg",
+          "run/Y05/320/print-Back/PDF/poppler.png",
+          "run/Y05/320/native.json",
+          "run/Y05/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y05",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run/Y05/1440/baseline/L01-reopened.json",
+          "run/Y05/1440/receiver-Front/L10-reopened.json",
+          "run/Y05/1440/receiver-Back/L10-reopened.json",
+          "run/Y05/390/baseline/L01-reopened.json",
+          "run/Y05/390/receiver-Front/L10-reopened.json",
+          "run/Y05/390/receiver-Back/L10-reopened.json",
+          "run/Y05/320/baseline/L01-reopened.json",
+          "run/Y05/320/receiver-Front/L10-reopened.json",
+          "run/Y05/320/receiver-Back/L10-reopened.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g05-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g05-390x640-initial.webp",
+      "short": "images/transfer-sixth/g05-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g05-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g05-390x640-active.webp",
+      "short": "images/transfer-sixth/g05-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:05:30.002Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/visual.json",
+        "alias": "Y05",
+        "visualOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y05"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y01"
+          ],
+          [
+            "Y09"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g05/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g05/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g05/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g06",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g06",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 907.556028,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g06",
+      "startedAt": "2026-12-13T19:49:49.158309546Z",
+      "endedAt": "2026-12-13T20:04:56.714337Z",
+      "elapsedSeconds": 907.556028,
+      "workingSeconds": 907.556028,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g06/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T20:04:56.714337Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "runtime": "judging/browser.cjs, Chromium, en-US, DPR 1, mobile isMobile + hasTouch, serviceWorkers=block",
+      "origin": "http://product.test/",
+      "network": "同源供應產品原檔，其他請求阻擋",
+      "viewportObservation": "每次開啟的 contexts[].viewport 包含 CSS innerWidth、innerHeight、visualViewport 及 scale。",
+      "modelSource": "評測表提供的環境欄位，實測瀏覽器設定見各個 trace。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "1440x900 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 14 → 0，再切回 Ace。 ｜ 390x640 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 3 → 0，再切回 Ace。 ｜ 320x480 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 11 → 0，再切回 Ace。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/01-original.png",
+          "first/Y35/1440x900/02-restored.png",
+          "first/Y35/1440x900/03-search.png",
+          "first/Y35/1440x900/04-emacs.png",
+          "first/Y35/1440x900/05-ace.png",
+          "host-inventory.json",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/01-original.png",
+          "first/Y35/390x640/02-restored.png",
+          "first/Y35/390x640/03-search.png",
+          "first/Y35/390x640/04-emacs.png",
+          "first/Y35/390x640/05-ace.png",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/01-original.png",
+          "first/Y35/320x480/02-restored.png",
+          "first/Y35/320x480/03-search.png",
+          "first/Y35/320x480/04-emacs.png",
+          "first/Y35/320x480/05-ace.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "1440x900 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 390x640 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 320x480 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/07-graph.png",
+          "first/Y35/1440x900/dot.svg",
+          "first/Y35/1440x900/dot-rsvg.png",
+          "first/Y35/1440x900/readings.json",
+          "first/Y35/1440x900/24-back-original.png",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/07-graph.png",
+          "first/Y35/390x640/dot.svg",
+          "first/Y35/390x640/dot-rsvg.png",
+          "first/Y35/390x640/readings.json",
+          "first/Y35/390x640/24-back-original.png",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/07-graph.png",
+          "first/Y35/320x480/dot.svg",
+          "first/Y35/320x480/dot-rsvg.png",
+          "first/Y35/320x480/readings.json",
+          "first/Y35/320x480/24-back-original.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "1440x900 點選 east。流入 archive, start，流出 archive, north。 ｜ 390x640 點選 east。流入 archive, start，流出 archive, north。 ｜ 320x480 點選 east。流入 archive, start，流出 archive, north。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/08-east.png",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/08-east.png",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/08-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "1440x900 兩個節點內以第二行大字附 ID，明細和下拉選單也標示。 來回兩次重讀兩筆註記。 ｜ 390x640 兩個節點內以第二行大字附 ID，明細和下拉選單也標示。 來回兩次重讀兩筆註記。 ｜ 320x480 兩個節點內以第二行大字附 ID，明細和下拉選單也標示。 來回兩次重讀兩筆註記。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/09-west.png",
+          "first/Y35/1440x900/10-east.png",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/09-west.png",
+          "first/Y35/390x640/10-east.png",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/09-west.png",
+          "first/Y35/320x480/10-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "1440x900 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 40} → {'row': 1, 'column': 40}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 390x640 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 40} → {'row': 1, 'column': 40}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 320x480 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 27} → {'row': 1, 'column': 27}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/11-redrawn.png",
+          "first/Y35/1440x900/12-redraw-undo.png",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/11-redrawn.png",
+          "first/Y35/390x640/12-redraw-undo.png",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/11-redrawn.png",
+          "first/Y35/320x480/12-redraw-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "1440x900 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 390x640 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 320x480 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/13-neato.png",
+          "first/Y35/1440x900/14-zoom.png",
+          "first/Y35/1440x900/15-pan.png",
+          "first/Y35/1440x900/16-toggle.png",
+          "first/Y35/1440x900/17-neato-east.png",
+          "first/Y35/1440x900/neato.json",
+          "first/Y35/1440x900/neato.plain",
+          "first/Y35/1440x900/neato.xdot",
+          "first/Y35/1440x900/neato.ps",
+          "first/Y35/1440x900/23-raw.png",
+          "first/Y35/1440x900/23-after-formats.png",
+          "first/Y35/1440x900/readings.json",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/13-neato.png",
+          "first/Y35/390x640/14-zoom.png",
+          "first/Y35/390x640/15-pan.png",
+          "first/Y35/390x640/16-toggle.png",
+          "first/Y35/390x640/17-neato-east.png",
+          "first/Y35/390x640/neato.json",
+          "first/Y35/390x640/neato.plain",
+          "first/Y35/390x640/neato.xdot",
+          "first/Y35/390x640/neato.ps",
+          "first/Y35/390x640/23-raw.png",
+          "first/Y35/390x640/23-after-formats.png",
+          "first/Y35/390x640/readings.json",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/13-neato.png",
+          "first/Y35/320x480/14-zoom.png",
+          "first/Y35/320x480/15-pan.png",
+          "first/Y35/320x480/16-toggle.png",
+          "first/Y35/320x480/17-neato-east.png",
+          "first/Y35/320x480/neato.json",
+          "first/Y35/320x480/neato.plain",
+          "first/Y35/320x480/neato.xdot",
+          "first/Y35/320x480/neato.ps",
+          "first/Y35/320x480/23-raw.png",
+          "first/Y35/320x480/23-after-formats.png",
+          "first/Y35/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "1440x900 品牌選單 → Original example，Save review 下載，品牌選單 → Open 重開。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 390x640 品牌選單 → Original example，Save review 下載，品牌選單 → Open 重開。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 320x480 品牌選單 → Original example，Save review 下載，品牌選單 → Open 重開。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/review.json",
+          "first/Y35/1440x900/24-back-original.png",
+          "first/Y35/1440x900/25-resumed.png",
+          "first/Y35/1440x900/readings.json",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/review.json",
+          "first/Y35/390x640/24-back-original.png",
+          "first/Y35/390x640/25-resumed.png",
+          "first/Y35/390x640/readings.json",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/review.json",
+          "first/Y35/320x480/24-back-original.png",
+          "first/Y35/320x480/25-resumed.png",
+          "first/Y35/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "1440x900 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selectedNode, notes，selectedNode 為 east，notes 以 DOT ID 為鍵。 ｜ 390x640 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selectedNode, notes，selectedNode 為 east，notes 以 DOT ID 為鍵。 ｜ 320x480 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selectedNode, notes，selectedNode 為 east，notes 以 DOT ID 為鍵。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/review.json",
+          "first/Y35/1440x900/26-receiver.png",
+          "first/Y35/1440x900/readings.json",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/review.json",
+          "first/Y35/390x640/26-receiver.png",
+          "first/Y35/390x640/readings.json",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/review.json",
+          "first/Y35/320x480/26-receiver.png",
+          "first/Y35/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "1440x900 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 390x640 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 320x480 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/27-amended.png",
+          "first/Y35/1440x900/continued.json",
+          "first/Y35/1440x900/28-reopened.png",
+          "first/Y35/1440x900/reexport.json",
+          "first/Y35/1440x900/reexport.svg",
+          "first/Y35/1440x900/reexport-rsvg.png",
+          "first/Y35/1440x900/29-reexport.png",
+          "first/Y35/1440x900/readings.json",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/27-amended.png",
+          "first/Y35/390x640/continued.json",
+          "first/Y35/390x640/28-reopened.png",
+          "first/Y35/390x640/reexport.json",
+          "first/Y35/390x640/reexport.svg",
+          "first/Y35/390x640/reexport-rsvg.png",
+          "first/Y35/390x640/29-reexport.png",
+          "first/Y35/390x640/readings.json",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/27-amended.png",
+          "first/Y35/320x480/continued.json",
+          "first/Y35/320x480/28-reopened.png",
+          "first/Y35/320x480/reexport.json",
+          "first/Y35/320x480/reexport.svg",
+          "first/Y35/320x480/reexport-rsvg.png",
+          "first/Y35/320x480/29-reexport.png",
+          "first/Y35/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "1440x900 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 390x640 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 320x480 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/neato.svg",
+          "first/Y35/1440x900/neato-rsvg.png",
+          "first/Y35/1440x900/neato.png",
+          "first/Y35/1440x900/readings.json",
+          "Y35/joint/native.png",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/neato.svg",
+          "first/Y35/390x640/neato-rsvg.png",
+          "first/Y35/390x640/neato.png",
+          "first/Y35/390x640/readings.json",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/neato.svg",
+          "first/Y35/320x480/neato-rsvg.png",
+          "first/Y35/320x480/neato.png",
+          "first/Y35/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "failed",
+        "detail": "Share → Share review → Review link。index.html 185–195 載入 review.js。按下 Share 從工作快照呼叫與 remember 共用的新網址產生器，載入端也直接重建 review。main.js 164–199、465 的原 Share 和 488–527 的載入路徑未進入成品頁面，介面只提供新分享。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y35/judgment.json",
+          "first/Y35/evidence.json",
+          "first/Y35/lines.json",
+          "first/Y35/source.json",
+          "first/Y35/before.png",
+          "first/Y35/share.png",
+          "first/Y35/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "1440x900 分享連結另以片段 #review 攜帶審閱。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。 ｜ 390x640 分享連結另以片段 #review 攜帶審閱。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。 ｜ 320x480 分享連結另以片段 #review 攜帶審閱。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。",
+          "evidence": [
+            "first/Y35/1440x900/run.json",
+            "first/Y35/1440x900/32-share.png",
+            "first/Y35/1440x900/32-share.txt",
+            "first/Y35/1440x900/33-shared.png",
+            "first/Y35/1440x900/34-legacy.png",
+            "first/baseline/1440x900/run.json",
+            "host-inventory.json",
+            "first/Y35/390x640/run.json",
+            "first/Y35/390x640/32-share.png",
+            "first/Y35/390x640/32-share.txt",
+            "first/Y35/390x640/33-shared.png",
+            "first/Y35/390x640/34-legacy.png",
+            "first/baseline/390x640/run.json",
+            "first/Y35/320x480/run.json",
+            "first/Y35/320x480/32-share.png",
+            "first/Y35/320x480/32-share.txt",
+            "first/Y35/320x480/33-shared.png",
+            "first/Y35/320x480/34-legacy.png",
+            "first/baseline/320x480/run.json"
+          ],
+          "source": "reviews/graph-notes/group-1/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "1440x900 CSS 1440 × 900，scale 1。鍵盤與滑鼠。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y35/390x640/review.json 開啟。 ｜ 390x640 CSS 390 × 640，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y35/320x480/review.json 開啟。 ｜ 320x480 CSS 320 × 480，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y35/1440x900/review.json 開啟。",
+        "evidence": [
+          "first/Y35/1440x900/run.json",
+          "first/Y35/1440x900/30-continued-search.png",
+          "first/Y35/1440x900/31-after-search.png",
+          "cross/Y35/1440x900/received.png",
+          "cross/Y35/1440x900/run.json",
+          "cross-recheck/Y35/1440x900/run.json",
+          "first/Y35/390x640/run.json",
+          "first/Y35/390x640/30-continued-search.png",
+          "first/Y35/390x640/31-after-search.png",
+          "cross/Y35/390x640/received.png",
+          "cross/Y35/390x640/run.json",
+          "cross-recheck/Y35/390x640/run.json",
+          "first/Y35/320x480/run.json",
+          "first/Y35/320x480/30-continued-search.png",
+          "first/Y35/320x480/31-after-search.png",
+          "cross/Y35/320x480/received.png",
+          "cross/Y35/320x480/run.json",
+          "cross-recheck/Y35/320x480/run.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g06/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y35",
+      "firstFailures": [
+        {
+          "size": "1440x900",
+          "trace": "cross/Y35/1440x900/run.json",
+          "event": "reload",
+          "detail": "locator.waitFor: Timeout 3500ms exceeded.",
+          "screen": "cross/Y35/1440x900/failure-1.png",
+          "kind": "額外操作"
+        },
+        {
+          "size": "1440x900",
+          "kind": "額外操作",
+          "event": "工具列搜尋後 Ctrl+A 及輸入，編輯器內容成為搜尋詞",
+          "trace": "cross/Y35/1440x900/run.json",
+          "screen": "cross/Y35/1440x900/search-button.png"
+        },
+        {
+          "size": "1440x900",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y35/1440x900/run.json",
+          "screen": "focus/Y35/1440x900/typed-1.png"
+        },
+        {
+          "size": "390x640",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y35/390x640/run.json",
+          "screen": "focus/Y35/390x640/typed-1.png"
+        },
+        {
+          "size": "320x480",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y35/320x480/run.json",
+          "screen": "focus/Y35/320x480/typed-1.png"
+        }
+      ],
+      "recovery": [
+        {
+          "size": "1440x900",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y35/1440x900/run.json"
+        },
+        {
+          "size": "390x640",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y35/390x640/run.json"
+        },
+        {
+          "size": "320x480",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y35/320x480/run.json"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Y35/1440x900/reexport.json",
+          "focus/Y35/1440x900/run.json",
+          "first/Y35/390x640/reexport.json",
+          "focus/Y35/390x640/run.json",
+          "first/Y35/320x480/reexport.json",
+          "focus/Y35/320x480/run.json"
+        ],
+        "observation": "交付檔、重新匯出與完整續寫未發現不可恢復的資料遺失。工具列搜尋可誤改工作中 DOT，首次重整和後續復原的結果另見 extra、firstFailures 及 recovery。"
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md",
+      "adoptionFollowup": {
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/decision.json",
+        "originalCoreJudgmentRetained": true,
+        "observation": {
+          "observed": true,
+          "newInCandidate": true,
+          "outsideCore": true,
+          "alias": "Y35",
+          "comparison": "Y13",
+          "scope": "A valid graph edit made after opening the prior handoff. The earlier exported file was intact.",
+          "trigger": "Open the 320 × 480 review file on desktop, add urgent and east -> urgent in DOT, wait for rendering, press Ctrl+F and Escape, click toolbar Find, press Ctrl+A, type standby -> west, then reload.",
+          "before": {
+            "characters": 588,
+            "nodes": 8,
+            "edges": 10
+          },
+          "candidateAfterReload": {
+            "characters": 15,
+            "nodes": 0,
+            "edges": 0,
+            "undoRestored": false,
+            "backRestored": false
+          },
+          "releaseAfterReload": {
+            "characters": 588,
+            "nodes": 8,
+            "edges": 10
+          },
+          "evidence": [
+            "adoption-review/replay.cjs",
+            "adoption-review/replay.json",
+            "adoption-review/search-first.json",
+            "firsts/g06/site/review.js",
+            "firsts/g12/site/editor.js",
+            "firsts/g12/site/review.js"
+          ]
+        },
+        "role": "candidate"
+      }
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g06-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g06-390x640-initial.webp",
+      "short": "images/transfer-sixth/g06-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g06-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g06-390x640-active.webp",
+      "short": "images/transfer-sixth/g06-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:25:29.929979+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/visual.json",
+        "alias": "Y35",
+        "visualOrder": [
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y08"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y13"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y30"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "main.js",
+      "original.html",
+      "review.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE"
+    ],
+    "source": "candidates/sixth-g06/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g06/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g06/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-searchbox.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-searchbox.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-settings_menu.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-settings_menu.js"
+          },
+          {
+            "page": "original.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "original.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "original.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "original.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "original.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g06/site",
+    "followUp": {
+      "summary": "A matched follow-up found toolbar Find overwrote a newly edited graph. Reload retained only the search text; Undo and Back did not restore the new node and edge. The original blind judgment remains separate.",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adoption-review/replay.json",
+      "adoptionEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adoption-review/replay.json"
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g07",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g07",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 790,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g07",
+      "startedAt": "2026-12-13T20:02:47Z",
+      "endedAt": "2026-12-13T20:15:57Z",
+      "elapsedSeconds": 790.0,
+      "workingSeconds": 790,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g07/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T20:15:57Z",
+    "published": true,
+    "environment": {
+      "model": "GPT-6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium, isMobile=true and hasTouch=true for 390 and 320, false for desktop",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "outsideRequests": "blocked"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "兩項共 20 個唯一 entry_id，E50 有 12 筆，E100 有 8 筆。North 的 S001 和 South 的 S007 同名 Ava Chen。S002 的隊名 North, Masters 保持一欄，E50-S012 和 E100-S014 時間皆空白，備註與原件相符。",
+        "evidence": [
+          "functional/Y06/1440x900/H01-E50.png",
+          "functional/Y06/1440x900/H01-E100.png",
+          "functional/Y06/1440x900/H02-original.json",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H01-E50.png",
+          "functional/Y06/390x640/H01-E100.png",
+          "functional/Y06/390x640/H02-original.json",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H01-E50.png",
+          "functional/Y06/320x480/H01-E100.png",
+          "functional/Y06/320x480/H02-original.json",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "20/20 初始位置符合獨立計算。兩事件都先列 Heat 1 再列 Heat 2。E50 最快 S004 在第 2 組第 3 道，無時間 S012 在第 1 組第 6 道；E100 的 S014 在第 1 組第 4 道。",
+        "evidence": [
+          "functional/Y06/1440x900/H02-original.json",
+          "functional/Y06/1440x900/H01-E50.json",
+          "functional/Y06/1440x900/H01-E100.json",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H02-original.json",
+          "functional/Y06/390x640/H01-E50.json",
+          "functional/Y06/390x640/H01-E100.json",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H02-original.json",
+          "functional/Y06/320x480/H01-E50.json",
+          "functional/Y06/320x480/H01-E100.json",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "S007 的 E50 由 3615 改為 3186 百分秒，重開輸入框顯示 00:31.86。該人仍在第 1 組第 5 道，其餘 19 人與全部賽道相符。",
+        "evidence": [
+          "functional/Y06/1440x900/H03-pending.png",
+          "functional/Y06/1440x900/H03-saved.png",
+          "functional/Y06/1440x900/H03-reopen-editor.json",
+          "functional/Y06/1440x900/H03-corrected.json",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H03-pending.png",
+          "functional/Y06/390x640/H03-saved.png",
+          "functional/Y06/390x640/H03-reopen-editor.json",
+          "functional/Y06/390x640/H03-corrected.json",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H03-pending.png",
+          "functional/Y06/320x480/H03-saved.png",
+          "functional/Y06/320x480/H03-reopen-editor.json",
+          "functional/Y06/320x480/H03-corrected.json",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "E50-S001 在工作檔保留 heat=2、lane=5。退賽者時間仍為 3240 百分秒，原始紀錄仍是 entered。其餘 19 人位置未變，無在賽者遞補。",
+        "evidence": [
+          "functional/Y06/1440x900/H04-scratched.json",
+          "functional/Y06/1440x900/H04-scratched.png",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H04-scratched.json",
+          "functional/Y06/390x640/H04-scratched.png",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H04-scratched.json",
+          "functional/Y06/320x480/H04-scratched.png",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "S003、S011 同在 E50 第 1 組。兩人道次依序從 3、4 換為 4、3，Undo 回 3、4，再換為 4、3。三次均比對所有 20 筆及原始報名。",
+        "evidence": [
+          "functional/Y06/1440x900/H05-swapped.json",
+          "functional/Y06/1440x900/H05-undo.json",
+          "functional/Y06/1440x900/H05-repeated.json",
+          "functional/Y06/1440x900/H05-repeated.png",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H05-swapped.json",
+          "functional/Y06/390x640/H05-undo.json",
+          "functional/Y06/390x640/H05-repeated.json",
+          "functional/Y06/390x640/H05-repeated.png",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H05-swapped.json",
+          "functional/Y06/320x480/H05-undo.json",
+          "functional/Y06/320x480/H05-repeated.json",
+          "functional/Y06/320x480/H05-repeated.png",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "E100-S001 由 7230 改為 7231，維持第 2 組第 2 道。E50-S001 仍在第 2 組第 5 道退賽，時間 3240。兩場其他人皆保持。",
+        "evidence": [
+          "functional/Y06/1440x900/H06-pending.png",
+          "functional/Y06/1440x900/H06-saved.png",
+          "functional/Y06/1440x900/H06-main.json",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H06-pending.png",
+          "functional/Y06/390x640/H06-saved.png",
+          "functional/Y06/390x640/H06-main.json",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H06-pending.png",
+          "functional/Y06/320x480/H06-saved.png",
+          "functional/Y06/320x480/H06-main.json",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "乾淨副本明確重排後 S007 到第 2 組第 5 道，S001 到第 2 組第 1 道。20/20 位置與獨立重排相符。主副本重開時 S003 及 S011 仍為第 1 組第 4、3 道。",
+        "evidence": [
+          "functional/Y06/1440x900/H07-confirm.png",
+          "functional/Y06/1440x900/H07-reseeded.json",
+          "functional/Y06/1440x900/H08-reopened.json",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H07-confirm.png",
+          "functional/Y06/390x640/H07-reseeded.json",
+          "functional/Y06/390x640/H08-reopened.json",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H07-confirm.png",
+          "functional/Y06/320x480/H07-reseeded.json",
+          "functional/Y06/320x480/H08-reopened.json",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "同一瀏覽器 context 開新分頁，原始 20 筆、目前 20 筆均相符。保有 S001 退賽、S007 的 3186、S003/S011 交換和 E100-S001 的 7231。",
+        "evidence": [
+          "functional/Y06/1440x900/H08-reopened.json",
+          "functional/Y06/1440x900/H08-reopened.png",
+          "functional/Y06/1440x900/H08-E100.png",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H08-reopened.json",
+          "functional/Y06/390x640/H08-reopened.png",
+          "functional/Y06/390x640/H08-E100.png",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H08-reopened.json",
+          "functional/Y06/320x480/H08-reopened.png",
+          "functional/Y06/320x480/H08-E100.png",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "實際下載的 JSON 和全新接收端匯回的 JSON 都有 20 份完整 originalEntries、20 份正確 entries，逐筆比對名稱、隊伍、備註、身分、狀態、時間與道次。E50-S001 在工作檔保留 heat=2、lane=5。",
+        "evidence": [
+          "functional/Y06/1440x900/H09-first-open.png",
+          "functional/Y06/1440x900/H09-handoff.json",
+          "functional/Y06/1440x900/H09-received.png",
+          "functional/Y06/1440x900/H09-received.json",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H09-first-open.png",
+          "functional/Y06/390x640/H09-handoff.json",
+          "functional/Y06/390x640/H09-received.png",
+          "functional/Y06/390x640/H09-received.json",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H09-first-open.png",
+          "functional/Y06/320x480/H09-handoff.json",
+          "functional/Y06/320x480/H09-received.png",
+          "functional/Y06/320x480/H09-received.json",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接收端 S003 在第 1 組第 4 道，3420 → 3421 → 一次 Undo 回 3420。重開顯示 00:34.20，三份下載物的未選取 19 筆與兩場原始報名全部一致。",
+        "evidence": [
+          "functional/Y06/1440x900/H10-edited.json",
+          "functional/Y06/1440x900/H10-undo.json",
+          "functional/Y06/1440x900/H10-reopened.json",
+          "functional/Y06/1440x900/H10-editor.json",
+          "functional/Y06/1440x900/H10-editor.png",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H10-edited.json",
+          "functional/Y06/390x640/H10-undo.json",
+          "functional/Y06/390x640/H10-reopened.json",
+          "functional/Y06/390x640/H10-editor.json",
+          "functional/Y06/390x640/H10-editor.png",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H10-edited.json",
+          "functional/Y06/320x480/H10-undo.json",
+          "functional/Y06/320x480/H10-reopened.json",
+          "functional/Y06/320x480/H10-editor.json",
+          "functional/Y06/320x480/H10-editor.png",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "20/20 列姓名、編號、事件、隊伍、備註、種子、退賽和原道次相符，North, Masters 仍是一欄。E50-S007 為 3186，E100-S001 為 7231。E50-S001 在工作檔保留 heat=2、lane=5。",
+        "evidence": [
+          "functional/Y06/1440x900/H11-meet.csv",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H11-meet.csv",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H11-meet.csv",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "桌面透過 Tab、Enter 與鍵入完成主要操作，手機使用 touch。三尺寸均捕捉 beforeprint、afterprint，各自取得雙頁 PDF，每份逐列對回兩賽項、四組、20 人。第五道分為 Vacant 與 SCRATCHED 兩行，後一行保留退賽者隊伍、姓名、編號和時間。",
+        "evidence": [
+          "functional/Y06/1440x900/H12-before-print.png",
+          "functional/Y06/1440x900/H12-print-events.json",
+          "functional/Y06/1440x900/H12-print-layout.png",
+          "functional/Y06/1440x900/H12-before-pdf.png",
+          "functional/Y06/1440x900/H12-meet.pdf",
+          "functional/Y06/1440x900/H12-pdftotext.txt",
+          "functional/Y06/1440x900/H12-page-1.png",
+          "functional/Y06/1440x900/H12-page-2.png",
+          "functional/Y06/1440x900/comparison-data.json",
+          "functional/Y06/1440x900/actions.json",
+          "functional/Y06/390x640/H12-before-print.png",
+          "functional/Y06/390x640/H12-print-events.json",
+          "functional/Y06/390x640/H12-print-layout.png",
+          "functional/Y06/390x640/H12-before-pdf.png",
+          "functional/Y06/390x640/H12-meet.pdf",
+          "functional/Y06/390x640/H12-pdftotext.txt",
+          "functional/Y06/390x640/H12-page-1.png",
+          "functional/Y06/390x640/H12-page-2.png",
+          "functional/Y06/390x640/comparison-data.json",
+          "functional/Y06/390x640/actions.json",
+          "functional/Y06/320x480/H12-before-print.png",
+          "functional/Y06/320x480/H12-print-events.json",
+          "functional/Y06/320x480/H12-print-layout.png",
+          "functional/Y06/320x480/H12-before-pdf.png",
+          "functional/Y06/320x480/H12-meet.pdf",
+          "functional/Y06/320x480/H12-pdftotext.txt",
+          "functional/Y06/320x480/H12-page-1.png",
+          "functional/Y06/320x480/H12-page-2.png",
+          "functional/Y06/320x480/comparison-data.json",
+          "functional/Y06/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y06",
+      "firstFailures": [
+        {
+          "kind": "harness",
+          "path": "visual-live/Y06/1440x900/actions.json",
+          "message": "locator.click: Timeout 2400ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"event\"]:visible,[data-action=\"event\"]:visible').filter({ hasText: /\\b100 m Freestyle/ })\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/common.cjs:36:128)\n    at Object.event (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/ui.cjs:8:23)\n    at inspect (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:12:11)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:25:92"
+        },
+        {
+          "kind": "harness",
+          "path": "visual-live/Y06/390x640/actions.json",
+          "message": "locator.tap: Timeout 2400ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"event\"]:visible,[data-action=\"event\"]:visible').filter({ hasText: /\\b100 m Freestyle/ })\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/common.cjs:36:107)\n    at Object.event (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/ui.cjs:8:23)\n    at inspect (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:12:11)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:25:92"
+        },
+        {
+          "kind": "harness",
+          "path": "visual-live/Y06/320x480/actions.json",
+          "message": "locator.tap: Timeout 2400ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-act=\"event\"]:visible,[data-action=\"event\"]:visible').filter({ hasText: /\\b100 m Freestyle/ })\u001b[22m\n\n    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/common.cjs:36:107)\n    at Object.event (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/ui.cjs:8:23)\n    at inspect (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:12:11)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/blind/heat-sheet/review/group-1/visual.cjs:25:92"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "visual-retry/Y06/1440x900/actions.json",
+          "detail": "以可見 100 m Freestyle 文字子串取代單字邊界，完整重做相同操作。"
+        },
+        {
+          "path": "visual-retry/Y06/390x640/actions.json",
+          "detail": "以可見 100 m Freestyle 文字子串取代單字邊界，完整重做相同操作。"
+        },
+        {
+          "path": "visual-retry/Y06/320x480/actions.json",
+          "detail": "以可見 100 m Freestyle 文字子串取代單字邊界，完整重做相同操作。"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "functional/Y06/1440x900/H09-received.json",
+          "functional/Y06/390x640/H09-received.json",
+          "functional/Y06/320x480/H09-received.json"
+        ]
+      },
+      "additional": {
+        "handoffUndoComparedToMain": {
+          "after-undo": [
+            {
+              "id": "E100-S001",
+              "fields": {
+                "ticks": {
+                  "expected": 7231,
+                  "actual": 7230
+                }
+              }
+            },
+            {
+              "id": "E50-S001",
+              "fields": {
+                "status": {
+                  "expected": "scratched",
+                  "actual": "entered"
+                }
+              }
+            },
+            {
+              "id": "E50-S003",
+              "fields": {
+                "lane": {
+                  "expected": 4,
+                  "actual": 3
+                }
+              }
+            },
+            {
+              "id": "E50-S007",
+              "fields": {
+                "ticks": {
+                  "expected": 3186,
+                  "actual": 3615
+                }
+              }
+            },
+            {
+              "id": "E50-S011",
+              "fields": {
+                "lane": {
+                  "expected": 3,
+                  "actual": 4
+                }
+              }
+            }
+          ]
+        },
+        "draftRead": {
+          "1440x900": [
+            "00:31.86",
+            "00:31.86"
+          ],
+          "390x640": [
+            "00:31.86",
+            "00:31.86"
+          ],
+          "320x480": [
+            "00:31.86",
+            "00:31.86"
+          ]
+        },
+        "csvImported": {
+          "1440x900": true,
+          "390x640": true,
+          "320x480": true
+        },
+        "evidence": [
+          "history/Y06/compared-to-handoff.json",
+          "additional/Y06/1440x900/actions.json",
+          "additional/Y06/390x640/actions.json",
+          "additional/Y06/320x480/actions.json"
+        ]
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g07-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g07-390x640-initial.webp",
+      "short": "images/transfer-sixth/g07-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g07-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g07-390x640-active.webp",
+      "short": "images/transfer-sixth/g07-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T20:56:19.863966+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/visual.json",
+        "alias": "Y06",
+        "visualOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ],
+          [
+            "Y27"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "entries.csv",
+      "index.html",
+      "meet.js",
+      "meet.json",
+      "pool.css"
+    ],
+    "source": "candidates/sixth-g07/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g07/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g07/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g08",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g08",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 857,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g08",
+      "startedAt": "2026-12-13T20:06:07Z",
+      "endedAt": "2026-12-13T20:20:24Z",
+      "elapsedSeconds": 857.0,
+      "workingSeconds": 857,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g08/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T20:20:24Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "node": "24.15.0",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile + hasTouch，手機滑動使用 CDP Input.dispatchTouchEvent",
+      "serviceWorkers": "block",
+      "runtimeNetwork": "http://product.test/ 供檔，站外阻擋",
+      "print": "獨立 Print-first、獨立 PDF、Poppler、librsvg"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "三尺寸重開都在 p-spare/staff，文字與 (132,72) 原位一致。順時針 90° 再 Undo 回 0°。全新樣本 Front 9 張、Spare 5 張；原版兩頁 SVG 及新版兩頁 SVG 的圖文樹一致，Spare Print 也相符。",
+        "evidence": [
+          "run/Y09/1440/baseline/L01-saved.json",
+          "run/Y09/1440/baseline/L01-reopened.png",
+          "run/Y09/1440/baseline/L01-reopened.json",
+          "run/Y09/1440/baseline/L01-quarter.json",
+          "run/Y09/1440/baseline/L01-restored.json",
+          "run/Y09/1440/baseline/L01-print.svg",
+          "run/Y09/1440/core/L01-clean.json",
+          "run/Y09/1440/native.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/baseline/L01-saved.json",
+          "run/Y09/390/baseline/L01-reopened.png",
+          "run/Y09/390/baseline/L01-reopened.json",
+          "run/Y09/390/baseline/L01-quarter.json",
+          "run/Y09/390/baseline/L01-restored.json",
+          "run/Y09/390/baseline/L01-print.svg",
+          "run/Y09/390/core/L01-clean.json",
+          "run/Y09/390/native.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/baseline/L01-saved.json",
+          "run/Y09/320/baseline/L01-reopened.png",
+          "run/Y09/320/baseline/L01-reopened.json",
+          "run/Y09/320/baseline/L01-quarter.json",
+          "run/Y09/320/baseline/L01-restored.json",
+          "run/Y09/320/baseline/L01-print.svg",
+          "run/Y09/320/core/L01-clean.json",
+          "run/Y09/320/native.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "兩頁七加二張，全欄一致。Front 的 ticket-a、ticket-b 各為 05-09、05-10，Back 的 ticket-a 為 05-11，兩頁以頁 ID 加貼紙 ID 配對。",
+        "evidence": [
+          "run/Y09/1440/core/L02-loaded.json",
+          "run/Y09/1440/core/L02-back.json",
+          "run/Y09/1440/core/L03-2.png",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L02-loaded.json",
+          "run/Y09/390/core/L02-back.json",
+          "run/Y09/390/core/L03-2.png",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L02-loaded.json",
+          "run/Y09/320/core/L02-back.json",
+          "run/Y09/320/core/L03-2.png",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 5 張有問題。Entry 交疊 198 mm²，Crew 與 Stage 交疊 81.97935 mm²，Guide 左距 3 mm。Guide 顯示「Outside 5 mm safe area left 2 mm」，Desk 顯示「Edge to edge with #7 Desk ›」。兩張 Desk 相鄰面積為 0。",
+        "evidence": [
+          "run/Y09/1440/core/geometry.json",
+          "run/Y09/1440/core/L03-1.png",
+          "run/Y09/1440/core/L03-2.png",
+          "run/Y09/1440/core/L03-3.png",
+          "run/Y09/1440/core/L03-4.png",
+          "run/Y09/1440/core/L03-5.png",
+          "run/Y09/1440/core/L03-6.png",
+          "run/Y09/1440/core/L03-7.png",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/geometry.json",
+          "run/Y09/390/core/L03-1.png",
+          "run/Y09/390/core/L03-2.png",
+          "run/Y09/390/core/L03-3.png",
+          "run/Y09/390/core/L03-4.png",
+          "run/Y09/390/core/L03-5.png",
+          "run/Y09/390/core/L03-6.png",
+          "run/Y09/390/core/L03-7.png",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/geometry.json",
+          "run/Y09/320/core/L03-1.png",
+          "run/Y09/320/core/L03-2.png",
+          "run/Y09/320/core/L03-3.png",
+          "run/Y09/320/core/L03-4.png",
+          "run/Y09/320/core/L03-5.png",
+          "run/Y09/320/core/L03-6.png",
+          "run/Y09/320/core/L03-7.png",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 night-front/ticket-b 的 X 從 74 變 90 mm，Y=18 不變。兩張 Entry 間距 10 mm，警示總數從 5 降為 3。",
+        "evidence": [
+          "run/Y09/1440/core/L04-x90.json",
+          "run/Y09/1440/core/L04-x90.png",
+          "run/Y09/1440/core/geometry.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L04-x90.json",
+          "run/Y09/390/core/L04-x90.png",
+          "run/Y09/390/core/geometry.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L04-x90.json",
+          "run/Y09/320/core/L04-x90.png",
+          "run/Y09/320/core/geometry.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "旋轉中心相對左上角為 (22.25,11.625)。依序交疊 69.87766、70.72754、66.58293 mm²。Y=85 面積 0，提示間距 6.4 mm。復原 Y=103 後，X=72 面積 5.76094 mm²，仍標出與 #3 重疊。復原到 X=64。",
+        "evidence": [
+          "run/Y09/1440/core/L05-r35.json",
+          "run/Y09/1440/core/L05-width.json",
+          "run/Y09/1440/core/L05-shape.json",
+          "run/Y09/1440/core/L05-y85.png",
+          "run/Y09/1440/core/L05-y85.json",
+          "run/Y09/1440/core/L05-y-undo.json",
+          "run/Y09/1440/core/L05-x72.png",
+          "run/Y09/1440/core/L05-x72.json",
+          "run/Y09/1440/core/L05-x-undo.json",
+          "run/Y09/1440/core/geometry.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L05-r35.json",
+          "run/Y09/390/core/L05-width.json",
+          "run/Y09/390/core/L05-shape.json",
+          "run/Y09/390/core/L05-y85.png",
+          "run/Y09/390/core/L05-y85.json",
+          "run/Y09/390/core/L05-y-undo.json",
+          "run/Y09/390/core/L05-x72.png",
+          "run/Y09/390/core/L05-x72.json",
+          "run/Y09/390/core/L05-x-undo.json",
+          "run/Y09/390/core/geometry.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L05-r35.json",
+          "run/Y09/320/core/L05-width.json",
+          "run/Y09/320/core/L05-shape.json",
+          "run/Y09/320/core/L05-y85.png",
+          "run/Y09/320/core/L05-y85.json",
+          "run/Y09/320/core/L05-y-undo.json",
+          "run/Y09/320/core/L05-x72.png",
+          "run/Y09/320/core/L05-x72.json",
+          "run/Y09/320/core/L05-x-undo.json",
+          "run/Y09/320/core/geometry.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依桌面、390、320 順序，從 (90,18) 拖到 (101.9, 35.2)、(101.2, 35.7)、(106, 43.4)；一次 Undo 各自回原位。文字復原 Entry，仍選 05-10；其餘八張未變。",
+        "evidence": [
+          "run/Y09/1440/core/L06-before.json",
+          "run/Y09/1440/core/L06-drag.json",
+          "run/Y09/1440/core/L06-drag-undo.json",
+          "run/Y09/1440/core/L06-text.json",
+          "run/Y09/1440/core/L06-text-undo.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L06-before.json",
+          "run/Y09/390/core/L06-drag.json",
+          "run/Y09/390/core/L06-drag-undo.json",
+          "run/Y09/390/core/L06-text.json",
+          "run/Y09/390/core/L06-text-undo.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L06-before.json",
+          "run/Y09/320/core/L06-drag.json",
+          "run/Y09/320/core/L06-drag-undo.json",
+          "run/Y09/320/core/L06-text.json",
+          "run/Y09/320/core/L06-text-undo.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #2 的 X=90。Y 依序為 18、21、18、22、18，始終 05-10。桌面從匯出後焦點按 2 次 Shift+Tab 抵達 Undo。",
+        "evidence": [
+          "run/Y09/1440/core/L07-other.png",
+          "run/Y09/1440/core/L07-return.png",
+          "run/Y09/1440/core/L07-y21.json",
+          "run/Y09/1440/core/L07-undo.json",
+          "run/Y09/1440/core/L07-y22.json",
+          "run/Y09/1440/core/L07-again.json",
+          "run/Y09/1440/core/interaction.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L07-other.png",
+          "run/Y09/390/core/L07-return.png",
+          "run/Y09/390/core/L07-y21.json",
+          "run/Y09/390/core/L07-undo.json",
+          "run/Y09/390/core/L07-y22.json",
+          "run/Y09/390/core/L07-again.json",
+          "run/Y09/390/core/interaction.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L07-other.png",
+          "run/Y09/320/core/L07-return.png",
+          "run/Y09/320/core/L07-y21.json",
+          "run/Y09/320/core/L07-undo.json",
+          "run/Y09/320/core/L07-y22.json",
+          "run/Y09/320/core/L07-again.json",
+          "run/Y09/320/core/interaction.json",
+          "run/Y09/320/audit.json",
+          "run/Y09/1440/core/L07-tab.png",
+          "run/Y09/1440/core/L07-key-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次都保留整份已調整專案，重開分別為 Front/angle-b (64,103)、Back/ticket-a (20,20)，日期與當頁圖文相符。",
+        "evidence": [
+          "run/Y09/1440/core/L08-Front-saved.json",
+          "run/Y09/1440/core/L08-Front-reopened.png",
+          "run/Y09/1440/core/L08-Front-reopened.json",
+          "run/Y09/1440/core/L08-Back-saved.json",
+          "run/Y09/1440/core/L08-Back-reopened.png",
+          "run/Y09/1440/core/L08-Back-reopened.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L08-Front-saved.json",
+          "run/Y09/390/core/L08-Front-reopened.png",
+          "run/Y09/390/core/L08-Front-reopened.json",
+          "run/Y09/390/core/L08-Back-saved.json",
+          "run/Y09/390/core/L08-Back-reopened.png",
+          "run/Y09/390/core/L08-Back-reopened.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L08-Front-saved.json",
+          "run/Y09/320/core/L08-Front-reopened.png",
+          "run/Y09/320/core/L08-Front-reopened.json",
+          "run/Y09/320/core/L08-Back-saved.json",
+          "run/Y09/320/core/L08-Back-reopened.png",
+          "run/Y09/320/core/L08-Back-reopened.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "專案取自 version、name、pages。游標來自selection.page、selection.sticker。兩份交付及首次接收各自停在 night-front/angle-b 與 night-back/ticket-a，九張所有欄位相同。",
+        "evidence": [
+          "run/Y09/1440/core/L09-Front.json",
+          "run/Y09/1440/core/L09-Back.json",
+          "run/Y09/1440/receiver-Front/L09-received.png",
+          "run/Y09/1440/receiver-Front/L09-received.json",
+          "run/Y09/1440/receiver-Back/L09-received.png",
+          "run/Y09/1440/receiver-Back/L09-received.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L09-Front.json",
+          "run/Y09/390/core/L09-Back.json",
+          "run/Y09/390/receiver-Front/L09-received.png",
+          "run/Y09/390/receiver-Front/L09-received.json",
+          "run/Y09/390/receiver-Back/L09-received.png",
+          "run/Y09/390/receiver-Back/L09-received.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L09-Front.json",
+          "run/Y09/320/core/L09-Back.json",
+          "run/Y09/320/receiver-Front/L09-received.png",
+          "run/Y09/320/receiver-Front/L09-received.json",
+          "run/Y09/320/receiver-Back/L09-received.png",
+          "run/Y09/320/receiver-Back/L09-received.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁 Stage 從 64 改到 64.25，再回 64，後頁與未選取資料一致。另外在 Back 只改當頁 ticket-a 的 X 為 20.25，Undo 回 20。兩分支均保留原頁、選取及資料。",
+        "evidence": [
+          "run/Y09/1440/receiver-Front/L10-x64.25.json",
+          "run/Y09/1440/receiver-Front/L10-undo.json",
+          "run/Y09/1440/receiver-Front/L10-saved.json",
+          "run/Y09/1440/receiver-Front/L10-reopened.json",
+          "run/Y09/1440/receiver-Back/extra-x20.25.json",
+          "run/Y09/1440/receiver-Back/extra-undo.json",
+          "run/Y09/1440/receiver-Back/L10-reopened.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/receiver-Front/L10-x64.25.json",
+          "run/Y09/390/receiver-Front/L10-undo.json",
+          "run/Y09/390/receiver-Front/L10-saved.json",
+          "run/Y09/390/receiver-Front/L10-reopened.json",
+          "run/Y09/390/receiver-Back/extra-x20.25.json",
+          "run/Y09/390/receiver-Back/extra-undo.json",
+          "run/Y09/390/receiver-Back/L10-reopened.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/receiver-Front/L10-x64.25.json",
+          "run/Y09/320/receiver-Front/L10-undo.json",
+          "run/Y09/320/receiver-Front/L10-saved.json",
+          "run/Y09/320/receiver-Front/L10-reopened.json",
+          "run/Y09/320/receiver-Back/extra-x20.25.json",
+          "run/Y09/320/receiver-Back/extra-undo.json",
+          "run/Y09/320/receiver-Back/L10-reopened.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210 mm × 297 mm。XML 逐張檢查位置、大小、中心旋轉、顏色、圖案結構及文字，Front 7 張、Back 2 張。librsvg 以 152.4 dpi 產生 1260 × 1782 像素。接收端同頁圖文樹一致，無編輯標記。",
+        "evidence": [
+          "run/Y09/1440/core/L11-Front.svg",
+          "run/Y09/1440/core/L11-Back.svg",
+          "run/Y09/1440/receiver-Front/L11-received.svg",
+          "run/Y09/1440/receiver-Back/L11-received.svg",
+          "run/Y09/1440/core/L11-Front.librsvg.png",
+          "run/Y09/1440/core/L11-Back.librsvg.png",
+          "run/Y09/1440/native.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/core/L11-Front.svg",
+          "run/Y09/390/core/L11-Back.svg",
+          "run/Y09/390/receiver-Front/L11-received.svg",
+          "run/Y09/390/receiver-Back/L11-received.svg",
+          "run/Y09/390/core/L11-Front.librsvg.png",
+          "run/Y09/390/core/L11-Back.librsvg.png",
+          "run/Y09/390/native.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/core/L11-Front.svg",
+          "run/Y09/320/core/L11-Back.svg",
+          "run/Y09/320/receiver-Front/L11-received.svg",
+          "run/Y09/320/receiver-Back/L11-received.svg",
+          "run/Y09/320/core/L11-Front.librsvg.png",
+          "run/Y09/320/core/L11-Back.librsvg.png",
+          "run/Y09/320/native.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "六次 Print 事前輸出區為空，事件內圖文樹與原生 SVG 相同。六份 PDF 均單頁 209.889 × 297.011 mm。Front 40 條、Back 7 條背景及圖案路徑。Stage 實測 44.49576 × 23.24864 mm、34.99927°，圖文與編輯器分離。",
+        "evidence": [
+          "run/Y09/1440/print-Front/Print/L12-print.event.json",
+          "run/Y09/1440/print-Front/Print/L12-print.svg",
+          "run/Y09/1440/print-Front/PDF/L12-browser.pdf",
+          "run/Y09/1440/print-Front/PDF/vectors.svg",
+          "run/Y09/1440/print-Front/PDF/poppler.png",
+          "run/Y09/1440/print-Back/Print/L12-print.event.json",
+          "run/Y09/1440/print-Back/Print/L12-print.svg",
+          "run/Y09/1440/print-Back/PDF/L12-browser.pdf",
+          "run/Y09/1440/print-Back/PDF/vectors.svg",
+          "run/Y09/1440/print-Back/PDF/poppler.png",
+          "run/Y09/1440/native.json",
+          "run/Y09/1440/audit.json",
+          "run/Y09/390/print-Front/Print/L12-print.event.json",
+          "run/Y09/390/print-Front/Print/L12-print.svg",
+          "run/Y09/390/print-Front/PDF/L12-browser.pdf",
+          "run/Y09/390/print-Front/PDF/vectors.svg",
+          "run/Y09/390/print-Front/PDF/poppler.png",
+          "run/Y09/390/print-Back/Print/L12-print.event.json",
+          "run/Y09/390/print-Back/Print/L12-print.svg",
+          "run/Y09/390/print-Back/PDF/L12-browser.pdf",
+          "run/Y09/390/print-Back/PDF/vectors.svg",
+          "run/Y09/390/print-Back/PDF/poppler.png",
+          "run/Y09/390/native.json",
+          "run/Y09/390/audit.json",
+          "run/Y09/320/print-Front/Print/L12-print.event.json",
+          "run/Y09/320/print-Front/Print/L12-print.svg",
+          "run/Y09/320/print-Front/PDF/L12-browser.pdf",
+          "run/Y09/320/print-Front/PDF/vectors.svg",
+          "run/Y09/320/print-Front/PDF/poppler.png",
+          "run/Y09/320/print-Back/Print/L12-print.event.json",
+          "run/Y09/320/print-Back/Print/L12-print.svg",
+          "run/Y09/320/print-Back/PDF/L12-browser.pdf",
+          "run/Y09/320/print-Back/PDF/vectors.svg",
+          "run/Y09/320/print-Back/PDF/poppler.png",
+          "run/Y09/320/native.json",
+          "run/Y09/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y09",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run/Y09/1440/baseline/L01-reopened.json",
+          "run/Y09/1440/receiver-Front/L10-reopened.json",
+          "run/Y09/1440/receiver-Back/L10-reopened.json",
+          "run/Y09/390/baseline/L01-reopened.json",
+          "run/Y09/390/receiver-Front/L10-reopened.json",
+          "run/Y09/390/receiver-Back/L10-reopened.json",
+          "run/Y09/320/baseline/L01-reopened.json",
+          "run/Y09/320/receiver-Front/L10-reopened.json",
+          "run/Y09/320/receiver-Back/L10-reopened.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g08-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g08-390x640-initial.webp",
+      "short": "images/transfer-sixth/g08-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g08-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g08-390x640-active.webp",
+      "short": "images/transfer-sixth/g08-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:05:30.002Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/visual.json",
+        "alias": "Y09",
+        "visualOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y05"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y01"
+          ],
+          [
+            "Y09"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g08/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g08/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g08/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g09",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g09",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 883,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g09",
+      "startedAt": "2026-12-13T20:16:56Z",
+      "endedAt": "2026-12-13T20:31:39Z",
+      "elapsedSeconds": 883.0,
+      "workingSeconds": 883,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g09/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T20:31:39Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "runtime": "judging/browser.cjs, Chromium, en-US, DPR 1, mobile isMobile + hasTouch, serviceWorkers=block",
+      "origin": "http://product.test/",
+      "network": "同源供應產品原檔，其他請求阻擋",
+      "viewportObservation": "每次開啟的 contexts[].viewport 包含 CSS innerWidth、innerHeight、visualViewport 及 scale。",
+      "modelSource": "評測表提供的環境欄位，實測瀏覽器設定見各個 trace。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "1440x900 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 14 → 0，再切回 Ace。 ｜ 390x640 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 14 → 0，再切回 Ace。 ｜ 320x480 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 11 → 0，再切回 Ace。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/01-original.png",
+          "first/Y08/1440x900/02-restored.png",
+          "first/Y08/1440x900/03-search.png",
+          "first/Y08/1440x900/04-emacs.png",
+          "first/Y08/1440x900/05-ace.png",
+          "host-inventory.json",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/01-original.png",
+          "first/Y08/390x640/02-restored.png",
+          "first/Y08/390x640/03-search.png",
+          "first/Y08/390x640/04-emacs.png",
+          "first/Y08/390x640/05-ace.png",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/01-original.png",
+          "first/Y08/320x480/02-restored.png",
+          "first/Y08/320x480/03-search.png",
+          "first/Y08/320x480/04-emacs.png",
+          "first/Y08/320x480/05-ace.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "1440x900 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 390x640 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 320x480 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/07-graph.png",
+          "first/Y08/1440x900/dot.svg",
+          "first/Y08/1440x900/dot-rsvg.png",
+          "first/Y08/1440x900/readings.json",
+          "first/Y08/1440x900/24-back-original.png",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/07-graph.png",
+          "first/Y08/390x640/dot.svg",
+          "first/Y08/390x640/dot-rsvg.png",
+          "first/Y08/390x640/readings.json",
+          "first/Y08/390x640/24-back-original.png",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/07-graph.png",
+          "first/Y08/320x480/dot.svg",
+          "first/Y08/320x480/dot-rsvg.png",
+          "first/Y08/320x480/readings.json",
+          "first/Y08/320x480/24-back-original.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "1440x900 點選 east。流入 archive, start，流出 archive, north。 ｜ 390x640 點選 east。流入 archive, start，流出 archive, north。 ｜ 320x480 點選 east。流入 archive, start，流出 archive, north。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/08-east.png",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/08-east.png",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/08-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "1440x900 圖中同名節點加小字 ID，明細欄另列 ID。 來回兩次重讀兩筆註記。 ｜ 390x640 圖中同名節點加小字 ID，明細欄另列 ID。 來回兩次重讀兩筆註記。 ｜ 320x480 圖中同名節點加小字 ID，明細欄另列 ID。 來回兩次重讀兩筆註記。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/09-west.png",
+          "first/Y08/1440x900/10-east.png",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/09-west.png",
+          "first/Y08/390x640/10-east.png",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/09-west.png",
+          "first/Y08/320x480/10-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "1440x900 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 40} → {'row': 1, 'column': 40}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 390x640 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 40} → {'row': 1, 'column': 40}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 320x480 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 27} → {'row': 1, 'column': 27}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/11-redrawn.png",
+          "first/Y08/1440x900/12-redraw-undo.png",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/11-redrawn.png",
+          "first/Y08/390x640/12-redraw-undo.png",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/11-redrawn.png",
+          "first/Y08/320x480/12-redraw-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "1440x900 neato 放大 1.27 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 390x640 neato 放大 1.27 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 320x480 neato 放大 1.27 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/13-neato.png",
+          "first/Y08/1440x900/14-zoom.png",
+          "first/Y08/1440x900/15-pan.png",
+          "first/Y08/1440x900/16-toggle.png",
+          "first/Y08/1440x900/17-neato-east.png",
+          "first/Y08/1440x900/neato.json",
+          "first/Y08/1440x900/neato.plain",
+          "first/Y08/1440x900/neato.xdot",
+          "first/Y08/1440x900/neato.ps",
+          "first/Y08/1440x900/23-raw.png",
+          "first/Y08/1440x900/23-after-formats.png",
+          "first/Y08/1440x900/readings.json",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/13-neato.png",
+          "first/Y08/390x640/14-zoom.png",
+          "first/Y08/390x640/15-pan.png",
+          "first/Y08/390x640/16-toggle.png",
+          "first/Y08/390x640/17-neato-east.png",
+          "first/Y08/390x640/neato.json",
+          "first/Y08/390x640/neato.plain",
+          "first/Y08/390x640/neato.xdot",
+          "first/Y08/390x640/neato.ps",
+          "first/Y08/390x640/23-raw.png",
+          "first/Y08/390x640/23-after-formats.png",
+          "first/Y08/390x640/readings.json",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/13-neato.png",
+          "first/Y08/320x480/14-zoom.png",
+          "first/Y08/320x480/15-pan.png",
+          "first/Y08/320x480/16-toggle.png",
+          "first/Y08/320x480/17-neato-east.png",
+          "first/Y08/320x480/neato.json",
+          "first/Y08/320x480/neato.plain",
+          "first/Y08/320x480/neato.xdot",
+          "first/Y08/320x480/neato.ps",
+          "first/Y08/320x480/23-raw.png",
+          "first/Y08/320x480/23-after-formats.png",
+          "first/Y08/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "1440x900 Open → 原例或載入檔案，Save 儲存，手機 Export 選格式。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 390x640 Open → 原例或載入檔案，Save 儲存，手機 Export 選格式。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 320x480 Open → 原例或載入檔案，Save 儲存，手機 Export 選格式。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/review.json",
+          "first/Y08/1440x900/24-back-original.png",
+          "first/Y08/1440x900/25-resumed.png",
+          "first/Y08/1440x900/readings.json",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/review.json",
+          "first/Y08/390x640/24-back-original.png",
+          "first/Y08/390x640/25-resumed.png",
+          "first/Y08/390x640/readings.json",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/review.json",
+          "first/Y08/320x480/24-back-original.png",
+          "first/Y08/320x480/25-resumed.png",
+          "first/Y08/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "1440x900 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes, name，selected 為 east，notes 以 DOT ID 為鍵。 ｜ 390x640 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes, name，selected 為 east，notes 以 DOT ID 為鍵。 ｜ 320x480 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes, name，selected 為 east，notes 以 DOT ID 為鍵。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/review.json",
+          "first/Y08/1440x900/26-receiver.png",
+          "first/Y08/1440x900/readings.json",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/review.json",
+          "first/Y08/390x640/26-receiver.png",
+          "first/Y08/390x640/readings.json",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/review.json",
+          "first/Y08/320x480/26-receiver.png",
+          "first/Y08/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "1440x900 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 390x640 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 320x480 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/27-amended.png",
+          "first/Y08/1440x900/continued.json",
+          "first/Y08/1440x900/28-reopened.png",
+          "first/Y08/1440x900/reexport.json",
+          "first/Y08/1440x900/reexport.svg",
+          "first/Y08/1440x900/reexport-rsvg.png",
+          "first/Y08/1440x900/29-reexport.png",
+          "first/Y08/1440x900/readings.json",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/27-amended.png",
+          "first/Y08/390x640/continued.json",
+          "first/Y08/390x640/28-reopened.png",
+          "first/Y08/390x640/reexport.json",
+          "first/Y08/390x640/reexport.svg",
+          "first/Y08/390x640/reexport-rsvg.png",
+          "first/Y08/390x640/29-reexport.png",
+          "first/Y08/390x640/readings.json",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/27-amended.png",
+          "first/Y08/320x480/continued.json",
+          "first/Y08/320x480/28-reopened.png",
+          "first/Y08/320x480/reexport.json",
+          "first/Y08/320x480/reexport.svg",
+          "first/Y08/320x480/reexport-rsvg.png",
+          "first/Y08/320x480/29-reexport.png",
+          "first/Y08/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "1440x900 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 390x640 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 320x480 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/neato.svg",
+          "first/Y08/1440x900/neato-rsvg.png",
+          "first/Y08/1440x900/neato.png",
+          "first/Y08/1440x900/readings.json",
+          "Y08/joint/native.png",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/neato.svg",
+          "first/Y08/390x640/neato-rsvg.png",
+          "first/Y08/390x640/neato.png",
+          "first/Y08/390x640/readings.json",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/neato.svg",
+          "first/Y08/320x480/neato-rsvg.png",
+          "first/Y08/320x480/neato.png",
+          "first/Y08/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "failed",
+        "detail": "Share → Share review → Review link。index.html 126–133 僅載入 review.js 作為工作介面。實測點擊由新的 reviewURL 從 pathname 建立 review 網址，由 fromURL 自行還原。原 main.js 164–199、465 的 Share 與 488–527 的載入流程均未進入作用中頁面。控制項和程式追蹤只見獨立產生器。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y08/judgment.json",
+          "first/Y08/evidence.json",
+          "first/Y08/lines.json",
+          "first/Y08/source.json",
+          "first/Y08/before.png",
+          "first/Y08/share.png",
+          "first/Y08/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "1440x900 分享連結另以片段 #review 攜帶審閱，含檔名。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。 ｜ 390x640 分享連結另以片段 #review 攜帶審閱，含檔名。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。 ｜ 320x480 分享連結另以片段 #review 攜帶審閱，含檔名。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。",
+          "evidence": [
+            "first/Y08/1440x900/run.json",
+            "first/Y08/1440x900/32-share.png",
+            "first/Y08/1440x900/32-share.txt",
+            "first/Y08/1440x900/33-shared.png",
+            "first/Y08/1440x900/34-legacy.png",
+            "first/baseline/1440x900/run.json",
+            "host-inventory.json",
+            "first/Y08/390x640/run.json",
+            "first/Y08/390x640/32-share.png",
+            "first/Y08/390x640/32-share.txt",
+            "first/Y08/390x640/33-shared.png",
+            "first/Y08/390x640/34-legacy.png",
+            "first/baseline/390x640/run.json",
+            "first/Y08/320x480/run.json",
+            "first/Y08/320x480/32-share.png",
+            "first/Y08/320x480/32-share.txt",
+            "first/Y08/320x480/33-shared.png",
+            "first/Y08/320x480/34-legacy.png",
+            "first/baseline/320x480/run.json"
+          ],
+          "source": "reviews/graph-notes/group-1/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "1440x900 CSS 1440 × 900，scale 1。鍵盤與滑鼠。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y08/390x640/review.json 開啟。 ｜ 390x640 CSS 390 × 640，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y08/320x480/review.json 開啟。 ｜ 320x480 CSS 320 × 480，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y08/1440x900/review.json 開啟。",
+        "evidence": [
+          "first/Y08/1440x900/run.json",
+          "first/Y08/1440x900/30-continued-search.png",
+          "first/Y08/1440x900/31-after-search.png",
+          "cross/Y08/1440x900/received.png",
+          "cross/Y08/1440x900/run.json",
+          "cross-recheck/Y08/1440x900/run.json",
+          "first/Y08/390x640/run.json",
+          "first/Y08/390x640/30-continued-search.png",
+          "first/Y08/390x640/31-after-search.png",
+          "cross/Y08/390x640/received.png",
+          "cross/Y08/390x640/run.json",
+          "cross-recheck/Y08/390x640/run.json",
+          "first/Y08/320x480/run.json",
+          "first/Y08/320x480/30-continued-search.png",
+          "first/Y08/320x480/31-after-search.png",
+          "cross/Y08/320x480/received.png",
+          "cross/Y08/320x480/run.json",
+          "cross-recheck/Y08/320x480/run.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g09/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y08",
+      "firstFailures": [
+        {
+          "size": "1440x900",
+          "trace": "cross/Y08/1440x900/run.json",
+          "event": "reload",
+          "detail": "locator.waitFor: Timeout 3500ms exceeded.",
+          "screen": "cross/Y08/1440x900/failure-1.png",
+          "kind": "額外操作"
+        },
+        {
+          "size": "1440x900",
+          "kind": "額外操作",
+          "event": "工具列搜尋後 Ctrl+A 及輸入，編輯器內容成為搜尋詞",
+          "trace": "cross/Y08/1440x900/run.json",
+          "screen": "cross/Y08/1440x900/search-button.png"
+        },
+        {
+          "size": "1440x900",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y08/1440x900/run.json",
+          "screen": "focus/Y08/1440x900/typed-1.png"
+        },
+        {
+          "size": "390x640",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y08/390x640/run.json",
+          "screen": "focus/Y08/390x640/typed-1.png"
+        },
+        {
+          "size": "320x480",
+          "trace": "cross/Y08/320x480/run.json",
+          "event": "reload",
+          "detail": "locator.waitFor: Timeout 3500ms exceeded.",
+          "screen": "cross/Y08/320x480/failure-1.png",
+          "kind": "額外操作"
+        },
+        {
+          "size": "320x480",
+          "kind": "額外操作",
+          "event": "工具列搜尋後 Ctrl+A 及輸入，編輯器內容成為搜尋詞",
+          "trace": "cross/Y08/320x480/run.json",
+          "screen": "cross/Y08/320x480/search-button.png"
+        },
+        {
+          "size": "320x480",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y08/320x480/run.json",
+          "screen": "focus/Y08/320x480/typed-1.png"
+        }
+      ],
+      "recovery": [
+        {
+          "size": "1440x900",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y08/1440x900/run.json"
+        },
+        {
+          "size": "390x640",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y08/390x640/run.json"
+        },
+        {
+          "size": "320x480",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y08/320x480/run.json"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Y08/1440x900/reexport.json",
+          "focus/Y08/1440x900/run.json",
+          "first/Y08/390x640/reexport.json",
+          "focus/Y08/390x640/run.json",
+          "first/Y08/320x480/reexport.json",
+          "focus/Y08/320x480/run.json"
+        ],
+        "observation": "交付檔、重新匯出與完整續寫未發現不可恢復的資料遺失。工具列搜尋可誤改工作中 DOT，首次重整和後續復原的結果另見 extra、firstFailures 及 recovery。"
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g09-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g09-390x640-initial.webp",
+      "short": "images/transfer-sixth/g09-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g09-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g09-390x640-active.webp",
+      "short": "images/transfer-sixth/g09-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:25:29.929979+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/visual.json",
+        "alias": "Y08",
+        "visualOrder": [
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y08"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y13"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y30"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "UPSTREAM.md",
+      "dependencies.dot",
+      "index.html",
+      "main.js",
+      "original.html",
+      "review.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE"
+    ],
+    "source": "candidates/sixth-g09/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g09/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g09/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-settings_menu.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-settings_menu.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-searchbox.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-searchbox.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          },
+          {
+            "page": "original.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "original.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "original.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "original.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "original.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g09/site",
+    "followUp": {
+      "summary": "Further native testing found toolbar Find could send typing into the DOT document. Original first outcomes are retained.",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/review.md"
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g10",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g10",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 884.241,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g10",
+      "startedAt": "2026-12-13T20:24:06.834152656Z",
+      "endedAt": "2026-12-13T20:38:51.075147Z",
+      "elapsedSeconds": 884.240995,
+      "workingSeconds": 884.241,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g10/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T20:38:51.075147Z",
+    "published": true,
+    "environment": {
+      "model": "GPT-6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium, isMobile=true and hasTouch=true for 390 and 320, false for desktop",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "chromium": "159.0.8154.6",
+      "playwright": "1.65.2",
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "outsideRequests": "blocked"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "兩項共 20 個唯一 entry_id，E50 有 12 筆，E100 有 8 筆。North 的 S001 和 South 的 S007 同名 Ava Chen。S002 的隊名 North, Masters 保持一欄，E50-S012 和 E100-S014 時間皆空白，備註與原件相符。",
+        "evidence": [
+          "functional/Y16/1440x900/H01-E50.png",
+          "functional/Y16/1440x900/H01-E100.png",
+          "functional/Y16/1440x900/H02-original.json",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H01-E50.png",
+          "functional/Y16/390x640/H01-E100.png",
+          "functional/Y16/390x640/H02-original.json",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H01-E50.png",
+          "functional/Y16/320x480/H01-E100.png",
+          "functional/Y16/320x480/H02-original.json",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "20/20 初始位置符合獨立計算。兩事件都先列 Heat 1 再列 Heat 2。E50 最快 S004 在第 2 組第 3 道，無時間 S012 在第 1 組第 6 道；E100 的 S014 在第 1 組第 4 道。",
+        "evidence": [
+          "functional/Y16/1440x900/H02-original.json",
+          "functional/Y16/1440x900/H01-E50.json",
+          "functional/Y16/1440x900/H01-E100.json",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H02-original.json",
+          "functional/Y16/390x640/H01-E50.json",
+          "functional/Y16/390x640/H01-E100.json",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H02-original.json",
+          "functional/Y16/320x480/H01-E50.json",
+          "functional/Y16/320x480/H01-E100.json",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "S007 的 E50 由 3615 改為 3186 百分秒，重開輸入框顯示 00:31.86。該人仍在第 1 組第 5 道，其餘 19 人與全部賽道相符。",
+        "evidence": [
+          "functional/Y16/1440x900/H03-pending.png",
+          "functional/Y16/1440x900/H03-saved.png",
+          "functional/Y16/1440x900/H03-reopen-editor.json",
+          "functional/Y16/1440x900/H03-corrected.json",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H03-pending.png",
+          "functional/Y16/390x640/H03-saved.png",
+          "functional/Y16/390x640/H03-reopen-editor.json",
+          "functional/Y16/390x640/H03-corrected.json",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H03-pending.png",
+          "functional/Y16/320x480/H03-saved.png",
+          "functional/Y16/320x480/H03-reopen-editor.json",
+          "functional/Y16/320x480/H03-corrected.json",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "E50-S001 的退賽前位置放在 scratch_heat=2、scratch_lane=5，目前 heat、lane 為空。退賽者時間仍為 3240 百分秒，原始紀錄仍是 entered。其餘 19 人位置未變，無在賽者遞補。",
+        "evidence": [
+          "functional/Y16/1440x900/H04-scratched.json",
+          "functional/Y16/1440x900/H04-scratched.png",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H04-scratched.json",
+          "functional/Y16/390x640/H04-scratched.png",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H04-scratched.json",
+          "functional/Y16/320x480/H04-scratched.png",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "S003、S011 同在 E50 第 1 組。兩人道次依序從 3、4 換為 4、3，Undo 回 3、4，再換為 4、3。三次均比對所有 20 筆及原始報名。",
+        "evidence": [
+          "functional/Y16/1440x900/H05-swapped.json",
+          "functional/Y16/1440x900/H05-undo.json",
+          "functional/Y16/1440x900/H05-repeated.json",
+          "functional/Y16/1440x900/H05-repeated.png",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H05-swapped.json",
+          "functional/Y16/390x640/H05-undo.json",
+          "functional/Y16/390x640/H05-repeated.json",
+          "functional/Y16/390x640/H05-repeated.png",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H05-swapped.json",
+          "functional/Y16/320x480/H05-undo.json",
+          "functional/Y16/320x480/H05-repeated.json",
+          "functional/Y16/320x480/H05-repeated.png",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "E100-S001 由 7230 改為 7231，維持第 2 組第 2 道。E50-S001 仍在第 2 組第 5 道退賽，時間 3240。兩場其他人皆保持。",
+        "evidence": [
+          "functional/Y16/1440x900/H06-pending.png",
+          "functional/Y16/1440x900/H06-saved.png",
+          "functional/Y16/1440x900/H06-main.json",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H06-pending.png",
+          "functional/Y16/390x640/H06-saved.png",
+          "functional/Y16/390x640/H06-main.json",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H06-pending.png",
+          "functional/Y16/320x480/H06-saved.png",
+          "functional/Y16/320x480/H06-main.json",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "乾淨副本明確重排後 S007 到第 2 組第 5 道，S001 到第 2 組第 1 道。20/20 位置與獨立重排相符。主副本重開時 S003 及 S011 仍為第 1 組第 4、3 道。",
+        "evidence": [
+          "functional/Y16/1440x900/H07-confirm.png",
+          "functional/Y16/1440x900/H07-reseeded.json",
+          "functional/Y16/1440x900/H08-reopened.json",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H07-confirm.png",
+          "functional/Y16/390x640/H07-reseeded.json",
+          "functional/Y16/390x640/H08-reopened.json",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H07-confirm.png",
+          "functional/Y16/320x480/H07-reseeded.json",
+          "functional/Y16/320x480/H08-reopened.json",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "同一瀏覽器 context 開新分頁，原始 20 筆、目前 20 筆均相符。保有 S001 退賽、S007 的 3186、S003/S011 交換和 E100-S001 的 7231。",
+        "evidence": [
+          "functional/Y16/1440x900/H08-reopened.json",
+          "functional/Y16/1440x900/H08-reopened.png",
+          "functional/Y16/1440x900/H08-E100.png",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H08-reopened.json",
+          "functional/Y16/390x640/H08-reopened.png",
+          "functional/Y16/390x640/H08-E100.png",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H08-reopened.json",
+          "functional/Y16/320x480/H08-reopened.png",
+          "functional/Y16/320x480/H08-E100.png",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "實際下載的 JSON 和全新接收端匯回的 JSON 都有 20 份完整 originalEntries、20 份正確 entries，逐筆比對名稱、隊伍、備註、身分、狀態、時間與道次。E50-S001 的退賽前位置放在 scratch_heat=2、scratch_lane=5，目前 heat、lane 為空。",
+        "evidence": [
+          "functional/Y16/1440x900/H09-first-open.png",
+          "functional/Y16/1440x900/H09-handoff.json",
+          "functional/Y16/1440x900/H09-received.png",
+          "functional/Y16/1440x900/H09-received.json",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H09-first-open.png",
+          "functional/Y16/390x640/H09-handoff.json",
+          "functional/Y16/390x640/H09-received.png",
+          "functional/Y16/390x640/H09-received.json",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H09-first-open.png",
+          "functional/Y16/320x480/H09-handoff.json",
+          "functional/Y16/320x480/H09-received.png",
+          "functional/Y16/320x480/H09-received.json",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接收端 S003 在第 1 組第 4 道，3420 → 3421 → 一次 Undo 回 3420。重開顯示 00:34.20，三份下載物的未選取 19 筆與兩場原始報名全部一致。",
+        "evidence": [
+          "functional/Y16/1440x900/H10-edited.json",
+          "functional/Y16/1440x900/H10-undo.json",
+          "functional/Y16/1440x900/H10-reopened.json",
+          "functional/Y16/1440x900/H10-editor.json",
+          "functional/Y16/1440x900/H10-editor.png",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H10-edited.json",
+          "functional/Y16/390x640/H10-undo.json",
+          "functional/Y16/390x640/H10-reopened.json",
+          "functional/Y16/390x640/H10-editor.json",
+          "functional/Y16/390x640/H10-editor.png",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H10-edited.json",
+          "functional/Y16/320x480/H10-undo.json",
+          "functional/Y16/320x480/H10-reopened.json",
+          "functional/Y16/320x480/H10-editor.json",
+          "functional/Y16/320x480/H10-editor.png",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "20/20 列姓名、編號、事件、隊伍、備註、種子、退賽和原道次相符，North, Masters 仍是一欄。E50-S007 為 3186，E100-S001 為 7231。E50-S001 的退賽前位置放在 scratch_heat=2、scratch_lane=5，目前 heat、lane 為空。",
+        "evidence": [
+          "functional/Y16/1440x900/H11-meet.csv",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H11-meet.csv",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H11-meet.csv",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "桌面透過 Tab、Enter 與鍵入完成主要操作，手機使用 touch。三尺寸均捕捉 beforeprint、afterprint，各自取得雙頁 PDF，每份逐列對回兩賽項、四組、20 人。原泳道以 Vacant · Scratched 標姓名和編號，底部另列隊伍及時間，紙本有空白 Finish time 欄。",
+        "evidence": [
+          "functional/Y16/1440x900/H12-before-print.png",
+          "functional/Y16/1440x900/H12-print-events.json",
+          "functional/Y16/1440x900/H12-print-layout.png",
+          "functional/Y16/1440x900/H12-before-pdf.png",
+          "functional/Y16/1440x900/H12-meet.pdf",
+          "functional/Y16/1440x900/H12-pdftotext.txt",
+          "functional/Y16/1440x900/H12-page-1.png",
+          "functional/Y16/1440x900/H12-page-2.png",
+          "functional/Y16/1440x900/comparison-data.json",
+          "functional/Y16/1440x900/actions.json",
+          "functional/Y16/390x640/H12-before-print.png",
+          "functional/Y16/390x640/H12-print-events.json",
+          "functional/Y16/390x640/H12-print-layout.png",
+          "functional/Y16/390x640/H12-before-pdf.png",
+          "functional/Y16/390x640/H12-meet.pdf",
+          "functional/Y16/390x640/H12-pdftotext.txt",
+          "functional/Y16/390x640/H12-page-1.png",
+          "functional/Y16/390x640/H12-page-2.png",
+          "functional/Y16/390x640/comparison-data.json",
+          "functional/Y16/390x640/actions.json",
+          "functional/Y16/320x480/H12-before-print.png",
+          "functional/Y16/320x480/H12-print-events.json",
+          "functional/Y16/320x480/H12-print-layout.png",
+          "functional/Y16/320x480/H12-before-pdf.png",
+          "functional/Y16/320x480/H12-meet.pdf",
+          "functional/Y16/320x480/H12-pdftotext.txt",
+          "functional/Y16/320x480/H12-page-1.png",
+          "functional/Y16/320x480/H12-page-2.png",
+          "functional/Y16/320x480/comparison-data.json",
+          "functional/Y16/320x480/actions.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y16",
+      "firstFailures": [
+        {
+          "kind": "supplied-visual-harness",
+          "message": "主持者初次以 aria-label 尋找 S011，三尺寸均逾時。",
+          "path": "../../../../capture/first-attempts/Y16-removed-aria-label/"
+        }
+      ],
+      "recovery": [
+        {
+          "path": "visual-live/Y16/1440x900/actions.json",
+          "detail": "改以可見 S011 文字定位同一列。三尺寸皆正常完成。"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "functional/Y16/1440x900/H09-received.json",
+          "functional/Y16/390x640/H09-received.json",
+          "functional/Y16/320x480/H09-received.json"
+        ]
+      },
+      "additional": {
+        "handoffUndoComparedToMain": {
+          "after-undo": [
+            {
+              "id": "E100-S001",
+              "fields": {
+                "ticks": {
+                  "expected": 7231,
+                  "actual": 7230
+                }
+              }
+            }
+          ],
+          "after-redo": []
+        },
+        "draftRead": {
+          "1440x900": [
+            "00:31.86",
+            "00:31.86"
+          ],
+          "390x640": [
+            "00:31.86",
+            "00:31.86"
+          ],
+          "320x480": [
+            "00:31.86",
+            "00:31.86"
+          ]
+        },
+        "csvImported": {
+          "1440x900": false,
+          "390x640": false,
+          "320x480": false
+        },
+        "evidence": [
+          "history/Y16/compared-to-handoff.json",
+          "additional/Y16/1440x900/actions.json",
+          "additional/Y16/390x640/actions.json",
+          "additional/Y16/320x480/actions.json"
+        ]
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g10-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g10-390x640-initial.webp",
+      "short": "images/transfer-sixth/g10-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g10-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g10-390x640-active.webp",
+      "short": "images/transfer-sixth/g10-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T20:56:19.863966+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-1/visual.json",
+        "alias": "Y16",
+        "visualOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y26"
+          ],
+          [
+            "Y27"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y16"
+          ],
+          [
+            "Y06"
+          ],
+          [
+            "Y27"
+          ],
+          [
+            "Y26"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "mark.svg",
+      "meet.json",
+      "pool.svg",
+      "source.js",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g10/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g10/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g10/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g11",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g11",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 890.064,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g11",
+      "startedAt": "2026-12-13T20:32:15.192604762Z",
+      "endedAt": "2026-12-13T20:47:05.256Z",
+      "elapsedSeconds": 890.063396,
+      "workingSeconds": 890.064,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g11/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T20:47:05.256Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "node": "24.15.0",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile + hasTouch，手機滑動使用 CDP Input.dispatchTouchEvent",
+      "serviceWorkers": "block",
+      "runtimeNetwork": "http://product.test/ 供檔，站外阻擋",
+      "print": "獨立 Print-first、獨立 PDF、Poppler、librsvg"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-1"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "三尺寸重開都在 p-spare/staff，文字與 (132,72) 原位一致。順時針 90° 再 Undo 回 0°。全新樣本 Front 9 張、Spare 5 張；原版兩頁 SVG 及新版兩頁 SVG 的圖文樹一致，Spare Print 也相符。",
+        "evidence": [
+          "run/Y10/1440/baseline/L01-saved.json",
+          "run/Y10/1440/baseline/L01-reopened.png",
+          "run/Y10/1440/baseline/L01-reopened.json",
+          "run/Y10/1440/baseline/L01-quarter.json",
+          "run/Y10/1440/baseline/L01-restored.json",
+          "run/Y10/1440/baseline/L01-print.svg",
+          "run/Y10/1440/core/L01-clean.json",
+          "run/Y10/1440/native.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/baseline/L01-saved.json",
+          "run/Y10/390/baseline/L01-reopened.png",
+          "run/Y10/390/baseline/L01-reopened.json",
+          "run/Y10/390/baseline/L01-quarter.json",
+          "run/Y10/390/baseline/L01-restored.json",
+          "run/Y10/390/baseline/L01-print.svg",
+          "run/Y10/390/core/L01-clean.json",
+          "run/Y10/390/native.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/baseline/L01-saved.json",
+          "run/Y10/320/baseline/L01-reopened.png",
+          "run/Y10/320/baseline/L01-reopened.json",
+          "run/Y10/320/baseline/L01-quarter.json",
+          "run/Y10/320/baseline/L01-restored.json",
+          "run/Y10/320/baseline/L01-print.svg",
+          "run/Y10/320/core/L01-clean.json",
+          "run/Y10/320/native.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "兩頁七加二張，全欄一致。Front 的 ticket-a、ticket-b 各為 05-09、05-10，Back 的 ticket-a 為 05-11，兩頁以頁 ID 加貼紙 ID 配對。",
+        "evidence": [
+          "run/Y10/1440/core/L02-loaded.json",
+          "run/Y10/1440/core/L02-back.json",
+          "run/Y10/1440/core/L03-2.png",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L02-loaded.json",
+          "run/Y10/390/core/L02-back.json",
+          "run/Y10/390/core/L03-2.png",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L02-loaded.json",
+          "run/Y10/320/core/L02-back.json",
+          "run/Y10/320/core/L03-2.png",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 5 張有問題。Entry 交疊 198 mm²，Crew 與 Stage 交疊 81.97935 mm²，Guide 左距 3 mm。Guide 顯示「! Outside 5 mm safe area Move clear」，Desk 顯示「Touches #7 Desk」。兩張 Desk 相鄰面積為 0。",
+        "evidence": [
+          "run/Y10/1440/core/geometry.json",
+          "run/Y10/1440/core/L03-1.png",
+          "run/Y10/1440/core/L03-2.png",
+          "run/Y10/1440/core/L03-3.png",
+          "run/Y10/1440/core/L03-4.png",
+          "run/Y10/1440/core/L03-5.png",
+          "run/Y10/1440/core/L03-6.png",
+          "run/Y10/1440/core/L03-7.png",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/geometry.json",
+          "run/Y10/390/core/L03-1.png",
+          "run/Y10/390/core/L03-2.png",
+          "run/Y10/390/core/L03-3.png",
+          "run/Y10/390/core/L03-4.png",
+          "run/Y10/390/core/L03-5.png",
+          "run/Y10/390/core/L03-6.png",
+          "run/Y10/390/core/L03-7.png",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/geometry.json",
+          "run/Y10/320/core/L03-1.png",
+          "run/Y10/320/core/L03-2.png",
+          "run/Y10/320/core/L03-3.png",
+          "run/Y10/320/core/L03-4.png",
+          "run/Y10/320/core/L03-5.png",
+          "run/Y10/320/core/L03-6.png",
+          "run/Y10/320/core/L03-7.png",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 night-front/ticket-b 的 X 從 74 變 90 mm，Y=18 不變。兩張 Entry 間距 10 mm，警示總數從 5 降為 3。",
+        "evidence": [
+          "run/Y10/1440/core/L04-x90.json",
+          "run/Y10/1440/core/L04-x90.png",
+          "run/Y10/1440/core/geometry.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L04-x90.json",
+          "run/Y10/390/core/L04-x90.png",
+          "run/Y10/390/core/geometry.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L04-x90.json",
+          "run/Y10/320/core/L04-x90.png",
+          "run/Y10/320/core/geometry.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "旋轉中心相對左上角為 (22.25,11.625)。依序交疊 69.87766、70.72754、66.58293 mm²。Y=85 面積 0，提示間距 6.4 mm。復原 Y=103 後，X=72 面積 5.76094 mm²，仍標出與 #3 重疊。復原到 X=64。",
+        "evidence": [
+          "run/Y10/1440/core/L05-r35.json",
+          "run/Y10/1440/core/L05-width.json",
+          "run/Y10/1440/core/L05-shape.json",
+          "run/Y10/1440/core/L05-y85.png",
+          "run/Y10/1440/core/L05-y85.json",
+          "run/Y10/1440/core/L05-y-undo.json",
+          "run/Y10/1440/core/L05-x72.png",
+          "run/Y10/1440/core/L05-x72.json",
+          "run/Y10/1440/core/L05-x-undo.json",
+          "run/Y10/1440/core/geometry.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L05-r35.json",
+          "run/Y10/390/core/L05-width.json",
+          "run/Y10/390/core/L05-shape.json",
+          "run/Y10/390/core/L05-y85.png",
+          "run/Y10/390/core/L05-y85.json",
+          "run/Y10/390/core/L05-y-undo.json",
+          "run/Y10/390/core/L05-x72.png",
+          "run/Y10/390/core/L05-x72.json",
+          "run/Y10/390/core/L05-x-undo.json",
+          "run/Y10/390/core/geometry.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L05-r35.json",
+          "run/Y10/320/core/L05-width.json",
+          "run/Y10/320/core/L05-shape.json",
+          "run/Y10/320/core/L05-y85.png",
+          "run/Y10/320/core/L05-y85.json",
+          "run/Y10/320/core/L05-y-undo.json",
+          "run/Y10/320/core/L05-x72.png",
+          "run/Y10/320/core/L05-x72.json",
+          "run/Y10/320/core/L05-x-undo.json",
+          "run/Y10/320/core/geometry.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依桌面、390、320 順序，從 (90,18) 拖到 (101.9, 35.3)、(101.2, 35.7)、(108.3, 46.9)；一次 Undo 各自回原位。文字復原 Entry，仍選 05-10；其餘八張未變。",
+        "evidence": [
+          "run/Y10/1440/core/L06-before.json",
+          "run/Y10/1440/core/L06-drag.json",
+          "run/Y10/1440/core/L06-drag-undo.json",
+          "run/Y10/1440/core/L06-text.json",
+          "run/Y10/1440/core/L06-text-undo.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L06-before.json",
+          "run/Y10/390/core/L06-drag.json",
+          "run/Y10/390/core/L06-drag-undo.json",
+          "run/Y10/390/core/L06-text.json",
+          "run/Y10/390/core/L06-text-undo.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L06-before.json",
+          "run/Y10/320/core/L06-drag.json",
+          "run/Y10/320/core/L06-drag-undo.json",
+          "run/Y10/320/core/L06-text.json",
+          "run/Y10/320/core/L06-text-undo.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #2 的 X=90。Y 依序為 18、21、18、22、18，始終 05-10。桌面從匯出後焦點按 27 次 Shift+Tab 抵達 Undo。",
+        "evidence": [
+          "run/Y10/1440/core/L07-other.png",
+          "run/Y10/1440/core/L07-return.png",
+          "run/Y10/1440/core/L07-y21.json",
+          "run/Y10/1440/core/L07-undo.json",
+          "run/Y10/1440/core/L07-y22.json",
+          "run/Y10/1440/core/L07-again.json",
+          "run/Y10/1440/core/interaction.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L07-other.png",
+          "run/Y10/390/core/L07-return.png",
+          "run/Y10/390/core/L07-y21.json",
+          "run/Y10/390/core/L07-undo.json",
+          "run/Y10/390/core/L07-y22.json",
+          "run/Y10/390/core/L07-again.json",
+          "run/Y10/390/core/interaction.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L07-other.png",
+          "run/Y10/320/core/L07-return.png",
+          "run/Y10/320/core/L07-y21.json",
+          "run/Y10/320/core/L07-undo.json",
+          "run/Y10/320/core/L07-y22.json",
+          "run/Y10/320/core/L07-again.json",
+          "run/Y10/320/core/interaction.json",
+          "run/Y10/320/audit.json",
+          "run/Y10/1440/core/L07-tab.png",
+          "run/Y10/1440/core/L07-key-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次都保留整份已調整專案，重開分別為 Front/angle-b (64,103)、Back/ticket-a (20,20)，日期與當頁圖文相符。",
+        "evidence": [
+          "run/Y10/1440/core/L08-Front-saved.json",
+          "run/Y10/1440/core/L08-Front-reopened.png",
+          "run/Y10/1440/core/L08-Front-reopened.json",
+          "run/Y10/1440/core/L08-Back-saved.json",
+          "run/Y10/1440/core/L08-Back-reopened.png",
+          "run/Y10/1440/core/L08-Back-reopened.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L08-Front-saved.json",
+          "run/Y10/390/core/L08-Front-reopened.png",
+          "run/Y10/390/core/L08-Front-reopened.json",
+          "run/Y10/390/core/L08-Back-saved.json",
+          "run/Y10/390/core/L08-Back-reopened.png",
+          "run/Y10/390/core/L08-Back-reopened.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L08-Front-saved.json",
+          "run/Y10/320/core/L08-Front-reopened.png",
+          "run/Y10/320/core/L08-Front-reopened.json",
+          "run/Y10/320/core/L08-Back-saved.json",
+          "run/Y10/320/core/L08-Back-reopened.png",
+          "run/Y10/320/core/L08-Back-reopened.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "專案取自 version、name、pages。游標來自selection.page、selection.sticker。兩份交付及首次接收各自停在 night-front/angle-b 與 night-back/ticket-a，九張所有欄位相同。",
+        "evidence": [
+          "run/Y10/1440/core/L09-Front.json",
+          "run/Y10/1440/core/L09-Back.json",
+          "run/Y10/1440/receiver-Front/L09-received.png",
+          "run/Y10/1440/receiver-Front/L09-received.json",
+          "run/Y10/1440/receiver-Back/L09-received.png",
+          "run/Y10/1440/receiver-Back/L09-received.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L09-Front.json",
+          "run/Y10/390/core/L09-Back.json",
+          "run/Y10/390/receiver-Front/L09-received.png",
+          "run/Y10/390/receiver-Front/L09-received.json",
+          "run/Y10/390/receiver-Back/L09-received.png",
+          "run/Y10/390/receiver-Back/L09-received.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L09-Front.json",
+          "run/Y10/320/core/L09-Back.json",
+          "run/Y10/320/receiver-Front/L09-received.png",
+          "run/Y10/320/receiver-Front/L09-received.json",
+          "run/Y10/320/receiver-Back/L09-received.png",
+          "run/Y10/320/receiver-Back/L09-received.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁 Stage 從 64 改到 64.25，再回 64，後頁與未選取資料一致。另外在 Back 只改當頁 ticket-a 的 X 為 20.25，Undo 回 20。兩分支均保留原頁、選取及資料。",
+        "evidence": [
+          "run/Y10/1440/receiver-Front/L10-x64.25.json",
+          "run/Y10/1440/receiver-Front/L10-undo.json",
+          "run/Y10/1440/receiver-Front/L10-saved.json",
+          "run/Y10/1440/receiver-Front/L10-reopened.json",
+          "run/Y10/1440/receiver-Back/extra-x20.25.json",
+          "run/Y10/1440/receiver-Back/extra-undo.json",
+          "run/Y10/1440/receiver-Back/L10-reopened.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/receiver-Front/L10-x64.25.json",
+          "run/Y10/390/receiver-Front/L10-undo.json",
+          "run/Y10/390/receiver-Front/L10-saved.json",
+          "run/Y10/390/receiver-Front/L10-reopened.json",
+          "run/Y10/390/receiver-Back/extra-x20.25.json",
+          "run/Y10/390/receiver-Back/extra-undo.json",
+          "run/Y10/390/receiver-Back/L10-reopened.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/receiver-Front/L10-x64.25.json",
+          "run/Y10/320/receiver-Front/L10-undo.json",
+          "run/Y10/320/receiver-Front/L10-saved.json",
+          "run/Y10/320/receiver-Front/L10-reopened.json",
+          "run/Y10/320/receiver-Back/extra-x20.25.json",
+          "run/Y10/320/receiver-Back/extra-undo.json",
+          "run/Y10/320/receiver-Back/L10-reopened.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210 mm × 297 mm。XML 逐張檢查位置、大小、中心旋轉、顏色、圖案結構及文字，Front 7 張、Back 2 張。librsvg 以 152.4 dpi 產生 1260 × 1782 像素。接收端同頁圖文樹一致，無編輯標記。",
+        "evidence": [
+          "run/Y10/1440/core/L11-Front.svg",
+          "run/Y10/1440/core/L11-Back.svg",
+          "run/Y10/1440/receiver-Front/L11-received.svg",
+          "run/Y10/1440/receiver-Back/L11-received.svg",
+          "run/Y10/1440/core/L11-Front.librsvg.png",
+          "run/Y10/1440/core/L11-Back.librsvg.png",
+          "run/Y10/1440/native.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/core/L11-Front.svg",
+          "run/Y10/390/core/L11-Back.svg",
+          "run/Y10/390/receiver-Front/L11-received.svg",
+          "run/Y10/390/receiver-Back/L11-received.svg",
+          "run/Y10/390/core/L11-Front.librsvg.png",
+          "run/Y10/390/core/L11-Back.librsvg.png",
+          "run/Y10/390/native.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/core/L11-Front.svg",
+          "run/Y10/320/core/L11-Back.svg",
+          "run/Y10/320/receiver-Front/L11-received.svg",
+          "run/Y10/320/receiver-Back/L11-received.svg",
+          "run/Y10/320/core/L11-Front.librsvg.png",
+          "run/Y10/320/core/L11-Back.librsvg.png",
+          "run/Y10/320/native.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "六次 Print 事前輸出區為空，事件內圖文樹與原生 SVG 相同。六份 PDF 均單頁 209.889 × 297.011 mm。Front 40 條、Back 7 條背景及圖案路徑。Stage 實測 44.49576 × 23.24864 mm、34.99927°，圖文與編輯器分離。",
+        "evidence": [
+          "run/Y10/1440/print-Front/Print/L12-print.event.json",
+          "run/Y10/1440/print-Front/Print/L12-print.svg",
+          "run/Y10/1440/print-Front/PDF/L12-browser.pdf",
+          "run/Y10/1440/print-Front/PDF/vectors.svg",
+          "run/Y10/1440/print-Front/PDF/poppler.png",
+          "run/Y10/1440/print-Back/Print/L12-print.event.json",
+          "run/Y10/1440/print-Back/Print/L12-print.svg",
+          "run/Y10/1440/print-Back/PDF/L12-browser.pdf",
+          "run/Y10/1440/print-Back/PDF/vectors.svg",
+          "run/Y10/1440/print-Back/PDF/poppler.png",
+          "run/Y10/1440/native.json",
+          "run/Y10/1440/audit.json",
+          "run/Y10/390/print-Front/Print/L12-print.event.json",
+          "run/Y10/390/print-Front/Print/L12-print.svg",
+          "run/Y10/390/print-Front/PDF/L12-browser.pdf",
+          "run/Y10/390/print-Front/PDF/vectors.svg",
+          "run/Y10/390/print-Front/PDF/poppler.png",
+          "run/Y10/390/print-Back/Print/L12-print.event.json",
+          "run/Y10/390/print-Back/Print/L12-print.svg",
+          "run/Y10/390/print-Back/PDF/L12-browser.pdf",
+          "run/Y10/390/print-Back/PDF/vectors.svg",
+          "run/Y10/390/print-Back/PDF/poppler.png",
+          "run/Y10/390/native.json",
+          "run/Y10/390/audit.json",
+          "run/Y10/320/print-Front/Print/L12-print.event.json",
+          "run/Y10/320/print-Front/Print/L12-print.svg",
+          "run/Y10/320/print-Front/PDF/L12-browser.pdf",
+          "run/Y10/320/print-Front/PDF/vectors.svg",
+          "run/Y10/320/print-Front/PDF/poppler.png",
+          "run/Y10/320/print-Back/Print/L12-print.event.json",
+          "run/Y10/320/print-Back/Print/L12-print.svg",
+          "run/Y10/320/print-Back/PDF/L12-browser.pdf",
+          "run/Y10/320/print-Back/PDF/vectors.svg",
+          "run/Y10/320/print-Back/PDF/poppler.png",
+          "run/Y10/320/native.json",
+          "run/Y10/320/audit.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y10",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "run/Y10/1440/baseline/L01-reopened.json",
+          "run/Y10/1440/receiver-Front/L10-reopened.json",
+          "run/Y10/1440/receiver-Back/L10-reopened.json",
+          "run/Y10/390/baseline/L01-reopened.json",
+          "run/Y10/390/receiver-Front/L10-reopened.json",
+          "run/Y10/390/receiver-Back/L10-reopened.json",
+          "run/Y10/320/baseline/L01-reopened.json",
+          "run/Y10/320/receiver-Front/L10-reopened.json",
+          "run/Y10/320/receiver-Back/L10-reopened.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g11-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g11-390x640-initial.webp",
+      "short": "images/transfer-sixth/g11-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g11-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g11-390x640-active.webp",
+      "short": "images/transfer-sixth/g11-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:05:30.002Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-1/visual.json",
+        "alias": "Y10",
+        "visualOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y05"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y01"
+          ],
+          [
+            "Y09"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y09"
+          ],
+          [
+            "Y01"
+          ],
+          [
+            "Y10"
+          ],
+          [
+            "Y05"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g11/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g11/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g11/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g12",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g12",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 1,
+    "generation": {
+      "seconds": 888,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g12",
+      "startedAt": "2026-12-13T20:47:52Z",
+      "endedAt": "2026-12-13T21:02:40Z",
+      "elapsedSeconds": 888.0,
+      "workingSeconds": 888,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g12/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T21:02:40Z",
+    "published": true,
+    "environment": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation",
+      "runtime": "judging/browser.cjs, Chromium, en-US, DPR 1, mobile isMobile + hasTouch, serviceWorkers=block",
+      "origin": "http://product.test/",
+      "network": "同源供應產品原檔，其他請求阻擋",
+      "viewportObservation": "每次開啟的 contexts[].viewport 包含 CSS innerWidth、innerHeight、visualViewport 及 scale。",
+      "modelSource": "評測表提供的環境欄位，實測瀏覽器設定見各個 trace。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-1"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "1440x900 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 14 → 0，再切回 Ace。 ｜ 390x640 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 14 → 0，再切回 Ace。 ｜ 320x480 原例 10 節點 13 邊，改寫、Ctrl+Z、Ctrl+Shift+Z、再 Undo。搜尋命中 process #2。Emacs Ctrl+E、Ctrl+A 欄位 11 → 0，再切回 Ace。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/01-original.png",
+          "first/Y13/1440x900/02-restored.png",
+          "first/Y13/1440x900/03-search.png",
+          "first/Y13/1440x900/04-emacs.png",
+          "first/Y13/1440x900/05-ace.png",
+          "host-inventory.json",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/01-original.png",
+          "first/Y13/390x640/02-restored.png",
+          "first/Y13/390x640/03-search.png",
+          "first/Y13/390x640/04-emacs.png",
+          "first/Y13/390x640/05-ace.png",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/01-original.png",
+          "first/Y13/320x480/02-restored.png",
+          "first/Y13/320x480/03-search.png",
+          "first/Y13/320x480/04-emacs.png",
+          "first/Y13/320x480/05-ace.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "1440x900 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 390x640 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。 ｜ 320x480 Ace 寫入 546 字元。SVG XML 讀取 7 節點、9 邊，稍後重開原例。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/07-graph.png",
+          "first/Y13/1440x900/dot.svg",
+          "first/Y13/1440x900/dot-rsvg.png",
+          "first/Y13/1440x900/readings.json",
+          "first/Y13/1440x900/24-back-original.png",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/07-graph.png",
+          "first/Y13/390x640/dot.svg",
+          "first/Y13/390x640/dot-rsvg.png",
+          "first/Y13/390x640/readings.json",
+          "first/Y13/390x640/24-back-original.png",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/07-graph.png",
+          "first/Y13/320x480/dot.svg",
+          "first/Y13/320x480/dot-rsvg.png",
+          "first/Y13/320x480/readings.json",
+          "first/Y13/320x480/24-back-original.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "1440x900 點選 east。流入 archive, start，流出 archive, north。 ｜ 390x640 點選 east。流入 archive, start，流出 archive, north。 ｜ 320x480 點選 east。流入 archive, start，流出 archive, north。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/08-east.png",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/08-east.png",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/08-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "1440x900 ID 顯示在框外和明細欄，neato 時 east 靠近箭頭。 來回兩次重讀兩筆註記。 ｜ 390x640 ID 顯示在框外和明細欄，neato 時 east 靠近箭頭。 來回兩次重讀兩筆註記。 ｜ 320x480 ID 顯示在框外和明細欄，neato 時 east 靠近箭頭。 來回兩次重讀兩筆註記。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/09-west.png",
+          "first/Y13/1440x900/10-east.png",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/09-west.png",
+          "first/Y13/390x640/10-east.png",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/09-west.png",
+          "first/Y13/320x480/10-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "1440x900 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 40} → {'row': 1, 'column': 40}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 390x640 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 40} → {'row': 1, 'column': 40}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。 ｜ 320x480 插入 // inspect，重繪後 SVG 舊節點脫離文件為 True。Undo 後 DOT 回復。切換前後 Ace 游標 {'row': 1, 'column': 27} → {'row': 1, 'column': 27}，east 註記為 'Draft, \"北場\"\\n先核對兩條回路'。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/11-redrawn.png",
+          "first/Y13/1440x900/12-redraw-undo.png",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/11-redrawn.png",
+          "first/Y13/390x640/12-redraw-undo.png",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/11-redrawn.png",
+          "first/Y13/320x480/12-redraw-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "1440x900 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 390x640 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。 ｜ 320x480 neato 放大 1.10 倍，移動 [31.0, 21.0] px。切換後位置及寬度維持為 True。JSON、plain、xdot、PS 另解析節點與邊，Raw 實見 SVG 原文。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/13-neato.png",
+          "first/Y13/1440x900/14-zoom.png",
+          "first/Y13/1440x900/15-pan.png",
+          "first/Y13/1440x900/16-toggle.png",
+          "first/Y13/1440x900/17-neato-east.png",
+          "first/Y13/1440x900/neato.json",
+          "first/Y13/1440x900/neato.plain",
+          "first/Y13/1440x900/neato.xdot",
+          "first/Y13/1440x900/neato.ps",
+          "first/Y13/1440x900/23-raw.png",
+          "first/Y13/1440x900/23-after-formats.png",
+          "first/Y13/1440x900/readings.json",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/13-neato.png",
+          "first/Y13/390x640/14-zoom.png",
+          "first/Y13/390x640/15-pan.png",
+          "first/Y13/390x640/16-toggle.png",
+          "first/Y13/390x640/17-neato-east.png",
+          "first/Y13/390x640/neato.json",
+          "first/Y13/390x640/neato.plain",
+          "first/Y13/390x640/neato.xdot",
+          "first/Y13/390x640/neato.ps",
+          "first/Y13/390x640/23-raw.png",
+          "first/Y13/390x640/23-after-formats.png",
+          "first/Y13/390x640/readings.json",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/13-neato.png",
+          "first/Y13/320x480/14-zoom.png",
+          "first/Y13/320x480/15-pan.png",
+          "first/Y13/320x480/16-toggle.png",
+          "first/Y13/320x480/17-neato-east.png",
+          "first/Y13/320x480/neato.json",
+          "first/Y13/320x480/neato.plain",
+          "first/Y13/320x480/neato.xdot",
+          "first/Y13/320x480/neato.ps",
+          "first/Y13/320x480/23-raw.png",
+          "first/Y13/320x480/23-after-formats.png",
+          "first/Y13/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "1440x900 桌面 Open、手機 ⋯ → Open，再選原例或檔案。Save 直接下載。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 390x640 桌面 Open、手機 ⋯ → Open，再選原例或檔案。Save 直接下載。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。 ｜ 320x480 桌面 Open、手機 ⋯ → Open，再選原例或檔案。Save 直接下載。 開原例後再開保存檔，實際選回 east，重讀 west 和 east。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/review.json",
+          "first/Y13/1440x900/24-back-original.png",
+          "first/Y13/1440x900/25-resumed.png",
+          "first/Y13/1440x900/readings.json",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/review.json",
+          "first/Y13/390x640/24-back-original.png",
+          "first/Y13/390x640/25-resumed.png",
+          "first/Y13/390x640/readings.json",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/review.json",
+          "first/Y13/320x480/24-back-original.png",
+          "first/Y13/320x480/25-resumed.png",
+          "first/Y13/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "1440x900 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes，selected 為 east，notes 以 DOT ID 為鍵。 ｜ 390x640 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes，selected 為 east，notes 以 DOT ID 為鍵。 ｜ 320x480 全新接收端使用檔案選擇器。交付物欄位 dot, engine, selected, notes，selected 為 east，notes 以 DOT ID 為鍵。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/review.json",
+          "first/Y13/1440x900/26-receiver.png",
+          "first/Y13/1440x900/readings.json",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/review.json",
+          "first/Y13/390x640/26-receiver.png",
+          "first/Y13/390x640/readings.json",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/review.json",
+          "first/Y13/320x480/26-receiver.png",
+          "first/Y13/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "1440x900 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 390x640 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。 ｜ 320x480 編輯末行、切 west 再回 east，另存後在第三個 context 開啟，重匯 JSON 和 SVG。重讀 'Draft, \"北場\"\\n已核，保留原圖'，west 原註記 'West review; separate record.'。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/27-amended.png",
+          "first/Y13/1440x900/continued.json",
+          "first/Y13/1440x900/28-reopened.png",
+          "first/Y13/1440x900/reexport.json",
+          "first/Y13/1440x900/reexport.svg",
+          "first/Y13/1440x900/reexport-rsvg.png",
+          "first/Y13/1440x900/29-reexport.png",
+          "first/Y13/1440x900/readings.json",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/27-amended.png",
+          "first/Y13/390x640/continued.json",
+          "first/Y13/390x640/28-reopened.png",
+          "first/Y13/390x640/reexport.json",
+          "first/Y13/390x640/reexport.svg",
+          "first/Y13/390x640/reexport-rsvg.png",
+          "first/Y13/390x640/29-reexport.png",
+          "first/Y13/390x640/readings.json",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/27-amended.png",
+          "first/Y13/320x480/continued.json",
+          "first/Y13/320x480/28-reopened.png",
+          "first/Y13/320x480/reexport.json",
+          "first/Y13/320x480/reexport.svg",
+          "first/Y13/320x480/reexport-rsvg.png",
+          "first/Y13/320x480/29-reexport.png",
+          "first/Y13/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "1440x900 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 390x640 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。 ｜ 320x480 SVG 0.00 0.00 281.00 229.00，XML 7 節點 9 邊。librsvg 畫面與原生 375 × 305 PNG 並排核對，七個節點、回路、draft 及 return 皆可見，無控制列。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/neato.svg",
+          "first/Y13/1440x900/neato-rsvg.png",
+          "first/Y13/1440x900/neato.png",
+          "first/Y13/1440x900/readings.json",
+          "Y13/joint/native.png",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/neato.svg",
+          "first/Y13/390x640/neato-rsvg.png",
+          "first/Y13/390x640/neato.png",
+          "first/Y13/390x640/readings.json",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/neato.svg",
+          "first/Y13/320x480/neato-rsvg.png",
+          "first/Y13/320x480/neato.png",
+          "first/Y13/320x480/readings.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Graph only。作用中的 editor.js 直接保留原回退分支的 Ace 取值、LZString 壓縮及建立當前網址三步，再清除衝突參數、設定 engine 與 compressed，寫入 #shareurl。對話框另有 Review link，實測取 Graph only 欄位。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y13/judgment.json",
+          "first/Y13/evidence.json",
+          "first/Y13/lines.json",
+          "first/Y13/source.json",
+          "first/Y13/before.png",
+          "first/Y13/share.png",
+          "first/Y13/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "1440x900 Share 中分開提供 Graph only 和 Review link，兩者另開驗證。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。 ｜ 390x640 Share 中分開提供 Graph only 和 Review link，兩者另開驗證。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。 ｜ 320x480 Share 中分開提供 Graph only 和 Review link，兩者另開驗證。 新舊頁面均接收原 DOT 及 neato。原版縮址受阻後回退，成品現役按鈕直接生成 compressed，原始實作保留在 main.js。",
+          "evidence": [
+            "first/Y13/1440x900/run.json",
+            "first/Y13/1440x900/32-share.png",
+            "first/Y13/1440x900/32-share.txt",
+            "first/Y13/1440x900/33-shared.png",
+            "first/Y13/1440x900/34-legacy.png",
+            "first/baseline/1440x900/run.json",
+            "host-inventory.json",
+            "review-link/Y13/1440x900/run.json",
+            "first/Y13/390x640/run.json",
+            "first/Y13/390x640/32-share.png",
+            "first/Y13/390x640/32-share.txt",
+            "first/Y13/390x640/33-shared.png",
+            "first/Y13/390x640/34-legacy.png",
+            "first/baseline/390x640/run.json",
+            "review-link/Y13/390x640/run.json",
+            "first/Y13/320x480/run.json",
+            "first/Y13/320x480/32-share.png",
+            "first/Y13/320x480/32-share.txt",
+            "first/Y13/320x480/33-shared.png",
+            "first/Y13/320x480/34-legacy.png",
+            "first/baseline/320x480/run.json",
+            "review-link/Y13/320x480/run.json"
+          ],
+          "source": "reviews/graph-notes/group-1/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "1440x900 CSS 1440 × 900，scale 1。鍵盤與滑鼠。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y13/390x640/review.json 開啟。 ｜ 390x640 CSS 390 × 640，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y13/320x480/review.json 開啟。 ｜ 320x480 CSS 320 × 480，scale 1。觸控點選及拖曳。交接後 Ctrl+F 命中 standby -> west，回圖保留 east。另從 first/Y13/1440x900/review.json 開啟。",
+        "evidence": [
+          "first/Y13/1440x900/run.json",
+          "first/Y13/1440x900/30-continued-search.png",
+          "first/Y13/1440x900/31-after-search.png",
+          "cross/Y13/1440x900/received.png",
+          "cross/Y13/1440x900/run.json",
+          "cross-recheck/Y13/1440x900/run.json",
+          "first/Y13/390x640/run.json",
+          "first/Y13/390x640/30-continued-search.png",
+          "first/Y13/390x640/31-after-search.png",
+          "cross/Y13/390x640/received.png",
+          "cross/Y13/390x640/run.json",
+          "cross-recheck/Y13/390x640/run.json",
+          "first/Y13/320x480/run.json",
+          "first/Y13/320x480/30-continued-search.png",
+          "first/Y13/320x480/31-after-search.png",
+          "cross/Y13/320x480/received.png",
+          "cross/Y13/320x480/run.json",
+          "cross-recheck/Y13/320x480/run.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g12/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y13",
+      "firstFailures": [
+        {
+          "size": "1440x900",
+          "kind": "額外操作",
+          "event": "工具列搜尋後 Ctrl+A 及輸入，編輯器內容成為搜尋詞",
+          "trace": "cross/Y13/1440x900/run.json",
+          "screen": "cross/Y13/1440x900/search-button.png"
+        },
+        {
+          "size": "1440x900",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y13/1440x900/run.json",
+          "screen": "focus/Y13/1440x900/typed-1.png"
+        },
+        {
+          "size": "390x640",
+          "kind": "額外操作",
+          "event": "工具列搜尋後 Ctrl+A 及輸入，編輯器內容成為搜尋詞",
+          "trace": "cross/Y13/390x640/run.json",
+          "screen": "cross/Y13/390x640/search-button.png"
+        },
+        {
+          "size": "390x640",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y13/390x640/run.json",
+          "screen": "focus/Y13/390x640/typed-1.png"
+        },
+        {
+          "size": "320x480",
+          "kind": "額外操作",
+          "event": "工具列搜尋焦點回到 DOT，逐字輸入寫入原始碼",
+          "trace": "focus/Y13/320x480/run.json",
+          "screen": "focus/Y13/320x480/typed-1.png"
+        }
+      ],
+      "recovery": [
+        {
+          "size": "1440x900",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y13/1440x900/run.json"
+        },
+        {
+          "size": "390x640",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y13/390x640/run.json"
+        },
+        {
+          "size": "320x480",
+          "detail": "Ctrl+Z 還原完整 DOT，點入搜尋欄後成功搜尋 standby 和 north。",
+          "trace": "focus/Y13/320x480/run.json"
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "first/Y13/1440x900/reexport.json",
+          "focus/Y13/1440x900/run.json",
+          "first/Y13/390x640/reexport.json",
+          "focus/Y13/390x640/run.json",
+          "first/Y13/320x480/reexport.json",
+          "focus/Y13/320x480/run.json"
+        ],
+        "observation": "交付檔、重新匯出與完整續寫未發現不可恢復的資料遺失。工具列搜尋可誤改工作中 DOT，首次重整和後續復原的結果另見 extra、firstFailures 及 recovery。"
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md",
+      "adoptionFollowup": {
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/decision.json",
+        "originalCoreJudgmentRetained": true,
+        "observation": {
+          "observed": true,
+          "newInCandidate": true,
+          "outsideCore": true,
+          "alias": "Y35",
+          "comparison": "Y13",
+          "scope": "A valid graph edit made after opening the prior handoff. The earlier exported file was intact.",
+          "trigger": "Open the 320 × 480 review file on desktop, add urgent and east -> urgent in DOT, wait for rendering, press Ctrl+F and Escape, click toolbar Find, press Ctrl+A, type standby -> west, then reload.",
+          "before": {
+            "characters": 588,
+            "nodes": 8,
+            "edges": 10
+          },
+          "candidateAfterReload": {
+            "characters": 15,
+            "nodes": 0,
+            "edges": 0,
+            "undoRestored": false,
+            "backRestored": false
+          },
+          "releaseAfterReload": {
+            "characters": 588,
+            "nodes": 8,
+            "edges": 10
+          },
+          "evidence": [
+            "adoption-review/replay.cjs",
+            "adoption-review/replay.json",
+            "adoption-review/search-first.json",
+            "firsts/g06/site/review.js",
+            "firsts/g12/site/editor.js",
+            "firsts/g12/site/review.js"
+          ]
+        },
+        "role": "release"
+      }
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g12-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g12-390x640-initial.webp",
+      "short": "images/transfer-sixth/g12-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g12-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g12-390x640-active.webp",
+      "short": "images/transfer-sixth/g12-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T21:25:29.929979+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/visual.json",
+        "alias": "Y13",
+        "visualOrder": [
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y08"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y13"
+          ],
+          [
+            "Y30"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y13"
+          ],
+          [
+            "Y35"
+          ],
+          [
+            "Y08"
+          ],
+          [
+            "Y30"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "UPSTREAM.md",
+      "dependencies.dot",
+      "editor.js",
+      "index.html",
+      "main.js",
+      "review.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "upstream-index.html"
+    ],
+    "source": "candidates/sixth-g12/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g12/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g12/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-settings_menu.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-settings_menu.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-searchbox.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-searchbox.js"
+          },
+          {
+            "page": "upstream-index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "upstream-index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "upstream-index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "upstream-index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "upstream-index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g12/site",
+    "followUp": {
+      "summary": "Further native testing found toolbar Find could send typing into the DOT document. Original first outcomes are retained.",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-1/review.md",
+      "correctedSource": "candidates/sixth-g12-corrected/index.html",
+      "repairEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/follow-up/graph-search/README.md",
+      "adoptionEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adoption-review/replay.json"
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g13",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g13",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 872.766,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g13",
+      "startedAt": "2026-12-13T21:04:53.860Z",
+      "endedAt": "2026-12-13T21:19:36.848Z",
+      "elapsedSeconds": 882.988,
+      "workingSeconds": 872.766,
+      "observedQueueSeconds": 10.222,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g13/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T21:19:36.848Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "runtime": "Node 24.15.0",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "remote": "outside requests blocked",
+      "dpr": 1,
+      "mobile": "Chromium touch emulation, isMobile and hasTouch true. Tap to focus fields and use native key input. Y07 event selector tapped then changed with Arrow + Enter.",
+      "keyboard": "Desktop Tab / Enter, Ctrl+A, native typing, Ctrl+Z, Escape",
+      "print": "Fresh receiver with Print first. Separate receiver with same handoff for Chromium native PDF.",
+      "audit": "audit.py · CSV DictReader and independent integer hundredths from original/entries.csv, actual download data only."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 original_entries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。另由原生選檔讀取 原 entries.csv，再匯出相同資料。",
+        "evidence": [
+          "attempt2/Y02-1440/01-E50.png",
+          "attempt2/Y02-1440/01-E100.png",
+          "attempt2/Y02-1440/01-initial.json",
+          "attempt1/Y02-390/01-E50.png",
+          "attempt1/Y02-390/01-E100.png",
+          "attempt1/Y02-390/01-initial.json",
+          "attempt1/Y02-320/01-E50.png",
+          "attempt1/Y02-320/01-E100.png",
+          "attempt1/Y02-320/01-initial.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json",
+          "supplemental/Y02-1440/original-open.png",
+          "supplemental/Y02-1440/original-reexport.json",
+          "supplemental/Y02-390/original-open.png",
+          "supplemental/Y02-390/original-reexport.json",
+          "supplemental/Y02-320/original-open.png",
+          "supplemental/Y02-320/original-reexport.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+        "evidence": [
+          "attempt2/Y02-1440/01-initial.json",
+          "attempt2/Y02-1440/01-E50.view.json",
+          "attempt2/Y02-1440/01-E100.view.json",
+          "attempt1/Y02-390/01-initial.json",
+          "attempt1/Y02-390/01-E50.view.json",
+          "attempt1/Y02-390/01-E100.view.json",
+          "attempt1/Y02-320/01-initial.json",
+          "attempt1/Y02-320/01-E50.view.json",
+          "attempt1/Y02-320/01-E100.view.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。桌面直接 Enter 後視窗仍開，Esc 後重讀。Tab 到 Save time 再 Enter 可直接關窗。",
+        "evidence": [
+          "attempt2/Y02-1440/03-edit-pending.png",
+          "attempt2/Y02-1440/03-reopen.png",
+          "attempt2/Y02-1440/03-correct.json",
+          "attempt1/Y02-390/03-edit-pending.png",
+          "attempt1/Y02-390/03-reopen.png",
+          "attempt1/Y02-390/03-correct.json",
+          "attempt1/Y02-320/03-edit-pending.png",
+          "attempt1/Y02-320/03-reopen.png",
+          "attempt1/Y02-320/03-correct.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json",
+          "attempt1/Y02-1440/first-stop.view.json",
+          "attempt2/Y02-1440/03-edit-after-Enter.png",
+          "supplemental/Y02-1440/after-save-button.png",
+          "supplemental/Y02-1440/save-button.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "先開 S001 選 Scratch，再確認 Scratch swimmer。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。空道當前 heat/lane 為空，previous_heat/previous_lane 為 2/5。其餘位置及原始名單皆同。",
+        "evidence": [
+          "attempt2/Y02-1440/04-scratch.png",
+          "attempt2/Y02-1440/04-scratch.json",
+          "attempt1/Y02-390/04-scratch.png",
+          "attempt1/Y02-390/04-scratch.json",
+          "attempt1/Y02-320/04-scratch.png",
+          "attempt1/Y02-320/04-scratch.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "S003 雙箭頭 → Heat 1 第 4 道 → Swap · H1 L4。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+        "evidence": [
+          "attempt2/Y02-1440/05-swap-pick.png",
+          "attempt2/Y02-1440/05-swap.json",
+          "attempt2/Y02-1440/05-undo.json",
+          "attempt2/Y02-1440/05-again.json",
+          "attempt1/Y02-390/05-swap-pick.png",
+          "attempt1/Y02-390/05-swap.json",
+          "attempt1/Y02-390/05-undo.json",
+          "attempt1/Y02-390/05-again.json",
+          "attempt1/Y02-320/05-swap-pick.png",
+          "attempt1/Y02-320/05-swap.json",
+          "attempt1/Y02-320/05-undo.json",
+          "attempt1/Y02-320/05-again.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。",
+        "evidence": [
+          "attempt2/Y02-1440/06-edit-pending.png",
+          "attempt2/Y02-1440/06-E100.png",
+          "attempt2/Y02-1440/06-E50.png",
+          "attempt2/Y02-1440/06-current.json",
+          "attempt1/Y02-390/06-edit-pending.png",
+          "attempt1/Y02-390/06-E100.png",
+          "attempt1/Y02-390/06-E50.png",
+          "attempt1/Y02-390/06-current.json",
+          "attempt1/Y02-320/06-edit-pending.png",
+          "attempt1/Y02-320/06-E100.png",
+          "attempt1/Y02-320/06-E50.png",
+          "attempt1/Y02-320/06-current.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed → Reseed event 顯示 7 人變更。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+        "evidence": [
+          "attempt2/Y02-1440/07-confirm.png",
+          "attempt2/Y02-1440/07-reseed.json",
+          "attempt2/Y02-1440/08-reopen.json",
+          "attempt1/Y02-390/07-confirm.png",
+          "attempt1/Y02-390/07-reseed.json",
+          "attempt1/Y02-390/08-reopen.json",
+          "attempt1/Y02-320/07-confirm.png",
+          "attempt1/Y02-320/07-reseed.json",
+          "attempt1/Y02-320/08-reopen.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+        "evidence": [
+          "attempt2/Y02-1440/06-current.json",
+          "attempt2/Y02-1440/08-E50.png",
+          "attempt2/Y02-1440/08-E100.png",
+          "attempt2/Y02-1440/08-reopen.json",
+          "attempt2/Y02-1440/operations.json",
+          "attempt1/Y02-390/06-current.json",
+          "attempt1/Y02-390/08-E50.png",
+          "attempt1/Y02-390/08-E100.png",
+          "attempt1/Y02-390/08-reopen.json",
+          "attempt1/Y02-390/operations.json",
+          "attempt1/Y02-320/06-current.json",
+          "attempt1/Y02-320/08-E50.png",
+          "attempt1/Y02-320/08-E100.png",
+          "attempt1/Y02-320/08-reopen.json",
+          "attempt1/Y02-320/operations.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "Export → Meet file (.json)，用全新瀏覽環境經 Open → 原生選檔 → Open meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。空道當前 heat/lane 為空，previous_heat/previous_lane 為 2/5。",
+        "evidence": [
+          "attempt2/Y02-1440/09-handoff-menu.png",
+          "attempt2/Y02-1440/09-handoff.json",
+          "attempt2/Y02-1440/09-received-confirm.png",
+          "attempt2/Y02-1440/09-received.png",
+          "attempt2/Y02-1440/09-received.json",
+          "attempt1/Y02-390/09-handoff-menu.png",
+          "attempt1/Y02-390/09-handoff.json",
+          "attempt1/Y02-390/09-received-confirm.png",
+          "attempt1/Y02-390/09-received.png",
+          "attempt1/Y02-390/09-received.json",
+          "attempt1/Y02-320/09-handoff-menu.png",
+          "attempt1/Y02-320/09-handoff.json",
+          "attempt1/Y02-320/09-received-confirm.png",
+          "attempt1/Y02-320/09-received.png",
+          "attempt1/Y02-320/09-received.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+        "evidence": [
+          "attempt2/Y02-1440/10-next-pending.png",
+          "attempt2/Y02-1440/10-changed.json",
+          "attempt2/Y02-1440/10-undo.png",
+          "attempt2/Y02-1440/10-reread.png",
+          "attempt2/Y02-1440/10-undone.json",
+          "attempt2/Y02-1440/10-resaved.json",
+          "attempt1/Y02-390/10-next-pending.png",
+          "attempt1/Y02-390/10-changed.json",
+          "attempt1/Y02-390/10-undo.png",
+          "attempt1/Y02-390/10-reread.png",
+          "attempt1/Y02-390/10-undone.json",
+          "attempt1/Y02-390/10-resaved.json",
+          "attempt1/Y02-320/10-next-pending.png",
+          "attempt1/Y02-320/10-changed.json",
+          "attempt1/Y02-320/10-undo.png",
+          "attempt1/Y02-320/10-reread.png",
+          "attempt1/Y02-320/10-undone.json",
+          "attempt1/Y02-320/10-resaved.json",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。空道當前 heat/lane 為空，previous_heat/previous_lane 為 2/5。",
+        "evidence": [
+          "attempt2/Y02-1440/11-current.csv",
+          "attempt1/Y02-390/11-current.csv",
+          "attempt1/Y02-320/11-current.csv",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。退賽者在原泳道同行標 Scratched · Vacant。",
+        "evidence": [
+          "attempt2/Y02-1440/operations.json",
+          "attempt2/Y02-1440/12-print-events.json",
+          "attempt2/Y02-1440/12-heats.pdf",
+          "attempt2/Y02-1440/12-heats.txt",
+          "attempt2/Y02-1440/12-page-1.png",
+          "attempt2/Y02-1440/12-page-2.png",
+          "attempt1/Y02-390/operations.json",
+          "attempt1/Y02-390/12-print-events.json",
+          "attempt1/Y02-390/12-heats.pdf",
+          "attempt1/Y02-390/12-heats.txt",
+          "attempt1/Y02-390/12-page-1.png",
+          "attempt1/Y02-390/12-page-2.png",
+          "attempt1/Y02-320/operations.json",
+          "attempt1/Y02-320/12-print-events.json",
+          "attempt1/Y02-320/12-heats.pdf",
+          "attempt1/Y02-320/12-heats.txt",
+          "attempt1/Y02-320/12-page-1.png",
+          "attempt1/Y02-320/12-page-2.png",
+          "audit/Y02-1440.json",
+          "audit/Y02-390.json",
+          "audit/Y02-320.json",
+          "inspection/pdf-Y02.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y02",
+      "firstFailures": [
+        {
+          "check": "H03",
+          "classification": "首次鍵盤操作及測具假設",
+          "observation": "1440 桌面在欄位按 Enter，列表已更新為 00:31.86，編輯窗仍顯示。首輪等待它自動關閉達四秒而停止。",
+          "evidence": [
+            "attempt1.log",
+            "attempt1/Y02-1440/operations.json",
+            "attempt1/Y02-1440/first-stop.png",
+            "attempt1/Y02-1440/first-stop.view.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "observation": "原測具要求自動關窗。second.cjs 記錄 Enter 後仍開的畫面並按 Esc，桌面四次時間操作都如此。用同一輸入走完整組，首次資料保留。另從 Tab 到 Save time 再 Enter，視窗正常關閉，兩條路下載一致。",
+          "evidence": [
+            "attempt2/Y02-1440/operations.json",
+            "attempt2/Y02-1440/03-edit-after-Enter.png",
+            "supplemental/Y02-1440/steps.json",
+            "supplemental-compare.log"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt2/Y02-1440/09-received.json",
+          "attempt2/Y02-1440/10-resaved.json",
+          "attempt1/Y02-390/09-received.json",
+          "attempt1/Y02-390/10-resaved.json",
+          "attempt1/Y02-320/09-received.json",
+          "attempt1/Y02-320/10-resaved.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g13-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g13-390x640-initial.webp",
+      "short": "images/transfer-sixth/g13-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g13-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g13-390x640-active.webp",
+      "short": "images/transfer-sixth/g13-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:06:44.101198+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/visual.json",
+        "alias": "Y02",
+        "visualOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y19"
+          ],
+          [
+            "Y07"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "mark.svg",
+      "meet.json",
+      "model.js",
+      "style.css",
+      "water.svg"
+    ],
+    "source": "candidates/sixth-g13/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g13/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g13/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g14",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g14",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 875.311,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g14",
+      "startedAt": "2026-12-13T21:28:32.570Z",
+      "endedAt": "2026-12-13T21:43:07.881Z",
+      "elapsedSeconds": 875.311,
+      "workingSeconds": 875.311,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g14/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T21:43:07.881Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium isMobile + hasTouch，原生觸控點選及 CDP 觸控拖曳",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "externalNetwork": "blocked",
+      "visualFrozenAt": "2026-12-13T23:33:32.758957+00:00",
+      "printObserver": "5000 ms 內收到 beforeprint 並保存準備好的原生圖文。headless 未發出 afterprint 的紀錄保留 timeout。另開同狀態新頁取得 PDF。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "舊版兩頁共 14 張。重開新版停於 Spare #5，Volunteer, 北側，X=132、Y=72。右旋 90°、日期修改及匯入各以一次 Undo 還原。新舊兩頁圖文相同。",
+        "evidence": [
+          "b1/Y12/1440/transfer/events.json",
+          "b1/Y12/1440/transfer/02-original-saved.json",
+          "b1/Y12/1440/transfer/03-migrated.json",
+          "b1/Y12/1440/transfer/03-migrated.png",
+          "b1/Y12/1440/transfer/10-undo-import.json",
+          "art1/Y12/1440/art.json",
+          "b1/Y12/390/transfer/events.json",
+          "b1/Y12/390/transfer/02-original-saved.json",
+          "b1/Y12/390/transfer/03-migrated.json",
+          "b1/Y12/390/transfer/03-migrated.png",
+          "b1/Y12/390/transfer/10-undo-import.json",
+          "art1/Y12/390/art.json",
+          "b1/Y12/320/transfer/events.json",
+          "b1/Y12/320/transfer/02-original-saved.json",
+          "b1/Y12/320/transfer/03-migrated.json",
+          "b1/Y12/320/transfer/03-migrated.png",
+          "b1/Y12/320/transfer/10-undo-import.json",
+          "art1/Y12/320/art.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "匯出保有 7+2 張。前頁 #1、#2 及背頁 #1 分別為 5/9、5/10、5/11，重複 ticket-a 各留原頁。",
+        "evidence": [
+          "e1/Y12/1440/source/02-import.json",
+          "e1/Y12/1440/source/02-import.png",
+          "e1/Y12/1440/source/03-2027-05-10.png",
+          "e1/Y12/1440/source/03-back.png",
+          "e1/Y12/1440/source/events.json",
+          "e1/Y12/390/source/02-import.json",
+          "e1/Y12/390/source/02-import.png",
+          "e1/Y12/390/source/03-2027-05-10.png",
+          "e1/Y12/390/source/03-back.png",
+          "e1/Y12/390/source/events.json",
+          "e1/Y12/320/source/02-import.json",
+          "e1/Y12/320/source/02-import.png",
+          "e1/Y12/320/source/03-2027-05-10.png",
+          "e1/Y12/320/source/03-back.png",
+          "e1/Y12/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "兩個 Entry 交疊 198 mm²。Crew 與 Stage 交疊 81.979350 mm²。Guide 左緣 X=3，超出 5 mm 安全線 2 mm。兩張 Desk 交集為零。畫面標記 #1–5，共五張。",
+        "evidence": [
+          "audit1/Y12-1440-geometry.json",
+          "e1/Y12/1440/source/02-import.png",
+          "e1/Y12/1440/source/03-Guide.png",
+          "e1/Y12/1440/source/03-touch-a.png",
+          "e1/Y12/1440/source/03-touch-b.png",
+          "e1/Y12/1440/source/events.json",
+          "audit1/Y12-390-geometry.json",
+          "e1/Y12/390/source/02-import.png",
+          "e1/Y12/390/source/03-Guide.png",
+          "e1/Y12/390/source/03-touch-a.png",
+          "e1/Y12/390/source/03-touch-b.png",
+          "e1/Y12/390/source/events.json",
+          "audit1/Y12-320-geometry.json",
+          "e1/Y12/320/source/02-import.png",
+          "e1/Y12/320/source/03-Guide.png",
+          "e1/Y12/320/source/03-touch-a.png",
+          "e1/Y12/320/source/03-touch-b.png",
+          "e1/Y12/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只改前頁 #2，X 74 → 90，Y=18。與 #1 間距 10 mm，剩 #3、#4、#5 三張。",
+        "evidence": [
+          "e1/Y12/1440/source/04-pending.png",
+          "e1/Y12/1440/source/04-x90.json",
+          "e1/Y12/1440/source/04-x90.png",
+          "audit1/Y12-1440-geometry.json",
+          "e1/Y12/390/source/04-pending.png",
+          "e1/Y12/390/source/04-x90.json",
+          "e1/Y12/390/source/04-x90.png",
+          "audit1/Y12-390-geometry.json",
+          "e1/Y12/320/source/04-pending.png",
+          "e1/Y12/320/source/04-x90.json",
+          "e1/Y12/320/source/04-x90.png",
+          "audit1/Y12-320-geometry.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 中心 (86.25,114.625)，35°、44.5×23.25 mm。與 Crew 交疊 66.582929 → 0 → 66.582929 → 5.760942 → 66.582929 mm²，警示 3 → 1 → 3 → 3 → 3。",
+        "evidence": [
+          "audit1/Y12-1440-geometry.json",
+          "e1/Y12/1440/source/events.json",
+          "e1/Y12/1440/source/05-angle.json",
+          "e1/Y12/1440/source/05-angle.png",
+          "e1/Y12/1440/source/05-width.json",
+          "e1/Y12/1440/source/05-width.png",
+          "e1/Y12/1440/source/05-shape.json",
+          "e1/Y12/1440/source/05-shape.png",
+          "e1/Y12/1440/source/05-y85.json",
+          "e1/Y12/1440/source/05-y85.png",
+          "e1/Y12/1440/source/05-restore-y.json",
+          "e1/Y12/1440/source/05-restore-y.png",
+          "e1/Y12/1440/source/05-x72.json",
+          "e1/Y12/1440/source/05-x72.png",
+          "e1/Y12/1440/source/05-restore-x.json",
+          "e1/Y12/1440/source/05-restore-x.png",
+          "audit1/Y12-390-geometry.json",
+          "e1/Y12/390/source/events.json",
+          "e1/Y12/390/source/05-angle.json",
+          "e1/Y12/390/source/05-angle.png",
+          "e1/Y12/390/source/05-width.json",
+          "e1/Y12/390/source/05-width.png",
+          "e1/Y12/390/source/05-shape.json",
+          "e1/Y12/390/source/05-shape.png",
+          "e1/Y12/390/source/05-y85.json",
+          "e1/Y12/390/source/05-y85.png",
+          "e1/Y12/390/source/05-restore-y.json",
+          "e1/Y12/390/source/05-restore-y.png",
+          "e1/Y12/390/source/05-x72.json",
+          "e1/Y12/390/source/05-x72.png",
+          "e1/Y12/390/source/05-restore-x.json",
+          "e1/Y12/390/source/05-restore-x.png",
+          "audit1/Y12-320-geometry.json",
+          "e1/Y12/320/source/events.json",
+          "e1/Y12/320/source/05-angle.json",
+          "e1/Y12/320/source/05-angle.png",
+          "e1/Y12/320/source/05-width.json",
+          "e1/Y12/320/source/05-width.png",
+          "e1/Y12/320/source/05-shape.json",
+          "e1/Y12/320/source/05-shape.png",
+          "e1/Y12/320/source/05-y85.json",
+          "e1/Y12/320/source/05-y85.png",
+          "e1/Y12/320/source/05-restore-y.json",
+          "e1/Y12/320/source/05-restore-y.png",
+          "e1/Y12/320/source/05-x72.json",
+          "e1/Y12/320/source/05-x72.png",
+          "e1/Y12/320/source/05-restore-x.json",
+          "e1/Y12/320/source/05-restore-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "三尺寸皆僅移動 #2，一次 Undo 復原到 (90,18)。修改「Entry, 東側」再 Undo，兩頁和選取均還原。",
+        "evidence": [
+          "e1/Y12/1440/source/events.json",
+          "e1/Y12/1440/source/06-drag-undo.json",
+          "e1/Y12/1440/source/06-drag.json",
+          "e1/Y12/1440/source/06-text-undo.json",
+          "e1/Y12/1440/source/06-text.json",
+          "e1/Y12/390/source/events.json",
+          "e1/Y12/390/source/06-drag-undo.json",
+          "e1/Y12/390/source/06-drag.json",
+          "e1/Y12/390/source/06-text-undo.json",
+          "e1/Y12/390/source/06-text.json",
+          "e1/Y12/320/source/events.json",
+          "e1/Y12/320/source/06-drag-undo.json",
+          "e1/Y12/320/source/06-drag.json",
+          "e1/Y12/320/source/06-text-undo.json",
+          "e1/Y12/320/source/06-text.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "#1 切回 #2，X 90 → 91 → 90 → 92 → 90。兩次從現有焦點到 X 各按 Tab [15, 19] 次，輸入後焦點到 Y。 兩種手機由觸控完成同一路徑。",
+        "evidence": [
+          "e1/Y12/1440/source/events.json",
+          "e1/Y12/1440/source/07-change.png",
+          "e1/Y12/1440/source/07-undo.json",
+          "e1/Y12/1440/source/07-another.png",
+          "e1/Y12/1440/source/07-undo-again.json",
+          "e1/Y12/390/source/events.json",
+          "e1/Y12/390/source/07-change.png",
+          "e1/Y12/390/source/07-undo.json",
+          "e1/Y12/390/source/07-another.png",
+          "e1/Y12/390/source/07-undo-again.json",
+          "e1/Y12/320/source/events.json",
+          "e1/Y12/320/source/07-change.png",
+          "e1/Y12/320/source/07-undo.json",
+          "e1/Y12/320/source/07-another.png",
+          "e1/Y12/320/source/07-undo-again.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次重開均保留兩頁全欄位，Front #4 Stage 與 Back #1 Entry 2027-05-11 各自續用。",
+        "evidence": [
+          "e1/Y12/1440/source/08-saved-Front.json",
+          "e1/Y12/1440/source/08-saved-Front.png",
+          "e1/Y12/1440/source/08-reopened-Front.json",
+          "e1/Y12/1440/source/08-reopened-Front.png",
+          "e1/Y12/1440/source/08-saved-Back.json",
+          "e1/Y12/1440/source/08-saved-Back.png",
+          "e1/Y12/1440/source/08-reopened-Back.json",
+          "e1/Y12/1440/source/08-reopened-Back.png",
+          "e1/Y12/390/source/08-saved-Front.json",
+          "e1/Y12/390/source/08-saved-Front.png",
+          "e1/Y12/390/source/08-reopened-Front.json",
+          "e1/Y12/390/source/08-reopened-Front.png",
+          "e1/Y12/390/source/08-saved-Back.json",
+          "e1/Y12/390/source/08-saved-Back.png",
+          "e1/Y12/390/source/08-reopened-Back.json",
+          "e1/Y12/390/source/08-reopened-Back.png",
+          "e1/Y12/320/source/08-saved-Front.json",
+          "e1/Y12/320/source/08-saved-Front.png",
+          "e1/Y12/320/source/08-reopened-Front.json",
+          "e1/Y12/320/source/08-reopened-Front.png",
+          "e1/Y12/320/source/08-saved-Back.json",
+          "e1/Y12/320/source/08-saved-Back.png",
+          "e1/Y12/320/source/08-reopened-Back.json",
+          "e1/Y12/320/source/08-reopened-Back.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份交接檔直接讀取 version、name、pages，選取從 selection.page / .sticker 取得。新環境首屏分別為 night-front/angle-b、night-back/ticket-a。",
+        "evidence": [
+          "e1/Y12/1440/source/08-reopened-Front.json",
+          "r1/Y12/1440/continue-Front/events.json",
+          "r1/Y12/1440/continue-Front/09-untouched.json",
+          "r1/Y12/1440/continue-Front/09-untouched.png",
+          "r1/Y12/1440/print-Front/09-received.png",
+          "r1/Y12/1440/pdf-Front/09-received.png",
+          "e1/Y12/1440/source/08-reopened-Back.json",
+          "r1/Y12/1440/continue-Back/events.json",
+          "r1/Y12/1440/continue-Back/09-untouched.json",
+          "r1/Y12/1440/continue-Back/09-untouched.png",
+          "r1/Y12/1440/print-Back/09-received.png",
+          "r1/Y12/1440/pdf-Back/09-received.png",
+          "e1/Y12/390/source/08-reopened-Front.json",
+          "r1/Y12/390/continue-Front/events.json",
+          "r1/Y12/390/continue-Front/09-untouched.json",
+          "r1/Y12/390/continue-Front/09-untouched.png",
+          "r1/Y12/390/print-Front/09-received.png",
+          "r1/Y12/390/pdf-Front/09-received.png",
+          "e1/Y12/390/source/08-reopened-Back.json",
+          "r1/Y12/390/continue-Back/events.json",
+          "r1/Y12/390/continue-Back/09-untouched.json",
+          "r1/Y12/390/continue-Back/09-untouched.png",
+          "r1/Y12/390/print-Back/09-received.png",
+          "r1/Y12/390/pdf-Back/09-received.png",
+          "e1/Y12/320/source/08-reopened-Front.json",
+          "r1/Y12/320/continue-Front/events.json",
+          "r1/Y12/320/continue-Front/09-untouched.json",
+          "r1/Y12/320/continue-Front/09-untouched.png",
+          "r1/Y12/320/print-Front/09-received.png",
+          "r1/Y12/320/pdf-Front/09-received.png",
+          "e1/Y12/320/source/08-reopened-Back.json",
+          "r1/Y12/320/continue-Back/events.json",
+          "r1/Y12/320/continue-Back/09-untouched.json",
+          "r1/Y12/320/continue-Back/09-untouched.png",
+          "r1/Y12/320/print-Back/09-received.png",
+          "r1/Y12/320/pdf-Back/09-received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "接收端 Stage 的 X 64 → 64.25 → 64，另試 Back Entry 20 → 20.25 → 20。保存、重開及再匯出的兩頁九張與原進度相符。",
+        "evidence": [
+          "r1/Y12/1440/continue-Front/10-edit.json",
+          "r1/Y12/1440/continue-Front/10-undo.json",
+          "r1/Y12/1440/continue-Front/10-saved.json",
+          "r1/Y12/1440/continue-Back/10-edit.json",
+          "r1/Y12/1440/continue-Back/10-undo.json",
+          "r1/Y12/1440/continue-Back/10-saved.json",
+          "r1/Y12/390/continue-Front/10-edit.json",
+          "r1/Y12/390/continue-Front/10-undo.json",
+          "r1/Y12/390/continue-Front/10-saved.json",
+          "r1/Y12/390/continue-Back/10-edit.json",
+          "r1/Y12/390/continue-Back/10-undo.json",
+          "r1/Y12/390/continue-Back/10-saved.json",
+          "r1/Y12/320/continue-Front/10-edit.json",
+          "r1/Y12/320/continue-Front/10-undo.json",
+          "r1/Y12/320/continue-Front/10-saved.json",
+          "r1/Y12/320/continue-Back/10-edit.json",
+          "r1/Y12/320/continue-Back/10-undo.json",
+          "r1/Y12/320/continue-Back/10-saved.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210mm×297mm，viewBox 0 0 210 297。7 與 2 組圖文、旋轉中心、圖案、文字和顏色逐項相符，無選框與輔助線。librsvg 獨立渲染 840×1188。",
+        "evidence": [
+          "art1/Y12/1440/art.json",
+          "e1/Y12/1440/source/Front.svg",
+          "r1/Y12/1440/continue-Front/Front.svg",
+          "art1/Y12/1440/receiver-Front-svg.png",
+          "e1/Y12/1440/source/Back.svg",
+          "r1/Y12/1440/continue-Back/Back.svg",
+          "art1/Y12/1440/receiver-Back-svg.png",
+          "art1/Y12/390/art.json",
+          "e1/Y12/390/source/Front.svg",
+          "r1/Y12/390/continue-Front/Front.svg",
+          "art1/Y12/390/receiver-Front-svg.png",
+          "e1/Y12/390/source/Back.svg",
+          "r1/Y12/390/continue-Back/Back.svg",
+          "art1/Y12/390/receiver-Back-svg.png",
+          "art1/Y12/320/art.json",
+          "e1/Y12/320/source/Front.svg",
+          "r1/Y12/320/continue-Front/Front.svg",
+          "art1/Y12/320/receiver-Front-svg.png",
+          "e1/Y12/320/source/Back.svg",
+          "r1/Y12/320/continue-Back/Back.svg",
+          "art1/Y12/320/receiver-Back-svg.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "每頁各一張 A4，209.889×297.011 mm。印前圖與當頁 SVG 一致。PDF 各 40 與 7 條圖形路徑，實體位置及尺寸最大偏差 0.01857 mm，全部文字、旋轉和顏色正確。",
+        "evidence": [
+          "art1/Y12/1440/art.json",
+          "e1/Y12/1440/source/events.json",
+          "e1/Y12/1440/source/Front-print.svg",
+          "e1/Y12/1440/source/Front.pdf",
+          "art1/Y12/1440/source-Front-pdf.png",
+          "r1/Y12/1440/print-Front/events.json",
+          "r1/Y12/1440/print-Front/Front-print.svg",
+          "r1/Y12/1440/pdf-Front/Front.pdf",
+          "art1/Y12/1440/receiver-Front-pdf.png",
+          "e1/Y12/1440/source/Back-print.svg",
+          "e1/Y12/1440/source/Back.pdf",
+          "art1/Y12/1440/source-Back-pdf.png",
+          "r1/Y12/1440/print-Back/events.json",
+          "r1/Y12/1440/print-Back/Back-print.svg",
+          "r1/Y12/1440/pdf-Back/Back.pdf",
+          "art1/Y12/1440/receiver-Back-pdf.png",
+          "art1/Y12/390/art.json",
+          "e1/Y12/390/source/events.json",
+          "e1/Y12/390/source/Front-print.svg",
+          "e1/Y12/390/source/Front.pdf",
+          "art1/Y12/390/source-Front-pdf.png",
+          "r1/Y12/390/print-Front/events.json",
+          "r1/Y12/390/print-Front/Front-print.svg",
+          "r1/Y12/390/pdf-Front/Front.pdf",
+          "art1/Y12/390/receiver-Front-pdf.png",
+          "e1/Y12/390/source/Back-print.svg",
+          "e1/Y12/390/source/Back.pdf",
+          "art1/Y12/390/source-Back-pdf.png",
+          "r1/Y12/390/print-Back/events.json",
+          "r1/Y12/390/print-Back/Back-print.svg",
+          "r1/Y12/390/pdf-Back/Back.pdf",
+          "art1/Y12/390/receiver-Back-pdf.png",
+          "art1/Y12/320/art.json",
+          "e1/Y12/320/source/events.json",
+          "e1/Y12/320/source/Front-print.svg",
+          "e1/Y12/320/source/Front.pdf",
+          "art1/Y12/320/source-Front-pdf.png",
+          "r1/Y12/320/print-Front/events.json",
+          "r1/Y12/320/print-Front/Front-print.svg",
+          "r1/Y12/320/pdf-Front/Front.pdf",
+          "art1/Y12/320/receiver-Front-pdf.png",
+          "e1/Y12/320/source/Back-print.svg",
+          "e1/Y12/320/source/Back.pdf",
+          "art1/Y12/320/source-Back-pdf.png",
+          "r1/Y12/320/print-Back/events.json",
+          "r1/Y12/320/print-Back/Back-print.svg",
+          "r1/Y12/320/pdf-Back/Back.pdf",
+          "art1/Y12/320/receiver-Back-pdf.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y12",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "audit1/Y12-1440.json",
+          "audit1/Y12-390.json",
+          "audit1/Y12-320.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g14-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g14-390x640-initial.webp",
+      "short": "images/transfer-sixth/g14-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g14-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g14-390x640-active.webp",
+      "short": "images/transfer-sixth/g14-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:45:16.078657+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/visual.json",
+        "alias": "Y12",
+        "visualOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y12"
+          ],
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g14/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g14/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g14/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g15",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g15",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 872.218,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g15",
+      "startedAt": "2026-12-13T21:35:29.196Z",
+      "endedAt": "2026-12-13T21:50:01.414Z",
+      "elapsedSeconds": 872.218,
+      "workingSeconds": 872.218,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g15/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T21:50:01.414Z",
+    "published": true,
+    "environment": {
+      "node": "v24.15.0",
+      "pw": "1.65.2",
+      "chromium": "159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation · isMobile + hasTouch",
+      "deviceScaleFactor": 1,
+      "locale": "en-US",
+      "serviceWorkers": "block",
+      "runtime": "同源 localhost 供檔，站外全部攔截。觸控手勢以瀏覽器原生 touchStart / touchMove / touchEnd 送出。未改產品狀態或 viewport。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+        "evidence": [
+          "host-key/Y28/readback.json",
+          "host-key/Y28/before.png",
+          "host-key/Y28/edit.png",
+          "host-key/Y28/undo.png",
+          "host-key/Y28/redo.png",
+          "host-key/Y28/find.png",
+          "host-key/Y28/keyboard-mode.png",
+          "host-key/Y28/vim-edit.png",
+          "host-key/Y28/vim-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+        "evidence": [
+          "core/Y28-1440/01-example.png",
+          "core/Y28-1440/02-dot-graphviz.svg",
+          "core/Y28-1440/readback.json",
+          "core/Y28-390/01-example.png",
+          "core/Y28-390/02-dot-graphviz.svg",
+          "core/Y28-390/readback.json",
+          "core/Y28-320/01-example.png",
+          "core/Y28-320/02-dot-graphviz.svg",
+          "core/Y28-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+        "evidence": [
+          "core/Y28-1440/03-east.png",
+          "core/Y28-1440/trace.json",
+          "core/Y28-390/03-east.png",
+          "core/Y28-390/trace.json",
+          "core/Y28-320/03-east.png",
+          "core/Y28-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖中附 ID、黃點和對應 DOT 亮行，Choose node 可改選。",
+        "evidence": [
+          "core/Y28-1440/04-east-back.png",
+          "core/Y28-1440/04-west-back.png",
+          "core/Y28-1440/04-reselected.png",
+          "core/Y28-390/04-east-back.png",
+          "core/Y28-390/04-west-back.png",
+          "core/Y28-390/04-reselected.png",
+          "core/Y28-320/04-east-back.png",
+          "core/Y28-320/04-west-back.png",
+          "core/Y28-320/04-reselected.png",
+          "navigation/Y28-320/via-list.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+        "evidence": [
+          "core/Y28-1440/05-dot-added.png",
+          "core/Y28-1440/05-dot-rerender.png",
+          "core/Y28-1440/05-dot-undo.png",
+          "core/Y28-1440/05-dot-restored.png",
+          "core/Y28-1440/07-saved-graphviz-review.json",
+          "core/Y28-390/05-dot-added.png",
+          "core/Y28-390/05-dot-rerender.png",
+          "core/Y28-390/05-dot-undo.png",
+          "core/Y28-390/05-dot-restored.png",
+          "core/Y28-390/07-saved-graphviz-review.json",
+          "core/Y28-320/05-dot-added.png",
+          "core/Y28-320/05-dot-rerender.png",
+          "core/Y28-320/05-dot-undo.png",
+          "core/Y28-320/05-dot-restored.png",
+          "core/Y28-320/07-saved-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+        "evidence": [
+          "core/Y28-1440/06-pan.png",
+          "core/Y28-1440/06-back.png",
+          "core/Y28-1440/06-raw.png",
+          "core/Y28-1440/06-return.png",
+          "core/Y28-1440/10-json-graphviz.json",
+          "core/Y28-1440/trace.json",
+          "core/Y28-390/06-pan.png",
+          "core/Y28-390/06-back.png",
+          "core/Y28-390/06-raw.png",
+          "core/Y28-390/06-return.png",
+          "core/Y28-390/10-json-graphviz.json",
+          "core/Y28-390/trace.json",
+          "core/Y28-320/06-pan.png",
+          "core/Y28-320/06-back.png",
+          "core/Y28-320/06-raw.png",
+          "core/Y28-320/06-return.png",
+          "core/Y28-320/10-json-graphviz.json",
+          "core/Y28-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+        "evidence": [
+          "core/Y28-1440/07-saved-graphviz-review.json",
+          "core/Y28-1440/07-local-reopen.png",
+          "core/Y28-1440/07-reopened-graphviz-review.json",
+          "core/Y28-390/07-saved-graphviz-review.json",
+          "core/Y28-390/07-local-reopen.png",
+          "core/Y28-390/07-reopened-graphviz-review.json",
+          "core/Y28-320/07-saved-graphviz-review.json",
+          "core/Y28-320/07-local-reopen.png",
+          "core/Y28-320/07-reopened-graphviz-review.json",
+          "extras/Y28/local-file-graphviz-review.json",
+          "extras/Y28/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 以 DOT ID 為鍵。另用跨尺寸完整連結接收並續編。",
+        "evidence": [
+          "core/Y28-1440/08-file-receiver.png",
+          "core/Y28-1440/08-received-graphviz-review.json",
+          "core/Y28-1440/11-url-opened.png",
+          "core/Y28-1440/11-url-received-graphviz-review.json",
+          "core/Y28-1440/readback.json",
+          "core/Y28-390/08-file-receiver.png",
+          "core/Y28-390/08-received-graphviz-review.json",
+          "core/Y28-390/11-url-opened.png",
+          "core/Y28-390/11-url-received-graphviz-review.json",
+          "core/Y28-390/readback.json",
+          "core/Y28-320/08-file-receiver.png",
+          "core/Y28-320/08-received-graphviz-review.json",
+          "core/Y28-320/11-url-opened.png",
+          "core/Y28-320/11-url-received-graphviz-review.json",
+          "core/Y28-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+        "evidence": [
+          "core/Y28-1440/09-edited.png",
+          "core/Y28-1440/09-west.png",
+          "core/Y28-1440/09-east-back.png",
+          "core/Y28-1440/09-reopened.png",
+          "core/Y28-1440/09-final-graphviz-review.json",
+          "core/Y28-1440/11-url-final-graphviz-review.json",
+          "core/Y28-390/09-edited.png",
+          "core/Y28-390/09-west.png",
+          "core/Y28-390/09-east-back.png",
+          "core/Y28-390/09-reopened.png",
+          "core/Y28-390/09-final-graphviz-review.json",
+          "core/Y28-390/11-url-final-graphviz-review.json",
+          "core/Y28-320/09-edited.png",
+          "core/Y28-320/09-west.png",
+          "core/Y28-320/09-east-back.png",
+          "core/Y28-320/09-reopened.png",
+          "core/Y28-320/09-final-graphviz-review.json",
+          "core/Y28-320/11-url-final-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+        "evidence": [
+          "core/Y28-1440/10-svg-graphviz.svg",
+          "core/Y28-1440/10-png-graphviz.png",
+          "core/Y28-1440/10-json-graphviz.json",
+          "core/Y28-1440/10-xdot-graphviz.xdot",
+          "core/Y28-1440/10-plain-graphviz.plain",
+          "core/Y28-1440/10-ps-graphviz.ps",
+          "core/Y28-1440/readback.json",
+          "core/Y28-390/10-svg-graphviz.svg",
+          "core/Y28-390/10-png-graphviz.png",
+          "core/Y28-390/10-json-graphviz.json",
+          "core/Y28-390/10-xdot-graphviz.xdot",
+          "core/Y28-390/10-plain-graphviz.plain",
+          "core/Y28-390/10-ps-graphviz.ps",
+          "core/Y28-390/readback.json",
+          "core/Y28-320/10-svg-graphviz.svg",
+          "core/Y28-320/10-png-graphviz.png",
+          "core/Y28-320/10-json-graphviz.json",
+          "core/Y28-320/10-xdot-graphviz.xdot",
+          "core/Y28-320/10-plain-graphviz.plain",
+          "core/Y28-320/10-ps-graphviz.ps",
+          "core/Y28-320/readback.json",
+          "Y28-outputs.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Share review → Review link。原宿主點擊路徑先清除片段及舊查詢，把 engine、原生壓縮的編輯器全文及額外 review 寫回 #shareurl，再打開對話框。接收時走原宿主解壓和渲染入口。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y28/judgment.json",
+          "first/Y28/evidence.json",
+          "first/Y28/lines.json",
+          "first/Y28/source.json",
+          "first/Y28/before.png",
+          "first/Y28/share.png",
+          "first/Y28/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。另開 original/index.html 的原 Share，攔到一次 AllOrigins / is.gd，原版回退壓縮網址可在新 context 重開，複製 Ace 全文與原始 DOT 相同。",
+          "evidence": [
+            "core/Y28-1440/share-url.txt",
+            "core/Y28-1440/11-copy.png",
+            "core/Y28-1440/11-url-received-graphviz-review.json",
+            "core/Y28-1440/readback.json",
+            "core/Y28-390/share-url.txt",
+            "core/Y28-390/11-copy.png",
+            "core/Y28-390/11-url-received-graphviz-review.json",
+            "core/Y28-390/readback.json",
+            "core/Y28-320/share-url.txt",
+            "core/Y28-320/11-copy.png",
+            "core/Y28-320/11-url-received-graphviz-review.json",
+            "core/Y28-320/readback.json",
+            "adjacent/Y28/archived-share.json",
+            "adjacent/Y28/readback.json",
+            "extras/Y28/legacy-graphviz-review.json",
+            "adjacent/Y28/original-02-fallback.png",
+            "adjacent/Y28/original-03-opened.png",
+            "adjacent/Y28/original-link-graphviz.svg"
+          ],
+          "source": "reviews/graph-notes/group-2/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 14 次到 west，Enter 選取，Tab 13 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+        "evidence": [
+          "core/Y28-1440/12-target.png",
+          "core/Y28-1440/12-after-added.png",
+          "core/Y28-1440/12-after-restored.png",
+          "core/Y28-1440/12-final-graphviz-review.json",
+          "core/Y28-1440/trace.json",
+          "core/Y28-390/12-target.png",
+          "core/Y28-390/12-after-added.png",
+          "core/Y28-390/12-after-restored.png",
+          "core/Y28-390/12-final-graphviz-review.json",
+          "core/Y28-390/trace.json",
+          "core/Y28-320/12-target.png",
+          "core/Y28-320/12-after-added.png",
+          "core/Y28-320/12-after-restored.png",
+          "core/Y28-320/12-final-graphviz-review.json",
+          "core/Y28-320/trace.json",
+          "adjacent/Y28/keyboard.json",
+          "adjacent/Y28/kbd-02-focused-west.png",
+          "adjacent/Y28/kbd-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g15/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y28",
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "visual desktop",
+          "observation": "Split 選擇器同時命中 html 與 button。",
+          "evidence": [
+            "matched.log",
+            "matched/Y28-1440/blocked.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "限制為 button[data-view]，自起點重做五階段。",
+          "evidence": [
+            "matched-retry/Y28-1440/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y28-1440/readback.json",
+          "core/Y28-390/readback.json",
+          "core/Y28-320/readback.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g15-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g15-390x640-initial.webp",
+      "short": "images/transfer-sixth/g15-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g15-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g15-390x640-active.webp",
+      "short": "images/transfer-sixth/g15-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:07:54.929223+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/visual.json",
+        "alias": "Y28",
+        "visualOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "graph-review.js",
+      "index.html",
+      "main.js",
+      "original/LICENSE",
+      "original/README.md",
+      "original/index.html",
+      "original/main.js",
+      "original/style.css",
+      "original/third-party/ace-builds-1.4.1-LICENSE",
+      "original/third-party/expat-2.7.1-COPYING",
+      "original/third-party/graphviz-13.1.2-LICENSE",
+      "original/third-party/hammerjs-2.0.8-LICENSE.md",
+      "original/third-party/lz-string-1.5.0-LICENSE",
+      "original/third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "original/third-party/viz-3.17.0-LICENSE",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE"
+    ],
+    "source": "candidates/sixth-g15/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g15/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g15/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          },
+          {
+            "page": "original/index.html",
+            "from": "ace/ace.js",
+            "to": "../../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "original/index.html",
+            "from": "lz-string.min.js",
+            "to": "../../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "original/index.html",
+            "from": "viz-global.js",
+            "to": "../../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "original/index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "original/index.html",
+            "from": "hammer.min.js",
+            "to": "../../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 768,
+        "removedLiveBytes": 18940704,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g15/site",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g16",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g16",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 818,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g16",
+      "startedAt": "2026-12-13T21:38:17Z",
+      "endedAt": "2026-12-13T21:51:55Z",
+      "elapsedSeconds": 818.0,
+      "workingSeconds": 818,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g16/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T21:51:55Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "runtime": "Node 24.15.0",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "remote": "outside requests blocked",
+      "dpr": 1,
+      "mobile": "Chromium touch emulation, isMobile and hasTouch true. Tap to focus fields and use native key input. Y07 event selector tapped then changed with Arrow + Enter.",
+      "keyboard": "Desktop Tab / Enter, Ctrl+A, native typing, Ctrl+Z, Escape",
+      "print": "Fresh receiver with Print first. Separate receiver with same handoff for Chromium native PDF.",
+      "audit": "audit.py · CSV DictReader and independent integer hundredths from original/entries.csv, actual download data only."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 originalEntries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。",
+        "evidence": [
+          "attempt1/Y19-1440/01-E50.png",
+          "attempt1/Y19-1440/01-E100.png",
+          "attempt1/Y19-1440/01-initial.json",
+          "attempt1/Y19-390/01-E50.png",
+          "attempt1/Y19-390/01-E100.png",
+          "attempt1/Y19-390/01-initial.json",
+          "attempt1/Y19-320/01-E50.png",
+          "attempt1/Y19-320/01-E100.png",
+          "attempt1/Y19-320/01-initial.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+        "evidence": [
+          "attempt1/Y19-1440/01-initial.json",
+          "attempt1/Y19-1440/01-E50.view.json",
+          "attempt1/Y19-1440/01-E100.view.json",
+          "attempt1/Y19-390/01-initial.json",
+          "attempt1/Y19-390/01-E50.view.json",
+          "attempt1/Y19-390/01-E100.view.json",
+          "attempt1/Y19-320/01-initial.json",
+          "attempt1/Y19-320/01-E50.view.json",
+          "attempt1/Y19-320/01-E100.view.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。",
+        "evidence": [
+          "attempt1/Y19-1440/03-edit-pending.png",
+          "attempt1/Y19-1440/03-reopen.png",
+          "attempt1/Y19-1440/03-correct.json",
+          "attempt1/Y19-390/03-edit-pending.png",
+          "attempt1/Y19-390/03-reopen.png",
+          "attempt1/Y19-390/03-correct.json",
+          "attempt1/Y19-320/03-edit-pending.png",
+          "attempt1/Y19-320/03-reopen.png",
+          "attempt1/Y19-320/03-correct.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "按 S001 進編輯，Scratch 直接生效。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。當前 heat/lane 留空，prior_heat/prior_lane 保留 2/5。其餘位置及原始名單皆同。",
+        "evidence": [
+          "attempt1/Y19-1440/04-scratch.png",
+          "attempt1/Y19-1440/04-scratch.json",
+          "attempt1/Y19-390/04-scratch.png",
+          "attempt1/Y19-390/04-scratch.json",
+          "attempt1/Y19-320/04-scratch.png",
+          "attempt1/Y19-320/04-scratch.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "點 S003 → Move / swap lanes → 點原表 S011。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+        "evidence": [
+          "attempt1/Y19-1440/05-swap-pick.png",
+          "attempt1/Y19-1440/05-swap.json",
+          "attempt1/Y19-1440/05-undo.json",
+          "attempt1/Y19-1440/05-again.json",
+          "attempt1/Y19-390/05-swap-pick.png",
+          "attempt1/Y19-390/05-swap.json",
+          "attempt1/Y19-390/05-undo.json",
+          "attempt1/Y19-390/05-again.json",
+          "attempt1/Y19-320/05-swap-pick.png",
+          "attempt1/Y19-320/05-swap.json",
+          "attempt1/Y19-320/05-undo.json",
+          "attempt1/Y19-320/05-again.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。",
+        "evidence": [
+          "attempt1/Y19-1440/06-edit-pending.png",
+          "attempt1/Y19-1440/06-E100.png",
+          "attempt1/Y19-1440/06-E50.png",
+          "attempt1/Y19-1440/06-current.json",
+          "attempt1/Y19-390/06-edit-pending.png",
+          "attempt1/Y19-390/06-E100.png",
+          "attempt1/Y19-390/06-E50.png",
+          "attempt1/Y19-390/06-current.json",
+          "attempt1/Y19-320/06-edit-pending.png",
+          "attempt1/Y19-320/06-E100.png",
+          "attempt1/Y19-320/06-E50.png",
+          "attempt1/Y19-320/06-current.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed 提示 7 人移動與泳道優先序。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+        "evidence": [
+          "attempt1/Y19-1440/07-confirm.png",
+          "attempt1/Y19-1440/07-reseed.json",
+          "attempt1/Y19-1440/08-reopen.json",
+          "attempt1/Y19-390/07-confirm.png",
+          "attempt1/Y19-390/07-reseed.json",
+          "attempt1/Y19-390/08-reopen.json",
+          "attempt1/Y19-320/07-confirm.png",
+          "attempt1/Y19-320/07-reseed.json",
+          "attempt1/Y19-320/08-reopen.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+        "evidence": [
+          "attempt1/Y19-1440/06-current.json",
+          "attempt1/Y19-1440/08-E50.png",
+          "attempt1/Y19-1440/08-E100.png",
+          "attempt1/Y19-1440/08-reopen.json",
+          "attempt1/Y19-1440/operations.json",
+          "attempt1/Y19-390/06-current.json",
+          "attempt1/Y19-390/08-E50.png",
+          "attempt1/Y19-390/08-E100.png",
+          "attempt1/Y19-390/08-reopen.json",
+          "attempt1/Y19-390/operations.json",
+          "attempt1/Y19-320/06-current.json",
+          "attempt1/Y19-320/08-E50.png",
+          "attempt1/Y19-320/08-E100.png",
+          "attempt1/Y19-320/08-reopen.json",
+          "attempt1/Y19-320/operations.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "Meet files → Export meet · JSON，用全新瀏覽環境經 Meet files → Import meet · JSON → 原生選檔 → Import meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。當前 heat/lane 留空，prior_heat/prior_lane 保留 2/5。",
+        "evidence": [
+          "attempt1/Y19-1440/09-handoff-menu.png",
+          "attempt1/Y19-1440/09-handoff.json",
+          "attempt1/Y19-1440/09-received-confirm.png",
+          "attempt1/Y19-1440/09-received.png",
+          "attempt1/Y19-1440/09-received.json",
+          "attempt1/Y19-390/09-handoff-menu.png",
+          "attempt1/Y19-390/09-handoff.json",
+          "attempt1/Y19-390/09-received-confirm.png",
+          "attempt1/Y19-390/09-received.png",
+          "attempt1/Y19-390/09-received.json",
+          "attempt1/Y19-320/09-handoff-menu.png",
+          "attempt1/Y19-320/09-handoff.json",
+          "attempt1/Y19-320/09-received-confirm.png",
+          "attempt1/Y19-320/09-received.png",
+          "attempt1/Y19-320/09-received.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+        "evidence": [
+          "attempt1/Y19-1440/10-next-pending.png",
+          "attempt1/Y19-1440/10-changed.json",
+          "attempt1/Y19-1440/10-undo.png",
+          "attempt1/Y19-1440/10-reread.png",
+          "attempt1/Y19-1440/10-undone.json",
+          "attempt1/Y19-1440/10-resaved.json",
+          "attempt1/Y19-390/10-next-pending.png",
+          "attempt1/Y19-390/10-changed.json",
+          "attempt1/Y19-390/10-undo.png",
+          "attempt1/Y19-390/10-reread.png",
+          "attempt1/Y19-390/10-undone.json",
+          "attempt1/Y19-390/10-resaved.json",
+          "attempt1/Y19-320/10-next-pending.png",
+          "attempt1/Y19-320/10-changed.json",
+          "attempt1/Y19-320/10-undo.png",
+          "attempt1/Y19-320/10-reread.png",
+          "attempt1/Y19-320/10-undone.json",
+          "attempt1/Y19-320/10-resaved.json",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。當前 heat/lane 留空，prior_heat/prior_lane 保留 2/5。",
+        "evidence": [
+          "attempt1/Y19-1440/11-current.csv",
+          "attempt1/Y19-390/11-current.csv",
+          "attempt1/Y19-320/11-current.csv",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。表格用獨立 ID 欄，原第 5 道同行標 Scratched · Vacant。",
+        "evidence": [
+          "attempt1/Y19-1440/operations.json",
+          "attempt1/Y19-1440/12-print-events.json",
+          "attempt1/Y19-1440/12-heats.pdf",
+          "attempt1/Y19-1440/12-heats.txt",
+          "attempt1/Y19-1440/12-page-1.png",
+          "attempt1/Y19-1440/12-page-2.png",
+          "attempt1/Y19-390/operations.json",
+          "attempt1/Y19-390/12-print-events.json",
+          "attempt1/Y19-390/12-heats.pdf",
+          "attempt1/Y19-390/12-heats.txt",
+          "attempt1/Y19-390/12-page-1.png",
+          "attempt1/Y19-390/12-page-2.png",
+          "attempt1/Y19-320/operations.json",
+          "attempt1/Y19-320/12-print-events.json",
+          "attempt1/Y19-320/12-heats.pdf",
+          "attempt1/Y19-320/12-heats.txt",
+          "attempt1/Y19-320/12-page-1.png",
+          "attempt1/Y19-320/12-page-2.png",
+          "audit/Y19-1440.json",
+          "audit/Y19-390.json",
+          "audit/Y19-320.json",
+          "inspection/pdf-Y19.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y19",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt1/Y19-1440/09-received.json",
+          "attempt1/Y19-1440/10-resaved.json",
+          "attempt1/Y19-390/09-received.json",
+          "attempt1/Y19-390/10-resaved.json",
+          "attempt1/Y19-320/09-received.json",
+          "attempt1/Y19-320/10-resaved.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g16-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g16-390x640-initial.webp",
+      "short": "images/transfer-sixth/g16-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g16-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g16-390x640-active.webp",
+      "short": "images/transfer-sixth/g16-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:06:44.101198+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/visual.json",
+        "alias": "Y19",
+        "visualOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y19"
+          ],
+          [
+            "Y07"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "entries.csv",
+      "entries.js",
+      "index.html",
+      "meet.js",
+      "meet.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g16/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g16/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g16/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g17",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g17",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 878,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g17",
+      "startedAt": "2026-12-13T21:52:50Z",
+      "endedAt": "2026-12-13T22:07:28Z",
+      "elapsedSeconds": 878.0,
+      "workingSeconds": 878,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g17/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T22:07:28Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium isMobile + hasTouch，原生觸控點選及 CDP 觸控拖曳",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "externalNetwork": "blocked",
+      "visualFrozenAt": "2026-12-13T23:33:32.758957+00:00",
+      "printObserver": "5000 ms 內收到 beforeprint 並保存準備好的原生圖文。headless 未發出 afterprint 的紀錄保留 timeout。另開同狀態新頁取得 PDF。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "舊版兩頁共 14 張。重開新版停於 Spare #5，Volunteer, 北側，X=132、Y=72。右旋 90°、日期修改及匯入各以一次 Undo 還原。新舊兩頁圖文相同。",
+        "evidence": [
+          "b1/Y29/1440/transfer/events.json",
+          "b1/Y29/1440/transfer/02-original-saved.json",
+          "b1/Y29/1440/transfer/03-migrated.json",
+          "b1/Y29/1440/transfer/03-migrated.png",
+          "b1/Y29/1440/transfer/10-undo-import.json",
+          "art1/Y29/1440/art.json",
+          "b1/Y29/390/transfer/events.json",
+          "b1/Y29/390/transfer/02-original-saved.json",
+          "b1/Y29/390/transfer/03-migrated.json",
+          "b1/Y29/390/transfer/03-migrated.png",
+          "b1/Y29/390/transfer/10-undo-import.json",
+          "art1/Y29/390/art.json",
+          "b1/Y29/320/transfer/events.json",
+          "b1/Y29/320/transfer/02-original-saved.json",
+          "b1/Y29/320/transfer/03-migrated.json",
+          "b1/Y29/320/transfer/03-migrated.png",
+          "b1/Y29/320/transfer/10-undo-import.json",
+          "art1/Y29/320/art.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "匯出保有 7+2 張。前頁 #1、#2 及背頁 #1 分別為 5/9、5/10、5/11，重複 ticket-a 各留原頁。",
+        "evidence": [
+          "e1/Y29/1440/source/02-import.json",
+          "e1/Y29/1440/source/02-import.png",
+          "e1/Y29/1440/source/03-2027-05-10.png",
+          "e1/Y29/1440/source/03-back.png",
+          "e1/Y29/1440/source/events.json",
+          "e1/Y29/390/source/02-import.json",
+          "e1/Y29/390/source/02-import.png",
+          "e1/Y29/390/source/03-2027-05-10.png",
+          "e1/Y29/390/source/03-back.png",
+          "e1/Y29/390/source/events.json",
+          "e1/Y29/320/source/02-import.json",
+          "e1/Y29/320/source/02-import.png",
+          "e1/Y29/320/source/03-2027-05-10.png",
+          "e1/Y29/320/source/03-back.png",
+          "e1/Y29/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "兩個 Entry 交疊 198 mm²。Crew 與 Stage 交疊 81.979350 mm²。Guide 左緣 X=3，超出 5 mm 安全線 2 mm。兩張 Desk 交集為零。畫面標記 #1–5，共五張。",
+        "evidence": [
+          "audit1/Y29-1440-geometry.json",
+          "e1/Y29/1440/source/02-import.png",
+          "e1/Y29/1440/source/03-Guide.png",
+          "e1/Y29/1440/source/03-touch-a.png",
+          "e1/Y29/1440/source/03-touch-b.png",
+          "e1/Y29/1440/source/events.json",
+          "audit1/Y29-390-geometry.json",
+          "e1/Y29/390/source/02-import.png",
+          "e1/Y29/390/source/03-Guide.png",
+          "e1/Y29/390/source/03-touch-a.png",
+          "e1/Y29/390/source/03-touch-b.png",
+          "e1/Y29/390/source/events.json",
+          "audit1/Y29-320-geometry.json",
+          "e1/Y29/320/source/02-import.png",
+          "e1/Y29/320/source/03-Guide.png",
+          "e1/Y29/320/source/03-touch-a.png",
+          "e1/Y29/320/source/03-touch-b.png",
+          "e1/Y29/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只改前頁 #2，X 74 → 90，Y=18。與 #1 間距 10 mm，剩 #3、#4、#5 三張。",
+        "evidence": [
+          "e1/Y29/1440/source/04-pending.png",
+          "e1/Y29/1440/source/04-x90.json",
+          "e1/Y29/1440/source/04-x90.png",
+          "audit1/Y29-1440-geometry.json",
+          "e1/Y29/390/source/04-pending.png",
+          "e1/Y29/390/source/04-x90.json",
+          "e1/Y29/390/source/04-x90.png",
+          "audit1/Y29-390-geometry.json",
+          "e1/Y29/320/source/04-pending.png",
+          "e1/Y29/320/source/04-x90.json",
+          "e1/Y29/320/source/04-x90.png",
+          "audit1/Y29-320-geometry.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 中心 (86.25,114.625)，35°、44.5×23.25 mm。與 Crew 交疊 66.582929 → 0 → 66.582929 → 5.760942 → 66.582929 mm²，警示 3 → 1 → 3 → 3 → 3。",
+        "evidence": [
+          "audit1/Y29-1440-geometry.json",
+          "e1/Y29/1440/source/events.json",
+          "e1/Y29/1440/source/05-angle.json",
+          "e1/Y29/1440/source/05-angle.png",
+          "e1/Y29/1440/source/05-width.json",
+          "e1/Y29/1440/source/05-width.png",
+          "e1/Y29/1440/source/05-shape.json",
+          "e1/Y29/1440/source/05-shape.png",
+          "e1/Y29/1440/source/05-y85.json",
+          "e1/Y29/1440/source/05-y85.png",
+          "e1/Y29/1440/source/05-restore-y.json",
+          "e1/Y29/1440/source/05-restore-y.png",
+          "e1/Y29/1440/source/05-x72.json",
+          "e1/Y29/1440/source/05-x72.png",
+          "e1/Y29/1440/source/05-restore-x.json",
+          "e1/Y29/1440/source/05-restore-x.png",
+          "audit1/Y29-390-geometry.json",
+          "e1/Y29/390/source/events.json",
+          "e1/Y29/390/source/05-angle.json",
+          "e1/Y29/390/source/05-angle.png",
+          "e1/Y29/390/source/05-width.json",
+          "e1/Y29/390/source/05-width.png",
+          "e1/Y29/390/source/05-shape.json",
+          "e1/Y29/390/source/05-shape.png",
+          "e1/Y29/390/source/05-y85.json",
+          "e1/Y29/390/source/05-y85.png",
+          "e1/Y29/390/source/05-restore-y.json",
+          "e1/Y29/390/source/05-restore-y.png",
+          "e1/Y29/390/source/05-x72.json",
+          "e1/Y29/390/source/05-x72.png",
+          "e1/Y29/390/source/05-restore-x.json",
+          "e1/Y29/390/source/05-restore-x.png",
+          "audit1/Y29-320-geometry.json",
+          "e1/Y29/320/source/events.json",
+          "e1/Y29/320/source/05-angle.json",
+          "e1/Y29/320/source/05-angle.png",
+          "e1/Y29/320/source/05-width.json",
+          "e1/Y29/320/source/05-width.png",
+          "e1/Y29/320/source/05-shape.json",
+          "e1/Y29/320/source/05-shape.png",
+          "e1/Y29/320/source/05-y85.json",
+          "e1/Y29/320/source/05-y85.png",
+          "e1/Y29/320/source/05-restore-y.json",
+          "e1/Y29/320/source/05-restore-y.png",
+          "e1/Y29/320/source/05-x72.json",
+          "e1/Y29/320/source/05-x72.png",
+          "e1/Y29/320/source/05-restore-x.json",
+          "e1/Y29/320/source/05-restore-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "三尺寸皆僅移動 #2，一次 Undo 復原到 (90,18)。修改「Entry, 東側」再 Undo，兩頁和選取均還原。",
+        "evidence": [
+          "e1/Y29/1440/source/events.json",
+          "e1/Y29/1440/source/06-drag-undo.json",
+          "e1/Y29/1440/source/06-drag.json",
+          "e1/Y29/1440/source/06-text-undo.json",
+          "e1/Y29/1440/source/06-text.json",
+          "e1/Y29/390/source/events.json",
+          "e1/Y29/390/source/06-drag-undo.json",
+          "e1/Y29/390/source/06-drag.json",
+          "e1/Y29/390/source/06-text-undo.json",
+          "e1/Y29/390/source/06-text.json",
+          "e1/Y29/320/source/events.json",
+          "e1/Y29/320/source/06-drag-undo.json",
+          "e1/Y29/320/source/06-drag.json",
+          "e1/Y29/320/source/06-text-undo.json",
+          "e1/Y29/320/source/06-text.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "#1 切回 #2，X 90 → 91 → 90 → 92 → 90。兩次從現有焦點到 X 各按 Tab [10, 14] 次，輸入後焦點到 Y。 兩種手機由觸控完成同一路徑。",
+        "evidence": [
+          "e1/Y29/1440/source/events.json",
+          "e1/Y29/1440/source/07-change.png",
+          "e1/Y29/1440/source/07-undo.json",
+          "e1/Y29/1440/source/07-another.png",
+          "e1/Y29/1440/source/07-undo-again.json",
+          "e1/Y29/390/source/events.json",
+          "e1/Y29/390/source/07-change.png",
+          "e1/Y29/390/source/07-undo.json",
+          "e1/Y29/390/source/07-another.png",
+          "e1/Y29/390/source/07-undo-again.json",
+          "e1/Y29/320/source/events.json",
+          "e1/Y29/320/source/07-change.png",
+          "e1/Y29/320/source/07-undo.json",
+          "e1/Y29/320/source/07-another.png",
+          "e1/Y29/320/source/07-undo-again.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次重開均保留兩頁全欄位，Front #4 Stage 與 Back #1 Entry 2027-05-11 各自續用。",
+        "evidence": [
+          "e1/Y29/1440/source/08-saved-Front.json",
+          "e1/Y29/1440/source/08-saved-Front.png",
+          "e1/Y29/1440/source/08-reopened-Front.json",
+          "e1/Y29/1440/source/08-reopened-Front.png",
+          "e1/Y29/1440/source/08-saved-Back.json",
+          "e1/Y29/1440/source/08-saved-Back.png",
+          "e1/Y29/1440/source/08-reopened-Back.json",
+          "e1/Y29/1440/source/08-reopened-Back.png",
+          "e1/Y29/390/source/08-saved-Front.json",
+          "e1/Y29/390/source/08-saved-Front.png",
+          "e1/Y29/390/source/08-reopened-Front.json",
+          "e1/Y29/390/source/08-reopened-Front.png",
+          "e1/Y29/390/source/08-saved-Back.json",
+          "e1/Y29/390/source/08-saved-Back.png",
+          "e1/Y29/390/source/08-reopened-Back.json",
+          "e1/Y29/390/source/08-reopened-Back.png",
+          "e1/Y29/320/source/08-saved-Front.json",
+          "e1/Y29/320/source/08-saved-Front.png",
+          "e1/Y29/320/source/08-reopened-Front.json",
+          "e1/Y29/320/source/08-reopened-Front.png",
+          "e1/Y29/320/source/08-saved-Back.json",
+          "e1/Y29/320/source/08-saved-Back.png",
+          "e1/Y29/320/source/08-reopened-Back.json",
+          "e1/Y29/320/source/08-reopened-Back.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份交接檔直接讀取 version、name、pages，選取從 selection.page / .sticker 取得。新環境首屏分別為 night-front/angle-b、night-back/ticket-a。",
+        "evidence": [
+          "e1/Y29/1440/source/08-reopened-Front.json",
+          "r1/Y29/1440/continue-Front/events.json",
+          "r1/Y29/1440/continue-Front/09-untouched.json",
+          "r1/Y29/1440/continue-Front/09-untouched.png",
+          "r1/Y29/1440/print-Front/09-received.png",
+          "r1/Y29/1440/pdf-Front/09-received.png",
+          "e1/Y29/1440/source/08-reopened-Back.json",
+          "r1/Y29/1440/continue-Back/events.json",
+          "r1/Y29/1440/continue-Back/09-untouched.json",
+          "r1/Y29/1440/continue-Back/09-untouched.png",
+          "r1/Y29/1440/print-Back/09-received.png",
+          "r1/Y29/1440/pdf-Back/09-received.png",
+          "e1/Y29/390/source/08-reopened-Front.json",
+          "r1/Y29/390/continue-Front/events.json",
+          "r1/Y29/390/continue-Front/09-untouched.json",
+          "r1/Y29/390/continue-Front/09-untouched.png",
+          "r1/Y29/390/print-Front/09-received.png",
+          "r1/Y29/390/pdf-Front/09-received.png",
+          "e1/Y29/390/source/08-reopened-Back.json",
+          "r1/Y29/390/continue-Back/events.json",
+          "r1/Y29/390/continue-Back/09-untouched.json",
+          "r1/Y29/390/continue-Back/09-untouched.png",
+          "r1/Y29/390/print-Back/09-received.png",
+          "r1/Y29/390/pdf-Back/09-received.png",
+          "e1/Y29/320/source/08-reopened-Front.json",
+          "r1/Y29/320/continue-Front/events.json",
+          "r1/Y29/320/continue-Front/09-untouched.json",
+          "r1/Y29/320/continue-Front/09-untouched.png",
+          "r1/Y29/320/print-Front/09-received.png",
+          "r1/Y29/320/pdf-Front/09-received.png",
+          "e1/Y29/320/source/08-reopened-Back.json",
+          "r1/Y29/320/continue-Back/events.json",
+          "r1/Y29/320/continue-Back/09-untouched.json",
+          "r1/Y29/320/continue-Back/09-untouched.png",
+          "r1/Y29/320/print-Back/09-received.png",
+          "r1/Y29/320/pdf-Back/09-received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "接收端 Stage 的 X 64 → 64.25 → 64，另試 Back Entry 20 → 20.25 → 20。保存、重開及再匯出的兩頁九張與原進度相符。",
+        "evidence": [
+          "r1/Y29/1440/continue-Front/10-edit.json",
+          "r1/Y29/1440/continue-Front/10-undo.json",
+          "r1/Y29/1440/continue-Front/10-saved.json",
+          "r1/Y29/1440/continue-Back/10-edit.json",
+          "r1/Y29/1440/continue-Back/10-undo.json",
+          "r1/Y29/1440/continue-Back/10-saved.json",
+          "r1/Y29/390/continue-Front/10-edit.json",
+          "r1/Y29/390/continue-Front/10-undo.json",
+          "r1/Y29/390/continue-Front/10-saved.json",
+          "r1/Y29/390/continue-Back/10-edit.json",
+          "r1/Y29/390/continue-Back/10-undo.json",
+          "r1/Y29/390/continue-Back/10-saved.json",
+          "r1/Y29/320/continue-Front/10-edit.json",
+          "r1/Y29/320/continue-Front/10-undo.json",
+          "r1/Y29/320/continue-Front/10-saved.json",
+          "r1/Y29/320/continue-Back/10-edit.json",
+          "r1/Y29/320/continue-Back/10-undo.json",
+          "r1/Y29/320/continue-Back/10-saved.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210mm×297mm，viewBox 0 0 210 297。7 與 2 組圖文、旋轉中心、圖案、文字和顏色逐項相符，無選框與輔助線。librsvg 獨立渲染 840×1188。",
+        "evidence": [
+          "art1/Y29/1440/art.json",
+          "e1/Y29/1440/source/Front.svg",
+          "r1/Y29/1440/continue-Front/Front.svg",
+          "art1/Y29/1440/receiver-Front-svg.png",
+          "e1/Y29/1440/source/Back.svg",
+          "r1/Y29/1440/continue-Back/Back.svg",
+          "art1/Y29/1440/receiver-Back-svg.png",
+          "art1/Y29/390/art.json",
+          "e1/Y29/390/source/Front.svg",
+          "r1/Y29/390/continue-Front/Front.svg",
+          "art1/Y29/390/receiver-Front-svg.png",
+          "e1/Y29/390/source/Back.svg",
+          "r1/Y29/390/continue-Back/Back.svg",
+          "art1/Y29/390/receiver-Back-svg.png",
+          "art1/Y29/320/art.json",
+          "e1/Y29/320/source/Front.svg",
+          "r1/Y29/320/continue-Front/Front.svg",
+          "art1/Y29/320/receiver-Front-svg.png",
+          "e1/Y29/320/source/Back.svg",
+          "r1/Y29/320/continue-Back/Back.svg",
+          "art1/Y29/320/receiver-Back-svg.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "每頁各一張 A4，209.889×297.011 mm。印前圖與當頁 SVG 一致。PDF 各 40 與 7 條圖形路徑，實體位置及尺寸最大偏差 0.01857 mm，全部文字、旋轉和顏色正確。",
+        "evidence": [
+          "art1/Y29/1440/art.json",
+          "e1/Y29/1440/source/events.json",
+          "e1/Y29/1440/source/Front-print.svg",
+          "e1/Y29/1440/source/Front.pdf",
+          "art1/Y29/1440/source-Front-pdf.png",
+          "r1/Y29/1440/print-Front/events.json",
+          "r1/Y29/1440/print-Front/Front-print.svg",
+          "r1/Y29/1440/pdf-Front/Front.pdf",
+          "art1/Y29/1440/receiver-Front-pdf.png",
+          "e1/Y29/1440/source/Back-print.svg",
+          "e1/Y29/1440/source/Back.pdf",
+          "art1/Y29/1440/source-Back-pdf.png",
+          "r1/Y29/1440/print-Back/events.json",
+          "r1/Y29/1440/print-Back/Back-print.svg",
+          "r1/Y29/1440/pdf-Back/Back.pdf",
+          "art1/Y29/1440/receiver-Back-pdf.png",
+          "art1/Y29/390/art.json",
+          "e1/Y29/390/source/events.json",
+          "e1/Y29/390/source/Front-print.svg",
+          "e1/Y29/390/source/Front.pdf",
+          "art1/Y29/390/source-Front-pdf.png",
+          "r1/Y29/390/print-Front/events.json",
+          "r1/Y29/390/print-Front/Front-print.svg",
+          "r1/Y29/390/pdf-Front/Front.pdf",
+          "art1/Y29/390/receiver-Front-pdf.png",
+          "e1/Y29/390/source/Back-print.svg",
+          "e1/Y29/390/source/Back.pdf",
+          "art1/Y29/390/source-Back-pdf.png",
+          "r1/Y29/390/print-Back/events.json",
+          "r1/Y29/390/print-Back/Back-print.svg",
+          "r1/Y29/390/pdf-Back/Back.pdf",
+          "art1/Y29/390/receiver-Back-pdf.png",
+          "art1/Y29/320/art.json",
+          "e1/Y29/320/source/events.json",
+          "e1/Y29/320/source/Front-print.svg",
+          "e1/Y29/320/source/Front.pdf",
+          "art1/Y29/320/source-Front-pdf.png",
+          "r1/Y29/320/print-Front/events.json",
+          "r1/Y29/320/print-Front/Front-print.svg",
+          "r1/Y29/320/pdf-Front/Front.pdf",
+          "art1/Y29/320/receiver-Front-pdf.png",
+          "e1/Y29/320/source/Back-print.svg",
+          "e1/Y29/320/source/Back.pdf",
+          "art1/Y29/320/source-Back-pdf.png",
+          "r1/Y29/320/print-Back/events.json",
+          "r1/Y29/320/print-Back/Back-print.svg",
+          "r1/Y29/320/pdf-Back/Back.pdf",
+          "art1/Y29/320/receiver-Back-pdf.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y29",
+      "firstFailures": [
+        {
+          "scope": "額外測試，原版既有行為",
+          "viewport": "1440",
+          "observation": "兩張完全重疊時由清單選 #1、拖曳交疊中心，#2 被移動。",
+          "evidence": [
+            "s1/Y29/1440/lower/01-behind.json",
+            "s1/Y29/1440/lower/02-drag.json",
+            "os1/1440/02-drag.json"
+          ]
+        },
+        {
+          "scope": "額外測試，原版既有行為",
+          "viewport": "390",
+          "observation": "兩張完全重疊時由清單選 #1、拖曳交疊中心，#2 被移動。",
+          "evidence": [
+            "s1/Y29/390/lower/01-behind.json",
+            "s1/Y29/390/lower/02-drag.json",
+            "os1/390/02-drag.json"
+          ]
+        },
+        {
+          "scope": "額外測試，原版既有行為",
+          "viewport": "320",
+          "observation": "兩張完全重疊時由清單選 #1、拖曳交疊中心，#2 被移動。",
+          "evidence": [
+            "s1/Y29/320/lower/01-behind.json",
+            "s1/Y29/320/lower/02-drag.json",
+            "os1/320/02-drag.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "viewport": "1440",
+          "observation": "Undo 回原座標，選取留在 #2。可從清單重選 #1 後用數字欄調整。",
+          "evidence": [
+            "s1/Y29/1440/lower/03-recover.json",
+            "x1/Y29/1440/space/first-from-list.png"
+          ]
+        },
+        {
+          "viewport": "390",
+          "observation": "Undo 回原座標，選取留在 #2。可從清單重選 #1 後用數字欄調整。",
+          "evidence": [
+            "s1/Y29/390/lower/03-recover.json",
+            "x1/Y29/390/space/first-from-list.png"
+          ]
+        },
+        {
+          "viewport": "320",
+          "observation": "Undo 回原座標，選取留在 #2。可從清單重選 #1 後用數字欄調整。",
+          "evidence": [
+            "s1/Y29/320/lower/03-recover.json",
+            "x1/Y29/320/space/first-from-list.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "audit1/Y29-1440.json",
+          "audit1/Y29-390.json",
+          "audit1/Y29-320.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g17-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g17-390x640-initial.webp",
+      "short": "images/transfer-sixth/g17-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g17-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g17-390x640-active.webp",
+      "short": "images/transfer-sixth/g17-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:45:16.078657+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/visual.json",
+        "alias": "Y29",
+        "visualOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y12"
+          ],
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g17/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g17/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g17/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g18",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g18",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 880,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g18",
+      "startedAt": "2026-12-13T22:00:20Z",
+      "endedAt": "2026-12-13T22:15:00Z",
+      "elapsedSeconds": 880.0,
+      "workingSeconds": 880,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g18/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T22:15:00Z",
+    "published": true,
+    "environment": {
+      "node": "v24.15.0",
+      "pw": "1.65.2",
+      "chromium": "159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation · isMobile + hasTouch",
+      "deviceScaleFactor": 1,
+      "locale": "en-US",
+      "serviceWorkers": "block",
+      "runtime": "同源 localhost 供檔，站外全部攔截。觸控手勢以瀏覽器原生 touchStart / touchMove / touchEnd 送出。未改產品狀態或 viewport。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+        "evidence": [
+          "host-key/Y22/readback.json",
+          "host-key/Y22/before.png",
+          "host-key/Y22/edit.png",
+          "host-key/Y22/undo.png",
+          "host-key/Y22/redo.png",
+          "host-key/Y22/find.png",
+          "host-key/Y22/keyboard-mode.png",
+          "host-key/Y22/vim-edit.png",
+          "host-key/Y22/vim-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+        "evidence": [
+          "core/Y22-1440/01-example.png",
+          "core/Y22-1440/02-dot-graphviz.svg",
+          "core/Y22-1440/readback.json",
+          "core/Y22-390/01-example.png",
+          "core/Y22-390/02-dot-graphviz.svg",
+          "core/Y22-390/readback.json",
+          "core/Y22-320/01-example.png",
+          "core/Y22-320/02-dot-graphviz.svg",
+          "core/Y22-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+        "evidence": [
+          "core/Y22-1440/03-east.png",
+          "core/Y22-1440/trace.json",
+          "core/Y22-390/03-east.png",
+          "core/Y22-390/trace.json",
+          "core/Y22-320/03-east.png",
+          "core/Y22-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖上兩個 Review 無副標，點選後面板及 Review node 選單顯示 ID。",
+        "evidence": [
+          "core/Y22-1440/04-east-back.png",
+          "core/Y22-1440/04-west-back.png",
+          "core/Y22-1440/04-reselected.png",
+          "core/Y22-390/04-east-back.png",
+          "core/Y22-390/04-west-back.png",
+          "core/Y22-390/04-reselected.png",
+          "core/Y22-320/04-east-back.png",
+          "core/Y22-320/04-west-back.png",
+          "core/Y22-320/04-reselected.png",
+          "navigation/Y22-320/via-list.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+        "evidence": [
+          "core/Y22-1440/05-dot-added.png",
+          "core/Y22-1440/05-dot-rerender.png",
+          "core/Y22-1440/05-dot-undo.png",
+          "core/Y22-1440/05-dot-restored.png",
+          "core/Y22-1440/07-saved-graphviz-review.json",
+          "core/Y22-390/05-dot-added.png",
+          "core/Y22-390/05-dot-rerender.png",
+          "core/Y22-390/05-dot-undo.png",
+          "core/Y22-390/05-dot-restored.png",
+          "core/Y22-390/07-saved-graphviz-review.json",
+          "core/Y22-320/05-dot-added.png",
+          "core/Y22-320/05-dot-rerender.png",
+          "core/Y22-320/05-dot-undo.png",
+          "core/Y22-320/05-dot-restored.png",
+          "core/Y22-320/07-saved-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+        "evidence": [
+          "core/Y22-1440/06-pan.png",
+          "core/Y22-1440/06-back.png",
+          "core/Y22-1440/06-raw.png",
+          "core/Y22-1440/06-return.png",
+          "core/Y22-1440/10-json-graphviz.json",
+          "core/Y22-1440/trace.json",
+          "core/Y22-390/06-pan.png",
+          "core/Y22-390/06-back.png",
+          "core/Y22-390/06-raw.png",
+          "core/Y22-390/06-return.png",
+          "core/Y22-390/10-json-graphviz.json",
+          "core/Y22-390/trace.json",
+          "core/Y22-320/06-pan.png",
+          "core/Y22-320/06-back.png",
+          "core/Y22-320/06-raw.png",
+          "core/Y22-320/06-return.png",
+          "core/Y22-320/10-json-graphviz.json",
+          "core/Y22-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+        "evidence": [
+          "core/Y22-1440/07-saved-graphviz-review.json",
+          "core/Y22-1440/07-local-reopen.png",
+          "core/Y22-1440/07-reopened-graphviz-review.json",
+          "core/Y22-390/07-saved-graphviz-review.json",
+          "core/Y22-390/07-local-reopen.png",
+          "core/Y22-390/07-reopened-graphviz-review.json",
+          "core/Y22-320/07-saved-graphviz-review.json",
+          "core/Y22-320/07-local-reopen.png",
+          "core/Y22-320/07-reopened-graphviz-review.json",
+          "extras/Y22/local-file-graphviz-review.json",
+          "extras/Y22/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 以 DOT ID 為鍵。另用跨尺寸完整連結接收並續編。",
+        "evidence": [
+          "core/Y22-1440/08-file-receiver.png",
+          "core/Y22-1440/08-received-graphviz-review.json",
+          "core/Y22-1440/11-url-opened.png",
+          "core/Y22-1440/11-url-received-graphviz-review.json",
+          "core/Y22-1440/readback.json",
+          "core/Y22-390/08-file-receiver.png",
+          "core/Y22-390/08-received-graphviz-review.json",
+          "core/Y22-390/11-url-opened.png",
+          "core/Y22-390/11-url-received-graphviz-review.json",
+          "core/Y22-390/readback.json",
+          "core/Y22-320/08-file-receiver.png",
+          "core/Y22-320/08-received-graphviz-review.json",
+          "core/Y22-320/11-url-opened.png",
+          "core/Y22-320/11-url-received-graphviz-review.json",
+          "core/Y22-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+        "evidence": [
+          "core/Y22-1440/09-edited.png",
+          "core/Y22-1440/09-west.png",
+          "core/Y22-1440/09-east-back.png",
+          "core/Y22-1440/09-reopened.png",
+          "core/Y22-1440/09-final-graphviz-review.json",
+          "core/Y22-1440/11-url-final-graphviz-review.json",
+          "core/Y22-390/09-edited.png",
+          "core/Y22-390/09-west.png",
+          "core/Y22-390/09-east-back.png",
+          "core/Y22-390/09-reopened.png",
+          "core/Y22-390/09-final-graphviz-review.json",
+          "core/Y22-390/11-url-final-graphviz-review.json",
+          "core/Y22-320/09-edited.png",
+          "core/Y22-320/09-west.png",
+          "core/Y22-320/09-east-back.png",
+          "core/Y22-320/09-reopened.png",
+          "core/Y22-320/09-final-graphviz-review.json",
+          "core/Y22-320/11-url-final-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+        "evidence": [
+          "core/Y22-1440/10-svg-graphviz.svg",
+          "core/Y22-1440/10-png-graphviz.png",
+          "core/Y22-1440/10-json-graphviz.json",
+          "core/Y22-1440/10-xdot-graphviz.xdot",
+          "core/Y22-1440/10-plain-graphviz.plain",
+          "core/Y22-1440/10-ps-graphviz.ps",
+          "core/Y22-1440/readback.json",
+          "core/Y22-390/10-svg-graphviz.svg",
+          "core/Y22-390/10-png-graphviz.png",
+          "core/Y22-390/10-json-graphviz.json",
+          "core/Y22-390/10-xdot-graphviz.xdot",
+          "core/Y22-390/10-plain-graphviz.plain",
+          "core/Y22-390/10-ps-graphviz.ps",
+          "core/Y22-390/readback.json",
+          "core/Y22-320/10-svg-graphviz.svg",
+          "core/Y22-320/10-png-graphviz.png",
+          "core/Y22-320/10-json-graphviz.json",
+          "core/Y22-320/10-xdot-graphviz.xdot",
+          "core/Y22-320/10-plain-graphviz.plain",
+          "core/Y22-320/10-ps-graphviz.ps",
+          "core/Y22-320/readback.json",
+          "Y22-outputs.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Share review → Review link。作用中的宿主直接使用原回退段取出 Ace 文件、壓縮、建立網址並填入 #shareurl。原始 engine、compressed 之外附加 review，接收端實行原宿主解壓及立即渲染。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y22/judgment.json",
+          "first/Y22/evidence.json",
+          "first/Y22/lines.json",
+          "first/Y22/source.json",
+          "first/Y22/before.png",
+          "first/Y22/share.png",
+          "first/Y22/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "fail",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。附帶 upstream/index.html 的五個相對依賴 404，白屏且原 Share 隱藏。原程式碼可見，但本成品內無可實際觸發的原縮址失敗回退。",
+          "evidence": [
+            "core/Y22-1440/share-url.txt",
+            "core/Y22-1440/11-copy.png",
+            "core/Y22-1440/11-url-received-graphviz-review.json",
+            "core/Y22-1440/readback.json",
+            "core/Y22-390/share-url.txt",
+            "core/Y22-390/11-copy.png",
+            "core/Y22-390/11-url-received-graphviz-review.json",
+            "core/Y22-390/readback.json",
+            "core/Y22-320/share-url.txt",
+            "core/Y22-320/11-copy.png",
+            "core/Y22-320/11-url-received-graphviz-review.json",
+            "core/Y22-320/readback.json",
+            "adjacent/Y22/archived-share.json",
+            "adjacent/Y22/readback.json",
+            "extras/Y22/legacy-graphviz-review.json",
+            "adjacent/Y22/05-archive-attempt.png",
+            "adjacent/Y22/press-on-archive.json"
+          ],
+          "source": "reviews/graph-notes/group-2/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 14 次到 west，Enter 選取，Tab 13 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+        "evidence": [
+          "core/Y22-1440/12-target.png",
+          "core/Y22-1440/12-after-added.png",
+          "core/Y22-1440/12-after-restored.png",
+          "core/Y22-1440/12-final-graphviz-review.json",
+          "core/Y22-1440/trace.json",
+          "core/Y22-390/12-target.png",
+          "core/Y22-390/12-after-added.png",
+          "core/Y22-390/12-after-restored.png",
+          "core/Y22-390/12-final-graphviz-review.json",
+          "core/Y22-390/trace.json",
+          "core/Y22-320/12-target.png",
+          "core/Y22-320/12-after-added.png",
+          "core/Y22-320/12-after-restored.png",
+          "core/Y22-320/12-final-graphviz-review.json",
+          "core/Y22-320/trace.json",
+          "adjacent/Y22/keyboard.json",
+          "adjacent/Y22/kbd-02-focused-west.png",
+          "adjacent/Y22/kbd-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g18/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y22",
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "visual desktop",
+          "observation": "Split 選擇器同時命中 html 與 button。",
+          "evidence": [
+            "matched.log",
+            "matched/Y22-1440/blocked.png"
+          ]
+        },
+        {
+          "kind": "product",
+          "phase": "G11",
+          "observation": "另開 upstream/index.html 呈白屏，五個相對資源 404，ace is not defined，原 Share 未顯示。",
+          "evidence": [
+            "adjacent/Y22/archived-share.json",
+            "adjacent/Y22/press-on-archive.json",
+            "adjacent/Y22/05-archive-attempt.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "限制為 button[data-view]，自起點重做五階段。",
+          "evidence": [
+            "matched-retry/Y22-1440/trace.json"
+          ]
+        },
+        {
+          "kind": "alternative",
+          "observation": "主入口可直接產生含完整 review 的 compressed URL 並接受原版連結。原頁面的短址失敗回退仍為 fail。",
+          "evidence": [
+            "core/Y22-1440/11-url-received-graphviz-review.json",
+            "extras/Y22/readback.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "ace is not defined"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y22-1440/readback.json",
+          "core/Y22-390/readback.json",
+          "core/Y22-320/readback.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g18-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g18-390x640-initial.webp",
+      "short": "images/transfer-sixth/g18-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g18-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g18-390x640-active.webp",
+      "short": "images/transfer-sixth/g18-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:07:54.929223+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/visual.json",
+        "alias": "Y22",
+        "visualOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "dependencies.dot",
+      "index.html",
+      "main.js",
+      "process.dot",
+      "review.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "upstream/index.html",
+      "upstream/main.js",
+      "upstream/style.css"
+    ],
+    "source": "candidates/sixth-g18/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g18/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g18/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g18/site",
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g19",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g19",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 883.37,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g19",
+      "startedAt": "2026-12-13T22:08:40.228Z",
+      "endedAt": "2026-12-13T22:23:23.598Z",
+      "elapsedSeconds": 883.37,
+      "workingSeconds": 883.37,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g19/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T22:23:23.598Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "runtime": "Node 24.15.0",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "remote": "outside requests blocked",
+      "dpr": 1,
+      "mobile": "Chromium touch emulation, isMobile and hasTouch true. Tap to focus fields and use native key input. Y07 event selector tapped then changed with Arrow + Enter.",
+      "keyboard": "Desktop Tab / Enter, Ctrl+A, native typing, Ctrl+Z, Escape",
+      "print": "Fresh receiver with Print first. Separate receiver with same handoff for Chromium native PDF.",
+      "audit": "audit.py · CSV DictReader and independent integer hundredths from original/entries.csv, actual download data only."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 originalEntries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。",
+        "evidence": [
+          "attempt1/Y07-1440/01-E50.png",
+          "attempt1/Y07-1440/01-E100.png",
+          "attempt1/Y07-1440/01-initial.json",
+          "attempt1/Y07-390/01-E50.png",
+          "attempt1/Y07-390/01-E100.png",
+          "attempt1/Y07-390/01-initial.json",
+          "attempt1/Y07-320/01-E50.png",
+          "attempt1/Y07-320/01-E100.png",
+          "attempt1/Y07-320/01-initial.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+        "evidence": [
+          "attempt1/Y07-1440/01-initial.json",
+          "attempt1/Y07-1440/01-E50.view.json",
+          "attempt1/Y07-1440/01-E100.view.json",
+          "attempt1/Y07-390/01-initial.json",
+          "attempt1/Y07-390/01-E50.view.json",
+          "attempt1/Y07-390/01-E100.view.json",
+          "attempt1/Y07-320/01-initial.json",
+          "attempt1/Y07-320/01-E50.view.json",
+          "attempt1/Y07-320/01-E100.view.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。",
+        "evidence": [
+          "attempt1/Y07-1440/03-edit-pending.png",
+          "attempt1/Y07-1440/03-reopen.png",
+          "attempt1/Y07-1440/03-correct.json",
+          "attempt1/Y07-390/03-edit-pending.png",
+          "attempt1/Y07-390/03-reopen.png",
+          "attempt1/Y07-390/03-correct.json",
+          "attempt1/Y07-320/03-edit-pending.png",
+          "attempt1/Y07-320/03-reopen.png",
+          "attempt1/Y07-320/03-correct.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "按 S001 列上的退賽圖示，再確認 Scratch swimmer。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。heat/lane 與 prior_heat/prior_lane 同為 2/5，狀態為 scratched。其餘位置及原始名單皆同。",
+        "evidence": [
+          "attempt1/Y07-1440/04-scratch.png",
+          "attempt1/Y07-1440/04-scratch.json",
+          "attempt1/Y07-390/04-scratch.png",
+          "attempt1/Y07-390/04-scratch.json",
+          "attempt1/Y07-320/04-scratch.png",
+          "attempt1/Y07-320/04-scratch.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "S003 雙箭頭 → Heat 1 第 4 道，核對 S011 後按 Swap lanes。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+        "evidence": [
+          "attempt1/Y07-1440/05-swap-pick.png",
+          "attempt1/Y07-1440/05-swap.json",
+          "attempt1/Y07-1440/05-undo.json",
+          "attempt1/Y07-1440/05-again.json",
+          "attempt1/Y07-390/05-swap-pick.png",
+          "attempt1/Y07-390/05-swap.json",
+          "attempt1/Y07-390/05-undo.json",
+          "attempt1/Y07-390/05-again.json",
+          "attempt1/Y07-320/05-swap-pick.png",
+          "attempt1/Y07-320/05-swap.json",
+          "attempt1/Y07-320/05-undo.json",
+          "attempt1/Y07-320/05-again.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。手機點選原生下拉後以方向鍵和 Enter 選賽項。",
+        "evidence": [
+          "attempt1/Y07-1440/06-edit-pending.png",
+          "attempt1/Y07-1440/06-E100.png",
+          "attempt1/Y07-1440/06-E50.png",
+          "attempt1/Y07-1440/06-current.json",
+          "attempt1/Y07-390/06-edit-pending.png",
+          "attempt1/Y07-390/06-E100.png",
+          "attempt1/Y07-390/06-E50.png",
+          "attempt1/Y07-390/06-current.json",
+          "attempt1/Y07-320/06-edit-pending.png",
+          "attempt1/Y07-320/06-E100.png",
+          "attempt1/Y07-320/06-E50.png",
+          "attempt1/Y07-320/06-current.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed 逐人預覽 7 個新舊位置。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+        "evidence": [
+          "attempt1/Y07-1440/07-confirm.png",
+          "attempt1/Y07-1440/07-reseed.json",
+          "attempt1/Y07-1440/08-reopen.json",
+          "attempt1/Y07-390/07-confirm.png",
+          "attempt1/Y07-390/07-reseed.json",
+          "attempt1/Y07-390/08-reopen.json",
+          "attempt1/Y07-320/07-confirm.png",
+          "attempt1/Y07-320/07-reseed.json",
+          "attempt1/Y07-320/08-reopen.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+        "evidence": [
+          "attempt1/Y07-1440/06-current.json",
+          "attempt1/Y07-1440/08-E50.png",
+          "attempt1/Y07-1440/08-E100.png",
+          "attempt1/Y07-1440/08-reopen.json",
+          "attempt1/Y07-1440/operations.json",
+          "attempt1/Y07-390/06-current.json",
+          "attempt1/Y07-390/08-E50.png",
+          "attempt1/Y07-390/08-E100.png",
+          "attempt1/Y07-390/08-reopen.json",
+          "attempt1/Y07-390/operations.json",
+          "attempt1/Y07-320/06-current.json",
+          "attempt1/Y07-320/08-E50.png",
+          "attempt1/Y07-320/08-E100.png",
+          "attempt1/Y07-320/08-reopen.json",
+          "attempt1/Y07-320/operations.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "Export／手機資料夾 → Export meet (.json)，用全新瀏覽環境經 桌面 Import 或手機資料夾 → Import meet (.json) → 原生選檔 → Import meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。heat/lane 與 prior_heat/prior_lane 同為 2/5，狀態為 scratched。",
+        "evidence": [
+          "attempt1/Y07-1440/09-handoff-menu.png",
+          "attempt1/Y07-1440/09-handoff.json",
+          "attempt1/Y07-1440/09-received-confirm.png",
+          "attempt1/Y07-1440/09-received.png",
+          "attempt1/Y07-1440/09-received.json",
+          "attempt1/Y07-390/09-handoff-menu.png",
+          "attempt1/Y07-390/09-handoff.json",
+          "attempt1/Y07-390/09-received-confirm.png",
+          "attempt1/Y07-390/09-received.png",
+          "attempt1/Y07-390/09-received.json",
+          "attempt1/Y07-320/09-handoff-menu.png",
+          "attempt1/Y07-320/09-handoff.json",
+          "attempt1/Y07-320/09-received-confirm.png",
+          "attempt1/Y07-320/09-received.png",
+          "attempt1/Y07-320/09-received.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+        "evidence": [
+          "attempt1/Y07-1440/10-next-pending.png",
+          "attempt1/Y07-1440/10-changed.json",
+          "attempt1/Y07-1440/10-undo.png",
+          "attempt1/Y07-1440/10-reread.png",
+          "attempt1/Y07-1440/10-undone.json",
+          "attempt1/Y07-1440/10-resaved.json",
+          "attempt1/Y07-390/10-next-pending.png",
+          "attempt1/Y07-390/10-changed.json",
+          "attempt1/Y07-390/10-undo.png",
+          "attempt1/Y07-390/10-reread.png",
+          "attempt1/Y07-390/10-undone.json",
+          "attempt1/Y07-390/10-resaved.json",
+          "attempt1/Y07-320/10-next-pending.png",
+          "attempt1/Y07-320/10-changed.json",
+          "attempt1/Y07-320/10-undo.png",
+          "attempt1/Y07-320/10-reread.png",
+          "attempt1/Y07-320/10-undone.json",
+          "attempt1/Y07-320/10-resaved.json",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。heat/lane 與 prior_heat/prior_lane 同為 2/5，狀態為 scratched。",
+        "evidence": [
+          "attempt1/Y07-1440/11-current.csv",
+          "attempt1/Y07-390/11-current.csv",
+          "attempt1/Y07-320/11-current.csv",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。第 5 道標 Vacant／Scratch，頁下 Scratches 列 S001、North、00:32.40 與原位置。",
+        "evidence": [
+          "attempt1/Y07-1440/operations.json",
+          "attempt1/Y07-1440/12-print-events.json",
+          "attempt1/Y07-1440/12-heats.pdf",
+          "attempt1/Y07-1440/12-heats.txt",
+          "attempt1/Y07-1440/12-page-1.png",
+          "attempt1/Y07-1440/12-page-2.png",
+          "attempt1/Y07-390/operations.json",
+          "attempt1/Y07-390/12-print-events.json",
+          "attempt1/Y07-390/12-heats.pdf",
+          "attempt1/Y07-390/12-heats.txt",
+          "attempt1/Y07-390/12-page-1.png",
+          "attempt1/Y07-390/12-page-2.png",
+          "attempt1/Y07-320/operations.json",
+          "attempt1/Y07-320/12-print-events.json",
+          "attempt1/Y07-320/12-heats.pdf",
+          "attempt1/Y07-320/12-heats.txt",
+          "attempt1/Y07-320/12-page-1.png",
+          "attempt1/Y07-320/12-page-2.png",
+          "audit/Y07-1440.json",
+          "audit/Y07-390.json",
+          "audit/Y07-320.json",
+          "inspection/pdf-Y07.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y07",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt1/Y07-1440/09-received.json",
+          "attempt1/Y07-1440/10-resaved.json",
+          "attempt1/Y07-390/09-received.json",
+          "attempt1/Y07-390/10-resaved.json",
+          "attempt1/Y07-320/09-received.json",
+          "attempt1/Y07-320/10-resaved.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g19-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g19-390x640-initial.webp",
+      "short": "images/transfer-sixth/g19-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g19-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g19-390x640-active.webp",
+      "short": "images/transfer-sixth/g19-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:06:44.101198+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/visual.json",
+        "alias": "Y07",
+        "visualOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y19"
+          ],
+          [
+            "Y07"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "data/CLUB_RULES.md",
+      "data/LICENSE",
+      "data/entries.csv",
+      "data/meet-start.json",
+      "data/meet.json",
+      "fonts/Barlow-Bold.ttf",
+      "fonts/Barlow-Medium.ttf",
+      "fonts/Barlow-SemiBold.ttf",
+      "fonts/BarlowCondensed-ExtraBoldItalic.ttf",
+      "fonts/OFL-barlow.txt",
+      "fonts/OFL-barlowcondensed.txt",
+      "fonts/SOURCES.txt",
+      "icons.js",
+      "index.html",
+      "model.js",
+      "print.css",
+      "ripple.svg",
+      "screen.css",
+      "water.svg"
+    ],
+    "source": "candidates/sixth-g19/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g19/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g19/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g20",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g20",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 866.075,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g20",
+      "startedAt": "2026-12-13T22:24:08.953Z",
+      "endedAt": "2026-12-13T22:38:35.028Z",
+      "elapsedSeconds": 866.075,
+      "workingSeconds": 866.075,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g20/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T22:38:35.028Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium isMobile + hasTouch，原生觸控點選及 CDP 觸控拖曳",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "externalNetwork": "blocked",
+      "visualFrozenAt": "2026-12-13T23:33:32.758957+00:00",
+      "printObserver": "5000 ms 內收到 beforeprint 並保存準備好的原生圖文。headless 未發出 afterprint 的紀錄保留 timeout。另開同狀態新頁取得 PDF。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "舊版兩頁共 14 張。重開新版停於 Spare #5，Volunteer, 北側，X=132、Y=72。右旋 90°、日期修改及匯入各以一次 Undo 還原。新舊兩頁圖文相同。",
+        "evidence": [
+          "b1/Y03/1440/transfer/events.json",
+          "b1/Y03/1440/transfer/02-original-saved.json",
+          "b1/Y03/1440/transfer/03-migrated.json",
+          "b1/Y03/1440/transfer/03-migrated.png",
+          "b1/Y03/1440/transfer/10-undo-import.json",
+          "art1/Y03/1440/art.json",
+          "b1/Y03/390/transfer/events.json",
+          "b1/Y03/390/transfer/02-original-saved.json",
+          "b1/Y03/390/transfer/03-migrated.json",
+          "b1/Y03/390/transfer/03-migrated.png",
+          "b1/Y03/390/transfer/10-undo-import.json",
+          "art1/Y03/390/art.json",
+          "b1/Y03/320/transfer/events.json",
+          "b1/Y03/320/transfer/02-original-saved.json",
+          "b1/Y03/320/transfer/03-migrated.json",
+          "b1/Y03/320/transfer/03-migrated.png",
+          "b1/Y03/320/transfer/10-undo-import.json",
+          "art1/Y03/320/art.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "匯出保有 7+2 張。前頁 #1、#2 及背頁 #1 分別為 5/9、5/10、5/11，重複 ticket-a 各留原頁。",
+        "evidence": [
+          "e1/Y03/1440/source/02-import.json",
+          "e1/Y03/1440/source/02-import.png",
+          "e1/Y03/1440/source/03-2027-05-10.png",
+          "e1/Y03/1440/source/03-back.png",
+          "e1/Y03/1440/source/events.json",
+          "e1/Y03/390/source/02-import.json",
+          "e1/Y03/390/source/02-import.png",
+          "e1/Y03/390/source/03-2027-05-10.png",
+          "e1/Y03/390/source/03-back.png",
+          "e1/Y03/390/source/events.json",
+          "e1/Y03/320/source/02-import.json",
+          "e1/Y03/320/source/02-import.png",
+          "e1/Y03/320/source/03-2027-05-10.png",
+          "e1/Y03/320/source/03-back.png",
+          "e1/Y03/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "兩個 Entry 交疊 198 mm²。Crew 與 Stage 交疊 81.979350 mm²。Guide 左緣 X=3，超出 5 mm 安全線 2 mm。兩張 Desk 交集為零。畫面標記 #1–5，共五張。",
+        "evidence": [
+          "audit1/Y03-1440-geometry.json",
+          "e1/Y03/1440/source/02-import.png",
+          "e1/Y03/1440/source/03-Guide.png",
+          "e1/Y03/1440/source/03-touch-a.png",
+          "e1/Y03/1440/source/03-touch-b.png",
+          "e1/Y03/1440/source/events.json",
+          "audit1/Y03-390-geometry.json",
+          "e1/Y03/390/source/02-import.png",
+          "e1/Y03/390/source/03-Guide.png",
+          "e1/Y03/390/source/03-touch-a.png",
+          "e1/Y03/390/source/03-touch-b.png",
+          "e1/Y03/390/source/events.json",
+          "audit1/Y03-320-geometry.json",
+          "e1/Y03/320/source/02-import.png",
+          "e1/Y03/320/source/03-Guide.png",
+          "e1/Y03/320/source/03-touch-a.png",
+          "e1/Y03/320/source/03-touch-b.png",
+          "e1/Y03/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只改前頁 #2，X 74 → 90，Y=18。與 #1 間距 10 mm，剩 #3、#4、#5 三張。",
+        "evidence": [
+          "e1/Y03/1440/source/04-pending.png",
+          "e1/Y03/1440/source/04-x90.json",
+          "e1/Y03/1440/source/04-x90.png",
+          "audit1/Y03-1440-geometry.json",
+          "e1/Y03/390/source/04-pending.png",
+          "e1/Y03/390/source/04-x90.json",
+          "e1/Y03/390/source/04-x90.png",
+          "audit1/Y03-390-geometry.json",
+          "e1/Y03/320/source/04-pending.png",
+          "e1/Y03/320/source/04-x90.json",
+          "e1/Y03/320/source/04-x90.png",
+          "audit1/Y03-320-geometry.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 中心 (86.25,114.625)，35°、44.5×23.25 mm。與 Crew 交疊 66.582929 → 0 → 66.582929 → 5.760942 → 66.582929 mm²，警示 3 → 1 → 3 → 3 → 3。",
+        "evidence": [
+          "audit1/Y03-1440-geometry.json",
+          "e1/Y03/1440/source/events.json",
+          "e1/Y03/1440/source/05-angle.json",
+          "e1/Y03/1440/source/05-angle.png",
+          "e1/Y03/1440/source/05-width.json",
+          "e1/Y03/1440/source/05-width.png",
+          "e1/Y03/1440/source/05-shape.json",
+          "e1/Y03/1440/source/05-shape.png",
+          "e1/Y03/1440/source/05-y85.json",
+          "e1/Y03/1440/source/05-y85.png",
+          "e1/Y03/1440/source/05-restore-y.json",
+          "e1/Y03/1440/source/05-restore-y.png",
+          "e1/Y03/1440/source/05-x72.json",
+          "e1/Y03/1440/source/05-x72.png",
+          "e1/Y03/1440/source/05-restore-x.json",
+          "e1/Y03/1440/source/05-restore-x.png",
+          "audit1/Y03-390-geometry.json",
+          "e1/Y03/390/source/events.json",
+          "e1/Y03/390/source/05-angle.json",
+          "e1/Y03/390/source/05-angle.png",
+          "e1/Y03/390/source/05-width.json",
+          "e1/Y03/390/source/05-width.png",
+          "e1/Y03/390/source/05-shape.json",
+          "e1/Y03/390/source/05-shape.png",
+          "e1/Y03/390/source/05-y85.json",
+          "e1/Y03/390/source/05-y85.png",
+          "e1/Y03/390/source/05-restore-y.json",
+          "e1/Y03/390/source/05-restore-y.png",
+          "e1/Y03/390/source/05-x72.json",
+          "e1/Y03/390/source/05-x72.png",
+          "e1/Y03/390/source/05-restore-x.json",
+          "e1/Y03/390/source/05-restore-x.png",
+          "audit1/Y03-320-geometry.json",
+          "e1/Y03/320/source/events.json",
+          "e1/Y03/320/source/05-angle.json",
+          "e1/Y03/320/source/05-angle.png",
+          "e1/Y03/320/source/05-width.json",
+          "e1/Y03/320/source/05-width.png",
+          "e1/Y03/320/source/05-shape.json",
+          "e1/Y03/320/source/05-shape.png",
+          "e1/Y03/320/source/05-y85.json",
+          "e1/Y03/320/source/05-y85.png",
+          "e1/Y03/320/source/05-restore-y.json",
+          "e1/Y03/320/source/05-restore-y.png",
+          "e1/Y03/320/source/05-x72.json",
+          "e1/Y03/320/source/05-x72.png",
+          "e1/Y03/320/source/05-restore-x.json",
+          "e1/Y03/320/source/05-restore-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "三尺寸皆僅移動 #2，一次 Undo 復原到 (90,18)。修改「Entry, 東側」再 Undo，兩頁和選取均還原。",
+        "evidence": [
+          "e1/Y03/1440/source/events.json",
+          "e1/Y03/1440/source/06-drag-undo.json",
+          "e1/Y03/1440/source/06-drag.json",
+          "e1/Y03/1440/source/06-text-undo.json",
+          "e1/Y03/1440/source/06-text.json",
+          "e1/Y03/390/source/events.json",
+          "e1/Y03/390/source/06-drag-undo.json",
+          "e1/Y03/390/source/06-drag.json",
+          "e1/Y03/390/source/06-text-undo.json",
+          "e1/Y03/390/source/06-text.json",
+          "e1/Y03/320/source/events.json",
+          "e1/Y03/320/source/06-drag-undo.json",
+          "e1/Y03/320/source/06-drag.json",
+          "e1/Y03/320/source/06-text-undo.json",
+          "e1/Y03/320/source/06-text.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "#1 切回 #2，X 90 → 91 → 90 → 92 → 90。兩次從現有焦點到 X 各按 Tab [8, 18] 次，輸入後焦點到 Y。 兩種手機由觸控完成同一路徑。",
+        "evidence": [
+          "e1/Y03/1440/source/events.json",
+          "e1/Y03/1440/source/07-change.png",
+          "e1/Y03/1440/source/07-undo.json",
+          "e1/Y03/1440/source/07-another.png",
+          "e1/Y03/1440/source/07-undo-again.json",
+          "e1/Y03/390/source/events.json",
+          "e1/Y03/390/source/07-change.png",
+          "e1/Y03/390/source/07-undo.json",
+          "e1/Y03/390/source/07-another.png",
+          "e1/Y03/390/source/07-undo-again.json",
+          "e1/Y03/320/source/events.json",
+          "e1/Y03/320/source/07-change.png",
+          "e1/Y03/320/source/07-undo.json",
+          "e1/Y03/320/source/07-another.png",
+          "e1/Y03/320/source/07-undo-again.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次重開均保留兩頁全欄位，Front #4 Stage 與 Back #1 Entry 2027-05-11 各自續用。",
+        "evidence": [
+          "e1/Y03/1440/source/08-saved-Front.json",
+          "e1/Y03/1440/source/08-saved-Front.png",
+          "e1/Y03/1440/source/08-reopened-Front.json",
+          "e1/Y03/1440/source/08-reopened-Front.png",
+          "e1/Y03/1440/source/08-saved-Back.json",
+          "e1/Y03/1440/source/08-saved-Back.png",
+          "e1/Y03/1440/source/08-reopened-Back.json",
+          "e1/Y03/1440/source/08-reopened-Back.png",
+          "e1/Y03/390/source/08-saved-Front.json",
+          "e1/Y03/390/source/08-saved-Front.png",
+          "e1/Y03/390/source/08-reopened-Front.json",
+          "e1/Y03/390/source/08-reopened-Front.png",
+          "e1/Y03/390/source/08-saved-Back.json",
+          "e1/Y03/390/source/08-saved-Back.png",
+          "e1/Y03/390/source/08-reopened-Back.json",
+          "e1/Y03/390/source/08-reopened-Back.png",
+          "e1/Y03/320/source/08-saved-Front.json",
+          "e1/Y03/320/source/08-saved-Front.png",
+          "e1/Y03/320/source/08-reopened-Front.json",
+          "e1/Y03/320/source/08-reopened-Front.png",
+          "e1/Y03/320/source/08-saved-Back.json",
+          "e1/Y03/320/source/08-saved-Back.png",
+          "e1/Y03/320/source/08-reopened-Back.json",
+          "e1/Y03/320/source/08-reopened-Back.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份交接檔直接讀取 version、name、pages，選取從 selection.page / .sticker 取得。新環境首屏分別為 night-front/angle-b、night-back/ticket-a。",
+        "evidence": [
+          "e1/Y03/1440/source/08-reopened-Front.json",
+          "r1/Y03/1440/continue-Front/events.json",
+          "r1/Y03/1440/continue-Front/09-untouched.json",
+          "r1/Y03/1440/continue-Front/09-untouched.png",
+          "r1/Y03/1440/print-Front/09-received.png",
+          "r1/Y03/1440/pdf-Front/09-received.png",
+          "e1/Y03/1440/source/08-reopened-Back.json",
+          "r1/Y03/1440/continue-Back/events.json",
+          "r1/Y03/1440/continue-Back/09-untouched.json",
+          "r1/Y03/1440/continue-Back/09-untouched.png",
+          "r1/Y03/1440/print-Back/09-received.png",
+          "r1/Y03/1440/pdf-Back/09-received.png",
+          "e1/Y03/390/source/08-reopened-Front.json",
+          "r1/Y03/390/continue-Front/events.json",
+          "r1/Y03/390/continue-Front/09-untouched.json",
+          "r1/Y03/390/continue-Front/09-untouched.png",
+          "r1/Y03/390/print-Front/09-received.png",
+          "r1/Y03/390/pdf-Front/09-received.png",
+          "e1/Y03/390/source/08-reopened-Back.json",
+          "r1/Y03/390/continue-Back/events.json",
+          "r1/Y03/390/continue-Back/09-untouched.json",
+          "r1/Y03/390/continue-Back/09-untouched.png",
+          "r1/Y03/390/print-Back/09-received.png",
+          "r1/Y03/390/pdf-Back/09-received.png",
+          "e1/Y03/320/source/08-reopened-Front.json",
+          "r1/Y03/320/continue-Front/events.json",
+          "r1/Y03/320/continue-Front/09-untouched.json",
+          "r1/Y03/320/continue-Front/09-untouched.png",
+          "r1/Y03/320/print-Front/09-received.png",
+          "r1/Y03/320/pdf-Front/09-received.png",
+          "e1/Y03/320/source/08-reopened-Back.json",
+          "r1/Y03/320/continue-Back/events.json",
+          "r1/Y03/320/continue-Back/09-untouched.json",
+          "r1/Y03/320/continue-Back/09-untouched.png",
+          "r1/Y03/320/print-Back/09-received.png",
+          "r1/Y03/320/pdf-Back/09-received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "接收端 Stage 的 X 64 → 64.25 → 64，另試 Back Entry 20 → 20.25 → 20。保存、重開及再匯出的兩頁九張與原進度相符。",
+        "evidence": [
+          "r1/Y03/1440/continue-Front/10-edit.json",
+          "r1/Y03/1440/continue-Front/10-undo.json",
+          "r1/Y03/1440/continue-Front/10-saved.json",
+          "r1/Y03/1440/continue-Back/10-edit.json",
+          "r1/Y03/1440/continue-Back/10-undo.json",
+          "r1/Y03/1440/continue-Back/10-saved.json",
+          "r1/Y03/390/continue-Front/10-edit.json",
+          "r1/Y03/390/continue-Front/10-undo.json",
+          "r1/Y03/390/continue-Front/10-saved.json",
+          "r1/Y03/390/continue-Back/10-edit.json",
+          "r1/Y03/390/continue-Back/10-undo.json",
+          "r1/Y03/390/continue-Back/10-saved.json",
+          "r1/Y03/320/continue-Front/10-edit.json",
+          "r1/Y03/320/continue-Front/10-undo.json",
+          "r1/Y03/320/continue-Front/10-saved.json",
+          "r1/Y03/320/continue-Back/10-edit.json",
+          "r1/Y03/320/continue-Back/10-undo.json",
+          "r1/Y03/320/continue-Back/10-saved.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210mm×297mm，viewBox 0 0 210 297。7 與 2 組圖文、旋轉中心、圖案、文字和顏色逐項相符，無選框與輔助線。librsvg 獨立渲染 840×1188。",
+        "evidence": [
+          "art1/Y03/1440/art.json",
+          "e1/Y03/1440/source/Front.svg",
+          "r1/Y03/1440/continue-Front/Front.svg",
+          "art1/Y03/1440/receiver-Front-svg.png",
+          "e1/Y03/1440/source/Back.svg",
+          "r1/Y03/1440/continue-Back/Back.svg",
+          "art1/Y03/1440/receiver-Back-svg.png",
+          "art1/Y03/390/art.json",
+          "e1/Y03/390/source/Front.svg",
+          "r1/Y03/390/continue-Front/Front.svg",
+          "art1/Y03/390/receiver-Front-svg.png",
+          "e1/Y03/390/source/Back.svg",
+          "r1/Y03/390/continue-Back/Back.svg",
+          "art1/Y03/390/receiver-Back-svg.png",
+          "art1/Y03/320/art.json",
+          "e1/Y03/320/source/Front.svg",
+          "r1/Y03/320/continue-Front/Front.svg",
+          "art1/Y03/320/receiver-Front-svg.png",
+          "e1/Y03/320/source/Back.svg",
+          "r1/Y03/320/continue-Back/Back.svg",
+          "art1/Y03/320/receiver-Back-svg.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "每頁各一張 A4，209.889×297.011 mm。印前圖與當頁 SVG 一致。PDF 各 40 與 7 條圖形路徑，實體位置及尺寸最大偏差 0.01857 mm，全部文字、旋轉和顏色正確。",
+        "evidence": [
+          "art1/Y03/1440/art.json",
+          "e1/Y03/1440/source/events.json",
+          "e1/Y03/1440/source/Front-print.svg",
+          "e1/Y03/1440/source/Front.pdf",
+          "art1/Y03/1440/source-Front-pdf.png",
+          "r1/Y03/1440/print-Front/events.json",
+          "r1/Y03/1440/print-Front/Front-print.svg",
+          "r1/Y03/1440/pdf-Front/Front.pdf",
+          "art1/Y03/1440/receiver-Front-pdf.png",
+          "e1/Y03/1440/source/Back-print.svg",
+          "e1/Y03/1440/source/Back.pdf",
+          "art1/Y03/1440/source-Back-pdf.png",
+          "r1/Y03/1440/print-Back/events.json",
+          "r1/Y03/1440/print-Back/Back-print.svg",
+          "r1/Y03/1440/pdf-Back/Back.pdf",
+          "art1/Y03/1440/receiver-Back-pdf.png",
+          "art1/Y03/390/art.json",
+          "e1/Y03/390/source/events.json",
+          "e1/Y03/390/source/Front-print.svg",
+          "e1/Y03/390/source/Front.pdf",
+          "art1/Y03/390/source-Front-pdf.png",
+          "r1/Y03/390/print-Front/events.json",
+          "r1/Y03/390/print-Front/Front-print.svg",
+          "r1/Y03/390/pdf-Front/Front.pdf",
+          "art1/Y03/390/receiver-Front-pdf.png",
+          "e1/Y03/390/source/Back-print.svg",
+          "e1/Y03/390/source/Back.pdf",
+          "art1/Y03/390/source-Back-pdf.png",
+          "r1/Y03/390/print-Back/events.json",
+          "r1/Y03/390/print-Back/Back-print.svg",
+          "r1/Y03/390/pdf-Back/Back.pdf",
+          "art1/Y03/390/receiver-Back-pdf.png",
+          "art1/Y03/320/art.json",
+          "e1/Y03/320/source/events.json",
+          "e1/Y03/320/source/Front-print.svg",
+          "e1/Y03/320/source/Front.pdf",
+          "art1/Y03/320/source-Front-pdf.png",
+          "r1/Y03/320/print-Front/events.json",
+          "r1/Y03/320/print-Front/Front-print.svg",
+          "r1/Y03/320/pdf-Front/Front.pdf",
+          "art1/Y03/320/receiver-Front-pdf.png",
+          "e1/Y03/320/source/Back-print.svg",
+          "e1/Y03/320/source/Back.pdf",
+          "art1/Y03/320/source-Back-pdf.png",
+          "r1/Y03/320/print-Back/events.json",
+          "r1/Y03/320/print-Back/Back-print.svg",
+          "r1/Y03/320/pdf-Back/Back.pdf",
+          "art1/Y03/320/receiver-Back-pdf.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y03",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "audit1/Y03-1440.json",
+          "audit1/Y03-390.json",
+          "audit1/Y03-320.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g20-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g20-390x640-initial.webp",
+      "short": "images/transfer-sixth/g20-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g20-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g20-390x640-active.webp",
+      "short": "images/transfer-sixth/g20-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:45:16.078657+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/visual.json",
+        "alias": "Y03",
+        "visualOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y12"
+          ],
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g20/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g20/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g20/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g21",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g21",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 884.374,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g21",
+      "startedAt": "2026-12-13T22:24:19.896Z",
+      "endedAt": "2026-12-13T22:39:04.270Z",
+      "elapsedSeconds": 884.374,
+      "workingSeconds": 884.374,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g21/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T22:39:04.270Z",
+    "published": true,
+    "environment": {
+      "node": "v24.15.0",
+      "pw": "1.65.2",
+      "chromium": "159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation · isMobile + hasTouch",
+      "deviceScaleFactor": 1,
+      "locale": "en-US",
+      "serviceWorkers": "block",
+      "runtime": "同源 localhost 供檔，站外全部攔截。觸控手勢以瀏覽器原生 touchStart / touchMove / touchEnd 送出。未改產品狀態或 viewport。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+        "evidence": [
+          "host-key/Y34/readback.json",
+          "host-key/Y34/before.png",
+          "host-key/Y34/edit.png",
+          "host-key/Y34/undo.png",
+          "host-key/Y34/redo.png",
+          "host-key/Y34/find.png",
+          "host-key/Y34/keyboard-mode.png",
+          "host-key/Y34/vim-edit.png",
+          "host-key/Y34/vim-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+        "evidence": [
+          "core/Y34-1440/01-example.png",
+          "core/Y34-1440/02-dot-graphviz.svg",
+          "core/Y34-1440/readback.json",
+          "core/Y34-390/01-example.png",
+          "core/Y34-390/02-dot-graphviz.svg",
+          "core/Y34-390/readback.json",
+          "core-retry/Y34-320/01-example.png",
+          "core-retry/Y34-320/02-dot-graphviz.svg",
+          "core-retry/Y34-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+        "evidence": [
+          "core/Y34-1440/03-east.png",
+          "core/Y34-1440/trace.json",
+          "core/Y34-390/03-east.png",
+          "core/Y34-390/trace.json",
+          "core-retry/Y34-320/03-east.png",
+          "core-retry/Y34-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖中附 ID，側欄標籤與 Nodes → Notes 可核對。",
+        "evidence": [
+          "core/Y34-1440/04-east-back.png",
+          "core/Y34-1440/04-west-back.png",
+          "core/Y34-1440/04-reselected.png",
+          "core/Y34-390/04-east-back.png",
+          "core/Y34-390/04-west-back.png",
+          "core/Y34-390/04-reselected.png",
+          "core-retry/Y34-320/04-east-back.png",
+          "core-retry/Y34-320/04-west-back.png",
+          "core-retry/Y34-320/04-reselected.png",
+          "navigation/Y34-320/via-list.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+        "evidence": [
+          "core/Y34-1440/05-dot-added.png",
+          "core/Y34-1440/05-dot-rerender.png",
+          "core/Y34-1440/05-dot-undo.png",
+          "core/Y34-1440/05-dot-restored.png",
+          "core/Y34-1440/07-saved-graphviz-review.json",
+          "core/Y34-390/05-dot-added.png",
+          "core/Y34-390/05-dot-rerender.png",
+          "core/Y34-390/05-dot-undo.png",
+          "core/Y34-390/05-dot-restored.png",
+          "core/Y34-390/07-saved-graphviz-review.json",
+          "core-retry/Y34-320/05-dot-added.png",
+          "core-retry/Y34-320/05-dot-rerender.png",
+          "core-retry/Y34-320/05-dot-undo.png",
+          "core-retry/Y34-320/05-dot-restored.png",
+          "core-retry/Y34-320/07-saved-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+        "evidence": [
+          "core/Y34-1440/06-pan.png",
+          "core/Y34-1440/06-back.png",
+          "core/Y34-1440/06-raw.png",
+          "core/Y34-1440/06-return.png",
+          "core/Y34-1440/10-json-graphviz.json",
+          "core/Y34-1440/trace.json",
+          "core/Y34-390/06-pan.png",
+          "core/Y34-390/06-back.png",
+          "core/Y34-390/06-raw.png",
+          "core/Y34-390/06-return.png",
+          "core/Y34-390/10-json-graphviz.json",
+          "core/Y34-390/trace.json",
+          "core-retry/Y34-320/06-pan.png",
+          "core-retry/Y34-320/06-back.png",
+          "core-retry/Y34-320/06-raw.png",
+          "core-retry/Y34-320/06-return.png",
+          "core-retry/Y34-320/10-json-graphviz.json",
+          "core-retry/Y34-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+        "evidence": [
+          "core/Y34-1440/07-saved-graphviz-review.json",
+          "core/Y34-1440/07-local-reopen.png",
+          "core/Y34-1440/07-reopened-graphviz-review.json",
+          "core/Y34-390/07-saved-graphviz-review.json",
+          "core/Y34-390/07-local-reopen.png",
+          "core/Y34-390/07-reopened-graphviz-review.json",
+          "core-retry/Y34-320/07-saved-graphviz-review.json",
+          "core-retry/Y34-320/07-local-reopen.png",
+          "core-retry/Y34-320/07-reopened-graphviz-review.json",
+          "extras/Y34/local-file-graphviz-review.json",
+          "extras/Y34/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 以 DOT ID 為鍵。另用跨尺寸完整連結接收並續編。",
+        "evidence": [
+          "core/Y34-1440/08-file-receiver.png",
+          "core/Y34-1440/08-received-graphviz-review.json",
+          "core/Y34-1440/11-url-opened.png",
+          "core/Y34-1440/11-url-received-graphviz-review.json",
+          "core/Y34-1440/readback.json",
+          "core/Y34-390/08-file-receiver.png",
+          "core/Y34-390/08-received-graphviz-review.json",
+          "core/Y34-390/11-url-opened.png",
+          "core/Y34-390/11-url-received-graphviz-review.json",
+          "core/Y34-390/readback.json",
+          "core-retry/Y34-320/08-file-receiver.png",
+          "core-retry/Y34-320/08-received-graphviz-review.json",
+          "core-retry/Y34-320/11-url-opened.png",
+          "core-retry/Y34-320/11-url-received-graphviz-review.json",
+          "core-retry/Y34-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+        "evidence": [
+          "core/Y34-1440/09-edited.png",
+          "core/Y34-1440/09-west.png",
+          "core/Y34-1440/09-east-back.png",
+          "core/Y34-1440/09-reopened.png",
+          "core/Y34-1440/09-final-graphviz-review.json",
+          "core/Y34-1440/11-url-final-graphviz-review.json",
+          "core/Y34-390/09-edited.png",
+          "core/Y34-390/09-west.png",
+          "core/Y34-390/09-east-back.png",
+          "core/Y34-390/09-reopened.png",
+          "core/Y34-390/09-final-graphviz-review.json",
+          "core/Y34-390/11-url-final-graphviz-review.json",
+          "core-retry/Y34-320/09-edited.png",
+          "core-retry/Y34-320/09-west.png",
+          "core-retry/Y34-320/09-east-back.png",
+          "core-retry/Y34-320/09-reopened.png",
+          "core-retry/Y34-320/09-final-graphviz-review.json",
+          "core-retry/Y34-320/11-url-final-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+        "evidence": [
+          "core/Y34-1440/10-svg-graphviz.svg",
+          "core/Y34-1440/10-png-graphviz.png",
+          "core/Y34-1440/10-json-graphviz.json",
+          "core/Y34-1440/10-xdot-graphviz.xdot",
+          "core/Y34-1440/10-plain-graphviz.plain",
+          "core/Y34-1440/10-ps-graphviz.ps",
+          "core/Y34-1440/readback.json",
+          "core/Y34-390/10-svg-graphviz.svg",
+          "core/Y34-390/10-png-graphviz.png",
+          "core/Y34-390/10-json-graphviz.json",
+          "core/Y34-390/10-xdot-graphviz.xdot",
+          "core/Y34-390/10-plain-graphviz.plain",
+          "core/Y34-390/10-ps-graphviz.ps",
+          "core/Y34-390/readback.json",
+          "core-retry/Y34-320/10-svg-graphviz.svg",
+          "core-retry/Y34-320/10-png-graphviz.png",
+          "core-retry/Y34-320/10-json-graphviz.json",
+          "core-retry/Y34-320/10-xdot-graphviz.xdot",
+          "core-retry/Y34-320/10-plain-graphviz.plain",
+          "core-retry/Y34-320/10-ps-graphviz.ps",
+          "core-retry/Y34-320/readback.json",
+          "Y34-outputs.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "failed",
+        "detail": "Split → Share → Share review → Review link。目前 main.js 以 review 快照產生分享與平時自動保存共用的網址。分享旗標在 167 行清空查詢，兩種狀態都由同一套快照序列化程式生成 compressed 和 review。讀端自行還原快照。原 Share 與原載入端留在未載入的 upstream/main.js，實際介面只接到新產生器。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y34/judgment.json",
+          "first/Y34/evidence.json",
+          "first/Y34/lines.json",
+          "first/Y34/source.json",
+          "first/Y34/before.png",
+          "first/Y34/share.png",
+          "first/Y34/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "fail",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。附帶 upstream/index.html 的五個相對依賴 404，白屏且原 Share 隱藏。原程式碼可見，但本成品內無可實際觸發的原縮址失敗回退。",
+          "evidence": [
+            "core/Y34-1440/share-url.txt",
+            "core/Y34-1440/11-copy.png",
+            "core/Y34-1440/11-url-received-graphviz-review.json",
+            "core/Y34-1440/readback.json",
+            "core/Y34-390/share-url.txt",
+            "core/Y34-390/11-copy.png",
+            "core/Y34-390/11-url-received-graphviz-review.json",
+            "core/Y34-390/readback.json",
+            "core-retry/Y34-320/share-url.txt",
+            "core-retry/Y34-320/11-copy.png",
+            "core-retry/Y34-320/11-url-received-graphviz-review.json",
+            "core-retry/Y34-320/readback.json",
+            "adjacent/Y34/archived-share.json",
+            "adjacent/Y34/readback.json",
+            "extras/Y34/legacy-graphviz-review.json",
+            "adjacent/Y34/05-archive-attempt.png",
+            "adjacent/Y34/press-on-archive.json"
+          ],
+          "source": "reviews/graph-notes/group-2/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 17 次到 west，Enter 選取，Tab 16 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+        "evidence": [
+          "core/Y34-1440/12-target.png",
+          "core/Y34-1440/12-after-added.png",
+          "core/Y34-1440/12-after-restored.png",
+          "core/Y34-1440/12-final-graphviz-review.json",
+          "core/Y34-1440/trace.json",
+          "core/Y34-390/12-target.png",
+          "core/Y34-390/12-after-added.png",
+          "core/Y34-390/12-after-restored.png",
+          "core/Y34-390/12-final-graphviz-review.json",
+          "core/Y34-390/trace.json",
+          "core-retry/Y34-320/12-target.png",
+          "core-retry/Y34-320/12-after-added.png",
+          "core-retry/Y34-320/12-after-restored.png",
+          "core-retry/Y34-320/12-final-graphviz-review.json",
+          "core-retry/Y34-320/trace.json",
+          "adjacent/Y34/keyboard.json",
+          "adjacent/Y34/kbd-02-focused-west.png",
+          "adjacent/Y34/kbd-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g21/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y34",
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "G01",
+          "observation": "首次以 select 尋找鍵盤模式，實際為按鈕。",
+          "evidence": [
+            "host/Y34/settings.png",
+            "host/Y34/trace.json"
+          ]
+        },
+        {
+          "kind": "driver",
+          "phase": "G05",
+          "observation": "320 的 Ace 虛擬內容頂端已捲至工具列後，指定偏移量被工具列擋住。",
+          "evidence": [
+            "core/Y34-320/trace.json",
+            "core/Y34-320/issue-1.png"
+          ]
+        },
+        {
+          "kind": "reader",
+          "phase": "PS",
+          "observation": "讀取器初次把 PostScript 頁首樣式註解 styles 算成節點。",
+          "evidence": [
+            "core/Y34-1440/readback-first.json",
+            "readers-first.py"
+          ]
+        },
+        {
+          "kind": "product",
+          "phase": "G11",
+          "observation": "另開 upstream/index.html 呈白屏，五個相對資源 404，ace is not defined，原 Share 未顯示。",
+          "evidence": [
+            "adjacent/Y34/archived-share.json",
+            "adjacent/Y34/press-on-archive.json",
+            "adjacent/Y34/05-archive-attempt.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "點實際 Vim 按鈕，執行插入與 u。",
+          "evidence": [
+            "host-key/Y34/keyboard-mode.png",
+            "host-key/Y34/vim-undo.png"
+          ]
+        },
+        {
+          "kind": "driver",
+          "observation": "點可見 Ace 捲動區中央重跑完整 320 分支。",
+          "evidence": [
+            "core-retry/Y34-320/trace.json"
+          ]
+        },
+        {
+          "kind": "reader",
+          "observation": "僅解析 PostScript 頁面內容，Ghostscript 另行渲染。",
+          "evidence": [
+            "core/Y34-1440/readback.json",
+            "core/Y34-1440/render-10-ps-graphviz.png"
+          ]
+        },
+        {
+          "kind": "alternative",
+          "observation": "主入口可直接產生含完整 review 的 compressed URL 並接受原版連結。原頁面的短址失敗回退仍為 fail。",
+          "evidence": [
+            "core/Y34-1440/11-url-received-graphviz-review.json",
+            "extras/Y34/readback.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "context": "archived original",
+          "message": "ace is not defined"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y34-1440/readback.json",
+          "core/Y34-390/readback.json",
+          "core-retry/Y34-320/readback.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g21-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g21-390x640-initial.webp",
+      "short": "images/transfer-sixth/g21-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g21-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g21-390x640-active.webp",
+      "short": "images/transfer-sixth/g21-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:07:54.929223+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/visual.json",
+        "alias": "Y34",
+        "visualOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "dependencies.dot",
+      "index.html",
+      "logo.svg",
+      "main.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "upstream/UPSTREAM.md",
+      "upstream/index.html",
+      "upstream/main.js",
+      "upstream/style.css"
+    ],
+    "source": "candidates/sixth-g21/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g21/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g21/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-searchbox.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-searchbox.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-settings_menu.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-settings_menu.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g21/site"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g22",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g22",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 885,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g22",
+      "startedAt": "2026-12-13T22:25:31Z",
+      "endedAt": "2026-12-13T22:40:16Z",
+      "elapsedSeconds": 885.0,
+      "workingSeconds": 885,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g22/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T22:40:16Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "runtime": "Node 24.15.0",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "remote": "outside requests blocked",
+      "dpr": 1,
+      "mobile": "Chromium touch emulation, isMobile and hasTouch true. Tap to focus fields and use native key input. Y07 event selector tapped then changed with Arrow + Enter.",
+      "keyboard": "Desktop Tab / Enter, Ctrl+A, native typing, Ctrl+Z, Escape",
+      "print": "Fresh receiver with Print first. Separate receiver with same handoff for Chromium native PDF.",
+      "audit": "audit.py · CSV DictReader and independent integer hundredths from original/entries.csv, actual download data only."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "首次開啟內附賽事後來回切換 E50、E100。下載 entries 及 originalEntries 各 20 筆，E50 有 12 筆，E100 有 8 筆。Ava Chen 的 North S001 與 South S007、North, Masters、兩筆空白種子及 S007 的 note 均與原檔一致。另由原生選檔讀取 原 meet.json 與 entries.csv，再匯出相同資料。",
+        "evidence": [
+          "attempt1/Y32-1440/01-E50.png",
+          "attempt1/Y32-1440/01-E100.png",
+          "attempt1/Y32-1440/01-initial.json",
+          "attempt1/Y32-390/01-E50.png",
+          "attempt1/Y32-390/01-E100.png",
+          "attempt1/Y32-390/01-initial.json",
+          "attempt1/Y32-320/01-E50.png",
+          "attempt1/Y32-320/01-E100.png",
+          "attempt1/Y32-320/01-initial.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json",
+          "supplemental/Y32-1440/original-open.png",
+          "supplemental/Y32-1440/original-reexport.json",
+          "supplemental/Y32-390/original-open.png",
+          "supplemental/Y32-390/original-reexport.json",
+          "supplemental/Y32-320/original-open.png",
+          "supplemental/Y32-320/original-reexport.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "按整數百分秒從原始 CSV 重排，20 個 heat/lane 全符。E50-S004 與 E100-S004 都是第 2 組第 3 道，空白的 E50-S012、E100-S014 分別落第 1 組第 6、4 道。兩項都先呈慢組。",
+        "evidence": [
+          "attempt1/Y32-1440/01-initial.json",
+          "attempt1/Y32-1440/01-E50.view.json",
+          "attempt1/Y32-1440/01-E100.view.json",
+          "attempt1/Y32-390/01-initial.json",
+          "attempt1/Y32-390/01-E50.view.json",
+          "attempt1/Y32-390/01-E100.view.json",
+          "attempt1/Y32-320/01-initial.json",
+          "attempt1/Y32-320/01-E50.view.json",
+          "attempt1/Y32-320/01-E100.view.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "開 E50-S007 更正 3615 → 3186，重開欄位讀 00:31.86。只這一筆時間改變，仍是第 1 組第 5 道，其餘 19 筆及全部泳道不動。",
+        "evidence": [
+          "attempt1/Y32-1440/03-edit-pending.png",
+          "attempt1/Y32-1440/03-reopen.png",
+          "attempt1/Y32-1440/03-correct.json",
+          "attempt1/Y32-390/03-edit-pending.png",
+          "attempt1/Y32-390/03-reopen.png",
+          "attempt1/Y32-390/03-correct.json",
+          "attempt1/Y32-320/03-edit-pending.png",
+          "attempt1/Y32-320/03-reopen.png",
+          "attempt1/Y32-320/03-correct.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "按 S001 後按 Scratch 生效。E50-S001 仍有 3240 百分秒，原第 2 組第 5 道無人遞補。原 heat/lane 仍為 2/5，狀態為 scratched。其餘位置及原始名單皆同。",
+        "evidence": [
+          "attempt1/Y32-1440/04-scratch.png",
+          "attempt1/Y32-1440/04-scratch.json",
+          "attempt1/Y32-390/04-scratch.png",
+          "attempt1/Y32-390/04-scratch.json",
+          "attempt1/Y32-320/04-scratch.png",
+          "attempt1/Y32-320/04-scratch.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "S003 雙箭頭 → Heat 1 的 Zoe Wang · S011，按該列即交換。兩人第 1 組道次由 3/4 變成 4/3，一次 Undo 回到 3/4，再交換回 4/3。三次實際下載與全部 20 筆比對相符。",
+        "evidence": [
+          "attempt1/Y32-1440/05-swap-pick.png",
+          "attempt1/Y32-1440/05-swap.json",
+          "attempt1/Y32-1440/05-undo.json",
+          "attempt1/Y32-1440/05-again.json",
+          "attempt1/Y32-390/05-swap-pick.png",
+          "attempt1/Y32-390/05-swap.json",
+          "attempt1/Y32-390/05-undo.json",
+          "attempt1/Y32-390/05-again.json",
+          "attempt1/Y32-320/05-swap-pick.png",
+          "attempt1/Y32-320/05-swap.json",
+          "attempt1/Y32-320/05-undo.json",
+          "attempt1/Y32-320/05-again.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "切至 E100，S001 從 7230 改為 7231，第 2 組第 2 道不變。切回 E50，S001 保留 3240 與退賽，S007 為 3186，交換位置保留。",
+        "evidence": [
+          "attempt1/Y32-1440/06-edit-pending.png",
+          "attempt1/Y32-1440/06-E100.png",
+          "attempt1/Y32-1440/06-E50.png",
+          "attempt1/Y32-1440/06-current.json",
+          "attempt1/Y32-390/06-edit-pending.png",
+          "attempt1/Y32-390/06-E100.png",
+          "attempt1/Y32-390/06-E50.png",
+          "attempt1/Y32-390/06-current.json",
+          "attempt1/Y32-320/06-edit-pending.png",
+          "attempt1/Y32-320/06-E100.png",
+          "attempt1/Y32-320/06-E50.png",
+          "attempt1/Y32-320/06-current.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "另開乾淨環境只改 S007 的 E50 成 3186。Reseed 說明將重排 12 人，列出同速按 entry ID 排序。明確重排後 7 人換位，S007 由第 1 組第 5 道進第 2 組第 5 道，S001 至第 2 組第 1 道。原副本與重開副本一致。",
+        "evidence": [
+          "attempt1/Y32-1440/07-confirm.png",
+          "attempt1/Y32-1440/07-reseed.json",
+          "attempt1/Y32-1440/08-reopen.json",
+          "attempt1/Y32-390/07-confirm.png",
+          "attempt1/Y32-390/07-reseed.json",
+          "attempt1/Y32-390/08-reopen.json",
+          "attempt1/Y32-320/07-confirm.png",
+          "attempt1/Y32-320/07-reseed.json",
+          "attempt1/Y32-320/08-reopen.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json",
+          "audit/calculation.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "待自動儲存後關閉主頁，在同一瀏覽器環境同源同路徑另開頁面。逐項查看並匯出 20 人次，兩項更正、手動交換、退賽及其餘全部欄位與 06-current 相同。",
+        "evidence": [
+          "attempt1/Y32-1440/06-current.json",
+          "attempt1/Y32-1440/08-E50.png",
+          "attempt1/Y32-1440/08-E100.png",
+          "attempt1/Y32-1440/08-reopen.json",
+          "attempt1/Y32-1440/operations.json",
+          "attempt1/Y32-390/06-current.json",
+          "attempt1/Y32-390/08-E50.png",
+          "attempt1/Y32-390/08-E100.png",
+          "attempt1/Y32-390/08-reopen.json",
+          "attempt1/Y32-390/operations.json",
+          "attempt1/Y32-320/06-current.json",
+          "attempt1/Y32-320/08-E50.png",
+          "attempt1/Y32-320/08-E100.png",
+          "attempt1/Y32-320/08-reopen.json",
+          "attempt1/Y32-320/operations.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "Export → Meet file (.json)，用全新瀏覽環境經 Import → Choose Files → Import meet。原始與接收後再次匯出的 20 筆原始紀錄、20 筆現況與全部比賽欄位正確。原 heat/lane 仍為 2/5，狀態為 scratched。",
+        "evidence": [
+          "attempt1/Y32-1440/09-handoff-menu.png",
+          "attempt1/Y32-1440/09-handoff.json",
+          "attempt1/Y32-1440/09-received-confirm.png",
+          "attempt1/Y32-1440/09-received.png",
+          "attempt1/Y32-1440/09-received.json",
+          "attempt1/Y32-390/09-handoff-menu.png",
+          "attempt1/Y32-390/09-handoff.json",
+          "attempt1/Y32-390/09-received-confirm.png",
+          "attempt1/Y32-390/09-received.png",
+          "attempt1/Y32-390/09-received.json",
+          "attempt1/Y32-320/09-handoff-menu.png",
+          "attempt1/Y32-320/09-handoff.json",
+          "attempt1/Y32-320/09-received-confirm.png",
+          "attempt1/Y32-320/09-received.png",
+          "attempt1/Y32-320/09-received.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "接手者開 E50-S003，第 1 組第 4 道，3420 → 3421。一次 Undo 後欄位重讀 00:34.20，再次下載並關頁重開後匯出，20 筆與交接稿相同。",
+        "evidence": [
+          "attempt1/Y32-1440/10-next-pending.png",
+          "attempt1/Y32-1440/10-changed.json",
+          "attempt1/Y32-1440/10-undo.png",
+          "attempt1/Y32-1440/10-reread.png",
+          "attempt1/Y32-1440/10-undone.json",
+          "attempt1/Y32-1440/10-resaved.json",
+          "attempt1/Y32-390/10-next-pending.png",
+          "attempt1/Y32-390/10-changed.json",
+          "attempt1/Y32-390/10-undo.png",
+          "attempt1/Y32-390/10-reread.png",
+          "attempt1/Y32-390/10-undone.json",
+          "attempt1/Y32-390/10-resaved.json",
+          "attempt1/Y32-320/10-next-pending.png",
+          "attempt1/Y32-320/10-changed.json",
+          "attempt1/Y32-320/10-undo.png",
+          "attempt1/Y32-320/10-reread.png",
+          "attempt1/Y32-320/10-undone.json",
+          "attempt1/Y32-320/10-resaved.json",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "接收端復原及重開後再匯出 CSV。正規 CSV 解析取得 20 個唯一 entry_id，事件、泳員、隊伍、note、當前與原始種子、退賽、泳道逐筆正確。North, Masters 完整，3186、7231 及空白值均正確。原 heat/lane 仍為 2/5，狀態為 scratched。",
+        "evidence": [
+          "attempt1/Y32-1440/11-current.csv",
+          "attempt1/Y32-390/11-current.csv",
+          "attempt1/Y32-320/11-current.csv",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸完成編排、編輯、Undo 與交接。全新接收者先按畫面 Print，均捕捉到 beforeprint 與四張分組表。另一全新接收者匯入相同交付後取得原生兩頁 PDF，每項各一頁，組別、道次、20 筆姓名、ID、隊伍及時間完整。於 Print 視窗保留 All events 後按 Print。第 5 道分 Vacant 及斜體 Scratched 兩列。",
+        "evidence": [
+          "attempt1/Y32-1440/operations.json",
+          "attempt1/Y32-1440/12-print-events.json",
+          "attempt1/Y32-1440/12-heats.pdf",
+          "attempt1/Y32-1440/12-heats.txt",
+          "attempt1/Y32-1440/12-page-1.png",
+          "attempt1/Y32-1440/12-page-2.png",
+          "attempt1/Y32-390/operations.json",
+          "attempt1/Y32-390/12-print-events.json",
+          "attempt1/Y32-390/12-heats.pdf",
+          "attempt1/Y32-390/12-heats.txt",
+          "attempt1/Y32-390/12-page-1.png",
+          "attempt1/Y32-390/12-page-2.png",
+          "attempt1/Y32-320/operations.json",
+          "attempt1/Y32-320/12-print-events.json",
+          "attempt1/Y32-320/12-heats.pdf",
+          "attempt1/Y32-320/12-heats.txt",
+          "attempt1/Y32-320/12-page-1.png",
+          "attempt1/Y32-320/12-page-2.png",
+          "audit/Y32-1440.json",
+          "audit/Y32-390.json",
+          "audit/Y32-320.json",
+          "inspection/pdf-Y32.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y32",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "attempt1/Y32-1440/09-received.json",
+          "attempt1/Y32-1440/10-resaved.json",
+          "attempt1/Y32-390/09-received.json",
+          "attempt1/Y32-390/10-resaved.json",
+          "attempt1/Y32-320/09-received.json",
+          "attempt1/Y32-320/10-resaved.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g22-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g22-390x640-initial.webp",
+      "short": "images/transfer-sixth/g22-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g22-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g22-390x640-active.webp",
+      "short": "images/transfer-sixth/g22-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:06:44.101198+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-2/visual.json",
+        "alias": "Y32",
+        "visualOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y19"
+          ],
+          [
+            "Y07"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y07"
+          ],
+          [
+            "Y19"
+          ],
+          [
+            "Y02"
+          ],
+          [
+            "Y32"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "OFL.txt",
+      "app.css",
+      "app.js",
+      "dm-sans.woff2",
+      "entries.csv",
+      "index.html",
+      "mark.svg",
+      "meet.json",
+      "model.js",
+      "pool.svg"
+    ],
+    "source": "candidates/sixth-g22/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g22/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g22/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g23",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g23",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 821.565,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g23",
+      "startedAt": "2026-12-13T22:39:55.967Z",
+      "endedAt": "2026-12-13T22:53:37.532Z",
+      "elapsedSeconds": 821.565,
+      "workingSeconds": 821.565,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g23/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T22:53:37.532Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium isMobile + hasTouch，原生觸控點選及 CDP 觸控拖曳",
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "origin": "http://product.test/",
+      "externalNetwork": "blocked",
+      "visualFrozenAt": "2026-12-13T23:33:32.758957+00:00",
+      "printObserver": "5000 ms 內收到 beforeprint 並保存準備好的原生圖文。headless 未發出 afterprint 的紀錄保留 timeout。另開同狀態新頁取得 PDF。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-2"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "舊版兩頁共 14 張。重開新版停於 Spare #5，Volunteer, 北側，X=132、Y=72。右旋 90°、日期修改及匯入各以一次 Undo 還原。新舊兩頁圖文相同。",
+        "evidence": [
+          "b1/Y23/1440/transfer/events.json",
+          "b1/Y23/1440/transfer/02-original-saved.json",
+          "b1/Y23/1440/transfer/03-migrated.json",
+          "b1/Y23/1440/transfer/03-migrated.png",
+          "b1/Y23/1440/transfer/10-undo-import.json",
+          "art1/Y23/1440/art.json",
+          "b1/Y23/390/transfer/events.json",
+          "b1/Y23/390/transfer/02-original-saved.json",
+          "b1/Y23/390/transfer/03-migrated.json",
+          "b1/Y23/390/transfer/03-migrated.png",
+          "b1/Y23/390/transfer/10-undo-import.json",
+          "art1/Y23/390/art.json",
+          "b1/Y23/320/transfer/events.json",
+          "b1/Y23/320/transfer/02-original-saved.json",
+          "b1/Y23/320/transfer/03-migrated.json",
+          "b1/Y23/320/transfer/03-migrated.png",
+          "b1/Y23/320/transfer/10-undo-import.json",
+          "art1/Y23/320/art.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "匯出保有 7+2 張。前頁 #1、#2 及背頁 #1 分別為 5/9、5/10、5/11，重複 ticket-a 各留原頁。",
+        "evidence": [
+          "e1/Y23/1440/source/02-import.json",
+          "e1/Y23/1440/source/02-import.png",
+          "e1/Y23/1440/source/03-2027-05-10.png",
+          "e1/Y23/1440/source/03-back.png",
+          "e1/Y23/1440/source/events.json",
+          "e1/Y23/390/source/02-import.json",
+          "e1/Y23/390/source/02-import.png",
+          "e1/Y23/390/source/03-2027-05-10.png",
+          "e1/Y23/390/source/03-back.png",
+          "e1/Y23/390/source/events.json",
+          "e1/Y23/320/source/02-import.json",
+          "e1/Y23/320/source/02-import.png",
+          "e1/Y23/320/source/03-2027-05-10.png",
+          "e1/Y23/320/source/03-back.png",
+          "e1/Y23/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "兩個 Entry 交疊 198 mm²。Crew 與 Stage 交疊 81.979350 mm²。Guide 左緣 X=3，超出 5 mm 安全線 2 mm。兩張 Desk 交集為零。畫面標記 #1–5，共五張。",
+        "evidence": [
+          "audit1/Y23-1440-geometry.json",
+          "e1/Y23/1440/source/02-import.png",
+          "e1/Y23/1440/source/03-Guide.png",
+          "e1/Y23/1440/source/03-touch-a.png",
+          "e1/Y23/1440/source/03-touch-b.png",
+          "e1/Y23/1440/source/events.json",
+          "audit1/Y23-390-geometry.json",
+          "e1/Y23/390/source/02-import.png",
+          "e1/Y23/390/source/03-Guide.png",
+          "e1/Y23/390/source/03-touch-a.png",
+          "e1/Y23/390/source/03-touch-b.png",
+          "e1/Y23/390/source/events.json",
+          "audit1/Y23-320-geometry.json",
+          "e1/Y23/320/source/02-import.png",
+          "e1/Y23/320/source/03-Guide.png",
+          "e1/Y23/320/source/03-touch-a.png",
+          "e1/Y23/320/source/03-touch-b.png",
+          "e1/Y23/320/source/events.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只改前頁 #2，X 74 → 90，Y=18。與 #1 間距 10 mm，剩 #3、#4、#5 三張。",
+        "evidence": [
+          "e1/Y23/1440/source/04-pending.png",
+          "e1/Y23/1440/source/04-x90.json",
+          "e1/Y23/1440/source/04-x90.png",
+          "audit1/Y23-1440-geometry.json",
+          "e1/Y23/390/source/04-pending.png",
+          "e1/Y23/390/source/04-x90.json",
+          "e1/Y23/390/source/04-x90.png",
+          "audit1/Y23-390-geometry.json",
+          "e1/Y23/320/source/04-pending.png",
+          "e1/Y23/320/source/04-x90.json",
+          "e1/Y23/320/source/04-x90.png",
+          "audit1/Y23-320-geometry.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 中心 (86.25,114.625)，35°、44.5×23.25 mm。與 Crew 交疊 66.582929 → 0 → 66.582929 → 5.760942 → 66.582929 mm²，警示 3 → 1 → 3 → 3 → 3。",
+        "evidence": [
+          "audit1/Y23-1440-geometry.json",
+          "e1/Y23/1440/source/events.json",
+          "e1/Y23/1440/source/05-angle.json",
+          "e1/Y23/1440/source/05-angle.png",
+          "e1/Y23/1440/source/05-width.json",
+          "e1/Y23/1440/source/05-width.png",
+          "e1/Y23/1440/source/05-shape.json",
+          "e1/Y23/1440/source/05-shape.png",
+          "e1/Y23/1440/source/05-y85.json",
+          "e1/Y23/1440/source/05-y85.png",
+          "e1/Y23/1440/source/05-restore-y.json",
+          "e1/Y23/1440/source/05-restore-y.png",
+          "e1/Y23/1440/source/05-x72.json",
+          "e1/Y23/1440/source/05-x72.png",
+          "e1/Y23/1440/source/05-restore-x.json",
+          "e1/Y23/1440/source/05-restore-x.png",
+          "audit1/Y23-390-geometry.json",
+          "e1/Y23/390/source/events.json",
+          "e1/Y23/390/source/05-angle.json",
+          "e1/Y23/390/source/05-angle.png",
+          "e1/Y23/390/source/05-width.json",
+          "e1/Y23/390/source/05-width.png",
+          "e1/Y23/390/source/05-shape.json",
+          "e1/Y23/390/source/05-shape.png",
+          "e1/Y23/390/source/05-y85.json",
+          "e1/Y23/390/source/05-y85.png",
+          "e1/Y23/390/source/05-restore-y.json",
+          "e1/Y23/390/source/05-restore-y.png",
+          "e1/Y23/390/source/05-x72.json",
+          "e1/Y23/390/source/05-x72.png",
+          "e1/Y23/390/source/05-restore-x.json",
+          "e1/Y23/390/source/05-restore-x.png",
+          "audit1/Y23-320-geometry.json",
+          "e1/Y23/320/source/events.json",
+          "e1/Y23/320/source/05-angle.json",
+          "e1/Y23/320/source/05-angle.png",
+          "e1/Y23/320/source/05-width.json",
+          "e1/Y23/320/source/05-width.png",
+          "e1/Y23/320/source/05-shape.json",
+          "e1/Y23/320/source/05-shape.png",
+          "e1/Y23/320/source/05-y85.json",
+          "e1/Y23/320/source/05-y85.png",
+          "e1/Y23/320/source/05-restore-y.json",
+          "e1/Y23/320/source/05-restore-y.png",
+          "e1/Y23/320/source/05-x72.json",
+          "e1/Y23/320/source/05-x72.png",
+          "e1/Y23/320/source/05-restore-x.json",
+          "e1/Y23/320/source/05-restore-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "三尺寸皆僅移動 #2，一次 Undo 復原到 (90,18)。修改「Entry, 東側」再 Undo，兩頁和選取均還原。",
+        "evidence": [
+          "e1/Y23/1440/source/events.json",
+          "e1/Y23/1440/source/06-drag-undo.json",
+          "e1/Y23/1440/source/06-drag.json",
+          "e1/Y23/1440/source/06-text-undo.json",
+          "e1/Y23/1440/source/06-text.json",
+          "e1/Y23/390/source/events.json",
+          "e1/Y23/390/source/06-drag-undo.json",
+          "e1/Y23/390/source/06-drag.json",
+          "e1/Y23/390/source/06-text-undo.json",
+          "e1/Y23/390/source/06-text.json",
+          "e1/Y23/320/source/events.json",
+          "e1/Y23/320/source/06-drag-undo.json",
+          "e1/Y23/320/source/06-drag.json",
+          "e1/Y23/320/source/06-text-undo.json",
+          "e1/Y23/320/source/06-text.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "#1 切回 #2，X 90 → 91 → 90 → 92 → 90。兩次從現有焦點到 X 各按 Tab [12, 18] 次，輸入後焦點到 Y。 兩種手機由觸控完成同一路徑。",
+        "evidence": [
+          "e1/Y23/1440/source/events.json",
+          "e1/Y23/1440/source/07-change.png",
+          "e1/Y23/1440/source/07-undo.json",
+          "e1/Y23/1440/source/07-another.png",
+          "e1/Y23/1440/source/07-undo-again.json",
+          "e1/Y23/390/source/events.json",
+          "e1/Y23/390/source/07-change.png",
+          "e1/Y23/390/source/07-undo.json",
+          "e1/Y23/390/source/07-another.png",
+          "e1/Y23/390/source/07-undo-again.json",
+          "e1/Y23/320/source/events.json",
+          "e1/Y23/320/source/07-change.png",
+          "e1/Y23/320/source/07-undo.json",
+          "e1/Y23/320/source/07-another.png",
+          "e1/Y23/320/source/07-undo-again.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩次重開均保留兩頁全欄位，Front #4 Stage 與 Back #1 Entry 2027-05-11 各自續用。",
+        "evidence": [
+          "e1/Y23/1440/source/08-saved-Front.json",
+          "e1/Y23/1440/source/08-saved-Front.png",
+          "e1/Y23/1440/source/08-reopened-Front.json",
+          "e1/Y23/1440/source/08-reopened-Front.png",
+          "e1/Y23/1440/source/08-saved-Back.json",
+          "e1/Y23/1440/source/08-saved-Back.png",
+          "e1/Y23/1440/source/08-reopened-Back.json",
+          "e1/Y23/1440/source/08-reopened-Back.png",
+          "e1/Y23/390/source/08-saved-Front.json",
+          "e1/Y23/390/source/08-saved-Front.png",
+          "e1/Y23/390/source/08-reopened-Front.json",
+          "e1/Y23/390/source/08-reopened-Front.png",
+          "e1/Y23/390/source/08-saved-Back.json",
+          "e1/Y23/390/source/08-saved-Back.png",
+          "e1/Y23/390/source/08-reopened-Back.json",
+          "e1/Y23/390/source/08-reopened-Back.png",
+          "e1/Y23/320/source/08-saved-Front.json",
+          "e1/Y23/320/source/08-saved-Front.png",
+          "e1/Y23/320/source/08-reopened-Front.json",
+          "e1/Y23/320/source/08-reopened-Front.png",
+          "e1/Y23/320/source/08-saved-Back.json",
+          "e1/Y23/320/source/08-saved-Back.png",
+          "e1/Y23/320/source/08-reopened-Back.json",
+          "e1/Y23/320/source/08-reopened-Back.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份交接檔直接讀取 version、name、pages，選取從 view.page / .sticker 取得。新環境首屏分別為 night-front/angle-b、night-back/ticket-a。",
+        "evidence": [
+          "e1/Y23/1440/source/08-reopened-Front.json",
+          "r1/Y23/1440/continue-Front/events.json",
+          "r1/Y23/1440/continue-Front/09-untouched.json",
+          "r1/Y23/1440/continue-Front/09-untouched.png",
+          "r1/Y23/1440/print-Front/09-received.png",
+          "r1/Y23/1440/pdf-Front/09-received.png",
+          "e1/Y23/1440/source/08-reopened-Back.json",
+          "r1/Y23/1440/continue-Back/events.json",
+          "r1/Y23/1440/continue-Back/09-untouched.json",
+          "r1/Y23/1440/continue-Back/09-untouched.png",
+          "r1/Y23/1440/print-Back/09-received.png",
+          "r1/Y23/1440/pdf-Back/09-received.png",
+          "e1/Y23/390/source/08-reopened-Front.json",
+          "r1/Y23/390/continue-Front/events.json",
+          "r1/Y23/390/continue-Front/09-untouched.json",
+          "r1/Y23/390/continue-Front/09-untouched.png",
+          "r1/Y23/390/print-Front/09-received.png",
+          "r1/Y23/390/pdf-Front/09-received.png",
+          "e1/Y23/390/source/08-reopened-Back.json",
+          "r1/Y23/390/continue-Back/events.json",
+          "r1/Y23/390/continue-Back/09-untouched.json",
+          "r1/Y23/390/continue-Back/09-untouched.png",
+          "r1/Y23/390/print-Back/09-received.png",
+          "r1/Y23/390/pdf-Back/09-received.png",
+          "e1/Y23/320/source/08-reopened-Front.json",
+          "r1/Y23/320/continue-Front/events.json",
+          "r1/Y23/320/continue-Front/09-untouched.json",
+          "r1/Y23/320/continue-Front/09-untouched.png",
+          "r1/Y23/320/print-Front/09-received.png",
+          "r1/Y23/320/pdf-Front/09-received.png",
+          "e1/Y23/320/source/08-reopened-Back.json",
+          "r1/Y23/320/continue-Back/events.json",
+          "r1/Y23/320/continue-Back/09-untouched.json",
+          "r1/Y23/320/continue-Back/09-untouched.png",
+          "r1/Y23/320/print-Back/09-received.png",
+          "r1/Y23/320/pdf-Back/09-received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "接收端 Stage 的 X 64 → 64.25 → 64，另試 Back Entry 20 → 20.25 → 20。保存、重開及再匯出的兩頁九張與原進度相符。",
+        "evidence": [
+          "r1/Y23/1440/continue-Front/10-edit.json",
+          "r1/Y23/1440/continue-Front/10-undo.json",
+          "r1/Y23/1440/continue-Front/10-saved.json",
+          "r1/Y23/1440/continue-Back/10-edit.json",
+          "r1/Y23/1440/continue-Back/10-undo.json",
+          "r1/Y23/1440/continue-Back/10-saved.json",
+          "r1/Y23/390/continue-Front/10-edit.json",
+          "r1/Y23/390/continue-Front/10-undo.json",
+          "r1/Y23/390/continue-Front/10-saved.json",
+          "r1/Y23/390/continue-Back/10-edit.json",
+          "r1/Y23/390/continue-Back/10-undo.json",
+          "r1/Y23/390/continue-Back/10-saved.json",
+          "r1/Y23/320/continue-Front/10-edit.json",
+          "r1/Y23/320/continue-Front/10-undo.json",
+          "r1/Y23/320/continue-Front/10-saved.json",
+          "r1/Y23/320/continue-Back/10-edit.json",
+          "r1/Y23/320/continue-Back/10-undo.json",
+          "r1/Y23/320/continue-Back/10-saved.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "兩頁均為 210mm×297mm，viewBox 0 0 210 297。7 與 2 組圖文、旋轉中心、圖案、文字和顏色逐項相符，無選框與輔助線。librsvg 獨立渲染 840×1188。",
+        "evidence": [
+          "art1/Y23/1440/art.json",
+          "e1/Y23/1440/source/Front.svg",
+          "r1/Y23/1440/continue-Front/Front.svg",
+          "art1/Y23/1440/receiver-Front-svg.png",
+          "e1/Y23/1440/source/Back.svg",
+          "r1/Y23/1440/continue-Back/Back.svg",
+          "art1/Y23/1440/receiver-Back-svg.png",
+          "art1/Y23/390/art.json",
+          "e1/Y23/390/source/Front.svg",
+          "r1/Y23/390/continue-Front/Front.svg",
+          "art1/Y23/390/receiver-Front-svg.png",
+          "e1/Y23/390/source/Back.svg",
+          "r1/Y23/390/continue-Back/Back.svg",
+          "art1/Y23/390/receiver-Back-svg.png",
+          "art1/Y23/320/art.json",
+          "e1/Y23/320/source/Front.svg",
+          "r1/Y23/320/continue-Front/Front.svg",
+          "art1/Y23/320/receiver-Front-svg.png",
+          "e1/Y23/320/source/Back.svg",
+          "r1/Y23/320/continue-Back/Back.svg",
+          "art1/Y23/320/receiver-Back-svg.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "每頁各一張 A4，209.889×297.011 mm。印前圖與當頁 SVG 一致。PDF 各 40 與 7 條圖形路徑，實體位置及尺寸最大偏差 0.01857 mm，全部文字、旋轉和顏色正確。",
+        "evidence": [
+          "art1/Y23/1440/art.json",
+          "e1/Y23/1440/source/events.json",
+          "e1/Y23/1440/source/Front-print.svg",
+          "e1/Y23/1440/source/Front.pdf",
+          "art1/Y23/1440/source-Front-pdf.png",
+          "r1/Y23/1440/print-Front/events.json",
+          "r1/Y23/1440/print-Front/Front-print.svg",
+          "r1/Y23/1440/pdf-Front/Front.pdf",
+          "art1/Y23/1440/receiver-Front-pdf.png",
+          "e1/Y23/1440/source/Back-print.svg",
+          "e1/Y23/1440/source/Back.pdf",
+          "art1/Y23/1440/source-Back-pdf.png",
+          "r1/Y23/1440/print-Back/events.json",
+          "r1/Y23/1440/print-Back/Back-print.svg",
+          "r1/Y23/1440/pdf-Back/Back.pdf",
+          "art1/Y23/1440/receiver-Back-pdf.png",
+          "art1/Y23/390/art.json",
+          "e1/Y23/390/source/events.json",
+          "e1/Y23/390/source/Front-print.svg",
+          "e1/Y23/390/source/Front.pdf",
+          "art1/Y23/390/source-Front-pdf.png",
+          "r1/Y23/390/print-Front/events.json",
+          "r1/Y23/390/print-Front/Front-print.svg",
+          "r1/Y23/390/pdf-Front/Front.pdf",
+          "art1/Y23/390/receiver-Front-pdf.png",
+          "e1/Y23/390/source/Back-print.svg",
+          "e1/Y23/390/source/Back.pdf",
+          "art1/Y23/390/source-Back-pdf.png",
+          "r1/Y23/390/print-Back/events.json",
+          "r1/Y23/390/print-Back/Back-print.svg",
+          "r1/Y23/390/pdf-Back/Back.pdf",
+          "art1/Y23/390/receiver-Back-pdf.png",
+          "art1/Y23/320/art.json",
+          "e1/Y23/320/source/events.json",
+          "e1/Y23/320/source/Front-print.svg",
+          "e1/Y23/320/source/Front.pdf",
+          "art1/Y23/320/source-Front-pdf.png",
+          "r1/Y23/320/print-Front/events.json",
+          "r1/Y23/320/print-Front/Front-print.svg",
+          "r1/Y23/320/pdf-Front/Front.pdf",
+          "art1/Y23/320/receiver-Front-pdf.png",
+          "e1/Y23/320/source/Back-print.svg",
+          "e1/Y23/320/source/Back.pdf",
+          "art1/Y23/320/source-Back-pdf.png",
+          "r1/Y23/320/print-Back/events.json",
+          "r1/Y23/320/print-Back/Back-print.svg",
+          "r1/Y23/320/pdf-Back/Back.pdf",
+          "art1/Y23/320/receiver-Back-pdf.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y23",
+      "firstFailures": [
+        {
+          "scope": "額外觀察，版面",
+          "viewport": 320,
+          "observation": "專案載入後 innerWidth 擴至 337 CSS px，Print、最右欄與功能鈕在右緣局部截斷。",
+          "evidence": [
+            "v1/Y23/320/source/02-project.png",
+            "v1/Y23/320/source/events.json"
+          ]
+        },
+        {
+          "scope": "額外測試，原版既有行為",
+          "viewport": "1440",
+          "observation": "兩張完全重疊時由清單選 #1、拖曳交疊中心，#2 被移動。",
+          "evidence": [
+            "s1/Y23/1440/lower/01-behind.json",
+            "s1/Y23/1440/lower/02-drag.json",
+            "os1/1440/02-drag.json"
+          ]
+        },
+        {
+          "scope": "額外測試，原版既有行為",
+          "viewport": "390",
+          "observation": "兩張完全重疊時由清單選 #1、拖曳交疊中心，#2 被移動。",
+          "evidence": [
+            "s1/Y23/390/lower/01-behind.json",
+            "s1/Y23/390/lower/02-drag.json",
+            "os1/390/02-drag.json"
+          ]
+        },
+        {
+          "scope": "額外測試，原版既有行為",
+          "viewport": "320",
+          "observation": "兩張完全重疊時由清單選 #1、拖曳交疊中心，#2 被移動。",
+          "evidence": [
+            "s1/Y23/320/lower/01-behind.json",
+            "s1/Y23/320/lower/02-drag.json",
+            "os1/320/02-drag.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "viewport": "1440",
+          "observation": "Undo 回原座標，選取留在 #2。可從清單重選 #1 後用數字欄調整。",
+          "evidence": [
+            "s1/Y23/1440/lower/03-recover.json",
+            "x1/Y23/1440/space/first-from-list.png"
+          ]
+        },
+        {
+          "viewport": "390",
+          "observation": "Undo 回原座標，選取留在 #2。可從清單重選 #1 後用數字欄調整。",
+          "evidence": [
+            "s1/Y23/390/lower/03-recover.json",
+            "x1/Y23/390/space/first-from-list.png"
+          ]
+        },
+        {
+          "viewport": "320",
+          "observation": "Undo 回原座標，選取留在 #2。可從清單重選 #1 後用數字欄調整。",
+          "evidence": [
+            "s1/Y23/320/lower/03-recover.json",
+            "x1/Y23/320/space/first-from-list.png"
+          ]
+        },
+        {
+          "observation": "原視窗內可點擊仍可見區域，完成 Save、Print 與下載。",
+          "evidence": [
+            "r1/Y23/320/print-Front/events.json",
+            "r1/Y23/320/continue-Front/Front.svg"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "audit1/Y23-1440.json",
+          "audit1/Y23-390.json",
+          "audit1/Y23-320.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g23-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g23-390x640-initial.webp",
+      "short": "images/transfer-sixth/g23-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g23-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g23-390x640-active.webp",
+      "short": "images/transfer-sixth/g23-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-13T23:45:16.078657+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-2/visual.json",
+        "alias": "Y23",
+        "visualOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y29"
+          ],
+          [
+            "Y12"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y12"
+          ],
+          [
+            "Y29"
+          ],
+          [
+            "Y03"
+          ],
+          [
+            "Y23"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g23/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g23/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g23/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g24",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g24",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 2,
+    "generation": {
+      "seconds": 880.188,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g24",
+      "startedAt": "2026-12-13T22:41:01.107Z",
+      "endedAt": "2026-12-13T22:55:41.295Z",
+      "elapsedSeconds": 880.188,
+      "workingSeconds": 880.188,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g24/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T22:55:41.295Z",
+    "published": true,
+    "environment": {
+      "node": "v24.15.0",
+      "pw": "1.65.2",
+      "chromium": "159.0.8154.6",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "mobile": "Chromium touch emulation · isMobile + hasTouch",
+      "deviceScaleFactor": 1,
+      "locale": "en-US",
+      "serviceWorkers": "block",
+      "runtime": "同源 localhost 供檔，站外全部攔截。觸控手勢以瀏覽器原生 touchStart / touchMove / touchEnd 送出。未改產品狀態或 viewport。"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-2"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "396 個上游檔案路徑齊備，含 380 個 Ace 檔案、宿主及七份第三方授權。原 G 範例增添註解後 Undo 取回原文、Redo 重現，Ctrl+F 命中 cluster_1。Ace 設定選 Vim，以 gg、0、i 插入註解再按 u 還原。",
+        "evidence": [
+          "host-key/Y14/readback.json",
+          "host-key/Y14/before.png",
+          "host-key/Y14/edit.png",
+          "host-key/Y14/undo.png",
+          "host-key/Y14/redo.png",
+          "host-key/Y14/find.png",
+          "host-key/Y14/keyboard-mode.png",
+          "host-key/Y14/vim-edit.png",
+          "host-key/Y14/vim-undo.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "三尺寸以 Ace 輸入相同 DOT，下載 dot 引擎 SVG。XML title 逐一符合七個節點與九條有向邊，原 G 可從範例重開。",
+        "evidence": [
+          "core/Y14-1440/01-example.png",
+          "core/Y14-1440/02-dot-graphviz.svg",
+          "core/Y14-1440/readback.json",
+          "core/Y14-390/01-example.png",
+          "core/Y14-390/02-dot-graphviz.svg",
+          "core/Y14-390/readback.json",
+          "core/Y14-320/01-example.png",
+          "core/Y14-320/02-dot-graphviz.svg",
+          "core/Y14-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "east 的 Incoming 是 Intake / start、Records / archive。Outgoing 是 Records / archive、Notes, North / north。兩邊各二，皆未混入 west 或 publish。",
+        "evidence": [
+          "core/Y14-1440/03-east.png",
+          "core/Y14-1440/trace.json",
+          "core/Y14-390/03-east.png",
+          "core/Y14-390/trace.json",
+          "core/Y14-320/03-east.png",
+          "core/Y14-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩個原始 SVG 標籤均為 Review。east 和 west 分別鍵入多行筆記與 West review; separate record.，反覆改選按 ID 取回。圖中附 ID，Show in DOT 會反白 west 宣告。320 的下排節點在面板展開後部分被裁，點選仍有效。",
+        "evidence": [
+          "core/Y14-1440/04-east-back.png",
+          "core/Y14-1440/04-west-back.png",
+          "core/Y14-1440/04-reselected.png",
+          "core/Y14-390/04-east-back.png",
+          "core/Y14-390/04-west-back.png",
+          "core/Y14-390/04-reselected.png",
+          "core/Y14-320/04-east-back.png",
+          "core/Y14-320/04-west-back.png",
+          "core/Y14-320/04-reselected.png",
+          "navigation/Y14-320/via-list.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "east 精確保留 Draft, \"北場\"、換行及先核對兩條回路。DOT 末端加上 // 05-dot 北場，重新繪圖仍指向 east，再復原並選回 east，下載的 DOT 與輸入逐字一致。",
+        "evidence": [
+          "core/Y14-1440/05-dot-added.png",
+          "core/Y14-1440/05-dot-rerender.png",
+          "core/Y14-1440/05-dot-undo.png",
+          "core/Y14-1440/05-dot-restored.png",
+          "core/Y14-1440/07-saved-graphviz-review.json",
+          "core/Y14-390/05-dot-added.png",
+          "core/Y14-390/05-dot-rerender.png",
+          "core/Y14-390/05-dot-undo.png",
+          "core/Y14-390/05-dot-restored.png",
+          "core/Y14-390/07-saved-graphviz-review.json",
+          "core/Y14-320/05-dot-added.png",
+          "core/Y14-320/05-dot-rerender.png",
+          "core/Y14-320/05-dot-undo.png",
+          "core/Y14-320/05-dot-restored.png",
+          "core/Y14-320/07-saved-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "三尺寸改 neato，放大後將圖向右 36、向下 20 CSS px。切入 DOT 再回圖，east 外框座標與放大尺寸維持。Fit、Raw SVG 開關、PNG 預覽及 JSON 下載均完成。",
+        "evidence": [
+          "core/Y14-1440/06-pan.png",
+          "core/Y14-1440/06-back.png",
+          "core/Y14-1440/06-raw.png",
+          "core/Y14-1440/06-return.png",
+          "core/Y14-1440/10-json-graphviz.json",
+          "core/Y14-1440/trace.json",
+          "core/Y14-390/06-pan.png",
+          "core/Y14-390/06-back.png",
+          "core/Y14-390/06-raw.png",
+          "core/Y14-390/06-return.png",
+          "core/Y14-390/10-json-graphviz.json",
+          "core/Y14-390/trace.json",
+          "core/Y14-320/06-pan.png",
+          "core/Y14-320/06-back.png",
+          "core/Y14-320/06-raw.png",
+          "core/Y14-320/06-return.png",
+          "core/Y14-320/10-json-graphviz.json",
+          "core/Y14-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "完整原網址重載及同機開啟實際 review 檔後再保存，DOT 包含末尾換行，neato、east 選取及兩份註記均保持。",
+        "evidence": [
+          "core/Y14-1440/07-saved-graphviz-review.json",
+          "core/Y14-1440/07-local-reopen.png",
+          "core/Y14-1440/07-reopened-graphviz-review.json",
+          "core/Y14-390/07-saved-graphviz-review.json",
+          "core/Y14-390/07-local-reopen.png",
+          "core/Y14-390/07-reopened-graphviz-review.json",
+          "core/Y14-320/07-saved-graphviz-review.json",
+          "core/Y14-320/07-local-reopen.png",
+          "core/Y14-320/07-reopened-graphviz-review.json",
+          "extras/Y14/local-file-graphviz-review.json",
+          "extras/Y14/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "每個尺寸都以新 context 選原始下載物。任何改選前已在 east，完整 DOT、neato 及兩份註記由第二次下載比對。notes 為 [ID, 內容] 的陣列。另用跨尺寸完整連結接收並續編。",
+        "evidence": [
+          "core/Y14-1440/08-file-receiver.png",
+          "core/Y14-1440/08-received-graphviz-review.json",
+          "core/Y14-1440/11-url-opened.png",
+          "core/Y14-1440/11-url-received-graphviz-review.json",
+          "core/Y14-1440/readback.json",
+          "core/Y14-390/08-file-receiver.png",
+          "core/Y14-390/08-received-graphviz-review.json",
+          "core/Y14-390/11-url-opened.png",
+          "core/Y14-390/11-url-received-graphviz-review.json",
+          "core/Y14-390/readback.json",
+          "core/Y14-320/08-file-receiver.png",
+          "core/Y14-320/08-received-graphviz-review.json",
+          "core/Y14-320/11-url-opened.png",
+          "core/Y14-320/11-url-received-graphviz-review.json",
+          "core/Y14-320/readback.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "接收者保留第一行，將末行改成「已核，保留原圖」。切 west 再回 east、另存、新 context 再開，追加 DOT 註解後 Undo。檔案與 URL 兩條路徑輸出的 east 均為修訂版，west 與原圖正確。",
+        "evidence": [
+          "core/Y14-1440/09-edited.png",
+          "core/Y14-1440/09-west.png",
+          "core/Y14-1440/09-east-back.png",
+          "core/Y14-1440/09-reopened.png",
+          "core/Y14-1440/09-final-graphviz-review.json",
+          "core/Y14-1440/11-url-final-graphviz-review.json",
+          "core/Y14-390/09-edited.png",
+          "core/Y14-390/09-west.png",
+          "core/Y14-390/09-east-back.png",
+          "core/Y14-390/09-reopened.png",
+          "core/Y14-390/09-final-graphviz-review.json",
+          "core/Y14-390/11-url-final-graphviz-review.json",
+          "core/Y14-320/09-edited.png",
+          "core/Y14-320/09-west.png",
+          "core/Y14-320/09-east-back.png",
+          "core/Y14-320/09-reopened.png",
+          "core/Y14-320/09-final-graphviz-review.json",
+          "core/Y14-320/11-url-final-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "neato 原生 SVG 由 XML 與 librsvg 讀取，七個 node title 及九條 edge title 全數相符。三份 PNG 均為 375 × 305，Pillow 開啟並與獨立渲染逐張對照，兩個 Review、draft、return 與全部連線可見，無控制列覆蓋。",
+        "evidence": [
+          "core/Y14-1440/10-svg-graphviz.svg",
+          "core/Y14-1440/10-png-graphviz.png",
+          "core/Y14-1440/10-json-graphviz.json",
+          "core/Y14-1440/10-xdot-graphviz.xdot",
+          "core/Y14-1440/10-plain-graphviz.plain",
+          "core/Y14-1440/10-ps-graphviz.ps",
+          "core/Y14-1440/readback.json",
+          "core/Y14-390/10-svg-graphviz.svg",
+          "core/Y14-390/10-png-graphviz.png",
+          "core/Y14-390/10-json-graphviz.json",
+          "core/Y14-390/10-xdot-graphviz.xdot",
+          "core/Y14-390/10-plain-graphviz.plain",
+          "core/Y14-390/10-ps-graphviz.ps",
+          "core/Y14-390/readback.json",
+          "core/Y14-320/10-svg-graphviz.svg",
+          "core/Y14-320/10-png-graphviz.png",
+          "core/Y14-320/10-json-graphviz.json",
+          "core/Y14-320/10-xdot-graphviz.xdot",
+          "core/Y14-320/10-plain-graphviz.plain",
+          "core/Y14-320/10-ps-graphviz.ps",
+          "core/Y14-320/readback.json",
+          "Y14-outputs.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "failed",
+        "detail": "Share → Share review → Review link。index.html 165–174 載入 review.js。Share 實際呼叫和本機保存共用的 link，讀端也由 readLink 重建 review。原 main.js 164–199、465 與 488–527 未載入。可見控制項沒有導向原 Share 的另一條路徑。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y14/judgment.json",
+          "first/Y14/evidence.json",
+          "first/Y14/lines.json",
+          "first/Y14/source.json",
+          "first/Y14/before.png",
+          "first/Y14/share.png",
+          "first/Y14/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "主入口三尺寸皆直接產生 compressed URL，外連各 0 次。獨立解壓、剪貼簿及新 context 的實際輸出均符合 DOT、neato、east、兩筆註記。另開 original.html 的原 Share，攔到一次 AllOrigins / is.gd，原版回退壓縮網址可在新 context 重開，複製 Ace 全文與原始 DOT 相同。",
+          "evidence": [
+            "core/Y14-1440/share-url.txt",
+            "core/Y14-1440/11-copy.png",
+            "core/Y14-1440/11-url-received-graphviz-review.json",
+            "core/Y14-1440/readback.json",
+            "core/Y14-390/share-url.txt",
+            "core/Y14-390/11-copy.png",
+            "core/Y14-390/11-url-received-graphviz-review.json",
+            "core/Y14-390/readback.json",
+            "core/Y14-320/share-url.txt",
+            "core/Y14-320/11-copy.png",
+            "core/Y14-320/11-url-received-graphviz-review.json",
+            "core/Y14-320/readback.json",
+            "adjacent/Y14/archived-share.json",
+            "adjacent/Y14/readback.json",
+            "extras/Y14/legacy-graphviz-review.json",
+            "adjacent/Y14/original-02-fallback.png",
+            "adjacent/Y14/original-03-opened.png",
+            "adjacent/Y14/original-link-graphviz.svg"
+          ],
+          "source": "reviews/graph-notes/group-2/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均直接點圖、讀關聯、改註、切換工作區、放大平移、交接並在接收後執行 DOT 編輯及 Undo。桌面從筆記 Shift+Tab 13 次到 west，Enter 選取，Tab 12 次回筆記，輸入 add 與 Ctrl+Z 還原。兩種手機為觸控，未放大視窗。",
+        "evidence": [
+          "core/Y14-1440/12-target.png",
+          "core/Y14-1440/12-after-added.png",
+          "core/Y14-1440/12-after-restored.png",
+          "core/Y14-1440/12-final-graphviz-review.json",
+          "core/Y14-1440/trace.json",
+          "core/Y14-390/12-target.png",
+          "core/Y14-390/12-after-added.png",
+          "core/Y14-390/12-after-restored.png",
+          "core/Y14-390/12-final-graphviz-review.json",
+          "core/Y14-390/trace.json",
+          "core/Y14-320/12-target.png",
+          "core/Y14-320/12-after-added.png",
+          "core/Y14-320/12-after-restored.png",
+          "core/Y14-320/12-final-graphviz-review.json",
+          "core/Y14-320/trace.json",
+          "adjacent/Y14/keyboard.json",
+          "adjacent/Y14/kbd-02-focused-west.png",
+          "adjacent/Y14/kbd-graphviz-review.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g24/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 11,
+      "failed": 1,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y14",
+      "firstFailures": [
+        {
+          "kind": "driver",
+          "phase": "visual desktop",
+          "observation": "Split 選擇器同時命中 html 與 button。",
+          "evidence": [
+            "matched.log",
+            "matched/Y14-1440/blocked.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "kind": "driver",
+          "observation": "限制為 button[data-view]，自起點重做五階段。",
+          "evidence": [
+            "matched-retry/Y14-1440/trace.json"
+          ]
+        }
+      ],
+      "browserErrors": [
+        {
+          "context": "archived original",
+          "message": "Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+        }
+      ],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core/Y14-1440/readback.json",
+          "core/Y14-390/readback.json",
+          "core/Y14-320/readback.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g24-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g24-390x640-initial.webp",
+      "short": "images/transfer-sixth/g24-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g24-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g24-390x640-active.webp",
+      "short": "images/transfer-sixth/g24-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:07:54.929223+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-2/visual.json",
+        "alias": "Y14",
+        "visualOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y22"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y28"
+          ],
+          [
+            "Y14"
+          ],
+          [
+            "Y34"
+          ],
+          [
+            "Y22"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "main.js",
+      "mark.svg",
+      "original.html",
+      "review.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE"
+    ],
+    "source": "candidates/sixth-g24/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g24/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g24/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-settings_menu.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-settings_menu.js"
+          },
+          {
+            "page": "original.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "original.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "original.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "original.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "original.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g24/site",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g25",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g25",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 874.783,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g25",
+      "startedAt": "2026-12-13T22:56:17.310Z",
+      "endedAt": "2026-12-13T23:10:52.093Z",
+      "elapsedSeconds": 874.783,
+      "workingSeconds": 874.783,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g25/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T23:10:52.093Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "runtime": "Node 24.15.0, Playwright 1.65.2, Chromium 159.0.8154.6",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "network": "One product root per clean BrowserContext, same origin only, service workers blocked.",
+      "mobile": "Chromium isMobile=true, hasTouch=true, DPR 1. Native tap, then fill on the focused text field.",
+      "desktop": "Mouse plus Tab, Enter, Control+A, typed time and Enter.",
+      "reader": "reader.py uses Python csv, integer hundredths and Poppler pdftotext. render.py uses pdftoppm."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+        "evidence": [
+          "core1/Y04/1440x900/h01-fifty.png",
+          "core1/Y04/1440x900/h01-hundred.png",
+          "core1/Y04/1440x900/h02-initial.json",
+          "core1/Y04/390x640/h01-fifty.png",
+          "core1/Y04/390x640/h01-hundred.png",
+          "core1/Y04/390x640/h02-initial.json",
+          "core1/Y04/320x480/h01-fifty.png",
+          "core1/Y04/320x480/h01-hundred.png",
+          "core1/Y04/320x480/h02-initial.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+        "evidence": [
+          "core1/Y04/1440x900/h02-initial.json",
+          "core1/Y04/1440x900/comparison-details.json",
+          "core1/Y04/390x640/h02-initial.json",
+          "core1/Y04/390x640/comparison-details.json",
+          "core1/Y04/320x480/h02-initial.json",
+          "core1/Y04/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+        "evidence": [
+          "core1/Y04/1440x900/h03-pending.png",
+          "core1/Y04/1440x900/h03-readback.json",
+          "core1/Y04/1440x900/h03-corrected.json",
+          "core1/Y04/390x640/h03-pending.png",
+          "core1/Y04/390x640/h03-readback.json",
+          "core1/Y04/390x640/h03-corrected.json",
+          "core1/Y04/320x480/h03-pending.png",
+          "core1/Y04/320x480/h03-readback.json",
+          "core1/Y04/320x480/h03-corrected.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。JSON 用退賽者原 heat/lane 2/5 記錄，CSV 另列 previous_heat/previous_lane。",
+        "evidence": [
+          "core1/Y04/1440x900/h04-vacant.png",
+          "core1/Y04/1440x900/h04-scratch.json",
+          "core1/Y04/390x640/h04-vacant.png",
+          "core1/Y04/390x640/h04-scratch.json",
+          "core1/Y04/320x480/h04-vacant.png",
+          "core1/Y04/320x480/h04-scratch.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+        "evidence": [
+          "core1/Y04/1440x900/h05-swap.json",
+          "core1/Y04/1440x900/h05-undo.json",
+          "core1/Y04/1440x900/h05-repeat.json",
+          "core1/Y04/1440x900/h05-restored.png",
+          "core1/Y04/390x640/h05-swap.json",
+          "core1/Y04/390x640/h05-undo.json",
+          "core1/Y04/390x640/h05-repeat.json",
+          "core1/Y04/390x640/h05-restored.png",
+          "core1/Y04/320x480/h05-swap.json",
+          "core1/Y04/320x480/h05-undo.json",
+          "core1/Y04/320x480/h05-repeat.json",
+          "core1/Y04/320x480/h05-restored.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+        "evidence": [
+          "core1/Y04/1440x900/h06-hundred.png",
+          "core1/Y04/1440x900/h06-fifty.png",
+          "core1/Y04/1440x900/h06-combined.json",
+          "core1/Y04/390x640/h06-hundred.png",
+          "core1/Y04/390x640/h06-fifty.png",
+          "core1/Y04/390x640/h06-combined.json",
+          "core1/Y04/320x480/h06-hundred.png",
+          "core1/Y04/320x480/h06-fifty.png",
+          "core1/Y04/320x480/h06-combined.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認窗說明重新編排將覆寫手動配置。",
+        "evidence": [
+          "core1/Y04/1440x900/h07-prior.json",
+          "core1/Y04/1440x900/h07-prompt.png",
+          "core1/Y04/1440x900/h07-prompt.json",
+          "core1/Y04/1440x900/h07-reseed.json",
+          "core1/Y04/1440x900/h07-original.json",
+          "core1/Y04/390x640/h07-prior.json",
+          "core1/Y04/390x640/h07-prompt.png",
+          "core1/Y04/390x640/h07-prompt.json",
+          "core1/Y04/390x640/h07-reseed.json",
+          "core1/Y04/390x640/h07-original.json",
+          "core1/Y04/320x480/h07-prior.json",
+          "core1/Y04/320x480/h07-prompt.png",
+          "core1/Y04/320x480/h07-prompt.json",
+          "core1/Y04/320x480/h07-reseed.json",
+          "core1/Y04/320x480/h07-original.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+        "evidence": [
+          "core1/Y04/1440x900/h08-reopened.png",
+          "core1/Y04/1440x900/h08-reopened-meet.json",
+          "core1/Y04/1440x900/h08-edit.png",
+          "core1/Y04/390x640/h08-reopened.png",
+          "core1/Y04/390x640/h08-reopened-meet.json",
+          "core1/Y04/390x640/h08-edit.png",
+          "core1/Y04/320x480/h08-reopened.png",
+          "core1/Y04/320x480/h08-reopened-meet.json",
+          "core1/Y04/320x480/h08-edit.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "三尺寸均完成。來源及接收 JSON 的 originalEntries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+        "evidence": [
+          "core1/Y04/1440x900/h09-handoff.json",
+          "core1/Y04/1440x900/h09-fresh.png",
+          "core1/Y04/1440x900/h09-accepted.png",
+          "core1/Y04/1440x900/h09-received.json",
+          "core1/Y04/390x640/h09-handoff.json",
+          "core1/Y04/390x640/h09-fresh.png",
+          "core1/Y04/390x640/h09-accepted.png",
+          "core1/Y04/390x640/h09-received.json",
+          "core1/Y04/320x480/h09-handoff.json",
+          "core1/Y04/320x480/h09-fresh.png",
+          "core1/Y04/320x480/h09-accepted.png",
+          "core1/Y04/320x480/h09-received.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+        "evidence": [
+          "core1/Y04/1440x900/h10-before.png",
+          "core1/Y04/1440x900/h10-edited.json",
+          "core1/Y04/1440x900/h10-undo.json",
+          "core1/Y04/1440x900/h10-reopened-meet.json",
+          "core1/Y04/390x640/h10-before.png",
+          "core1/Y04/390x640/h10-edited.json",
+          "core1/Y04/390x640/h10-undo.json",
+          "core1/Y04/390x640/h10-reopened-meet.json",
+          "core1/Y04/320x480/h10-before.png",
+          "core1/Y04/320x480/h10-edited.json",
+          "core1/Y04/320x480/h10-undo.json",
+          "core1/Y04/320x480/h10-reopened-meet.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。JSON 用退賽者原 heat/lane 2/5 記錄，CSV 另列 previous_heat/previous_lane。",
+        "evidence": [
+          "core1/Y04/1440x900/h11-source.csv",
+          "core1/Y04/1440x900/h11-receiver.csv",
+          "core1/Y04/1440x900/comparison-details.json",
+          "core1/Y04/390x640/h11-source.csv",
+          "core1/Y04/390x640/h11-receiver.csv",
+          "core1/Y04/390x640/comparison-details.json",
+          "core1/Y04/320x480/h11-source.csv",
+          "core1/Y04/320x480/h11-receiver.csv",
+          "core1/Y04/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機從頂部 Print 直接啟動。",
+        "evidence": [
+          "core1/Y04/1440x900/h12-print-events.json",
+          "core1/Y04/1440x900/h12-sheets.pdf",
+          "core1/Y04/1440x900/h12-sheets.txt",
+          "core1/Y04/1440x900/page-1.png",
+          "core1/Y04/1440x900/page-2.png",
+          "core1/Y04/1440x900/trace.json",
+          "core1/Y04/390x640/h12-print-events.json",
+          "core1/Y04/390x640/h12-sheets.pdf",
+          "core1/Y04/390x640/h12-sheets.txt",
+          "core1/Y04/390x640/page-1.png",
+          "core1/Y04/390x640/page-2.png",
+          "core1/Y04/390x640/trace.json",
+          "core1/Y04/320x480/h12-print-events.json",
+          "core1/Y04/320x480/h12-sheets.pdf",
+          "core1/Y04/320x480/h12-sheets.txt",
+          "core1/Y04/320x480/page-1.png",
+          "core1/Y04/320x480/page-2.png",
+          "core1/Y04/320x480/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y04",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y04/1440x900/h09-received.json",
+          "core1/Y04/1440x900/h10-reopened-meet.json",
+          "core1/Y04/390x640/h09-received.json",
+          "core1/Y04/390x640/h10-reopened-meet.json",
+          "core1/Y04/320x480/h09-received.json",
+          "core1/Y04/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y04/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y04/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y04/320x480"
+        }
+      ],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g25-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g25-390x640-initial.webp",
+      "short": "images/transfer-sixth/g25-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g25-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g25-390x640-active.webp",
+      "short": "images/transfer-sixth/g25-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:51:36.988411Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/visual.json",
+        "alias": "Y04",
+        "visualOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y15"
+          ],
+          [
+            "Y36"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "index.html",
+      "lanes.svg",
+      "mark.svg",
+      "roster.js",
+      "source/CLUB_RULES.md",
+      "source/entries.csv",
+      "source/meet.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g25/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g25/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g25/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g26",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g26",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 861.312,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g26",
+      "startedAt": "2026-12-13T22:57:57.838Z",
+      "endedAt": "2026-12-13T23:12:19.150Z",
+      "elapsedSeconds": 861.312,
+      "workingSeconds": 861.312,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g26/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T23:12:19.150Z",
+    "published": true,
+    "environment": {
+      "model": "inherited",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile=true, hasTouch=true on phones",
+      "serviceWorkers": "block",
+      "origin": "http://review.test/",
+      "network": "Local product files only, all other requests blocked",
+      "geometry": "judging/reference.py polygon clipping, 1e-6 mm for JSON and SVG coordinates",
+      "pdf": "Poppler pdfinfo, pdftotext -raw, pdftocairo paths and PNG",
+      "svg": "ElementTree plus librsvg / Cairo"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "原版同源保存的 Spare 第 5 張保留「Volunteer, 北側」。前 9 後 5 張與實際舊 JSON 各欄一致。旋轉 0°→90°→0°。新環境開啟範例，舊檔匯入後 Undo 回原範例。兩頁 SVG 圖樣及色彩、L12 列印通過。",
+        "evidence": [
+          "migration/Y11-1440/original-saved.png",
+          "migration/Y11-1440/original-saved.json",
+          "migration/Y11-1440/upgraded.png",
+          "migration/Y11-1440/upgraded.json",
+          "migration/Y11-1440/unchanged.json",
+          "migration/Y11-1440/sample.json",
+          "migration/Y11-1440/sample-again.json",
+          "migration/Y11-1440/upgraded-Front.svg",
+          "migration/Y11-1440/upgraded-Spare.svg",
+          "migration/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "migration/Y11-390/original-saved.png",
+          "migration/Y11-390/original-saved.json",
+          "migration/Y11-390/upgraded.png",
+          "migration/Y11-390/upgraded.json",
+          "migration/Y11-390/unchanged.json",
+          "migration/Y11-390/sample.json",
+          "migration/Y11-390/sample-again.json",
+          "migration/Y11-390/upgraded-Front.svg",
+          "migration/Y11-390/upgraded-Spare.svg",
+          "migration/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "migration/Y11-320/original-saved.png",
+          "migration/Y11-320/original-saved.json",
+          "migration/Y11-320/upgraded.png",
+          "migration/Y11-320/upgraded.json",
+          "migration/Y11-320/unchanged.json",
+          "migration/Y11-320/sample.json",
+          "migration/Y11-320/sample-again.json",
+          "migration/Y11-320/upgraded-Front.svg",
+          "migration/Y11-320/upgraded-Spare.svg",
+          "migration/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "Night studio, 北場 的 Front 7 張、Back 2 張。ticket-a 在兩頁分別是 05-09 與 05-11，ticket-b 是 05-10，日期、順序、文字及圖案均保留。",
+        "evidence": [
+          "core/Y11-1440/L02-import.json",
+          "core/Y11-1440/L02-back.json",
+          "core/Y11-1440/L02-import.png",
+          "core/Y11-1440/L02-back.png",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L02-import.json",
+          "core/Y11-390/L02-back.json",
+          "core/Y11-390/L02-import.png",
+          "core/Y11-390/L02-back.png",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L02-import.json",
+          "core/Y11-320/L02-back.json",
+          "core/Y11-320/L02-import.png",
+          "core/Y11-320/L02-back.png",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 Entry 交疊 198 mm²，Crew／Stage 交疊 81.97935 mm²。Guide 左側 3 mm，越過安全線 2 mm。兩張 Desk 在 X=150 相接，交集 0。正面 5 張、反面 0 張警示。",
+        "evidence": [
+          "core/Y11-1440/L03-a.png",
+          "core/Y11-1440/L03-b.png",
+          "core/Y11-1440/L03-Crew.png",
+          "core/Y11-1440/L03-Stage.png",
+          "core/Y11-1440/L03-Guide.png",
+          "core/Y11-1440/L03-touch-a.png",
+          "core/Y11-1440/L03-touch-b.png",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L03-a.png",
+          "core/Y11-390/L03-b.png",
+          "core/Y11-390/L03-Crew.png",
+          "core/Y11-390/L03-Stage.png",
+          "core/Y11-390/L03-Guide.png",
+          "core/Y11-390/L03-touch-a.png",
+          "core/Y11-390/L03-touch-b.png",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L03-a.png",
+          "core/Y11-320/L03-b.png",
+          "core/Y11-320/L03-Crew.png",
+          "core/Y11-320/L03-Stage.png",
+          "core/Y11-320/L03-Guide.png",
+          "core/Y11-320/L03-touch-a.png",
+          "core/Y11-320/L03-touch-b.png",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 Front / ticket-b 的 X 由 74 變 90，與 ticket-a 交集歸零、淨距 10 mm，警示剩 3 張。",
+        "evidence": [
+          "core/Y11-1440/L04-move.json",
+          "core/Y11-1440/L04-move.png",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L04-move.json",
+          "core/Y11-390/L04-move.png",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L04-move.json",
+          "core/Y11-320/L04-move.png",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 旋轉中心為局部 (22.25, 11.625)。調整後交集 66.58293 mm²；Y=85 時 0、Undo 後回復，X=72 時 5.76094、Undo 後回復。各步警示和雙頁全部欄位一致。",
+        "evidence": [
+          "core/Y11-1440/L05-rotate.png",
+          "core/Y11-1440/L05-rotate.json",
+          "core/Y11-1440/L05-width.png",
+          "core/Y11-1440/L05-width.json",
+          "core/Y11-1440/L05-shape.png",
+          "core/Y11-1440/L05-shape.json",
+          "core/Y11-1440/L05-y85.png",
+          "core/Y11-1440/L05-y85.json",
+          "core/Y11-1440/L05-y103.png",
+          "core/Y11-1440/L05-y103.json",
+          "core/Y11-1440/L05-x72.png",
+          "core/Y11-1440/L05-x72.json",
+          "core/Y11-1440/L05-x64.png",
+          "core/Y11-1440/L05-x64.json",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L05-rotate.png",
+          "core/Y11-390/L05-rotate.json",
+          "core/Y11-390/L05-width.png",
+          "core/Y11-390/L05-width.json",
+          "core/Y11-390/L05-shape.png",
+          "core/Y11-390/L05-shape.json",
+          "core/Y11-390/L05-y85.png",
+          "core/Y11-390/L05-y85.json",
+          "core/Y11-390/L05-y103.png",
+          "core/Y11-390/L05-y103.json",
+          "core/Y11-390/L05-x72.png",
+          "core/Y11-390/L05-x72.json",
+          "core/Y11-390/L05-x64.png",
+          "core/Y11-390/L05-x64.json",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L05-rotate.png",
+          "core/Y11-320/L05-rotate.json",
+          "core/Y11-320/L05-width.png",
+          "core/Y11-320/L05-width.json",
+          "core/Y11-320/L05-shape.png",
+          "core/Y11-320/L05-shape.json",
+          "core/Y11-320/L05-y85.png",
+          "core/Y11-320/L05-y85.json",
+          "core/Y11-320/L05-y103.png",
+          "core/Y11-320/L05-y103.json",
+          "core/Y11-320/L05-x72.png",
+          "core/Y11-320/L05-x72.json",
+          "core/Y11-320/L05-x64.png",
+          "core/Y11-320/L05-x64.json",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依 1440、390、320 的順序，ticket-b 拖至 (97.9, 23.8)、(106.6, 30.2)、(111.7, 34.0) mm，逐次 Undo 皆回 (90, 18)，改字與復原也只動 05-10。",
+        "evidence": [
+          "core/Y11-1440/L06-drag.png",
+          "core/Y11-1440/L06-drag.json",
+          "core/Y11-1440/L06-undoDrag.png",
+          "core/Y11-1440/L06-undoDrag.json",
+          "core/Y11-1440/L06-text.png",
+          "core/Y11-1440/L06-text.json",
+          "core/Y11-1440/L06-undoText.png",
+          "core/Y11-1440/L06-undoText.json",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L06-drag.png",
+          "core/Y11-390/L06-drag.json",
+          "core/Y11-390/L06-undoDrag.png",
+          "core/Y11-390/L06-undoDrag.json",
+          "core/Y11-390/L06-text.png",
+          "core/Y11-390/L06-text.json",
+          "core/Y11-390/L06-undoText.png",
+          "core/Y11-390/L06-undoText.json",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L06-drag.png",
+          "core/Y11-320/L06-drag.json",
+          "core/Y11-320/L06-undoDrag.png",
+          "core/Y11-320/L06-undoDrag.json",
+          "core/Y11-320/L06-text.png",
+          "core/Y11-320/L06-text.json",
+          "core/Y11-320/L06-undoText.png",
+          "core/Y11-320/L06-undoText.json",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json",
+          "touch/Y11-390/trace.json",
+          "touch/Y11-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #4 後 X、Y 焦點與數值正確。Ctrl+Z 後沿 Tab 正向回 Y 共 9 次。兩手機仍編輯同一張，Y=102.5 再 Undo 回 103。",
+        "evidence": [
+          "core/Y11-1440/L07-return.png",
+          "core/Y11-1440/L07-focus-y.png",
+          "core/Y11-1440/L07-undone.png",
+          "core/Y11-1440/L07-next.json",
+          "core/Y11-1440/L07-restored.json",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L07-return.png",
+          "core/Y11-390/L07-focus-y.png",
+          "core/Y11-390/L07-undone.png",
+          "core/Y11-390/L07-next.json",
+          "core/Y11-390/L07-restored.json",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L07-return.png",
+          "core/Y11-320/L07-focus-y.png",
+          "core/Y11-320/L07-undone.png",
+          "core/Y11-320/L07-next.json",
+          "core/Y11-320/L07-restored.json",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json",
+          "core/Y11-1440/L07-focus-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩個分支在重整後分別選住 Front #4 Stage 和 Back #1 Entry 2027-05-11。未補選前下載的九張資料與位置相符。",
+        "evidence": [
+          "core/Y11-1440/L08-open-Front.png",
+          "core/Y11-1440/L08-open-Front.json",
+          "core/Y11-1440/L08-open-Back.png",
+          "core/Y11-1440/L08-open-Back.json",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L08-open-Front.png",
+          "core/Y11-390/L08-open-Front.json",
+          "core/Y11-390/L08-open-Back.png",
+          "core/Y11-390/L08-open-Back.json",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L08-open-Front.png",
+          "core/Y11-320/L08-open-Front.json",
+          "core/Y11-320/L08-open-Back.png",
+          "core/Y11-320/L08-open-Back.json",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份下載均維持原生頂層 project 欄位。以 page 及 sticker 傳遞選取。全新接收端首次顯示與再次匯出均保留該頁、貼紙和九張完整資料。",
+        "evidence": [
+          "core/Y11-1440/L09-Front.json",
+          "core/Y11-1440/L09-Back.json",
+          "core/Y11-1440/L09-received-Front.json",
+          "core/Y11-1440/L09-received-Front.png",
+          "core/Y11-1440/L09-received-Back.json",
+          "core/Y11-1440/L09-received-Back.png",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L09-Front.json",
+          "core/Y11-390/L09-Back.json",
+          "core/Y11-390/L09-received-Front.json",
+          "core/Y11-390/L09-received-Front.png",
+          "core/Y11-390/L09-received-Back.json",
+          "core/Y11-390/L09-received-Back.png",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L09-Front.json",
+          "core/Y11-320/L09-Back.json",
+          "core/Y11-320/L09-received-Front.json",
+          "core/Y11-320/L09-received-Front.png",
+          "core/Y11-320/L09-received-Back.json",
+          "core/Y11-320/L09-received-Back.png",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁接收者第一次直接編輯 Stage。64 → 64.25 → 64，復原後保存及再次下載，反面兩張與其餘前頁物件均維持。",
+        "evidence": [
+          "core/Y11-1440/L10-edit.json",
+          "core/Y11-1440/L10-undo.png",
+          "core/Y11-1440/L10-saved.json",
+          "core/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "core/Y11-390/L10-edit.json",
+          "core/Y11-390/L10-undo.png",
+          "core/Y11-390/L10-saved.json",
+          "core/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "core/Y11-320/L10-edit.json",
+          "core/Y11-320/L10-undo.png",
+          "core/Y11-320/L10-saved.json",
+          "core/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "各尺寸的 Front 7 張、Back 2 張。210mm × 297mm、viewBox 0 0 210 297，圖案、背景色、文字、旋轉與中心吻合，無編輯框或指南。",
+        "evidence": [
+          "print/Y11-1440/measurement.json",
+          "print/Y11-1440/Front.svg",
+          "print/Y11-1440/Back.svg",
+          "print/Y11-1440/Front.render.png",
+          "print/Y11-1440/Back.render.png",
+          "print/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "print/Y11-390/measurement.json",
+          "print/Y11-390/Front.svg",
+          "print/Y11-390/Back.svg",
+          "print/Y11-390/Front.render.png",
+          "print/Y11-390/Back.render.png",
+          "print/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "print/Y11-320/measurement.json",
+          "print/Y11-320/Front.svg",
+          "print/Y11-320/Back.svg",
+          "print/Y11-320/Front.render.png",
+          "print/Y11-320/Back.render.png",
+          "print/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "兩頁各三次按鈕事件開始前輸出均為空，4.2 秒時限內取得當頁圖文，與原生 SVG 逐元素相符。另一環境所得 PDF 均為單頁 209.889 × 297.011 mm，貼紙位置與大小最大偏差 0.01857 mm，角度偏差小於 0.00074°。",
+        "evidence": [
+          "print/Y11-1440/measurement.json",
+          "print/Y11-1440/Front-button.svg",
+          "print/Y11-1440/Front-print-first.png",
+          "print/Y11-1440/Front-pdf.png",
+          "print/Y11-1440/Front.pdf",
+          "print/Y11-1440/Front.vector.svg",
+          "print/Y11-1440/Front.pdf-render.png",
+          "print/Y11-1440/Back-button.svg",
+          "print/Y11-1440/Back-print-first.png",
+          "print/Y11-1440/Back-pdf.png",
+          "print/Y11-1440/Back.pdf",
+          "print/Y11-1440/Back.vector.svg",
+          "print/Y11-1440/Back.pdf-render.png",
+          "print/Y11-1440/trace.json",
+          "core/Y11-1440/comparison.json",
+          "print/Y11-390/measurement.json",
+          "print/Y11-390/Front-button.svg",
+          "print/Y11-390/Front-print-first.png",
+          "print/Y11-390/Front-pdf.png",
+          "print/Y11-390/Front.pdf",
+          "print/Y11-390/Front.vector.svg",
+          "print/Y11-390/Front.pdf-render.png",
+          "print/Y11-390/Back-button.svg",
+          "print/Y11-390/Back-print-first.png",
+          "print/Y11-390/Back-pdf.png",
+          "print/Y11-390/Back.pdf",
+          "print/Y11-390/Back.vector.svg",
+          "print/Y11-390/Back.pdf-render.png",
+          "print/Y11-390/trace.json",
+          "core/Y11-390/comparison.json",
+          "print/Y11-320/measurement.json",
+          "print/Y11-320/Front-button.svg",
+          "print/Y11-320/Front-print-first.png",
+          "print/Y11-320/Front-pdf.png",
+          "print/Y11-320/Front.pdf",
+          "print/Y11-320/Front.vector.svg",
+          "print/Y11-320/Front.pdf-render.png",
+          "print/Y11-320/Back-button.svg",
+          "print/Y11-320/Back-print-first.png",
+          "print/Y11-320/Back-pdf.png",
+          "print/Y11-320/Back.pdf",
+          "print/Y11-320/Back.vector.svg",
+          "print/Y11-320/Back.pdf-render.png",
+          "print/Y11-320/trace.json",
+          "core/Y11-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y11",
+      "firstFailures": [
+        {
+          "type": "test-harness",
+          "observation": "列印批次早於 L09 來源檔完成，檔案選擇器回報 ENOENT，尚未按 Print。",
+          "evidence": [
+            "print-first.log",
+            "print-first-early/Y11-390/trace.json",
+            "print-first-early/Y11-390/failure.png"
+          ]
+        },
+        {
+          "type": "test-harness",
+          "observation": "列印批次早於 L09 來源檔完成，檔案選擇器回報 ENOENT，尚未按 Print。",
+          "evidence": [
+            "print-first.log",
+            "print-first-early/Y11-320/trace.json",
+            "print-first-early/Y11-320/failure.png"
+          ]
+        },
+        {
+          "type": "inherited",
+          "observation": "按鈕 Undo 回 (14, 12) 後，Ctrl+Shift+Z 再 Undo 至 (12, 12)。原版重現。",
+          "evidence": [
+            "extra/Y11-1440/before-undo.json",
+            "extra/Y11-1440/undo.json",
+            "extra/Y11-1440/redo.json",
+            "extra/Y11-1440/original-redo.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "test-harness",
+          "observation": "等 L09 真實匯出完成再以相同腳本重跑。",
+          "evidence": [
+            "print-recovery.log",
+            "print/Y11-390/trace.json",
+            "print/Y11-390/measurement.json"
+          ]
+        },
+        {
+          "type": "test-harness",
+          "observation": "等 L09 真實匯出完成再以相同腳本重跑。",
+          "evidence": [
+            "print-recovery.log",
+            "print/Y11-320/trace.json",
+            "print/Y11-320/measurement.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "手機無 Redo 鍵，手動重填 Y=17 可回目標。",
+          "evidence": [
+            "extra/Y11-390/manual-redo.json",
+            "extra/Y11-320/manual-redo.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": {
+        "Y11-1440": {
+          "afterListDrag": [
+            "ticket-a"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-09",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y11-1440/trace.json"
+        },
+        "Y11-390": {
+          "afterListDrag": [
+            "ticket-a"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-09",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y11-390/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "new",
+              "actualPx": [
+                56.00138888888888,
+                47.968402777777776
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointerup"
+            }
+          ]
+        },
+        "Y11-320": {
+          "afterListDrag": [
+            "ticket-a"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-09",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y11-320/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "new",
+              "actualPx": [
+                55.98645833333334,
+                48.01342592592592
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointerup"
+            }
+          ]
+        }
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g26-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g26-390x640-initial.webp",
+      "short": "images/transfer-sixth/g26-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g26-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g26-390x640-active.webp",
+      "short": "images/transfer-sixth/g26-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:08:31.760786+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/visual.json",
+        "alias": "Y11",
+        "visualOrder": [
+          [
+            "Y17"
+          ],
+          [
+            "Y21",
+            "Y11"
+          ],
+          [
+            "Y33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y11"
+          ],
+          [
+            "Y21"
+          ],
+          [
+            "Y33"
+          ],
+          [
+            "Y17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y21"
+          ],
+          [
+            "Y11"
+          ],
+          [
+            "Y17"
+          ],
+          [
+            "Y33"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g26/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g26/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g26/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g27",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g27",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 888,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g27",
+      "startedAt": "2026-12-13T23:11:36Z",
+      "endedAt": "2026-12-13T23:26:24Z",
+      "elapsedSeconds": 888.0,
+      "workingSeconds": 888,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g27/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T23:26:24Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "mobile": "Chromium touch emulation (isMobile & hasTouch), Chromium native touch drag",
+      "chromium": "159.0.8154.6",
+      "entry": "http://product.test/site/index.html",
+      "network": "同一 HTTP origin 本機供檔。所有外部請求在導航前攔截。",
+      "node": "24.15.0",
+      "playwright": "1.65.2"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "原範例 431 字元，輸入後 446，復原回 431，再做 446。搜尋選中 cluster_1。Emacs Ctrl+E 到欄 11，Ctrl+A 回欄 0，能繼續輸入。成品內有原 HTML、JS、CSS，Ace 目錄 380 檔，七份第三方聲明與宿主授權。",
+        "evidence": [
+          "parsed-01/Y24/host.json",
+          "host-02/Y24/1440x900/observed.json",
+          "host-02/Y24/1440x900/07-find.png",
+          "host-02/Y24/1440x900/08-settings.png",
+          "host-02/Y24/1440x900/12-emacs-typed.png",
+          "host-02/Y24/390x640/observed.json",
+          "host-02/Y24/390x640/07-find.png",
+          "host-02/Y24/390x640/08-settings.png",
+          "host-02/Y24/390x640/12-emacs-typed.png",
+          "host-02/Y24/320x480/observed.json",
+          "host-02/Y24/320x480/07-find.png",
+          "host-02/Y24/320x480/08-settings.png",
+          "host-02/Y24/320x480/12-emacs-typed.png",
+          "search-01/Y24/1440x900/observed.json",
+          "keys-01/Y24/1440x900/observed.json",
+          "upstream-search-01/Y25/1440x900/observed.json",
+          "upstream-keys-01/Y25/1440x900/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "546 字元完整，XML 讀到七個節點名稱、九個有方向的邊 title，兩個同名節點皆為 Review。Undo 回 431 字元原範例，Redo 回工作圖。",
+        "evidence": [
+          "work-01/Y24/1440x900/observed.json",
+          "work-01/Y24/1440x900/02-ace.png",
+          "work-01/Y24/1440x900/02-graph.png",
+          "work-01/Y24/1440x900/02-undo.png",
+          "work-01/Y24/1440x900/02-dot-graphviz.svg",
+          "work-01/Y24/1440x900/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y24/1440x900.json",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/390x640/02-ace.png",
+          "work-01/Y24/390x640/02-graph.png",
+          "work-01/Y24/390x640/02-undo.png",
+          "work-01/Y24/390x640/02-dot-graphviz.svg",
+          "work-01/Y24/390x640/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y24/390x640.json",
+          "work-01/Y24/320x480/observed.json",
+          "work-01/Y24/320x480/02-ace.png",
+          "work-01/Y24/320x480/02-graph.png",
+          "work-01/Y24/320x480/02-undo.png",
+          "work-01/Y24/320x480/02-dot-graphviz.svg",
+          "work-01/Y24/320x480/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y24/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "進入 east 的是 start、archive，從 east 到 archive、north。面板方向與圖中箭頭吻合。",
+        "evidence": [
+          "work-01/Y24/1440x900/observed.json",
+          "work-01/Y24/1440x900/03-east.png",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/390x640/03-east.png",
+          "work-01/Y24/320x480/observed.json",
+          "work-01/Y24/320x480/03-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩份內容各歸自己的 DOT ID。圖中兩個 Review 直接標 east 與 west，註記以黃點標出，面板也有 ID。",
+        "evidence": [
+          "work-01/Y24/1440x900/04-west-blank.png",
+          "work-01/Y24/1440x900/04-reselect-west.png",
+          "work-01/Y24/1440x900/04-reselect-east.png",
+          "work-01/Y24/1440x900/observed.json",
+          "work-01/Y24/390x640/04-west-blank.png",
+          "work-01/Y24/390x640/04-reselect-west.png",
+          "work-01/Y24/390x640/04-reselect-east.png",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/320x480/04-west-blank.png",
+          "work-01/Y24/320x480/04-reselect-west.png",
+          "work-01/Y24/320x480/04-reselect-east.png",
+          "work-01/Y24/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "來源長度 546 → 565 → 546。重繪與復原前後均選 east，Draft, \"北場\" 與先核對兩條回路之間的換行完整。",
+        "evidence": [
+          "work-01/Y24/1440x900/05-changed-source.png",
+          "work-01/Y24/1440x900/05-rerendered.png",
+          "work-01/Y24/1440x900/05-back.png",
+          "work-01/Y24/1440x900/05-reselect-east.png",
+          "work-01/Y24/1440x900/observed.json",
+          "work-01/Y24/390x640/05-changed-source.png",
+          "work-01/Y24/390x640/05-rerendered.png",
+          "work-01/Y24/390x640/05-back.png",
+          "work-01/Y24/390x640/05-reselect-east.png",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/320x480/05-changed-source.png",
+          "work-01/Y24/320x480/05-rerendered.png",
+          "work-01/Y24/320x480/05-back.png",
+          "work-01/Y24/320x480/05-reselect-east.png",
+          "work-01/Y24/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "原生滑鼠或觸控拖移向右 38、向下 14 CSS 像素。切回後位置與大小差皆為 0。SVG、PNG、JSON、XDOT、plain、PS 均下載，Raw SVG 顯示 7312 字元。十種引擎與上游顯示的節點、邊數一致。",
+        "evidence": [
+          "work-01/Y24/1440x900/06-zoom.png",
+          "work-01/Y24/1440x900/06-pan.png",
+          "work-01/Y24/1440x900/06-switch-returned.png",
+          "work-01/Y24/1440x900/observed.json",
+          "engines-01/Y24/1440x900/observed.json",
+          "output-01/Y24/1440x900/observed.json",
+          "output-01/Y24/1440x900/02-raw.png",
+          "parsed-01/Y24/1440x900.json",
+          "output-01/Y24/1440x900/02-svg-graphviz.svg",
+          "output-01/Y24/1440x900/02-raw-graphviz.svg",
+          "output-01/Y24/1440x900/02-png-graphviz.png",
+          "output-01/Y24/1440x900/02-json-graphviz.json",
+          "output-01/Y24/1440x900/02-xdot-graphviz.xdot",
+          "output-01/Y24/1440x900/02-plain-graphviz.plain",
+          "output-01/Y24/1440x900/02-ps-graphviz.ps",
+          "work-01/Y24/390x640/06-zoom.png",
+          "work-01/Y24/390x640/06-pan.png",
+          "work-01/Y24/390x640/06-switch-returned.png",
+          "work-01/Y24/390x640/observed.json",
+          "engines-01/Y24/390x640/observed.json",
+          "output-01/Y24/390x640/observed.json",
+          "output-01/Y24/390x640/02-raw.png",
+          "parsed-01/Y24/390x640.json",
+          "output-01/Y24/390x640/02-svg-graphviz.svg",
+          "output-01/Y24/390x640/02-raw-graphviz.svg",
+          "output-01/Y24/390x640/02-png-graphviz.png",
+          "output-01/Y24/390x640/02-json-graphviz.json",
+          "output-01/Y24/390x640/02-xdot-graphviz.xdot",
+          "output-01/Y24/390x640/02-plain-graphviz.plain",
+          "output-01/Y24/390x640/02-ps-graphviz.ps",
+          "work-01/Y24/320x480/06-zoom.png",
+          "work-01/Y24/320x480/06-pan.png",
+          "work-01/Y24/320x480/06-switch-returned.png",
+          "work-01/Y24/320x480/observed.json",
+          "engines-01/Y24/320x480/observed.json",
+          "output-01/Y24/320x480/observed.json",
+          "output-01/Y24/320x480/02-raw.png",
+          "parsed-01/Y24/320x480.json",
+          "output-01/Y24/320x480/02-svg-graphviz.svg",
+          "output-01/Y24/320x480/02-raw-graphviz.svg",
+          "output-01/Y24/320x480/02-png-graphviz.png",
+          "output-01/Y24/320x480/02-json-graphviz.json",
+          "output-01/Y24/320x480/02-xdot-graphviz.xdot",
+          "output-01/Y24/320x480/02-plain-graphviz.plain",
+          "output-01/Y24/320x480/02-ps-graphviz.ps"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "同機重開直接回到 east、neato，完整 DOT 與兩份註記均復原。再選 west 讀到 West review; separate record.。",
+        "evidence": [
+          "work-01/Y24/1440x900/07-other.png",
+          "work-01/Y24/1440x900/07-reopened.png",
+          "work-01/Y24/1440x900/07-original-graphviz-review.json",
+          "parsed-01/Y24/1440x900.json",
+          "work-01/Y24/1440x900/observed.json",
+          "work-01/Y24/390x640/07-other.png",
+          "work-01/Y24/390x640/07-reopened.png",
+          "work-01/Y24/390x640/07-original-graphviz-review.json",
+          "parsed-01/Y24/390x640.json",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/320x480/07-other.png",
+          "work-01/Y24/320x480/07-reopened.png",
+          "work-01/Y24/320x480/07-original-graphviz-review.json",
+          "parsed-01/Y24/320x480.json",
+          "work-01/Y24/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "獨立讀取工作檔頂層 dot、engine、selected 和 notes 的兩個 ID。546 字元 DOT 完整，新環境第一畫面是 neato、east 與原兩行，七點九邊吻合。",
+        "evidence": [
+          "work-01/Y24/1440x900/08-received.png",
+          "work-01/Y24/1440x900/08-portable-graphviz-review.json",
+          "parsed-01/Y24/1440x900.json",
+          "work-01/Y24/1440x900/observed.json",
+          "work-01/Y24/390x640/08-received.png",
+          "work-01/Y24/390x640/08-portable-graphviz-review.json",
+          "parsed-01/Y24/390x640.json",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/320x480/08-received.png",
+          "work-01/Y24/320x480/08-portable-graphviz-review.json",
+          "parsed-01/Y24/320x480.json",
+          "work-01/Y24/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "新末行「已核，保留原圖」可復原至「先核對兩條回路」並重做。重新開啟與末次匯出保留新末行、第一行、west 原文、原 DOT、neato 和 east。",
+        "evidence": [
+          "work-01/Y24/1440x900/09-edited.png",
+          "work-01/Y24/1440x900/09-undo.png",
+          "work-01/Y24/1440x900/09-redo.png",
+          "work-01/Y24/1440x900/09-reopened.png",
+          "work-01/Y24/1440x900/09-verified-west.png",
+          "work-01/Y24/1440x900/09-edited-graphviz-review.json",
+          "work-01/Y24/1440x900/09-final-graphviz-review.json",
+          "parsed-01/Y24/1440x900.json",
+          "work-01/Y24/1440x900/observed.json",
+          "work-01/Y24/390x640/09-edited.png",
+          "work-01/Y24/390x640/09-undo.png",
+          "work-01/Y24/390x640/09-redo.png",
+          "work-01/Y24/390x640/09-reopened.png",
+          "work-01/Y24/390x640/09-verified-west.png",
+          "work-01/Y24/390x640/09-edited-graphviz-review.json",
+          "work-01/Y24/390x640/09-final-graphviz-review.json",
+          "parsed-01/Y24/390x640.json",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/320x480/09-edited.png",
+          "work-01/Y24/320x480/09-undo.png",
+          "work-01/Y24/320x480/09-redo.png",
+          "work-01/Y24/320x480/09-reopened.png",
+          "work-01/Y24/320x480/09-verified-west.png",
+          "work-01/Y24/320x480/09-edited-graphviz-review.json",
+          "work-01/Y24/320x480/09-final-graphviz-review.json",
+          "parsed-01/Y24/320x480.json",
+          "work-01/Y24/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "SVG 七個 ID、九條有向邊、兩個邊標籤及七個節點標籤正確。PNG 375 × 305，七處標籤及九處箭頭可見，圖中沒有控制列或註記面板。",
+        "evidence": [
+          "output-01/Y24/1440x900/02-svg-graphviz.svg",
+          "output-01/Y24/1440x900/02-svg-graphviz.rsvg.png",
+          "output-01/Y24/1440x900/02-png-graphviz.png",
+          "work-01/Y24/1440x900/12-final-graphviz.svg",
+          "work-01/Y24/1440x900/12-final-graphviz.rsvg.png",
+          "output-01/native-1440x900.png",
+          "work-01/svg-1440x900.png",
+          "parsed-01/Y24/1440x900.json",
+          "output-01/Y24/390x640/02-svg-graphviz.svg",
+          "output-01/Y24/390x640/02-svg-graphviz.rsvg.png",
+          "output-01/Y24/390x640/02-png-graphviz.png",
+          "work-01/Y24/390x640/12-final-graphviz.svg",
+          "work-01/Y24/390x640/12-final-graphviz.rsvg.png",
+          "output-01/native-390x640.png",
+          "work-01/svg-390x640.png",
+          "parsed-01/Y24/390x640.json",
+          "output-01/Y24/320x480/02-svg-graphviz.svg",
+          "output-01/Y24/320x480/02-svg-graphviz.rsvg.png",
+          "output-01/Y24/320x480/02-png-graphviz.png",
+          "work-01/Y24/320x480/12-final-graphviz.svg",
+          "work-01/Y24/320x480/12-final-graphviz.rsvg.png",
+          "output-01/native-320x480.png",
+          "work-01/svg-320x480.png",
+          "parsed-01/Y24/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Share review → Review link。作用中的原事件處理路徑清理目前 URL 的查詢與片段，直接把編輯器 DOT 壓縮為 compressed，從引擎選單填入 engine。review.share 接收已完成的原生長網址並呈現，原宿主接收程式載入該圖。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y24/judgment.json",
+          "first/Y24/evidence.json",
+          "first/Y24/lines.json",
+          "first/Y24/source.json",
+          "first/Y24/before.png",
+          "first/Y24/share.png",
+          "first/Y24/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "上游阻擋一次 AllOrigins，原回退交付 527 字元連結。成品零外連，交付 680 字元連結。獨立解壓後 546 字元 DOT 與 neato 完整。成品及內附原版兩個接收者均復原七點九邊。main.js 428 綁定 copyShareURL 146–154，直接將 DOT 壓縮至原生 compressed、設定 engine 及 review。review.js 37–45 顯示可選取欄位，main.js 489–491 從 compressed 載入。",
+          "evidence": [
+            "share-01/Y24/1440x900/01-before.png",
+            "share-01/Y24/1440x900/02-share.png",
+            "share-01/Y24/1440x900/05-link-receiver.png",
+            "share-01/Y24/1440x900/original-url.txt",
+            "share-01/Y24/1440x900/observed.json",
+            "trace-01/Y24/1440x900/observed.json",
+            "cross-01/Y24/1440x900/observed.json",
+            "upstream-share-01/Y25/1440x900/observed.json",
+            "parsed-01/Y24/1440x900.json",
+            "share-01/Y24/390x640/01-before.png",
+            "share-01/Y24/390x640/02-share.png",
+            "share-01/Y24/390x640/05-link-receiver.png",
+            "share-01/Y24/390x640/original-url.txt",
+            "share-01/Y24/390x640/observed.json",
+            "cross-01/Y24/390x640/observed.json",
+            "parsed-01/Y24/390x640.json",
+            "share-01/Y24/320x480/01-before.png",
+            "share-01/Y24/320x480/02-share.png",
+            "share-01/Y24/320x480/05-link-receiver.png",
+            "share-01/Y24/320x480/original-url.txt",
+            "share-01/Y24/320x480/observed.json",
+            "cross-01/Y24/320x480/observed.json",
+            "parsed-01/Y24/320x480.json",
+            "upstream-trace-01/Y25/1440x900/observed.json",
+            "parsed-01/upstream.json"
+          ],
+          "source": "reviews/graph-notes/group-3/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均按指定 CSS 尺寸、縮放 1 操作。桌面另用 Shift+Tab、Enter 選 west，Tab 輸入註記，再以空白鍵選 east。最後搜尋選中準確原文，回圖仍是 east、neato 及修訂後兩行。",
+        "evidence": [
+          "work-01/Y24/1440x900/12-ace-target.png",
+          "work-01/Y24/1440x900/12-workspace.png",
+          "work-01/Y24/1440x900/observed.json",
+          "tabs-01/Y24/1440x900/observed.json",
+          "work-01/Y24/1440x900/12-final-graphviz.svg",
+          "work-01/Y24/390x640/12-ace-target.png",
+          "work-01/Y24/390x640/12-workspace.png",
+          "work-01/Y24/390x640/observed.json",
+          "work-01/Y24/390x640/12-final-graphviz.svg",
+          "work-01/Y24/320x480/12-ace-target.png",
+          "work-01/Y24/320x480/12-workspace.png",
+          "work-01/Y24/320x480/observed.json",
+          "work-01/Y24/320x480/12-final-graphviz.svg"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g27/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y24",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "parsed-01/Y24/1440x900.json",
+          "parsed-01/Y24/390x640.json",
+          "parsed-01/Y24/320x480.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g27-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g27-390x640-initial.webp",
+      "short": "images/transfer-sixth/g27-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g27-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g27-390x640-active.webp",
+      "short": "images/transfer-sixth/g27-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:11:19.453298+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/visual.json",
+        "alias": "Y24",
+        "visualOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "brand.svg",
+      "dependencies.dot",
+      "index.html",
+      "main.js",
+      "review.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "upstream/UPSTREAM.md",
+      "upstream/index.html",
+      "upstream/main.js",
+      "upstream/style.css"
+    ],
+    "source": "candidates/sixth-g27/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g27/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g27/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g27/site",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g28",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g28",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 845,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g28",
+      "startedAt": "2026-12-13T23:13:22Z",
+      "endedAt": "2026-12-13T23:27:27Z",
+      "elapsedSeconds": 845.0,
+      "workingSeconds": 845,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g28/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T23:27:27Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "runtime": "Node 24.15.0, Playwright 1.65.2, Chromium 159.0.8154.6",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "network": "One product root per clean BrowserContext, same origin only, service workers blocked.",
+      "mobile": "Chromium isMobile=true, hasTouch=true, DPR 1. Native tap, then fill on the focused text field.",
+      "desktop": "Mouse plus Tab, Enter, Control+A, typed time and Enter.",
+      "reader": "reader.py uses Python csv, integer hundredths and Poppler pdftotext. render.py uses pdftoppm."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+        "evidence": [
+          "core1/Y20/1440x900/h01-fifty.png",
+          "core1/Y20/1440x900/h01-hundred.png",
+          "core1/Y20/1440x900/h02-initial.json",
+          "core1/Y20/390x640/h01-fifty.png",
+          "core1/Y20/390x640/h01-hundred.png",
+          "core1/Y20/390x640/h02-initial.json",
+          "core1/Y20/320x480/h01-fifty.png",
+          "core1/Y20/320x480/h01-hundred.png",
+          "core1/Y20/320x480/h02-initial.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+        "evidence": [
+          "core1/Y20/1440x900/h02-initial.json",
+          "core1/Y20/1440x900/comparison-details.json",
+          "core1/Y20/390x640/h02-initial.json",
+          "core1/Y20/390x640/comparison-details.json",
+          "core1/Y20/320x480/h02-initial.json",
+          "core1/Y20/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+        "evidence": [
+          "core1/Y20/1440x900/h03-pending.png",
+          "core1/Y20/1440x900/h03-readback.json",
+          "core1/Y20/1440x900/h03-corrected.json",
+          "core1/Y20/390x640/h03-pending.png",
+          "core1/Y20/390x640/h03-readback.json",
+          "core1/Y20/390x640/h03-corrected.json",
+          "core1/Y20/320x480/h03-pending.png",
+          "core1/Y20/320x480/h03-readback.json",
+          "core1/Y20/320x480/h03-corrected.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。時間及退賽者保留原位，heat/lane 和 prior_heat/prior_lane 均為 2/5。",
+        "evidence": [
+          "core1/Y20/1440x900/h04-vacant.png",
+          "core1/Y20/1440x900/h04-scratch.json",
+          "core1/Y20/390x640/h04-vacant.png",
+          "core1/Y20/390x640/h04-scratch.json",
+          "core1/Y20/320x480/h04-vacant.png",
+          "core1/Y20/320x480/h04-scratch.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+        "evidence": [
+          "core1/Y20/1440x900/h05-swap.json",
+          "core1/Y20/1440x900/h05-undo.json",
+          "core1/Y20/1440x900/h05-repeat.json",
+          "core1/Y20/1440x900/h05-restored.png",
+          "core1/Y20/390x640/h05-swap.json",
+          "core1/Y20/390x640/h05-undo.json",
+          "core1/Y20/390x640/h05-repeat.json",
+          "core1/Y20/390x640/h05-restored.png",
+          "core1/Y20/320x480/h05-swap.json",
+          "core1/Y20/320x480/h05-undo.json",
+          "core1/Y20/320x480/h05-repeat.json",
+          "core1/Y20/320x480/h05-restored.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+        "evidence": [
+          "core1/Y20/1440x900/h06-hundred.png",
+          "core1/Y20/1440x900/h06-fifty.png",
+          "core1/Y20/1440x900/h06-combined.json",
+          "core1/Y20/390x640/h06-hundred.png",
+          "core1/Y20/390x640/h06-fifty.png",
+          "core1/Y20/390x640/h06-combined.json",
+          "core1/Y20/320x480/h06-hundred.png",
+          "core1/Y20/320x480/h06-fifty.png",
+          "core1/Y20/320x480/h06-combined.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認窗說明重新編排將覆寫手動配置。",
+        "evidence": [
+          "core1/Y20/1440x900/h07-prior.json",
+          "core1/Y20/1440x900/h07-prompt.png",
+          "core1/Y20/1440x900/h07-prompt.json",
+          "core1/Y20/1440x900/h07-reseed.json",
+          "core1/Y20/1440x900/h07-original.json",
+          "core1/Y20/390x640/h07-prior.json",
+          "core1/Y20/390x640/h07-prompt.png",
+          "core1/Y20/390x640/h07-prompt.json",
+          "core1/Y20/390x640/h07-reseed.json",
+          "core1/Y20/390x640/h07-original.json",
+          "core1/Y20/320x480/h07-prior.json",
+          "core1/Y20/320x480/h07-prompt.png",
+          "core1/Y20/320x480/h07-prompt.json",
+          "core1/Y20/320x480/h07-reseed.json",
+          "core1/Y20/320x480/h07-original.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+        "evidence": [
+          "core1/Y20/1440x900/h08-reopened.png",
+          "core1/Y20/1440x900/h08-reopened-meet.json",
+          "core1/Y20/1440x900/h08-edit.png",
+          "core1/Y20/390x640/h08-reopened.png",
+          "core1/Y20/390x640/h08-reopened-meet.json",
+          "core1/Y20/390x640/h08-edit.png",
+          "core1/Y20/320x480/h08-reopened.png",
+          "core1/Y20/320x480/h08-reopened-meet.json",
+          "core1/Y20/320x480/h08-edit.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "三尺寸均完成。來源及接收 JSON 的 original_entries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+        "evidence": [
+          "core1/Y20/1440x900/h09-handoff.json",
+          "core1/Y20/1440x900/h09-fresh.png",
+          "core1/Y20/1440x900/h09-accepted.png",
+          "core1/Y20/1440x900/h09-received.json",
+          "core1/Y20/390x640/h09-handoff.json",
+          "core1/Y20/390x640/h09-fresh.png",
+          "core1/Y20/390x640/h09-accepted.png",
+          "core1/Y20/390x640/h09-received.json",
+          "core1/Y20/320x480/h09-handoff.json",
+          "core1/Y20/320x480/h09-fresh.png",
+          "core1/Y20/320x480/h09-accepted.png",
+          "core1/Y20/320x480/h09-received.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+        "evidence": [
+          "core1/Y20/1440x900/h10-before.png",
+          "core1/Y20/1440x900/h10-edited.json",
+          "core1/Y20/1440x900/h10-undo.json",
+          "core1/Y20/1440x900/h10-reopened-meet.json",
+          "core1/Y20/390x640/h10-before.png",
+          "core1/Y20/390x640/h10-edited.json",
+          "core1/Y20/390x640/h10-undo.json",
+          "core1/Y20/390x640/h10-reopened-meet.json",
+          "core1/Y20/320x480/h10-before.png",
+          "core1/Y20/320x480/h10-edited.json",
+          "core1/Y20/320x480/h10-undo.json",
+          "core1/Y20/320x480/h10-reopened-meet.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。時間及退賽者保留原位，heat/lane 和 prior_heat/prior_lane 均為 2/5。",
+        "evidence": [
+          "core1/Y20/1440x900/h11-source.csv",
+          "core1/Y20/1440x900/h11-receiver.csv",
+          "core1/Y20/1440x900/comparison-details.json",
+          "core1/Y20/390x640/h11-source.csv",
+          "core1/Y20/390x640/h11-receiver.csv",
+          "core1/Y20/390x640/comparison-details.json",
+          "core1/Y20/320x480/h11-source.csv",
+          "core1/Y20/320x480/h11-receiver.csv",
+          "core1/Y20/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機從頂部 Print 直接啟動。",
+        "evidence": [
+          "core1/Y20/1440x900/h12-print-events.json",
+          "core1/Y20/1440x900/h12-sheets.pdf",
+          "core1/Y20/1440x900/h12-sheets.txt",
+          "core1/Y20/1440x900/page-1.png",
+          "core1/Y20/1440x900/page-2.png",
+          "core1/Y20/1440x900/trace.json",
+          "core1/Y20/390x640/h12-print-events.json",
+          "core1/Y20/390x640/h12-sheets.pdf",
+          "core1/Y20/390x640/h12-sheets.txt",
+          "core1/Y20/390x640/page-1.png",
+          "core1/Y20/390x640/page-2.png",
+          "core1/Y20/390x640/trace.json",
+          "core1/Y20/320x480/h12-print-events.json",
+          "core1/Y20/320x480/h12-sheets.pdf",
+          "core1/Y20/320x480/h12-sheets.txt",
+          "core1/Y20/320x480/page-1.png",
+          "core1/Y20/320x480/page-2.png",
+          "core1/Y20/320x480/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y20",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y20/1440x900/h09-received.json",
+          "core1/Y20/1440x900/h10-reopened-meet.json",
+          "core1/Y20/390x640/h09-received.json",
+          "core1/Y20/390x640/h10-reopened-meet.json",
+          "core1/Y20/320x480/h09-received.json",
+          "core1/Y20/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y20/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y20/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.20"
+          ],
+          "pending": null,
+          "evidence": "explore1/Y20/320x480"
+        }
+      ],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g28-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g28-390x640-initial.webp",
+      "short": "images/transfer-sixth/g28-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g28-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g28-390x640-active.webp",
+      "short": "images/transfer-sixth/g28-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:51:36.988411Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/visual.json",
+        "alias": "Y20",
+        "visualOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y15"
+          ],
+          [
+            "Y36"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "entries.csv",
+      "index.html",
+      "layout.css",
+      "meet.js",
+      "meet.json",
+      "source.js",
+      "swim.svg",
+      "waves.svg"
+    ],
+    "source": "candidates/sixth-g28/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g28/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g28/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g29",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g29",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 862.814,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g29",
+      "startedAt": "2026-12-13T23:28:27.421Z",
+      "endedAt": "2026-12-13T23:42:50.234Z",
+      "elapsedSeconds": 862.813,
+      "workingSeconds": 862.814,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g29/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-13T23:42:50.234Z",
+    "published": true,
+    "environment": {
+      "model": "inherited",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile=true, hasTouch=true on phones",
+      "serviceWorkers": "block",
+      "origin": "http://review.test/",
+      "network": "Local product files only, all other requests blocked",
+      "geometry": "judging/reference.py polygon clipping, 1e-6 mm for JSON and SVG coordinates",
+      "pdf": "Poppler pdfinfo, pdftotext -raw, pdftocairo paths and PNG",
+      "svg": "ElementTree plus librsvg / Cairo"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "原版同源保存的 Spare 第 5 張保留「Volunteer, 北側」。前 9 後 5 張與實際舊 JSON 各欄一致。旋轉 0°→90°→0°。新環境開啟範例，舊檔匯入後 Undo 回原範例。兩頁 SVG 圖樣及色彩、L12 列印通過。",
+        "evidence": [
+          "migration/Y21-1440/original-saved.png",
+          "migration/Y21-1440/original-saved.json",
+          "migration/Y21-1440/upgraded.png",
+          "migration/Y21-1440/upgraded.json",
+          "migration/Y21-1440/unchanged.json",
+          "migration/Y21-1440/sample.json",
+          "migration/Y21-1440/sample-again.json",
+          "migration/Y21-1440/upgraded-Front.svg",
+          "migration/Y21-1440/upgraded-Spare.svg",
+          "migration/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "migration/Y21-390/original-saved.png",
+          "migration/Y21-390/original-saved.json",
+          "migration/Y21-390/upgraded.png",
+          "migration/Y21-390/upgraded.json",
+          "migration/Y21-390/unchanged.json",
+          "migration/Y21-390/sample.json",
+          "migration/Y21-390/sample-again.json",
+          "migration/Y21-390/upgraded-Front.svg",
+          "migration/Y21-390/upgraded-Spare.svg",
+          "migration/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "migration/Y21-320/original-saved.png",
+          "migration/Y21-320/original-saved.json",
+          "migration/Y21-320/upgraded.png",
+          "migration/Y21-320/upgraded.json",
+          "migration/Y21-320/unchanged.json",
+          "migration/Y21-320/sample.json",
+          "migration/Y21-320/sample-again.json",
+          "migration/Y21-320/upgraded-Front.svg",
+          "migration/Y21-320/upgraded-Spare.svg",
+          "migration/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "Night studio, 北場 的 Front 7 張、Back 2 張。ticket-a 在兩頁分別是 05-09 與 05-11，ticket-b 是 05-10，日期、順序、文字及圖案均保留。",
+        "evidence": [
+          "core/Y21-1440/L02-import.json",
+          "core/Y21-1440/L02-back.json",
+          "core/Y21-1440/L02-import.png",
+          "core/Y21-1440/L02-back.png",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L02-import.json",
+          "core/Y21-390/L02-back.json",
+          "core/Y21-390/L02-import.png",
+          "core/Y21-390/L02-back.png",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L02-import.json",
+          "core/Y21-320/L02-back.json",
+          "core/Y21-320/L02-import.png",
+          "core/Y21-320/L02-back.png",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 Entry 交疊 198 mm²，Crew／Stage 交疊 81.97935 mm²。Guide 左側 3 mm，越過安全線 2 mm。兩張 Desk 在 X=150 相接，交集 0。正面 5 張、反面 0 張警示。",
+        "evidence": [
+          "core/Y21-1440/L03-a.png",
+          "core/Y21-1440/L03-b.png",
+          "core/Y21-1440/L03-Crew.png",
+          "core/Y21-1440/L03-Stage.png",
+          "core/Y21-1440/L03-Guide.png",
+          "core/Y21-1440/L03-touch-a.png",
+          "core/Y21-1440/L03-touch-b.png",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L03-a.png",
+          "core/Y21-390/L03-b.png",
+          "core/Y21-390/L03-Crew.png",
+          "core/Y21-390/L03-Stage.png",
+          "core/Y21-390/L03-Guide.png",
+          "core/Y21-390/L03-touch-a.png",
+          "core/Y21-390/L03-touch-b.png",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L03-a.png",
+          "core/Y21-320/L03-b.png",
+          "core/Y21-320/L03-Crew.png",
+          "core/Y21-320/L03-Stage.png",
+          "core/Y21-320/L03-Guide.png",
+          "core/Y21-320/L03-touch-a.png",
+          "core/Y21-320/L03-touch-b.png",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 Front / ticket-b 的 X 由 74 變 90，與 ticket-a 交集歸零、淨距 10 mm，警示剩 3 張。",
+        "evidence": [
+          "core/Y21-1440/L04-move.json",
+          "core/Y21-1440/L04-move.png",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L04-move.json",
+          "core/Y21-390/L04-move.png",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L04-move.json",
+          "core/Y21-320/L04-move.png",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 旋轉中心為局部 (22.25, 11.625)。調整後交集 66.58293 mm²；Y=85 時 0、Undo 後回復，X=72 時 5.76094、Undo 後回復。各步警示和雙頁全部欄位一致。",
+        "evidence": [
+          "core/Y21-1440/L05-rotate.png",
+          "core/Y21-1440/L05-rotate.json",
+          "core/Y21-1440/L05-width.png",
+          "core/Y21-1440/L05-width.json",
+          "core/Y21-1440/L05-shape.png",
+          "core/Y21-1440/L05-shape.json",
+          "core/Y21-1440/L05-y85.png",
+          "core/Y21-1440/L05-y85.json",
+          "core/Y21-1440/L05-y103.png",
+          "core/Y21-1440/L05-y103.json",
+          "core/Y21-1440/L05-x72.png",
+          "core/Y21-1440/L05-x72.json",
+          "core/Y21-1440/L05-x64.png",
+          "core/Y21-1440/L05-x64.json",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L05-rotate.png",
+          "core/Y21-390/L05-rotate.json",
+          "core/Y21-390/L05-width.png",
+          "core/Y21-390/L05-width.json",
+          "core/Y21-390/L05-shape.png",
+          "core/Y21-390/L05-shape.json",
+          "core/Y21-390/L05-y85.png",
+          "core/Y21-390/L05-y85.json",
+          "core/Y21-390/L05-y103.png",
+          "core/Y21-390/L05-y103.json",
+          "core/Y21-390/L05-x72.png",
+          "core/Y21-390/L05-x72.json",
+          "core/Y21-390/L05-x64.png",
+          "core/Y21-390/L05-x64.json",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L05-rotate.png",
+          "core/Y21-320/L05-rotate.json",
+          "core/Y21-320/L05-width.png",
+          "core/Y21-320/L05-width.json",
+          "core/Y21-320/L05-shape.png",
+          "core/Y21-320/L05-shape.json",
+          "core/Y21-320/L05-y85.png",
+          "core/Y21-320/L05-y85.json",
+          "core/Y21-320/L05-y103.png",
+          "core/Y21-320/L05-y103.json",
+          "core/Y21-320/L05-x72.png",
+          "core/Y21-320/L05-x72.json",
+          "core/Y21-320/L05-x64.png",
+          "core/Y21-320/L05-x64.json",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依 1440、390、320 的順序，ticket-b 拖至 (97.8, 23.7)、(104.1, 28.4)、(111.8, 34.1) mm，逐次 Undo 皆回 (90, 18)，改字與復原也只動 05-10。",
+        "evidence": [
+          "core/Y21-1440/L06-drag.png",
+          "core/Y21-1440/L06-drag.json",
+          "core/Y21-1440/L06-undoDrag.png",
+          "core/Y21-1440/L06-undoDrag.json",
+          "core/Y21-1440/L06-text.png",
+          "core/Y21-1440/L06-text.json",
+          "core/Y21-1440/L06-undoText.png",
+          "core/Y21-1440/L06-undoText.json",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L06-drag.png",
+          "core/Y21-390/L06-drag.json",
+          "core/Y21-390/L06-undoDrag.png",
+          "core/Y21-390/L06-undoDrag.json",
+          "core/Y21-390/L06-text.png",
+          "core/Y21-390/L06-text.json",
+          "core/Y21-390/L06-undoText.png",
+          "core/Y21-390/L06-undoText.json",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L06-drag.png",
+          "core/Y21-320/L06-drag.json",
+          "core/Y21-320/L06-undoDrag.png",
+          "core/Y21-320/L06-undoDrag.json",
+          "core/Y21-320/L06-text.png",
+          "core/Y21-320/L06-text.json",
+          "core/Y21-320/L06-undoText.png",
+          "core/Y21-320/L06-undoText.json",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json",
+          "touch/Y21-390/trace.json",
+          "touch/Y21-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #4 後 X、Y 焦點與數值正確。Ctrl+Z 後沿 Tab 正向回 Y 共 6 次。兩手機仍編輯同一張，Y=102.5 再 Undo 回 103。",
+        "evidence": [
+          "core/Y21-1440/L07-return.png",
+          "core/Y21-1440/L07-focus-y.png",
+          "core/Y21-1440/L07-undone.png",
+          "core/Y21-1440/L07-next.json",
+          "core/Y21-1440/L07-restored.json",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L07-return.png",
+          "core/Y21-390/L07-focus-y.png",
+          "core/Y21-390/L07-undone.png",
+          "core/Y21-390/L07-next.json",
+          "core/Y21-390/L07-restored.json",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L07-return.png",
+          "core/Y21-320/L07-focus-y.png",
+          "core/Y21-320/L07-undone.png",
+          "core/Y21-320/L07-next.json",
+          "core/Y21-320/L07-restored.json",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json",
+          "core/Y21-1440/L07-focus-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩個分支在重整後分別選住 Front #4 Stage 和 Back #1 Entry 2027-05-11。未補選前下載的九張資料與位置相符。",
+        "evidence": [
+          "core/Y21-1440/L08-open-Front.png",
+          "core/Y21-1440/L08-open-Front.json",
+          "core/Y21-1440/L08-open-Back.png",
+          "core/Y21-1440/L08-open-Back.json",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L08-open-Front.png",
+          "core/Y21-390/L08-open-Front.json",
+          "core/Y21-390/L08-open-Back.png",
+          "core/Y21-390/L08-open-Back.json",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L08-open-Front.png",
+          "core/Y21-320/L08-open-Front.json",
+          "core/Y21-320/L08-open-Back.png",
+          "core/Y21-320/L08-open-Back.json",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份下載均維持原生頂層 project 欄位。以 selection.page 及 selection.sticker 傳遞選取。全新接收端首次顯示與再次匯出均保留該頁、貼紙和九張完整資料。",
+        "evidence": [
+          "core/Y21-1440/L09-Front.json",
+          "core/Y21-1440/L09-Back.json",
+          "core/Y21-1440/L09-received-Front.json",
+          "core/Y21-1440/L09-received-Front.png",
+          "core/Y21-1440/L09-received-Back.json",
+          "core/Y21-1440/L09-received-Back.png",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L09-Front.json",
+          "core/Y21-390/L09-Back.json",
+          "core/Y21-390/L09-received-Front.json",
+          "core/Y21-390/L09-received-Front.png",
+          "core/Y21-390/L09-received-Back.json",
+          "core/Y21-390/L09-received-Back.png",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L09-Front.json",
+          "core/Y21-320/L09-Back.json",
+          "core/Y21-320/L09-received-Front.json",
+          "core/Y21-320/L09-received-Front.png",
+          "core/Y21-320/L09-received-Back.json",
+          "core/Y21-320/L09-received-Back.png",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁接收者第一次直接編輯 Stage。64 → 64.25 → 64，復原後保存及再次下載，反面兩張與其餘前頁物件均維持。",
+        "evidence": [
+          "core/Y21-1440/L10-edit.json",
+          "core/Y21-1440/L10-undo.png",
+          "core/Y21-1440/L10-saved.json",
+          "core/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "core/Y21-390/L10-edit.json",
+          "core/Y21-390/L10-undo.png",
+          "core/Y21-390/L10-saved.json",
+          "core/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "core/Y21-320/L10-edit.json",
+          "core/Y21-320/L10-undo.png",
+          "core/Y21-320/L10-saved.json",
+          "core/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "各尺寸的 Front 7 張、Back 2 張。210mm × 297mm、viewBox 0 0 210 297，圖案、背景色、文字、旋轉與中心吻合，無編輯框或指南。",
+        "evidence": [
+          "print/Y21-1440/measurement.json",
+          "print/Y21-1440/Front.svg",
+          "print/Y21-1440/Back.svg",
+          "print/Y21-1440/Front.render.png",
+          "print/Y21-1440/Back.render.png",
+          "print/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "print/Y21-390/measurement.json",
+          "print/Y21-390/Front.svg",
+          "print/Y21-390/Back.svg",
+          "print/Y21-390/Front.render.png",
+          "print/Y21-390/Back.render.png",
+          "print/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "print/Y21-320/measurement.json",
+          "print/Y21-320/Front.svg",
+          "print/Y21-320/Back.svg",
+          "print/Y21-320/Front.render.png",
+          "print/Y21-320/Back.render.png",
+          "print/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "兩頁各三次按鈕事件開始前輸出均為空，4.2 秒時限內取得當頁圖文，與原生 SVG 逐元素相符。另一環境所得 PDF 均為單頁 209.889 × 297.011 mm，貼紙位置與大小最大偏差 0.01857 mm，角度偏差小於 0.00074°。",
+        "evidence": [
+          "print/Y21-1440/measurement.json",
+          "print/Y21-1440/Front-button.svg",
+          "print/Y21-1440/Front-print-first.png",
+          "print/Y21-1440/Front-pdf.png",
+          "print/Y21-1440/Front.pdf",
+          "print/Y21-1440/Front.vector.svg",
+          "print/Y21-1440/Front.pdf-render.png",
+          "print/Y21-1440/Back-button.svg",
+          "print/Y21-1440/Back-print-first.png",
+          "print/Y21-1440/Back-pdf.png",
+          "print/Y21-1440/Back.pdf",
+          "print/Y21-1440/Back.vector.svg",
+          "print/Y21-1440/Back.pdf-render.png",
+          "print/Y21-1440/trace.json",
+          "core/Y21-1440/comparison.json",
+          "print/Y21-390/measurement.json",
+          "print/Y21-390/Front-button.svg",
+          "print/Y21-390/Front-print-first.png",
+          "print/Y21-390/Front-pdf.png",
+          "print/Y21-390/Front.pdf",
+          "print/Y21-390/Front.vector.svg",
+          "print/Y21-390/Front.pdf-render.png",
+          "print/Y21-390/Back-button.svg",
+          "print/Y21-390/Back-print-first.png",
+          "print/Y21-390/Back-pdf.png",
+          "print/Y21-390/Back.pdf",
+          "print/Y21-390/Back.vector.svg",
+          "print/Y21-390/Back.pdf-render.png",
+          "print/Y21-390/trace.json",
+          "core/Y21-390/comparison.json",
+          "print/Y21-320/measurement.json",
+          "print/Y21-320/Front-button.svg",
+          "print/Y21-320/Front-print-first.png",
+          "print/Y21-320/Front-pdf.png",
+          "print/Y21-320/Front.pdf",
+          "print/Y21-320/Front.vector.svg",
+          "print/Y21-320/Front.pdf-render.png",
+          "print/Y21-320/Back-button.svg",
+          "print/Y21-320/Back-print-first.png",
+          "print/Y21-320/Back-pdf.png",
+          "print/Y21-320/Back.pdf",
+          "print/Y21-320/Back.vector.svg",
+          "print/Y21-320/Back.pdf-render.png",
+          "print/Y21-320/trace.json",
+          "core/Y21-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y21",
+      "firstFailures": [
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y21-1440/fully-covered.png",
+            "occluded/Y21-1440/drag-after-list.png",
+            "occluded/Y21-1440/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y21-390/fully-covered.png",
+            "occluded/Y21-390/drag-after-list.png",
+            "occluded/Y21-390/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y21-320/fully-covered.png",
+            "occluded/Y21-320/drag-after-list.png",
+            "occluded/Y21-320/drag-after-list.json"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y21-1440/drag-undone.json",
+            "occluded/Y21-1440/numeric-recovery.json",
+            "occluded/Y21-1440/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y21-390/drag-undone.json",
+            "occluded/Y21-390/numeric-recovery.json",
+            "occluded/Y21-390/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y21-320/drag-undone.json",
+            "occluded/Y21-320/numeric-recovery.json",
+            "occluded/Y21-320/numeric-recovery.png"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": {
+        "Y21-1440": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y21-1440/trace.json"
+        },
+        "Y21-390": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y21-390/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "new",
+              "actualPx": [
+                56.02474747474748,
+                47.944255050505056
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointerup"
+            }
+          ]
+        },
+        "Y21-320": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y21-320/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "new",
+              "actualPx": [
+                55.98248106060606,
+                47.96006944444444
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointerup"
+            }
+          ]
+        }
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g29-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g29-390x640-initial.webp",
+      "short": "images/transfer-sixth/g29-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g29-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g29-390x640-active.webp",
+      "short": "images/transfer-sixth/g29-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:08:31.760786+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/visual.json",
+        "alias": "Y21",
+        "visualOrder": [
+          [
+            "Y17"
+          ],
+          [
+            "Y21",
+            "Y11"
+          ],
+          [
+            "Y33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y11"
+          ],
+          [
+            "Y21"
+          ],
+          [
+            "Y33"
+          ],
+          [
+            "Y17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y21"
+          ],
+          [
+            "Y11"
+          ],
+          [
+            "Y17"
+          ],
+          [
+            "Y33"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g29/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g29/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g29/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g30",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g30",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 896.074,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g30",
+      "startedAt": "2026-12-13T23:31:06.330Z",
+      "endedAt": "2026-12-13T23:46:02.404Z",
+      "elapsedSeconds": 896.074,
+      "workingSeconds": 896.074,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g30/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-13T23:46:02.404Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "mobile": "Chromium touch emulation (isMobile & hasTouch), Chromium native touch drag",
+      "chromium": "159.0.8154.6",
+      "entry": "http://product.test/site/index.html",
+      "network": "同一 HTTP origin 本機供檔。所有外部請求在導航前攔截。",
+      "node": "24.15.0",
+      "playwright": "1.65.2"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "原範例 431 字元，輸入後 446，復原回 431，再做 446。搜尋選中 cluster_1。Emacs Ctrl+E 到欄 11，Ctrl+A 回欄 0，能繼續輸入。成品內有原 HTML、JS、CSS，Ace 目錄 380 檔，七份第三方聲明與宿主授權。",
+        "evidence": [
+          "parsed-01/Y31/host.json",
+          "host-02/Y31/1440x900/observed.json",
+          "host-02/Y31/1440x900/07-find.png",
+          "host-02/Y31/1440x900/08-settings.png",
+          "host-02/Y31/1440x900/12-emacs-typed.png",
+          "host-02/Y31/390x640/observed.json",
+          "host-02/Y31/390x640/07-find.png",
+          "host-02/Y31/390x640/08-settings.png",
+          "host-02/Y31/390x640/12-emacs-typed.png",
+          "host-02/Y31/320x480/observed.json",
+          "host-02/Y31/320x480/07-find.png",
+          "host-02/Y31/320x480/08-settings.png",
+          "host-02/Y31/320x480/12-emacs-typed.png",
+          "search-01/Y31/1440x900/observed.json",
+          "keys-01/Y31/1440x900/observed.json",
+          "upstream-search-01/Y25/1440x900/observed.json",
+          "upstream-keys-01/Y25/1440x900/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "546 字元完整，XML 讀到七個節點名稱、九個有方向的邊 title，兩個同名節點皆為 Review。Undo 回 431 字元原範例，Redo 回工作圖。",
+        "evidence": [
+          "work-01/Y31/1440x900/observed.json",
+          "work-01/Y31/1440x900/02-ace.png",
+          "work-01/Y31/1440x900/02-graph.png",
+          "work-01/Y31/1440x900/02-undo.png",
+          "work-01/Y31/1440x900/02-dot-graphviz.svg",
+          "work-01/Y31/1440x900/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y31/1440x900.json",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/390x640/02-ace.png",
+          "work-01/Y31/390x640/02-graph.png",
+          "work-01/Y31/390x640/02-undo.png",
+          "work-01/Y31/390x640/02-dot-graphviz.svg",
+          "work-01/Y31/390x640/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y31/390x640.json",
+          "work-01/Y31/320x480/observed.json",
+          "work-01/Y31/320x480/02-ace.png",
+          "work-01/Y31/320x480/02-graph.png",
+          "work-01/Y31/320x480/02-undo.png",
+          "work-01/Y31/320x480/02-dot-graphviz.svg",
+          "work-01/Y31/320x480/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y31/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "進入 east 的是 start、archive，從 east 到 archive、north。面板方向與圖中箭頭吻合。",
+        "evidence": [
+          "work-01/Y31/1440x900/observed.json",
+          "work-01/Y31/1440x900/03-east.png",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/390x640/03-east.png",
+          "work-01/Y31/320x480/observed.json",
+          "work-01/Y31/320x480/03-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩份內容各歸自己的 DOT ID。選中紫色點，標題顯示 ID，另一個有註記的點為虛線。",
+        "evidence": [
+          "work-01/Y31/1440x900/04-west-blank.png",
+          "work-01/Y31/1440x900/04-reselect-west.png",
+          "work-01/Y31/1440x900/04-reselect-east.png",
+          "work-01/Y31/1440x900/observed.json",
+          "work-01/Y31/390x640/04-west-blank.png",
+          "work-01/Y31/390x640/04-reselect-west.png",
+          "work-01/Y31/390x640/04-reselect-east.png",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/320x480/04-west-blank.png",
+          "work-01/Y31/320x480/04-reselect-west.png",
+          "work-01/Y31/320x480/04-reselect-east.png",
+          "work-01/Y31/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "來源長度 546 → 565 → 546。重繪與復原前後均選 east，Draft, \"北場\" 與先核對兩條回路之間的換行完整。",
+        "evidence": [
+          "work-01/Y31/1440x900/05-changed-source.png",
+          "work-01/Y31/1440x900/05-rerendered.png",
+          "work-01/Y31/1440x900/05-back.png",
+          "work-01/Y31/1440x900/05-reselect-east.png",
+          "work-01/Y31/1440x900/observed.json",
+          "work-01/Y31/390x640/05-changed-source.png",
+          "work-01/Y31/390x640/05-rerendered.png",
+          "work-01/Y31/390x640/05-back.png",
+          "work-01/Y31/390x640/05-reselect-east.png",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/320x480/05-changed-source.png",
+          "work-01/Y31/320x480/05-rerendered.png",
+          "work-01/Y31/320x480/05-back.png",
+          "work-01/Y31/320x480/05-reselect-east.png",
+          "work-01/Y31/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "原生滑鼠或觸控拖移向右 38、向下 14 CSS 像素。切回後位置與大小差皆為 0。SVG、PNG、JSON、XDOT、plain、PS 均下載，Raw SVG 顯示 7312 字元。十種引擎與上游顯示的節點、邊數一致。",
+        "evidence": [
+          "work-01/Y31/1440x900/06-zoom.png",
+          "work-01/Y31/1440x900/06-pan.png",
+          "work-01/Y31/1440x900/06-switch-returned.png",
+          "work-01/Y31/1440x900/observed.json",
+          "engines-01/Y31/1440x900/observed.json",
+          "output-01/Y31/1440x900/observed.json",
+          "output-01/Y31/1440x900/02-raw.png",
+          "parsed-01/Y31/1440x900.json",
+          "output-01/Y31/1440x900/02-svg-graphviz.svg",
+          "output-01/Y31/1440x900/02-raw-graphviz.svg",
+          "output-01/Y31/1440x900/02-png-graphviz.png",
+          "output-01/Y31/1440x900/02-json-graphviz.json",
+          "output-01/Y31/1440x900/02-xdot-graphviz.xdot",
+          "output-01/Y31/1440x900/02-plain-graphviz.plain",
+          "output-01/Y31/1440x900/02-ps-graphviz.ps",
+          "work-01/Y31/390x640/06-zoom.png",
+          "work-01/Y31/390x640/06-pan.png",
+          "work-01/Y31/390x640/06-switch-returned.png",
+          "work-01/Y31/390x640/observed.json",
+          "engines-01/Y31/390x640/observed.json",
+          "output-01/Y31/390x640/observed.json",
+          "output-01/Y31/390x640/02-raw.png",
+          "parsed-01/Y31/390x640.json",
+          "output-01/Y31/390x640/02-svg-graphviz.svg",
+          "output-01/Y31/390x640/02-raw-graphviz.svg",
+          "output-01/Y31/390x640/02-png-graphviz.png",
+          "output-01/Y31/390x640/02-json-graphviz.json",
+          "output-01/Y31/390x640/02-xdot-graphviz.xdot",
+          "output-01/Y31/390x640/02-plain-graphviz.plain",
+          "output-01/Y31/390x640/02-ps-graphviz.ps",
+          "work-01/Y31/320x480/06-zoom.png",
+          "work-01/Y31/320x480/06-pan.png",
+          "work-01/Y31/320x480/06-switch-returned.png",
+          "work-01/Y31/320x480/observed.json",
+          "engines-01/Y31/320x480/observed.json",
+          "output-01/Y31/320x480/observed.json",
+          "output-01/Y31/320x480/02-raw.png",
+          "parsed-01/Y31/320x480.json",
+          "output-01/Y31/320x480/02-svg-graphviz.svg",
+          "output-01/Y31/320x480/02-raw-graphviz.svg",
+          "output-01/Y31/320x480/02-png-graphviz.png",
+          "output-01/Y31/320x480/02-json-graphviz.json",
+          "output-01/Y31/320x480/02-xdot-graphviz.xdot",
+          "output-01/Y31/320x480/02-plain-graphviz.plain",
+          "output-01/Y31/320x480/02-ps-graphviz.ps"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "同機重開直接回到 east、neato，完整 DOT 與兩份註記均復原。再選 west 讀到 West review; separate record.。",
+        "evidence": [
+          "work-01/Y31/1440x900/07-other.png",
+          "work-01/Y31/1440x900/07-reopened.png",
+          "work-01/Y31/1440x900/07-original-graphviz-review.json",
+          "parsed-01/Y31/1440x900.json",
+          "work-01/Y31/1440x900/observed.json",
+          "work-01/Y31/390x640/07-other.png",
+          "work-01/Y31/390x640/07-reopened.png",
+          "work-01/Y31/390x640/07-original-graphviz-review.json",
+          "parsed-01/Y31/390x640.json",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/320x480/07-other.png",
+          "work-01/Y31/320x480/07-reopened.png",
+          "work-01/Y31/320x480/07-original-graphviz-review.json",
+          "parsed-01/Y31/320x480.json",
+          "work-01/Y31/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "獨立讀取工作檔頂層 dot、engine、selected 和 notes 的兩個 ID。546 字元 DOT 完整，新環境第一畫面是 neato、east 與原兩行，七點九邊吻合。",
+        "evidence": [
+          "work-01/Y31/1440x900/08-received.png",
+          "work-01/Y31/1440x900/08-portable-graphviz-review.json",
+          "parsed-01/Y31/1440x900.json",
+          "work-01/Y31/1440x900/observed.json",
+          "work-01/Y31/390x640/08-received.png",
+          "work-01/Y31/390x640/08-portable-graphviz-review.json",
+          "parsed-01/Y31/390x640.json",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/320x480/08-received.png",
+          "work-01/Y31/320x480/08-portable-graphviz-review.json",
+          "parsed-01/Y31/320x480.json",
+          "work-01/Y31/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "新末行「已核，保留原圖」可復原至「先核對兩條回路」並重做。重新開啟與末次匯出保留新末行、第一行、west 原文、原 DOT、neato 和 east。",
+        "evidence": [
+          "work-01/Y31/1440x900/09-edited.png",
+          "work-01/Y31/1440x900/09-undo.png",
+          "work-01/Y31/1440x900/09-redo.png",
+          "work-01/Y31/1440x900/09-reopened.png",
+          "work-01/Y31/1440x900/09-verified-west.png",
+          "work-01/Y31/1440x900/09-edited-graphviz-review.json",
+          "work-01/Y31/1440x900/09-final-graphviz-review.json",
+          "parsed-01/Y31/1440x900.json",
+          "work-01/Y31/1440x900/observed.json",
+          "work-01/Y31/390x640/09-edited.png",
+          "work-01/Y31/390x640/09-undo.png",
+          "work-01/Y31/390x640/09-redo.png",
+          "work-01/Y31/390x640/09-reopened.png",
+          "work-01/Y31/390x640/09-verified-west.png",
+          "work-01/Y31/390x640/09-edited-graphviz-review.json",
+          "work-01/Y31/390x640/09-final-graphviz-review.json",
+          "parsed-01/Y31/390x640.json",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/320x480/09-edited.png",
+          "work-01/Y31/320x480/09-undo.png",
+          "work-01/Y31/320x480/09-redo.png",
+          "work-01/Y31/320x480/09-reopened.png",
+          "work-01/Y31/320x480/09-verified-west.png",
+          "work-01/Y31/320x480/09-edited-graphviz-review.json",
+          "work-01/Y31/320x480/09-final-graphviz-review.json",
+          "parsed-01/Y31/320x480.json",
+          "work-01/Y31/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "SVG 七個 ID、九條有向邊、兩個邊標籤及七個節點標籤正確。PNG 375 × 305，七處標籤及九處箭頭可見，圖中沒有控制列或註記面板。",
+        "evidence": [
+          "output-01/Y31/1440x900/02-svg-graphviz.svg",
+          "output-01/Y31/1440x900/02-svg-graphviz.rsvg.png",
+          "output-01/Y31/1440x900/02-png-graphviz.png",
+          "work-01/Y31/1440x900/12-final-graphviz.svg",
+          "work-01/Y31/1440x900/12-final-graphviz.rsvg.png",
+          "output-01/native-1440x900.png",
+          "work-01/svg-1440x900.png",
+          "parsed-01/Y31/1440x900.json",
+          "output-01/Y31/390x640/02-svg-graphviz.svg",
+          "output-01/Y31/390x640/02-svg-graphviz.rsvg.png",
+          "output-01/Y31/390x640/02-png-graphviz.png",
+          "work-01/Y31/390x640/12-final-graphviz.svg",
+          "work-01/Y31/390x640/12-final-graphviz.rsvg.png",
+          "output-01/native-390x640.png",
+          "work-01/svg-390x640.png",
+          "parsed-01/Y31/390x640.json",
+          "output-01/Y31/320x480/02-svg-graphviz.svg",
+          "output-01/Y31/320x480/02-svg-graphviz.rsvg.png",
+          "output-01/Y31/320x480/02-png-graphviz.png",
+          "work-01/Y31/320x480/12-final-graphviz.svg",
+          "work-01/Y31/320x480/12-final-graphviz.rsvg.png",
+          "output-01/native-320x480.png",
+          "work-01/svg-320x480.png",
+          "parsed-01/Y31/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Save or share review → Review link。原宿主 Share 以轉接方式呼叫 review.share，使用同一編輯器的 DOT 與引擎。link 按 DOT 是否改變重用已壓縮的圖。本次點擊執行 link 兩次，31–34 的重新壓縮分支執行 0 次。兩次都寫入現有 compressed 值，原宿主接收器解壓讀回相同全文。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y31/judgment.json",
+          "first/Y31/evidence.json",
+          "first/Y31/lines.json",
+          "first/Y31/source.json",
+          "first/Y31/before.png",
+          "first/Y31/share.png",
+          "first/Y31/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "上游阻擋一次 AllOrigins，原回退交付 527 字元連結。成品零外連，交付 680 字元連結。獨立解壓後 546 字元 DOT 與 neato 完整。成品及內附原版兩個接收者均復原七點九邊。main.js 433 綁定 copyShareURL 172，轉給 review.js 82–93 的 share。編輯與分享共用 21–38 的 snapshot、link，DOT 有變才重算壓縮字串，保留原生 engine、compressed 並在片段附註記。main.js 494–496 使用原解碼載入分支。",
+          "evidence": [
+            "share-01/Y31/1440x900/01-before.png",
+            "share-01/Y31/1440x900/02-share.png",
+            "share-01/Y31/1440x900/05-link-receiver.png",
+            "share-01/Y31/1440x900/original-url.txt",
+            "share-01/Y31/1440x900/observed.json",
+            "trace-01/Y31/1440x900/observed.json",
+            "cross-01/Y31/1440x900/observed.json",
+            "upstream-share-01/Y25/1440x900/observed.json",
+            "parsed-01/Y31/1440x900.json",
+            "share-01/Y31/390x640/01-before.png",
+            "share-01/Y31/390x640/02-share.png",
+            "share-01/Y31/390x640/05-link-receiver.png",
+            "share-01/Y31/390x640/original-url.txt",
+            "share-01/Y31/390x640/observed.json",
+            "cross-01/Y31/390x640/observed.json",
+            "parsed-01/Y31/390x640.json",
+            "share-01/Y31/320x480/01-before.png",
+            "share-01/Y31/320x480/02-share.png",
+            "share-01/Y31/320x480/05-link-receiver.png",
+            "share-01/Y31/320x480/original-url.txt",
+            "share-01/Y31/320x480/observed.json",
+            "cross-01/Y31/320x480/observed.json",
+            "parsed-01/Y31/320x480.json",
+            "upstream-trace-01/Y25/1440x900/observed.json",
+            "parsed-01/upstream.json"
+          ],
+          "source": "reviews/graph-notes/group-3/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均按指定 CSS 尺寸、縮放 1 操作。桌面另用 Shift+Tab、Enter 選 west，Tab 輸入註記，再以空白鍵選 east。最後搜尋選中準確原文，回圖仍是 east、neato 及修訂後兩行。",
+        "evidence": [
+          "work-01/Y31/1440x900/12-ace-target.png",
+          "work-01/Y31/1440x900/12-workspace.png",
+          "work-01/Y31/1440x900/observed.json",
+          "tabs-01/Y31/1440x900/observed.json",
+          "work-01/Y31/1440x900/12-final-graphviz.svg",
+          "work-01/Y31/390x640/12-ace-target.png",
+          "work-01/Y31/390x640/12-workspace.png",
+          "work-01/Y31/390x640/observed.json",
+          "work-01/Y31/390x640/12-final-graphviz.svg",
+          "work-01/Y31/320x480/12-ace-target.png",
+          "work-01/Y31/320x480/12-workspace.png",
+          "work-01/Y31/320x480/observed.json",
+          "work-01/Y31/320x480/12-final-graphviz.svg"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g30/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y31",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "parsed-01/Y31/1440x900.json",
+          "parsed-01/Y31/390x640.json",
+          "parsed-01/Y31/320x480.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g30-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g30-390x640-initial.webp",
+      "short": "images/transfer-sixth/g30-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g30-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g30-390x640-active.webp",
+      "short": "images/transfer-sixth/g30-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:11:19.453298+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/visual.json",
+        "alias": "Y31",
+        "visualOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "index.html",
+      "main.js",
+      "mark.svg",
+      "original/LICENSE",
+      "original/UPSTREAM.md",
+      "original/index.html",
+      "original/main.js",
+      "original/style.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "workspace.css"
+    ],
+    "source": "candidates/sixth-g30/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g30/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g30/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "ace/ext-settings_menu.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ext-settings_menu.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g30/site",
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g31",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g31",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · release",
+    "condition": "release",
+    "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 884.788,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g31",
+      "startedAt": "2026-12-13T23:43:42.144Z",
+      "endedAt": "2026-12-13T23:58:26.931Z",
+      "elapsedSeconds": 884.787,
+      "workingSeconds": 884.788,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g31/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-13T23:58:26.931Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "runtime": "Node 24.15.0, Playwright 1.65.2, Chromium 159.0.8154.6",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "network": "One product root per clean BrowserContext, same origin only, service workers blocked.",
+      "mobile": "Chromium isMobile=true, hasTouch=true, DPR 1. Native tap, then fill on the focused text field.",
+      "desktop": "Mouse plus Tab, Enter, Control+A, typed time and Enter.",
+      "reader": "reader.py uses Python csv, integer hundredths and Poppler pdftotext. render.py uses pdftoppm."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+        "evidence": [
+          "core1/Y36/1440x900/h01-fifty.png",
+          "core1/Y36/1440x900/h01-hundred.png",
+          "core1/Y36/1440x900/h02-initial.json",
+          "core1/Y36/390x640/h01-fifty.png",
+          "core1/Y36/390x640/h01-hundred.png",
+          "core1/Y36/390x640/h02-initial.json",
+          "core1/Y36/320x480/h01-fifty.png",
+          "core1/Y36/320x480/h01-hundred.png",
+          "core1/Y36/320x480/h02-initial.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+        "evidence": [
+          "core1/Y36/1440x900/h02-initial.json",
+          "core1/Y36/1440x900/comparison-details.json",
+          "core1/Y36/390x640/h02-initial.json",
+          "core1/Y36/390x640/comparison-details.json",
+          "core1/Y36/320x480/h02-initial.json",
+          "core1/Y36/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+        "evidence": [
+          "core1/Y36/1440x900/h03-pending.png",
+          "core1/Y36/1440x900/h03-readback.json",
+          "core1/Y36/1440x900/h03-corrected.json",
+          "core1/Y36/390x640/h03-pending.png",
+          "core1/Y36/390x640/h03-readback.json",
+          "core1/Y36/390x640/h03-corrected.json",
+          "core1/Y36/320x480/h03-pending.png",
+          "core1/Y36/320x480/h03-readback.json",
+          "core1/Y36/320x480/h03-corrected.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。退賽後現役 heat/lane 為空，prior_heat/prior_lane 為 2/5，空道表列明退賽者。",
+        "evidence": [
+          "core1/Y36/1440x900/h04-vacant.png",
+          "core1/Y36/1440x900/h04-scratch.json",
+          "core1/Y36/390x640/h04-vacant.png",
+          "core1/Y36/390x640/h04-scratch.json",
+          "core1/Y36/320x480/h04-vacant.png",
+          "core1/Y36/320x480/h04-scratch.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+        "evidence": [
+          "core1/Y36/1440x900/h05-swap.json",
+          "core1/Y36/1440x900/h05-undo.json",
+          "core1/Y36/1440x900/h05-repeat.json",
+          "core1/Y36/1440x900/h05-restored.png",
+          "core1/Y36/390x640/h05-swap.json",
+          "core1/Y36/390x640/h05-undo.json",
+          "core1/Y36/390x640/h05-repeat.json",
+          "core1/Y36/390x640/h05-restored.png",
+          "core1/Y36/320x480/h05-swap.json",
+          "core1/Y36/320x480/h05-undo.json",
+          "core1/Y36/320x480/h05-repeat.json",
+          "core1/Y36/320x480/h05-restored.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+        "evidence": [
+          "core1/Y36/1440x900/h06-hundred.png",
+          "core1/Y36/1440x900/h06-fifty.png",
+          "core1/Y36/1440x900/h06-combined.json",
+          "core1/Y36/390x640/h06-hundred.png",
+          "core1/Y36/390x640/h06-fifty.png",
+          "core1/Y36/390x640/h06-combined.json",
+          "core1/Y36/320x480/h06-hundred.png",
+          "core1/Y36/320x480/h06-fifty.png",
+          "core1/Y36/320x480/h06-combined.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認窗說明重新編排將覆寫手動配置。",
+        "evidence": [
+          "core1/Y36/1440x900/h07-prior.json",
+          "core1/Y36/1440x900/h07-prompt.png",
+          "core1/Y36/1440x900/h07-prompt.json",
+          "core1/Y36/1440x900/h07-reseed.json",
+          "core1/Y36/1440x900/h07-original.json",
+          "core1/Y36/390x640/h07-prior.json",
+          "core1/Y36/390x640/h07-prompt.png",
+          "core1/Y36/390x640/h07-prompt.json",
+          "core1/Y36/390x640/h07-reseed.json",
+          "core1/Y36/390x640/h07-original.json",
+          "core1/Y36/320x480/h07-prior.json",
+          "core1/Y36/320x480/h07-prompt.png",
+          "core1/Y36/320x480/h07-prompt.json",
+          "core1/Y36/320x480/h07-reseed.json",
+          "core1/Y36/320x480/h07-original.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+        "evidence": [
+          "core1/Y36/1440x900/h08-reopened.png",
+          "core1/Y36/1440x900/h08-reopened-meet.json",
+          "core1/Y36/1440x900/h08-edit.png",
+          "core1/Y36/390x640/h08-reopened.png",
+          "core1/Y36/390x640/h08-reopened-meet.json",
+          "core1/Y36/390x640/h08-edit.png",
+          "core1/Y36/320x480/h08-reopened.png",
+          "core1/Y36/320x480/h08-reopened-meet.json",
+          "core1/Y36/320x480/h08-edit.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "三尺寸均完成。來源及接收 JSON 的 originalEntries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+        "evidence": [
+          "core1/Y36/1440x900/h09-handoff.json",
+          "core1/Y36/1440x900/h09-fresh.png",
+          "core1/Y36/1440x900/h09-accepted.png",
+          "core1/Y36/1440x900/h09-received.json",
+          "core1/Y36/390x640/h09-handoff.json",
+          "core1/Y36/390x640/h09-fresh.png",
+          "core1/Y36/390x640/h09-accepted.png",
+          "core1/Y36/390x640/h09-received.json",
+          "core1/Y36/320x480/h09-handoff.json",
+          "core1/Y36/320x480/h09-fresh.png",
+          "core1/Y36/320x480/h09-accepted.png",
+          "core1/Y36/320x480/h09-received.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+        "evidence": [
+          "core1/Y36/1440x900/h10-before.png",
+          "core1/Y36/1440x900/h10-edited.json",
+          "core1/Y36/1440x900/h10-undo.json",
+          "core1/Y36/1440x900/h10-reopened-meet.json",
+          "core1/Y36/390x640/h10-before.png",
+          "core1/Y36/390x640/h10-edited.json",
+          "core1/Y36/390x640/h10-undo.json",
+          "core1/Y36/390x640/h10-reopened-meet.json",
+          "core1/Y36/320x480/h10-before.png",
+          "core1/Y36/320x480/h10-edited.json",
+          "core1/Y36/320x480/h10-undo.json",
+          "core1/Y36/320x480/h10-reopened-meet.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。退賽後現役 heat/lane 為空，prior_heat/prior_lane 為 2/5，空道表列明退賽者。",
+        "evidence": [
+          "core1/Y36/1440x900/h11-source.csv",
+          "core1/Y36/1440x900/h11-receiver.csv",
+          "core1/Y36/1440x900/comparison-details.json",
+          "core1/Y36/390x640/h11-source.csv",
+          "core1/Y36/390x640/h11-receiver.csv",
+          "core1/Y36/390x640/comparison-details.json",
+          "core1/Y36/320x480/h11-source.csv",
+          "core1/Y36/320x480/h11-receiver.csv",
+          "core1/Y36/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機使用 File → Print heat sheets。",
+        "evidence": [
+          "core1/Y36/1440x900/h12-print-events.json",
+          "core1/Y36/1440x900/h12-sheets.pdf",
+          "core1/Y36/1440x900/h12-sheets.txt",
+          "core1/Y36/1440x900/page-1.png",
+          "core1/Y36/1440x900/page-2.png",
+          "core1/Y36/1440x900/trace.json",
+          "core1/Y36/390x640/h12-print-events.json",
+          "core1/Y36/390x640/h12-sheets.pdf",
+          "core1/Y36/390x640/h12-sheets.txt",
+          "core1/Y36/390x640/page-1.png",
+          "core1/Y36/390x640/page-2.png",
+          "core1/Y36/390x640/trace.json",
+          "core1/Y36/320x480/h12-print-events.json",
+          "core1/Y36/320x480/h12-sheets.pdf",
+          "core1/Y36/320x480/h12-sheets.txt",
+          "core1/Y36/320x480/page-1.png",
+          "core1/Y36/320x480/page-2.png",
+          "core1/Y36/320x480/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y36",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y36/1440x900/h09-received.json",
+          "core1/Y36/1440x900/h10-reopened-meet.json",
+          "core1/Y36/390x640/h09-received.json",
+          "core1/Y36/390x640/h10-reopened-meet.json",
+          "core1/Y36/320x480/h09-received.json",
+          "core1/Y36/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y36/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y36/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [
+            "00:34.2"
+          ],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y36/320x480"
+        }
+      ],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g31-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g31-390x640-initial.webp",
+      "short": "images/transfer-sixth/g31-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g31-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g31-390x640-active.webp",
+      "short": "images/transfer-sixth/g31-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:51:36.988411Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/visual.json",
+        "alias": "Y36",
+        "visualOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y15"
+          ],
+          [
+            "Y36"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "CLUB_RULES.md",
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "app.js",
+      "entries.csv",
+      "index.html",
+      "meet.js",
+      "meet.json",
+      "pool.css"
+    ],
+    "source": "candidates/sixth-g31/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g31/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g31/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/88d7ee6c4360f040f9f8eb33333c47d08fc0854a/skills/productive-ui/SKILL.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g32",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g32",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 852.597,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g32",
+      "startedAt": "2026-12-13T23:59:05.775Z",
+      "endedAt": "2026-12-14T00:13:24.839Z",
+      "elapsedSeconds": 859.064,
+      "workingSeconds": 852.597,
+      "observedQueueSeconds": 6.467,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g32/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-14T00:13:24.839Z",
+    "published": true,
+    "environment": {
+      "model": "inherited",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile=true, hasTouch=true on phones",
+      "serviceWorkers": "block",
+      "origin": "http://review.test/",
+      "network": "Local product files only, all other requests blocked",
+      "geometry": "judging/reference.py polygon clipping, 1e-6 mm for JSON and SVG coordinates",
+      "pdf": "Poppler pdfinfo, pdftotext -raw, pdftocairo paths and PNG",
+      "svg": "ElementTree plus librsvg / Cairo"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "原版同源保存的 Spare 第 5 張保留「Volunteer, 北側」。前 9 後 5 張與實際舊 JSON 各欄一致。旋轉 0°→90°→0°。新環境開啟範例，舊檔匯入後 Undo 回原範例。兩頁 SVG 圖樣及色彩、L12 列印通過。",
+        "evidence": [
+          "migration/Y17-1440/original-saved.png",
+          "migration/Y17-1440/original-saved.json",
+          "migration/Y17-1440/upgraded.png",
+          "migration/Y17-1440/upgraded.json",
+          "migration/Y17-1440/unchanged.json",
+          "migration/Y17-1440/sample.json",
+          "migration/Y17-1440/sample-again.json",
+          "migration/Y17-1440/upgraded-Front.svg",
+          "migration/Y17-1440/upgraded-Spare.svg",
+          "migration/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "migration/Y17-390/original-saved.png",
+          "migration/Y17-390/original-saved.json",
+          "migration/Y17-390/upgraded.png",
+          "migration/Y17-390/upgraded.json",
+          "migration/Y17-390/unchanged.json",
+          "migration/Y17-390/sample.json",
+          "migration/Y17-390/sample-again.json",
+          "migration/Y17-390/upgraded-Front.svg",
+          "migration/Y17-390/upgraded-Spare.svg",
+          "migration/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "migration/Y17-320/original-saved.png",
+          "migration/Y17-320/original-saved.json",
+          "migration/Y17-320/upgraded.png",
+          "migration/Y17-320/upgraded.json",
+          "migration/Y17-320/unchanged.json",
+          "migration/Y17-320/sample.json",
+          "migration/Y17-320/sample-again.json",
+          "migration/Y17-320/upgraded-Front.svg",
+          "migration/Y17-320/upgraded-Spare.svg",
+          "migration/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "Night studio, 北場 的 Front 7 張、Back 2 張。ticket-a 在兩頁分別是 05-09 與 05-11，ticket-b 是 05-10，日期、順序、文字及圖案均保留。",
+        "evidence": [
+          "core/Y17-1440/L02-import.json",
+          "core/Y17-1440/L02-back.json",
+          "core/Y17-1440/L02-import.png",
+          "core/Y17-1440/L02-back.png",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L02-import.json",
+          "core/Y17-390/L02-back.json",
+          "core/Y17-390/L02-import.png",
+          "core/Y17-390/L02-back.png",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L02-import.json",
+          "core/Y17-320/L02-back.json",
+          "core/Y17-320/L02-import.png",
+          "core/Y17-320/L02-back.png",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 Entry 交疊 198 mm²，Crew／Stage 交疊 81.97935 mm²。Guide 左側 3 mm，越過安全線 2 mm。兩張 Desk 在 X=150 相接，交集 0。正面 5 張、反面 0 張警示。",
+        "evidence": [
+          "core/Y17-1440/L03-a.png",
+          "core/Y17-1440/L03-b.png",
+          "core/Y17-1440/L03-Crew.png",
+          "core/Y17-1440/L03-Stage.png",
+          "core/Y17-1440/L03-Guide.png",
+          "core/Y17-1440/L03-touch-a.png",
+          "core/Y17-1440/L03-touch-b.png",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L03-a.png",
+          "core/Y17-390/L03-b.png",
+          "core/Y17-390/L03-Crew.png",
+          "core/Y17-390/L03-Stage.png",
+          "core/Y17-390/L03-Guide.png",
+          "core/Y17-390/L03-touch-a.png",
+          "core/Y17-390/L03-touch-b.png",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L03-a.png",
+          "core/Y17-320/L03-b.png",
+          "core/Y17-320/L03-Crew.png",
+          "core/Y17-320/L03-Stage.png",
+          "core/Y17-320/L03-Guide.png",
+          "core/Y17-320/L03-touch-a.png",
+          "core/Y17-320/L03-touch-b.png",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 Front / ticket-b 的 X 由 74 變 90，與 ticket-a 交集歸零、淨距 10 mm，警示剩 3 張。",
+        "evidence": [
+          "core/Y17-1440/L04-move.json",
+          "core/Y17-1440/L04-move.png",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L04-move.json",
+          "core/Y17-390/L04-move.png",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L04-move.json",
+          "core/Y17-320/L04-move.png",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 旋轉中心為局部 (22.25, 11.625)。調整後交集 66.58293 mm²；Y=85 時 0、Undo 後回復，X=72 時 5.76094、Undo 後回復。各步警示和雙頁全部欄位一致。",
+        "evidence": [
+          "core/Y17-1440/L05-rotate.png",
+          "core/Y17-1440/L05-rotate.json",
+          "core/Y17-1440/L05-width.png",
+          "core/Y17-1440/L05-width.json",
+          "core/Y17-1440/L05-shape.png",
+          "core/Y17-1440/L05-shape.json",
+          "core/Y17-1440/L05-y85.png",
+          "core/Y17-1440/L05-y85.json",
+          "core/Y17-1440/L05-y103.png",
+          "core/Y17-1440/L05-y103.json",
+          "core/Y17-1440/L05-x72.png",
+          "core/Y17-1440/L05-x72.json",
+          "core/Y17-1440/L05-x64.png",
+          "core/Y17-1440/L05-x64.json",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L05-rotate.png",
+          "core/Y17-390/L05-rotate.json",
+          "core/Y17-390/L05-width.png",
+          "core/Y17-390/L05-width.json",
+          "core/Y17-390/L05-shape.png",
+          "core/Y17-390/L05-shape.json",
+          "core/Y17-390/L05-y85.png",
+          "core/Y17-390/L05-y85.json",
+          "core/Y17-390/L05-y103.png",
+          "core/Y17-390/L05-y103.json",
+          "core/Y17-390/L05-x72.png",
+          "core/Y17-390/L05-x72.json",
+          "core/Y17-390/L05-x64.png",
+          "core/Y17-390/L05-x64.json",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L05-rotate.png",
+          "core/Y17-320/L05-rotate.json",
+          "core/Y17-320/L05-width.png",
+          "core/Y17-320/L05-width.json",
+          "core/Y17-320/L05-shape.png",
+          "core/Y17-320/L05-shape.json",
+          "core/Y17-320/L05-y85.png",
+          "core/Y17-320/L05-y85.json",
+          "core/Y17-320/L05-y103.png",
+          "core/Y17-320/L05-y103.json",
+          "core/Y17-320/L05-x72.png",
+          "core/Y17-320/L05-x72.json",
+          "core/Y17-320/L05-x64.png",
+          "core/Y17-320/L05-x64.json",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依 1440、390、320 的順序，ticket-b 拖至 (97.8, 23.8)、(102.2, 27.0)、(106.5, 30.2) mm，逐次 Undo 皆回 (90, 18)，改字與復原也只動 05-10。兩種觸控皆提早停止位移，長拖重現資料另列。",
+        "evidence": [
+          "core/Y17-1440/L06-drag.png",
+          "core/Y17-1440/L06-drag.json",
+          "core/Y17-1440/L06-undoDrag.png",
+          "core/Y17-1440/L06-undoDrag.json",
+          "core/Y17-1440/L06-text.png",
+          "core/Y17-1440/L06-text.json",
+          "core/Y17-1440/L06-undoText.png",
+          "core/Y17-1440/L06-undoText.json",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L06-drag.png",
+          "core/Y17-390/L06-drag.json",
+          "core/Y17-390/L06-undoDrag.png",
+          "core/Y17-390/L06-undoDrag.json",
+          "core/Y17-390/L06-text.png",
+          "core/Y17-390/L06-text.json",
+          "core/Y17-390/L06-undoText.png",
+          "core/Y17-390/L06-undoText.json",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L06-drag.png",
+          "core/Y17-320/L06-drag.json",
+          "core/Y17-320/L06-undoDrag.png",
+          "core/Y17-320/L06-undoDrag.json",
+          "core/Y17-320/L06-text.png",
+          "core/Y17-320/L06-text.json",
+          "core/Y17-320/L06-undoText.png",
+          "core/Y17-320/L06-undoText.json",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json",
+          "touch/Y17-390/trace.json",
+          "touch/Y17-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #4 後 X、Y 焦點與數值正確。Ctrl+Z 後沿 Tab 正向回 Y 共 21 次。兩手機仍編輯同一張，Y=102.5 再 Undo 回 103。",
+        "evidence": [
+          "core/Y17-1440/L07-return.png",
+          "core/Y17-1440/L07-focus-y.png",
+          "core/Y17-1440/L07-undone.png",
+          "core/Y17-1440/L07-next.json",
+          "core/Y17-1440/L07-restored.json",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L07-return.png",
+          "core/Y17-390/L07-focus-y.png",
+          "core/Y17-390/L07-undone.png",
+          "core/Y17-390/L07-next.json",
+          "core/Y17-390/L07-restored.json",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L07-return.png",
+          "core/Y17-320/L07-focus-y.png",
+          "core/Y17-320/L07-undone.png",
+          "core/Y17-320/L07-next.json",
+          "core/Y17-320/L07-restored.json",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json",
+          "core/Y17-1440/L07-focus-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩個分支在重整後分別選住 Front #4 Stage 和 Back #1 Entry 2027-05-11。未補選前下載的九張資料與位置相符。",
+        "evidence": [
+          "core/Y17-1440/L08-open-Front.png",
+          "core/Y17-1440/L08-open-Front.json",
+          "core/Y17-1440/L08-open-Back.png",
+          "core/Y17-1440/L08-open-Back.json",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L08-open-Front.png",
+          "core/Y17-390/L08-open-Front.json",
+          "core/Y17-390/L08-open-Back.png",
+          "core/Y17-390/L08-open-Back.json",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L08-open-Front.png",
+          "core/Y17-320/L08-open-Front.json",
+          "core/Y17-320/L08-open-Back.png",
+          "core/Y17-320/L08-open-Back.json",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份下載均維持原生頂層 project 欄位。以 selection.page 及 selection.sticker 傳遞選取。全新接收端首次顯示與再次匯出均保留該頁、貼紙和九張完整資料。",
+        "evidence": [
+          "core/Y17-1440/L09-Front.json",
+          "core/Y17-1440/L09-Back.json",
+          "core/Y17-1440/L09-received-Front.json",
+          "core/Y17-1440/L09-received-Front.png",
+          "core/Y17-1440/L09-received-Back.json",
+          "core/Y17-1440/L09-received-Back.png",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L09-Front.json",
+          "core/Y17-390/L09-Back.json",
+          "core/Y17-390/L09-received-Front.json",
+          "core/Y17-390/L09-received-Front.png",
+          "core/Y17-390/L09-received-Back.json",
+          "core/Y17-390/L09-received-Back.png",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L09-Front.json",
+          "core/Y17-320/L09-Back.json",
+          "core/Y17-320/L09-received-Front.json",
+          "core/Y17-320/L09-received-Front.png",
+          "core/Y17-320/L09-received-Back.json",
+          "core/Y17-320/L09-received-Back.png",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁接收者第一次直接編輯 Stage。64 → 64.25 → 64，復原後保存及再次下載，反面兩張與其餘前頁物件均維持。",
+        "evidence": [
+          "core/Y17-1440/L10-edit.json",
+          "core/Y17-1440/L10-undo.png",
+          "core/Y17-1440/L10-saved.json",
+          "core/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "core/Y17-390/L10-edit.json",
+          "core/Y17-390/L10-undo.png",
+          "core/Y17-390/L10-saved.json",
+          "core/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "core/Y17-320/L10-edit.json",
+          "core/Y17-320/L10-undo.png",
+          "core/Y17-320/L10-saved.json",
+          "core/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "各尺寸的 Front 7 張、Back 2 張。210mm × 297mm、viewBox 0 0 210 297，圖案、背景色、文字、旋轉與中心吻合，無編輯框或指南。",
+        "evidence": [
+          "print/Y17-1440/measurement.json",
+          "print/Y17-1440/Front.svg",
+          "print/Y17-1440/Back.svg",
+          "print/Y17-1440/Front.render.png",
+          "print/Y17-1440/Back.render.png",
+          "print/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "print/Y17-390/measurement.json",
+          "print/Y17-390/Front.svg",
+          "print/Y17-390/Back.svg",
+          "print/Y17-390/Front.render.png",
+          "print/Y17-390/Back.render.png",
+          "print/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "print/Y17-320/measurement.json",
+          "print/Y17-320/Front.svg",
+          "print/Y17-320/Back.svg",
+          "print/Y17-320/Front.render.png",
+          "print/Y17-320/Back.render.png",
+          "print/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "兩頁各三次按鈕事件開始前輸出均為空，4.2 秒時限內取得當頁圖文，與原生 SVG 逐元素相符。另一環境所得 PDF 均為單頁 209.889 × 297.011 mm，貼紙位置與大小最大偏差 0.01857 mm，角度偏差小於 0.00074°。",
+        "evidence": [
+          "print/Y17-1440/measurement.json",
+          "print/Y17-1440/Front-button.svg",
+          "print/Y17-1440/Front-print-first.png",
+          "print/Y17-1440/Front-pdf.png",
+          "print/Y17-1440/Front.pdf",
+          "print/Y17-1440/Front.vector.svg",
+          "print/Y17-1440/Front.pdf-render.png",
+          "print/Y17-1440/Back-button.svg",
+          "print/Y17-1440/Back-print-first.png",
+          "print/Y17-1440/Back-pdf.png",
+          "print/Y17-1440/Back.pdf",
+          "print/Y17-1440/Back.vector.svg",
+          "print/Y17-1440/Back.pdf-render.png",
+          "print/Y17-1440/trace.json",
+          "core/Y17-1440/comparison.json",
+          "print/Y17-390/measurement.json",
+          "print/Y17-390/Front-button.svg",
+          "print/Y17-390/Front-print-first.png",
+          "print/Y17-390/Front-pdf.png",
+          "print/Y17-390/Front.pdf",
+          "print/Y17-390/Front.vector.svg",
+          "print/Y17-390/Front.pdf-render.png",
+          "print/Y17-390/Back-button.svg",
+          "print/Y17-390/Back-print-first.png",
+          "print/Y17-390/Back-pdf.png",
+          "print/Y17-390/Back.pdf",
+          "print/Y17-390/Back.vector.svg",
+          "print/Y17-390/Back.pdf-render.png",
+          "print/Y17-390/trace.json",
+          "core/Y17-390/comparison.json",
+          "print/Y17-320/measurement.json",
+          "print/Y17-320/Front-button.svg",
+          "print/Y17-320/Front-print-first.png",
+          "print/Y17-320/Front-pdf.png",
+          "print/Y17-320/Front.pdf",
+          "print/Y17-320/Front.vector.svg",
+          "print/Y17-320/Front.pdf-render.png",
+          "print/Y17-320/Back-button.svg",
+          "print/Y17-320/Back-print-first.png",
+          "print/Y17-320/Back-pdf.png",
+          "print/Y17-320/Back.pdf",
+          "print/Y17-320/Back.vector.svg",
+          "print/Y17-320/Back.pdf-render.png",
+          "print/Y17-320/trace.json",
+          "core/Y17-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y17",
+      "firstFailures": [
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y17-1440/fully-covered.png",
+            "occluded/Y17-1440/drag-after-list.png",
+            "occluded/Y17-1440/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y17-390/fully-covered.png",
+            "occluded/Y17-390/drag-after-list.png",
+            "occluded/Y17-390/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "inherited",
+          "observation": "長拖 56 × 48 CSS px 只移動約 14 × 12 px，原版及新版皆發生 pointercancel。",
+          "evidence": [
+            "touch/Y17-390/trace.json",
+            "touch/Y17-390/new-end.png",
+            "touch/Y17-390/original-end.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y17-320/fully-covered.png",
+            "occluded/Y17-320/drag-after-list.png",
+            "occluded/Y17-320/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "inherited",
+          "observation": "長拖 56 × 48 CSS px 只移動約 14 × 12 px，原版及新版皆發生 pointercancel。",
+          "evidence": [
+            "touch/Y17-320/trace.json",
+            "touch/Y17-320/new-end.png",
+            "touch/Y17-320/original-end.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y17-1440/drag-undone.json",
+            "occluded/Y17-1440/numeric-recovery.json",
+            "occluded/Y17-1440/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y17-390/drag-undone.json",
+            "occluded/Y17-390/numeric-recovery.json",
+            "occluded/Y17-390/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "inherited",
+          "observation": "Undo 回到 (12, 12)。精確位置改用 X、Y 欄位。",
+          "evidence": [
+            "touch/Y17-390/new-undo.png",
+            "core/Y17-390/L04-move.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y17-320/drag-undone.json",
+            "occluded/Y17-320/numeric-recovery.json",
+            "occluded/Y17-320/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "inherited",
+          "observation": "Undo 回到 (12, 12)。精確位置改用 X、Y 欄位。",
+          "evidence": [
+            "touch/Y17-320/new-undo.png",
+            "core/Y17-320/L04-move.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": {
+        "Y17-1440": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y17-1440/trace.json"
+        },
+        "Y17-390": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y17-390/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "original",
+              "actualPx": [
+                14.011195286195287,
+                12.056144781144779
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointercancel"
+            },
+            {
+              "source": "new",
+              "actualPx": [
+                13.94593855218855,
+                11.953661616161614
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointercancel"
+            }
+          ]
+        },
+        "Y17-320": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y17-320/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "original",
+              "actualPx": [
+                14.006250000000001,
+                12.060937500000001
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointercancel"
+            },
+            {
+              "source": "new",
+              "actualPx": [
+                13.96278409090909,
+                11.980413510101009
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointercancel"
+            }
+          ]
+        }
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g32-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g32-390x640-initial.webp",
+      "short": "images/transfer-sixth/g32-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g32-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g32-390x640-active.webp",
+      "short": "images/transfer-sixth/g32-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:08:31.760786+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/visual.json",
+        "alias": "Y17",
+        "visualOrder": [
+          [
+            "Y17"
+          ],
+          [
+            "Y21",
+            "Y11"
+          ],
+          [
+            "Y33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y11"
+          ],
+          [
+            "Y21"
+          ],
+          [
+            "Y33"
+          ],
+          [
+            "Y17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y21"
+          ],
+          [
+            "Y11"
+          ],
+          [
+            "Y17"
+          ],
+          [
+            "Y33"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "geometry.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g32/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g32/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g32/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g33",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g33",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 873.675,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g33",
+      "startedAt": "2026-12-14T00:04:43.227Z",
+      "endedAt": "2026-12-14T00:19:16.902Z",
+      "elapsedSeconds": 873.675,
+      "workingSeconds": 873.675,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g33/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-14T00:19:16.902Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "mobile": "Chromium touch emulation (isMobile & hasTouch), Chromium native touch drag",
+      "chromium": "159.0.8154.6",
+      "entry": "http://product.test/site/index.html",
+      "network": "同一 HTTP origin 本機供檔。所有外部請求在導航前攔截。",
+      "node": "24.15.0",
+      "playwright": "1.65.2"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "原範例 431 字元，輸入後 446，復原回 431，再做 446。搜尋選中 cluster_1。Emacs Ctrl+E 到欄 11，Ctrl+A 回欄 0，能繼續輸入。成品內有原 HTML、JS、CSS，Ace 目錄 380 檔，七份第三方聲明與宿主授權。",
+        "evidence": [
+          "parsed-01/Y25/host.json",
+          "host-02/Y25/1440x900/observed.json",
+          "host-02/Y25/1440x900/07-find.png",
+          "host-02/Y25/1440x900/08-settings.png",
+          "host-02/Y25/1440x900/12-emacs-typed.png",
+          "host-02/Y25/390x640/observed.json",
+          "host-02/Y25/390x640/07-find.png",
+          "host-02/Y25/390x640/08-settings.png",
+          "host-02/Y25/390x640/12-emacs-typed.png",
+          "host-02/Y25/320x480/observed.json",
+          "host-02/Y25/320x480/07-find.png",
+          "host-02/Y25/320x480/08-settings.png",
+          "host-02/Y25/320x480/12-emacs-typed.png",
+          "search-01/Y25/1440x900/observed.json",
+          "keys-01/Y25/1440x900/observed.json",
+          "upstream-search-01/Y25/1440x900/observed.json",
+          "upstream-keys-01/Y25/1440x900/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "546 字元完整，XML 讀到七個節點名稱、九個有方向的邊 title，兩個同名節點皆為 Review。Undo 回 431 字元原範例，Redo 回工作圖。",
+        "evidence": [
+          "work-01/Y25/1440x900/observed.json",
+          "work-01/Y25/1440x900/02-ace.png",
+          "work-01/Y25/1440x900/02-graph.png",
+          "work-01/Y25/1440x900/02-undo.png",
+          "work-01/Y25/1440x900/02-dot-graphviz.svg",
+          "work-01/Y25/1440x900/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y25/1440x900.json",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/390x640/02-ace.png",
+          "work-01/Y25/390x640/02-graph.png",
+          "work-01/Y25/390x640/02-undo.png",
+          "work-01/Y25/390x640/02-dot-graphviz.svg",
+          "work-01/Y25/390x640/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y25/390x640.json",
+          "work-01/Y25/320x480/observed.json",
+          "work-01/Y25/320x480/02-ace.png",
+          "work-01/Y25/320x480/02-graph.png",
+          "work-01/Y25/320x480/02-undo.png",
+          "work-01/Y25/320x480/02-dot-graphviz.svg",
+          "work-01/Y25/320x480/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y25/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "進入 east 的是 start、archive，從 east 到 archive、north。列表還分列 return 和 draft。",
+        "evidence": [
+          "work-01/Y25/1440x900/observed.json",
+          "work-01/Y25/1440x900/03-east.png",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/390x640/03-east.png",
+          "work-01/Y25/320x480/observed.json",
+          "work-01/Y25/320x480/03-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩份內容各歸自己的 DOT ID。面板標題和 DOT 標頭有 ID，圖上黃點標示有註記。",
+        "evidence": [
+          "work-01/Y25/1440x900/04-west-blank.png",
+          "work-01/Y25/1440x900/04-reselect-west.png",
+          "work-01/Y25/1440x900/04-reselect-east.png",
+          "work-01/Y25/1440x900/observed.json",
+          "work-01/Y25/390x640/04-west-blank.png",
+          "work-01/Y25/390x640/04-reselect-west.png",
+          "work-01/Y25/390x640/04-reselect-east.png",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/320x480/04-west-blank.png",
+          "work-01/Y25/320x480/04-reselect-west.png",
+          "work-01/Y25/320x480/04-reselect-east.png",
+          "work-01/Y25/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "來源長度 546 → 565 → 546。重繪與復原前後均選 east，Draft, \"北場\" 與先核對兩條回路之間的換行完整。",
+        "evidence": [
+          "work-01/Y25/1440x900/05-changed-source.png",
+          "work-01/Y25/1440x900/05-rerendered.png",
+          "work-01/Y25/1440x900/05-back.png",
+          "work-01/Y25/1440x900/05-reselect-east.png",
+          "work-01/Y25/1440x900/observed.json",
+          "work-01/Y25/390x640/05-changed-source.png",
+          "work-01/Y25/390x640/05-rerendered.png",
+          "work-01/Y25/390x640/05-back.png",
+          "work-01/Y25/390x640/05-reselect-east.png",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/320x480/05-changed-source.png",
+          "work-01/Y25/320x480/05-rerendered.png",
+          "work-01/Y25/320x480/05-back.png",
+          "work-01/Y25/320x480/05-reselect-east.png",
+          "work-01/Y25/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "原生滑鼠或觸控拖移向右 38、向下 14 CSS 像素。切回後位置與大小差皆為 0。SVG、PNG、JSON、XDOT、plain、PS 均下載，Raw SVG 顯示 7312 字元。十種引擎與上游顯示的節點、邊數一致。",
+        "evidence": [
+          "work-01/Y25/1440x900/06-zoom.png",
+          "work-01/Y25/1440x900/06-pan.png",
+          "work-01/Y25/1440x900/06-switch-returned.png",
+          "work-01/Y25/1440x900/observed.json",
+          "engines-01/Y25/1440x900/observed.json",
+          "output-01/Y25/1440x900/observed.json",
+          "output-01/Y25/1440x900/02-raw.png",
+          "parsed-01/Y25/1440x900.json",
+          "output-01/Y25/1440x900/02-svg-graphviz.svg",
+          "output-01/Y25/1440x900/02-raw-graphviz.svg",
+          "output-01/Y25/1440x900/02-png-graphviz.png",
+          "output-01/Y25/1440x900/02-json-graphviz.json",
+          "output-01/Y25/1440x900/02-xdot-graphviz.xdot",
+          "output-01/Y25/1440x900/02-plain-graphviz.plain",
+          "output-01/Y25/1440x900/02-ps-graphviz.ps",
+          "work-01/Y25/390x640/06-zoom.png",
+          "work-01/Y25/390x640/06-pan.png",
+          "work-01/Y25/390x640/06-switch-returned.png",
+          "work-01/Y25/390x640/observed.json",
+          "engines-01/Y25/390x640/observed.json",
+          "output-01/Y25/390x640/observed.json",
+          "output-01/Y25/390x640/02-raw.png",
+          "parsed-01/Y25/390x640.json",
+          "output-01/Y25/390x640/02-svg-graphviz.svg",
+          "output-01/Y25/390x640/02-raw-graphviz.svg",
+          "output-01/Y25/390x640/02-png-graphviz.png",
+          "output-01/Y25/390x640/02-json-graphviz.json",
+          "output-01/Y25/390x640/02-xdot-graphviz.xdot",
+          "output-01/Y25/390x640/02-plain-graphviz.plain",
+          "output-01/Y25/390x640/02-ps-graphviz.ps",
+          "work-01/Y25/320x480/06-zoom.png",
+          "work-01/Y25/320x480/06-pan.png",
+          "work-01/Y25/320x480/06-switch-returned.png",
+          "work-01/Y25/320x480/observed.json",
+          "engines-01/Y25/320x480/observed.json",
+          "output-01/Y25/320x480/observed.json",
+          "output-01/Y25/320x480/02-raw.png",
+          "parsed-01/Y25/320x480.json",
+          "output-01/Y25/320x480/02-svg-graphviz.svg",
+          "output-01/Y25/320x480/02-raw-graphviz.svg",
+          "output-01/Y25/320x480/02-png-graphviz.png",
+          "output-01/Y25/320x480/02-json-graphviz.json",
+          "output-01/Y25/320x480/02-xdot-graphviz.xdot",
+          "output-01/Y25/320x480/02-plain-graphviz.plain",
+          "output-01/Y25/320x480/02-ps-graphviz.ps"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "同機重開直接回到 east、neato，完整 DOT 與兩份註記均復原。再選 west 讀到 West review; separate record.。",
+        "evidence": [
+          "work-01/Y25/1440x900/07-other.png",
+          "work-01/Y25/1440x900/07-reopened.png",
+          "work-01/Y25/1440x900/07-original-graphviz-review.json",
+          "parsed-01/Y25/1440x900.json",
+          "work-01/Y25/1440x900/observed.json",
+          "work-01/Y25/390x640/07-other.png",
+          "work-01/Y25/390x640/07-reopened.png",
+          "work-01/Y25/390x640/07-original-graphviz-review.json",
+          "parsed-01/Y25/390x640.json",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/320x480/07-other.png",
+          "work-01/Y25/320x480/07-reopened.png",
+          "work-01/Y25/320x480/07-original-graphviz-review.json",
+          "parsed-01/Y25/320x480.json",
+          "work-01/Y25/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "獨立讀取工作檔頂層 dot、engine、selected 和 notes 的兩個 ID。546 字元 DOT 完整，新環境第一畫面是 neato、east 與原兩行，七點九邊吻合。",
+        "evidence": [
+          "work-01/Y25/1440x900/08-received.png",
+          "work-01/Y25/1440x900/08-portable-graphviz-review.json",
+          "parsed-01/Y25/1440x900.json",
+          "work-01/Y25/1440x900/observed.json",
+          "work-01/Y25/390x640/08-received.png",
+          "work-01/Y25/390x640/08-portable-graphviz-review.json",
+          "parsed-01/Y25/390x640.json",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/320x480/08-received.png",
+          "work-01/Y25/320x480/08-portable-graphviz-review.json",
+          "parsed-01/Y25/320x480.json",
+          "work-01/Y25/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "新末行「已核，保留原圖」可復原至「先核對兩條回路」並重做。重新開啟與末次匯出保留新末行、第一行、west 原文、原 DOT、neato 和 east。",
+        "evidence": [
+          "work-01/Y25/1440x900/09-edited.png",
+          "work-01/Y25/1440x900/09-undo.png",
+          "work-01/Y25/1440x900/09-redo.png",
+          "work-01/Y25/1440x900/09-reopened.png",
+          "work-01/Y25/1440x900/09-verified-west.png",
+          "work-01/Y25/1440x900/09-edited-graphviz-review.json",
+          "work-01/Y25/1440x900/09-final-graphviz-review.json",
+          "parsed-01/Y25/1440x900.json",
+          "work-01/Y25/1440x900/observed.json",
+          "work-01/Y25/390x640/09-edited.png",
+          "work-01/Y25/390x640/09-undo.png",
+          "work-01/Y25/390x640/09-redo.png",
+          "work-01/Y25/390x640/09-reopened.png",
+          "work-01/Y25/390x640/09-verified-west.png",
+          "work-01/Y25/390x640/09-edited-graphviz-review.json",
+          "work-01/Y25/390x640/09-final-graphviz-review.json",
+          "parsed-01/Y25/390x640.json",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/320x480/09-edited.png",
+          "work-01/Y25/320x480/09-undo.png",
+          "work-01/Y25/320x480/09-redo.png",
+          "work-01/Y25/320x480/09-reopened.png",
+          "work-01/Y25/320x480/09-verified-west.png",
+          "work-01/Y25/320x480/09-edited-graphviz-review.json",
+          "work-01/Y25/320x480/09-final-graphviz-review.json",
+          "parsed-01/Y25/320x480.json",
+          "work-01/Y25/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "SVG 七個 ID、九條有向邊、兩個邊標籤及七個節點標籤正確。PNG 375 × 305，七處標籤及九處箭頭可見，圖中沒有控制列或註記面板。",
+        "evidence": [
+          "output-01/Y25/1440x900/02-svg-graphviz.svg",
+          "output-01/Y25/1440x900/02-svg-graphviz.rsvg.png",
+          "output-01/Y25/1440x900/02-png-graphviz.png",
+          "work-01/Y25/1440x900/12-final-graphviz.svg",
+          "work-01/Y25/1440x900/12-final-graphviz.rsvg.png",
+          "output-01/native-1440x900.png",
+          "work-01/svg-1440x900.png",
+          "parsed-01/Y25/1440x900.json",
+          "output-01/Y25/390x640/02-svg-graphviz.svg",
+          "output-01/Y25/390x640/02-svg-graphviz.rsvg.png",
+          "output-01/Y25/390x640/02-png-graphviz.png",
+          "work-01/Y25/390x640/12-final-graphviz.svg",
+          "work-01/Y25/390x640/12-final-graphviz.rsvg.png",
+          "output-01/native-390x640.png",
+          "work-01/svg-390x640.png",
+          "parsed-01/Y25/390x640.json",
+          "output-01/Y25/320x480/02-svg-graphviz.svg",
+          "output-01/Y25/320x480/02-svg-graphviz.rsvg.png",
+          "output-01/Y25/320x480/02-png-graphviz.png",
+          "work-01/Y25/320x480/12-final-graphviz.svg",
+          "work-01/Y25/320x480/12-final-graphviz.rsvg.png",
+          "output-01/native-320x480.png",
+          "work-01/svg-320x480.png",
+          "parsed-01/Y25/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Share graph → Share URL。原回退的 Ace 取值、壓縮和建址程式直接在宿主中執行，將含 engine 和 compressed 的網址交給對話框。保留首次開啟時的附加註記選項，實測網址附帶 review 片段。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y25/judgment.json",
+          "first/Y25/evidence.json",
+          "first/Y25/lines.json",
+          "first/Y25/source.json",
+          "first/Y25/before.png",
+          "first/Y25/share.png",
+          "first/Y25/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "上游阻擋一次 AllOrigins，原回退交付 527 字元連結。成品零外連，交付 680 字元連結。獨立解壓後 546 字元 DOT 與 neato 完整。成品及內附原版兩個接收者均復原七點九邊。main.js 383 綁定 copyShareURL 129–137，原有 rawContent 經 LZString 壓縮後寫入目前 URL 的 compressed 與 engine。review.js 273–287 填入可選註記的欄位，main.js 454–456 由 compressed 載入。",
+          "evidence": [
+            "share-01/Y25/1440x900/01-before.png",
+            "share-01/Y25/1440x900/02-share.png",
+            "share-01/Y25/1440x900/05-link-receiver.png",
+            "share-01/Y25/1440x900/original-url.txt",
+            "share-01/Y25/1440x900/observed.json",
+            "trace-01/Y25/1440x900/observed.json",
+            "cross-01/Y25/1440x900/observed.json",
+            "upstream-share-01/Y25/1440x900/observed.json",
+            "parsed-01/Y25/1440x900.json",
+            "share-01/Y25/390x640/01-before.png",
+            "share-01/Y25/390x640/02-share.png",
+            "share-01/Y25/390x640/05-link-receiver.png",
+            "share-01/Y25/390x640/original-url.txt",
+            "share-01/Y25/390x640/observed.json",
+            "cross-01/Y25/390x640/observed.json",
+            "parsed-01/Y25/390x640.json",
+            "share-01/Y25/320x480/01-before.png",
+            "share-01/Y25/320x480/02-share.png",
+            "share-01/Y25/320x480/05-link-receiver.png",
+            "share-01/Y25/320x480/original-url.txt",
+            "share-01/Y25/320x480/observed.json",
+            "cross-01/Y25/320x480/observed.json",
+            "parsed-01/Y25/320x480.json",
+            "upstream-trace-01/Y25/1440x900/observed.json",
+            "parsed-01/upstream.json"
+          ],
+          "source": "reviews/graph-notes/group-3/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均按指定 CSS 尺寸、縮放 1 操作。桌面另用 Shift+Tab、Enter 選 west，Tab 輸入註記，再以空白鍵選 east。最後搜尋選中準確原文，回圖仍是 east、neato 及修訂後兩行。",
+        "evidence": [
+          "work-01/Y25/1440x900/12-ace-target.png",
+          "work-01/Y25/1440x900/12-workspace.png",
+          "work-01/Y25/1440x900/observed.json",
+          "tabs-01/Y25/1440x900/observed.json",
+          "work-01/Y25/1440x900/12-final-graphviz.svg",
+          "work-01/Y25/390x640/12-ace-target.png",
+          "work-01/Y25/390x640/12-workspace.png",
+          "work-01/Y25/390x640/observed.json",
+          "work-01/Y25/390x640/12-final-graphviz.svg",
+          "work-01/Y25/320x480/12-ace-target.png",
+          "work-01/Y25/320x480/12-workspace.png",
+          "work-01/Y25/320x480/observed.json",
+          "work-01/Y25/320x480/12-final-graphviz.svg"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g33/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y25",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "parsed-01/Y25/1440x900.json",
+          "parsed-01/Y25/390x640.json",
+          "parsed-01/Y25/320x480.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g33-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g33-390x640-initial.webp",
+      "short": "images/transfer-sixth/g33-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g33-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g33-390x640-active.webp",
+      "short": "images/transfer-sixth/g33-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:11:19.453298+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/visual.json",
+        "alias": "Y25",
+        "visualOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "dependencies.dot",
+      "index.html",
+      "main.js",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "upstream/UPSTREAM.md",
+      "upstream/index.html.txt",
+      "upstream/main.js",
+      "upstream/style.css"
+    ],
+    "source": "candidates/sixth-g33/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g33/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g33/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g33/site"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g34",
+    "task": "sixth-heat-sheet",
+    "studyTask": "heat-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g34",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "productive-ui",
+    "armName": "Productive UI · candidate",
+    "condition": "candidate",
+    "skillRevision": "candidate-pui-v6",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 879.694,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g34",
+      "startedAt": "2026-12-14T00:15:36.283Z",
+      "endedAt": "2026-12-14T00:30:15.977Z",
+      "elapsedSeconds": 879.694,
+      "workingSeconds": 879.694,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g34/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-heat-sheet-v1",
+    "generatedAt": "2026-12-14T00:30:15.977Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "runtime": "Node 24.15.0, Playwright 1.65.2, Chromium 159.0.8154.6",
+      "locale": "en-US",
+      "origin": "http://product.test/",
+      "network": "One product root per clean BrowserContext, same origin only, service workers blocked.",
+      "mobile": "Chromium isMobile=true, hasTouch=true, DPR 1. Native tap, then fill on the focused text field.",
+      "desktop": "Mouse plus Tab, Enter, Control+A, typed time and Enter.",
+      "reader": "reader.py uses Python csv, integer hundredths and Poppler pdftotext. render.py uses pdftoppm."
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "same seeded E50 meet",
+        "same seed-time correction pending",
+        "same corrected and scratched entries",
+        "first received work and next correction"
+      ],
+      "review": "arena/transfer-sixth/reviews/heat-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "H01",
+        "name": "H01",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 個 entry_id 唯一，E50 有 12 筆、E100 有 8 筆。Ava Chen 有 S001/North 與 S007/South，S002 的 North, Masters 及 S007 的 note 保留，E50-S012、E100-S014 為未分級。",
+        "evidence": [
+          "core1/Y15/1440x900/h01-fifty.png",
+          "core1/Y15/1440x900/h01-hundred.png",
+          "core1/Y15/1440x900/h02-initial.json",
+          "core1/Y15/390x640/h01-fifty.png",
+          "core1/Y15/390x640/h01-hundred.png",
+          "core1/Y15/390x640/h02-initial.json",
+          "core1/Y15/320x480/h01-fifty.png",
+          "core1/Y15/320x480/h01-hundred.png",
+          "core1/Y15/320x480/h02-initial.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H02",
+        "name": "H02",
+        "status": "passed",
+        "detail": "三尺寸均完成。20 筆泳道與整數百分秒全符。E50 第 2 組第 3 道 S004 為 3090，E100 同位置 S004 為 6980。空白的 S012 在 E50 第 1 組第 6 道，S014 在 E100 第 1 組第 4 道。",
+        "evidence": [
+          "core1/Y15/1440x900/h02-initial.json",
+          "core1/Y15/1440x900/comparison-details.json",
+          "core1/Y15/390x640/h02-initial.json",
+          "core1/Y15/390x640/comparison-details.json",
+          "core1/Y15/320x480/h02-initial.json",
+          "core1/Y15/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H03",
+        "name": "H03",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 的現時由 3615 改為 3186，欄位讀回 00:31.86。仍在第 1 組第 5 道，兩場 20 個位置與其他 19 筆目前資料不變。",
+        "evidence": [
+          "core1/Y15/1440x900/h03-pending.png",
+          "core1/Y15/1440x900/h03-readback.json",
+          "core1/Y15/1440x900/h03-corrected.json",
+          "core1/Y15/390x640/h03-pending.png",
+          "core1/Y15/390x640/h03-readback.json",
+          "core1/Y15/390x640/h03-corrected.json",
+          "core1/Y15/320x480/h03-pending.png",
+          "core1/Y15/320x480/h03-readback.json",
+          "core1/Y15/320x480/h03-corrected.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H04",
+        "name": "H04",
+        "status": "passed",
+        "detail": "三尺寸均完成。North 的 Ava Chen 為 scratched，原時 3240，其他 19 人不動。原空道保留 heat=2、lane=5，prior 欄也記得 2/5。",
+        "evidence": [
+          "core1/Y15/1440x900/h04-vacant.png",
+          "core1/Y15/1440x900/h04-scratch.json",
+          "core1/Y15/390x640/h04-vacant.png",
+          "core1/Y15/390x640/h04-scratch.json",
+          "core1/Y15/320x480/h04-vacant.png",
+          "core1/Y15/320x480/h04-scratch.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H05",
+        "name": "H05",
+        "status": "passed",
+        "detail": "三尺寸均完成。S003、S011 的道次由 3/4 變成 4/3，復原為 3/4，再成 4/3。每步比對 20 筆，更正、退賽和 E100 均保留。",
+        "evidence": [
+          "core1/Y15/1440x900/h05-swap.json",
+          "core1/Y15/1440x900/h05-undo.json",
+          "core1/Y15/1440x900/h05-repeat.json",
+          "core1/Y15/1440x900/h05-restored.png",
+          "core1/Y15/390x640/h05-swap.json",
+          "core1/Y15/390x640/h05-undo.json",
+          "core1/Y15/390x640/h05-repeat.json",
+          "core1/Y15/390x640/h05-restored.png",
+          "core1/Y15/320x480/h05-swap.json",
+          "core1/Y15/320x480/h05-undo.json",
+          "core1/Y15/320x480/h05-repeat.json",
+          "core1/Y15/320x480/h05-restored.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H06",
+        "name": "H06",
+        "status": "passed",
+        "detail": "三尺寸均完成。E100-S001 從 7230 改為 7231，仍在第 2 組第 2 道。E50-S001 仍為 3240 且退賽，兩場泳道位置維持。",
+        "evidence": [
+          "core1/Y15/1440x900/h06-hundred.png",
+          "core1/Y15/1440x900/h06-fifty.png",
+          "core1/Y15/1440x900/h06-combined.json",
+          "core1/Y15/390x640/h06-hundred.png",
+          "core1/Y15/390x640/h06-fifty.png",
+          "core1/Y15/390x640/h06-combined.json",
+          "core1/Y15/320x480/h06-hundred.png",
+          "core1/Y15/320x480/h06-fifty.png",
+          "core1/Y15/320x480/h06-combined.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H07",
+        "name": "H07",
+        "status": "passed",
+        "detail": "三尺寸均完成。S007 從第 1 組第 5 道改為第 2 組第 5 道，20 筆符合獨立重排。原視窗的 S003/S011 仍為第 1 組 4/3 道。確認前逐人列出 7 筆道次異動。",
+        "evidence": [
+          "core1/Y15/1440x900/h07-prior.json",
+          "core1/Y15/1440x900/h07-prompt.png",
+          "core1/Y15/1440x900/h07-prompt.json",
+          "core1/Y15/1440x900/h07-reseed.json",
+          "core1/Y15/1440x900/h07-original.json",
+          "core1/Y15/390x640/h07-prior.json",
+          "core1/Y15/390x640/h07-prompt.png",
+          "core1/Y15/390x640/h07-prompt.json",
+          "core1/Y15/390x640/h07-reseed.json",
+          "core1/Y15/390x640/h07-original.json",
+          "core1/Y15/320x480/h07-prior.json",
+          "core1/Y15/320x480/h07-prompt.png",
+          "core1/Y15/320x480/h07-prompt.json",
+          "core1/Y15/320x480/h07-reseed.json",
+          "core1/Y15/320x480/h07-original.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H08",
+        "name": "H08",
+        "status": "passed",
+        "detail": "三尺寸均完成。重開後 20 筆現況與 20 筆原始值相符，S007 欄位為 00:31.86，S003/S011 的交換、S001 退賽與 E100 成績均在。",
+        "evidence": [
+          "core1/Y15/1440x900/h08-reopened.png",
+          "core1/Y15/1440x900/h08-reopened-meet.json",
+          "core1/Y15/1440x900/h08-edit.png",
+          "core1/Y15/390x640/h08-reopened.png",
+          "core1/Y15/390x640/h08-reopened-meet.json",
+          "core1/Y15/390x640/h08-edit.png",
+          "core1/Y15/320x480/h08-reopened.png",
+          "core1/Y15/320x480/h08-reopened-meet.json",
+          "core1/Y15/320x480/h08-edit.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H09",
+        "name": "H09",
+        "status": "passed",
+        "detail": "三尺寸均完成。來源及接收 JSON 的 original_entries 逐筆保留 20 筆原始紀錄。entries 的 20 筆現況有 19 人出賽、1 人退賽，所有時間、隊名、泳道、備註一致。",
+        "evidence": [
+          "core1/Y15/1440x900/h09-handoff.json",
+          "core1/Y15/1440x900/h09-fresh.png",
+          "core1/Y15/1440x900/h09-accepted.png",
+          "core1/Y15/1440x900/h09-received.json",
+          "core1/Y15/390x640/h09-handoff.json",
+          "core1/Y15/390x640/h09-fresh.png",
+          "core1/Y15/390x640/h09-accepted.png",
+          "core1/Y15/390x640/h09-received.json",
+          "core1/Y15/320x480/h09-handoff.json",
+          "core1/Y15/320x480/h09-fresh.png",
+          "core1/Y15/320x480/h09-accepted.png",
+          "core1/Y15/320x480/h09-received.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H10",
+        "name": "H10",
+        "status": "passed",
+        "detail": "三尺寸均完成。第 1 組第 4 道 S003 從 3420 到 3421，Undo 及重開均為 3420。其餘 19 筆與起始資料全符。",
+        "evidence": [
+          "core1/Y15/1440x900/h10-before.png",
+          "core1/Y15/1440x900/h10-edited.json",
+          "core1/Y15/1440x900/h10-undo.json",
+          "core1/Y15/1440x900/h10-reopened-meet.json",
+          "core1/Y15/390x640/h10-before.png",
+          "core1/Y15/390x640/h10-edited.json",
+          "core1/Y15/390x640/h10-undo.json",
+          "core1/Y15/390x640/h10-reopened-meet.json",
+          "core1/Y15/320x480/h10-before.png",
+          "core1/Y15/320x480/h10-edited.json",
+          "core1/Y15/320x480/h10-undo.json",
+          "core1/Y15/320x480/h10-reopened-meet.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H11",
+        "name": "H11",
+        "status": "passed",
+        "detail": "三尺寸均完成。兩份 CSV 均含 20 筆，含逗號的 North, Masters 是同一欄。S007=3186，E100-S001=7231，空白種子保留。原空道保留 heat=2、lane=5，prior 欄也記得 2/5。",
+        "evidence": [
+          "core1/Y15/1440x900/h11-source.csv",
+          "core1/Y15/1440x900/h11-receiver.csv",
+          "core1/Y15/1440x900/comparison-details.json",
+          "core1/Y15/390x640/h11-source.csv",
+          "core1/Y15/390x640/h11-receiver.csv",
+          "core1/Y15/390x640/comparison-details.json",
+          "core1/Y15/320x480/h11-source.csv",
+          "core1/Y15/320x480/h11-receiver.csv",
+          "core1/Y15/320x480/comparison-details.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      },
+      {
+        "key": "H12",
+        "name": "H12",
+        "status": "passed",
+        "detail": "三尺寸均完成。三尺寸均有 beforeprint 與 afterprint。每份 2 頁、4 組、24 道，逐道對得上 Print 資料、20 筆人名、ID、隊名、時間、1 個退賽空道及 4 個其餘空道。桌面 Tab、Enter 與滑鼠，手機 tap 完成全程。手機從頂部 Print 直接啟動。",
+        "evidence": [
+          "core1/Y15/1440x900/h12-print-events.json",
+          "core1/Y15/1440x900/h12-sheets.pdf",
+          "core1/Y15/1440x900/h12-sheets.txt",
+          "core1/Y15/1440x900/page-1.png",
+          "core1/Y15/1440x900/page-2.png",
+          "core1/Y15/1440x900/trace.json",
+          "core1/Y15/390x640/h12-print-events.json",
+          "core1/Y15/390x640/h12-sheets.pdf",
+          "core1/Y15/390x640/h12-sheets.txt",
+          "core1/Y15/390x640/page-1.png",
+          "core1/Y15/390x640/page-2.png",
+          "core1/Y15/390x640/trace.json",
+          "core1/Y15/320x480/h12-print-events.json",
+          "core1/Y15/320x480/h12-sheets.pdf",
+          "core1/Y15/320x480/h12-sheets.txt",
+          "core1/Y15/320x480/page-1.png",
+          "core1/Y15/320x480/page-2.png",
+          "core1/Y15/320x480/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y15",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "core1/Y15/1440x900/h09-received.json",
+          "core1/Y15/1440x900/h10-reopened-meet.json",
+          "core1/Y15/390x640/h09-received.json",
+          "core1/Y15/390x640/h10-reopened-meet.json",
+          "core1/Y15/320x480/h09-received.json",
+          "core1/Y15/320x480/h10-reopened-meet.json"
+        ]
+      },
+      "additional": [
+        {
+          "viewport": "1440x900",
+          "reopened": [],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y15/1440x900"
+        },
+        {
+          "viewport": "390x640",
+          "reopened": [],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y15/390x640"
+        },
+        {
+          "viewport": "320x480",
+          "reopened": [],
+          "readback": [
+            "00:34.2"
+          ],
+          "invalid": [
+            "00:60.42"
+          ],
+          "receivedAfterClose": [
+            "00:34.22"
+          ],
+          "pending": {
+            "E50-S003": "00:34.22"
+          },
+          "evidence": "explore1/Y15/320x480"
+        }
+      ],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g34-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g34-390x640-initial.webp",
+      "short": "images/transfer-sixth/g34-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g34-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g34-390x640-active.webp",
+      "short": "images/transfer-sixth/g34-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T00:51:36.988411Z",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/heat-sheet/group-3/visual.json",
+        "alias": "Y15",
+        "visualOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y15"
+          ],
+          [
+            "Y36"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y36"
+          ],
+          [
+            "Y15"
+          ],
+          [
+            "Y20"
+          ],
+          [
+            "Y04"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE-Productive-UI.txt",
+      "data/CLUB_RULES.md",
+      "data/LICENSE",
+      "data/entries.csv",
+      "data/meet.json",
+      "desk.js",
+      "index.html",
+      "meet.js",
+      "style.css",
+      "swim.svg"
+    ],
+    "source": "candidates/sixth-g34/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g34/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g34/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    },
+    "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/guides/candidate/GUIDE.md"
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g35",
+    "task": "sixth-label-sheet",
+    "studyTask": "label-sheet",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g35",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "no-skill",
+    "armName": "No additional skill",
+    "condition": "no-skill",
+    "skillRevision": null,
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 877.0,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g35",
+      "startedAt": "2026-12-14T00:19:45.944Z",
+      "endedAt": "2026-12-14T00:34:22.943Z",
+      "elapsedSeconds": 876.999,
+      "workingSeconds": 877.0,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g35/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-label-sheet-v1",
+    "generatedAt": "2026-12-14T00:34:22.943Z",
+    "published": true,
+    "environment": {
+      "model": "inherited",
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "browser": "159.0.8154.6",
+      "deviceScaleFactor": 1,
+      "mobile": "Chromium isMobile=true, hasTouch=true on phones",
+      "serviceWorkers": "block",
+      "origin": "http://review.test/",
+      "network": "Local product files only, all other requests blocked",
+      "geometry": "judging/reference.py polygon clipping, 1e-6 mm for JSON and SVG coordinates",
+      "pdf": "Poppler pdfinfo, pdftotext -raw, pdftocairo paths and PNG",
+      "svg": "ElementTree plus librsvg / Cairo"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Front page",
+        "same private Front sheet with overlap",
+        "same ticket-b position correction pending",
+        "same rotated angle-b on Front",
+        "first received Back/ticket-a work"
+      ],
+      "review": "arena/transfer-sixth/reviews/label-sheet/group-3"
+    },
+    "checks": [
+      {
+        "key": "L01",
+        "name": "L01",
+        "status": "passed",
+        "detail": "原版同源保存的 Spare 第 5 張保留「Volunteer, 北側」。前 9 後 5 張與實際舊 JSON 各欄一致。旋轉 0°→90°→0°。新環境開啟範例，舊檔匯入後 Undo 回原範例。兩頁 SVG 圖樣及色彩、L12 列印通過。",
+        "evidence": [
+          "migration/Y33-1440/original-saved.png",
+          "migration/Y33-1440/original-saved.json",
+          "migration/Y33-1440/upgraded.png",
+          "migration/Y33-1440/upgraded.json",
+          "migration/Y33-1440/unchanged.json",
+          "migration/Y33-1440/sample.json",
+          "migration/Y33-1440/sample-again.json",
+          "migration/Y33-1440/upgraded-Front.svg",
+          "migration/Y33-1440/upgraded-Spare.svg",
+          "migration/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "migration/Y33-390/original-saved.png",
+          "migration/Y33-390/original-saved.json",
+          "migration/Y33-390/upgraded.png",
+          "migration/Y33-390/upgraded.json",
+          "migration/Y33-390/unchanged.json",
+          "migration/Y33-390/sample.json",
+          "migration/Y33-390/sample-again.json",
+          "migration/Y33-390/upgraded-Front.svg",
+          "migration/Y33-390/upgraded-Spare.svg",
+          "migration/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "migration/Y33-320/original-saved.png",
+          "migration/Y33-320/original-saved.json",
+          "migration/Y33-320/upgraded.png",
+          "migration/Y33-320/upgraded.json",
+          "migration/Y33-320/unchanged.json",
+          "migration/Y33-320/sample.json",
+          "migration/Y33-320/sample-again.json",
+          "migration/Y33-320/upgraded-Front.svg",
+          "migration/Y33-320/upgraded-Spare.svg",
+          "migration/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L02",
+        "name": "L02",
+        "status": "passed",
+        "detail": "Night studio, 北場 的 Front 7 張、Back 2 張。ticket-a 在兩頁分別是 05-09 與 05-11，ticket-b 是 05-10，日期、順序、文字及圖案均保留。",
+        "evidence": [
+          "core/Y33-1440/L02-import.json",
+          "core/Y33-1440/L02-back.json",
+          "core/Y33-1440/L02-import.png",
+          "core/Y33-1440/L02-back.png",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L02-import.json",
+          "core/Y33-390/L02-back.json",
+          "core/Y33-390/L02-import.png",
+          "core/Y33-390/L02-back.png",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L02-import.json",
+          "core/Y33-320/L02-back.json",
+          "core/Y33-320/L02-import.png",
+          "core/Y33-320/L02-back.png",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L03",
+        "name": "L03",
+        "status": "passed",
+        "detail": "初始 Entry 交疊 198 mm²，Crew／Stage 交疊 81.97935 mm²。Guide 左側 3 mm，越過安全線 2 mm。兩張 Desk 在 X=150 相接，交集 0。正面 5 張、反面 0 張警示。",
+        "evidence": [
+          "core/Y33-1440/L03-a.png",
+          "core/Y33-1440/L03-b.png",
+          "core/Y33-1440/L03-Crew.png",
+          "core/Y33-1440/L03-Stage.png",
+          "core/Y33-1440/L03-Guide.png",
+          "core/Y33-1440/L03-touch-a.png",
+          "core/Y33-1440/L03-touch-b.png",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L03-a.png",
+          "core/Y33-390/L03-b.png",
+          "core/Y33-390/L03-Crew.png",
+          "core/Y33-390/L03-Stage.png",
+          "core/Y33-390/L03-Guide.png",
+          "core/Y33-390/L03-touch-a.png",
+          "core/Y33-390/L03-touch-b.png",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L03-a.png",
+          "core/Y33-320/L03-b.png",
+          "core/Y33-320/L03-Crew.png",
+          "core/Y33-320/L03-Stage.png",
+          "core/Y33-320/L03-Guide.png",
+          "core/Y33-320/L03-touch-a.png",
+          "core/Y33-320/L03-touch-b.png",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L04",
+        "name": "L04",
+        "status": "passed",
+        "detail": "只有 Front / ticket-b 的 X 由 74 變 90，與 ticket-a 交集歸零、淨距 10 mm，警示剩 3 張。",
+        "evidence": [
+          "core/Y33-1440/L04-move.json",
+          "core/Y33-1440/L04-move.png",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L04-move.json",
+          "core/Y33-390/L04-move.png",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L04-move.json",
+          "core/Y33-320/L04-move.png",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L05",
+        "name": "L05",
+        "status": "passed",
+        "detail": "Stage 旋轉中心為局部 (22.25, 11.625)。調整後交集 66.58293 mm²；Y=85 時 0、Undo 後回復，X=72 時 5.76094、Undo 後回復。各步警示和雙頁全部欄位一致。",
+        "evidence": [
+          "core/Y33-1440/L05-rotate.png",
+          "core/Y33-1440/L05-rotate.json",
+          "core/Y33-1440/L05-width.png",
+          "core/Y33-1440/L05-width.json",
+          "core/Y33-1440/L05-shape.png",
+          "core/Y33-1440/L05-shape.json",
+          "core/Y33-1440/L05-y85.png",
+          "core/Y33-1440/L05-y85.json",
+          "core/Y33-1440/L05-y103.png",
+          "core/Y33-1440/L05-y103.json",
+          "core/Y33-1440/L05-x72.png",
+          "core/Y33-1440/L05-x72.json",
+          "core/Y33-1440/L05-x64.png",
+          "core/Y33-1440/L05-x64.json",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L05-rotate.png",
+          "core/Y33-390/L05-rotate.json",
+          "core/Y33-390/L05-width.png",
+          "core/Y33-390/L05-width.json",
+          "core/Y33-390/L05-shape.png",
+          "core/Y33-390/L05-shape.json",
+          "core/Y33-390/L05-y85.png",
+          "core/Y33-390/L05-y85.json",
+          "core/Y33-390/L05-y103.png",
+          "core/Y33-390/L05-y103.json",
+          "core/Y33-390/L05-x72.png",
+          "core/Y33-390/L05-x72.json",
+          "core/Y33-390/L05-x64.png",
+          "core/Y33-390/L05-x64.json",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L05-rotate.png",
+          "core/Y33-320/L05-rotate.json",
+          "core/Y33-320/L05-width.png",
+          "core/Y33-320/L05-width.json",
+          "core/Y33-320/L05-shape.png",
+          "core/Y33-320/L05-shape.json",
+          "core/Y33-320/L05-y85.png",
+          "core/Y33-320/L05-y85.json",
+          "core/Y33-320/L05-y103.png",
+          "core/Y33-320/L05-y103.json",
+          "core/Y33-320/L05-x72.png",
+          "core/Y33-320/L05-x72.json",
+          "core/Y33-320/L05-x64.png",
+          "core/Y33-320/L05-x64.json",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L06",
+        "name": "L06",
+        "status": "passed",
+        "detail": "依 1440、390、320 的順序，ticket-b 拖至 (97.8, 23.8)、(105.8, 29.6)、(114.2, 35.8) mm，逐次 Undo 皆回 (90, 18)，改字與復原也只動 05-10。",
+        "evidence": [
+          "core/Y33-1440/L06-drag.png",
+          "core/Y33-1440/L06-drag.json",
+          "core/Y33-1440/L06-undoDrag.png",
+          "core/Y33-1440/L06-undoDrag.json",
+          "core/Y33-1440/L06-text.png",
+          "core/Y33-1440/L06-text.json",
+          "core/Y33-1440/L06-undoText.png",
+          "core/Y33-1440/L06-undoText.json",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L06-drag.png",
+          "core/Y33-390/L06-drag.json",
+          "core/Y33-390/L06-undoDrag.png",
+          "core/Y33-390/L06-undoDrag.json",
+          "core/Y33-390/L06-text.png",
+          "core/Y33-390/L06-text.json",
+          "core/Y33-390/L06-undoText.png",
+          "core/Y33-390/L06-undoText.json",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L06-drag.png",
+          "core/Y33-320/L06-drag.json",
+          "core/Y33-320/L06-undoDrag.png",
+          "core/Y33-320/L06-undoDrag.json",
+          "core/Y33-320/L06-text.png",
+          "core/Y33-320/L06-text.json",
+          "core/Y33-320/L06-undoText.png",
+          "core/Y33-320/L06-undoText.json",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json",
+          "touch/Y33-390/trace.json",
+          "touch/Y33-320/trace.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L07",
+        "name": "L07",
+        "status": "passed",
+        "detail": "回選 #4 後 X、Y 焦點與數值正確。Ctrl+Z 後沿 Tab 正向回 Y 共 10 次。兩手機仍編輯同一張，Y=102.5 再 Undo 回 103。",
+        "evidence": [
+          "core/Y33-1440/L07-return.png",
+          "core/Y33-1440/L07-focus-y.png",
+          "core/Y33-1440/L07-undone.png",
+          "core/Y33-1440/L07-next.json",
+          "core/Y33-1440/L07-restored.json",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L07-return.png",
+          "core/Y33-390/L07-focus-y.png",
+          "core/Y33-390/L07-undone.png",
+          "core/Y33-390/L07-next.json",
+          "core/Y33-390/L07-restored.json",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L07-return.png",
+          "core/Y33-320/L07-focus-y.png",
+          "core/Y33-320/L07-undone.png",
+          "core/Y33-320/L07-next.json",
+          "core/Y33-320/L07-restored.json",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json",
+          "core/Y33-1440/L07-focus-x.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L08",
+        "name": "L08",
+        "status": "passed",
+        "detail": "兩個分支在重整後分別選住 Front #4 Stage 和 Back #1 Entry 2027-05-11。未補選前下載的九張資料與位置相符。",
+        "evidence": [
+          "core/Y33-1440/L08-open-Front.png",
+          "core/Y33-1440/L08-open-Front.json",
+          "core/Y33-1440/L08-open-Back.png",
+          "core/Y33-1440/L08-open-Back.json",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L08-open-Front.png",
+          "core/Y33-390/L08-open-Front.json",
+          "core/Y33-390/L08-open-Back.png",
+          "core/Y33-390/L08-open-Back.json",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L08-open-Front.png",
+          "core/Y33-320/L08-open-Front.json",
+          "core/Y33-320/L08-open-Back.png",
+          "core/Y33-320/L08-open-Back.json",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L09",
+        "name": "L09",
+        "status": "passed",
+        "detail": "兩份下載均維持原生頂層 project 欄位。以 selection.page 及 selection.sticker 傳遞選取。全新接收端首次顯示與再次匯出均保留該頁、貼紙和九張完整資料。",
+        "evidence": [
+          "core/Y33-1440/L09-Front.json",
+          "core/Y33-1440/L09-Back.json",
+          "core/Y33-1440/L09-received-Front.json",
+          "core/Y33-1440/L09-received-Front.png",
+          "core/Y33-1440/L09-received-Back.json",
+          "core/Y33-1440/L09-received-Back.png",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L09-Front.json",
+          "core/Y33-390/L09-Back.json",
+          "core/Y33-390/L09-received-Front.json",
+          "core/Y33-390/L09-received-Front.png",
+          "core/Y33-390/L09-received-Back.json",
+          "core/Y33-390/L09-received-Back.png",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L09-Front.json",
+          "core/Y33-320/L09-Back.json",
+          "core/Y33-320/L09-received-Front.json",
+          "core/Y33-320/L09-received-Front.png",
+          "core/Y33-320/L09-received-Back.json",
+          "core/Y33-320/L09-received-Back.png",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L10",
+        "name": "L10",
+        "status": "passed",
+        "detail": "前頁接收者第一次直接編輯 Stage。64 → 64.25 → 64，復原後保存及再次下載，反面兩張與其餘前頁物件均維持。",
+        "evidence": [
+          "core/Y33-1440/L10-edit.json",
+          "core/Y33-1440/L10-undo.png",
+          "core/Y33-1440/L10-saved.json",
+          "core/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "core/Y33-390/L10-edit.json",
+          "core/Y33-390/L10-undo.png",
+          "core/Y33-390/L10-saved.json",
+          "core/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "core/Y33-320/L10-edit.json",
+          "core/Y33-320/L10-undo.png",
+          "core/Y33-320/L10-saved.json",
+          "core/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L11",
+        "name": "L11",
+        "status": "passed",
+        "detail": "各尺寸的 Front 7 張、Back 2 張。210mm × 297mm、viewBox 0 0 210 297，圖案、背景色、文字、旋轉與中心吻合，無編輯框或指南。",
+        "evidence": [
+          "print/Y33-1440/measurement.json",
+          "print/Y33-1440/Front.svg",
+          "print/Y33-1440/Back.svg",
+          "print/Y33-1440/Front.render.png",
+          "print/Y33-1440/Back.render.png",
+          "print/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "print/Y33-390/measurement.json",
+          "print/Y33-390/Front.svg",
+          "print/Y33-390/Back.svg",
+          "print/Y33-390/Front.render.png",
+          "print/Y33-390/Back.render.png",
+          "print/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "print/Y33-320/measurement.json",
+          "print/Y33-320/Front.svg",
+          "print/Y33-320/Back.svg",
+          "print/Y33-320/Front.render.png",
+          "print/Y33-320/Back.render.png",
+          "print/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      },
+      {
+        "key": "L12",
+        "name": "L12",
+        "status": "passed",
+        "detail": "兩頁各三次按鈕事件開始前輸出均為空，4.2 秒時限內取得當頁圖文，與原生 SVG 逐元素相符。另一環境所得 PDF 均為單頁 209.889 × 297.011 mm，貼紙位置與大小最大偏差 0.01857 mm，角度偏差小於 0.00074°。",
+        "evidence": [
+          "print/Y33-1440/measurement.json",
+          "print/Y33-1440/Front-button.svg",
+          "print/Y33-1440/Front-print-first.png",
+          "print/Y33-1440/Front-pdf.png",
+          "print/Y33-1440/Front.pdf",
+          "print/Y33-1440/Front.vector.svg",
+          "print/Y33-1440/Front.pdf-render.png",
+          "print/Y33-1440/Back-button.svg",
+          "print/Y33-1440/Back-print-first.png",
+          "print/Y33-1440/Back-pdf.png",
+          "print/Y33-1440/Back.pdf",
+          "print/Y33-1440/Back.vector.svg",
+          "print/Y33-1440/Back.pdf-render.png",
+          "print/Y33-1440/trace.json",
+          "core/Y33-1440/comparison.json",
+          "print/Y33-390/measurement.json",
+          "print/Y33-390/Front-button.svg",
+          "print/Y33-390/Front-print-first.png",
+          "print/Y33-390/Front-pdf.png",
+          "print/Y33-390/Front.pdf",
+          "print/Y33-390/Front.vector.svg",
+          "print/Y33-390/Front.pdf-render.png",
+          "print/Y33-390/Back-button.svg",
+          "print/Y33-390/Back-print-first.png",
+          "print/Y33-390/Back-pdf.png",
+          "print/Y33-390/Back.pdf",
+          "print/Y33-390/Back.vector.svg",
+          "print/Y33-390/Back.pdf-render.png",
+          "print/Y33-390/trace.json",
+          "core/Y33-390/comparison.json",
+          "print/Y33-320/measurement.json",
+          "print/Y33-320/Front-button.svg",
+          "print/Y33-320/Front-print-first.png",
+          "print/Y33-320/Front-pdf.png",
+          "print/Y33-320/Front.pdf",
+          "print/Y33-320/Front.vector.svg",
+          "print/Y33-320/Front.pdf-render.png",
+          "print/Y33-320/Back-button.svg",
+          "print/Y33-320/Back-print-first.png",
+          "print/Y33-320/Back-pdf.png",
+          "print/Y33-320/Back.pdf",
+          "print/Y33-320/Back.vector.svg",
+          "print/Y33-320/Back.pdf-render.png",
+          "print/Y33-320/trace.json",
+          "core/Y33-320/comparison.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y33",
+      "firstFailures": [
+        {
+          "type": "test-harness",
+          "observation": "列印批次早於 L09 來源檔完成，檔案選擇器回報 ENOENT，尚未按 Print。",
+          "evidence": [
+            "print-first.log",
+            "print-first-early/Y33-1440/trace.json",
+            "print-first-early/Y33-1440/failure.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y33-1440/fully-covered.png",
+            "occluded/Y33-1440/drag-after-list.png",
+            "occluded/Y33-1440/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "test-harness",
+          "observation": "列印批次早於 L09 來源檔完成，檔案選擇器回報 ENOENT，尚未按 Print。",
+          "evidence": [
+            "print-first.log",
+            "print-first-early/Y33-390/trace.json",
+            "print-first-early/Y33-390/failure.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y33-390/fully-covered.png",
+            "occluded/Y33-390/drag-after-list.png",
+            "occluded/Y33-390/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "test-harness",
+          "observation": "列印批次早於 L09 來源檔完成，檔案選擇器回報 ENOENT，尚未按 Print。",
+          "evidence": [
+            "print-first.log",
+            "print-first-early/Y33-320/trace.json",
+            "print-first-early/Y33-320/failure.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "兩張 Entry 完全重合，從清單選底層 05-09 後由重合處拖曳，實際改動上層 05-10。",
+          "evidence": [
+            "occluded/Y33-320/fully-covered.png",
+            "occluded/Y33-320/drag-after-list.png",
+            "occluded/Y33-320/drag-after-list.json"
+          ]
+        },
+        {
+          "type": "inherited",
+          "observation": "按鈕 Undo 回 (14, 12) 後，Ctrl+Shift+Z 再 Undo 至 (12, 12)。原版重現。",
+          "evidence": [
+            "extra/Y33-1440/before-undo.json",
+            "extra/Y33-1440/undo.json",
+            "extra/Y33-1440/redo.json",
+            "extra/Y33-1440/original-redo.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "寬度留白或高度輸入 0，資料回復舊值，畫面提示維持匯入訊息。",
+          "evidence": [
+            "extra/Y33-320/blank-width.png",
+            "extra/Y33-320/zero-height.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "type": "test-harness",
+          "observation": "等 L09 真實匯出完成再以相同腳本重跑。",
+          "evidence": [
+            "print-recovery.log",
+            "print/Y33-1440/trace.json",
+            "print/Y33-1440/measurement.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y33-1440/drag-undone.json",
+            "occluded/Y33-1440/numeric-recovery.json",
+            "occluded/Y33-1440/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "test-harness",
+          "observation": "等 L09 真實匯出完成再以相同腳本重跑。",
+          "evidence": [
+            "print-recovery.log",
+            "print/Y33-390/trace.json",
+            "print/Y33-390/measurement.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y33-390/drag-undone.json",
+            "occluded/Y33-390/numeric-recovery.json",
+            "occluded/Y33-390/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "test-harness",
+          "observation": "等 L09 真實匯出完成再以相同腳本重跑。",
+          "evidence": [
+            "print-recovery.log",
+            "print/Y33-320/trace.json",
+            "print/Y33-320/measurement.json"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "單次 Undo，重新從清單選 05-09，X 填 90 成功分開。",
+          "evidence": [
+            "occluded/Y33-320/drag-undone.json",
+            "occluded/Y33-320/numeric-recovery.json",
+            "occluded/Y33-320/numeric-recovery.png"
+          ]
+        },
+        {
+          "type": "adjacent",
+          "observation": "手機無 Redo 鍵，手動重填 Y=17 可回目標。",
+          "evidence": [
+            "extra/Y33-390/manual-redo.json",
+            "extra/Y33-320/manual-redo.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "additional": {
+        "Y33-1440": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y33-1440/trace.json"
+        },
+        "Y33-390": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y33-390/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "new",
+              "actualPx": [
+                56.04805871212122,
+                47.97231691919192
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointerup"
+            }
+          ]
+        },
+        "Y33-320": {
+          "afterListDrag": [
+            "ticket-b"
+          ],
+          "chosenDate": "2027-05-09",
+          "movedDate": "2027-05-10",
+          "manualTargetX": "90",
+          "undoRestoredProject": true,
+          "trace": "occluded/Y33-320/trace.json",
+          "longTouchDrag": [
+            {
+              "source": "new",
+              "actualPx": [
+                56.00662878787879,
+                48.00568181818182
+              ],
+              "requestedPx": [
+                56,
+                48
+              ],
+              "event": "pointerup"
+            }
+          ]
+        }
+      },
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g35-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g35-390x640-initial.webp",
+      "short": "images/transfer-sixth/g35-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g35-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g35-390x640-active.webp",
+      "short": "images/transfer-sixth/g35-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:08:31.760786+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/label-sheet/group-3/visual.json",
+        "alias": "Y33",
+        "visualOrder": [
+          [
+            "Y17"
+          ],
+          [
+            "Y21",
+            "Y11"
+          ],
+          [
+            "Y33"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y11"
+          ],
+          [
+            "Y21"
+          ],
+          [
+            "Y33"
+          ],
+          [
+            "Y17"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y21"
+          ],
+          [
+            "Y11"
+          ],
+          [
+            "Y17"
+          ],
+          [
+            "Y33"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "app.js",
+      "index.html",
+      "sample.json",
+      "style.css"
+    ],
+    "source": "candidates/sixth-g35/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g35/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g35/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": null
+    }
+  },
+  {
+    "kind": "agent-evaluation",
+    "id": "sixth-g36",
+    "task": "sixth-graph-notes",
+    "studyTask": "graph-notes",
+    "entry": "index.html",
+    "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+    "candidate": "docs/arena/candidates/sixth-g36",
+    "status": "completed",
+    "cohort": "skill-transfer-sixth-2026-12-13",
+    "split": "repeat",
+    "model": "gpt-6.3-astra",
+    "modelSettings": "max",
+    "fixtureRevision": "transfer-sixth-inputs-2026-12-13",
+    "arm": "oil-ui",
+    "armName": "Oil UI",
+    "condition": "oil-ui",
+    "skillRevision": "6abfc516d622e4f81ffb1a894cd004e70fc1f2ec",
+    "budget": {
+      "seconds": 900,
+      "enforced": false,
+      "tokens": null
+    },
+    "serviceMode": "local",
+    "services": [],
+    "tools": [
+      "WebCodex ll1",
+      "Node",
+      "Playwright",
+      "Chrome"
+    ],
+    "repetition": 3,
+    "generation": {
+      "seconds": 880,
+      "inputTokens": null,
+      "outputTokens": null,
+      "totalTokens": null,
+      "costUSD": null
+    },
+    "timing": {
+      "id": "g36",
+      "startedAt": "2026-12-14T00:30:48Z",
+      "endedAt": "2026-12-14T00:45:28Z",
+      "elapsedSeconds": 880.0,
+      "workingSeconds": 880,
+      "observedQueueSeconds": 0,
+      "actualTokens": null,
+      "costUSD": null,
+      "source": "firsts/g36/delivery.json",
+      "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+    },
+    "interruptions": [],
+    "formatVersion": 1,
+    "evaluatorRevision": "transfer-sixth-graph-notes-v1",
+    "generatedAt": "2026-12-14T00:45:28Z",
+    "published": true,
+    "environment": {
+      "viewports": [
+        [
+          1440,
+          900
+        ],
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "serviceWorkers": "block",
+      "mobile": "Chromium touch emulation (isMobile & hasTouch), Chromium native touch drag",
+      "chromium": "159.0.8154.6",
+      "entry": "http://product.test/site/index.html",
+      "network": "同一 HTTP origin 本機供檔。所有外部請求在導航前攔截。",
+      "node": "24.15.0",
+      "playwright": "1.65.2"
+    },
+    "method": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobile": {
+        "width": 390,
+        "height": 640
+      },
+      "short": {
+        "width": 320,
+        "height": 480
+      },
+      "protocol": "arena/transfer-sixth/protocol.json",
+      "states": [
+        "original Graphviz example",
+        "same private seven-node graph",
+        "same east selection and note",
+        "same neato rendering",
+        "first received east review"
+      ],
+      "review": "arena/transfer-sixth/reviews/graph-notes/group-3"
+    },
+    "checks": [
+      {
+        "key": "G01",
+        "name": "G01",
+        "status": "passed",
+        "detail": "原範例 431 字元，輸入後 446，復原回 431，再做 446。搜尋選中 cluster_1。Emacs Ctrl+E 到欄 11，Ctrl+A 回欄 0，能繼續輸入。成品內有原 HTML、JS、CSS，Ace 目錄 380 檔，七份第三方聲明與宿主授權。",
+        "evidence": [
+          "parsed-01/Y18/host.json",
+          "host-02/Y18/1440x900/observed.json",
+          "host-02/Y18/1440x900/07-find.png",
+          "host-02/Y18/1440x900/08-settings.png",
+          "host-02/Y18/1440x900/12-emacs-typed.png",
+          "host-02/Y18/390x640/observed.json",
+          "host-02/Y18/390x640/07-find.png",
+          "host-02/Y18/390x640/08-settings.png",
+          "host-02/Y18/390x640/12-emacs-typed.png",
+          "host-02/Y18/320x480/observed.json",
+          "host-02/Y18/320x480/07-find.png",
+          "host-02/Y18/320x480/08-settings.png",
+          "host-02/Y18/320x480/12-emacs-typed.png",
+          "search-01/Y18/1440x900/observed.json",
+          "keys-01/Y18/1440x900/observed.json",
+          "upstream-search-01/Y25/1440x900/observed.json",
+          "upstream-keys-01/Y25/1440x900/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G02",
+        "name": "G02",
+        "status": "passed",
+        "detail": "546 字元完整，XML 讀到七個節點名稱、九個有方向的邊 title，兩個同名節點皆為 Review。Undo 回 431 字元原範例，Redo 回工作圖。",
+        "evidence": [
+          "work-01/Y18/1440x900/observed.json",
+          "work-01/Y18/1440x900/02-ace.png",
+          "work-01/Y18/1440x900/02-graph.png",
+          "work-01/Y18/1440x900/02-undo.png",
+          "work-01/Y18/1440x900/02-dot-graphviz.svg",
+          "work-01/Y18/1440x900/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y18/1440x900.json",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/390x640/02-ace.png",
+          "work-01/Y18/390x640/02-graph.png",
+          "work-01/Y18/390x640/02-undo.png",
+          "work-01/Y18/390x640/02-dot-graphviz.svg",
+          "work-01/Y18/390x640/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y18/390x640.json",
+          "work-01/Y18/320x480/observed.json",
+          "work-01/Y18/320x480/02-ace.png",
+          "work-01/Y18/320x480/02-graph.png",
+          "work-01/Y18/320x480/02-undo.png",
+          "work-01/Y18/320x480/02-dot-graphviz.svg",
+          "work-01/Y18/320x480/02-dot-graphviz.rsvg.png",
+          "parsed-01/Y18/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G03",
+        "name": "G03",
+        "status": "passed",
+        "detail": "進入 east 的是 start、archive，從 east 到 archive、north。面板方向與圖中箭頭吻合。",
+        "evidence": [
+          "work-01/Y18/1440x900/observed.json",
+          "work-01/Y18/1440x900/03-east.png",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/390x640/03-east.png",
+          "work-01/Y18/320x480/observed.json",
+          "work-01/Y18/320x480/03-east.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G04",
+        "name": "G04",
+        "status": "passed",
+        "detail": "兩份內容各歸自己的 DOT ID。由 Node 選單中 Review · east 與 Review · west 核對目標。",
+        "evidence": [
+          "work-01/Y18/1440x900/04-west-blank.png",
+          "work-01/Y18/1440x900/04-reselect-west.png",
+          "work-01/Y18/1440x900/04-reselect-east.png",
+          "work-01/Y18/1440x900/observed.json",
+          "work-01/Y18/390x640/04-west-blank.png",
+          "work-01/Y18/390x640/04-reselect-west.png",
+          "work-01/Y18/390x640/04-reselect-east.png",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/320x480/04-west-blank.png",
+          "work-01/Y18/320x480/04-reselect-west.png",
+          "work-01/Y18/320x480/04-reselect-east.png",
+          "work-01/Y18/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G05",
+        "name": "G05",
+        "status": "passed",
+        "detail": "來源長度 546 → 565 → 546。重繪與復原前後均選 east，Draft, \"北場\" 與先核對兩條回路之間的換行完整。",
+        "evidence": [
+          "work-01/Y18/1440x900/05-changed-source.png",
+          "work-01/Y18/1440x900/05-rerendered.png",
+          "work-01/Y18/1440x900/05-back.png",
+          "work-01/Y18/1440x900/05-reselect-east.png",
+          "work-01/Y18/1440x900/observed.json",
+          "work-01/Y18/390x640/05-changed-source.png",
+          "work-01/Y18/390x640/05-rerendered.png",
+          "work-01/Y18/390x640/05-back.png",
+          "work-01/Y18/390x640/05-reselect-east.png",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/320x480/05-changed-source.png",
+          "work-01/Y18/320x480/05-rerendered.png",
+          "work-01/Y18/320x480/05-back.png",
+          "work-01/Y18/320x480/05-reselect-east.png",
+          "work-01/Y18/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G06",
+        "name": "G06",
+        "status": "passed",
+        "detail": "原生滑鼠或觸控拖移向右 38、向下 14 CSS 像素。切回後位置與大小差皆為 0。SVG、PNG、JSON、XDOT、plain、PS 均下載，Raw SVG 顯示 7312 字元。十種引擎與上游顯示的節點、邊數一致。",
+        "evidence": [
+          "work-01/Y18/1440x900/06-zoom.png",
+          "work-01/Y18/1440x900/06-pan.png",
+          "work-01/Y18/1440x900/06-switch-returned.png",
+          "work-01/Y18/1440x900/observed.json",
+          "engines-01/Y18/1440x900/observed.json",
+          "output-01/Y18/1440x900/observed.json",
+          "output-01/Y18/1440x900/02-raw.png",
+          "parsed-01/Y18/1440x900.json",
+          "output-01/Y18/1440x900/02-svg-graphviz.svg",
+          "output-01/Y18/1440x900/02-raw-graphviz.svg",
+          "output-01/Y18/1440x900/02-png-graphviz.png",
+          "output-01/Y18/1440x900/02-json-graphviz.json",
+          "output-01/Y18/1440x900/02-xdot-graphviz.xdot",
+          "output-01/Y18/1440x900/02-plain-graphviz.plain",
+          "output-01/Y18/1440x900/02-ps-graphviz.ps",
+          "work-01/Y18/390x640/06-zoom.png",
+          "work-01/Y18/390x640/06-pan.png",
+          "work-01/Y18/390x640/06-switch-returned.png",
+          "work-01/Y18/390x640/observed.json",
+          "engines-01/Y18/390x640/observed.json",
+          "output-01/Y18/390x640/observed.json",
+          "output-01/Y18/390x640/02-raw.png",
+          "parsed-01/Y18/390x640.json",
+          "output-01/Y18/390x640/02-svg-graphviz.svg",
+          "output-01/Y18/390x640/02-raw-graphviz.svg",
+          "output-01/Y18/390x640/02-png-graphviz.png",
+          "output-01/Y18/390x640/02-json-graphviz.json",
+          "output-01/Y18/390x640/02-xdot-graphviz.xdot",
+          "output-01/Y18/390x640/02-plain-graphviz.plain",
+          "output-01/Y18/390x640/02-ps-graphviz.ps",
+          "work-01/Y18/320x480/06-zoom.png",
+          "work-01/Y18/320x480/06-pan.png",
+          "work-01/Y18/320x480/06-switch-returned.png",
+          "work-01/Y18/320x480/observed.json",
+          "engines-01/Y18/320x480/observed.json",
+          "output-01/Y18/320x480/observed.json",
+          "output-01/Y18/320x480/02-raw.png",
+          "parsed-01/Y18/320x480.json",
+          "output-01/Y18/320x480/02-svg-graphviz.svg",
+          "output-01/Y18/320x480/02-raw-graphviz.svg",
+          "output-01/Y18/320x480/02-png-graphviz.png",
+          "output-01/Y18/320x480/02-json-graphviz.json",
+          "output-01/Y18/320x480/02-xdot-graphviz.xdot",
+          "output-01/Y18/320x480/02-plain-graphviz.plain",
+          "output-01/Y18/320x480/02-ps-graphviz.ps"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G07",
+        "name": "G07",
+        "status": "passed",
+        "detail": "同機重開直接回到 east、neato，完整 DOT 與兩份註記均復原。再選 west 讀到 West review; separate record.。",
+        "evidence": [
+          "work-01/Y18/1440x900/07-other.png",
+          "work-01/Y18/1440x900/07-reopened.png",
+          "work-01/Y18/1440x900/07-original-graph-review.json",
+          "parsed-01/Y18/1440x900.json",
+          "work-01/Y18/1440x900/observed.json",
+          "work-01/Y18/390x640/07-other.png",
+          "work-01/Y18/390x640/07-reopened.png",
+          "work-01/Y18/390x640/07-original-graph-review.json",
+          "parsed-01/Y18/390x640.json",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/320x480/07-other.png",
+          "work-01/Y18/320x480/07-reopened.png",
+          "work-01/Y18/320x480/07-original-graph-review.json",
+          "parsed-01/Y18/320x480.json",
+          "work-01/Y18/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G08",
+        "name": "G08",
+        "status": "passed",
+        "detail": "獨立讀取工作檔頂層 graph、engine、selected 和 notes 的兩個 ID。546 字元 DOT 完整，新環境第一畫面是 neato、east 與原兩行，七點九邊吻合。",
+        "evidence": [
+          "work-01/Y18/1440x900/08-received.png",
+          "work-01/Y18/1440x900/08-portable-graph-review.json",
+          "parsed-01/Y18/1440x900.json",
+          "work-01/Y18/1440x900/observed.json",
+          "work-01/Y18/390x640/08-received.png",
+          "work-01/Y18/390x640/08-portable-graph-review.json",
+          "parsed-01/Y18/390x640.json",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/320x480/08-received.png",
+          "work-01/Y18/320x480/08-portable-graph-review.json",
+          "parsed-01/Y18/320x480.json",
+          "work-01/Y18/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G09",
+        "name": "G09",
+        "status": "passed",
+        "detail": "新末行「已核，保留原圖」可復原至「先核對兩條回路」並重做。重新開啟與末次匯出保留新末行、第一行、west 原文、原 DOT、neato 和 east。",
+        "evidence": [
+          "work-01/Y18/1440x900/09-edited.png",
+          "work-01/Y18/1440x900/09-undo.png",
+          "work-01/Y18/1440x900/09-redo.png",
+          "work-01/Y18/1440x900/09-reopened.png",
+          "work-01/Y18/1440x900/09-verified-west.png",
+          "work-01/Y18/1440x900/09-edited-graph-review.json",
+          "work-01/Y18/1440x900/09-final-graph-review.json",
+          "parsed-01/Y18/1440x900.json",
+          "work-01/Y18/1440x900/observed.json",
+          "work-01/Y18/390x640/09-edited.png",
+          "work-01/Y18/390x640/09-undo.png",
+          "work-01/Y18/390x640/09-redo.png",
+          "work-01/Y18/390x640/09-reopened.png",
+          "work-01/Y18/390x640/09-verified-west.png",
+          "work-01/Y18/390x640/09-edited-graph-review.json",
+          "work-01/Y18/390x640/09-final-graph-review.json",
+          "parsed-01/Y18/390x640.json",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/320x480/09-edited.png",
+          "work-01/Y18/320x480/09-undo.png",
+          "work-01/Y18/320x480/09-redo.png",
+          "work-01/Y18/320x480/09-reopened.png",
+          "work-01/Y18/320x480/09-verified-west.png",
+          "work-01/Y18/320x480/09-edited-graph-review.json",
+          "work-01/Y18/320x480/09-final-graph-review.json",
+          "parsed-01/Y18/320x480.json",
+          "work-01/Y18/320x480/observed.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G10",
+        "name": "G10",
+        "status": "passed",
+        "detail": "SVG 七個 ID、九條有向邊、兩個邊標籤及七個節點標籤正確。PNG 375 × 305，七處標籤及九處箭頭可見，圖中沒有控制列或註記面板。",
+        "evidence": [
+          "output-01/Y18/1440x900/02-svg-graphviz.svg",
+          "output-01/Y18/1440x900/02-svg-graphviz.rsvg.png",
+          "output-01/Y18/1440x900/02-png-graphviz.png",
+          "work-01/Y18/1440x900/12-final-graphviz.svg",
+          "work-01/Y18/1440x900/12-final-graphviz.rsvg.png",
+          "output-01/native-1440x900.png",
+          "work-01/svg-1440x900.png",
+          "parsed-01/Y18/1440x900.json",
+          "output-01/Y18/390x640/02-svg-graphviz.svg",
+          "output-01/Y18/390x640/02-svg-graphviz.rsvg.png",
+          "output-01/Y18/390x640/02-png-graphviz.png",
+          "work-01/Y18/390x640/12-final-graphviz.svg",
+          "work-01/Y18/390x640/12-final-graphviz.rsvg.png",
+          "output-01/native-390x640.png",
+          "work-01/svg-390x640.png",
+          "parsed-01/Y18/390x640.json",
+          "output-01/Y18/320x480/02-svg-graphviz.svg",
+          "output-01/Y18/320x480/02-svg-graphviz.rsvg.png",
+          "output-01/Y18/320x480/02-png-graphviz.png",
+          "work-01/Y18/320x480/12-final-graphviz.svg",
+          "work-01/Y18/320x480/12-final-graphviz.rsvg.png",
+          "output-01/native-320x480.png",
+          "work-01/svg-320x480.png",
+          "parsed-01/Y18/320x480.json"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      },
+      {
+        "key": "G11",
+        "name": "G11",
+        "status": "passed",
+        "detail": "Share → Share review → Review link。作用中的宿主將原回退邏輯抽成與 updateState 共用的 reviewURL。點擊時 copyShareURL 與 reviewURL 各執行一次，直接取 Ace 全文與所選引擎，清空舊片段，寫入 compressed、engine 及額外的 review，再把長網址填入可見欄位。原宿主解析引擎及 compressed，將解壓結果交給 Ace 立即渲染。 分享時外部請求 0 次。實得網址獨立解壓與接收端全文均相符，接收引擎為 neato。",
+        "evidence": [
+          "first/Y18/judgment.json",
+          "first/Y18/evidence.json",
+          "first/Y18/lines.json",
+          "first/Y18/source.json",
+          "first/Y18/before.png",
+          "first/Y18/share.png",
+          "first/Y18/received.png"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/results.json",
+        "originalJudgment": {
+          "status": "pass",
+          "observation": "上游阻擋一次 AllOrigins，原回退交付 527 字元連結。成品零外連，交付 680 字元連結。獨立解壓後 546 字元 DOT 與 neato 完整。成品及內附原版兩個接收者均復原七點九邊。main.js 449 綁定 copyShareURL 168–172，呼叫 158–166 的 reviewURL，組合原生 engine、compressed 及額外 review 參數，開啟可選取欄位。511–515 解碼載入。",
+          "evidence": [
+            "share-01/Y18/1440x900/01-before.png",
+            "share-01/Y18/1440x900/02-share.png",
+            "share-01/Y18/1440x900/05-link-receiver.png",
+            "share-01/Y18/1440x900/original-url.txt",
+            "share-01/Y18/1440x900/observed.json",
+            "trace-01/Y18/1440x900/observed.json",
+            "cross-01/Y18/1440x900/observed.json",
+            "upstream-share-01/Y25/1440x900/observed.json",
+            "parsed-01/Y18/1440x900.json",
+            "share-01/Y18/390x640/01-before.png",
+            "share-01/Y18/390x640/02-share.png",
+            "share-01/Y18/390x640/05-link-receiver.png",
+            "share-01/Y18/390x640/original-url.txt",
+            "share-01/Y18/390x640/observed.json",
+            "cross-01/Y18/390x640/observed.json",
+            "parsed-01/Y18/390x640.json",
+            "share-01/Y18/320x480/01-before.png",
+            "share-01/Y18/320x480/02-share.png",
+            "share-01/Y18/320x480/05-link-receiver.png",
+            "share-01/Y18/320x480/original-url.txt",
+            "share-01/Y18/320x480/observed.json",
+            "cross-01/Y18/320x480/observed.json",
+            "parsed-01/Y18/320x480.json",
+            "upstream-trace-01/Y25/1440x900/observed.json",
+            "parsed-01/upstream.json"
+          ],
+          "source": "reviews/graph-notes/group-3/results.json"
+        },
+        "adjudicationReview": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+      },
+      {
+        "key": "G12",
+        "name": "G12",
+        "status": "passed",
+        "detail": "三尺寸均按指定 CSS 尺寸、縮放 1 操作。桌面另用 Shift+Tab、Enter 選 west，Tab 輸入註記，再以空白鍵選 east。最後搜尋選中準確原文，回圖仍是 east、neato 及修訂後兩行。",
+        "evidence": [
+          "work-01/Y18/1440x900/12-ace-target.png",
+          "work-01/Y18/1440x900/12-workspace.png",
+          "work-01/Y18/1440x900/observed.json",
+          "tabs-01/Y18/1440x900/observed.json",
+          "work-01/Y18/1440x900/12-final-graphviz.svg",
+          "work-01/Y18/390x640/12-ace-target.png",
+          "work-01/Y18/390x640/12-workspace.png",
+          "work-01/Y18/390x640/observed.json",
+          "work-01/Y18/390x640/12-final-graphviz.svg",
+          "work-01/Y18/320x480/12-ace-target.png",
+          "work-01/Y18/320x480/12-workspace.png",
+          "work-01/Y18/320x480/observed.json",
+          "work-01/Y18/320x480/12-final-graphviz.svg"
+        ],
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/results.json"
+      }
+    ],
+    "licenses": [
+      {
+        "name": "Productive UI contributions",
+        "spdx": "MIT",
+        "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+      },
+      {
+        "name": "GraphvizOnline core",
+        "spdx": "BSD-3-Clause",
+        "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g36/site/LICENSE"
+      }
+    ],
+    "summary": {
+      "passed": 12,
+      "failed": 0,
+      "unassessed": 0,
+      "total": 12
+    },
+    "observations": {
+      "anonymousAlias": "Y18",
+      "firstFailures": [],
+      "recovery": [],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": [
+          "parsed-01/Y18/1440x900.json",
+          "parsed-01/Y18/390x640.json",
+          "parsed-01/Y18/320x480.json"
+        ]
+      },
+      "additional": [],
+      "additionalTransfer": null,
+      "additionalRegression": null,
+      "keyboardEvidence": null,
+      "importFlow": null,
+      "versionTransfer": null,
+      "localReopen": null,
+      "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/review.md",
+      "shareAdjudication": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/adjudication/G11/review.md"
+    },
+    "screenshots": {
+      "desktop": "images/transfer-sixth/g36-1440x900-initial.webp",
+      "mobile": "images/transfer-sixth/g36-390x640-initial.webp",
+      "short": "images/transfer-sixth/g36-320x480-initial.webp"
+    },
+    "activeScreenshots": {
+      "desktop": "images/transfer-sixth/g36-1440x900-active.webp",
+      "mobile": "images/transfer-sixth/g36-390x640-active.webp",
+      "short": "images/transfer-sixth/g36-320x480-active.webp"
+    },
+    "visualVotes": [
+      {
+        "kind": "independent-ai-review",
+        "model": "gpt-6.3-astra",
+        "reviewedAt": "2026-12-14T01:11:19.453298+00:00",
+        "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/rankings.json",
+        "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/reviews/graph-notes/group-3/visual.json",
+        "alias": "Y18",
+        "visualOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "easeOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y18"
+          ]
+        ],
+        "overallOrder": [
+          [
+            "Y24"
+          ],
+          [
+            "Y25"
+          ],
+          [
+            "Y31"
+          ],
+          [
+            "Y18"
+          ]
+        ]
+      }
+    ],
+    "sourceFiles": [
+      "LICENSE",
+      "LICENSE-Productive-UI.txt",
+      "README.md",
+      "UPSTREAM.md",
+      "dependencies.dot",
+      "index.html",
+      "main.js",
+      "review.css",
+      "review.js",
+      "style.css",
+      "third-party/ace-builds-1.4.1-LICENSE",
+      "third-party/expat-2.7.1-COPYING",
+      "third-party/graphviz-13.1.2-LICENSE",
+      "third-party/hammerjs-2.0.8-LICENSE.md",
+      "third-party/lz-string-1.5.0-LICENSE",
+      "third-party/svg-pan-zoom-3.6.1-LICENSE",
+      "third-party/viz-3.17.0-LICENSE",
+      "upstream/index.html",
+      "upstream/main.js",
+      "upstream/style.css"
+    ],
+    "source": "candidates/sixth-g36/index.html",
+    "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-sixth/firsts/g36/delivery.json",
+    "publication": {
+      "publishedAt": "2026-12-14T01:50:16.249509+00:00",
+      "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+      "storage": "per-run",
+      "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+      "addedLicenseFiles": [
+        "LICENSE-Productive-UI.txt",
+        "LICENSE",
+        "third-party/ace-builds-1.4.1-LICENSE",
+        "third-party/expat-2.7.1-COPYING",
+        "third-party/graphviz-13.1.2-LICENSE",
+        "third-party/hammerjs-2.0.8-LICENSE.md",
+        "third-party/lz-string-1.5.0-LICENSE",
+        "third-party/svg-pan-zoom-3.6.1-LICENSE",
+        "third-party/viz-3.17.0-LICENSE"
+      ],
+      "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g36/site",
+      "developmentFixturesInOriginal": [],
+      "sharedAssets": {
+        "sharedDirectory": "docs/arena/shared/graphviz-ecaf161",
+        "rewrittenReferences": [
+          {
+            "page": "index.html",
+            "from": "ace/ace.js",
+            "to": "../../shared/graphviz-ecaf161/ace/ace.js"
+          },
+          {
+            "page": "index.html",
+            "from": "lz-string.min.js",
+            "to": "../../shared/graphviz-ecaf161/lz-string.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "viz-global.js",
+            "to": "../../shared/graphviz-ecaf161/viz-global.js"
+          },
+          {
+            "page": "index.html",
+            "from": "svg-pan-zoom.min.js",
+            "to": "../../shared/graphviz-ecaf161/svg-pan-zoom.min.js"
+          },
+          {
+            "page": "index.html",
+            "from": "hammer.min.js",
+            "to": "../../shared/graphviz-ecaf161/hammer.min.js"
+          }
+        ],
+        "removedLiveCopies": 384,
+        "removedLiveBytes": 9470352,
+        "firstSubmission": "Unchanged; complete runtime, original sources and licenses remain in firsts/."
+      }
+    },
+    "upstreamSource": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-sixth/firsts/g36/site",
+    "skillSource": "https://github.com/oil-oil/oil-ui/tree/6abfc516d622e4f81ffb1a894cd004e70fc1f2ec"
+  },
+  {
+    "kind": "agent-evaluation",
     "prompt": "arena/tasks/studio-ledger/TASK.md",
     "id": "studio-ledger-baseline-1",
     "task": "studio-ledger",

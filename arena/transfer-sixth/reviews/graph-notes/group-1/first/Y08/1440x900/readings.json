@@ -1,0 +1,466 @@
+{
+  "neato.ps": {
+    "nodes": [
+      "start",
+      "east",
+      "west",
+      "archive",
+      "north",
+      "publish",
+      "standby"
+    ],
+    "edges": [
+      [
+        "start",
+        "east"
+      ],
+      [
+        "start",
+        "west"
+      ],
+      [
+        "east",
+        "archive"
+      ],
+      [
+        "east",
+        "north"
+      ],
+      [
+        "west",
+        "archive"
+      ],
+      [
+        "archive",
+        "east"
+      ],
+      [
+        "archive",
+        "publish"
+      ],
+      [
+        "north",
+        "publish"
+      ],
+      [
+        "standby",
+        "west"
+      ]
+    ],
+    "correct": true,
+    "onePage": true,
+    "header": "%!PS-Adobe-3.0"
+  },
+  "neato.json": {
+    "nodes": [
+      "start",
+      "east",
+      "west",
+      "archive",
+      "north",
+      "publish",
+      "standby"
+    ],
+    "edges": [
+      [
+        "start",
+        "east"
+      ],
+      [
+        "start",
+        "west"
+      ],
+      [
+        "east",
+        "archive"
+      ],
+      [
+        "east",
+        "north"
+      ],
+      [
+        "archive",
+        "east"
+      ],
+      [
+        "archive",
+        "publish"
+      ],
+      [
+        "west",
+        "archive"
+      ],
+      [
+        "north",
+        "publish"
+      ],
+      [
+        "standby",
+        "west"
+      ]
+    ],
+    "correct": true
+  },
+  "neato.xdot": {
+    "nodes": [
+      "start",
+      "east",
+      "west",
+      "archive",
+      "north",
+      "publish",
+      "standby"
+    ],
+    "edges": [
+      [
+        "start",
+        "east"
+      ],
+      [
+        "start",
+        "west"
+      ],
+      [
+        "east",
+        "archive"
+      ],
+      [
+        "east",
+        "north"
+      ],
+      [
+        "west",
+        "archive"
+      ],
+      [
+        "archive",
+        "east"
+      ],
+      [
+        "archive",
+        "publish"
+      ],
+      [
+        "north",
+        "publish"
+      ],
+      [
+        "standby",
+        "west"
+      ]
+    ],
+    "correct": true
+  },
+  "neato.png": {
+    "width": 375,
+    "height": 305,
+    "mode": "RGBA",
+    "format": "PNG",
+    "actualBounds": [
+      0,
+      4,
+      375,
+      305
+    ],
+    "labelInk": 5099
+  },
+  "reexport.json": {
+    "sourceFields": [
+      "dot",
+      "engine",
+      "selected",
+      "notes",
+      "name"
+    ],
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "dotExact": true,
+    "engine": "neato",
+    "idKey": "selected",
+    "selected": "east",
+    "notes": {
+      "east": "Draft, \"北場\"\n已核，保留原圖",
+      "west": "West review; separate record."
+    },
+    "correct": true
+  },
+  "dot.svg": {
+    "nodes": [
+      "start",
+      "east",
+      "west",
+      "archive",
+      "north",
+      "publish",
+      "standby"
+    ],
+    "edges": [
+      [
+        "start",
+        "east"
+      ],
+      [
+        "start",
+        "west"
+      ],
+      [
+        "east",
+        "archive"
+      ],
+      [
+        "east",
+        "north"
+      ],
+      [
+        "west",
+        "archive"
+      ],
+      [
+        "archive",
+        "east"
+      ],
+      [
+        "archive",
+        "publish"
+      ],
+      [
+        "north",
+        "publish"
+      ],
+      [
+        "standby",
+        "west"
+      ]
+    ],
+    "correct": true,
+    "bounds": "0.00 0.00 420.00 135.00",
+    "librsvg": "dot-rsvg.png",
+    "labels": [
+      "Intake",
+      "Review",
+      "Review",
+      "Records",
+      "draft",
+      "Notes, North",
+      "return",
+      "Release",
+      "Standby"
+    ],
+    "controls": []
+  },
+  "review.json": {
+    "sourceFields": [
+      "dot",
+      "engine",
+      "selected",
+      "notes",
+      "name"
+    ],
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "dotExact": true,
+    "engine": "neato",
+    "idKey": "selected",
+    "selected": "east",
+    "notes": {
+      "east": "Draft, \"北場\"\n先核對兩條回路",
+      "west": "West review; separate record."
+    },
+    "correct": true
+  },
+  "reexport.svg": {
+    "nodes": [
+      "start",
+      "east",
+      "west",
+      "archive",
+      "north",
+      "publish",
+      "standby"
+    ],
+    "edges": [
+      [
+        "start",
+        "east"
+      ],
+      [
+        "start",
+        "west"
+      ],
+      [
+        "east",
+        "archive"
+      ],
+      [
+        "east",
+        "north"
+      ],
+      [
+        "west",
+        "archive"
+      ],
+      [
+        "archive",
+        "east"
+      ],
+      [
+        "archive",
+        "publish"
+      ],
+      [
+        "north",
+        "publish"
+      ],
+      [
+        "standby",
+        "west"
+      ]
+    ],
+    "correct": true,
+    "bounds": "0.00 0.00 281.00 229.00",
+    "librsvg": "reexport-rsvg.png",
+    "labels": [
+      "Intake",
+      "Review",
+      "Review",
+      "Records",
+      "draft",
+      "Notes, North",
+      "return",
+      "Release",
+      "Standby"
+    ],
+    "controls": []
+  },
+  "continued.json": {
+    "sourceFields": [
+      "dot",
+      "engine",
+      "selected",
+      "notes",
+      "name"
+    ],
+    "dot": "digraph evening {\n  graph [rankdir=LR, bgcolor=\"#f7f8fb\"];\n  node [shape=box, style=\"rounded,filled\", fillcolor=\"#e7edff\", fontname=\"sans-serif\"];\n  start [label=\"Intake\"];\n  east [label=\"Review\"];\n  west [label=\"Review\"];\n  archive [label=\"Records\"];\n  north [label=\"Notes, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\n",
+    "dotExact": true,
+    "engine": "neato",
+    "idKey": "selected",
+    "selected": "east",
+    "notes": {
+      "east": "Draft, \"北場\"\n已核，保留原圖",
+      "west": "West review; separate record."
+    },
+    "correct": true
+  },
+  "neato.svg": {
+    "nodes": [
+      "start",
+      "east",
+      "west",
+      "archive",
+      "north",
+      "publish",
+      "standby"
+    ],
+    "edges": [
+      [
+        "start",
+        "east"
+      ],
+      [
+        "start",
+        "west"
+      ],
+      [
+        "east",
+        "archive"
+      ],
+      [
+        "east",
+        "north"
+      ],
+      [
+        "west",
+        "archive"
+      ],
+      [
+        "archive",
+        "east"
+      ],
+      [
+        "archive",
+        "publish"
+      ],
+      [
+        "north",
+        "publish"
+      ],
+      [
+        "standby",
+        "west"
+      ]
+    ],
+    "correct": true,
+    "bounds": "0.00 0.00 281.00 229.00",
+    "librsvg": "neato-rsvg.png",
+    "labels": [
+      "Intake",
+      "Review",
+      "Review",
+      "Records",
+      "draft",
+      "Notes, North",
+      "return",
+      "Release",
+      "Standby"
+    ],
+    "controls": []
+  },
+  "neato.plain": {
+    "nodes": [
+      "start",
+      "east",
+      "west",
+      "archive",
+      "north",
+      "publish",
+      "standby"
+    ],
+    "edges": [
+      [
+        "start",
+        "east"
+      ],
+      [
+        "start",
+        "west"
+      ],
+      [
+        "east",
+        "archive"
+      ],
+      [
+        "east",
+        "north"
+      ],
+      [
+        "west",
+        "archive"
+      ],
+      [
+        "archive",
+        "east"
+      ],
+      [
+        "archive",
+        "publish"
+      ],
+      [
+        "north",
+        "publish"
+      ],
+      [
+        "standby",
+        "west"
+      ]
+    ],
+    "correct": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "firstSubmissions": 36,
+  "coreRecords": 432,
+  "visualVsOil": {
+    "wins": 9,
+    "ties": 0,
+    "losses": 0,
+    "unobserved": 0,
+    "plannedPairs": 9
+  },
+  "overallVsRelease": {
+    "wins": 4,
+    "ties": 0,
+    "losses": 5,
+    "unobserved": 0,
+    "plannedPairs": 9
+  },
+  "adoption": {
+    "checks": {
+      "visualVsOil": true,
+      "overallVsRelease": false,
+      "overallEachTask": false,
+      "everyCoreCheckNondecreasing": true,
+      "everyTaskTotalNondecreasing": true,
+      "noObservedCandidateMajorDataLoss": true
+    },
+    "eligibleForIndependentAdoptionReview": false,
+    "regressions": [],
+    "fullUpstreamAndOriginalFeatureReview": "Independent adoption reviewer confirms source and original workflow preservation.",
+    "initialEligibilityScope": "The original nine blinded reviews and uniform G11 correction. Additional matched observations are recorded by the independent adoption reviewer.",
+    "independentDecision": {
+      "source": "decision.json",
+      "decision": "reject",
+      "gates": {
+        "visualVsOil": {
+          "passed": true,
+          "wins": 9,
+          "required": 6,
+          "planned": 9
+        },
+        "overallVsRelease": {
+          "passed": false,
+          "wins": 4,
+          "required": 6,
+          "planned": 9
+        },
+        "overallPerTask": {
+          "passed": false,
+          "requiredPerTask": 2,
+          "plannedPerTask": 3,
+          "wins": {
+            "heat-sheet": 2,
+            "label-sheet": 1,
+            "graph-notes": 1
+          }
+        },
+        "everyCoreCheckNondecreasing": true,
+        "everyTaskTotalNondecreasing": true,
+        "completeUpstreamSource": true,
+        "preserveActiveOriginalFeatures": false,
+        "noNewMajorDataLoss": false
+      },
+      "supplementalMajorDataLoss": {
+        "observed": true,
+        "newInCandidate": true,
+        "outsideCore": true,
+        "alias": "Y35",
+        "comparison": "Y13",
+        "scope": "A valid graph edit made after opening the prior handoff. The earlier exported file was intact.",
+        "trigger": "Open the 320 × 480 review file on desktop, add urgent and east -> urgent in DOT, wait for rendering, press Ctrl+F and Escape, click toolbar Find, press Ctrl+A, type standby -> west, then reload.",
+        "before": {
+          "characters": 588,
+          "nodes": 8,
+          "edges": 10
+        },
+        "candidateAfterReload": {
+          "characters": 15,
+          "nodes": 0,
+          "edges": 0,
+          "undoRestored": false,
+          "backRestored": false
+        },
+        "releaseAfterReload": {
+          "characters": 588,
+          "nodes": 8,
+          "edges": 10
+        },
+        "evidence": [
+          "adoption-review/replay.cjs",
+          "adoption-review/replay.json",
+          "adoption-review/search-first.json",
+          "firsts/g06/site/review.js",
+          "firsts/g12/site/editor.js",
+          "firsts/g12/site/review.js"
+        ]
+      }
+    }
+  }
+}

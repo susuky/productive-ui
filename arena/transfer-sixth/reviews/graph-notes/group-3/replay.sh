@@ -1,0 +1,25 @@
+#!/bin/bash
+# Run from any working directory. Each new replay has a separate output folder.
+set -eu
+cd "$(dirname "$0")"
+tag=${1:-replay-$(date -u +%Y%m%dT%H%M%SZ)}
+node visual.cjs "visual-$tag"
+UPSTREAM=1 ALIAS=Y25 SIZE=1440 node host-discovery.cjs "upstream-host-$tag"
+node host.cjs "host-$tag"
+UPSTREAM=1 ALIAS=Y25 SIZE=1440 node share.cjs "upstream-share-$tag"
+node share.cjs "share-$tag"
+node workflow.cjs "work-$tag"
+node outputs.cjs "output-$tag"
+UPSTREAM=1 ALIAS=Y25 SIZE=1440 node route-proof.cjs "upstream-trace-$tag"
+SIZE=1440 node route-proof.cjs "trace-$tag"
+node shared-upstream.cjs "cross-$tag" "share-$tag"
+SIZE=1440 UPSTREAM=1 ALIAS=Y25 node keyboard.cjs "upstream-keys-$tag"
+SIZE=1440 node keyboard.cjs "keys-$tag"
+SIZE=1440 UPSTREAM=1 ALIAS=Y25 node after-search.cjs "upstream-search-$tag"
+SIZE=1440 node after-search.cjs "search-$tag"
+SIZE=1440 UPSTREAM=1 ALIAS=Y25 node engines.cjs "upstream-engines-$tag"
+node engines.cjs "engines-$tag"
+SIZE=1440 node tabs.cjs "tabs-$tag"
+bash inspect-files.sh "work-$tag" "output-$tag"
+python3 -B parse.py "$tag"
+python3 -B evaluate.py "$tag" "measurements-$tag.json"

@@ -1,0 +1,25 @@
+cases.drafts=async({start,same,check,events})=>{
+ const t=await start();await t.open();await t.shape('brick')
+ for(const [i,[val,finish,want]] of [['1','ArrowDown',1],['1px','#rect_width #downButton button',1],['19.625px','#rect_width #upButton button',20.625],['19.625px','ArrowUp',20.625],['2.327pc','#rect_width #upButton button',38.232],['2.327pc','ArrowUp',38.232]].entries()){
+ if(!(await w.selection(t.p)).includes('brick'))await t.shape('brick')
+ const bef=await t.snap('before-'+i)
+ await t.edit('rect_width',val,finish);const raw=await t.L('#rect_width input').inputValue();const one=await t.snap('spin-'+i,true);events.push({i,raw,finish,val,actual:one.ob.brick.a.width})
+ await t.key('Enter');const done=await t.snap('committed-'+i);events.push({i,actualAfter:done.ob.brick.a.width,field:await t.L('#rect_width input').inputValue()});check('spinner committed '+i,near(done.ob.brick.a.width,want,.001),done.ob.brick.a.width,want)
+ if(done.undo>bef.undo){const b=await t.undo('undo-'+i);same('undo '+i,b.ob.brick.a.width,bef.ob.brick.a.width)}
+ }
+}
+cases.invalid=async({start,same,check,events})=>{
+ for(const [i,val] of ['0','-4','0.5px','-0.3cm'].entries()){
+ const t=await start();await t.open();await t.shape('brick');const tag='width-'+i,bef=await t.snap('before-'+i)
+ await t.edit('rect_width',val,'Enter');const v=await t.snap(tag,true);const {f}=await t.save(tag);const x=await t.native(tag);const r=await start();await r.open(f,'sloop');const z=await r.snap(tag+'-reopened',true);events.push({input:val,value:[v,x,z].map(obj=>obj.ob.brick?.a.width),box:[v,x,z].map(obj=>obj.ob.brick?.box[2]),before:bef.ob.brick.a.width});check(tag+' valid width',+v.ob.brick.a.width>=1,v.ob.brick.a.width,'>=1');if(v.undo>bef.undo)same(tag+' undo',(await t.undo(tag+'-undo')).ob.brick.a.width,bef.ob.brick.a.width);await t.p.context().close();await r.p.context().close()
+ }
+}
+for(const mod of ['Control','Meta'])cases['input-'+mod]=async({start,same,check})=>{
+ const t=await start();await t.open('Loft.svg','wind')
+ const focus=async()=>{if(!await t.L('#text').evaluate(n=>n===document.activeElement)){await t.a('#tool_text');await t.a('#wind');await t.key('End')}}
+ await focus();await ime(t,'ㄆㄧㄥ');await commit(t,'平');await ime(t,'ㄢ');await commit(t,'安')
+ for(const [i,[key,txt]] of [['z','MILO平'],['y','MILO平安'],['z','MILO平'],['Shift+z','MILO平安']].entries()){
+ await focus();const old=await t.snap('before-'+i);same('input focus '+i,old.focus,'text');const after=await t.change(mod+'+'+key,'pressed-'+i,true);same('input '+key,after.ob.wind?.txt,txt)
+ }
+}
+

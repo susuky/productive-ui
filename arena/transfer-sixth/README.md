@@ -18,6 +18,16 @@
 
 採用需對 Oil UI 視覺至少 6/9，對正式版整體續用至少 6/9 且每題至少 2/3；候選每項核心檢查及每題總數均不退步，完整宿主保留、不新增重大資料損失。平手、失敗、受阻與超時留在原分母。每開發型態只含一領域，因此按題報告結果。
 
-Host 不提供實際 Token 與成本，兩者保留 null，20% 效率門檻維持未完成。目前已保存 g01–g33 共三十三份首次交付與各自三尺寸同狀態畫面，其他建構持續進行；完整九組判斷結束前，候選採用保持未完成。
+Host 不提供實際 Token 與成本，兩者保留 null，20% 效率門檻維持未完成。已保存 g01–g36 三十六份首次交付、三尺寸共 504 張同狀態畫面及完整九組原始判斷。獨立採用審查結論為拒絕，正式 Skill 保持原版。
 
-guides/ 為建構前固定的完整套件。公開快照的 GUIDE.md 在獨立工作區還原為 SKILL.md；未安裝條件沒有額外 UI 套件。GraphvizOnline 使用 ecaf161aade6111e60f49abf03a5442a6f6beec5 的完整 396 檔輸入；來源、離線依賴與授權見其 [UPSTREAM.md](inputs/graph-notes/UPSTREAM.md)。執行期只供同源檔案、阻擋站外請求，所有條件均使用既有 Share 的本機壓縮連結，不建立第三方短網址。
+guides/ 為建構前固定的完整套件。公開快照的 GUIDE.md 在獨立工作區還原為 SKILL.md；未安裝條件沒有額外 UI 套件。GraphvizOnline 使用 ecaf161aade6111e60f49abf03a5442a6f6beec5 的完整 396 檔輸入；來源、離線依賴與授權見其 [UPSTREAM.md](inputs/graph-notes/UPSTREAM.md)。執行期只供同源檔案、阻擋站外請求，所有條件均可使用本機壓縮連結，不建立第三方短網址。原始 Share 的實際連線與保留情況另由統一 G11 重驗裁定，原始評審判斷照原樣保存。
+
+## 最終獨立判斷
+
+候選對 Oil UI 的匿名視覺勝率為 9/9；對正式版的視覺為 7/9、易用性為 5/9、持續使用偏好為 4/9。續用偏好按題為泳賽 2/3、貼紙 1/3、圖形 1/3，合計及後兩題未達預定門檻。完整 [獨立採用審查](adoption-review/review.md)、[決定](decision.json) 與 [逐筆重算](results.json) 已保存。
+
+原始核心為 430/432。G11 的原分享流程因兩組初評採用不同解釋，另由新代理先固定方法後統一操作全部十二個成品；有效核心為 428/432。候選與正式均為 107/108。十二個連結都能重開相同 DOT 與 neato，八個成品保留原分享工作流程；原評分及全部偏好排序保留。見 [固定方法](adjudication/G11/METHOD-FROZEN.md)、[統一結果](adjudication/G11/results.json) 及 [公開檔案實際重播](adjudication/G11/publication-replay/readback.json)。
+
+採用審查另發現 Y35 的新工作遺失：加入 urgent 節點與 east→urgent 後為 588 字元、8 節點、10 邊；原生搜尋關閉後按工具列 Find，Ctrl+A 輸入搜尋詞，重新整理只剩 15 字元與零節點。Undo 與返回無法恢復。正式版 Y13 同序列重開保留全部新工作。此獨立補測存在 decision.json 的 supplementalMajorDataLoss，原始 432 項與評審欄位不回寫。
+
+已另修正正式版 Graph Review 的工具列搜尋，完整原生輸出及公開路徑重驗見 [後續修正](follow-up/graph-search/README.md)。本輪候選維持拒絕，下一輪依新的研究假設重新建構。

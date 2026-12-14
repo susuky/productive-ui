@@ -1,0 +1,14 @@
+digraph review {
+  graph [rankdir=LR, bgcolor="#f7f8fb"];
+  node [shape=box, style="rounded,filled", fillcolor="#e7edff", fontname="sans-serif"];
+  intake [label="Intake"];
+  check_east [label="Check"];
+  check_west [label="Check"];
+  records [label="Records"];
+  publish [label="Publish"];
+  intake -> check_east;
+  intake -> check_west;
+  check_east -> records;
+  check_west -> records;
+  records -> publish;
+}

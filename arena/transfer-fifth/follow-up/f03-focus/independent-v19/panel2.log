@@ -1,0 +1,527 @@
+[
+  [
+    'tools_rect',
+    'tools.square_rect_tool',
+    '',
+    ' forwards;\n' +
+      '        }\n' +
+      '        img {\n' +
+      '          border: none;\n' +
+      '          width: 24px;\n' +
+      '          height: 24px;\n' +
+      '        }\n' +
+      '        .overall.pressed .button-icon,\n' +
+      '        .overall.pressed .handle {\n' +
+      '          background-color: var(--icon-bg-color-hover) !important;\n' +
+      '        }\n' +
+      '        .overall.pressed .menu-button {\n' +
+      '          background-color: var(--icon-bg-color-hover) !important;\n' +
+      '        }\n' +
+      '        .disabled {\n' +
+      '          opacity: 0.3;\n' +
+      '          cursor: default;\n' +
+      '        }\n' +
+      '        .menu-button {\n' +
+      '          height: 24px;\n' +
+      '          width: 24px;\n' +
+      '          margin: 2px 1px 4px;\n' +
+      '          padding: 3px;\n' +
+      '          background-color: var(--icon-bg-color);\n' +
+      '          cursor: pointer;\n' +
+      '          position: relative;\n' +
+      '          border-radius: 3px;\n' +
+      '          overflow: hidden;\n' +
+      '        }\n' +
+      '        .handle {\n' +
+      '          height: 8px;\n' +
+      '          width: 8px;\n' +
+      '          background-image: url(./images/handle.svg);\n' +
+      '          position:absolute;\n' +
+      '          bottom: 0px;\n' +
+      '          right: 0px;\n' +
+      '        }\n' +
+      '        /* On touchscreens the first tap picks the tool, the next opens its variants. */\n' +
+      '        @media (pointer: coarse) {\n' +
+      '          .handle { pointer-events: none; }\n' +
+      '        }\n' +
+      '        .button-icon {\n' +
+      '        }\n' +
+      '        .menu {\n' +
+      '          position: fixed;\n' +
+      '          background: none !important;\n' +
+      '          display:none;\n' +
+      '          margin-left: 34px;\n' +
+      '        }\n' +
+      '        .open {\n' +
+      '          display: flex;\n' +
+      '        }\n' +
+      '        .menu-item {\n' +
+      '          align-content: flex-start;\n' +
+      '          height: 24px;\n' +
+      '          width: 24px;\n' +
+      '          top:0px;\n' +
+      '          left:0px;\n' +
+      '        }\n' +
+      '        .overall {\n' +
+      '          background: none !important;\n' +
+      '        }\n' +
+      '      </style>\n' +
+      '\n' +
+      '      <div class="overall">\n' +
+      '        <div class="menu">\n' +
+      '          <slot></slot>\n' +
+      '        </div>\n' +
+      '        <div class="menu-button" title="Square/Rect Tool ">\n' +
+      '          <img class="button-icon" src="./images/rect.svg" alt="icon">\n' +
+      '          <div class="handle"></div>\n' +
+      '        </div>\n' +
+      '      </div>'
+  ],
+  [
+    'tool_layerView',
+    'layer_view:buttons.0.title',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  @keyframes btnHover {\n' +
+      '    from {\n' +
+      '      background-color: var(--main-bg-color);\n' +
+      '    }\n' +
+      '\n' +
+      '    to {\n' +
+      '      background-color: var(--icon-bg-color-hover);\n' +
+      '    }\n' +
+      '  }\n' +
+      '  :host(:hover) :not(.disabled)\n' +
+      '  {\n' +
+      '    animation: btnHover 0.2s forwards;\n' +
+      '  }\n' +
+      '  div\n' +
+      '  {\n' +
+      '    height: 24px;\n' +
+      '    width: 24px;\n' +
+      '    margin: 4px 1px 4px;\n' +
+      '    padding: 3px;\n' +
+      '    background-color: var(--icon-bg-color);\n' +
+      '    cursor: pointer;\n' +
+      '    border-radius: 3px;\n' +
+      '  }\n' +
+      '  .small {\n' +
+      '    width: 14px;\n' +
+      '    height: 14px;\n' +
+      '    padding: 1px;\n' +
+      '    border-radius: 1px;\n' +
+      '  }\n' +
+      '  img {\n' +
+      '    border: none;\n' +
+      '    width: 100%;\n' +
+      '    height: 100%;\n' +
+      '  }\n' +
+      '  .pressed {\n' +
+      '    background-color: var(--icon-bg-color-hover);\n' +
+      '  }\n' +
+      '  .disabled {\n' +
+      '    opacity: 0.3;\n' +
+      '    cursor: default;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div title="Enable/Disable Layer View [Ctrl+Shift+L]">\n' +
+      '    <img alt="icon" src="./images/layer_view.svg">\n' +
+      '  </div>\n'
+  ],
+  [ 'sidepanels', '', 'Paper____', undefined ],
+  [
+    'sidepanel_handle',
+    'ui.panel_action',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  #layersLabel {\n' +
+      '    font-size: 13px;\n' +
+      '    line-height: normal;\n' +
+      '    font-weight: 700;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div id="sidepanel_handle" title="Click to open side panel">Panel</div>\n'
+  ],
+  [ 'sidepanel_content', '', 'Paper____', undefined ],
+  [ 'layerpanel', '', 'Paper____', undefined ],
+  [
+    'layersLabel',
+    null,
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  #layersLabel {\n' +
+      '    font-size: 13px;\n' +
+      '    line-height: normal;\n' +
+      '    font-weight: 700;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div id="layersLabel">Layers</div>\n'
+  ],
+  [ 'layerbuttons', '', '', undefined ],
+  [
+    'layer_new',
+    'layers.new',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  @keyframes btnHover {\n' +
+      '    from {\n' +
+      '      background-color: var(--main-bg-color);\n' +
+      '    }\n' +
+      '\n' +
+      '    to {\n' +
+      '      background-color: var(--icon-bg-color-hover);\n' +
+      '    }\n' +
+      '  }\n' +
+      '  :host(:hover) :not(.disabled)\n' +
+      '  {\n' +
+      '    animation: btnHover 0.2s forwards;\n' +
+      '  }\n' +
+      '  div\n' +
+      '  {\n' +
+      '    height: 24px;\n' +
+      '    width: 24px;\n' +
+      '    margin: 4px 1px 4px;\n' +
+      '    padding: 3px;\n' +
+      '    background-color: var(--icon-bg-color);\n' +
+      '    cursor: pointer;\n' +
+      '    border-radius: 3px;\n' +
+      '  }\n' +
+      '  .small {\n' +
+      '    width: 14px;\n' +
+      '    height: 14px;\n' +
+      '    padding: 1px;\n' +
+      '    border-radius: 1px;\n' +
+      '  }\n' +
+      '  img {\n' +
+      '    border: none;\n' +
+      '    width: 100%;\n' +
+      '    height: 100%;\n' +
+      '  }\n' +
+      '  .pressed {\n' +
+      '    background-color: var(--icon-bg-color-hover);\n' +
+      '  }\n' +
+      '  .disabled {\n' +
+      '    opacity: 0.3;\n' +
+      '    cursor: default;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div title="New Layer " class="small">\n' +
+      '    <img alt="icon" src="./images/new.svg">\n' +
+      '  </div>\n'
+  ],
+  [
+    'layer_delete',
+    'layers.del',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  @keyframes btnHover {\n' +
+      '    from {\n' +
+      '      background-color: var(--main-bg-color);\n' +
+      '    }\n' +
+      '\n' +
+      '    to {\n' +
+      '      background-color: var(--icon-bg-color-hover);\n' +
+      '    }\n' +
+      '  }\n' +
+      '  :host(:hover) :not(.disabled)\n' +
+      '  {\n' +
+      '    animation: btnHover 0.2s forwards;\n' +
+      '  }\n' +
+      '  div\n' +
+      '  {\n' +
+      '    height: 24px;\n' +
+      '    width: 24px;\n' +
+      '    margin: 4px 1px 4px;\n' +
+      '    padding: 3px;\n' +
+      '    background-color: var(--icon-bg-color);\n' +
+      '    cursor: pointer;\n' +
+      '    border-radius: 3px;\n' +
+      '  }\n' +
+      '  .small {\n' +
+      '    width: 14px;\n' +
+      '    height: 14px;\n' +
+      '    padding: 1px;\n' +
+      '    border-radius: 1px;\n' +
+      '  }\n' +
+      '  img {\n' +
+      '    border: none;\n' +
+      '    width: 100%;\n' +
+      '    height: 100%;\n' +
+      '  }\n' +
+      '  .pressed {\n' +
+      '    background-color: var(--icon-bg-color-hover);\n' +
+      '  }\n' +
+      '  .disabled {\n' +
+      '    opacity: 0.3;\n' +
+      '    cursor: default;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div title="Delete Layer " class="small">\n' +
+      '    <img alt="icon" src="./images/delete.svg">\n' +
+      '  </div>\n'
+  ],
+  [
+    'layer_rename',
+    'layers.rename',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  @keyframes btnHover {\n' +
+      '    from {\n' +
+      '      background-color: var(--main-bg-color);\n' +
+      '    }\n' +
+      '\n' +
+      '    to {\n' +
+      '      background-color: var(--icon-bg-color-hover);\n' +
+      '    }\n' +
+      '  }\n' +
+      '  :host(:hover) :not(.disabled)\n' +
+      '  {\n' +
+      '    animation: btnHover 0.2s forwards;\n' +
+      '  }\n' +
+      '  div\n' +
+      '  {\n' +
+      '    height: 24px;\n' +
+      '    width: 24px;\n' +
+      '    margin: 4px 1px 4px;\n' +
+      '    padding: 3px;\n' +
+      '    background-color: var(--icon-bg-color);\n' +
+      '    cursor: pointer;\n' +
+      '    border-radius: 3px;\n' +
+      '  }\n' +
+      '  .small {\n' +
+      '    width: 14px;\n' +
+      '    height: 14px;\n' +
+      '    padding: 1px;\n' +
+      '    border-radius: 1px;\n' +
+      '  }\n' +
+      '  img {\n' +
+      '    border: none;\n' +
+      '    width: 100%;\n' +
+      '    height: 100%;\n' +
+      '  }\n' +
+      '  .pressed {\n' +
+      '    background-color: var(--icon-bg-color-hover);\n' +
+      '  }\n' +
+      '  .disabled {\n' +
+      '    opacity: 0.3;\n' +
+      '    cursor: default;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div title="Rename Layer " class="small">\n' +
+      '    <img alt="icon" src="./images/text.svg">\n' +
+      '  </div>\n'
+  ],
+  [
+    'layer_up',
+    'layers.move_up',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  @keyframes btnHover {\n' +
+      '    from {\n' +
+      '      background-color: var(--main-bg-color);\n' +
+      '    }\n' +
+      '\n' +
+      '    to {\n' +
+      '      background-color: var(--icon-bg-color-hover);\n' +
+      '    }\n' +
+      '  }\n' +
+      '  :host(:hover) :not(.disabled)\n' +
+      '  {\n' +
+      '    animation: btnHover 0.2s forwards;\n' +
+      '  }\n' +
+      '  div\n' +
+      '  {\n' +
+      '    height: 24px;\n' +
+      '    width: 24px;\n' +
+      '    margin: 4px 1px 4px;\n' +
+      '    padding: 3px;\n' +
+      '    background-color: var(--icon-bg-color);\n' +
+      '    cursor: pointer;\n' +
+      '    border-radius: 3px;\n' +
+      '  }\n' +
+      '  .small {\n' +
+      '    width: 14px;\n' +
+      '    height: 14px;\n' +
+      '    padding: 1px;\n' +
+      '    border-radius: 1px;\n' +
+      '  }\n' +
+      '  img {\n' +
+      '    border: none;\n' +
+      '    width: 100%;\n' +
+      '    height: 100%;\n' +
+      '  }\n' +
+      '  .pressed {\n' +
+      '    background-color: var(--icon-bg-color-hover);\n' +
+      '  }\n' +
+      '  .disabled {\n' +
+      '    opacity: 0.3;\n' +
+      '    cursor: default;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div title="Move Layer Up " class="small">\n' +
+      '    <img alt="icon" src="./images/go_up.svg">\n' +
+      '  </div>\n'
+  ],
+  [
+    'layer_down',
+    'layers.move_down',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  @keyframes btnHover {\n' +
+      '    from {\n' +
+      '      background-color: var(--main-bg-color);\n' +
+      '    }\n' +
+      '\n' +
+      '    to {\n' +
+      '      background-color: var(--icon-bg-color-hover);\n' +
+      '    }\n' +
+      '  }\n' +
+      '  :host(:hover) :not(.disabled)\n' +
+      '  {\n' +
+      '    animation: btnHover 0.2s forwards;\n' +
+      '  }\n' +
+      '  div\n' +
+      '  {\n' +
+      '    height: 24px;\n' +
+      '    width: 24px;\n' +
+      '    margin: 4px 1px 4px;\n' +
+      '    padding: 3px;\n' +
+      '    background-color: var(--icon-bg-color);\n' +
+      '    cursor: pointer;\n' +
+      '    border-radius: 3px;\n' +
+      '  }\n' +
+      '  .small {\n' +
+      '    width: 14px;\n' +
+      '    height: 14px;\n' +
+      '    padding: 1px;\n' +
+      '    border-radius: 1px;\n' +
+      '  }\n' +
+      '  img {\n' +
+      '    border: none;\n' +
+      '    width: 100%;\n' +
+      '    height: 100%;\n' +
+      '  }\n' +
+      '  .pressed {\n' +
+      '    background-color: var(--icon-bg-color-hover);\n' +
+      '  }\n' +
+      '  .disabled {\n' +
+      '    opacity: 0.3;\n' +
+      '    cursor: default;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div title="Move Layer Down " class="small">\n' +
+      '    <img alt="icon" src="./images/go_down.svg">\n' +
+      '  </div>\n'
+  ],
+  [
+    'layer_moreopts',
+    'common.more_opts',
+    '',
+    '\n' +
+      '  <style>\n' +
+      '  @keyframes btnHover {\n' +
+      '    from {\n' +
+      '      background-color: var(--main-bg-color);\n' +
+      '    }\n' +
+      '\n' +
+      '    to {\n' +
+      '      background-color: var(--icon-bg-color-hover);\n' +
+      '    }\n' +
+      '  }\n' +
+      '  :host(:hover) :not(.disabled)\n' +
+      '  {\n' +
+      '    animation: btnHover 0.2s forwards;\n' +
+      '  }\n' +
+      '  div\n' +
+      '  {\n' +
+      '    height: 24px;\n' +
+      '    width: 24px;\n' +
+      '    margin: 4px 1px 4px;\n' +
+      '    padding: 3px;\n' +
+      '    background-color: var(--icon-bg-color);\n' +
+      '    cursor: pointer;\n' +
+      '    border-radius: 3px;\n' +
+      '  }\n' +
+      '  .small {\n' +
+      '    width: 14px;\n' +
+      '    height: 14px;\n' +
+      '    padding: 1px;\n' +
+      '    border-radius: 1px;\n' +
+      '  }\n' +
+      '  img {\n' +
+      '    border: none;\n' +
+      '    width: 100%;\n' +
+      '    height: 100%;\n' +
+      '  }\n' +
+      '  .pressed {\n' +
+      '    background-color: var(--icon-bg-color-hover);\n' +
+      '  }\n' +
+      '  .disabled {\n' +
+      '    opacity: 0.3;\n' +
+      '    cursor: default;\n' +
+      '  }\n' +
+      '  </style>\n' +
+      '  <div title="More options " class="small">\n' +
+      '    <img alt="icon" src="./images/context_menu.svg">\n' +
+      '  </div>\n'
+  ],
+  [ 'layerlist', '', 'Paper____', undefined ],
+  [
+    'selLayerNames',
+    'layers.move_selected',
+    '',
+    '\n' +
+      '<style>\n' +
+      'select {\n' +
+      '  margin-top: 8px;\n' +
+      '  background-color: var(--input-color);\n' +
+      '  appearance: none;\n' +
+      '  outline: none;\n' +
+      '  padding: 3px;\n' +
+      '}\n' +
+      'label {\n' +
+      '  margin-left: 2px;\n' +
+      '}\n' +
+      '::slotted(*) {\n' +
+      '  padding:0;\n' +
+      '  width:100%;\n' +
+      '}\n' +
+      '</style>\n' +
+      '  <label>Move elements to:</label>\n' +
+      '  <select title="Move selected elements to a different layer" disabled="disabled"><option value="Paper">Paper</option></select>\n' +
+      '\n'
+  ]
+] Nest!
+IceTea
+Mint
+Soda
+Palettes
+
+study.svg
+
+	Paper
+_	
+_	
+_	
+_	
+rect Nest!
+IceTea
+Mint
+Soda
+Palettes
+
+study.svg
+
+	Paper
+_	
+_	
+_	
+_	

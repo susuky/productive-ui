@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Paperform · A4 sticker editor</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="Paperform">
+      <path fill="#253bd6" d="M3 1h26a2 2 0 0 1 2 2v16L19 31H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/>
+      <path fill="#b1e7bb" d="M19 31v-9a3 3 0 0 1 3-3h9Z"/>
+      <path stroke="white" stroke-width="2.5" d="M7 10h15M7 16h8"/>
+    </svg>
+    <strong>Paperform</strong>
+  </div>
+  <details>
+    <summary aria-label="Project menu" title="Project"><span id="project">Project</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="menu">
+      <strong>Project</strong>
+      <button id="import"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3ZM3 6V4h7l2 2"/></svg>Import JSON</button>
+      <button id="export"><svg viewBox="0 0 24 24"><path d="M12 17V3m-5 5 5-5 5 5M4 14v7h16v-7"/></svg>Export JSON</button>
+    </div>
+  </details>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <nav aria-label="Project tools">
+    <button id="undo" aria-label="Undo" title="Undo (Ctrl or ⌘ + Z)" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></svg><span>Undo</span></button>
+    <button id="save" title="Save in this browser (Ctrl or ⌘ + S)">Save</button>
+    <button id="download" aria-label="Download SVG" title="Download SVG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>SVG</button>
+    <button id="print" class="primary" aria-label="Print" title="Print this page"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3m-12-3h12v7H6zM17 11h1"/></svg><span>Print</span></button>
+  </nav>
+</header>
+<main>
+  <section class="workspace" aria-label="Page preview">
+    <div class="page-bar">
+      <div id="pages" role="group" aria-label="Pages"></div>
+      <button id="status" aria-live="polite">Loading…</button>
+    </div>
+    <div class="board">
+      <svg id="paper" role="group" aria-label="A4 sticker sheet" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div class="foot">
+      <span class="key">5 mm safe area</span><span>A4 · 210 × 297 mm</span>
+      <div id="warning" role="status"></div><button id="fix" title="Move to the nearest free spot">Find space</button>
+    </div>
+  </section>
+  <section class="inventory" aria-label="Stickers on this page">
+    <div class="heading"><h2>Stickers <span id="count"></span></h2>
+      <button id="filter" aria-pressed="false" title="Show flagged stickers only"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg>Flagged</button>
+      <button id="closeList" class="mobile" aria-label="Close sticker list"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div id="list"></div>
+  </section>
+  <section class="properties" aria-label="Sticker properties" data-mode="geometry">
+    <div class="heading desktop"><h2>Selection</h2><span id="number"></span></div>
+    <div class="current">
+      <div id="identity" class="desktop"></div>
+      <button id="picker" class="mobile" aria-label="Stickers" aria-controls="list"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button type="button" class="mobile mode" id="typeMode" title="Edit text and printed date" aria-label="Edit text and printed date" aria-pressed="false">Aa</button>
+      <button type="button" class="mobile mode" id="moveMode" title="Nudge position" aria-label="Nudge position" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg></button>
+      <button id="left" title="Rotate left 90°" aria-label="Rotate left 90°"><svg viewBox="0 0 24 24"><path d="M4 3v6h6M4 9a8.5 8.5 0 1 1 .4 7"/></svg></button>
+      <button id="right" title="Rotate right 90°" aria-label="Rotate right 90°"><svg viewBox="0 0 24 24"><path d="M20 3v6h-6m6 0a8.5 8.5 0 1 0-.4 7"/></svg></button>
+    </div>
+    <form id="edit" autocomplete="off">
+      <div class="geometry">
+        <fieldset><legend>Position <small>mm</small></legend>
+          <label>X<input name="x" type="number" step="any" required></label>
+          <label>Y<input name="y" type="number" step="any" required></label>
+        </fieldset>
+        <fieldset><legend>Size <small>mm</small></legend>
+          <label>Width<input name="width" type="number" step="any" min="0.1" required></label>
+          <label>Height<input name="height" type="number" step="any" min="0.1" required></label>
+        </fieldset>
+        <label class="angle"><span class="desktop">Rotation</span><span class="mobile">Angle</span><input name="rotation" aria-label="Rotation in degrees" type="number" step="any" required></label>
+      </div>
+      <div class="move">
+        <span class="desktop">Nudge</span>
+        <select id="step" aria-label="Nudge step"><option>0.1 mm</option><option selected>1 mm</option><option>5 mm</option></select>
+        <button type="button" data-move="ArrowLeft" aria-label="Move left"><svg viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-move="ArrowRight" aria-label="Move right"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <button type="button" data-move="ArrowUp" aria-label="Move up"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 11l7-7 7 7"/></svg></button>
+        <button type="button" data-move="ArrowDown" aria-label="Move down"><svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></button>
+      </div>
+      <div class="wording">
+        <label>Text<input id="text" name="text" type="text"></label>
+        <label>Printed date<input id="date" name="date" type="text" placeholder="Optional"></label>
+      </div>
+    </form>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<div id="output" aria-hidden="true"></div>
+</body>
+</html>

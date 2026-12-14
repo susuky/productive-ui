@@ -1,0 +1,220 @@
+{
+  "index.html": [
+    [
+      46,
+      "  <button id=\"share\" class=\"primary\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-share\"/></svg> Share</button>"
+    ],
+    [
+      110,
+      "<dialog id=\"share-dialog\">"
+    ],
+    [
+      111,
+      "  <div class=\"bar\"><h1>Share graph</h1><button class=\"square close\" aria-label=\"Close\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-close\"/></svg></button></div>"
+    ],
+    [
+      112,
+      "  <label class=\"check\"><input type=\"checkbox\" id=\"include\" checked> Include notes and selected node</label>"
+    ],
+    [
+      113,
+      "  <div class=\"copyrow\"><input id=\"shareurl\" aria-label=\"Share URL\" readonly><button id=\"copy\" class=\"primary\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-copy\"/></svg> Copy link</button></div>"
+    ],
+    [
+      114,
+      "  <p id=\"copy-message\" role=\"status\">Open the link on another device to continue.</p>"
+    ],
+    [
+      168,
+      "  <script src=\"review.js\"></script>"
+    ],
+    [
+      169,
+      "  <script src=\"main.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ]
+  ],
+  "main.js": [
+    [
+      66,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      67,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      68,
+      "    errorEl = document.querySelector(\"#error\");"
+    ],
+    [
+      69,
+      ""
+    ],
+    [
+      70,
+      "  const review = createGraphReview({"
+    ],
+    [
+      71,
+      "    editor, engineEl, formatEl, rawEl, shareURLEl, updateState, renderGraph,"
+    ],
+    [
+      72,
+      "    show_status, panZoom: () => panZoom"
+    ],
+    [
+      128,
+      "  // Local compressed URL from the upstream Share fallback."
+    ],
+    [
+      129,
+      "  function copyShareURL() {"
+    ],
+    [
+      130,
+      "    const rawContent = editor.getSession().getDocument().getValue();"
+    ],
+    [
+      131,
+      "    const compressedContent = LZString.compressToEncodedURIComponent(rawContent);"
+    ],
+    [
+      132,
+      "    const compressedUrl = new URL(location.href);"
+    ],
+    [
+      133,
+      "    for (const key of [\"raw\", \"url\", \"compressed\"]) compressedUrl.searchParams.delete(key);"
+    ],
+    [
+      134,
+      "    compressedUrl.searchParams.set(\"engine\", engineEl.value);"
+    ],
+    [
+      135,
+      "    compressedUrl.searchParams.set(\"compressed\", compressedContent);"
+    ],
+    [
+      136,
+      "    review.share(compressedUrl);"
+    ],
+    [
+      137,
+      "  }"
+    ],
+    [
+      383,
+      "  shareEl.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      406,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      407,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      408,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      409,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      410,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      411,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      412,
+      "    } else {"
+    ],
+    [
+      413,
+      "      show_error({ message: `invalid engine ${engine} selected` });"
+    ],
+    [
+      414,
+      "    }"
+    ],
+    [
+      454,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      455,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      456,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ]
+  ],
+  "review.js": [
+    [
+      273,
+      "  function populateLink() {"
+    ],
+    [
+      274,
+      "    shareURL.hash = $('include').checked ? '#review=' + meta() : '';"
+    ],
+    [
+      275,
+      "    shareURLEl.value = shareURL.href;"
+    ],
+    [
+      276,
+      "    $('copy-message').textContent = $('include').checked ?"
+    ],
+    [
+      277,
+      "      'Open the link on another device to continue.' : 'This link includes the graph and layout engine.';"
+    ],
+    [
+      278,
+      "  }"
+    ],
+    [
+      279,
+      ""
+    ],
+    [
+      280,
+      "  function share(url) {"
+    ],
+    [
+      281,
+      "    shareURL = url;"
+    ],
+    [
+      282,
+      "    $('include').checked = true;"
+    ],
+    [
+      283,
+      "    populateLink();"
+    ],
+    [
+      284,
+      "    $('share-dialog').showModal();"
+    ],
+    [
+      285,
+      "    shareURLEl.focus();"
+    ],
+    [
+      286,
+      "    shareURLEl.select();"
+    ],
+    [
+      287,
+      "  }"
+    ]
+  ]
+}

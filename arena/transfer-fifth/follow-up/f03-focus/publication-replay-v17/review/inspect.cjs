@@ -1,0 +1,7 @@
+const {launch,editor,screens,snapshot}=require('../helpers/editor.cjs')
+;(async()=>{const b=await launch(); try{const e=await editor(b,'../site',screens[2]),p=e.page;await e.open('coast.svg','quay');await e.shape('quay');
+for(const a of ['#rect_width','#rect_rx','#selected_x','#angle','#blur','#elem_id','#tool_undo','#main_button','#tool_layerView']) console.log(a,await p.locator(a).evaluate(x=>x.outerHTML.slice(0,260)+'\n'+x.shadowRoot?.innerHTML.replace(/<style[^>]*>[\s\S]*?<\/style>/g,'').replace(/<svg[^>]*>[\s\S]*?<\/svg>/g,'').replace(/\s+/g,' ').slice(-900)))
+console.log(await p.evaluate(()=>[...document.querySelectorAll('*')].filter(x=>x.id&&x.scrollWidth>x.clientWidth&&x.clientWidth).map(x=>[x.id,x.clientWidth,x.scrollWidth])))
+await e.act('#palette-toggle');await p.screenshot({path:'pal.png'});console.log(await p.evaluate(()=>document.querySelector('#palette-toggle').parentNode.outerHTML.slice(0,2400))); console.log(await p.locator('button:visible').evaluateAll(es=>es.map(e=>[e.id,e.title,e.textContent,e.className])));await e.act('#palette-toggle');
+await e.act('#svgcontent #captain');console.log(await p.evaluate(()=>[document.activeElement.id,document.querySelector('#text').outerHTML]));await e.act('#svgcontent #captain');console.log(await p.evaluate(()=>[document.activeElement.id,document.querySelector('#text').outerHTML]));await p.keyboard.type('qR');console.log(await p.evaluate(()=>[document.activeElement.id,document.querySelector('#captain').outerHTML]));await p.screenshot({path:'txt.png'})
+}finally{await b.close()}})()

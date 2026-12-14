@@ -1,0 +1,40 @@
+cases.bounds=async({start,events,same,check})=>{
+ const t=await start();await t.open();const {p,L,snap,shape,a,k,key,edit,undo,redo,save,native}=t
+ await shape('brick');events.push(await L('#rect_width elix-number-spin-box, #opacity elix-number-spin-box').evaluateAll(ns=>ns.map(n=>n.outerHTML)))
+ const get=(v,key)=>key==='rect_width'?v.ob.brick.box[2]:+v.ob.brick.visible[2]*100
+ for(const [i,[field,val,finish,want]] of [['rect_width','1','ArrowDown',1],['rect_width','1px','#rect_width #downButton button',1],['opacity','100','ArrowUp',100],['opacity','0','ArrowDown',0],['opacity','101','Enter',100],['opacity','87','Enter',87],['rect_width','-4','Enter',1],['rect_width','0','Enter',1]].entries()){
+ const tag='bounds-'+i
+ if(!(await w.selection(p)).includes('brick'))await shape('brick');const start=await snap(tag+'-before')
+ await edit(field,val,finish);const v=await snap(tag,true),actual=get(v,field);check([field,val,finish].join(' '),near(actual,want),actual,want)
+ if(field==='rect_width'&&actual<=0){await save(tag);await native(tag)}
+ if(v.undo>start.undo){const r=await undo(tag+'-undo');check('undo '+tag,near(get(r,field),get(start,field)),get(r,field),get(start,field))}
+ }
+}
+cases.drawing=async({start,same,check,width})=>{
+ const t=await start(),{open,a,shape,snap,key,point,drag,undo,redo,save,native,edit,p}=t
+ await open();await a('se-text#sidepanel_handle');await a('#layer_new');await t.s();await a('se-text#sidepanel_handle');await t.s();const layer=await snap('layer',true);check('layer',layer.layers.includes('Coral '+width),layer.layers)
+ const [x,y]=await point('#canvasBackground',0,0)
+ await a('#tools_rect');await drag(x+60,y+128,x+115,y+166);const s1=await snap('draw-rect',true),rect=Object.values(s1.ob).find(o=>o.tag==='rect'&&!layer.ob[o.a.id]);check('new rectangle',!!rect,rect)
+ await a('#tool_line');await drag(x+67,y+52,x+173,y+87);const s2=await snap('draw-line',true),line=Object.values(s2.ob).find(o=>o.tag==='line');check('new line',!!line,line)
+ if(rect&&line){
+ await a('#tool_select');await shape(rect.a.id);await edit('angle','27.5','Enter');const angle=await snap('rotate',true);check('rotate',angle.ob[rect.a.id].a.transform?.includes('27.5'),angle.ob[rect.a.id].a)
+ const b=await undo('undo-rotate');check('rotation undo',!b.ob[rect.a.id].a.transform,b.ob[rect.a.id].a)
+ const f=await redo('redo-rotate');same('rotation redo',f.ob[rect.a.id].a.transform,angle.ob[rect.a.id].a.transform)
+ await shape(rect.a.id);await shape(line.a.id,true);await t.sel('pair',[rect.a.id,line.a.id]);await a('#tool_group');const g=await snap('group',true);check('group',!!g.ob[rect.a.id].parent&&g.ob[rect.a.id].parent===g.ob[line.a.id].parent,g.sel)
+ await a('#tool_ungroup');const ug=await snap('ungroup');check('ungroup',g.ob[rect.a.id].parent!==ug.ob[rect.a.id].parent,ug.sel)
+ await undo('ungroup-undo');await redo('ungroup-redo')
+ }
+ const {f}=await save('drawing');const v=await native('drawing');same('layer export',v.layers,layer.layers);check('valid rotation',!/(?:NaN|undefined|Infinity)/.test(fs.readFileSync(f,'utf8')));const r=await start();await r.open(f,rect?.a.id||'brick');same('reopen layers',(await r.snap('drawing-reopen',true)).layers,layer.layers)
+}
+cases.timeline=async({start,same,check,width,events})=>{
+ const t=await start(),{open,a,L,snap,shape,make,hex,exp,imp,toggle,undo,redo,color,key,save,native}=t;await open();await shape('brick')
+ const states=[],snapshot=v=>[v.ob.brick.a.x,v.ob.brick.fill,v.names,v.palette,v.colors,v.file,v.undo],record=async tag=>{const v=await snap(tag,true);if(states.length)same(tag+' single',v.undo,states.at(-1).at(-1)+1);states.push(snapshot(v));return v},ed=async cb=>{await a('#palette-edit');await cb();await a('#palette-save');await t.s()},pick=async()=>{if(!(await w.selection(t.p)).includes('brick'))await shape('brick')}
+ await toggle();await record('start');await make();const made=await record('new');const {f}=await exp('fresh');await ed(async()=>{});const no=await snap('no-change');same('no changes',snapshot(no),snapshot(made))
+ await color(sw[0]);await record('paint');await ed(()=>L('#palette-name').fill('Echo '+width));await record('rename');await toggle(false);await shape('brick');await key('ArrowRight');await toggle();await record('move')
+ await ed(()=>hex(2,sw[3]));await record('color');await ed(()=>a('[aria-label="Move color 1 down"]'));await record('reorder');await pick();await color(sw[3]);await record('second-paint');await ed(()=>a('[aria-label="Remove color 3"]'));await record('remove-color')
+ await a('#palette-edit');await a('#palette-delete');await a('#palette-delete');await t.s();await record('delete-palette');await imp(f);await record('import');await imp(f);await record('same-name')
+ for(let i=states.length-2;i>=0;i--){const v=await undo('back-'+i);same('undo '+i,snapshot(v),states[i])}
+ for(let i=1;i<states.length;i++){const v=await redo('again-'+i);same('redo '+i,snapshot(v),states[i])}
+ const {orig}=await save('history');same('filename',orig,'Harbor.svg');const v=await native('history');same('history XML',[v.ob.brick.a.x,v.ob.brick.fill],states.at(-1).slice(0,2));const e=await w.openEditorPage(t.p.context());try{await e.act('#palette-toggle');const z=await e.page.evaluate(inspect,false);events.push({n:'same-context',...z});same('palette persistence',z.names,states.at(-1)[2])}finally{await e.page.close()}
+}
+

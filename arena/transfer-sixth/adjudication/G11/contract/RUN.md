@@ -1,0 +1,12 @@
+# Work order
+
+Record current runner UTC as startedAt at your first workspace read. Read input/TASK.md and its supplied files. Use guide/SKILL.md and relevant assigned material when present. Work independently in this directory. Do not inspect parent research, other runs, evaluation files, hidden data or another design skill. Do not involve other workers. Keep input and the assigned guide unchanged.
+
+Build the working static product in site/ with site/index.html as its entry. A supplied existing product is already copied there when relevant. Preserve its original data, complete source, functions and licenses. Keep runtime assets together so it works offline over HTTP at any directory path. For the supplied mature graph product, keep the complete original Ace and runtime files available, including all editor settings and native output formats.
+
+Use normal keyboard navigation on desktop and touch on phones. The product must work at 1440×900 desktop and 390×640 and 320×480 phone viewports. The common browser uses en-US, device scale 1, and isMobile/hasTouch on phones; record the actual CSS viewport rather than changing the test browser to disguise a layout issue. Keep your own checks, screenshots and work material in output/. Use the installed Node, Playwright and Chromium in the background and free public references as needed. At runtime, testing serves the product from one HTTP origin and blocks outside requests. Keep its runtime local. Development can still consult free public sources. Do not create external short links: for Graphviz Share, block the AllOrigins/is.gd requests and use the original compressed-URL fallback. Stop temporary servers and browsers on completion. No paid services, extra models, GPU work, new hashes/checksums, commits, publishing, work cards or changes outside this run.
+
+Aim for 900 working seconds including your checks. This is a soft target. Record actual UTC elapsed time; deduct only observed queue time and report that separately. Retain actual failures, unfinished work, interruptions and outside interventions. Submit your first outcome once by writing delivery.json here, using:
+startedAt and endedAt as UTC timestamps, observedWorkingSeconds, observedQueueSeconds, actualTokens: null, costUSD: null, entry: "site/index.html", httpRoot: "site", checks (actual checks and outcomes), interventions (empty when none).
+
+Stop writing when submitted. Do not revise the first submission, expose assignment details in the product, or describe planned checks as completed.

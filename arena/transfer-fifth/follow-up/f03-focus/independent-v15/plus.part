@@ -1,0 +1,19 @@
+cases.visible=async({start,same,check})=>{
+ const t=await start();await t.open('Storm.svg','brick');await t.shape('r2');const orig=await t.snap('distinct',true)
+ const expected=(n,s,fill,stroke)=>{same(n+' fill',paint(s,'fill'),fill);same(n+' stroke',paint(s,'stroke'),stroke);same(n+' layout',layout(s,'rime'),layout(orig,'rime'))}
+ await t.make();await t.color(sw[0]);await t.color(sw[1],true);const uniform=await t.snap('uniform',true)
+ const fill=Array(3).fill(rgb(sw[0])),stroke=Array(3).fill(rgb(sw[1]))
+ expected('uniform',uniform,fill,stroke);const back=await t.undo('stroke-undo',true);expected('stroke undo',back,fill,paint(orig,'stroke'));const old=await t.undo('fill-undo',true);expected('undo original',old,paint(orig,'fill'),paint(orig,'stroke'))
+ await t.save('old');const xmlOld=await t.native('old');expected('old XML',xmlOld,paint(orig,'fill'),paint(orig,'stroke'))
+ await t.redo('first-step');expected('restored',await t.redo('redo-both'),fill,stroke)
+ const {f}=await t.save('bright');expected('bright XML',await t.native('bright'),fill,stroke)
+ const u=await start();await u.open(f,'rime');const opened=await u.snap('reopen',true);expected('reopen',opened,fill,stroke)
+ await u.a('#tool_text');await u.a('#r2');await u.key('End');await u.k.type('Z9');const typed=await u.snap('typed',true);same('continue typing',typed.ob.rime.txt,'BOAT99Z9');same('text fill after typing',typed.ob.rime.fill,rgb(sw[0]));same('text stroke after typing',typed.ob.rime.stroke,rgb(sw[1]));await u.key('Escape');await u.save('typed');const q=await u.native('typed');same('typed XML',q.ob.rime.txt,'BOAT99Z9')
+}
+cases.unitmatrix=async({start,same,check,events})=>{
+ const t=await start();await t.open();let j=0
+ for(const how of ['type','paste','clipboard'])for(const [val,expected] of [['25.37px',25.37],['12.7mm',48],['0.635cm',24],['0.40625in',39],['24.75pt',33],['1.875pc',30],['18%',39.96]]){
+ const id='trial-'+j,finish=['Enter','Tab','#sloop'][j++%3];await t.shape('brick');const before=await t.snap(id+'-before');const draft=await t.edit('rect_width',val,finish,how);same(id+' draft',draft,val);const v=await t.snap(id);same(id+' step',v.undo,before.undo+1);check(id+' width',near(v.ob.brick.box[2],expected,.01),v.ob.brick.box[2],expected);const b=await t.undo(id+'-undo');check(id+' undo',near(b.ob.brick.box[2],before.ob.brick.box[2],.01),b.ob.brick.box[2]);const r=await t.redo(id+'-redo');check(id+' redo',near(r.ob.brick.box[2],expected,.01),r.ob.brick.box[2]);if(val.endsWith('%')){await t.save(id);const x=await t.native(id);check(id+' native width',near(x.ob.brick.box[2],expected,.01),x.ob.brick.box[2])}
+ }
+}
+

@@ -1,0 +1,29 @@
+
+test('caret',async({env,check,record})=>{
+ for(let [label,k,redo] of [['undo','Control',false],['redo','Control',true],['latin','Control',true],['meta','Meta',true]]){
+  let e=await env()
+  await e.text('simple');await e.press('Home');await e.press('ArrowRight');await e.snap('start')
+  let ch=label==='latin'?'w':'如'
+  if(label==='latin')await e.type(ch);else await e.ime(['ㄖ','ㄖㄨ'],'如')
+  await e.snap('inserted')
+  await e.press(k+'+z');await e.snap('undo')
+  if(redo){await e.press(k+'+y');await e.snap('redo')}
+  await e.type('2');let now=await e.snap('after-2'),expected='S'+(redo?ch:'')+'2oda'
+  check(now.els.simple.str===expected,label+' caret',now.els.simple.str,expected)
+  await e.a('#tool_select');let f=await e.saveAs(label)
+  const o=await env(f);await o.text('simple');await o.press('Home');await o.type('k');await o.snap('fresh-'+label);await o.ctx.close()
+ }
+})
+test('tools',async({env,check,record})=>{
+ let e=await env();await e.hit('sheet');await e.hit('kite',true)
+ record('controls',await e.p.evaluate(()=>Array.from(document.querySelectorAll('[id]')).filter(e=>e.getBoundingClientRect().width&&/(group|layer|multi)/i.test(e.id)).map(e=>[e.id,e.title])))
+ await e.a('se-text#sidepanel_handle');await e.a('#layer_new');await e.settle()
+ record('dialog',await e.p.evaluate(()=>[document.activeElement.id,document.body.innerText,Array.from(document.querySelectorAll('[id]')).filter(e=>e.getBoundingClientRect().width&&/(dialog|layer|ok|cancel)/i.test(e.id)).map(e=>[e.id,e.title])]))
+ await e.press('Control+a');await e.type('Sprig');await e.press('Enter');await e.settle();await e.snap('after-layer')
+})
+test('baseline',async({env,check,record})=>{
+ let e=await env()
+ await e.text('one');await e.press('End');await e.snap('nav-words');await e.type('H');await e.snap('edit-words');await e.a('#tool_select');await e.saveAs('word-edit')
+ await e.hit('sheet');await e.edit('rect_rx','2.624mm','Enter');await e.snap('units');await e.edit('rect_width','.427','ArrowDown');await e.snap('units-step');await e.saveAs('numeric')
+})
+

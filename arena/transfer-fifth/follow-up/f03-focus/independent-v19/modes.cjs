@@ -1,0 +1,6 @@
+const {launch,screens,editor} = require('../replay-support/editor.cjs')
+;(async()=>{let browser=await launch();let errors=[];try{await Promise.all(screens.map(async size=>{let {page:p,act,open,settle}=await editor(browser,'../reviewed-v19/site',size,errors)
+let log=async(label)=>console.log(size[0],label,await p.evaluate(()=>[document.activeElement.id,window.svgEditor.svgCanvas.getSelectedElements().filter(Boolean).map(el=>el.id),window.svgEditor.svgCanvas.getMode(),document.querySelector('#text').value,document.querySelector('#svgcontent #simple')?.outerHTML]))
+await open('study.svg','sheet');await act('#tool_text');await act('#svgcontent #simple');await settle();await log('2act');await p.keyboard.press('End');await p.keyboard.type('hi');await log('typed');await p.keyboard.press('Escape');await log('Escape');await act('#tool_select');await act('#svgcontent #sheet');await log('select')
+await act('#svgcontent #sheet');await act('#rect_rx input');await p.keyboard.press('Control+a');await p.keyboard.type('7.35%');await p.keyboard.press('Tab');console.log(size[0],await p.locator('#svgcontent #sheet').evaluate(e=>e.outerHTML))
+}))}finally{console.log(errors);await browser.close()}})()

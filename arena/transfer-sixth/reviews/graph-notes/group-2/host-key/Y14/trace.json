@@ -1,0 +1,273 @@
+{
+  "errors": [],
+  "missing": [],
+  "blocked": [],
+  "steps": [
+    [
+      "screenshot",
+      "default",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "",
+        "engine": "dot",
+        "graph": [
+          "intake",
+          "check_east",
+          "check_west",
+          "records",
+          "publish"
+        ],
+        "visible": "[shape=box, style=\"rounded,filled\", fillcolor\n      =\"#e7edff\", fontname=\"sans-serif\"];\n  intake [label=\"Intake\"];\n  check_east [label=\"Check\"];\n  check_west [label=\"Check\"];\n  records [label=\"Records\"];\n  publish [label=\"Publish\"];\n  intake -> check_east;\n  intake -> check_west;\n  check_east -> records;\n  check_west -> records;\n  records -> publish;\n}\nreview\n5 nodes · 5 edges\nIntake\nCheck\neast\nCheck\nwest\nRecords\nPublish\nCheck\ncheck_east\nIntake · intake\nCheck · check_east\nCheck · check_west\nRecords · records\nPublish · publish\nShow in DOT\nIncoming\n1\nIntake\nintake\nOutgoing\n1\nRecords\nrecords\nNote"
+      }
+    ],
+    [
+      "click",
+      "#open"
+    ],
+    [
+      "click",
+      "#example"
+    ],
+    [
+      "click",
+      "button[data-view=\"split\"]"
+    ],
+    [
+      "before",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      {
+        "active": "<button id=\"split\" data-view=\"split\" aria-pressed=\"true\"><i data-i=\"split\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M3",
+        "cursor": "display: block; transform: translate(12px, 0px); width: 8px; height: 22.6719px;",
+        "selected": []
+      }
+    ],
+    [
+      "click",
+      "#editor .ace_content"
+    ],
+    [
+      "key",
+      "Control+End"
+    ],
+    [
+      "insertText",
+      "  // note-34"
+    ],
+    [
+      "edit",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}  // note-34",
+      {
+        "active": "<textarea class=\"ace_text-input\" wrap=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"opacity: 0; font-size",
+        "cursor": "display: block; transform: translate(121px, 589px); width: 8px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": []
+      }
+    ],
+    [
+      "key",
+      "Control+z"
+    ],
+    [
+      "undo",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      {
+        "active": "<textarea class=\"ace_text-input\" wrap=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"opacity: 0; font-size",
+        "cursor": "display: block; transform: translate(20px, 589px); width: 8px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": []
+      }
+    ],
+    [
+      "key",
+      "Control+Shift+z"
+    ],
+    [
+      "redo",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}  // note-34",
+      {
+        "active": "<textarea class=\"ace_text-input\" wrap=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"opacity: 0; font-size",
+        "cursor": "display: block; transform: translate(121px, 589px); width: 8px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": [
+          "height: 22.6719px; width: 100.816px; top: 589.469px; left: 20.4014px;"
+        ]
+      }
+    ],
+    [
+      "key",
+      "Control+z"
+    ],
+    [
+      "key",
+      "Control+f"
+    ],
+    [
+      "insertText",
+      "cluster_1"
+    ],
+    [
+      "key",
+      "Enter"
+    ],
+    [
+      "find",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      {
+        "active": "<input class=\"ace_search_field\" placeholder=\"Search for\" spellcheck=\"false\" style=\"\">",
+        "cursor": "display: block; transform: translate(180px, 227px); width: 8px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": [
+          "height: 22.6719px; width: 75.6123px; top: 226.719px; left: 104.415px;"
+        ]
+      }
+    ],
+    [
+      "key",
+      "Escape"
+    ],
+    [
+      "click",
+      "#settings"
+    ],
+    [
+      "settings",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      {
+        "active": "<select id=\"-mode\"><option value=\"ace/mode/abap\">ABAP</option><option value=\"ace/mode/abc\">ABC</option><option value=\"ace/mode/act",
+        "cursor": "display: block; transform: translate(180px, 227px); width: 8px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": [
+          "height: 22.6719px; width: 75.6123px; top: 226.719px; left: 104.415px;"
+        ]
+      }
+    ],
+    [
+      "choose keyboard mode",
+      "Vim"
+    ],
+    [
+      "keyboard-mode",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      {
+        "active": "<button value=\"ace/keyboard/vim\" ace_selected_button=\"true\">Vim</button>",
+        "cursor": "display: block; transform: translate(180px, 227px); width: 8px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": [
+          "height: 22.6719px; width: 75.6123px; top: 226.719px; left: 104.415px;"
+        ]
+      }
+    ],
+    [
+      "key",
+      "Escape"
+    ],
+    [
+      "click",
+      "#editor .ace_content"
+    ],
+    [
+      "key",
+      "Escape"
+    ],
+    [
+      "key",
+      "g"
+    ],
+    [
+      "key",
+      "g"
+    ],
+    [
+      "key",
+      "0"
+    ],
+    [
+      "key",
+      "i"
+    ],
+    [
+      "insertText",
+      "// vim test\n"
+    ],
+    [
+      "key",
+      "Escape"
+    ],
+    [
+      "vim-edit",
+      "// vim test\ndigraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      {
+        "active": "<textarea class=\"ace_text-input\" wrap=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"opacity: 0; font-size",
+        "cursor": "display: block; transform: translate(12px, 23px); width: 8.40137px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": []
+      }
+    ],
+    [
+      "key",
+      "u"
+    ],
+    [
+      "vim-undo",
+      "digraph G {\n  subgraph cluster_0 {\n    style=filled;\n    color=lightgrey;\n    node [style=filled,color=white];\n    a0 -> a1 -> a2 -> a3;\n    label = \"process #1\";\n  }\n  subgraph cluster_1 {\n    node [style=filled];\n    b0 -> b1 -> b2 -> b3;\n    label = \"process #2\";\n    color=blue\n  }\n  start -> a0;\n  start -> b0;\n  a1 -> b3;\n  b2 -> a3;\n  a3 -> a0;\n  a3 -> end;\n  b3 -> end;\n  start [shape=Mdiamond];\n  end [shape=Msquare];\n}",
+      {
+        "active": "<textarea class=\"ace_text-input\" wrap=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\" style=\"opacity: 0; font-size",
+        "cursor": "display: block; transform: translate(12px, 0px); width: 8.40137px; height: 22.6719px; animation-duration: 1000ms;",
+        "selected": []
+      }
+    ]
+  ],
+  "source": "Y14",
+  "started": "2026-12-14T00:02:35.017Z",
+  "viewport": {
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "dpr": 1,
+    "scale": 1,
+    "visualWidth": 1440,
+    "visualHeight": 900,
+    "lang": "en-US",
+    "touch": 0
+  },
+  "search": "cluster_1",
+  "options": [
+    [
+      "",
+      "-mode",
+      "",
+      "ace/mode/dot",
+      []
+    ],
+    [
+      "",
+      "-theme",
+      "",
+      "ace/theme/twilight",
+      []
+    ],
+    [
+      "",
+      "-cursorStyle",
+      "",
+      "ace",
+      []
+    ],
+    [
+      "",
+      "-foldStyle",
+      "",
+      "markbegin",
+      []
+    ],
+    [
+      "",
+      "-mergeUndoDeltas",
+      "",
+      "true",
+      []
+    ]
+  ],
+  "selected": "<button value=\"ace/keyboard/vim\" ace_selected_button=\"true\">Vim</button>"
+}

@@ -1,0 +1,15 @@
+const {main,ROOT,path}=require('./lib.cjs')
+main(process.argv[2]||'visual-replay',async t=>{
+ const {inspect,open,upload,page,choose,edit,press,hit,download,mobile}=t
+ await open();await inspect('01-sample',true)
+ await upload(path.join(ROOT,'visual-inputs/label-project.json'));await page('Front');await inspect('02-project',true)
+ await choose('2027-05-10')
+ await edit('x',90,false);await inspect('03-pending-x',true)
+ if(mobile)await hit('input[name=y]');else await press('Tab')
+ await choose('Stage')
+ await edit('rotation',35);await edit('width',44.5);await edit('height',23.25)
+ await hit('#save');await inspect('04-current-work',true)
+ await page('Back');await choose('2027-05-11');await hit('#save')
+ const file=await download('#export','project.json')
+ await open();await upload(file);await inspect('05-receiver',true)
+})

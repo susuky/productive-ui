@@ -1,0 +1,292 @@
+{
+  "index.html": [
+    [
+      58,
+      "  <button id=\"share\" class=\"primary\" title=\"Save or share review\"><svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2\"/></svg>Share</button>"
+    ],
+    [
+      134,
+      "  <h1 id=\"transfer-title\">Save or share review</h1>"
+    ],
+    [
+      135,
+      "  <p id=\"summary\"></p>"
+    ],
+    [
+      136,
+      "  <label for=\"shareurl\">Review link</label>"
+    ],
+    [
+      137,
+      "  <div class=\"copy-row\"><input type=\"text\" id=\"shareurl\" readonly><button class=\"primary\" id=\"copy\" autofocus>Copy link</button></div>"
+    ],
+    [
+      179,
+      "  <script src=\"review.js\"></script>"
+    ],
+    [
+      180,
+      "  <script src=\"main.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ]
+  ],
+  "main.js": [
+    [
+      106,
+      "    shareEl = document.querySelector(\"#share\"),"
+    ],
+    [
+      107,
+      "    shareURLEl = document.querySelector(\"#shareurl\"),"
+    ],
+    [
+      172,
+      "  function copyShareURL() { review.share() }"
+    ],
+    [
+      217,
+      "  function updateState() {"
+    ],
+    [
+      218,
+      "    const updateStateEvent = new Event('updateState', { cancelable: true } );"
+    ],
+    [
+      219,
+      "    GraphvizOnline.dispatchEvent(updateStateEvent);"
+    ],
+    [
+      220,
+      "    if (updateStateEvent.defaultPrevented) { return; }"
+    ],
+    [
+      221,
+      ""
+    ],
+    [
+      222,
+      "    review.remember()"
+    ],
+    [
+      223,
+      "  }"
+    ],
+    [
+      383,
+      "  const review = createReview({editor,engineEl,formatEl,rawEl,renderGraph,updateState,resizeSVG,zoom,fit,show_error})"
+    ],
+    [
+      384,
+      "  editor.getSession().setValueAndRenderGraphImmediately = (value) => {"
+    ],
+    [
+      433,
+      "  shareEl.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      456,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      457,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      458,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      459,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      460,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      461,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      462,
+      "    } else {"
+    ],
+    [
+      463,
+      "      show_error({ message: `invalid engine ${engine} selected` });"
+    ],
+    [
+      464,
+      "    }"
+    ],
+    [
+      494,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      495,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      496,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ]
+  ],
+  "review.js": [
+    [
+      21,
+      "  function snapshot() {"
+    ],
+    [
+      22,
+      "    return {dot: editor.getValue(), engine: engineEl.value, selected, notes: Object.fromEntries(notes)}"
+    ],
+    [
+      23,
+      "  }"
+    ],
+    [
+      24,
+      ""
+    ],
+    [
+      25,
+      "  // Keep the upstream compressed graph parameter usable on its own."
+    ],
+    [
+      26,
+      "  // Store the selected node and notes together in the link's local fragment."
+    ],
+    [
+      27,
+      "  function link(doc) {"
+    ],
+    [
+      28,
+      "    const url = new URL(location.href)"
+    ],
+    [
+      29,
+      "    for (const k of ['url','raw','format','compressed']) url.searchParams.delete(k)"
+    ],
+    [
+      30,
+      "    url.searchParams.set('engine', doc.engine)"
+    ],
+    [
+      31,
+      "    if (source !== doc.dot) {"
+    ],
+    [
+      32,
+      "      source = doc.dot"
+    ],
+    [
+      33,
+      "      compressed = LZString.compressToEncodedURIComponent(source)"
+    ],
+    [
+      34,
+      "    }"
+    ],
+    [
+      35,
+      "    url.searchParams.set('compressed', compressed)"
+    ],
+    [
+      36,
+      "    url.hash = 'review=' + encode({selected:doc.selected,notes:doc.notes})"
+    ],
+    [
+      37,
+      "    return url.href"
+    ],
+    [
+      38,
+      "  }"
+    ],
+    [
+      42,
+      "  function remember() {"
+    ],
+    [
+      43,
+      "    clearTimeout(pending)"
+    ],
+    [
+      44,
+      "    const doc = snapshot()"
+    ],
+    [
+      45,
+      "    const current = history.state"
+    ],
+    [
+      46,
+      "    const changed = current && (current.dot !== doc.dot || current.engine !== doc.engine)"
+    ],
+    [
+      47,
+      "    const method = changed && !fromHistory ? 'pushState' : 'replaceState'"
+    ],
+    [
+      48,
+      "    try {"
+    ],
+    [
+      49,
+      "      history[method](doc,'',link(doc))"
+    ],
+    [
+      50,
+      "      saved('Saved in URL')"
+    ],
+    [
+      82,
+      "  function share() {"
+    ],
+    [
+      83,
+      "    closeMenu()"
+    ],
+    [
+      84,
+      "    remember()"
+    ],
+    [
+      85,
+      "    const doc = snapshot()"
+    ],
+    [
+      86,
+      "    const n = notes.size"
+    ],
+    [
+      87,
+      "    $('summary').textContent = [doc.engine, n + (n===1?' note':' notes'), doc.selected].filter(Boolean).join('  ·  ')"
+    ],
+    [
+      88,
+      "    shareURL.value = link(doc)"
+    ],
+    [
+      89,
+      "    $('transfer-msg').textContent = ''"
+    ],
+    [
+      90,
+      "    dialog.showModal()"
+    ],
+    [
+      91,
+      "    shareURL.focus()"
+    ],
+    [
+      92,
+      "    shareURL.select()"
+    ],
+    [
+      93,
+      "  }"
+    ]
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Riverside Club Meet · Heat Sheet</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="roster.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h11a6 6 0 0 1 0 12h-4"/></symbol>
+  <symbol id="redo" viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m4-5H9a6 6 0 0 0 0 12h4"/></symbol>
+  <symbol id="import" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-3M6 14h12v7H6zM6 11h1"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5M17 3v5M3 11h18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="seed" viewBox="0 0 24 24"><path d="M3 5h11M3 10h8m-8 5h5m9-11v15m-5-5 5 5 5-5"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-11h6"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="pool" viewBox="0 0 24 24"><path d="M2 7q2.5 2.5 5 0t5 0 5 0 5 0M2 12q2.5 2.5 5 0t5 0 5 0 5 0M2 17q2.5 2.5 5 0t5 0 5 0 5 0"/></symbol>
+</svg>
+<div id="workspace">
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img alt="" src="mark.svg" width="36" height="36">Heat Sheet</div>
+      <div id="toast" role="status" hidden></div>
+      <span id="saved" class="save-state" role="status"></span>
+      <button data-act="undo" title="Undo" aria-label="Undo"><svg><use href="#undo"/></svg><span class="wide">Undo</span></button>
+      <button data-act="redo" title="Redo" aria-label="Redo"><svg><use href="#redo"/></svg></button>
+      <div class="divider wide"></div>
+      <button data-act="import" class="wide"><svg><use href="#import"/></svg>Import</button>
+      <button data-act="export" class="wide outline"><svg><use href="#export"/></svg>Export</button>
+      <button data-act="files" class="small"><svg><use href="#file"/></svg>Files</button>
+      <button data-act="print" class="primary" aria-label="Print heat sheets" title="Print all heat sheets"><svg><use href="#print"/></svg><span class="wide">Print sheets</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="mast">
+      <div><h1>Riverside Club Meet</h1>
+        <div class="facts"><svg><use href="#calendar"/></svg><time datetime="2027-03-20">Mar 20, 2027</time><i></i><span>2 events</span><i></i><span class="wide">6 lanes</span><span id="mobileSaved" class="small"></span></div>
+      </div>
+    </section>
+    <nav aria-label="Events and seeding" id="toolbar">
+      <div id="events"></div>
+      <button class="searchToggle" data-act="find" aria-label="Find a swimmer"><svg><use href="#search"/></svg></button>
+      <label id="finder"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Find a swimmer by name, team or ID" placeholder="Find a swimmer" autocomplete="off"></label>
+      <button data-act="closeFind" aria-label="Close search"><svg><use href="#close"/></svg></button>
+      <button class="outline reseed" data-act="reseed"><svg><use href="#seed"/></svg>Reseed</button>
+    </nav>
+    <div id="boards"></div>
+  </main>
+  <input type="file" accept=".json,application/json" id="upload" hidden>
+</div>
+<dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
+<div id="pages"></div>
+</body>
+</html>

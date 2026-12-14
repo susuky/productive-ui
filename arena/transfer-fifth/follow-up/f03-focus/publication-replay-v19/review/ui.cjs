@@ -1,0 +1,6 @@
+const {launch,screens,editor} = require('../helpers/editor.cjs')
+;(async()=>{let browser=await launch();let errors=[];try{await Promise.all(screens.map(async size=>{let {page:p,act,open,settle}=await editor(browser,'../site',size,errors)
+let log=async(label)=>console.log(size[0],label,await p.evaluate(()=>[document.activeElement.id,window.svgEditor.svgCanvas.getSelectedElements().filter(Boolean).map(el=>el.id),window.svgEditor.svgCanvas.getMode(),document.querySelector('#text').value,document.querySelector('#svgcontent #simple')?.outerHTML]))
+await open('study.svg','sheet');await act('#svgcontent #simple');await act('#svgcontent #simple');await settle();await log('2act');await p.keyboard.press('End');await p.keyboard.type('hi');await log('typed');await p.keyboard.press('Escape');await log('Escape');await act('#tool_select');await act('#svgcontent #sheet');await log('select')
+await act('#main_button');await act('#tool_editor_prefs');await settle();console.log(size[0],await p.evaluate(()=>{let t=[];const f=el=>{for(let e of el.children){f(e);if(e.shadowRoot)f(e.shadowRoot);if(e.getBoundingClientRect().width&&(e.tagName==='SELECT'||e.tagName==='BUTTON'||e.tagName==='DIALOG'))t.push([e.id,e.innerText.slice(0,115)])}};f(document.body);return t}))
+}))}finally{console.log(errors);await browser.close()}})()

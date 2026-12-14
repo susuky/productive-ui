@@ -1,0 +1,146 @@
+{
+  "errors": [],
+  "missing": [],
+  "blocked": [],
+  "steps": [
+    [
+      "screenshot",
+      "start",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "ish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nDOT\nLn 1, Col 1\nEngine\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat\nsvg\npng\njson\nxdot\nplain\nps\nRaw\noutput\nDownload\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\n7 nodes · 9 edges\nReview\neast\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nIn review"
+      }
+    ],
+    [
+      "click",
+      "#choose"
+    ],
+    [
+      "screenshot",
+      "picker",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "Draft, \"北場\"\n先核對兩條回路",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "[label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nDOT\nLn 1, Col 1\nEngine\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat\nsvg\npng\njson\nxdot\nplain\nps\nRaw\noutput\nDownload\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\n7 nodes · 9 edges\nReview\neast\nIntake\nstart\nReview\neast\nReview\nwest\nRecords\narchive\nNotes, North\nnorth\nRelease\npublish\nStandby\nstandby\nIncoming\n2\nIntake\nstart\nRecords\narchive\nOutgoing\n2\nRecords\narchive\nNotes, North\nnorth\nNote\nIn review"
+      }
+    ],
+    [
+      "select",
+      "west in visible picker"
+    ],
+    [
+      "screenshot",
+      "via-list",
+      {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "dpr": 1,
+        "scale": 1,
+        "visualWidth": 1440,
+        "visualHeight": 900,
+        "lang": "en-US",
+        "touch": 0
+      },
+      {
+        "note": "West review; separate record.",
+        "engine": "neato",
+        "graph": [
+          "start",
+          "east",
+          "west",
+          "archive",
+          "north",
+          "publish",
+          "standby"
+        ],
+        "visible": "es, North\"];\n  publish [label=\"Release\"];\n  standby [label=\"Standby\"];\n  start -> east;\n  start -> west;\n  east -> archive [label=\"draft\"];\n  east -> north;\n  archive -> east [label=\"return\"];\n  archive -> publish;\n  west -> archive;\n  north -> publish;\n  standby -> west;\n}\nDOT\nLn 1, Col 1\nEngine\ncirco\ndot\nfdp\nnop\nnop2\nneato\nsfdp\ntwopi\nosage\npatchwork\nFormat\nsvg\npng\njson\nxdot\nplain\nps\nRaw\noutput\nDownload\nIntake\nReview\neast\nReview\nwest\nRecords\ndraft\nNotes, North\nreturn\nRelease\nStandby\n7 nodes · 9 edges\nReview\nwest\nIncoming\n2\nIntake\nstart\nStandby\nstandby\nOutgoing\n1\nRecords\narchive\nNote\nIn review"
+      }
+    ]
+  ],
+  "list": [
+    "BUTTON file-btn GraphvizOnline file and examples GraphvizOnline",
+    "BUTTON toggle-btn Diagram",
+    "BUTTON Split",
+    "BUTTON DOT",
+    "BUTTON save Save review Save review",
+    "BUTTON share Share Share",
+    "BUTTON undo Undo DOT edit",
+    "BUTTON redo Redo DOT edit",
+    "BUTTON find Find in DOT",
+    "BUTTON settings Editor settings",
+    "PRE editor 1\n 2\n 3\n 4\n 5\n 6\n 7\n 8\n 9\n10\n11\n12\n13\n14\n15\n16\n17\n",
+    "TEXTAREA ace_text-input DOT source",
+    "SELECT Layout engine circo|dot|fdp|nop|nop2|neato|sfdp|twopi|osage|patchwork",
+    "SELECT Output format svg|png|json|xdot|plain|ps",
+    "INPUT Show raw output",
+    "A download Download SVG Download",
+    "g node1 Intake · start",
+    "g node2 Review · east",
+    "g node3 Review · west",
+    "g node4 Records · archive",
+    "g node5 Notes, North · north",
+    "g node6 Release · publish",
+    "g node7 Standby · standby",
+    "BUTTON minus Zoom out",
+    "BUTTON fit Fit diagram",
+    "BUTTON plus Zoom in",
+    "BUTTON choose Choose node Review\neast",
+    "BUTTON fold Collapse review",
+    "BUTTON Intake · start Intake\nstart",
+    "BUTTON has-note Review · east Review\neast",
+    "BUTTON has-note Review · west Review\nwest",
+    "BUTTON Records · archive Records\narchive",
+    "BUTTON Notes, North · north Notes, North\nnorth",
+    "BUTTON Release · publish Release\npublish",
+    "BUTTON Standby · standby Standby\nstandby",
+    "BUTTON Intake · start Intake\nstart",
+    "BUTTON Records · archive Records\narchive",
+    "BUTTON Records · archive Records\narchive",
+    "BUTTON Notes, North · north Notes, North\nnorth",
+    "TEXTAREA note Note for east"
+  ],
+  "west": "West review; separate record.",
+  "backToDOT": {
+    "cursor": "display: block; transform: translate(12px, 0px); width: 8px; height: 23.0938px;",
+    "focus": null
+  }
+}

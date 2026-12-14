@@ -1,0 +1,408 @@
+{
+  "index.html": [
+    [
+      60,
+      "    <button class=\"primary\" id=\"share\"><i data-i=\"share\"></i>Share</button>"
+    ],
+    [
+      128,
+      "<dialog id=\"sharing\" aria-labelledby=\"share-title\">"
+    ],
+    [
+      129,
+      "  <form method=\"dialog\"><h2 id=\"share-title\">Share review</h2><button aria-label=\"Close\"><i data-i=\"close\"></i></button></form>"
+    ],
+    [
+      130,
+      "  <p id=\"summary\"></p>"
+    ],
+    [
+      131,
+      "  <label for=\"shareurl\">Review link</label>"
+    ],
+    [
+      132,
+      "  <div class=\"copy\"><input id=\"shareurl\" readonly><button id=\"copy\" class=\"primary\">Copy link</button></div>"
+    ],
+    [
+      165,
+      "  <script src=\"ace/ace.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      166,
+      "  <script src=\"lz-string.min.js\""
+    ],
+    [
+      167,
+      "    integrity=\"sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ==\""
+    ],
+    [
+      168,
+      "    crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\"></script>"
+    ],
+    [
+      169,
+      "  <script src=\"viz-global.js\"></script>"
+    ],
+    [
+      170,
+      "  <script src=\"svg-pan-zoom.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      171,
+      "  <script src=\"hammer.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      172,
+      ""
+    ],
+    [
+      173,
+      "<script src=\"ace/ext-settings_menu.js\"></script>"
+    ],
+    [
+      174,
+      "<script src=\"review.js\"></script>"
+    ]
+  ],
+  "review.js": [
+    [
+      56,
+      "const link=()=> {"
+    ],
+    [
+      57,
+      " const u=new URL(location.href);"
+    ],
+    [
+      58,
+      " for(const k of ['url','raw','format','compressed','engine'])u.searchParams.delete(k);"
+    ],
+    [
+      59,
+      " u.searchParams.set('engine',engine.value);"
+    ],
+    [
+      60,
+      " u.searchParams.set('compressed',LZString.compressToEncodedURIComponent(editor.getValue()));"
+    ],
+    [
+      61,
+      " u.hash='review='+LZString.compressToEncodedURIComponent(JSON.stringify({notes:[...notes],selected}));"
+    ],
+    [
+      62,
+      " return u.href;"
+    ],
+    [
+      63,
+      "};"
+    ],
+    [
+      68,
+      "function persist(historyMode='replaceState') {"
+    ],
+    [
+      69,
+      " if(loading) return;"
+    ],
+    [
+      70,
+      " const data=state();"
+    ],
+    [
+      71,
+      " try {localStorage.setItem(storageKey,JSON.stringify(data));storageOK=true}"
+    ],
+    [
+      72,
+      " catch {storageOK=false}"
+    ],
+    [
+      73,
+      " showSaved();"
+    ],
+    [
+      74,
+      " const evt=new Event('updateState',{cancelable:true});"
+    ],
+    [
+      75,
+      " app.dispatchEvent(evt);"
+    ],
+    [
+      76,
+      " if(!evt.defaultPrevented) {"
+    ],
+    [
+      77,
+      "   const u=link();"
+    ],
+    [
+      78,
+      "   if(u!==location.href)history[historyMode](null,'',u);"
+    ],
+    [
+      79,
+      " }"
+    ],
+    [
+      86,
+      "function readLink(){"
+    ],
+    [
+      87,
+      " const s=new URLSearchParams(location.search);"
+    ],
+    [
+      88,
+      " let d={dot:sample,notes:[],engine:s.get('engine')||'dot',selected:'check_east'};"
+    ],
+    [
+      89,
+      " if(s.has('raw'))return {...d,dot:s.get('raw'),selected:null};"
+    ],
+    [
+      90,
+      " if(s.has('compressed')){"
+    ],
+    [
+      91,
+      "   d.dot=LZString.decompressFromEncodedURIComponent(s.get('compressed'));"
+    ],
+    [
+      92,
+      "   d.selected=null;"
+    ],
+    [
+      93,
+      "   if(location.hash.startsWith('#review='))Object.assign(d,JSON.parse(LZString.decompressFromEncodedURIComponent(location.hash.slice(8))));"
+    ],
+    [
+      94,
+      "   return d;"
+    ],
+    [
+      95,
+      " }"
+    ],
+    [
+      96,
+      " if(location.hash.length>1)return {...d,dot:decodeURIComponent(location.hash.slice(1)),selected:null};"
+    ],
+    [
+      149,
+      "$('share').onclick=()=>{"
+    ],
+    [
+      150,
+      " $('shareurl').value=link();"
+    ],
+    [
+      151,
+      " $('summary').textContent=engine.value+' · '+notes.size+' note'+(notes.size===1?'':'s')+(selected!==null?' · Selected '+selected:'');"
+    ],
+    [
+      152,
+      " $('copied').textContent='';"
+    ],
+    [
+      153,
+      " $('sharing').showModal();"
+    ],
+    [
+      154,
+      "};"
+    ]
+  ],
+  "main.js": [
+    [
+      164,
+      "  function copyShareURL(e) {"
+    ],
+    [
+      165,
+      "    let content = encodeURIComponent(editor.getSession().getDocument().getValue());"
+    ],
+    [
+      166,
+      "    const longUrl = new URL(location.href);"
+    ],
+    [
+      167,
+      "    longUrl.hash = content;"
+    ],
+    [
+      168,
+      "    // encode preserved commas from updateState()"
+    ],
+    [
+      169,
+      "    longUrl.search = longUrl.searchParams.toString();"
+    ],
+    [
+      170,
+      ""
+    ],
+    [
+      171,
+      "    shareEl.disabled = true;"
+    ],
+    [
+      172,
+      "    let n = 0;"
+    ],
+    [
+      173,
+      "    let animateId = setInterval(()=> { shareEl.value = \"Loading\" + \".\".repeat(n++%3)}, 300)"
+    ],
+    [
+      174,
+      "    // cors for is.gd"
+    ],
+    [
+      175,
+      "    fetch(\"https://api.allorigins.win/get?url=\" + encodeURIComponent(\"https://is.gd/create.php?\" + new URLSearchParams({"
+    ],
+    [
+      176,
+      "      format: 'simple',"
+    ],
+    [
+      177,
+      "      url: longUrl.toString(),"
+    ],
+    [
+      178,
+      "    }).toString()))"
+    ],
+    [
+      179,
+      "      .then((r) => {"
+    ],
+    [
+      180,
+      "        if (r.ok) return r.json()"
+    ],
+    [
+      181,
+      "        return new Error(\"network issues\");"
+    ],
+    [
+      182,
+      "      })"
+    ],
+    [
+      183,
+      "      .then((rs) => {"
+    ],
+    [
+      184,
+      "        shareURLEl.style.display = \"inline\";"
+    ],
+    [
+      185,
+      "        shareURLEl.value = rs.contents;"
+    ],
+    [
+      186,
+      "      }).catch((err) => {"
+    ],
+    [
+      187,
+      "        const rawContent = editor.getSession().getDocument().getValue();"
+    ],
+    [
+      188,
+      "        const compressedContent = LZString.compressToEncodedURIComponent(rawContent);"
+    ],
+    [
+      189,
+      ""
+    ],
+    [
+      190,
+      "        const compressedUrl = new URL(location.href);"
+    ],
+    [
+      191,
+      "        compressedUrl.searchParams.append(\"compressed\", compressedContent);"
+    ],
+    [
+      192,
+      "        compressedUrl.hash = \"\";"
+    ],
+    [
+      193,
+      "        shareURLEl.style.display = \"inline\";"
+    ],
+    [
+      194,
+      "        shareURLEl.value = compressedUrl.toString();"
+    ],
+    [
+      195,
+      "      }).finally(()=>{"
+    ],
+    [
+      196,
+      "        clearInterval(animateId);"
+    ],
+    [
+      197,
+      "        shareEl.value = \"Share\";"
+    ],
+    [
+      198,
+      "        shareEl.disabled = false;"
+    ],
+    [
+      199,
+      "      })"
+    ],
+    [
+      465,
+      "  share.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      488,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      489,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      490,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      491,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      492,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      493,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      494,
+      "    } else {"
+    ],
+    [
+      525,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      526,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      527,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ]
+  ]
+}

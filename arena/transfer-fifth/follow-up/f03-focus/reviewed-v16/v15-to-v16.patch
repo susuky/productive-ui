@@ -1,0 +1,16 @@
+--- a/src/editor/components/seSpinInput.js
++++ b/src/editor/components/seSpinInput.js
+@@ -161,10 +161,9 @@
+         if (this.manualEdit && !Number.isFinite(Number(value)) && this.#isValidValue(value)) {
+           e.preventDefault()
+           e.stopImmediatePropagation()
+-          const attr = this.getAttribute('data-attr')
+-          const number = SvgCanvas.convertUnit(SvgCanvas.convertToNum(attr, value))
+-          const step = Number(this.$input.step) * (e.key === 'ArrowUp' ? 1 : -1)
+-          this.#commitValue(number + step)
++          if (e.key === 'ArrowUp') this.$input.stepUp()
++          else this.$input.stepDown()
++          this.#commitValue(this.$input.value)
+         } else {
+           this.manualEdit = false
+         }

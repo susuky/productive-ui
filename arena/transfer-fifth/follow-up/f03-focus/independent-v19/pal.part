@@ -1,0 +1,58 @@
+
+const name='Sage 427', newName='Cypress 41', color='#3A8AA9',other='#B53AA5',alt='#C57B4F'
+const showPalette=e=>e.a('#palette-toggle'), choose=(e,c=color)=>e.a('#palette-swatches [data-color="'+c+'"]')
+async function make(e){
+  await showPalette(e);await e.a('#palette-new');await e.set('#palette-name',name);await e.set('[aria-label="Hex color 1"]',color);await e.a('#palette-add');await e.set('[aria-label="Hex color 2"]',other);await e.a('#palette-save');return e.snap('created')
+}
+test('palette',async({env,key,record,check})=>{
+  const r=await env()
+  const snapshots=[]
+  const mark=async label=>{const s=await r.snap(label);snapshots.push(s);return s}
+  const compare=(s,expected,label)=>{
+    check(JSON.stringify(s.palette)===JSON.stringify(expected.palette),label+' palette',s.palette,expected.palette)
+    check(s.els.sheet.fg===expected.els.sheet.fg&&s.els.sheet.x===expected.els.sheet.x,label+' document',s.els.sheet.fg,s.els.sheet.x)
+  }
+  await showPalette(r);await mark('initial');await showPalette(r)
+  await make(r);await mark('create');await r.hit('sheet');await choose(r);await mark('apply')
+  await r.a('#palette-edit');await r.set('#palette-name',newName);await r.a('#palette-save');await mark('rename')
+  await r.hit('sheet');await r.press('ArrowRight');await mark('move')
+  await r.a('#palette-edit');await r.set('[aria-label="Hex color 2"]',alt);await r.a('#palette-save');await mark('alter')
+  await r.a('#palette-edit');await r.a('[aria-label="Move color 2 up"]');await r.a('#palette-save');await mark('sort')
+  let pres=await r.snap('before-noop');await r.a('#palette-edit');await r.a('#palette-save');let post=await r.snap('after-noop');check(pres.history[0]===post.history[0],'noop')
+  let [d]=await Promise.all([r.p.waitForEvent('download'),r.a('#palette-export')]);let file='native/'+key+'-export.json';await d.saveAs(file);record('export',file,d.suggestedFilename())
+  await r.a('#palette-edit');await r.a('[aria-label="Remove color 1"]');await r.a('#palette-save');await mark('remove')
+  await r.a('#palette-edit');r.p.once('dialog',async d=>{record('dialog',d.message());await d.accept()});await r.a('#palette-delete');record('delete-form',await r.$('body').innerText());if(await r.$('#palette-dialog').isVisible())await r.a('#palette-delete');await mark('delete')
+  const importer=async (e)=>{let [chooser]=await Promise.all([e.p.waitForEvent('filechooser'),e.a('#palette-import')]);await chooser.setFiles(path.resolve(file));await e.settle();record('post-import',await e.$('body').innerText())}
+  await importer(r);await mark('import');await importer(r);let duplicate=await mark('duplicate')
+  for(let i=snapshots.length-2;i>=0;i--){const u=await r.undo('undo '+i);compare(u,snapshots[i],'undo '+i)}
+  for(let i=1;i<snapshots.length;i++){const d=await r.redo('redo '+i);compare(d,snapshots[i],'redo '+i)}
+  await r.saveAs('interleaved','#tool_save')
+  const same=await env(null,'sheet',r.ctx);if(!await same.$('#palette-dock').isVisible())await showPalette(same)
+  let pers=await same.snap('persistent');check(JSON.stringify(pers.palette)===JSON.stringify(duplicate.palette),'same profile',pers.palette,duplicate.palette)
+  let o=await env();await showPalette(o);await importer(o);let imported=await o.snap('fresh-import');await o.hit('kite');await choose(o,alt);let f=await o.saveAs('applied');let n=await env(f);await n.hit('kite');await n.press('ArrowRight');await n.snap('fresh-edited')
+})
+test('pick',async({env,check,record})=>{
+  let r=await env()
+  await make(r)
+  await r.hit('letter');let before=await r.snap('single');await choose(r);let one=await r.snap('single-applied')
+  const txt=['letter','end','dot']
+  const expect=(s,list,color,stage)=>{for(let id of list)check(s.els[id]?.fg===color,stage,id,s.els[id]?.fg,color);for(let id of txt)check(s.els[id]?.outline===before.els[id]?.outline,'stroke '+stage,id)}
+  const cold='rgb(58, 138, 169)',pink='rgb(181, 58, 165)'
+  expect(one,txt,cold,'single');let u=await r.undo();for(let id of txt)expect(u,[id],before.els[id].fg,'restored')
+  await r.redo();await r.undo()
+  for(let shift of [false,true]){
+    await r.hit('sheet')
+    if(!shift)await r.a('#palette-multi')
+    for(let [target,expected] of [['wing',['bird','sheet']],['letter',['bird','logo','sheet']],['kite',['bird','kite','logo','sheet']],['eye',['kite','logo','sheet']],['end',['kite','sheet']],['kite',['sheet']],['letter',['logo','sheet']],['wing',['bird','logo','sheet']],['kite',['bird','kite','logo','sheet']]]){
+      await r.hit(target,shift);let s=await r.snap('pick '+shift+' '+target);check(s.sel.join()===expected.join(),'selection '+shift+' '+target,s.sel,expected)
+      if(expected.join()==='kite,sheet'){await choose(r,other);let excluded=await r.snap('excluded');expect(excluded,['kite','sheet'],pink,'limited');for(let id of ['wing','eye',...txt])expect(excluded,[id],before.els[id].fg,'excluded')}
+    }
+    await choose(r);let applied=await r.snap('selected-all-'+shift)
+    expect(applied,['wing','eye','sheet','kite',...txt],cold,'all '+shift)
+    let undo=await r.undo();for(let id of ['wing','eye',...txt])expect(undo,[id],before.els[id].fg,'undo '+shift)
+    let redone=await r.redo();expect(redone,['wing','eye','sheet','kite',...txt],cold,'redo '+shift)
+    if(!shift){if(await r.$('#palette-multi').getAttribute('aria-pressed')==='true')await r.a('#palette-multi');await r.undo();await r.undo()}
+  }
+  let f=await r.saveAs('mix');let o=await env(f);let s=await o.snap('fresh');expect(s,['wing','eye','sheet','kite',...txt],cold,'reopen');await o.hit('letter');await o.press('ArrowDown');await o.snap('post-move');await o.saveAs('continued','#tool_save')
+})
+

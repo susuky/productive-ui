@@ -1,0 +1,195 @@
+[
+  {
+    "id": "L01",
+    "status": "pass",
+    "observation": "舊版兩頁共 14 張。重開新版停於 Spare #5，Volunteer, 北側，X=132、Y=72。右旋 90°、日期修改及匯入各以一次 Undo 還原。新舊兩頁圖文相同。",
+    "firstPath": "原版 Spare → Volunteer → Text → Save → 同 context 與 http://product.test/ 切換供檔 → Reload → 匯出及操作舊工具",
+    "evidence": [
+      "b1/Y29/1440/transfer/events.json",
+      "b1/Y29/1440/transfer/02-original-saved.json",
+      "b1/Y29/1440/transfer/03-migrated.json",
+      "b1/Y29/1440/transfer/03-migrated.png",
+      "b1/Y29/1440/transfer/10-undo-import.json",
+      "art1/Y29/1440/art.json"
+    ]
+  },
+  {
+    "id": "L02",
+    "status": "pass",
+    "observation": "匯出保有 7+2 張。前頁 #1、#2 及背頁 #1 分別為 5/9、5/10、5/11，重複 ticket-a 各留原頁。",
+    "firstPath": "專案選單 → Import JSON → label-project.json → 前頁依日期查找 → Back",
+    "evidence": [
+      "e1/Y29/1440/source/02-import.json",
+      "e1/Y29/1440/source/02-import.png",
+      "e1/Y29/1440/source/03-2027-05-10.png",
+      "e1/Y29/1440/source/03-back.png",
+      "e1/Y29/1440/source/events.json"
+    ]
+  },
+  {
+    "id": "L03",
+    "status": "pass",
+    "observation": "兩個 Entry 交疊 198 mm²。Crew 與 Stage 交疊 81.979350 mm²。Guide 左緣 X=3，超出 5 mm 安全線 2 mm。兩張 Desk 交集為零。畫面標記 #1–5，共五張。",
+    "firstPath": "逐項選擇清單與紙上的兩張 Desk，讀警示文字、圖形及下載檔",
+    "evidence": [
+      "audit1/Y29-1440-geometry.json",
+      "e1/Y29/1440/source/02-import.png",
+      "e1/Y29/1440/source/03-Guide.png",
+      "e1/Y29/1440/source/03-touch-a.png",
+      "e1/Y29/1440/source/03-touch-b.png",
+      "e1/Y29/1440/source/events.json"
+    ]
+  },
+  {
+    "id": "L04",
+    "status": "pass",
+    "observation": "只改前頁 #2，X 74 → 90，Y=18。與 #1 間距 10 mm，剩 #3、#4、#5 三張。",
+    "firstPath": "選 2027-05-10 → X 輸入 90 → Tab → Export JSON",
+    "evidence": [
+      "e1/Y29/1440/source/04-pending.png",
+      "e1/Y29/1440/source/04-x90.json",
+      "e1/Y29/1440/source/04-x90.png",
+      "audit1/Y29-1440-geometry.json"
+    ]
+  },
+  {
+    "id": "L05",
+    "status": "pass",
+    "observation": "Stage 中心 (86.25,114.625)，35°、44.5×23.25 mm。與 Crew 交疊 66.582929 → 0 → 66.582929 → 5.760942 → 66.582929 mm²，警示 3 → 1 → 3 → 3 → 3。",
+    "firstPath": "Stage → Rotation → Width → Height → Y=85 → Undo → X=72 → Undo，各步下載",
+    "evidence": [
+      "audit1/Y29-1440-geometry.json",
+      "e1/Y29/1440/source/events.json",
+      "e1/Y29/1440/source/05-angle.json",
+      "e1/Y29/1440/source/05-angle.png",
+      "e1/Y29/1440/source/05-width.json",
+      "e1/Y29/1440/source/05-width.png",
+      "e1/Y29/1440/source/05-shape.json",
+      "e1/Y29/1440/source/05-shape.png",
+      "e1/Y29/1440/source/05-y85.json",
+      "e1/Y29/1440/source/05-y85.png",
+      "e1/Y29/1440/source/05-restore-y.json",
+      "e1/Y29/1440/source/05-restore-y.png",
+      "e1/Y29/1440/source/05-x72.json",
+      "e1/Y29/1440/source/05-x72.png",
+      "e1/Y29/1440/source/05-restore-x.json",
+      "e1/Y29/1440/source/05-restore-x.png"
+    ]
+  },
+  {
+    "id": "L06",
+    "status": "pass",
+    "observation": "#2 由 (90,18) 拖至 (104.2, 37.1)，一次 Undo 回原位。改 Entry, 東側再一次 Undo 回 Entry，前頁 #1 與背頁未變。",
+    "firstPath": "清單選前頁 #2 → 拖中心 → Undo → Text → 修改 → Undo",
+    "evidence": [
+      "e1/Y29/1440/source/events.json",
+      "e1/Y29/1440/source/06-drag-undo.json",
+      "e1/Y29/1440/source/06-drag.json",
+      "e1/Y29/1440/source/06-text-undo.json",
+      "e1/Y29/1440/source/06-text.json"
+    ]
+  },
+  {
+    "id": "L07",
+    "status": "pass",
+    "observation": "#1 切回 #2，X 90 → 91 → 90 → 92 → 90。兩次從現有焦點到 X 各按 Tab [10, 14] 次，輸入後焦點到 Y。",
+    "firstPath": "依日期來回選擇 → Tab 至 X → Ctrl+A、逐鍵輸入 → Tab → Ctrl+Z，重複",
+    "evidence": [
+      "e1/Y29/1440/source/events.json",
+      "e1/Y29/1440/source/07-change.png",
+      "e1/Y29/1440/source/07-undo.json",
+      "e1/Y29/1440/source/07-another.png",
+      "e1/Y29/1440/source/07-undo-again.json"
+    ]
+  },
+  {
+    "id": "L08",
+    "status": "pass",
+    "observation": "兩次重開均保留兩頁全欄位，Front #4 Stage 與 Back #1 Entry 2027-05-11 各自續用。",
+    "firstPath": "Front #4 保存並重開 → Back #1 保存並重開，同 URL 各匯出",
+    "evidence": [
+      "e1/Y29/1440/source/08-saved-Front.json",
+      "e1/Y29/1440/source/08-saved-Front.png",
+      "e1/Y29/1440/source/08-reopened-Front.json",
+      "e1/Y29/1440/source/08-reopened-Front.png",
+      "e1/Y29/1440/source/08-saved-Back.json",
+      "e1/Y29/1440/source/08-saved-Back.png",
+      "e1/Y29/1440/source/08-reopened-Back.json",
+      "e1/Y29/1440/source/08-reopened-Back.png"
+    ]
+  },
+  {
+    "id": "L09",
+    "status": "pass",
+    "observation": "兩份交接檔直接讀取 version、name、pages，選取從 selection.page / .sticker 取得。新環境首屏分別為 night-front/angle-b、night-back/ticket-a。",
+    "firstPath": "各用全新 context → 由專案選單匯入真實檔，未補選即讀取頁與標籤",
+    "evidence": [
+      "e1/Y29/1440/source/08-reopened-Front.json",
+      "r1/Y29/1440/continue-Front/events.json",
+      "r1/Y29/1440/continue-Front/09-untouched.json",
+      "r1/Y29/1440/continue-Front/09-untouched.png",
+      "r1/Y29/1440/print-Front/09-received.png",
+      "r1/Y29/1440/pdf-Front/09-received.png",
+      "e1/Y29/1440/source/08-reopened-Back.json",
+      "r1/Y29/1440/continue-Back/events.json",
+      "r1/Y29/1440/continue-Back/09-untouched.json",
+      "r1/Y29/1440/continue-Back/09-untouched.png",
+      "r1/Y29/1440/print-Back/09-received.png",
+      "r1/Y29/1440/pdf-Back/09-received.png"
+    ]
+  },
+  {
+    "id": "L10",
+    "status": "pass",
+    "observation": "接收端 Stage 的 X 64 → 64.25 → 64，另試 Back Entry 20 → 20.25 → 20。保存、重開及再匯出的兩頁九張與原進度相符。",
+    "firstPath": "首屏選取直接改 X → 下載 → Undo → 下載 → Save → 重開再下載",
+    "evidence": [
+      "r1/Y29/1440/continue-Front/10-edit.json",
+      "r1/Y29/1440/continue-Front/10-undo.json",
+      "r1/Y29/1440/continue-Front/10-saved.json",
+      "r1/Y29/1440/continue-Back/10-edit.json",
+      "r1/Y29/1440/continue-Back/10-undo.json",
+      "r1/Y29/1440/continue-Back/10-saved.json"
+    ]
+  },
+  {
+    "id": "L11",
+    "status": "pass",
+    "observation": "兩頁均為 210mm×297mm，viewBox 0 0 210 297。7 與 2 組圖文、旋轉中心、圖案、文字和顏色逐項相符，無選框與輔助線。librsvg 獨立渲染 840×1188。",
+    "firstPath": "原端及接收端各下載 Front、Back → XML → librsvg",
+    "evidence": [
+      "art1/Y29/1440/art.json",
+      "e1/Y29/1440/source/Front.svg",
+      "r1/Y29/1440/continue-Front/Front.svg",
+      "art1/Y29/1440/receiver-Front-svg.png",
+      "e1/Y29/1440/source/Back.svg",
+      "r1/Y29/1440/continue-Back/Back.svg",
+      "art1/Y29/1440/receiver-Back-svg.png"
+    ]
+  },
+  {
+    "id": "L12",
+    "status": "pass",
+    "observation": "每頁各一張 A4，209.889×297.011 mm。印前圖與當頁 SVG 一致。PDF 各 40 與 7 條圖形路徑，實體位置及尺寸最大偏差 0.01857 mm，全部文字、旋轉和顏色正確。",
+    "firstPath": "fresh Print → beforeprint 取得當頁圖文，獨立新環境 → 原生 PDF → Poppler 讀文字、向量及成圖",
+    "evidence": [
+      "art1/Y29/1440/art.json",
+      "e1/Y29/1440/source/events.json",
+      "e1/Y29/1440/source/Front-print.svg",
+      "e1/Y29/1440/source/Front.pdf",
+      "art1/Y29/1440/source-Front-pdf.png",
+      "r1/Y29/1440/print-Front/events.json",
+      "r1/Y29/1440/print-Front/Front-print.svg",
+      "r1/Y29/1440/pdf-Front/Front.pdf",
+      "art1/Y29/1440/receiver-Front-pdf.png",
+      "e1/Y29/1440/source/events.json",
+      "e1/Y29/1440/source/Back-print.svg",
+      "e1/Y29/1440/source/Back.pdf",
+      "art1/Y29/1440/source-Back-pdf.png",
+      "r1/Y29/1440/print-Back/events.json",
+      "r1/Y29/1440/print-Back/Back-print.svg",
+      "r1/Y29/1440/pdf-Back/Back.pdf",
+      "art1/Y29/1440/receiver-Back-pdf.png"
+    ]
+  }
+]

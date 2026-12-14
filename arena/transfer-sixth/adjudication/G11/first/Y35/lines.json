@@ -1,0 +1,428 @@
+{
+  "index.html": [
+    [
+      24,
+      "  <button id=\"share\" aria-label=\"Share\" title=\"Share review\" class=\"primary\" aria-haspopup=\"dialog\"><i data-icon=\"share\"></i><span>Share</span></button>"
+    ],
+    [
+      133,
+      "<dialog id=\"sharing\" aria-labelledby=\"share-title\">"
+    ],
+    [
+      134,
+      " <form method=\"dialog\"><h2 id=\"share-title\">Share review</h2><button aria-label=\"Close\"><i data-icon=\"close\"></i></button></form>"
+    ],
+    [
+      135,
+      " <p id=\"summary\"></p>"
+    ],
+    [
+      136,
+      " <label for=\"shareurl\">Review link</label>"
+    ],
+    [
+      137,
+      " <input type=\"url\" id=\"shareurl\" readonly>"
+    ],
+    [
+      185,
+      "<script src=\"ace/ace.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      186,
+      "  <script src=\"lz-string.min.js\""
+    ],
+    [
+      187,
+      "    integrity=\"sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ==\""
+    ],
+    [
+      188,
+      "    crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\"></script>"
+    ],
+    [
+      189,
+      "  <script src=\"viz-global.js\"></script>"
+    ],
+    [
+      190,
+      "  <script src=\"svg-pan-zoom.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      191,
+      "  <script src=\"hammer.min.js\" type=\"text/javascript\" charset=\"utf-8\"></script>"
+    ],
+    [
+      192,
+      "  "
+    ],
+    [
+      193,
+      "<script src=\"ace/ext-searchbox.js\"></script>"
+    ],
+    [
+      194,
+      "<script src=\"ace/ext-settings_menu.js\"></script>"
+    ],
+    [
+      195,
+      "<script src=\"review.js\"></script>"
+    ]
+  ],
+  "review.js": [
+    [
+      155,
+      "// Keep a review portable. The compressed DOT query remains readable by the legacy viewer."
+    ],
+    [
+      156,
+      "function snapshot() {"
+    ],
+    [
+      157,
+      "  return {dot:editor.getValue(), engine:engineEl.value, selectedNode:selected, notes:Object.fromEntries(notes)};"
+    ],
+    [
+      158,
+      "}"
+    ],
+    [
+      159,
+      "function shareURL() {"
+    ],
+    [
+      160,
+      "  const {dot,engine,...review} = snapshot();"
+    ],
+    [
+      161,
+      "  const url = new URL(location.href);"
+    ],
+    [
+      162,
+      "  url.search = '';"
+    ],
+    [
+      163,
+      "  url.searchParams.set('engine',engine);"
+    ],
+    [
+      164,
+      "  url.searchParams.set('compressed',LZString.compressToEncodedURIComponent(dot));"
+    ],
+    [
+      165,
+      "  url.hash = 'review='+LZString.compressToEncodedURIComponent(JSON.stringify(review));"
+    ],
+    [
+      166,
+      "  return url;"
+    ],
+    [
+      167,
+      "}"
+    ],
+    [
+      168,
+      "function remember() {"
+    ],
+    [
+      169,
+      "  clearTimeout(saveTimer);"
+    ],
+    [
+      170,
+      "  if (!GraphvizOnline.dispatchEvent(new Event('updateState',{cancelable:true}))) return;"
+    ],
+    [
+      171,
+      "  const url = shareURL();"
+    ],
+    [
+      172,
+      "  if (params.has('presentation')) url.searchParams.set('presentation',params.get('presentation'));"
+    ],
+    [
+      173,
+      "  try {"
+    ],
+    [
+      174,
+      "    if (url.href!==location.href) history.replaceState(null,'',url);"
+    ],
+    [
+      175,
+      "    $('#saved').textContent = notes.has(selected)?'Saved in link':'';"
+    ],
+    [
+      195,
+      "$('#share').onclick = () => {"
+    ],
+    [
+      196,
+      "  const n = notes.size;"
+    ],
+    [
+      197,
+      "  $('#summary').textContent = engineEl.value+' · '+n+' note'+(n===1?'':'s')+(selected!==null?' · Selected node “'+selected+'”':'');"
+    ],
+    [
+      198,
+      "  $('#shareurl').value = shareURL().href;"
+    ],
+    [
+      199,
+      "  $('#copied').textContent = '';"
+    ],
+    [
+      200,
+      "  $('#sharing').showModal();"
+    ],
+    [
+      201,
+      "  $('#shareurl').select();"
+    ],
+    [
+      202,
+      "};"
+    ],
+    [
+      687,
+      "  if (params.has('engine') && supported(engineEl,params.get('engine'))) engineEl.value=params.get('engine');"
+    ],
+    [
+      688,
+      "  if (params.has('format') && supported(formatEl,params.get('format'))) formatEl.value=params.get('format');"
+    ],
+    [
+      689,
+      "  const fragment = location.hash.slice(1);"
+    ],
+    [
+      690,
+      "  let dot = initial;"
+    ],
+    [
+      691,
+      "  if (params.has('raw')) dot=params.get('raw');"
+    ],
+    [
+      692,
+      "  else if (params.has('compressed')) {"
+    ],
+    [
+      693,
+      "    dot=LZString.decompressFromEncodedURIComponent(params.get('compressed'));"
+    ],
+    [
+      694,
+      "    if (fragment.startsWith('review=')) {"
+    ],
+    [
+      695,
+      "      const review = JSON.parse(LZString.decompressFromEncodedURIComponent(fragment.slice(7)));"
+    ],
+    [
+      696,
+      "      notes=new Map(Object.entries(review.notes));"
+    ],
+    [
+      697,
+      "      selected=review.selectedNode;"
+    ],
+    [
+      698,
+      "    }"
+    ]
+  ],
+  "main.js": [
+    [
+      164,
+      "  function copyShareURL(e) {"
+    ],
+    [
+      165,
+      "    let content = encodeURIComponent(editor.getSession().getDocument().getValue());"
+    ],
+    [
+      166,
+      "    const longUrl = new URL(location.href);"
+    ],
+    [
+      167,
+      "    longUrl.hash = content;"
+    ],
+    [
+      168,
+      "    // encode preserved commas from updateState()"
+    ],
+    [
+      169,
+      "    longUrl.search = longUrl.searchParams.toString();"
+    ],
+    [
+      170,
+      ""
+    ],
+    [
+      171,
+      "    shareEl.disabled = true;"
+    ],
+    [
+      172,
+      "    let n = 0;"
+    ],
+    [
+      173,
+      "    let animateId = setInterval(()=> { shareEl.value = \"Loading\" + \".\".repeat(n++%3)}, 300)"
+    ],
+    [
+      174,
+      "    // cors for is.gd"
+    ],
+    [
+      175,
+      "    fetch(\"https://api.allorigins.win/get?url=\" + encodeURIComponent(\"https://is.gd/create.php?\" + new URLSearchParams({"
+    ],
+    [
+      176,
+      "      format: 'simple',"
+    ],
+    [
+      177,
+      "      url: longUrl.toString(),"
+    ],
+    [
+      178,
+      "    }).toString()))"
+    ],
+    [
+      179,
+      "      .then((r) => {"
+    ],
+    [
+      180,
+      "        if (r.ok) return r.json()"
+    ],
+    [
+      181,
+      "        return new Error(\"network issues\");"
+    ],
+    [
+      182,
+      "      })"
+    ],
+    [
+      183,
+      "      .then((rs) => {"
+    ],
+    [
+      184,
+      "        shareURLEl.style.display = \"inline\";"
+    ],
+    [
+      185,
+      "        shareURLEl.value = rs.contents;"
+    ],
+    [
+      186,
+      "      }).catch((err) => {"
+    ],
+    [
+      187,
+      "        const rawContent = editor.getSession().getDocument().getValue();"
+    ],
+    [
+      188,
+      "        const compressedContent = LZString.compressToEncodedURIComponent(rawContent);"
+    ],
+    [
+      189,
+      ""
+    ],
+    [
+      190,
+      "        const compressedUrl = new URL(location.href);"
+    ],
+    [
+      191,
+      "        compressedUrl.searchParams.append(\"compressed\", compressedContent);"
+    ],
+    [
+      192,
+      "        compressedUrl.hash = \"\";"
+    ],
+    [
+      193,
+      "        shareURLEl.style.display = \"inline\";"
+    ],
+    [
+      194,
+      "        shareURLEl.value = compressedUrl.toString();"
+    ],
+    [
+      195,
+      "      }).finally(()=>{"
+    ],
+    [
+      196,
+      "        clearInterval(animateId);"
+    ],
+    [
+      197,
+      "        shareEl.value = \"Share\";"
+    ],
+    [
+      198,
+      "        shareEl.disabled = false;"
+    ],
+    [
+      199,
+      "      })"
+    ],
+    [
+      465,
+      "  share.addEventListener(\"click\", copyShareURL);"
+    ],
+    [
+      488,
+      "  const params = new URLSearchParams(location.search.substring(1));"
+    ],
+    [
+      489,
+      "  if (params.has('engine')) {"
+    ],
+    [
+      490,
+      "    const engine = params.get('engine');"
+    ],
+    [
+      491,
+      "    const index = engineEl.options.indexOf(engine);"
+    ],
+    [
+      492,
+      "    if (index > -1) { // if index exists"
+    ],
+    [
+      493,
+      "      engineEl.selectedIndex = index;"
+    ],
+    [
+      494,
+      "    } else {"
+    ],
+    [
+      525,
+      "  } else if (params.has('compressed')) {"
+    ],
+    [
+      526,
+      "    const compressed = params.get('compressed');"
+    ],
+    [
+      527,
+      "    editor.getSession().setValueAndRenderGraphImmediately(LZString.decompressFromEncodedURIComponent(compressed));"
+    ]
+  ]
+}

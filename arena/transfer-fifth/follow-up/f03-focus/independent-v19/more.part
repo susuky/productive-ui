@@ -1,0 +1,27 @@
+
+test('newCJK',async({env,record,check})=>{
+ const e=await env();await e.a('#tool_text');await e.tap(10,68);let t=await e.snap('new-target')
+ await e.ime(['ㄇ','ㄇㄟ'],null);let start=await e.snap('new cancel');await e.ime(['ㄇ','ㄇㄟ'],'梅');let a=await e.snap('new first')
+ let id=a.sel[0];await e.ime(['ㄏ','ㄏㄨ','ㄏㄨㄚ'],'花');let b=await e.snap('second')
+ await e.press('Control+z');let u=await e.snap('undo second');check(u.els[id]?.str==='梅','new ime undo second',u.els[id]?.str)
+ await e.press('Control+y');await e.type('3');let d=await e.snap('redo type');check(d.els[id]?.str==='梅花3','new ime redo',d.els[id]?.str)
+ await e.a('#tool_select');let f=await e.saveAs('new-IME');let n=await env(f);await n.text(id);await n.press('End');await n.type('L');await n.snap('reopen')
+})
+test('explicit',async({env,record,check})=>{
+ const e=await env('lines.svg','one');let file=await e.saveAs('lines')
+ const r=await env(file,'one'), t=await r.text('two')
+ for(const k of ['End','Home','ArrowRight','ArrowLeft','End'])await r.press(k)
+ let q=await r.snap('nav');for(let id of ['one','two','words'])check(JSON.stringify(t.els[id])===JSON.stringify(q.els[id]),'navigate '+id)
+ await r.type('W');await r.press('Control+z');let u=await r.snap('undo');for(let id of ['one','two','words'])check(JSON.stringify(t.els[id])===JSON.stringify(u.els[id]),'undo '+id)
+ await r.a('#tool_select');await r.hit('one');await r.press('ArrowUp');await r.undo();await r.redo();await r.hit('one');await r.edit('selected_y','131.35','Enter')
+ await r.undo();await r.redo();const moved=await r.saveAs('positioned','#tool_save')
+ const n=await env(moved);await n.text('two');await n.press('End');await n.type('q');await n.snap('continued')
+})
+test('bound',async({env,check,record})=>{
+ let r=await env()
+ for(let [f,v,k] of [['rect_height','1.777','ArrowDown'],['rect_height','1.832px','downButton'],['rect_width','.2mm','ArrowDown'],['selected_x','0','Tab'],['selected_x','-2.752mm','ArrowDown'],['rect_rx','1.772','downButton']]){
+  await r.hit('sheet');let b=await r.snap('step before');let after=await r.edit(f,v,k);record('step',f,v,k,after.fields[f],after.els.sheet);if(b.history[0]<after.history[0]){await r.undo();await r.redo()}
+ }
+ await r.saveAs('steps')
+})
+

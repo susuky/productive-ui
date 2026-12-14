@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,15)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,20)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -36,6 +36,7 @@ shutil.copytree(ROOT/"arena/transfer-fifth/firsts/f03/site",dest/"first")
 shutil.copytree(ROOT/"arena/transfer-fifth/inputs/svg-palettes/app/dist/editor",dest/"original")
 shutil.copytree(HERE/"replay-support/fixtures",dest/"fixtures")
 if (HERE/"independent-v5/bay.svg").is_file():shutil.copy2(HERE/"independent-v5/bay.svg",dest/"fixtures/bay-v5.svg")
+shutil.copy2(ROOT/"arena/transfer-fifth/inputs/svg-palettes/samples/harbor.svg",dest/"fixtures/harbor.svg")
 (dest/"helpers").mkdir()
 shutil.copy2(HERE/"replay-support/editor.cjs",dest/"helpers/editor.cjs")
 for source in HERE.glob("*.svg"):shutil.copy2(source,dest/source.name)
@@ -51,6 +52,9 @@ if args.version=="v11":
             shutil.copy2(HERE/"output/v11/native"/folder/"translated.svg",old_files/folder/"translated.svg")
 changed=[]
 replacements=[
+ ("../../../../v5-input-research/svg-edit/prepared/build/dist/editor","../original"),
+ ("../../../../v5-input-research/svg-edit/prepared/private-review/fixtures","../fixtures"),
+ ("../../../inputs/svg-palettes/samples/harbor.svg","../fixtures/harbor.svg"),
  ("../output/v11/native/","../fixtures/old-v10/"),
  ("../../../replay-support/editor.cjs","../helpers/editor.cjs"),
  ("../../../reviewed-v7/site","../control"),
@@ -110,6 +114,16 @@ elif args.version=="v13":
  command="cd review\nnode check-12.cjs palDelete\nnode check-16.cjs angle,touchshift,step\n# The reviewed palette deletion and original upstream behavior failures remain visible.\n# Full contract: bash replay.sh"
 elif args.version=="v14":
  command="cd review\nbash replay.sh color\n# Explicit tspan colors stay unchanged in this retained failed version.\n# Full native contract: bash replay.sh"
+elif args.version=="v15":
+ command="cd review\nbash replay.sh regression\n# Unit-draft ArrowDown writes a negative width in this retained failed version.\n# Full native contract: bash replay.sh"
+elif args.version=="v16":
+ command="cd review\nRUN=replay-mini node minimal.cjs\n# A legal draft is lost when the native step is bounded in this retained failed version.\n# Full contract: bash replay.sh"
+elif args.version=="v17":
+ command="cd review\nOUT=fresh-replay node edges.cjs\nOUT=fresh-replay node after.cjs\n# Unit radius and text continuation remain failures in this retained version.\n# Full contract: bash replay.sh"
+elif args.version=="v18":
+ command="cd review\nbash replay.sh precision\n# Unit-step precision and range failures are retained.\n# Full contract: bash replay.sh all"
+elif args.version=="v19":
+ command="cd review\nbash replay.sh quick\n# Middle-text Undo/Redo and continued input remain failures in this retained version.\n# Full contract: bash replay.sh full"
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")

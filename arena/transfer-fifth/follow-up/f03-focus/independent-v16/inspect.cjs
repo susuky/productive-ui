@@ -1,0 +1,2 @@
+const fs=require('fs');
+for(const f of process.argv.slice(2)){let x=JSON.parse(fs.readFileSync(f));console.log(f,x.errs?.length);for(const z of x.log){if(z.label==='harness'){console.log(z.failure.slice(0,450));continue}if(!z.raw){console.log(z.label,z.name,z.html?.slice(0,1700));continue}console.log(z.label,z.hist.slice(0,2).join('/'),z.focus.join('>'),z.sel.join(','),z.raw.plate?.width,z.raw.rock?._txt,z.active,z.pal?.[0])}}
