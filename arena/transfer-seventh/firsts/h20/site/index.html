@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17232b">
+  <title>Field Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="wave.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <h1><svg class="logo" width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#18282d"/>
+      <path d="M7 16v4m5.5-9v14M18 6v24m5.5-17v10M29 16v4" stroke="#d3fa78" stroke-width="2.7" stroke-linecap="round"/>
+    </svg>Field Notes</h1>
+    <div id="status" role="status"></div>
+    <button id="retry" hidden>Retry</button>
+    <div class="files">
+      <button id="open" data-icon="open" aria-label="Open session" title="Open session JSON"><span>Open session</span></button>
+      <button id="csv" data-icon="csv" aria-label="Export CSV for all saved regions" title="Export all saved regions as CSV"><span>Export CSV</span><b aria-hidden="true">CSV</b></button>
+      <button id="save" data-icon="save" aria-label="Save session" title="Save entire session as JSON" class="solid"><span>Save session</span></button>
+    </div>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+</header>
+<main class="wrap">
+  <section class="desk" aria-labelledby="session-title">
+    <div class="heading">
+      <h2 id="session-title">Field recording</h2>
+      <div id="summary"></div>
+    </div>
+    <audio id="recording" preload="auto" src="recording.wav"></audio>
+    <div class="transport">
+      <button id="rewind" data-icon="rewind" aria-label="Back to start" title="Back to start"></button>
+      <button id="play" data-icon="play" aria-label="Play recording" title="Play recording"></button>
+      <div class="clock"><span id="time">00:00.000</span><span class="total"> / <span id="duration">00:20</span></span></div>
+      <button id="sound" data-icon="sound" aria-label="Mute recording" title="Mute recording"></button>
+      <input type="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
+    </div>
+    <div id="waveform" role="group" aria-label="Recording waveform">
+      <div id="overview" aria-hidden="true">
+        <canvas id="mini"></canvas><div id="window"></div><div class="head"></div>
+      </div>
+      <div id="track">
+        <canvas id="peaks"></canvas>
+        <div id="bands"></div>
+        <div id="selection">
+          <div id="left" class="handle" data-action="start" role="slider" tabindex="0"></div>
+          <div id="move" data-action="move" role="slider" tabindex="0"><span></span></div>
+          <div id="right" class="handle" data-action="end" role="slider" tabindex="0"></div>
+        </div>
+        <div id="ruler" role="slider" aria-label="Seek recording" tabindex="0" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="0"></div>
+        <div class="head"><i></i></div>
+      </div>
+    </div>
+    <div class="strip">
+      <div class="details">
+        <div class="identity"><span id="active-id"></span><strong id="active-name"></strong></div>
+        <div class="range"><span id="times"></span><span id="length"></span></div>
+      </div>
+      <button id="edit" data-icon="edit"><span>Edit</span></button>
+      <button id="preview" class="accent" data-icon="preview"><span>Preview</span></button>
+    </div>
+  </section>
+  <section class="index" aria-labelledby="list-title">
+    <div class="tools">
+      <h2 id="list-title">Regions <span id="count"></span></h2>
+      <label class="find" data-icon="search"><input type="search" id="find" aria-label="Find a region" placeholder="Find a region"></label>
+      <div class="history">
+        <button id="undo" data-icon="undo" aria-label="Undo" disabled><span>Undo</span></button>
+        <button id="redo" data-icon="redo" aria-label="Redo" disabled></button>
+      </div>
+      <button id="add" data-icon="add" class="solid" aria-label="Add region"><span>Add<span> region</span></span></button>
+    </div>
+    <div id="regions"></div>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="edit-title">
+  <form id="form" novalidate>
+    <div class="dialog-heading">
+      <h2 id="edit-title">Edit region</h2>
+      <button id="discard" type="button" hidden>Discard draft</button>
+      <button id="close" type="button" data-icon="close" aria-label="Close and keep draft" title="Close and keep draft"></button>
+    </div>
+    <div class="fields">
+      <label>Label<input type="text" id="label" required></label>
+      <div class="endpoints">
+        <label>Start (ms)<input id="start" type="number" inputmode="numeric" min="0" max="19999" step="1" required></label>
+        <label>End (ms)<input id="end" type="number" inputmode="numeric" min="1" max="20000" step="1" required></label>
+      </div>
+      <label>Note<textarea id="note" rows="3"></textarea></label>
+      <p id="error" role="alert"></p>
+    </div>
+    <div class="form-actions">
+      <button id="delete" type="button" data-icon="delete" aria-label="Delete region" title="Delete region"></button>
+      <button id="cancel" type="button">Cancel</button>
+      <button class="solid" type="submit">Save region</button>
+    </div>
+  </form>
+</dialog>
+</body></html>

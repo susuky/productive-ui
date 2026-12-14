@@ -1,0 +1,23 @@
+Viewport [ 1440, 900, 1440, 900, 'en-US', 1, 0 ]
+PASS Initial workspace equals the supplied ledger, 6 receipts, 5 invoices. Totals match integer cents.
+PASS 17 incomplete, malformed, zero, negative or excessive attempts rejected. All original records, balances, allocations and history unchanged.
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /fully/. Input:
+
+'Choose an invoice.'
+
+    at checkRejected (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h19/output/keyboard.cjs:36:10)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h19/output/keyboard.cjs:85:37
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h19/output/harness.cjs:30:3) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Choose an invoice.',
+  expected: /fully/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.15.0

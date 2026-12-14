@@ -4,6 +4,10 @@ import argparse
 import json
 from pathlib import Path
 import shutil
+import subprocess
+import tarfile
+
+REVIEW_REVISION = "e4a3fd6b4e2bb5f73abb999010e5389eddfe32df"
 
 public = Path(__file__).resolve().parent
 protocol = json.loads((public / "protocol.json").read_text())
@@ -75,5 +79,12 @@ if __name__ == "__main__":
         for group in groups:
             name = "group-" + str(group["group"])
             if (reviews / name).exists():
-                shutil.copytree(reviews / name, args.output / "review" / name)
+                snapshot = f"{REVIEW_REVISION}:arena/transfer-sixth/reviews/{args.task}/{name}"
+                with subprocess.Popen(["git", "archive", snapshot], cwd=public.parents[1],
+                                      stdout=subprocess.PIPE) as archive:
+                    with tarfile.open(fileobj=archive.stdout, mode="r|") as records:
+                        records.extractall(args.output / "review" / name, filter="data")
+                    archive.wait()
+                    if archive.returncode:
+                        raise RuntimeError("Could not restore recorded review " + name)
     print(json.dumps({"output": str(args.output), "groups": groups}))

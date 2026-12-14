@@ -1,0 +1,574 @@
+--- a/packages/svgcanvas/core/elem-get-set.js
++++ b/packages/svgcanvas/core/elem-get-set.js
+@@ -982,10 +982,11 @@
+ * Updates the text element with the given string.
+ * @function module:svgcanvas.SvgCanvas#setTextContent
+ * @param {string} val - String with the new text
++* @param {Array} [selection] - Input range before editing
+ * @returns {module:history.BatchCommand} The text change
+ */
+-const setTextContentMethod = (val) => {
+-  const command = svgCanvas.changeSelectedAttribute('#text', val)
++const setTextContentMethod = (val, selection) => {
++  const command = svgCanvas.changeSelectedAttribute('#text', val, undefined, selection)
+   svgCanvas.textActions.init(val)
+   svgCanvas.textActions.setCursor()
+   return command
+--- a/packages/svgcanvas/core/text-actions.js
++++ b/packages/svgcanvas/core/text-actions.js
+@@ -15,6 +15,11 @@
+ import { supportsGoodTextCharPos } from '../common/browser.js'
+ 
+ let svgCanvas = null
++
++// A single-line input strips CR/LF, but keeps indentation. Its offsets are
++// UTF-16 indices, as are the indices used by SVG text geometry.
++const fieldText = text => text.replace(/[\r\n]/g, '')
++const words = new Intl.Segmenter(undefined, { granularity: 'word' })
+ 
+ /**
+  * @function module:text-actions.init
+@@ -39,12 +44,11 @@
+   #blinker = null
+   #chardata = []
+   #renderedChars = []
+-  #inputOffsets = []
++  trailing = false
+   #textbb = null // , transbb;
+   #matrix = null
+   #lastX = null
+   #lastY = null
+-  #allowDbl = false
+ 
+   /**
+    * Get the accumulated transformation matrix from the element up to the SVG content element.
+@@ -101,7 +105,12 @@
+       }
+     }
+ 
+-    const charbb = this.#chardata[index]
++    // A compact SVG may have two caret positions at the same input offset:
++    // the right edge of one row and the left edge of the next.
++    const previous = this.#chardata[index - 1]
++    const charbb = this.trailing && previous
++      ? { ...previous, x: previous.x + previous.width }
++      : this.#chardata[index]
+     if (!empty) {
+       this.#textinput.setSelectionRange(index, index)
+     }
+@@ -171,14 +180,13 @@
+       getElement('selectorParentGroup').append(this.#selblock)
+     }
+ 
+-    this.#cursor.setAttribute('visibility', 'hidden')
++    this.#cursor?.setAttribute('visibility', 'hidden')
+ 
+     // A selection can cross rows or explicit per-glyph positions. Its end
+     // offset may be the start of another line, not the end of the last glyph.
+     const paths = []
+-    for (let i = start; i < end; i++) {
+-      const glyph = this.#chardata[i]
+-      if (glyph === this.#chardata[i + 1]) continue // collapsed whitespace
++    for (const glyph of this.#renderedChars) {
++      if (glyph.end <= start || glyph.offset >= end) continue
+       const { x, y, width, height } = glyph
+       const tl = this.#ptToScreen(x, y)
+       const tr = this.#ptToScreen(x + width, y)
+@@ -193,41 +201,34 @@
+     })
+   }
+ 
+-  /**
+-   *
+-   * @param {Float} mouseX
+-   * @param {Float} mouseY
+-   * @returns {Integer}
+-   * @private
+-   */
+-  #getIndexFromPoint = (mouseX, mouseY) => {
+-    // Position cursor here
++  #glyphFromPoint = (x, y) => {
+     const pt = svgCanvas.getSvgRoot().createSVGPoint()
+-    pt.x = mouseX
+-    pt.y = mouseY
+-
+-    // No content, so return 0
+-    if (this.#chardata.length === 1) {
+-      return 0
+-    }
+-    // Determine if cursor should be on left or right of character
+-    let charpos = this.#curtext.getCharNumAtPosition(pt)
+-    if (charpos >= 0) {
+-      const glyph = this.#renderedChars[charpos]
+-      const offset = this.#inputOffsets[charpos]
+-      return offset + (mouseX > glyph.x + glyph.width / 2 ? 1 : 0)
+-    }
+-    // Out of text range, look at mouse coords.
+-    charpos = this.#chardata.length - 2
+-    if (mouseX <= this.#chardata[0].x) {
+-      charpos = 0
+-    }
+-    const charbb = this.#chardata[charpos]
+-    const mid = charbb.x + charbb.width / 2
+-    if (mouseX > mid) {
+-      charpos++
+-    }
+-    return charpos
++    pt.x = x
++    pt.y = y
++    const index = this.#curtext.getCharNumAtPosition(pt)
++    if (index >= 0) return this.#renderedChars[index]
++
++    // A drag may end just outside a line. Keep the nearest row and edge.
++    let closest
++    let distance = Infinity
++    for (const glyph of this.#renderedChars) {
++      const dx = Math.max(0, Math.abs(x - glyph.x - glyph.width / 2) - Math.abs(glyph.width) / 2)
++      const dy = Math.max(0, Math.abs(y - glyph.y - glyph.height / 2) - glyph.height / 2)
++      const d = dx * dx + dy * dy
++      if (d < distance) {
++        distance = d
++        closest = glyph
++      }
++    }
++    return closest
++  }
++
++  #getIndexFromPoint = (x, y) => {
++    const glyph = this.#glyphFromPoint(x, y)
++    if (!glyph) return 0
++    const after = x > glyph.x + glyph.width / 2
++    this.trailing = after && glyph.end === glyph.offset + 1
++    return after ? glyph.end : glyph.offset
+   }
+ 
+   /**
+@@ -315,8 +316,9 @@
+    * @private
+    */
+   #selectAll = (evt) => {
+-    this.#setSelection(0, this.#curtext.textContent.length)
+-    evt.target.removeEventListener('click', this.#selectAll)
++    if (evt.detail === 3 && evt.currentTarget === this.#curtext) {
++      this.#setSelection(0, this.#textinput.value.length)
++    }
+   }
+ 
+   /**
+@@ -326,7 +328,7 @@
+    * @private
+    */
+   #selectWord = (evt) => {
+-    if (!this.#allowDbl || !this.#curtext) {
++    if (evt.currentTarget !== this.#curtext) {
+       return
+     }
+     const zoom = svgCanvas.getZoom()
+@@ -335,19 +337,65 @@
+     const mouseY = ept.y * zoom
+     const pt = this.#screenToPt(mouseX, mouseY)
+ 
+-    const index = this.#getIndexFromPoint(pt.x, pt.y)
+-    const str = this.#curtext.textContent
+-    const first = str.slice(0, index).replace(/[a-z\d]+$/i, '').length
+-    const m = str.slice(index).match(/^[a-z\d]+/i)
+-    const last = (m ? m[0].length : 0) + index
+-    this.#setSelection(first, last)
+-
+-    // Set tripleclick
+-    svgCanvas.$click(evt.target, this.#selectAll)
+-
+-    setTimeout(() => {
+-      evt.target.removeEventListener('click', this.#selectAll)
+-    }, 300)
++    // Select the hit glyph's word, including when the pointer is on its
++    // right half. A positioned line break need not have a separator in text.
++    const glyph = this.#glyphFromPoint(pt.x, pt.y)
++    if (!glyph || glyph.offset === glyph.end) return
++    const input = this.#textinput.value
++    let first = glyph.offset
++    let last = glyph.end
++    while (first > 0 && this.#chardata[first - 1].row === glyph.row) first--
++    while (last < input.length && this.#chardata[last].row === glyph.row) last++
++    const word = words.segment(input.slice(first, last)).containing(glyph.offset - first)
++    first += word.index
++    this.#setSelection(first, first + word.segment.length)
++  }
++
++  // Apply the browser's edit to its original text runs. Copy-on-write
++  // keeps the actual old nodes available to history and palette commands.
++  replaceText (elem, value, selection) {
++    if (!selection || !elem.firstElementChild) {
++      elem.textContent = value
++      return
++    }
++    const raw = elem.textContent
++    const previous = fieldText(raw)
++    if (previous === value) return
++    let [start, end, , trailing] = selection
++    // Backspace/Delete at a collapsed caret remove a range of their own.
++    if (start === end && value.length < previous.length) {
++      start = this.#textinput.selectionStart
++      end = start + previous.length - value.length
++    }
++    if (start === 0 && end === previous.length) {
++      elem.textContent = value
++      return
++    }
++
++    const inserted = value.slice(start, value.length - (previous.length - end))
++    const offsets = []
++    for (let i = 0; i < raw.length; i++) {
++      if (raw[i] !== '\n' && raw[i] !== '\r') offsets.push(i)
++    }
++    const left = start === end && start > 0 && (trailing || start === previous.length)
++    const target = offsets[left ? start - 1 : start]
++    const from = left ? target + 1 : target
++    const to = start === end ? from : offsets[end - 1] + 1
++
++    const copy = elem.cloneNode(true)
++    const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT)
++    let pos = 0
++    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
++      const next = pos + node.length
++      const here = pos <= target && target < next
++      if (here || (from < next && pos < to)) {
++        const begin = Math.max(pos, from)
++        node.replaceData(begin - pos, Math.min(to, next) - begin, here ? inserted : '')
++        if (here) this.trailing = from + inserted.length > pos && to >= next
++      }
++      pos = next
++    }
++    elem.replaceChildren(...copy.childNodes)
+   }
+ 
+   /**
+@@ -357,6 +405,7 @@
+    * @returns {void}
+    */
+   select (target, x, y) {
++    this.trailing = false
+     this.#curtext = target
+     svgCanvas.textActions.toEditMode(x, y)
+   }
+@@ -440,7 +489,6 @@
+    * @returns {void}
+    */
+   toEditMode (x, y) {
+-    this.#allowDbl = false
+     svgCanvas.setCurrentMode('textedit')
+     svgCanvas.selectorManager.requestSelector(this.#curtext).showGrips(false)
+     // Make selector group accept clicks
+@@ -462,10 +510,6 @@
+       const pt = this.#screenToPt(x, y)
+       this.#setCursorFromPoint(pt.x, pt.y)
+     }
+-
+-    setTimeout(() => {
+-      this.#allowDbl = true
+-    }, 300)
+   }
+ 
+   /**
+@@ -498,7 +542,8 @@
+     }
+ 
+     this.#textinput.blur()
+-
++    this.#curtext.removeEventListener('click', this.#selectAll)
++    this.#curtext.removeEventListener('dblclick', this.#selectWord)
+     this.#curtext = false
+ 
+     // if (supportsEditableText()) {
+@@ -554,17 +599,17 @@
+     // when editing text inside a group with transforms
+     this.#matrix = this.#getAccumulatedMatrix(this.#curtext)
+ 
+-    this.#chardata = []
+-    this.#chardata.length = len
++    const rendered = []
+     this.#textinput.focus()
+ 
+-    this.#curtext.removeEventListener('dblclick', this.#selectWord)
++    this.#curtext.addEventListener('click', this.#selectAll)
+     this.#curtext.addEventListener('dblclick', this.#selectWord)
+ 
+     if (!len) {
+       end = { x: this.#textbb.x + this.#textbb.width / 2, width: 0 }
+     }
+ 
++    let row = 0
+     for (i = 0; i < len; i++) {
+       const start = this.#curtext.getStartPositionOfChar(i)
+       end = this.#curtext.getEndPositionOfChar(i)
+@@ -580,36 +625,38 @@
+       }
+ 
+       const { y, height } = this.#curtext.getExtentOfChar(i)
+-      this.#chardata[i] = { x: start.x, y, width: end.x - start.x, height }
+-    }
+-
+-    // The insertion point after the final character belongs to its row.
+-    const last = this.#chardata[len - 1] || this.#textbb
+-    this.#chardata.push({ x: end.x, y: last.y, width: 0, height: last.height })
+-    // Input offsets include whitespace that SVG collapses. Keep those offsets
+-    // mapped to rendered glyphs without rewriting the text or its tspan nodes.
+-    const rendered = this.#chardata
++      const prev = rendered[i - 1]
++      if (prev && Math.abs(start.y - prev.baseline) > Math.min(height, prev.height) / 2) row++
++      rendered.push({ x: start.x, y, width: end.x - start.x, height, baseline: start.y, row })
++    }
++
++    // Only ordinary SVG whitespace collapses. A newline can contribute
++    // to a displayed space even though the input drops the newline itself.
+     this.#renderedChars = rendered
+-    this.#inputOffsets = []
+-    const input = this.#textinput.value
+-    const collapse = ['normal', 'nowrap', 'pre-line'].includes(getComputedStyle(this.#curtext).whiteSpace)
+-    const lastVisible = input.trimEnd().length
++    const raw = this.#curtext.textContent
++    const collapse = raw.length !== len
++    const runs = collapse ? /[ \t\r\n]+|[^ \t\r\n]/g : /[\s\S]/g
++    this.#chardata = []
++    let offset = 0
+     let position = 0
+-    let started = false
+-    let space = false
+-    this.#chardata = []
+-    for (let n = 0; n <= input.length; n++) {
+-      this.#chardata.push(rendered[Math.min(position, len)])
+-      const whitespace = /\s/.test(input[n] || '')
+-      if (!collapse || !whitespace) {
+-        this.#inputOffsets[position] = n
+-        position++
+-        started = true
+-      } else if (started && !space && n < lastVisible) {
+-        this.#inputOffsets[position] = n
+-        position++
++    for (const match of raw.matchAll(runs)) {
++      const run = match[0]
++      const next = offset + fieldText(run).length
++      const trimmed = collapse && /[ \t\r\n]/.test(run) &&
++        (match.index === 0 || match.index + run.length === raw.length)
++      if (!trimmed) {
++        const glyph = rendered[position++]
++        glyph.offset = offset
++        glyph.end = next
++        if (next > offset) this.#chardata[offset] = glyph
+       }
+-      space = whitespace
++      offset = next
++    }
++
++    const last = rendered[len - 1] || this.#textbb
++    this.#chardata[offset] = { x: end.x, y: last.y, width: 0, height: last.height }
++    for (let n = offset - 1; n >= 0; n--) {
++      this.#chardata[n] ??= this.#chardata[n + 1]
+     }
+     this.#setSelection(this.#textinput.selectionStart, this.#textinput.selectionEnd, true)
+   }
+--- a/packages/svgcanvas/core/undo.js
++++ b/packages/svgcanvas/core/undo.js
+@@ -143,9 +143,10 @@
+ * @param {string} attr - Attribute name
+ * @param {string|Float} newValue - String or number with the new attribute value
+ * @param {Element[]} elems - The DOM elements to apply the change to
++* @param {Array} [selection] - Text input range before editing
+ * @returns {void}
+ */
+-export const changeSelectedAttributeNoUndoMethod = (attr, newValue, elems) => {
++export const changeSelectedAttributeNoUndoMethod = (attr, newValue, elems, selection) => {
+   if (attr === 'id') {
+     // if the user is changing the id, then de-select the element first
+     // change the ID, then re-select it with the new ID
+@@ -192,8 +193,7 @@
+     if (!oldval) { oldval = '' }
+     if (oldval !== String(newValue)) {
+       if (attr === '#text') {
+-        // const oldW = utilsGetBBox(elem).width;
+-        elem.textContent = newValue
++        svgCanvas.textActions.replaceText(elem, newValue, selection)
+ 
+         // FF bug occurs on on rotated elements
+         if ((/rotate/).test(elem.getAttribute('transform'))) {
+@@ -311,9 +311,10 @@
+ * @param {string} attr - String with the attribute name
+ * @param {string|Float} val - String or number with the new attribute value
+ * @param {Element[]} elems - The DOM elements to apply the change to
++* @param {Array} [selection] - Text input range before editing
+ * @returns {module:history.BatchCommand} The resulting change
+ */
+-export const changeSelectedAttributeMethod = (attr, val, elems) => {
++export const changeSelectedAttributeMethod = (attr, val, elems, selection) => {
+   const selectedElements = svgCanvas.getSelectedElements()
+   elems = elems || selectedElements
+   const affected = [...elems]
+@@ -326,7 +327,7 @@
+   }
+   svgCanvas.undoMgr.beginUndoableChange(attr, affected)
+ 
+-  changeSelectedAttributeNoUndoMethod(attr, val, elems)
++  changeSelectedAttributeNoUndoMethod(attr, val, elems, selection)
+ 
+   const batchCmd = svgCanvas.undoMgr.finishUndoableChange()
+   if (!batchCmd.isEmpty()) {
+--- a/src/editor/EditorStartup.js
++++ b/src/editor/EditorStartup.js
+@@ -275,7 +275,15 @@
+     }
+ 
+     const textInput = $id('text')
+-    const readSelection = () => [textInput.selectionStart, textInput.selectionEnd, textInput.selectionDirection]
++    const textActions = this.svgCanvas.textActions
++    const readSelection = () => [textInput.selectionStart, textInput.selectionEnd, textInput.selectionDirection, textActions.trailing]
++    const restoreSelection = ([start, end, direction, trailing]) => {
++      textInput.setSelectionRange(start, end, direction)
++      textActions.trailing = trailing
++    }
++    textInput.addEventListener('keydown', evt => {
++      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(evt.key)) textActions.trailing = false
++    })
+     let beforeInput = null
+     let composition = null
+     // Remember the actual range, including its direction, before the browser edits it.
+@@ -289,14 +297,17 @@
+       beforeInput = null
+     }
+     const previewComposition = () => {
+-      this.svgCanvas.changeSelectedAttributeNoUndo('#text', textInput.value, [composition.elem])
++      // Each preedit replaces the original range, regardless of how many
++      // intermediate candidates the IME has supplied.
++      composition.elem.replaceChildren(...composition.nodes)
++      this.svgCanvas.changeSelectedAttributeNoUndo('#text', textInput.value, [composition.elem], beforeInput)
+       this.svgCanvas.textActions.init()
+       this.svgCanvas.textActions.setCursor()
+     }
+     textInput.addEventListener('compositionstart', () => {
+       const elem = this.svgCanvas.getSelectedElements()[0]
+       beforeInput = readSelection()
+-      composition = { elem, value: elem.textContent, nodes: [...elem.childNodes] }
++      composition = { elem, value: textInput.value, nodes: [...elem.childNodes] }
+       this.svgCanvas.undoMgr.beginUndoableChange('#text', [elem])
+     })
+     textInput.addEventListener('compositionend', (evt) => {
+@@ -304,7 +315,7 @@
+       // Cancelling preedit can leave a replaced selection deleted in the input.
+       if (evt.data === '') {
+         textInput.value = composition.value
+-        textInput.setSelectionRange(...beforeInput)
++        restoreSelection(beforeInput)
+       }
+       if (evt.data === '' || textInput.value === composition.value) {
+         composition.elem.replaceChildren(...composition.nodes)
+@@ -319,7 +330,7 @@
+     })
+     textInput.addEventListener('input', (evt) => {
+       if (composition) previewComposition()
+-      else recordSelection(this.svgCanvas.setTextContent(evt.currentTarget.value))
++      else recordSelection(this.svgCanvas.setTextContent(evt.currentTarget.value, beforeInput))
+     })
+     textInput.addEventListener('keyup', () => {
+       if (this.svgCanvas.getCurrentMode() !== 'textedit') return
+@@ -327,7 +338,8 @@
+       this.svgCanvas.textActions.setCursor()
+     })
+     document.addEventListener('keydown', (evt) => {
+-      if (evt.target !== textInput && evt.target !== document.body) return
++      // Desktop file downloads leave focus on the Save menu item.
++      if (evt.target !== textInput && evt.target !== document.body && !evt.target.matches('#tool_save, #tool_save_as')) return
+       if (composition || evt.isComposing || evt.altKey || !(evt.ctrlKey || evt.metaKey)) return
+       const key = evt.key.toLowerCase()
+       if (key !== 'z' && key !== 'y') return
+@@ -343,7 +355,7 @@
+           : current
+         this.svgCanvas.selectOnly([editingText])
+         textInput.value = editingText.textContent
+-        textInput.setSelectionRange(...range)
++        restoreSelection(range)
+         this.svgCanvas.textActions.start(editingText)
+       }
+     }, true)
+--- a/src/editor/components/seInput.js
++++ b/src/editor/components/seInput.js
+@@ -186,6 +186,13 @@
+       this.dispatchEvent(this.$event)
+     })
+     this.$input.addEventListener('keydown', (e) => {
++      // A second touch can leave the native caret pending in the field.
++      // Apply Select All to this input before the next character arrives.
++      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'a') {
++        e.preventDefault()
++        this.$input.inner.select()
++        return
++      }
+       if (e.key !== 'Enter') return
+       e.preventDefault()
+       this.$input.blur()
+--- a/tests/unit/text-actions.test.js
++++ b/tests/unit/text-actions.test.js
+@@ -31,6 +31,8 @@
+     svgContent.append(textElement)
+ 
+     // Mock text measurement methods
++    textElement.getNumberOfChars = vi.fn(() => textElement.textContent.length)
++    textElement.getExtentOfChar = vi.fn(i => ({ x: 100 + i * 10, y: 90, width: 10, height: 20 }))
+     textElement.getStartPositionOfChar = vi.fn((i) => ({ x: 100 + i * 10, y: 100 }))
+     textElement.getEndPositionOfChar = vi.fn((i) => ({ x: 100 + (i + 1) * 10, y: 100 }))
+     textElement.getCharNumAtPosition = vi.fn(() => 0)
+@@ -150,6 +152,7 @@
+     it('should handle empty text content', () => {
+       const emptyText = document.createElementNS(NS.SVG, 'text')
+       emptyText.textContent = ''
++      emptyText.getNumberOfChars = vi.fn(() => 0)
+       emptyText.getStartPositionOfChar = vi.fn(() => ({ x: 100, y: 100 }))
+       emptyText.getEndPositionOfChar = vi.fn(() => ({ x: 100, y: 100 }))
+       emptyText.getBBox = vi.fn(() => ({ x: 100, y: 90, width: 0, height: 20 }))
+@@ -206,6 +209,7 @@
+     it('should delete empty text elements', () => {
+       const emptyText = document.createElementNS(NS.SVG, 'text')
+       emptyText.textContent = ''
++      emptyText.getNumberOfChars = vi.fn(() => 0)
+       emptyText.getBBox = vi.fn(() => ({ x: 100, y: 90, width: 0, height: 20 }))
+       emptyText.removeEventListener = vi.fn()
+       emptyText.addEventListener = vi.fn()
+@@ -301,6 +305,31 @@
+ 
+       // Should not throw
+       expect(true).toBe(true)
++    })
++  })
++
++  describe('Positioned text selection', () => {
++    it.each([['', 4], ['\n   ', 5]])('selects the second row with separator %j', (gap, rowStart) => {
++      textElement.innerHTML = gap + '<tspan>Blue</tspan>' + gap + '<tspan>Mint Bay</tspan>' + gap
++      inputElement.value = textElement.textContent
++      textElement.getNumberOfChars = () => rowStart + 8
++      textElement.getStartPositionOfChar = i => ({ x: i * 10, y: i < rowStart ? 100 : 124 })
++      textElement.getCharNumAtPosition = () => rowStart + 3
++      textActionsMethod.start(textElement)
++      textElement.dispatchEvent(new MouseEvent('dblclick', { detail: 2 }))
++      const start = inputElement.value.indexOf('Mint')
++      expect([inputElement.selectionStart, inputElement.selectionEnd]).toEqual([start, start + 4])
++
++      const original = [...textElement.childNodes]
++      const value = inputElement.value.replace('Mint', 'Fern')
++      textActionsMethod.replaceText(textElement, value, [start, start + 4, 'forward'])
++      expect(textElement.lastElementChild.textContent).toBe('Fern Bay')
++      expect(textElement.firstElementChild.textContent).toBe('Blue')
++      textElement.replaceChildren(...original)
++      expect(textElement.lastElementChild.textContent).toBe('Mint Bay')
++
++      textElement.dispatchEvent(new MouseEvent('click', { detail: 3 }))
++      expect([inputElement.selectionStart, inputElement.selectionEnd]).toEqual([0, inputElement.value.length])
+     })
+   })
+ 
+@@ -335,7 +364,7 @@
+         '#matrix',
+         '#lastX',
+         '#lastY',
+-        '#allowDbl'
++        '#renderedChars'
+       ]
+ 
+       privateFieldNames.forEach(field => {

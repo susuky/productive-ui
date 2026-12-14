@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,25)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,26)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -138,6 +138,8 @@ elif args.version=="v23":
  command="cd review\nnode freshhit.cjs\n# Legacy multiline glyph hits still insert into the wrong line.\n# Compact and native controls: node hit.cjs"
 elif args.version=="v24":
  command="cd review\nnode events.cjs candidate\n# Desktop word-range displacement is retained; phone double taps do not dispatch dblclick.\n# Original upstream control: node events.cjs vendor"
+elif args.version=="v25":
+ command="cd review\nnode saving.cjs save-replay\n# Save clears text selection; immediate Undo/Redo and typing retain the recorded focus failure."
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")
