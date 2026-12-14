@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-14T00:19:45.944Z",
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "interventions": [],
+  "checks": [
+    "Chromium 159, en-US, DPR 1, CSS viewports 1440x900 mouse/keyboard, 390x640 and 320x480 mobile touch. Nested local HTTP path and same-origin network restriction. No out-of-origin requests or JS errors in completed native runs.",
+    "output/native/observations.json and output/native.log. Desktop 51/51, phones 52/52 each with deliberate touch release. Covered duplicates, edge contact, overlap, warning cycle, quarter turns, undo, pointer drag, fields, text, dates, page switching, manual Save/reload, JSON export/import in fresh context, old-format import and import undo. Screenshots, project downloads, SVG and PDF alongside.",
+    "output/upgrade/observations.json. 7/7 per viewport. Saved via original UI, served updated app at same address and reloaded. Restored Spare, selected #5 and changed text and rotation. Checked separated, touching and slightly overlapping 45-degree squares, Move clear and undo, last list row.",
+    "output/export-checks.json. Parsed 9 SVG downloads across both pages including flagged artwork, comparing dimensions, transforms, labels, colours and motifs to JSON. Two Chromium PDFs were single A4 sheets. Rendered PDF previews visually reviewed. No guide or warning leakage.",
+    "node --check site/app.js passed. Temporary browser contexts and servers closed."
+  ],
+  "firstPassIssues": [
+    "Initial preview had clipped lower fields at 320 and an abbreviated title. Corrected before completed UI checks. output/preview retains original screenshots.",
+    "Rapid swipe release followed by a near-immediate tap sometimes consumes the first list tap on phones. output/checks retained both phone timeouts. output/gestures reproduced the missed taps at 45 to 262 milliseconds, next tap succeeded. Deliberate release passed output/native.",
+    "Experiments in output/quick, output/release and output/final did not resolve fast taps reliably. Reverted both experiments before submission. Delivered app.js is the version exercised in output/native and output/upgrade.",
+    "Move clear samples 1 mm shifts and safe boundaries. Very tight gaps may need manual coordinates. Rotating a sample pass 90 degrees left no position found, so the control reported this and kept the sticker unchanged."
+  ],
+  "timingNote": "Runner UTC, full elapsed time charged. No separately measurable queue-only duration deducted.",
+  "endedAt": "2026-12-14T00:34:22.943Z",
+  "observedWorkingSeconds": 877.0
+}

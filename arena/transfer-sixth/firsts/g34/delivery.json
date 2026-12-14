@@ -1,0 +1,93 @@
+{
+  "startedAt": "2026-12-14T00:15:36.283Z",
+  "endedAt": "2026-12-14T00:30:15.977Z",
+  "observedWorkingSeconds": 879.694,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Responsive compositions and initial view",
+      "outcome": "Two 320x480 comparisons before and after the same time correction. Kept the light lane layout with a focused dialog carrying event, heat, lane, team and ID. Actual CSS viewports 1440x900, 390x640 and 320x480, en-US, DPR 1, native touch on both phones. All runtime resources served under a nested same-origin HTTP path in Chromium.",
+      "evidence": [
+        "output/visual.cjs",
+        "output/light-before.png",
+        "output/light-after.png",
+        "output/dark-before.png",
+        "output/dark-after.png",
+        "output/first.log",
+        "output/first-320-initial.png"
+      ]
+    },
+    {
+      "name": "Cold start, corrections and return",
+      "outcome": "Passed desktop keyboard traversal, invalid seconds, hundredths, two same-name entries, occupied lane swap, scratch vacancy, fill and undo, redo after reload, explicit reseeding and undo, vacant lane move, event isolation and print. All 24 initial lane positions matched independently checked expected IDs.",
+      "evidence": [
+        "output/journey.cjs",
+        "output/walk3.log",
+        "output/walk3/1440-keyboard.png",
+        "output/walk3/1440-preview.png",
+        "output/read-results.log"
+      ]
+    },
+    {
+      "name": "Portable meet and unfinished edits",
+      "outcome": "Downloaded JSON received in a fresh 390x640 client. Resumed a partial time and corrected the other Ava. Downloaded again and imported into a third fresh 320x480 client. Full JSON equality passed. Exercised another touch swap, scratch, undo, invalid draft reload, CSV import and retrying a malformed JSON file.",
+      "evidence": [
+        "output/walk3/handoff.json",
+        "output/walk3/390-draft.png",
+        "output/walk3/continued.json",
+        "output/walk3/returned.json",
+        "output/walk3/320-bad-file.png",
+        "output/walk3/retried.json"
+      ]
+    },
+    {
+      "name": "Print and CSV readback",
+      "outcome": "Passed independent CSV parsing and two-page PDF readback. Preserved all 20 entries, original values, teams with commas, hundredths and scratched prior positions. Inspected a still-vacant scratch in A4 and a filled vacancy with separate scratch in Letter print.",
+      "evidence": [
+        "output/read-results.py",
+        "output/read-results.log",
+        "output/walk3/sheet.csv",
+        "output/walk3/sheets.pdf",
+        "output/walk3/sheets.txt",
+        "output/extra2/scratch.pdf",
+        "output/extra2/scratch.txt"
+      ]
+    },
+    {
+      "name": "Additional short phone actions",
+      "outcome": "Passed direct scratch replacement, tie break by ID, unseeded blank, unchanged Save retaining Redo, unfinished edit and selected event on reload, initial CSV import, undo import and cancellation.",
+      "evidence": [
+        "output/extra.cjs",
+        "output/extra2.log",
+        "output/extra2/choose-replacement.png"
+      ]
+    },
+    {
+      "name": "Rendered accessibility and enlargement",
+      "outcome": "Initial visible and accessible label mismatches and two clipped controls on 200% desktop fixed and replayed. Final start, editor and lane selection on three sizes had no axe violations or rendered audit findings. Both 200% text variants passed rendered audits. Six additional 320px surfaces passed axe and rendered checks.",
+      "evidence": [
+        "output/initial-audit.log",
+        "output/final-audit.log",
+        "output/audit.cjs",
+        "output/review.log",
+        "output/review-preview.png",
+        "output/review-confirm.png"
+      ]
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "firstFailures": [
+    "Initial axe label-content-name mismatches, enlarged desktop lane control clipping and temporary tap tint over the dialog. First evidence retained in output/initial-audit.log and output/first-320-active.png. Fixed before submission.",
+    "Supplementary test first selected both valid Cancel actions. The automation stopped at a strict locator error. Kept output/extra1.log and output/extra1/failure.png. Targeted the visible toolbar Cancel button in the replay."
+  ],
+  "remainingIssues": [],
+  "scope": [
+    "Undo and Redo history stays local to each browser. JSON transfers the originals, current entries, manual placements, scratches, selected event and time drafts. CSV and print use committed times.",
+    "Phone checks used touch-enabled Chromium. Print checks used the native Chromium PDF output."
+  ]
+}
