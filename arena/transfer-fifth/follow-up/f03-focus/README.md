@@ -219,3 +219,5 @@ cd .artifacts/svg-v11-replay
 公開封存包的實際重播：[第 30 版焦點跳出](publication-replay-v30/README.md)、[第 31 版拒存與畫布位置](publication-replay-v31/README.md)。兩版都成功重現原判，重播成功與產品失敗分別記錄。
 
 第 32 版公開封存包已在新目錄完成原始鍵盤與下載流程重播，21 個狀態與真正 SVG 讀回正確，見 [公開重播](publication-replay-v32/README.md)。
+
+第 32 版已於固定版本 d250e02 正式發布；[正式站原生存檔與全新瀏覽器續編驗證](../../../transfer-seventh/publication/live-d250/README.md)通過，部署與完整 CI 均有實際回傳紀錄。

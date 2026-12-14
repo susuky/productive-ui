@@ -1,0 +1,8 @@
+const {server,launch,S,A,wait,open,snap,storage}=require('./base.cjs');
+(async()=>{const b=await launch();const {srv,url}=await server('svg');
+await Promise.all([0,2].map(async i=>{let a=[],p=await open(b,i,url,S,a),focus=()=>p.evaluate(()=>{let d=document.activeElement,r=[];while(d){r.push(d.id||d.tagName);d=d.shadowRoot?.activeElement}return r.join('/')});let key=async k=>{await p.keyboard.press(k);await wait(80);a.push([k,await focus()])};
+ if(!i)for(let k of ['End','Tab','Tab','Enter'])await key(k);else{await p.locator('select#se-storage-pref').tap();await p.keyboard.press('End');await p.keyboard.press('Enter');await wait(200);console.log('selected',await p.locator('select#se-storage-pref').inputValue());await p.locator('button#storage_ok').tap()}
+ await wait(300);console.log('after',i,p.url(),await focus());if(!i){for(let k of ['Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab','Tab'])await key(k);console.log(a)}
+ await p.locator('#palette-toggle').tap({timeout:500}).catch(()=>p.keyboard.press('Alt+p'));await wait(300);console.log(i,await focus(),await p.locator('body').ariaSnapshot().then(x=>x.slice(0,2200)));await snap(p,S,'palette-first-'+i);
+ await p.locator('#palette-toggle').tap({timeout:500}).catch(()=>p.keyboard.press('Alt+p'));await wait(200);if(i)await p.getByRole('button',{name:/logo SVG-Edit/}).tap();else{for(let k=0;k<25;k++){if((await focus()).match(/menu/i))break;await key('Tab')} console.log(a.slice(-16));await key('Enter')};await wait(300);console.log(i,await focus(),await p.locator('body').ariaSnapshot().then(x=>x.slice(-1500)));await snap(p,S,'menu-first-'+i);await p.context().close()}))
+srv.close();await b.close()})().catch(e=>{console.error(e);process.exit(1)})
