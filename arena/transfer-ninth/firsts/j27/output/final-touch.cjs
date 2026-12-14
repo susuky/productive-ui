@@ -1,0 +1,20 @@
+const {test}=require('./browser.cjs');
+const assert=require('node:assert/strict');
+test(async({p,id,btn,read,width,height,use})=>{
+  await use(id('tool-freeform'));
+  await p.touchscreen.tap(40,Math.round(height*.73));
+  await p.touchscreen.tap(210,Math.round(height*.84));
+  const expected=await read();
+  assert(expected.includes('x'));
+  await use(id('export-button'));
+  const [d]=await Promise.all([p.waitForEvent('download'),use(btn('Download SVG'))]);
+  const svg=require('node:fs').readFileSync(await d.path(),'utf8');
+  const expectedText=await p.evaluate(xml=>[...new DOMParser().parseFromString(xml,'image/svg+xml').querySelectorAll('text')].map(t=>t.textContent).join('\n'),svg);
+  assert.equal(expectedText,expected);
+  await use(btn('Preview SVG'));
+  await use(btn('Preview SVG'));
+  await use(id('export-button'));
+  await p.touchscreen.tap(80,Math.round(height*.87));
+  assert.notEqual(expected,await read());
+  console.log('PASS',width,'freeform touch, direct download without opening preview, toggle preview, continued drawing');
+},false,[[390,640],[320,480]]);

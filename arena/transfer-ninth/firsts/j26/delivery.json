@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-14T18:08:59Z",
+  "endedAt": "2026-12-14T18:23:31Z",
+  "observedWorkingSeconds": 872,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "interventions": [],
+  "checks": [
+    "Before changes, operated the existing search, draft filter, approval rejection and correction, Undo/Redo, reload, both downloads, French import, visitor guide and 320px editor. See output/native.log.",
+    "Compared two populated 320x480 compositions using tour.progress. Chose the stacked source and target with inline, tappable placeholders. See output/option-a.png and output/option-b.png.",
+    "Chromium headless at actual CSS viewports 1440x900, 390x640 and 320x480 on localhost under /gallery/. Inspected list and review, repeated and extra placeholders, and keyboard/touch advance. First axe and bundled audits reported no findings in all six states. Also checked 200% text both with root and fixed root on desktop and 320px. See output/first.log.",
+    "output/run1.log: keyboard approval, Ctrl+S multiline draft, previous/skip, preserved unsaved input, Escape, targeted placeholder insertion and native text undo, empty rejection, synthetic composing event ignored, reordered substitutions, scoped end, Undo/Redo and reload all passed.",
+    "Compared the entire downloaded catalog and visitor pack to expected values. Loaded the pack in the independent guide and checked visitor, reordered progress, floor, English draft fallback, expanded story and final stop. French phone pass, clear, review remaining, reimport, and 320px touch history, discard and edge-row editing passed.",
+    "output/edge.log and output/final.log: tested rejected localStorage write and retry, duplicate placeholder draft and fallback, retention of custom project and entry fields, unchanged saves preserving redo, approved single editing, invalid catalog import, and mobile clear/undo. Replayed the workflow after layout adjustments. The desktop approve control stayed at the same position across all three tested items.",
+    "Shortened search hint and visually checked the corrected 320px screen. Repeated six rendered and axe audits after fixing the shortcut name. All six were clean in output/accepted.log. The test server and Chromium were closed by each walkthrough."
+  ],
+  "notes": "Review follows the filtered unfinished entries in catalog order. Skipped text lives in the active pass. Save draft persists it with the original catalog storage key. No change to the visitor guide, catalog files or license.",
+  "observations": [
+    "Original single-entry editor closed after each save. Initial mobile search placeholder was too long. See output/first-320-list.png.",
+    "Several WebCodex transport requests timed out during development. Rechecked runner files, split editor writing into smaller calls, and reused request IDs on retries. No separately measured queue time deducted.",
+    "Desktop shortcut hint introduced one axe label-content-name-mismatch on Previous. An explicit longer label still failed. Removed that override, retaining real button text for assistive technology including on phones. Original failure retained in output/final-analysis.json and output/reviewed-analysis.json."
+  ]
+}

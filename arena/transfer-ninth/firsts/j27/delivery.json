@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-14T18:21:54.147Z",
+  "endedAt": "2026-12-14T18:37:25.889Z",
+  "observedWorkingSeconds": 931.742,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, ran output/baseline.cjs on the original client at 1440x900 and 320x480. Drew a box, entered text, pasted api.txt on desktop, used freeform touch on phone, exercised undo/redo and verified the basic/hash preview matched the clipboard.",
+    "Built the editable client with node output/asciiflow-build.mjs. Tests served site/ at /draw/ on one local HTTP origin, blocked outside requests and service workers, and closed their own browsers and servers. Node 24.15.0, Playwright 1.65.2, headless Chromium 159 with --disable-gpu, en-US and scale 1.",
+    "output/final.log: all three actual CSS viewports 1440x900, 390x640 and 320x480 passed. Tab, Space, Enter, arrow keys and Escape on desktop. Touch drag and taps on mobile with isMobile and hasTouch, using selectOption for the native OS option pickers. Confirmed text preview, clipboard, SVG preview, two real downloads per size, bounds, continued editing, undo/redo and reload.",
+    "Reopened the six downloaded documents as image/svg+xml from their saved bytes and checked row text, XML parsing, loaded embedded font, viewBox containment, selection and absence of scripts, images and foreignObject. Extended and basic with filled block comments matched.",
+    "output/edge2.log: empty drawing, typing before commit, filename Spec & Build.svg, XML-sensitive characters, a blank line and a 1274px-wide drawing fit/actual size passed. Compared text and SVG previews for all 24 combinations of two character sets and twelve wrap options.",
+    "output/touch.log: real touch taps on both phones to draw freeform, download directly without preview, open and close the SVG, return to editing and add content.",
+    "output/select.log: mouse-drag selection and Ctrl+C preserved two spaces in both the inline SVG and the opened download."
+  ],
+  "interventions": [],
+  "notes": "The preview and download use the same SVG element. Embedded local Source Code Pro with its OFL and preserved text whitespace. Editable sources and offline build inputs are in output/. No separately measurable queue interval was deducted.",
+  "interruptions": [
+    "WebCodex connection timeouts on the initial read, component writes and status checks. Continued the same task and retried existing requests."
+  ],
+  "failures": [
+    "output/first.log and second.log: initial fixed keyboard tab counts missed the intended select. A fast tap after a synthetic phone drag sometimes failed to open Export, including a repeated 390px timeout in third.log. A tap on the box tool also did not draw a box. Corrected the navigation check to follow actual focus, paused at the end of the drag and before the tap, and used the freeform tool for the follow-up tap. Both fourth.log and final.log passed. Original failure screenshots retained.",
+    "output/edge1.log: reserved ampersand in a drawing name was URL-encoded in the filename. Switched to the original local file name and verified in edge2.log."
+  ]
+}
