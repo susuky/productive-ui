@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,20)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,21)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -124,6 +124,8 @@ elif args.version=="v18":
  command="cd review\nbash replay.sh precision\n# Unit-step precision and range failures are retained.\n# Full contract: bash replay.sh all"
 elif args.version=="v19":
  command="cd review\nbash replay.sh quick\n# Middle-text Undo/Redo and continued input remain failures in this retained version.\n# Full contract: bash replay.sh full"
+elif args.version=="v20":
+ command="cd review\nbash replay.sh short\n# Child-text focus and deselection label failures remain recorded.\n# Full contract: bash replay.sh full"
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")
