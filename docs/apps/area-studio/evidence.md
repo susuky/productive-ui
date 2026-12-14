@@ -56,3 +56,5 @@ From the repository root:
 WORK_PRODUCTS_OUTPUT_DIR=.artifacts/area-check node scripts/work-products/geom-test.mjs
 WORK_PRODUCTS_OUTPUT_DIR=.artifacts/area-cancel-check node scripts/work-products/geom-test.mjs --cancel-drag
 ```
+
+[Independent recovery reports and original outputs](https://github.com/susuky/productive-ui/tree/main/research/publication/joint-release/pro-support-c) include the original failures, fixes, native files and exact review scope.

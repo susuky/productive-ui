@@ -70,3 +70,7 @@ Run the maintained check from the repository root:
 ```sh
 WORK_PRODUCTS_OUTPUT_DIR=.artifacts/subtitle-check node scripts/work-products/caption-text-test.mjs
 ```
+
+[Independent recovery reports and original outputs](https://github.com/susuky/productive-ui/tree/main/research/publication/joint-release/pro-support-c) include the original failures, fixes, native files and exact review scope.
+
+[Latest independent playback and native-file review](https://github.com/susuky/productive-ui/tree/main/research/publication/joint-release/subtitle-export-recheck) confirms all three viewports, clean project handoff, undo history and actual native WebVTT playback. Original and continued exports were played across their cue boundaries. The evidence also retains SRT consumer behavior and a separately reproduced FFmpeg conversion failure.

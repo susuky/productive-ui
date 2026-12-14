@@ -4,7 +4,7 @@
 
 Use this chapter when choosing or measuring a consequential improvement to an existing product. Complete one ordinary task, inspect its populated reading and correction states on desktop and phone, and name the strengths to keep: readable density, stable selection, recognizable material or predictable editing.
 
-Infer the routine from the product and complete available work. Match the scope in [the main instructions](../SKILL.md#start-with-the-persons-work). A broad request for stronger looks and use includes both the visual choice and a consequential task improvement. Use [Art direction](art-direction.md) when composition is unresolved, [Typography](typography.md) for painted type, or [Quality frontier](quality-frontier.md) when the next valuable gain is unclear. Return to implementation after the decision.
+Infer the routine from the product and complete available work. Match the scope in [the main instructions](../SKILL.md#understand-the-work). A broad request for stronger looks and use includes both the visual choice and a consequential task improvement. Use [Art direction](art-direction.md) when composition is unresolved, [Typography](typography.md) for painted type, or [Quality frontier](quality-frontier.md) when the next valuable gain is unclear. Return to implementation after the decision.
 
 Keep the immediate plan to the chosen change, its ordinary operation and its deciding comparison.
 
@@ -52,7 +52,7 @@ Replay writing → citation → passage → return → continued typing. Try a d
 
 Compare matched baseline and candidate for the intended outcome, visual completion and preserved behavior. Replay the changed path's relevant neighbor: save a layout and reload; choose a chart observation and open its record; return from a result and inspect the navigation scope.
 
-If the expected benefit fails, change the mechanism or restore the successful baseline. When it succeeds, finish the touched states and update the compact [design context](design-systems.md). Use the main instructions' [verification table](../SKILL.md#verify-the-delivered-result) to select checks from the actual change. Reuse unaffected evidence.
+If the expected benefit fails, change the mechanism or restore the successful baseline. When it succeeds, finish the touched states and update the compact [design context](design-systems.md). Use the main instructions' [verification steps](../SKILL.md#verify-the-delivered-product) to select checks from the actual change. Reuse unaffected evidence.
 
 ## Continue into a genuinely new improvement
 
