@@ -76,7 +76,7 @@ function download(name,value){const u=URL.createObjectURL(new Blob([JSON.stringi
 $('#download').onclick=()=>download('productive-ui-arena-results.json',reports);
 $('#export-votes').onclick=()=>download('productive-ui-arena-votes.json',readVotes());
 function render(run){
- if(!run){$('#run-content').innerHTML='<div class="empty"><h2>No published run</h2><a href="?view=conditions">Prepare a comparison</a></div>';return}
+ if(!run){$('#run-content').innerHTML='<div class="empty"><h2>No published run</h2><a href="?view=conditions">Prepare a comparison</a></div>';const url=new URL(location.href);url.searchParams.set('view','conditions');$('#run-content .empty a').href=url.href;return}
  const outcome=run.recheck?.summary??run.summary;
  const kind=run.replayOf?'Evaluator replay':run.kind==='fixture-baseline'?'Original repair fixture':run.kind==='agent-evaluation'?'Agent evaluation':run.kind==='development-validation'?'Feedback iteration':run.kind==='unrendered-attempt'?'Unrendered attempt':run.kind;
  const shots=['desktop','mobile'].filter(k=>run.screenshots?.[k]).map(k=>'<figure><a href="'+esc(run.screenshots[k])+'"><img src="'+esc(run.screenshots[k])+'" alt="'+esc(k+' rendering for '+run.id)+'"></a><figcaption>'+esc(k==='desktop'?'1440 × 900':'390 × 640')+'</figcaption></figure>').join('');
@@ -129,8 +129,8 @@ function renderSetup(run){
 $('#run-select').innerHTML=reports.map((r,i)=>'<option value="'+i+'">'+esc(r.id+' · '+label(r))+'</option>').join('');
 $('#run-select').disabled=reports.length===0;
 $('#run-count').textContent=runs.filter(r=>r.summary).length+' rendered evaluations · '+reports.filter(r=>!r.summary).length+' unrendered attempts';
-const runArm=run=>run.arm==='fixture-baseline'?'no-skill':run.arm;
-function matchingRun(task,arm){return reports.findIndex(run=>run.task===task&&runArm(run)===arm)}
+const runArm=run=>run.arm==='fixture-baseline'?'no-skill':['productive-ui-visual-direction-feedback','productive-ui-task-recognition-feedback'].includes(run.arm)?'productive-ui':run.arm;
+function matchingRun(task,arm){const exact=reports.findIndex(run=>run.task===task&&run.arm===arm);return exact<0?reports.findIndex(run=>run.task===task&&runArm(run)===arm):exact}
 function selectRun(index,show=true){
  const run=reports[index];if(!run){$('#run-select').selectedIndex=-1;render(null);return}
  $('#run-select').value=String(index);render(run);
