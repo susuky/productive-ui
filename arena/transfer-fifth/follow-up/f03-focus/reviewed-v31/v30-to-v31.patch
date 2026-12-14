@@ -1,0 +1,68 @@
+--- a/src/editor/components/sePlainMenuButton.js
++++ b/src/editor/components/sePlainMenuButton.js
+@@ -1,6 +1,6 @@
+ import PlainMenu from 'elix/src/plain/PlainMenu.js'
+ import PlainMenuButton from 'elix/src/plain/PlainMenuButton.js'
+-import { defaultState } from 'elix/src/base/internal.js'
++import { defaultState, keydown, state } from 'elix/src/base/internal.js'
+ import sePlainBorderButton from './sePlainBorderButton.js'
+ 
+ class EditorMenu extends PlainMenu {
+@@ -13,6 +13,18 @@
+  * @class ElixMenuButton
+  */
+ export default class ElixMenuButton extends PlainMenuButton {
++  [keydown] (event) {
++    if (event.key === 'Enter' && this.opened) {
++      const item = this.items?.[this[state].currentIndex]
++      const handled = super[keydown](event)
++      // Elix selects and closes; editor commands are registered on click.
++      // Dispatch inside the key event so native file pickers retain activation.
++      item?.click()
++      return handled
++    }
++    return super[keydown](event)
++  }
++
+   /**
+     * @function get
+     * @returns {PlainObject}
+--- a/src/editor/extensions/ext-storage/storageDialog.js
++++ b/src/editor/extensions/ext-storage/storageDialog.js
+@@ -21,6 +21,21 @@
+     this.$cancelBtn = this._shadowRoot.querySelector('#storage_cancel')
+     this.$storageInput = this._shadowRoot.querySelector('#se-storage-pref')
+     this.$rememberInput = this._shadowRoot.querySelector('#se-remember')
++    // Keep both directions of keyboard focus inside the open storage dialog.
++    this._shadowRoot.addEventListener('keydown', (event) => {
++      if (event.key !== 'Tab' || !this.$dialog.opened) return
++      const active = event.composedPath()[0]
++      const target = event.shiftKey && active === this.$storageInput
++        ? this.$cancelBtn
++        : !event.shiftKey && active === this.$cancelBtn
++            ? this.$storageInput
++            : null
++      if (target) {
++        event.preventDefault()
++        event.stopPropagation()
++        target.focus()
++      }
++    }, true)
+   }
+ 
+   /**
+--- a/src/editor/locale/lang.en.js
++++ b/src/editor/locale/lang.en.js
+@@ -112,9 +112,9 @@
+     courier: 'Courier',
+     helvetica: 'Helvetica',
+     times: 'times',
+-    prefs_and_content: 'Store preferences and SVG content locally',
+-    prefs_only: 'Only store preferences locally',
+-    no_prefs_or_content: 'Do not store my preferences or SVG content locally',
++    prefs_and_content: 'Preferences and SVG',
++    prefs_only: 'Preferences only',
++    no_prefs_or_content: 'No local storage',
+     jgraduate_pad: 'Pad',
+     jgraduate_reflect: 'Reflect',
+     jgraduate_repeat: 'Repeat'

@@ -19,6 +19,17 @@ var SeStorageDialog = class extends HTMLElement {
 		this.$cancelBtn = this._shadowRoot.querySelector("#storage_cancel");
 		this.$storageInput = this._shadowRoot.querySelector("#se-storage-pref");
 		this.$rememberInput = this._shadowRoot.querySelector("#se-remember");
+		this.$storageInput.addEventListener("change", () => this.updateRememberLabel());
+		this._shadowRoot.addEventListener("keydown", (event) => {
+			if (event.key !== "Tab" || !this.$dialog.opened) return;
+			const active = event.composedPath()[0];
+			const target = event.shiftKey && active === this.$storageInput ? this.$cancelBtn : !event.shiftKey && active === this.$cancelBtn ? this.$storageInput : null;
+			if (target) {
+				event.preventDefault();
+				event.stopPropagation();
+				target.focus();
+			}
+		}, true);
 	}
 	/**
 	* @function init
@@ -26,6 +37,7 @@ var SeStorageDialog = class extends HTMLElement {
 	* @returns {void}
 	*/
 	init(i18next) {
+		this.i18next = i18next;
 		this.setAttribute("common-ok", i18next.t("common.ok"));
 		this.setAttribute("common-cancel", i18next.t("common.cancel"));
 		this.setAttribute("notify-editor_pref_msg", i18next.t("notification.editorPreferencesMsg"));
@@ -94,13 +106,13 @@ var SeStorageDialog = class extends HTMLElement {
 				node.textContent = newValue;
 				break;
 			case "tools-remember_this_choice":
-				node = this._shadowRoot.querySelector("#se-remember-title");
-				node.prepend(newValue);
-				break;
-			case "tools-remember_this_choice_title":
-				node = this._shadowRoot.querySelector("#se-remember-title");
-				node.setAttribute("title", newValue);
+			case "tools-remember_this_choice_title": this.updateRememberLabel();
 		}
+	}
+	updateRememberLabel() {
+		const key = this.$storageInput.value === "noPrefsOrContent" ? "remember_no_storage" : "remember_this_choice";
+		this._shadowRoot.querySelector("#se-remember-text").textContent = this.i18next.t("tools." + key);
+		this._shadowRoot.querySelector("#se-remember-title").title = this.i18next.t("tools." + key + "_title");
 	}
 	/**
 	* @function get

@@ -1,0 +1,107 @@
+<style>
+    #dialog_content {
+        margin: 10px 10px 5px 10px;
+        background: #DDD;
+        overflow: auto;
+        min-height: 0;
+        text-align: left;
+        border: 1px solid #5a6162;
+    }
+
+    #dialog_content p,
+    #dialog_content select,
+    #dialog_content label {
+        margin: 10px;
+        line-height: 1.3em;
+    }
+
+    #dialog_container {
+        font-family: Verdana;
+        text-align: center;
+        left: 50%;
+        top: 50%;
+        width: min(440px, calc(100vw - 24px));
+        max-height: calc(100dvh - 24px);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        z-index: 50001;
+        background: #5a6162;
+        border: 1px outset #777;
+        font-family: Verdana, Helvetica, sans-serif;
+        font-size: 0.8em;
+    }
+
+    #dialog_container,
+    #dialog_content {
+        border-radius: 5px;
+        -moz-border-radius: 5px;
+        -webkit-border-radius: 5px;
+    }
+
+    #dialog_content select {
+        box-sizing: border-box;
+        width: calc(100% - 20px);
+        max-width: calc(100% - 20px);
+        font: inherit;
+        min-height: 36px;
+    }
+
+    #dialog_content label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    #dialog_buttons {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 10px 10px;
+        flex-shrink: 0;
+    }
+
+    #dialog_buttons button {
+        min-width: 64px;
+        min-height: 36px;
+        font: inherit;
+    }
+
+    @media (pointer: coarse) {
+        #dialog_content select,
+        #dialog_content label,
+        #dialog_buttons button {
+            min-height: 44px;
+        }
+    }
+
+    #dialog_buttons input[type=text] {
+        width: 90%;
+        display: block;
+        margin: 0 0 5px 11px;
+    }
+
+    #dialog_buttons input[type=button] {
+        margin: 0 1em;
+    }
+</style>
+<elix-dialog id="dialog_box" aria-label="SVG-Edit storage preferences" closed>
+    <div class="overlay"></div>
+    <div id="dialog_container">
+        <div id="dialog_content">
+            <p id="notificationNote"> </p>
+            <select id="se-storage-pref">
+                <option value="prefsAndContent" id="prefsAndContent"></option>
+                <option value="prefsOnly" id="prefsOnly"></option>
+                <option value="noPrefsOrContent" id="noPrefsOrContent"></option>
+            </select>
+            <label title="" id="se-remember-title">
+                <input type="checkbox" id="se-remember" value="" checked>
+            </label>
+        </div>
+        <div id="dialog_buttons">
+            <button id="storage_ok"></button>
+            <button id="storage_cancel"></button>
+        </div>
+    </div>
+</elix-dialog>

@@ -1,0 +1,298 @@
+{
+  "verdict": "LOCAL_REVIEW_COMPLETE_WITH_FINDINGS",
+  "reviewedAt": "2026-12-14T08:35:56.808281+00:00",
+  "source": "local static docs/arena/index.html and previews",
+  "deploymentVerified": false,
+  "requested": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "max"
+  },
+  "selfReport": {
+    "role": "Independent Arena product reviewer",
+    "model": "GPT-6 based Codex",
+    "effort": null
+  },
+  "usage": null,
+  "costUSD": null,
+  "browser": "152.0.7977.82",
+  "workflows": [
+    {
+      "width": 1440,
+      "height": 900,
+      "input": {
+        "points": 0,
+        "touch": false
+      },
+      "complete": true,
+      "states": 56,
+      "reloadAndNewContext": 7,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "input": {
+        "points": 1,
+        "touch": true
+      },
+      "complete": true,
+      "states": 56,
+      "reloadAndNewContext": 7,
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "input": {
+        "points": 1,
+        "touch": true
+      },
+      "complete": true,
+      "states": 56,
+      "reloadAndNewContext": 7,
+      "errors": []
+    }
+  ],
+  "continuousEmptyReturn": [
+    {
+      "width": 320,
+      "task": "seventh-image-compare",
+      "arm": "interface-design"
+    },
+    {
+      "width": 390,
+      "task": "seventh-image-compare",
+      "arm": "interface-design"
+    },
+    {
+      "width": 1440,
+      "task": "seventh-image-compare",
+      "arm": "interface-design"
+    }
+  ],
+  "openFindings": [
+    {
+      "severity": "high for first-time discovery",
+      "title": "Results opens on the historical overview after selection. Empty and selected states are far below the fold.",
+      "distances": [
+        {
+          "width": 320,
+          "selectY": 16767,
+          "prepareY": 16947
+        },
+        {
+          "width": 390,
+          "selectY": 15014,
+          "prepareY": 15172
+        },
+        {
+          "width": 1440,
+          "selectY": 7392,
+          "prepareY": 7538
+        }
+      ],
+      "evidence": [
+        "discovery.json",
+        "result-top-320.jpg",
+        "result-empty-320.jpg"
+      ]
+    },
+    {
+      "severity": "medium",
+      "title": "Corrected SVG preview first-use storage dialog clips text and dropdown at 320px",
+      "dropdownOverhangPx": 29,
+      "buttonHeightPx": 21,
+      "taps": [
+        {
+          "width": 320,
+          "action": "OK",
+          "dismissed": true
+        },
+        {
+          "width": 320,
+          "action": "Cancel",
+          "dismissed": true
+        },
+        {
+          "width": 390,
+          "action": "OK",
+          "dismissed": true
+        }
+      ],
+      "evidence": [
+        "svg320-first.jpg",
+        "svg390-first.jpg",
+        "svg.json"
+      ]
+    },
+    {
+      "title": "External GitHub targets returning 404 from local links",
+      "urls": [
+        "https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/follow-up/f03-focus/independent-v29/review.md",
+        "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/inputs/image-compare/product/MIT-LICENSE.txt",
+        "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/protocol.json",
+        "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/visual/sound-regions/W33/320x480/observed.json",
+        "https://github.com/susuky/productive-ui/tree/main/arena/transfer-seventh/firsts/h32/site"
+      ],
+      "evidence": [
+        "links-first.json",
+        "links.json"
+      ]
+    }
+  ],
+  "localEntries": [
+    {
+      "id": "seventh-h04",
+      "opened": true,
+      "product": "March studio receipts · Tandem",
+      "raw": "http://127.0.0.1:44771/arena/runs/seventh-h04.json",
+      "brief": "http://127.0.0.1:44771/arena/task-seventh-payment-match.html",
+      "preview": "http://127.0.0.1:44771/arena/candidates/seventh-h04/index.html"
+    },
+    {
+      "id": "seventh-h32",
+      "opened": true,
+      "product": "Morning market — field recording · Field Notes",
+      "raw": "http://127.0.0.1:44771/arena/runs/seventh-h32.json",
+      "brief": "http://127.0.0.1:44771/arena/task-seventh-sound-regions.html",
+      "preview": "http://127.0.0.1:44771/arena/candidates/seventh-h32/index.html"
+    },
+    {
+      "id": "seventh-h03",
+      "opened": true,
+      "product": "miniPaint - image editor",
+      "raw": "http://127.0.0.1:44771/arena/runs/seventh-h03.json",
+      "brief": "http://127.0.0.1:44771/arena/task-seventh-image-compare.html",
+      "preview": "http://127.0.0.1:44771/arena/candidates/seventh-h03/index.html"
+    }
+  ],
+  "caseChecks": {
+    "publishedTrials": 36,
+    "core": {
+      "pass": 431,
+      "fail": 1
+    },
+    "designated": {
+      "pass": 719,
+      "fail": 1
+    },
+    "blindPairs": 9,
+    "issues": [],
+    "blockedPreview": {
+      "public": {
+        "id": "seventh-h32",
+        "alias": "W33",
+        "task": "sound-regions",
+        "repetition": 3,
+        "state": "active",
+        "viewport": [
+          320,
+          480
+        ],
+        "original": "arena/transfer-seventh/visual/sound-regions/W33/320x480/first-blocked.png",
+        "published": "docs/arena/images/transfer-seventh/h32-320x480-active.webp",
+        "note": "Step 5 blocked. The End field kept 10670 after Select All and Backspace. The reviewer continued from the waveform.",
+        "conversion": "Lossless WebP; original dimensions and pixels retained."
+      },
+      "raw": {
+        "step": 5,
+        "status": "blocked",
+        "error": "Error: Native select-all and Backspace did not clear End ms: 10670",
+        "screenshot": "step-5-blocked.png",
+        "at": "2026-12-14T07:05:59.020Z",
+        "viewport": {
+          "innerWidth": 320,
+          "innerHeight": 480,
+          "scale": 1
+        }
+      },
+      "blindText": "\n\nMove and trim recording regions, then continue the editable session on another device.\n\nA\nB · step 5 blocked\n"
+    },
+    "historicalChecks": [
+      "seventh-h08",
+      "seventh-h32",
+      "audio-regions-baseline-1",
+      "queue-v08-stitch-skills-1",
+      "queue-v08-productive-ui-visual-1",
+      "fifth-f03",
+      "queue-baseline"
+    ],
+    "usage": {
+      "hostTokenFieldsExposed": false,
+      "actualTokens": null,
+      "actualTotalTokens": null,
+      "costUSD": null,
+      "efficiencyGate": "unmet",
+      "evidence": "Host collaboration metadata exposes model, effort and agent status, with no actual token or cost counters. Source size and duration are not substitutes."
+    }
+  },
+  "svg": {
+    "changes": [
+      {
+        "keep": {
+          "id": "keep",
+          "x": "35",
+          "y": "30",
+          "width": "96",
+          "height": "105",
+          "fill": "#228866"
+        },
+        "edit": {
+          "id": "edit",
+          "cx": "242",
+          "cy": "100",
+          "r": "40",
+          "fill": "#d44932"
+        }
+      },
+      {
+        "keep": {
+          "id": "keep",
+          "x": "35",
+          "y": "30",
+          "width": "96",
+          "height": "105",
+          "fill": "#228866"
+        },
+        "edit": {
+          "id": "edit",
+          "cx": "243",
+          "cy": "100",
+          "r": "40",
+          "fill": "#007fff"
+        }
+      }
+    ],
+    "mobileFirstSave": "untitled.svg",
+    "method": "Unmodified local docs on HTTP through arena.test mapped to loopback in Chrome. Native browser file-input and download via editor menus, separate Python XML inspection."
+  },
+  "cohort": "independent-arena-7-1797236828556",
+  "prepared": [
+    {
+      "dir": ".artifacts/arena/independent-arena-7-1797236828556-seventh-payment-match",
+      "arm": "productive-ui",
+      "status": "prepared",
+      "judge": "cat arena/transfer-seventh/judging/payment-match/REVIEW.md"
+    },
+    {
+      "dir": ".artifacts/arena/independent-arena-7-1797236828556-seventh-sound-regions",
+      "arm": "oil-ui",
+      "status": "prepared",
+      "judge": "cat arena/transfer-seventh/judging/sound-regions/REVIEW.md"
+    },
+    {
+      "dir": ".artifacts/arena/independent-arena-7-1797236828556-seventh-image-compare",
+      "arm": "no-skill",
+      "status": "prepared",
+      "judge": "cat arena/transfer-seventh/judging/image-compare/REVIEW.md"
+    }
+  ],
+  "generationStarted": false,
+  "scoresPublished": false,
+  "evidence": "review.md",
+  "scripts": [
+    "replay.cjs",
+    "svg-smoke.cjs",
+    "first.cjs"
+  ]
+}

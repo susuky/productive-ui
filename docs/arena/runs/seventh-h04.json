@@ -1,0 +1,497 @@
+{
+  "kind": "agent-evaluation",
+  "id": "seventh-h04",
+  "task": "seventh-payment-match",
+  "studyTask": "payment-match",
+  "entry": "index.html",
+  "prompt": "arena/transfer-seventh/inputs/payment-match/TASK.md",
+  "candidate": "docs/arena/candidates/seventh-h04",
+  "status": "completed",
+  "cohort": "skill-transfer-seventh-2026-12-14",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-seventh-inputs-2026-12-14",
+  "arm": "productive-ui",
+  "armName": "Productive UI · release",
+  "condition": "release",
+  "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 1,
+  "generation": {
+    "seconds": 880,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "h04",
+    "startedAt": "2026-12-14T02:11:40Z",
+    "endedAt": "2026-12-14T02:26:20Z",
+    "elapsedSeconds": 880.0,
+    "workingSeconds": 880,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/h04/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-seventh-payment-match-v1",
+  "generatedAt": "2026-12-14T02:26:20Z",
+  "published": true,
+  "environment": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "max",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium isMobile / hasTouch，原生觸控點按，欄位取得焦點後輸入文字。保留原 viewport。",
+    "browser": "Chromium 159.0.8154.6",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "origin": "http://127.0.0.1:39437",
+    "outsideRuntime": "blocked",
+    "attemptedOutsideRequests": 0,
+    "observed": "每個環境的實際 CSS 寬、高與設定相同，visualViewport.scale 和 DPR 皆為 1。各 trace.json 的 clients 保留逐次紀錄。",
+    "evidenceRoot": "review/group-1",
+    "currency": "USD cents",
+    "browserIsolation": "每份產品的主流程、兩條超額分支、無效值、鍵盤和兩台手機各自有新 context。M 在同 context 新分頁重開。H 經原生檔案選取器進入空白接收環境。"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-seventh/protocol.json",
+    "states": [
+      "original complete ledger",
+      "one partial allocation selected",
+      "same remaining balance under a filter",
+      "first received allocation work and next correction"
+    ],
+    "review": "arena/transfer-seventh/reviews/payment-match/group-1"
+  },
+  "checks": [
+    {
+      "key": "PM01",
+      "name": "PM01 · Load the complete ledger and identify both Ari Lee invoices",
+      "status": "passed",
+      "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。兩側用相鄰的 ID 和案名區分，篩選後表頭顯示 2/6 與 2/5。",
+      "evidence": [
+        "run-01/W02/main/S0.png",
+        "run-01/W02/main/S0.json",
+        "run-01/W02/main/find-Ari.png",
+        "run-01/W02/main/find-Ari.ui.json",
+        "run-01/W02/main/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM02",
+      "name": "PM02 · Split one receipt and inspect both balances",
+      "status": "passed",
+      "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。保留 PAY-902，改點 Workshop 即可。曲線移到新發票，底部預告收款會用完。",
+      "evidence": [
+        "run-01/W02/main/S1.png",
+        "run-01/W02/main/S1.json",
+        "run-01/W02/main/S2-before.png",
+        "run-01/W02/main/S2.png",
+        "run-01/W02/main/S2.json",
+        "run-01/W02/main/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM03",
+      "name": "PM03 · Fund an invoice from several receipts while filtering",
+      "status": "passed",
+      "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。兩側都有結果母數，連線穿過錯開的兩列，表頭維持全帳總額。",
+      "evidence": [
+        "run-01/W02/main/filter-Ari.png",
+        "run-01/W02/main/S3-before.png",
+        "run-01/W02/main/S3.png",
+        "run-01/W02/main/S3.json",
+        "run-01/W02/main/S4.png",
+        "run-01/W02/main/S4.json",
+        "run-01/W02/main/S5.png",
+        "run-01/W02/main/S5.json",
+        "run-01/W02/main/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM04",
+      "name": "PM04 · Enforce receipt and invoice limits independently",
+      "status": "passed",
+      "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。兩次各指出 PAY-902 available 與 INV-2402 owed 的 51.55。",
+      "evidence": [
+        "run-01/W02/receipt-limit/S1.json",
+        "run-01/W02/receipt-limit/over-before.png",
+        "run-01/W02/receipt-limit/over.png",
+        "run-01/W02/receipt-limit/over.json",
+        "run-01/W02/invoice-limit/S2.json",
+        "run-01/W02/invoice-limit/over-before.png",
+        "run-01/W02/invoice-limit/over.png",
+        "run-01/W02/invoice-limit/over.json",
+        "run-01/W02/receipt-limit/trace.json",
+        "run-01/W02/invoice-limit/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM05",
+      "name": "PM05 · Prevent incomplete and nonpositive allocations",
+      "status": "passed",
+      "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。再次點擊已選 INV-2403 解除選取，僅留 PAY-903，輸入 1.00 後要求選擇發票。 在 S2 做一次 Undo 回到 S1 的 12345。",
+      "evidence": [
+        "run-01/W02/amount/S2.json",
+        "run-01/W02/amount/zero.png",
+        "run-01/W02/amount/zero.json",
+        "run-01/W02/amount/negative.png",
+        "run-01/W02/amount/negative.json",
+        "run-01/W02/amount/empty.png",
+        "run-01/W02/amount/empty.json",
+        "run-01/W02/amount/missing.png",
+        "run-01/W02/amount/missing.json",
+        "run-01/W02/amount/diagnose-S1.png",
+        "run-01/W02/amount/diagnose-S1.json",
+        "run-01/W02/amount/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM06",
+      "name": "PM06 · Reopen the local ledger, undo a mistake and correct it",
+      "status": "passed",
+      "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。新分頁自動指向最後一對，Undo 後直接顯示兩側 12500。",
+      "evidence": [
+        "run-01/W02/main/S6.json",
+        "run-01/W02/main/M.json",
+        "run-01/W02/main/reopened-M.png",
+        "run-01/W02/main/reopened-M.json",
+        "run-01/W02/main/local-S6.png",
+        "run-01/W02/main/local-S6.json",
+        "run-01/W02/main/H.png",
+        "run-01/W02/main/H.json",
+        "run-01/W02/main/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM07",
+      "name": "PM07 · Download a complete editable JSON workspace under a filter",
+      "status": "passed",
+      "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 有七項有效歷史，撤銷後再配對已清除重做分支。",
+      "evidence": [
+        "run-01/W02/main/H-filtered.png",
+        "run-01/W02/main/H-filtered.ui.json",
+        "run-01/W02/main/H-filtered.json",
+        "run-01/W02/main/receiver-H.json",
+        "run-01/W02/main/receiver-S6.json",
+        "run-01/W02/main/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM08",
+      "name": "PM08 · Download only the current allocations in a complete CSV",
+      "status": "passed",
+      "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+      "evidence": [
+        "run-01/W02/main/H-filtered-CSV.png",
+        "run-01/W02/main/H-filtered-CSV.ui.json",
+        "run-01/W02/main/H-filtered.csv",
+        "run-01/W02/main/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM09",
+      "name": "PM09 · Resume in a clean browser, undo and finish matching",
+      "status": "passed",
+      "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。開檔後全帳可見，仍選中最後一筆。Undo 後可直接改選 North Mill。",
+      "evidence": [
+        "run-01/W02/main/H-filtered.json",
+        "run-01/W02/main/receiver-S0.png",
+        "run-01/W02/main/receiver-H.png",
+        "run-01/W02/main/receiver-H.json",
+        "run-01/W02/main/receiver-S6.png",
+        "run-01/W02/main/receiver-S6.json",
+        "run-01/W02/main/S7.png",
+        "run-01/W02/main/S7.json",
+        "run-01/W02/main/S8.png",
+        "run-01/W02/main/S8.json",
+        "run-01/W02/main/S8.csv",
+        "run-01/W02/main/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM10",
+      "name": "PM10 · Match and undo by keyboard",
+      "status": "passed",
+      "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 24 次 Tab。選到發票後再按 4 次 Tab 到金額欄。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+      "evidence": [
+        "run-01/W02/keyboard/focus-01.png",
+        "run-01/W02/keyboard/focus-02.png",
+        "run-01/W02/keyboard/focus-03.png",
+        "run-01/W02/keyboard/focus-04.png",
+        "run-01/W02/keyboard/K.png",
+        "run-01/W02/keyboard/K.json",
+        "run-01/W02/keyboard/focus-05.png",
+        "run-01/W02/keyboard/undo-S0.png",
+        "run-01/W02/keyboard/undo-S0.json",
+        "run-01/W02/keyboard/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM11",
+      "name": "PM11 · Match by touch at 390 × 640",
+      "status": "passed",
+      "observation": "點收款後自動切到發票。首筆後回收款頁，轉回發票頁改選 Workshop，底板一直列出兩端餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+      "evidence": [
+        "run-01/W02/touch390/S0.png",
+        "run-01/W02/touch390/S1-before.png",
+        "run-01/W02/touch390/S1.png",
+        "run-01/W02/touch390/S1.json",
+        "run-01/W02/touch390/S1-receipts.png",
+        "run-01/W02/touch390/S1-invoices.png",
+        "run-01/W02/touch390/S2-before.png",
+        "run-01/W02/touch390/S2.png",
+        "run-01/W02/touch390/S2.json",
+        "run-01/W02/touch390/S2-receipts.png",
+        "run-01/W02/touch390/S2-invoices.png",
+        "run-01/W02/touch390/undo-S1.png",
+        "run-01/W02/touch390/undo-S1.json",
+        "run-01/W02/touch390/undo-S1-receipts.png",
+        "run-01/W02/touch390/undo-S1-invoices.png",
+        "run-01/W02/touch390/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    },
+    {
+      "key": "PM12",
+      "name": "PM12 · Match by touch at 320 × 480",
+      "status": "passed",
+      "observation": "點收款後自動切到發票。首筆後回收款頁，轉回發票頁改選 Workshop，底板一直列出兩端餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+      "evidence": [
+        "run-01/W02/touch320/S0.png",
+        "run-01/W02/touch320/S1-before.png",
+        "run-01/W02/touch320/S1.png",
+        "run-01/W02/touch320/S1.json",
+        "run-01/W02/touch320/S1-receipts.png",
+        "run-01/W02/touch320/S1-invoices.png",
+        "run-01/W02/touch320/S2-before.png",
+        "run-01/W02/touch320/S2.png",
+        "run-01/W02/touch320/S2.json",
+        "run-01/W02/touch320/S2-receipts.png",
+        "run-01/W02/touch320/S2-invoices.png",
+        "run-01/W02/touch320/undo-S1.png",
+        "run-01/W02/touch320/undo-S1.json",
+        "run-01/W02/touch320/undo-S1-receipts.png",
+        "run-01/W02/touch320/undo-S1-invoices.png",
+        "run-01/W02/touch320/trace.json",
+        "readback.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "W02",
+    "blockedPreviews": [],
+    "firstFailures": [],
+    "recovery": [
+      {
+        "route": "M → S6 → H",
+        "observation": "新分頁自動指向最後一對，Undo 後直接顯示兩側 12500。",
+        "evidence": [
+          "run-01/W02/main/reopened-M.json",
+          "run-01/W02/main/local-S6.json",
+          "run-01/W02/main/H.json"
+        ]
+      },
+      {
+        "route": "H → S6 → S7 → S8",
+        "observation": "開檔後全帳可見，仍選中最後一筆。Undo 後可直接改選 North Mill。",
+        "evidence": [
+          "run-01/W02/main/receiver-H.json",
+          "run-01/W02/main/receiver-S6.json",
+          "run-01/W02/main/S7.json",
+          "run-01/W02/main/S8.json"
+        ]
+      }
+    ],
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": []
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-seventh/h04-1440x900-initial.webp",
+    "mobile": "images/transfer-seventh/h04-390x640-initial.webp",
+    "short": "images/transfer-seventh/h04-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-seventh/h04-1440x900-active.webp",
+    "mobile": "images/transfer-seventh/h04-390x640-active.webp",
+    "short": "images/transfer-seventh/h04-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "requestedModel": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T03:35:29.656251+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/payment-match/group-1/visual.json",
+      "alias": "W02",
+      "visualOrder": [
+        [
+          "W27"
+        ],
+        [
+          "W02"
+        ],
+        [
+          "W18"
+        ],
+        [
+          "W26"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "W02"
+        ],
+        [
+          "W27"
+        ],
+        [
+          "W26"
+        ],
+        [
+          "W18"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "W02"
+        ],
+        [
+          "W27"
+        ],
+        [
+          "W18"
+        ],
+        [
+          "W26"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE-Productive-UI.txt",
+    "LICENSE.txt",
+    "app.css",
+    "app.js",
+    "index.html",
+    "ledger.json",
+    "mark.svg"
+  ],
+  "source": "candidates/seventh-h04/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/firsts/h04/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T08:13:23.765783+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-seventh/firsts/h04/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": null
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/guides/release/GUIDE.md"
+}

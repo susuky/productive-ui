@@ -1,0 +1,500 @@
+{
+  "decision": "PASS",
+  "saved_utc": "2026-12-14T10:27:57.694160+00:00",
+  "basis": "只讀取本輪 REVIEW.md、實際瀏覽公開 UI、目的頁與公開下載。判定前未讀實作、作者紀錄或舊審查。",
+  "scope": "docs 供應 /arena/index.html，Playwright Chromium 159.0.8154.6，en-US，deviceScaleFactor 1。桌面鍵盤，手機觸控頁面並滑動，原生 select 觸控打開後用方向鍵與 Enter。",
+  "observations": [
+    "三尺寸首頁 → Run → Results 同為 queue-no-skill-1。重整、另起瀏覽器同網址一致。純 Results 留有 567 筆。初次與返回後畫面均呈現標題、Task brief、Full protocol、Task、Skill 及 Copy，鍵盤雙向導覽、觸控直達兩說明。",
+    "三個深連結版本為 Productive UI · candidate，對應 Recording regions、miniPaint comparison、SVG Palettes。原始預覽、評測 JSON、研究報告、三種尺寸的首屏與動作畫面均逐次開啟，SVG 修正版入口獨立。回到 Run，Task、Skill、Copy 與重整後回 Results 的 run 一致。",
+    "miniPaint comparison 和 SVG Palettes 各配 Interface Design，空結果、重整、Prepare 均保留。切換第五輪 Productive UI、No skill 再換回 Queue，選為 fifth-f03、fifth-f06、queue-no-skill-1。",
+    "歷史選單直接切到 seventh-h02、fifth-f09、seventh-h09、queue-productive-ui-v07-1、queue-baseline，Results 保留完整名稱與 ID。Run 的準備條件為可執行 Skill 家族，原始 fixture 轉為 Queue repair / No skill，回到 Results 仍顯示原始 fixture。",
+    "320 寬的結果選單文字截斷，下方同屏卡片可讀完整任務、版本和 ID。Raw observations 距首屏較遠，需垂直滑動，頂部導覽保留。手機瀏覽器開啟原生 Markdown 和 JSON 時使用 980 CSS px。"
+  ],
+  "prior_experiments": [
+    "entry.cjs 只以頭三次 Tab 觀察首頁，discover.cjs 再從入口執行完整導航。",
+    "320×480 以 touchscreen.tap、Input.dispatchTouchEvent、Input.synthesizeTapGesture 在原生選單點 miniPaint，三次均保留 queue。保留 native-picker.png、picker-tap、picker-cdp、picker-synth 的 PNG、JSON。主流程按原生選單規則實際觸控開啟，再用方向鍵及 Enter 確認，每次有 :open、選項和按鍵差量紀錄。",
+    "初次統計誤將無 file 欄位的事件當成截圖，KeyError: file，後續以含 file 事件列出畫面資料。未更改原始操作紀錄。"
+  ],
+  "devices": {
+    "1440": {
+      "raw": [
+        "q1-change-1440.ndjson",
+        "q1-default-1440.ndjson",
+        "q1-fifth-f03-1440.ndjson",
+        "q1-fresh-1440.ndjson",
+        "q1-pure-1440.ndjson",
+        "q1-queue-no-skill-1-1440.ndjson",
+        "q1-seventh-h03-1440.ndjson",
+        "q1-seventh-h32-1440.ndjson",
+        "x1-first-1440.ndjson",
+        "x1-fixture-1440.ndjson",
+        "x1-noSkill-1440.ndjson",
+        "x1-release-1440.ndjson",
+        "x1-svgRelease-1440.ndjson",
+        "x1-version-1440.ndjson"
+      ],
+      "viewport": [
+        1440,
+        900
+      ],
+      "locale": "en-US",
+      "touch": 0,
+      "dpr": 1,
+      "counts": {
+        "start": 14,
+        "address": 16,
+        "response": 124,
+        "key": 518,
+        "activate": 105,
+        "snapshot": 183,
+        "check": 298,
+        "selection": 11,
+        "copy": 14,
+        "reload": 16,
+        "done": 14,
+        "resource": 45,
+        "browserBack": 45,
+        "download": 1,
+        "saved-public-data": 1
+      },
+      "failed_checks": [],
+      "overflow": [],
+      "first": "q1-change-1440-01-first-run.png",
+      "first_controls": [
+        {
+          "tag": "H2",
+          "label": "Run a comparison",
+          "rect": [
+            144,
+            64,
+            197.6,
+            34.1
+          ],
+          "full": true,
+          "at": [
+            242.8,
+            81
+          ]
+        },
+        {
+          "tag": "A",
+          "id": "prepare-prompt",
+          "label": "Task brief",
+          "href": "http://127.0.0.1:37403/arena/task-queue.html",
+          "rect": [
+            1147.6,
+            71,
+            58.6,
+            20.1
+          ],
+          "full": true,
+          "at": [
+            1176.9,
+            81
+          ]
+        },
+        {
+          "tag": "A",
+          "label": "Full protocol",
+          "href": "http://127.0.0.1:37403/arena/protocol.md",
+          "rect": [
+            1220.1,
+            71,
+            75.9,
+            20.1
+          ],
+          "full": true,
+          "at": [
+            1258.1,
+            81
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "prepare-task",
+          "label": "Queue repair",
+          "value": "queue",
+          "rect": [
+            144,
+            156.8,
+            274,
+            42
+          ],
+          "full": true,
+          "at": [
+            281,
+            177.8
+          ],
+          "focus": true
+        },
+        {
+          "tag": "SELECT",
+          "id": "prepare-arm",
+          "label": "No skill",
+          "value": "no-skill",
+          "rect": [
+            430,
+            159.8,
+            274,
+            42
+          ],
+          "full": true,
+          "at": [
+            567,
+            180.8
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "copy-prepare",
+          "label": "Copy",
+          "rect": [
+            642.9,
+            225.8,
+            61.1,
+            41.3
+          ],
+          "full": true,
+          "at": [
+            673.4,
+            246.4
+          ]
+        }
+      ],
+      "download": {
+        "i": 30,
+        "t": 1797243884062,
+        "type": "saved-public-data",
+        "name": "productive-ui-arena-results.json",
+        "dest": "q1-public-1440-productive-ui-arena-results.json",
+        "bytes": 14983317,
+        "url": "blob:http://127.0.0.1:37403/7aad3966-8e52-40f4-aada-0d6feb1da6fe"
+      },
+      "resource_responses": {
+        "200": 45
+      }
+    },
+    "390": {
+      "raw": [
+        "q1-change-390.ndjson",
+        "q1-default-390.ndjson",
+        "q1-fifth-f03-390.ndjson",
+        "q1-fresh-390.ndjson",
+        "q1-pure-390.ndjson",
+        "q1-queue-no-skill-1-390.ndjson",
+        "q1-seventh-h03-390.ndjson",
+        "q1-seventh-h32-390.ndjson",
+        "x1-first-390.ndjson",
+        "x1-fixture-390.ndjson",
+        "x1-noSkill-390.ndjson",
+        "x1-release-390.ndjson",
+        "x1-svgRelease-390.ndjson",
+        "x1-version-390.ndjson"
+      ],
+      "viewport": [
+        390,
+        640
+      ],
+      "locale": "en-US",
+      "touch": 1,
+      "dpr": 1,
+      "counts": {
+        "start": 14,
+        "address": 16,
+        "response": 124,
+        "locate": 116,
+        "activate": 116,
+        "snapshot": 147,
+        "check": 262,
+        "selection": 11,
+        "copy": 14,
+        "reload": 16,
+        "done": 14,
+        "resource": 45,
+        "browserBack": 45,
+        "swipe": 43,
+        "download": 1,
+        "saved-public-data": 1
+      },
+      "failed_checks": [],
+      "overflow": [],
+      "first": "q1-change-390-01-first-run.png",
+      "first_controls": [
+        {
+          "tag": "H2",
+          "label": "Run a comparison",
+          "rect": [
+            16,
+            64.3,
+            195.3,
+            68.2
+          ],
+          "full": true,
+          "at": [
+            113.7,
+            98.3
+          ]
+        },
+        {
+          "tag": "A",
+          "id": "prepare-prompt",
+          "label": "Task brief",
+          "href": "http://127.0.0.1:43849/arena/task-queue.html",
+          "rect": [
+            227.3,
+            78.2,
+            57.8,
+            40.3
+          ],
+          "full": true,
+          "at": [
+            256.2,
+            98.3
+          ]
+        },
+        {
+          "tag": "A",
+          "label": "Full protocol",
+          "href": "http://127.0.0.1:43849/arena/protocol.md",
+          "rect": [
+            299.1,
+            78.2,
+            74.9,
+            40.3
+          ],
+          "full": true,
+          "at": [
+            336.6,
+            98.3
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "prepare-task",
+          "label": "Queue repair",
+          "value": "queue",
+          "rect": [
+            16,
+            182.1,
+            358,
+            42
+          ],
+          "full": true,
+          "at": [
+            195,
+            203.1
+          ],
+          "focus": true
+        },
+        {
+          "tag": "SELECT",
+          "id": "prepare-arm",
+          "label": "No skill",
+          "value": "no-skill",
+          "rect": [
+            16,
+            273.8,
+            358,
+            42
+          ],
+          "full": true,
+          "at": [
+            195,
+            294.8
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "copy-prepare",
+          "label": "Copy",
+          "rect": [
+            320.9,
+            349.1,
+            53.1,
+            41.3
+          ],
+          "full": true,
+          "at": [
+            347.4,
+            369.7
+          ]
+        }
+      ],
+      "download": {
+        "i": 18,
+        "t": 1797243881664,
+        "type": "saved-public-data",
+        "name": "productive-ui-arena-results.json",
+        "dest": "q1-public-390-productive-ui-arena-results.json",
+        "bytes": 14983317,
+        "url": "blob:http://127.0.0.1:43849/cdf93401-9508-4aad-9813-c92168599b35"
+      },
+      "resource_responses": {
+        "200": 45
+      }
+    },
+    "320": {
+      "raw": [
+        "q1-change-320.ndjson",
+        "q1-default-320.ndjson",
+        "q1-fifth-f03-320.ndjson",
+        "q1-fresh-320.ndjson",
+        "q1-pure-320.ndjson",
+        "q1-queue-no-skill-1-320.ndjson",
+        "q1-seventh-h03-320.ndjson",
+        "q1-seventh-h32-320.ndjson",
+        "x1-first-320.ndjson",
+        "x1-fixture-320.ndjson",
+        "x1-noSkill-320.ndjson",
+        "x1-release-320.ndjson",
+        "x1-svgRelease-320.ndjson",
+        "x1-version-320.ndjson"
+      ],
+      "viewport": [
+        320,
+        480
+      ],
+      "locale": "en-US",
+      "touch": 1,
+      "dpr": 1,
+      "counts": {
+        "start": 14,
+        "address": 16,
+        "response": 124,
+        "locate": 116,
+        "activate": 116,
+        "snapshot": 147,
+        "check": 262,
+        "selection": 11,
+        "copy": 14,
+        "reload": 16,
+        "done": 14,
+        "resource": 45,
+        "browserBack": 45,
+        "swipe": 98,
+        "download": 1,
+        "saved-public-data": 1
+      },
+      "failed_checks": [],
+      "overflow": [],
+      "first": "q1-change-320-01-first-run.png",
+      "first_controls": [
+        {
+          "tag": "H2",
+          "label": "Run a comparison",
+          "rect": [
+            16,
+            63.9,
+            155.3,
+            68.2
+          ],
+          "full": true,
+          "at": [
+            93.7,
+            98
+          ]
+        },
+        {
+          "tag": "A",
+          "id": "prepare-prompt",
+          "label": "Task brief",
+          "href": "http://127.0.0.1:33871/arena/task-queue.html",
+          "rect": [
+            187.3,
+            77.9,
+            44.7,
+            40.3
+          ],
+          "full": true,
+          "at": [
+            209.7,
+            98
+          ]
+        },
+        {
+          "tag": "A",
+          "label": "Full protocol",
+          "href": "http://127.0.0.1:33871/arena/protocol.md",
+          "rect": [
+            246.1,
+            77.9,
+            57.9,
+            40.3
+          ],
+          "full": true,
+          "at": [
+            275,
+            98
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "id": "prepare-task",
+          "label": "Queue repair",
+          "value": "queue",
+          "rect": [
+            16,
+            181.8,
+            288,
+            42
+          ],
+          "full": true,
+          "at": [
+            160,
+            202.8
+          ],
+          "focus": true
+        },
+        {
+          "tag": "SELECT",
+          "id": "prepare-arm",
+          "label": "No skill",
+          "value": "no-skill",
+          "rect": [
+            16,
+            273.5,
+            288,
+            42
+          ],
+          "full": true,
+          "at": [
+            160,
+            294.5
+          ]
+        },
+        {
+          "tag": "BUTTON",
+          "id": "copy-prepare",
+          "label": "Copy",
+          "rect": [
+            250.9,
+            367.4,
+            53.1,
+            41.3
+          ],
+          "full": true,
+          "at": [
+            277.4,
+            388
+          ]
+        }
+      ],
+      "download": {
+        "i": 18,
+        "t": 1797243881502,
+        "type": "saved-public-data",
+        "name": "productive-ui-arena-results.json",
+        "dest": "q1-public-320-productive-ui-arena-results.json",
+        "bytes": 14983317,
+        "url": "blob:http://127.0.0.1:33871/9a8d1776-0017-4849-bbf2-7e223598708a"
+      },
+      "resource_responses": {
+        "200": 45
+      }
+    }
+  },
+  "outstanding_scenarios": [],
+  "product_failures": [],
+  "tokens": null,
+  "cost": null
+}

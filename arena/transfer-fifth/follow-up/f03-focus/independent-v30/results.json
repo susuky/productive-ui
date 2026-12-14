@@ -1,0 +1,1255 @@
+{
+  "scope": "固定 reviewed-v30/site 首次儲存對話框與原生編輯",
+  "verdict": "手機首次說明、箭頭、按鈕及 SVG 往返通過。桌面兩項鍵盤缺陷，v29 與 v30 都重現。",
+  "host_request": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "max"
+  },
+  "model_self_report": "Codex / GPT-6 family. Exact backend and effort not independently reported.",
+  "actual_tokens": null,
+  "actual_cost": null,
+  "tool_attempts": [
+    "初次瀏覽器擷取以未定義 deviceScaleFactor 讀值失敗，改用 devicePixelRatio 後重取。",
+    "首次 loopback 127.0.0.1 環境提供 showOpenFilePicker，觸控後未收到 input 事件。改用 ui-review.test 映射 127.0.0.1 的 HTTP，實際觸發原生 input 與下載。",
+    "Chromium 無頭模式的原生選單浮窗第二次觸控落在頁面勾選框，保存 picker 與 touch-picker-result 圖。重播以觸控開啟選單、按鍵選擇原生列。頁面其餘手機操作使用觸控。"
+  ],
+  "preliminary": "preliminary.json",
+  "first_judgment_utc": "2026-12-14T09:03:50.034Z",
+  "browser": "159.0.8154.6",
+  "language": "en-US",
+  "deviceScaleFactor": 1,
+  "raw": "pass01/observations.json",
+  "entry": "http://ui-review.test:44949/index.html",
+  "root": ".artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/reviewed-v30/site",
+  "timing": {
+    "main": {
+      "started": "2026-12-14T09:01:55.154Z",
+      "finished": "2026-12-14T09:02:14.663Z",
+      "elapsed_seconds": 19.509
+    },
+    "focus-v29": {
+      "started": "2026-12-14T09:04:11.178Z",
+      "finished": "2026-12-14T09:04:21.048Z",
+      "elapsed_seconds": 9.87
+    },
+    "events-v29": {
+      "started": "2026-12-14T09:04:11.155Z",
+      "finished": "2026-12-14T09:04:30.181Z",
+      "elapsed_seconds": 19.026
+    },
+    "focus-v30": {
+      "started": "2026-12-14T09:02:43.477Z",
+      "finished": "2026-12-14T09:02:53.701Z",
+      "elapsed_seconds": 10.224
+    },
+    "events-v30": {
+      "started": "2026-12-14T09:04:11.138Z",
+      "finished": "2026-12-14T09:04:30.149Z",
+      "elapsed_seconds": 19.011
+    }
+  },
+  "viewport_results": [
+    {
+      "css": [
+        1440,
+        900
+      ],
+      "touch": 0,
+      "dpr": 1,
+      "locale": "en-US",
+      "started": "2026-12-14T09:01:55.213Z",
+      "ended": "2026-12-14T09:02:14.662Z",
+      "seconds": 19.449,
+      "page_errors": [],
+      "first_image": "1440-entry.png",
+      "scroll": [
+        0,
+        0
+      ],
+      "paragraph_scroll_client": [
+        [
+          396,
+          83
+        ],
+        [
+          396,
+          83
+        ]
+      ],
+      "selector": {
+        "x": 522,
+        "y": 443.59375,
+        "width": 396,
+        "height": 36
+      },
+      "arrow_visible": true,
+      "ok": {
+        "x": 652,
+        "y": 524.59375,
+        "width": 64,
+        "height": 36
+      },
+      "cancel": {
+        "x": 724,
+        "y": 524.59375,
+        "width": 64,
+        "height": 36
+      },
+      "choices": [
+        [
+          1,
+          "prefsOnly",
+          "Only store preferences locally"
+        ],
+        [
+          2,
+          "noPrefsOrContent",
+          "Do not store my preferences or SVG content locally"
+        ],
+        [
+          0,
+          "prefsAndContent",
+          "Store preferences and SVG content locally"
+        ]
+      ],
+      "remember": [
+        false,
+        true
+      ],
+      "cancel_closed_on_initial_attempt": false,
+      "confirmed_reload_skipped": true,
+      "native": {
+        "isSecureContext": false,
+        "open": "undefined",
+        "save": "undefined"
+      },
+      "input_events": [
+        {
+          "at": "2026-12-14T09:02:06.325Z",
+          "what": "file input",
+          "fields": [
+            "INPUT",
+            "file",
+            "image/*,"
+          ],
+          "filename": "trio.svg"
+        },
+        {
+          "at": "2026-12-14T09:02:13.678Z",
+          "what": "file input",
+          "fields": [
+            "INPUT",
+            "file",
+            "image/*,"
+          ],
+          "filename": "1440-edited.svg"
+        }
+      ],
+      "undo": true,
+      "redo": true,
+      "changed_ids": [
+        "gold"
+      ],
+      "reopened_same": true,
+      "continued": true,
+      "continued_undo": true,
+      "original_xml": {
+        "root": "{http://www.w3.org/2000/svg}svg",
+        "dimensions": [
+          "180",
+          "132"
+        ],
+        "viewBox": "0 0 180 132",
+        "shapes": {
+          "berry": {
+            "id": "berry",
+            "x": "11",
+            "y": "14",
+            "width": "58",
+            "height": "39",
+            "fill": "#b5245e"
+          },
+          "turquoise": {
+            "id": "turquoise",
+            "cx": "135",
+            "cy": "44",
+            "r": "22",
+            "fill": "#0ba49b"
+          },
+          "gold": {
+            "id": "gold",
+            "d": "M 82 83 L 123 113 L 42 113 Z",
+            "fill": "#efb21b",
+            "vertices": [
+              [
+                82,
+                83
+              ],
+              [
+                123,
+                113
+              ],
+              [
+                42,
+                113
+              ]
+            ]
+          }
+        }
+      },
+      "export_xml": {
+        "root": "{http://www.w3.org/2000/svg}svg",
+        "dimensions": [
+          "180",
+          "132"
+        ],
+        "viewBox": null,
+        "shapes": {
+          "berry": {
+            "id": "berry",
+            "x": "11",
+            "y": "14",
+            "width": "58",
+            "height": "39",
+            "fill": "#b5245e"
+          },
+          "turquoise": {
+            "id": "turquoise",
+            "cx": "135",
+            "cy": "44",
+            "r": "22",
+            "fill": "#0ba49b"
+          },
+          "gold": {
+            "id": "gold",
+            "d": "m83,83l41,30l-81,0l40,-30z",
+            "fill": "#efb21b",
+            "vertices": [
+              [
+                83,
+                83
+              ],
+              [
+                124,
+                113
+              ],
+              [
+                43,
+                113
+              ],
+              [
+                83,
+                83
+              ]
+            ]
+          }
+        }
+      },
+      "export_path": "pass01/1440-edited.svg",
+      "issues": [
+        "Open SVG: keyboard Enter closes menu without filechooser",
+        "Save as SVG: keyboard Enter closes menu without download"
+      ],
+      "shortcut_export": "pass01/1440-shortcut.svg",
+      "cancel_closed_with_forward_tab": true
+    },
+    {
+      "css": [
+        390,
+        640
+      ],
+      "touch": 1,
+      "dpr": 1,
+      "locale": "en-US",
+      "started": "2026-12-14T09:01:55.214Z",
+      "ended": "2026-12-14T09:02:08.408Z",
+      "seconds": 13.194,
+      "page_errors": [],
+      "first_image": "390-entry.png",
+      "scroll": [
+        0,
+        0
+      ],
+      "paragraph_scroll_client": [
+        [
+          315,
+          116
+        ],
+        [
+          315,
+          116
+        ]
+      ],
+      "selector": {
+        "x": 37.59375,
+        "y": 309.734375,
+        "width": 314.796875,
+        "height": 44
+      },
+      "arrow_visible": true,
+      "ok": {
+        "x": 126.984375,
+        "y": 423.734375,
+        "width": 64,
+        "height": 44
+      },
+      "cancel": {
+        "x": 198.984375,
+        "y": 423.734375,
+        "width": 64,
+        "height": 44
+      },
+      "choices": [
+        [
+          1,
+          "prefsOnly",
+          "Only store preferences locally"
+        ],
+        [
+          2,
+          "noPrefsOrContent",
+          "Do not store my preferences or SVG content locally"
+        ],
+        [
+          0,
+          "prefsAndContent",
+          "Store preferences and SVG content locally"
+        ]
+      ],
+      "remember": [
+        false,
+        true
+      ],
+      "cancel_closed_on_initial_attempt": true,
+      "confirmed_reload_skipped": true,
+      "native": {
+        "isSecureContext": false,
+        "open": "undefined",
+        "save": "undefined"
+      },
+      "input_events": [
+        {
+          "at": "2026-12-14T09:02:02.791Z",
+          "what": "file input",
+          "fields": [
+            "INPUT",
+            "file",
+            "image/*,"
+          ],
+          "filename": "trio.svg"
+        },
+        {
+          "at": "2026-12-14T09:02:06.828Z",
+          "what": "file input",
+          "fields": [
+            "INPUT",
+            "file",
+            "image/*,"
+          ],
+          "filename": "390-edited.svg"
+        }
+      ],
+      "undo": true,
+      "redo": true,
+      "changed_ids": [
+        "berry"
+      ],
+      "reopened_same": true,
+      "continued": true,
+      "continued_undo": true,
+      "original_xml": {
+        "root": "{http://www.w3.org/2000/svg}svg",
+        "dimensions": [
+          "180",
+          "132"
+        ],
+        "viewBox": "0 0 180 132",
+        "shapes": {
+          "berry": {
+            "id": "berry",
+            "x": "11",
+            "y": "14",
+            "width": "58",
+            "height": "39",
+            "fill": "#b5245e"
+          },
+          "turquoise": {
+            "id": "turquoise",
+            "cx": "135",
+            "cy": "44",
+            "r": "22",
+            "fill": "#0ba49b"
+          },
+          "gold": {
+            "id": "gold",
+            "d": "M 82 83 L 123 113 L 42 113 Z",
+            "fill": "#efb21b",
+            "vertices": [
+              [
+                82,
+                83
+              ],
+              [
+                123,
+                113
+              ],
+              [
+                42,
+                113
+              ]
+            ]
+          }
+        }
+      },
+      "export_xml": {
+        "root": "{http://www.w3.org/2000/svg}svg",
+        "dimensions": [
+          "180",
+          "132"
+        ],
+        "viewBox": null,
+        "shapes": {
+          "berry": {
+            "id": "berry",
+            "x": "33",
+            "y": "44",
+            "width": "58",
+            "height": "39",
+            "fill": "#b5245e"
+          },
+          "turquoise": {
+            "id": "turquoise",
+            "cx": "135",
+            "cy": "44",
+            "r": "22",
+            "fill": "#0ba49b"
+          },
+          "gold": {
+            "id": "gold",
+            "d": "m82,83l41,30l-81,0l40,-30z",
+            "fill": "#efb21b",
+            "vertices": [
+              [
+                82,
+                83
+              ],
+              [
+                123,
+                113
+              ],
+              [
+                42,
+                113
+              ],
+              [
+                82,
+                83
+              ]
+            ]
+          }
+        }
+      },
+      "export_path": "pass01/390-edited.svg",
+      "issues": []
+    },
+    {
+      "css": [
+        320,
+        480
+      ],
+      "touch": 1,
+      "dpr": 1,
+      "locale": "en-US",
+      "started": "2026-12-14T09:01:55.214Z",
+      "ended": "2026-12-14T09:02:08.428Z",
+      "seconds": 13.214,
+      "page_errors": [],
+      "first_image": "320-entry.png",
+      "scroll": [
+        0,
+        0
+      ],
+      "paragraph_scroll_client": [
+        [
+          250,
+          133
+        ],
+        [
+          250,
+          133
+        ]
+      ],
+      "selector": {
+        "x": 34.796875,
+        "y": 238.0625,
+        "width": 250.390625,
+        "height": 44
+      },
+      "arrow_visible": true,
+      "ok": {
+        "x": 91.984375,
+        "y": 352.0625,
+        "width": 64,
+        "height": 44
+      },
+      "cancel": {
+        "x": 163.984375,
+        "y": 352.0625,
+        "width": 64,
+        "height": 44
+      },
+      "choices": [
+        [
+          1,
+          "prefsOnly",
+          "Only store preferences locally"
+        ],
+        [
+          2,
+          "noPrefsOrContent",
+          "Do not store my preferences or SVG content locally"
+        ],
+        [
+          0,
+          "prefsAndContent",
+          "Store preferences and SVG content locally"
+        ]
+      ],
+      "remember": [
+        false,
+        true
+      ],
+      "cancel_closed_on_initial_attempt": true,
+      "confirmed_reload_skipped": true,
+      "native": {
+        "isSecureContext": false,
+        "open": "undefined",
+        "save": "undefined"
+      },
+      "input_events": [
+        {
+          "at": "2026-12-14T09:02:02.791Z",
+          "what": "file input",
+          "fields": [
+            "INPUT",
+            "file",
+            "image/*,"
+          ],
+          "filename": "trio.svg"
+        },
+        {
+          "at": "2026-12-14T09:02:06.860Z",
+          "what": "file input",
+          "fields": [
+            "INPUT",
+            "file",
+            "image/*,"
+          ],
+          "filename": "320-edited.svg"
+        }
+      ],
+      "undo": true,
+      "redo": true,
+      "changed_ids": [
+        "berry"
+      ],
+      "reopened_same": true,
+      "continued": true,
+      "continued_undo": true,
+      "original_xml": {
+        "root": "{http://www.w3.org/2000/svg}svg",
+        "dimensions": [
+          "180",
+          "132"
+        ],
+        "viewBox": "0 0 180 132",
+        "shapes": {
+          "berry": {
+            "id": "berry",
+            "x": "11",
+            "y": "14",
+            "width": "58",
+            "height": "39",
+            "fill": "#b5245e"
+          },
+          "turquoise": {
+            "id": "turquoise",
+            "cx": "135",
+            "cy": "44",
+            "r": "22",
+            "fill": "#0ba49b"
+          },
+          "gold": {
+            "id": "gold",
+            "d": "M 82 83 L 123 113 L 42 113 Z",
+            "fill": "#efb21b",
+            "vertices": [
+              [
+                82,
+                83
+              ],
+              [
+                123,
+                113
+              ],
+              [
+                42,
+                113
+              ]
+            ]
+          }
+        }
+      },
+      "export_xml": {
+        "root": "{http://www.w3.org/2000/svg}svg",
+        "dimensions": [
+          "180",
+          "132"
+        ],
+        "viewBox": null,
+        "shapes": {
+          "berry": {
+            "id": "berry",
+            "x": "33",
+            "y": "44",
+            "width": "58",
+            "height": "39",
+            "fill": "#b5245e"
+          },
+          "turquoise": {
+            "id": "turquoise",
+            "cx": "135",
+            "cy": "44",
+            "r": "22",
+            "fill": "#0ba49b"
+          },
+          "gold": {
+            "id": "gold",
+            "d": "m82,83l41,30l-81,0l40,-30z",
+            "fill": "#efb21b",
+            "vertices": [
+              [
+                82,
+                83
+              ],
+              [
+                123,
+                113
+              ],
+              [
+                42,
+                113
+              ],
+              [
+                82,
+                83
+              ]
+            ]
+          }
+        }
+      },
+      "export_path": "pass01/320-edited.svg",
+      "issues": []
+    }
+  ],
+  "keyboard_comparison": {
+    "v29": {
+      "focus_raw": "focus-v29/keys.json",
+      "events_raw": "keys-v29/observations-1440.json",
+      "focus": [
+        {
+          "at": "2026-12-14T09:04:12.397Z",
+          "variant": "reverse",
+          "key": "entry",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "SELECT",
+              "Store preferences and ",
+              "prefsAndContent"
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:12.728Z",
+          "variant": "reverse",
+          "key": "Shift+Tab",
+          "focus": [
+            [
+              "SE-MENU",
+              "",
+              ""
+            ],
+            [
+              "ELIX-MENU-BUTTON",
+              "Main Menu",
+              ""
+            ],
+            [
+              "O-O-0",
+              "",
+              ""
+            ],
+            [
+              "BUTTON",
+              "",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:13.083Z",
+          "variant": "reverse",
+          "key": "Enter",
+          "focus": [
+            [
+              "SE-MENU-ITEM",
+              "",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 1
+        },
+        {
+          "at": "2026-12-14T09:04:13.425Z",
+          "variant": "reverse",
+          "key": "Escape",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:13.696Z",
+          "variant": "reverse",
+          "key": "Escape",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:14.716Z",
+          "variant": "direct",
+          "key": "entry",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "SELECT",
+              "Store preferences and ",
+              "prefsAndContent"
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:15.031Z",
+          "variant": "direct",
+          "key": "Tab",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "INPUT",
+              "",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:15.297Z",
+          "variant": "direct",
+          "key": "Tab",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "BUTTON",
+              "OK",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:15.564Z",
+          "variant": "direct",
+          "key": "Tab",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "BUTTON",
+              "Cancel",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:04:15.860Z",
+          "variant": "direct",
+          "key": "Enter",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "dialog": 0,
+          "menu": 0
+        }
+      ],
+      "menu": [
+        {
+          "at": "2026-12-14T09:04:18.182Z",
+          "what": "menu keyboard focus",
+          "target": "/Open SVG/",
+          "dst": {
+            "x": 6,
+            "y": 74.203125,
+            "width": 230.40625,
+            "height": 28.5625
+          },
+          "actual": 74.203125,
+          "active": [
+            [
+              "SE-MENU-ITEM",
+              "",
+              ""
+            ]
+          ],
+          "isTargetActive": true
+        },
+        {
+          "at": "2026-12-14T09:04:18.402Z",
+          "what": "keyboard Enter",
+          "target": "/Open SVG/"
+        },
+        {
+          "at": "2026-12-14T09:04:21.284Z",
+          "what": "browser filechooser"
+        },
+        {
+          "at": "2026-12-14T09:04:21.439Z",
+          "what": "menu Open SVG",
+          "input": "mouse after keyboard failure"
+        },
+        {
+          "at": "2026-12-14T09:04:23.778Z",
+          "what": "menu keyboard focus",
+          "target": "/Save as SVG/",
+          "dst": {
+            "x": 6,
+            "y": 139.328125,
+            "width": 230.40625,
+            "height": 28.5625
+          },
+          "actual": 139.328125,
+          "active": [
+            [
+              "SE-MENU-ITEM",
+              "",
+              ""
+            ]
+          ],
+          "isTargetActive": true
+        },
+        {
+          "at": "2026-12-14T09:04:24.013Z",
+          "what": "keyboard Enter",
+          "target": "/Save as SVG/"
+        },
+        {
+          "at": "2026-12-14T09:04:27.139Z",
+          "what": "browser download",
+          "name": "trio.svg"
+        },
+        {
+          "at": "2026-12-14T09:04:27.301Z",
+          "what": "menu Save as SVG",
+          "input": "mouse after keyboard failure"
+        },
+        {
+          "at": "2026-12-14T09:04:27.351Z",
+          "what": "browser download",
+          "name": "trio.svg"
+        },
+        {
+          "at": "2026-12-14T09:04:28.848Z",
+          "what": "menu Open SVG",
+          "input": "mouse after keyboard failure"
+        }
+      ],
+      "failures": [
+        "Open SVG: keyboard Enter closes menu without filechooser",
+        "Save as SVG: keyboard Enter closes menu without download"
+      ],
+      "post_enter": [
+        {
+          "step": "enter-open-failed",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "observed": "2026-12-14T09:04:21.004Z"
+        },
+        {
+          "step": "enter-save-failed",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\ntrio.svg",
+              ""
+            ]
+          ],
+          "observed": "2026-12-14T09:04:26.927Z"
+        }
+      ]
+    },
+    "v30": {
+      "focus_raw": "focus01/keys.json",
+      "events_raw": "keys-v30/observations-1440.json",
+      "focus": [
+        {
+          "at": "2026-12-14T09:02:44.698Z",
+          "variant": "reverse",
+          "key": "entry",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "SELECT",
+              "Store preferences and ",
+              "prefsAndContent"
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:45.012Z",
+          "variant": "reverse",
+          "key": "Shift+Tab",
+          "focus": [
+            [
+              "SE-MENU",
+              "",
+              ""
+            ],
+            [
+              "ELIX-MENU-BUTTON",
+              "Main Menu",
+              ""
+            ],
+            [
+              "O-O-0",
+              "",
+              ""
+            ],
+            [
+              "BUTTON",
+              "",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:45.363Z",
+          "variant": "reverse",
+          "key": "Enter",
+          "focus": [
+            [
+              "SE-MENU-ITEM",
+              "",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 1
+        },
+        {
+          "at": "2026-12-14T09:02:45.689Z",
+          "variant": "reverse",
+          "key": "Escape",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:45.968Z",
+          "variant": "reverse",
+          "key": "Escape",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:47.034Z",
+          "variant": "direct",
+          "key": "entry",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "SELECT",
+              "Store preferences and ",
+              "prefsAndContent"
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:47.346Z",
+          "variant": "direct",
+          "key": "Tab",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "INPUT",
+              "",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:47.626Z",
+          "variant": "direct",
+          "key": "Tab",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "BUTTON",
+              "OK",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:47.898Z",
+          "variant": "direct",
+          "key": "Tab",
+          "focus": [
+            [
+              "SE-STORAGE-DIALOG",
+              "",
+              ""
+            ],
+            [
+              "BUTTON",
+              "Cancel",
+              ""
+            ]
+          ],
+          "dialog": 1,
+          "menu": 0
+        },
+        {
+          "at": "2026-12-14T09:02:48.201Z",
+          "variant": "direct",
+          "key": "Enter",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "dialog": 0,
+          "menu": 0
+        }
+      ],
+      "menu": [
+        {
+          "at": "2026-12-14T09:04:18.231Z",
+          "what": "menu keyboard focus",
+          "target": "/Open SVG/",
+          "dst": {
+            "x": 6,
+            "y": 74.203125,
+            "width": 230.40625,
+            "height": 28.5625
+          },
+          "actual": 74.203125,
+          "active": [
+            [
+              "SE-MENU-ITEM",
+              "",
+              ""
+            ]
+          ],
+          "isTargetActive": true
+        },
+        {
+          "at": "2026-12-14T09:04:18.449Z",
+          "what": "keyboard Enter",
+          "target": "/Open SVG/"
+        },
+        {
+          "at": "2026-12-14T09:04:21.312Z",
+          "what": "browser filechooser"
+        },
+        {
+          "at": "2026-12-14T09:04:21.466Z",
+          "what": "menu Open SVG",
+          "input": "mouse after keyboard failure"
+        },
+        {
+          "at": "2026-12-14T09:04:23.812Z",
+          "what": "menu keyboard focus",
+          "target": "/Save as SVG/",
+          "dst": {
+            "x": 6,
+            "y": 139.328125,
+            "width": 230.40625,
+            "height": 28.5625
+          },
+          "actual": 139.328125,
+          "active": [
+            [
+              "SE-MENU-ITEM",
+              "",
+              ""
+            ]
+          ],
+          "isTargetActive": true
+        },
+        {
+          "at": "2026-12-14T09:04:24.055Z",
+          "what": "keyboard Enter",
+          "target": "/Save as SVG/"
+        },
+        {
+          "at": "2026-12-14T09:04:27.144Z",
+          "what": "browser download",
+          "name": "trio.svg"
+        },
+        {
+          "at": "2026-12-14T09:04:27.302Z",
+          "what": "menu Save as SVG",
+          "input": "mouse after keyboard failure"
+        },
+        {
+          "at": "2026-12-14T09:04:27.343Z",
+          "what": "browser download",
+          "name": "trio.svg"
+        },
+        {
+          "at": "2026-12-14T09:04:28.790Z",
+          "what": "menu Open SVG",
+          "input": "mouse after keyboard failure"
+        }
+      ],
+      "failures": [
+        "Open SVG: keyboard Enter closes menu without filechooser",
+        "Save as SVG: keyboard Enter closes menu without download"
+      ],
+      "post_enter": [
+        {
+          "step": "enter-open-failed",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\nuntitled.svg",
+              ""
+            ]
+          ],
+          "observed": "2026-12-14T09:04:21.050Z"
+        },
+        {
+          "step": "enter-save-failed",
+          "focus": [
+            [
+              "BODY",
+              "Palettes\n\ntrio.svg",
+              ""
+            ]
+          ],
+          "observed": "2026-12-14T09:04:26.946Z"
+        }
+      ]
+    }
+  },
+  "native_path": "ui-review.test → 127.0.0.1 HTTP，Open SVG → input[type=file] / filechooser → Save as SVG → download → Python XML → 新工作階段 input 重開",
+  "original": "trio.svg",
+  "defects": [
+    "Shift+Tab 從儲存對話框首個下拉選單跳至背景主選單。",
+    "鍵盤選中 Open SVG 或 Save as SVG 後按 Enter 只收合選單，沒有觸發對應檔案事件。"
+  ],
+  "secondary": "320 關閉選項時預設值及第三項尾端裁切。",
+  "report": "review.md"
+}

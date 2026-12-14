@@ -1,6 +1,39 @@
 # SVG-Edit：操作修正、獨立審查與歷史重播
 
-本項延續第五輪 f03 的完整 SVG-Edit 配色擴充，修復畫布焦點、屬性編輯、文字歷史及文件切換中實際重現的問題。v28 獨立審查確認手機在工具列或鍵盤動作後誤判文字雙點；v29 已固定並通過作者原生操作，等待新獨立 Reviewer。首次產品、匿名結果、完整來源與每版原判均保留。
+**第 32 版已通過新的獨立審查。** 桌面與兩款手機完成儲存選擇、色盤編修、一次多選填色與復原，以及原生開啟、另存和新瀏覽器續編。首次產品、匿名結果、完整來源及每次失敗均保留。
+
+[開啟修正版](https://susuky.github.io/productive-ui/arena/candidates/fifth-f03-corrected/index.html) · [完整來源與建置](reviewed-v32/snapshot.tar.xz) · [獨立報告](independent-v32/review.md) · [原始結果](independent-v32/results.json) · [首次交付](../../firsts/f03/)
+
+## 本版驗收與操作
+
+獨立審查在 1440 × 900、390 × 640、320 × 480 完成 21 組儲存對話框流程。允許儲存而未勾選記住時，結束整個瀏覽器後重新詢問；勾選則保留。拒存模式可以在當頁編輯、復原、重做及匯出色盤，較早保存的色盤保持原樣。上緣圖形在第一次與重複開關色盤後維持位置，中心仍可直接選取。
+
+三尺寸各使用真正 OS 檔案視窗及瀏覽器下載，共六份成功另存檔。全部經 XML 逐項讀回，目標填色正確，其餘幾何、筆畫、文字及畫布尺寸保持原值，並在全新 Chromium 續編與復原。原始輸出與操作列於獨立報告。
+
+桌面在畫布選好物件後，以 **Alt+P** 進入色盤可保留多選。原版 SVG-Edit 的畫布 Tab 會切換所選物件；相同上游對照、兩份誤填樣本及恢復均保留。320 px 編輯圖稿下緣時可收起色盤。Standard 的 41 個色票均可由 Tab 到達，Import 的鍵盤距離另有實測紀錄。
+
+## 從公開封存包重播
+
+在倉庫根目錄，使用已安裝的 Playwright 與 Chromium，指定全新輸出目錄：
+
+```bash
+export ROOT="$PWD" NODE_PATH="$PWD/node_modules"
+F=arena/transfer-fifth/follow-up/f03-focus
+P="$ROOT/.artifacts/svg-v32-replay"
+python3 "$F/prepare-replay.py" --version v32 --output "$P"
+node "$P/review/storage.cjs"
+node "$P/review/pal.cjs"
+node "$P/review/shift.cjs"
+```
+
+原生視窗需要 Xvfb、xdotool 和 ImageMagick。原始程序使用自己的顯示器及瀏覽器，完成後關閉：
+
+```bash
+node "$P/review/native.cjs"
+node "$P/review/resume.cjs"
+```
+
+目前修正以第 31 版的真實失敗為起點。[作者根因與重播](output/v32/report.md)、[六個來源修改](reviewed-v32/v31-to-v32.patch)、[相對完整上游的修改](reviewed-v32/upstream-to-v32.patch)與獨立判斷分開保存。舊版公開重播保留當時的失敗，後續修正不回寫原始評分。
 
 ## 版本與發現
 
@@ -32,7 +65,10 @@
 | v24 | 舊檔雙擊 Moss 選到 ss G，緊湊檔的選字另跨行；替換後錯字寫入原生檔 | [獨立審查](independent-v24/review.md) |
 | v25 | 文字編輯中儲存會清除選取；復原、重做後立即續打遺失 | [獨立審查](independent-v25/review.md) |
 | v28 | 手機外部工具列或鍵盤操作後的下一次單點被接成文字雙點；14／14 重現。真正雙點與文字選取、原生保存另有完整通過證據 | [獨立審查](independent-v28/review.md) |
-| v29 | 手勢中斷修正；作者 72／72 物件續編、24／24 文字入口、18／18 Text 手勢與 119 份 SVG 讀回通過，等待獨立審查 | [固定版本](reviewed-v29/version.json) · [作者證據](output/v29/report.md) |
+| v29 | 手勢中斷修正；獨立審查 27／27 次中斷後單點正確移動、9／9 次連續雙點可編輯，三個尺寸均完成作業系統檔案開啟與另存 | [固定版本](reviewed-v29/version.json) · [作者證據](output/v29/report.md) · [獨立審查](independent-v29/review.md) |
+| v30 | 初始儲存選項可見；反向 Tab 離開對話框，主選單 Enter 未觸發 Open／Save，320 選項文字截斷 | [獨立審查](independent-v30/review.md) · [固定來源](reviewed-v30/snapshot.tar.xz) |
+| v31 | 鍵盤與原生檔案往返通過；不儲存模式仍寫色盤、320 首次色盤推走圖形，未勾選的偏好仍跨重啟保存 | [獨立審查](independent-v31/review.md) · [固定來源](reviewed-v31/snapshot.tar.xz) |
+| v32 | 拒存仍可編輯與匯出、跨重啟選擇及畫布位置修正；新獨立審查三尺寸通過，六份成功 SVG 原生往返正確 | [固定版本](reviewed-v32/freeze.json) · [獨立審查](independent-v32/review.md) |
 
 審查先操作並固定初判，再讀作者結論。原生 SVG、色盤 JSON、截圖、腳本與首次測具失敗留在各目錄；後來的修正不回寫先前分數。v8 保存的是作者重現，獨立審查身分不混用。
 
@@ -166,12 +202,20 @@ cd .artifacts/svg-v11-replay
 
 第 27 版獨立 Reviewer 完成三尺寸文件切換、24 組快速選單與儲存、圖層與屬性、單位換算、調色盤混合歷史、組字、跨行文字、雙點與三點選取、逐字座標及檔案交接。849 份原生 SVG、3 份 JSON 完成獨立解析及渲染，853 次全新瀏覽環境重開續編無未解決問題。原始早到 Escape、物件歷史清除選取與測具修正均保留。見[完整獨立報告](independent-v27/review.md)與[原始判定](independent-v27/FINAL)。
 
-準備器支援 v1 至 v27，從同一公開封存包展開來源、成品、輸入與原始重播腳本。
+準備器支援 v1 至 v32，從同一公開封存包展開來源、成品、輸入與原始重播腳本。
 
 公開封存包另在全新目錄完成三尺寸的六條流程、18 份實際下載、20 份 XML／Rsvg 讀回與 24 次全新瀏覽器續編。見[公開重播證據](publication-replay-v27/README.md)。[修正版入口](https://susuky.github.io/productive-ui/arena/candidates/fifth-f03-corrected/index.html)已加入本次發布內容，首次成品與原始分數維持原樣。
 
 ## 正式站第 27 版的新發現
 
-[新的獨立正式站審查](publication-independent-v27/review.md)保存三尺寸、原生作業系統檔案選擇器、15 份實際 SVG 及完整 Arena 操作。手機 Select 工具雙點文字失敗；改選 Text 的對照可正常完成。原始檔案與第一次失敗保留。第 28 版僅修改觸控事件橋接，作者重播為 24／24 編輯與新環境續編、18／18 既有文字手勢、39／39 XML 與 Rsvg 讀回；採用仍等待新的獨立結果。
+[新的獨立正式站審查](publication-independent-v27/review.md)保存三尺寸、原生作業系統檔案選擇器、15 份實際 SVG 及完整 Arena 操作。手機 Select 工具雙點文字失敗；改選 Text 的對照可正常完成。原始檔案與第一次失敗保留。第 28 版僅修改觸控事件橋接，作者重播為 24／24 編輯與新環境續編、18／18 既有文字手勢、39／39 XML 與 Rsvg 讀回；[第 28 版獨立審查](independent-v28/review.md)隨後發現，手機在鍵盤或工具列動作後再次單點，14 次都接成連續雙點。
 
 舊版大量截圖保留於其既有 Git 版本並可自動還原，見[歷史截圖說明](historical-review-screens.md)。原生檔案與判斷維持可直接讀取。
+
+## 第三十與第三十一版的原始失敗
+
+兩版以原始任務及自然鍵盤／觸控接受新 Reviewer 驗收。版本封存包、初判、修正前實際原生檔案及當時結論完整保存；目前公開修正版入口的版號仍列於頁首。準備器支援 v1 至 v31，分別提供對話框鍵盤、儲存選擇與色盤位置的原始重播命令。
+
+公開封存包的實際重播：[第 30 版焦點跳出](publication-replay-v30/README.md)、[第 31 版拒存與畫布位置](publication-replay-v31/README.md)。兩版都成功重現原判，重播成功與產品失敗分別記錄。
+
+第 32 版公開封存包已在新目錄完成原始鍵盤與下載流程重播，21 個狀態與真正 SVG 讀回正確，見 [公開重播](publication-replay-v32/README.md)。

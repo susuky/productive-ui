@@ -1,0 +1,19 @@
+const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'../../..'),label=process.argv[2]||'after',prefix=label.startsWith('before')?'before':'candidate',rows=[];
+const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://localhost');let f=path.join(root,'docs',u.pathname);if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');for(const n of ['arena.js','arena.css'])if(u.pathname==='/arena/'+n)f=path.join(__dirname,prefix+'-'+n);if(['/arena/','/arena/index.html'].includes(u.pathname))f=path.join(__dirname,prefix+'-index.html');res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.md':'text/plain'})[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(res)}catch{res.writeHead(404);res.end()}});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,b=await chromium.launch({headless:true,executablePath:'/home/nvidia/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome'});try{
+for(const[w,h]of[[1440,900],[390,640],[320,480]]){const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<500,hasTouch:w<500,deviceScaleFactor:1,locale:'en-US'}),p=await c.newPage();
+for(const link of ['protocol','brief']){
+await p.goto(origin+'/arena/?view=results&run=seventh-h32');await p.locator('#run-select').waitFor();await p.waitForTimeout(120);
+if(w>500){await p.keyboard.press('Shift+Tab');await p.keyboard.press('Enter');}else await p.locator('#conditions-tab').tap();await p.waitForTimeout(160);
+const inspect=()=>p.evaluate(()=>{const tabs=document.querySelector('main>.tabs').getBoundingClientRect();let controls={};for(const s of ['#prepare-task','#prepare-arm','#conditions .section-heading','#conditions a[href="protocol.md"]','#prepare-prompt']){const e=document.querySelector(s),r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);controls[s]={top:r.top,bottom:r.bottom,visible:r.top>=tabs.bottom&&r.bottom<=innerHeight,hit:hit?.id||hit?.textContent?.slice(0,40),uncovered:hit===e||e.contains(hit)};}return {viewport:[innerWidth,innerHeight],active:document.activeElement.id||document.activeElement.textContent,task:document.querySelector('#prepare-task').value,arm:document.querySelector('#prepare-arm').value,tabsBottom:tabs.bottom,controls};});
+const initial=await inspect();if(w>500){await p.keyboard.press('Shift+Tab');if(link==='brief')await p.keyboard.press('Shift+Tab');}const state=await inspect();await p.screenshot({path:path.join(__dirname,label+'-'+w+'-'+link+'.png')});
+const sel=link==='brief'?'#prepare-prompt':'#conditions a[href="protocol.md"]',target=state.controls[sel];let opened=false;
+if(w>500){await p.keyboard.press('Enter');await p.waitForTimeout(100);opened=p.url().includes(link==='brief'?'task-seventh-sound-regions.html':'protocol.md');}
+else if(target.visible&&target.uncovered){const box=await p.locator(sel).boundingBox();await p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);await p.waitForTimeout(120);opened=p.url().includes(link==='brief'?'task-seventh-sound-regions.html':'protocol.md');}
+const pass=target.visible&&target.uncovered&&opened&&initial.controls['#prepare-task'].visible&&initial.controls['#prepare-arm'].visible&&initial.task==='seventh-sound-regions'&&initial.arm==='productive-ui';
+rows.push({w,h,link,initial,state,opened,url:p.url(),pass});}
+await c.close();}
+}finally{await b.close();await new Promise(r=>server.close(r));}
+fs.writeFileSync(path.join(__dirname,label+'.json'),JSON.stringify({label,rows,passed:rows.filter(r=>r.pass).length,total:rows.length},null,2));console.log(label,rows.filter(r=>r.pass).length+'/'+rows.length);if(!label.startsWith('before')&&rows.some(r=>!r.pass))process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1;server.close()});

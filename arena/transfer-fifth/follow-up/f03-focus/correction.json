@@ -4,7 +4,7 @@
   "purpose": "Restore canvas arrow movement after pointer-activated history actions, while keeping keyboard toolbar focus.",
   "firstSubmissionChanged": false,
   "frozenSkillChanged": false,
-  "reviewStatus": "passed independent-v27",
+  "reviewStatus": "PASS",
   "localVerification": {
     "observedAt": "2026-12-13T17:45:53.945Z",
     "originalReproductions": 3,
@@ -23,40 +23,44 @@
     ],
     "independentReview": "pending"
   },
-  "revision": "document-history-v27",
+  "revision": "document-history-v32",
   "localValidation": {
     "status": "passed-author-replay",
-    "evidence": "output/v27/results.json",
-    "browserGroups": 96,
-    "unitTests": 49,
-    "nativeReadbacks": 111
+    "evidence": "output/v32/report.md",
+    "storageChoiceFlows": 18,
+    "completeBrowserRestarts": 6,
+    "noStorageExportUndoFlows": 7,
+    "drawingPositionAndSvgHandoffs": 3
   },
-  "updatedAt": "2026-12-14T06:01:51.130062+00:00",
-  "independentReview": "independent-v27",
-  "previousVersion": "reviewed-v26",
+  "updatedAt": "2026-12-14T10:18:46.548985+00:00",
+  "independentReview": "independent-v32",
+  "previousVersion": "reviewed-v31",
   "typingRepair": "Remove delayed automatic selection after new text creation; retain native textActions cursor.",
-  "patch": "reviewed-v27/first-to-v27.patch",
-  "change": "Restore touch word selection and exact native text hit positions; close local menus without delayed flash interference.",
-  "incrementalPatch": "reviewed-v27/v26-to-v27.patch",
-  "remainingObservedProblems": [],
+  "patch": "reviewed-v32/first-to-v32.patch",
+  "change": "Respect the selected storage mode, retain the drawing position when opening palettes, and express session versus remembered storage choices.",
+  "incrementalPatch": "reviewed-v32/v31-to-v32.patch",
+  "remainingObservedProblems": [
+    "Canvas Tab cycles the selected object as in upstream; Alt+P opens the palette while preserving selection.",
+    "At 320 px, close the palette to see the bottom of a drawing. Standard palette has 41 keyboard stops."
+  ],
   "status": "passed-independent-review",
-  "reviewEntry": "reviewed-v27/site/index.html",
-  "reviewContract": "REVIEW-v27.md",
-  "frozenAt": "2026-12-14T05:35:16.812144+00:00",
-  "previousObservedProblems": "independent-v25/FINAL",
+  "reviewEntry": "reviewed-v32/site/index.html",
+  "reviewContract": "REVIEW-v32.md",
+  "frozenAt": "2026-12-14T10:00:03.223702+00:00",
+  "previousObservedProblems": "independent-v31/FINAL",
   "latestIndependent": {
-    "version": "v27",
-    "status": "passed",
-    "evidence": "independent-v27/FINAL",
-    "results": "independent-v27/results.json"
+    "version": "v32",
+    "status": "PASS",
+    "evidence": "independent-v32/FINAL",
+    "results": "independent-v32/results.json"
   },
-  "upstreamPatch": "reviewed-v27/upstream-to-v27.patch",
+  "upstreamPatch": "reviewed-v32/upstream-to-v32.patch",
   "currentDevelopment": {
-    "version": "v27",
+    "version": "v32",
     "status": "passed-independent-review",
-    "frozenAt": "2026-12-14T05:35:16.812144+00:00",
-    "contract": "REVIEW-v27.md",
-    "entry": "reviewed-v27/site/index.html"
+    "frozenAt": "2026-12-14T10:00:03.223702+00:00",
+    "contract": "REVIEW-v32.md",
+    "entry": "reviewed-v32/site/index.html"
   },
-  "inheritedBehaviorEvidence": "independent-v27/review.md"
+  "inheritedBehaviorEvidence": "independent-v32/review.md"
 }

@@ -1,0 +1,575 @@
+{
+  "unit": "integer USD cents",
+  "source": "ledger.json",
+  "receiptOrder": [
+    "PAY-901",
+    "PAY-902",
+    "PAY-903",
+    "PAY-904",
+    "PAY-905",
+    "PAY-906"
+  ],
+  "invoiceOrder": [
+    "INV-2401",
+    "INV-2402",
+    "INV-2403",
+    "INV-2404",
+    "INV-2405"
+  ],
+  "receiptTotal": 139875,
+  "invoiceTotal": 134875,
+  "linkOrder": [
+    "receiptId",
+    "invoiceId",
+    "amountCents"
+  ],
+  "links": {
+    "a": [
+      "PAY-902",
+      "INV-2402",
+      12345
+    ],
+    "b": [
+      "PAY-902",
+      "INV-2403",
+      5155
+    ],
+    "c": [
+      "PAY-903",
+      "INV-2402",
+      5155
+    ],
+    "d": [
+      "PAY-903",
+      "INV-2403",
+      14845
+    ],
+    "e": [
+      "PAY-905",
+      "INV-2403",
+      6000
+    ],
+    "f": [
+      "PAY-904",
+      "INV-2404",
+      33875
+    ],
+    "g": [
+      "PAY-906",
+      "INV-2405",
+      4321
+    ],
+    "h": [
+      "PAY-906",
+      "INV-2405",
+      12500
+    ],
+    "i": [
+      "PAY-901",
+      "INV-2401",
+      45000
+    ],
+    "j": [
+      "PAY-904",
+      "INV-2404",
+      6666
+    ]
+  },
+  "states": {
+    "S0": {
+      "activeLinks": [],
+      "allocated": 0,
+      "available": 139875,
+      "owed": 134875,
+      "receiptRemaining": [
+        50000,
+        17500,
+        20000,
+        33875,
+        6000,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        17500,
+        26000,
+        33875,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 6,
+        "partial": 0,
+        "full": 0
+      },
+      "invoiceCount": {
+        "untouched": 5,
+        "partial": 0,
+        "full": 0
+      }
+    },
+    "S1": {
+      "activeLinks": [
+        "a"
+      ],
+      "allocated": 12345,
+      "available": 127530,
+      "owed": 122530,
+      "receiptRemaining": [
+        50000,
+        5155,
+        20000,
+        33875,
+        6000,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        5155,
+        26000,
+        33875,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 5,
+        "partial": 1,
+        "full": 0
+      },
+      "invoiceCount": {
+        "untouched": 4,
+        "partial": 1,
+        "full": 0
+      }
+    },
+    "S2": {
+      "activeLinks": [
+        "a",
+        "b"
+      ],
+      "allocated": 17500,
+      "available": 122375,
+      "owed": 117375,
+      "receiptRemaining": [
+        50000,
+        0,
+        20000,
+        33875,
+        6000,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        5155,
+        20845,
+        33875,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 5,
+        "partial": 0,
+        "full": 1
+      },
+      "invoiceCount": {
+        "untouched": 3,
+        "partial": 2,
+        "full": 0
+      }
+    },
+    "S3": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c"
+      ],
+      "allocated": 22655,
+      "available": 117220,
+      "owed": 112220,
+      "receiptRemaining": [
+        50000,
+        0,
+        14845,
+        33875,
+        6000,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        0,
+        20845,
+        33875,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 4,
+        "partial": 1,
+        "full": 1
+      },
+      "invoiceCount": {
+        "untouched": 3,
+        "partial": 1,
+        "full": 1
+      }
+    },
+    "S4": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "allocated": 37500,
+      "available": 102375,
+      "owed": 97375,
+      "receiptRemaining": [
+        50000,
+        0,
+        0,
+        33875,
+        6000,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        0,
+        6000,
+        33875,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 4,
+        "partial": 0,
+        "full": 2
+      },
+      "invoiceCount": {
+        "untouched": 3,
+        "partial": 1,
+        "full": 1
+      }
+    },
+    "S5": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "allocated": 43500,
+      "available": 96375,
+      "owed": 91375,
+      "receiptRemaining": [
+        50000,
+        0,
+        0,
+        33875,
+        0,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        0,
+        0,
+        33875,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 3,
+        "partial": 0,
+        "full": 3
+      },
+      "invoiceCount": {
+        "untouched": 3,
+        "partial": 0,
+        "full": 2
+      }
+    },
+    "S6": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ],
+      "allocated": 77375,
+      "available": 62500,
+      "owed": 57500,
+      "receiptRemaining": [
+        50000,
+        0,
+        0,
+        0,
+        0,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        0,
+        0,
+        0,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 2,
+        "partial": 0,
+        "full": 4
+      },
+      "invoiceCount": {
+        "untouched": 2,
+        "partial": 0,
+        "full": 3
+      }
+    },
+    "M": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g"
+      ],
+      "allocated": 81696,
+      "available": 58179,
+      "owed": 53179,
+      "receiptRemaining": [
+        50000,
+        0,
+        0,
+        0,
+        0,
+        8179
+      ],
+      "invoiceRemaining": [
+        45000,
+        0,
+        0,
+        0,
+        8179
+      ],
+      "receiptCount": {
+        "untouched": 1,
+        "partial": 1,
+        "full": 4
+      },
+      "invoiceCount": {
+        "untouched": 1,
+        "partial": 1,
+        "full": 3
+      }
+    },
+    "H": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "h"
+      ],
+      "allocated": 89875,
+      "available": 50000,
+      "owed": 45000,
+      "receiptRemaining": [
+        50000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invoiceRemaining": [
+        45000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "receiptCount": {
+        "untouched": 1,
+        "partial": 0,
+        "full": 5
+      },
+      "invoiceCount": {
+        "untouched": 1,
+        "partial": 0,
+        "full": 4
+      }
+    },
+    "S7": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "i"
+      ],
+      "allocated": 122375,
+      "available": 17500,
+      "owed": 12500,
+      "receiptRemaining": [
+        5000,
+        0,
+        0,
+        0,
+        0,
+        12500
+      ],
+      "invoiceRemaining": [
+        0,
+        0,
+        0,
+        0,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 1,
+        "partial": 1,
+        "full": 4
+      },
+      "invoiceCount": {
+        "untouched": 1,
+        "partial": 0,
+        "full": 4
+      }
+    },
+    "S8": {
+      "activeLinks": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "i",
+        "h"
+      ],
+      "allocated": 134875,
+      "available": 5000,
+      "owed": 0,
+      "receiptRemaining": [
+        5000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invoiceRemaining": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "receiptCount": {
+        "untouched": 0,
+        "partial": 1,
+        "full": 5
+      },
+      "invoiceCount": {
+        "untouched": 0,
+        "partial": 0,
+        "full": 5
+      }
+    },
+    "K": {
+      "activeLinks": [
+        "j"
+      ],
+      "allocated": 6666,
+      "available": 133209,
+      "owed": 128209,
+      "receiptRemaining": [
+        50000,
+        17500,
+        20000,
+        27209,
+        6000,
+        12500
+      ],
+      "invoiceRemaining": [
+        45000,
+        17500,
+        26000,
+        27209,
+        12500
+      ],
+      "receiptCount": {
+        "untouched": 5,
+        "partial": 1,
+        "full": 0
+      },
+      "invoiceCount": {
+        "untouched": 4,
+        "partial": 1,
+        "full": 0
+      }
+    }
+  },
+  "historyPath": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "M",
+    "M",
+    "S6",
+    "H",
+    "H",
+    "S6",
+    "S7",
+    "S8"
+  ],
+  "repeatedStates": [
+    "Reopen M in the same context",
+    "Open H in a fresh context"
+  ],
+  "rejectedAtS1": [
+    [
+      "PAY-902",
+      "INV-2403",
+      5156
+    ]
+  ],
+  "rejectedAtS2": [
+    [
+      "PAY-903",
+      "INV-2402",
+      5156
+    ],
+    [
+      "PAY-903",
+      "INV-2403",
+      0
+    ],
+    [
+      "PAY-903",
+      "INV-2403",
+      -100
+    ],
+    [
+      "PAY-903",
+      "INV-2403",
+      null
+    ]
+  ],
+  "phonePath": [
+    "S0",
+    "S1",
+    "S2",
+    "S1"
+  ],
+  "keyboardPath": [
+    "S0",
+    "K",
+    "S0"
+  ]
+}

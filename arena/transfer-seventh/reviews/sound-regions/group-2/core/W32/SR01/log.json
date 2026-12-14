@@ -1,0 +1,221 @@
+{
+  "alias": "W32",
+  "size": [
+    1440,
+    900
+  ],
+  "test": "SR01",
+  "errors": [],
+  "failed": null,
+  "log": [
+    {
+      "target": "original/product",
+      "configured": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "locale": "en-US",
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "serviceWorkers": "block",
+        "acceptDownloads": true
+      },
+      "chromium": "159.0.8154.6",
+      "actual": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "dpr": 1,
+        "scrollX": 0,
+        "scrollY": 0
+      }
+    },
+    [
+      "click",
+      "locator('#open')"
+    ],
+    {
+      "fileChooser": "upgrade-session.json",
+      "wait": 550
+    },
+    {
+      "name": "starter",
+      "wait": 250,
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "visibleText": "Field Notes\nOpen session\nSave session\nUndo\nAdd region\nMorning market — field recording\n\n5 regions · 20 seconds\n\nFind a region \n\nOpened upgrade-session.json\n\nMarket entrance\n\nR01 · 1200–3100 ms\n\nListen for the low note.\n\nSeek\nEdit\nDelete\nBell\n\nR02 · 4200–6100 ms\n\nNear the north gate.\n\nSeek\nEdit\nDelete\nBell\n\nR03 · 9321–10876 ms\n\nGate, \"east\"\nZoë rang the bell.\n\nSeek\nEdit\nDelete\nWind\n\nR05 · 17100–18750 ms\n\nChecked by Zoë, \"quiet\" section.\n\nSeek\nEdit\nDelete\nRiver crossing\n\nR06 · 11011–12222 ms\n\nTide, \"low\"\nÉva at the rail.\n\nSeek\nEdit\nDelete",
+      "values": {
+        "find": ""
+      }
+    },
+    [
+      "click",
+      "locator('#save')"
+    ],
+    {
+      "download": "starter-U",
+      "suggested": "field-notes.json",
+      "path": "starter-U.json"
+    },
+    "close and open new tab, same context",
+    {
+      "target": "W32",
+      "configured": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "locale": "en-US",
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "serviceWorkers": "block",
+        "acceptDownloads": true
+      },
+      "chromium": "159.0.8154.6",
+      "actual": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "dpr": 1,
+        "scrollX": 0,
+        "scrollY": 0
+      }
+    },
+    {
+      "name": "upgrade",
+      "wait": 260,
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "visibleText": "Field Notes\nOpen session\nSave session\nExport CSV\nMorning market — field recording\nFIELD-021 · 8 kHz · Mono · 20 s\n00:00.000 / 00:20\nPreview R01\n0s\n2s\n4s\n6s\n8s\n10s\n12s\n14s\n16s\n18s\n20s\nR01\nR02\nR03\nR05\nR06\nDrag a region or either edge. Use left and right arrows to move by 10 milliseconds, Shift for 100 or Alt for 1.\nR01\nMarket entrance\n1200–3100 ms\n1.900 s\nRegions 5\nAdd region\nRegion\nStart – End (ms)\nNote\nR01\nMarket entrance\n1200–3100\nListen for the low note.\nR02\nBell\n4200–6100\nNear the north gate.\nR03\nBell\n9321–10876\nGate, \"east\"\nZoë rang the bell.\nR05\nWind\n17100–18750\nChecked by Zoë, \"quiet\" section.\nR06\nRiver crossing\n11011–12222\nTide, \"low\"\nÉva at the rail.\nEdit R01\nLabel\nStart (ms)\nEnd (ms)\nNote\nCancel\nSave region",
+      "values": {
+        "scrub": "0",
+        "find": "",
+        "label": "Market entrance",
+        "start": "1200",
+        "end": "3100",
+        "note": "Listen for the low note."
+      }
+    },
+    [
+      "click",
+      "locator('#save')"
+    ],
+    {
+      "download": "U",
+      "suggested": "field-notes.json",
+      "path": "U.json"
+    },
+    [
+      "click",
+      "locator('#undo')"
+    ],
+    {
+      "name": "undo-1",
+      "wait": 260,
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "visibleText": "Field Notes\nOpen session\nSave session\nExport CSV\nMorning market — field recording\nFIELD-021 · 8 kHz · Mono · 20 s\n00:00.000 / 00:20\nPreview R04\n0s\n2s\n4s\n6s\n8s\n10s\n12s\n14s\n16s\n18s\n20s\nR01\nR02\nR03\nR04\nR05\nR06\nDrag a region or either edge. Use left and right arrows to move by 10 milliseconds, Shift for 100 or Alt for 1.\nR04\nFootsteps\n13500–15800 ms\n2.300 s\nRegions 6\nAdd region\nRegion\nStart – End (ms)\nNote\nR01\nMarket entrance\n1200–3100\nListen for the low note.\nR02\nBell\n4200–6100\nNear the north gate.\nR03\nBell\n9321–10876\nGate, \"east\"\nZoë rang the bell.\nR04\nFootsteps\n13500–15800\nKeep both steps,\nthen the pause.\nR05\nWind\n17100–18750\nChecked by Zoë, \"quiet\" section.\nR06\nRiver crossing\n11011–12222\nTide, \"low\"\nÉva at the rail.\nEdit R04\nLabel\nStart (ms)\nEnd (ms)\nNote\nCancel\nSave region\nUndid delete R04",
+      "values": {
+        "scrub": "0",
+        "find": "",
+        "label": "Footsteps",
+        "start": "13500",
+        "end": "15800",
+        "note": "Keep both steps,\nthen the pause."
+      }
+    },
+    [
+      "click",
+      "locator('#save')"
+    ],
+    {
+      "download": "undo-1",
+      "suggested": "field-notes.json",
+      "path": "undo-1.json"
+    },
+    [
+      "click",
+      "locator('#undo')"
+    ],
+    {
+      "name": "undo-2",
+      "wait": 260,
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "visibleText": "Field Notes\nOpen session\nSave session\nExport CSV\nMorning market — field recording\nFIELD-021 · 8 kHz · Mono · 20 s\n00:00.000 / 00:20\nPreview R05\n0s\n2s\n4s\n6s\n8s\n10s\n12s\n14s\n16s\n18s\n20s\nR01\nR02\nR03\nR04\nR05\nDrag a region or either edge. Use left and right arrows to move by 10 milliseconds, Shift for 100 or Alt for 1.\nR05\nWind\n17100–18750 ms\n1.650 s\nRegions 5\nAdd region\nRegion\nStart – End (ms)\nNote\nR01\nMarket entrance\n1200–3100\nListen for the low note.\nR02\nBell\n4200–6100\nNear the north gate.\nR03\nBell\n9321–10876\nGate, \"east\"\nZoë rang the bell.\nR04\nFootsteps\n13500–15800\nKeep both steps,\nthen the pause.\nR05\nWind\n17100–18750\nChecked by Zoë, \"quiet\" section.\nEdit R05\nLabel\nStart (ms)\nEnd (ms)\nNote\nCancel\nSave region\nUndid add R06",
+      "values": {
+        "scrub": "0",
+        "find": "",
+        "label": "Wind",
+        "start": "17100",
+        "end": "18750",
+        "note": "Checked by Zoë, \"quiet\" section."
+      }
+    },
+    [
+      "click",
+      "locator('#save')"
+    ],
+    {
+      "download": "undo-2",
+      "suggested": "field-notes.json",
+      "path": "undo-2.json"
+    },
+    [
+      "click",
+      "locator('#undo')"
+    ],
+    {
+      "name": "undo-3",
+      "wait": 260,
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scale": 1,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "visibleText": "Field Notes\nOpen session\nSave session\nExport CSV\nMorning market — field recording\nFIELD-021 · 8 kHz · Mono · 20 s\n00:00.000 / 00:20\nPreview R03\n0s\n2s\n4s\n6s\n8s\n10s\n12s\n14s\n16s\n18s\n20s\nR01\nR02\nR03\nR04\nR05\nDrag a region or either edge. Use left and right arrows to move by 10 milliseconds, Shift for 100 or Alt for 1.\nR03\nBell\n9200–10500 ms\n1.300 s\nRegions 5\nAdd region\nRegion\nStart – End (ms)\nNote\nR01\nMarket entrance\n1200–3100\nListen for the low note.\nR02\nBell\n4200–6100\nNear the north gate.\nR03\nBell\n9200–10500\nSecond bell — east gate.\nR04\nFootsteps\n13500–15800\nKeep both steps,\nthen the pause.\nR05\nWind\n17100–18750\nChecked by Zoë, \"quiet\" section.\nEdit R03\nLabel\nStart (ms)\nEnd (ms)\nNote\nCancel\nSave region\nUndid edit R03",
+      "values": {
+        "scrub": "0",
+        "find": "",
+        "label": "Bell",
+        "start": "9200",
+        "end": "10500",
+        "note": "Second bell — east gate."
+      }
+    },
+    [
+      "click",
+      "locator('#save')"
+    ],
+    {
+      "download": "undo-3",
+      "suggested": "field-notes.json",
+      "path": "undo-3.json"
+    }
+  ]
+}

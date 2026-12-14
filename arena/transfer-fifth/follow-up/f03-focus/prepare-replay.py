@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile,subprocess
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,30)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,33)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -72,6 +72,10 @@ if args.version=="v23":
         shutil.copy2(HERE/review_name/"files"/name,review/"files"/name)
 changed=[]
 replacements=[
+ (".artifacts/joint-iteration/v5-input-research/svg-edit/prepared/build/dist/editor",str(dest/"original")),
+ (".artifacts/joint-iteration/arena-navigation-independent-v3",str(dest/"arena-replay")),
+ ("path.join(root,'arena/transfer-fifth/inputs/svg-palettes/app/dist/editor')","path.resolve(__dirname,'../original')"),
+ ("path.join(__dirname,'..','reviewed-v29/site')","path.resolve(__dirname,'../site')"),
  ("../../../../v5-input-research/svg-edit/prepared/build/dist/editor","../original"),
  ("../../../../v5-input-research/svg-edit/prepared/private-review/fixtures","../fixtures"),
  ("../../../inputs/svg-palettes/samples/harbor.svg","../fixtures/harbor.svg"),
@@ -94,11 +98,16 @@ replacements=[
  ("'arena/transfer-fifth/firsts/f03/site'","path.resolve(__dirname,'../first')"),
  ("'arena/transfer-fifth/inputs/svg-palettes/app/dist/editor'","path.resolve(__dirname,'../original')")
 ]
-for source in (HERE/review_name).iterdir():
+sources=list((HERE/review_name).iterdir())
+if args.version=="v29":
+ # Repeat the original v28 failure with the same fixture and gesture sequence on v29.
+ sources.extend(HERE/"independent-v28"/name for name in ("keybreak.cjs","lab.cjs","Wren.svg"))
+for source in sources:
  if not source.is_file() or source.suffix not in {".cjs",".js",".mjs",".py",".sh",".svg",".ndjson"}:continue
  target=review/source.name
  if source.suffix==".svg":shutil.copy2(source,target);continue
  original=source.read_text();text=original
+ if args.version=="v29" and source.name=="lab.cjs":text=text.replace("../reviewed-v28/site","../site")
  for old,new in replacements:text=text.replace(old,new)
  target.write_text(text);shutil.copymode(source,target)
  if text!=original:changed.append(source.name)
@@ -163,7 +172,44 @@ elif args.version=="v27":
  command="cd review\nnode cases.cjs\nnode visible.cjs '^visible-AB-as-esc$'\nnode direct.cjs '^direct-compact-coast$'\n/usr/bin/python3 render2.py\nnode contexts.cjs\n# Complete original contract and retained first attempts: see independent-v27/review.md."
 elif args.version=="v28":
  command="cd review\nW=320 node keybreak.cjs\n# The retained v28 joins taps across an intervening ArrowRight. Read retap mode and native events in the new JSON files.\n# Full recorded contract: see independent-v28/review.md."
-else:
- command="cd review\n# Use the recorded review entry with a new output directory."
+elif args.version=="v29":
+ command="""# Start in the prepared directory, with ROOT set to the repository root.
+export NODE_PATH="$ROOT/node_modules"
+W=320 node review/keybreak.cjs
+# The three keybreak-*-320.json files should show 'select' at retap and movement on ArrowRight.
+# Full independent replay with Xvfb, xdotool, Python GI and librsvg, in a new directory:
+bash review/replay.sh "$ROOT" "$PWD/site/index.html" "$PWD/replay" """
+elif args.version=="v30":
+ command="""# Start in this prepared directory.
+export NODE_PATH="$ROOT/node_modules"
+node review/keyboard.cjs "$PWD/site" "$PWD/focus-replay"
+node review/replay.cjs "$PWD/site" "$PWD/native-replay"
+# Shift+Tab escapes the dialog and keyboard Open/Save does not fire in this recorded version.
+"""
+elif args.version=="v31":
+ command="""# Start in this prepared directory, with ROOT set to the repository root.
+export NODE_PATH="$ROOT/node_modules"
+export D="$PWD/replay" A="$PWD/arena-replay" S="$PWD/site"
+P="$PWD"
+mkdir "$D" "$A"
+cp review/sapphire.svg "$D/sapphire.svg"
+cd "$ROOT"
+node "$P/review/decline.cjs"
+node "$P/review/restart.cjs"
+node "$P/review/recovery.cjs"
+# This version retains palette persistence after No local storage, unchecked persistent consent and the 320 px palette position failure.
+"""
+elif args.version=="v32":
+ (dest/"arena-replay").mkdir(exist_ok=True)
+ command="""# Start in this prepared directory, with ROOT set to the repository root.
+export NODE_PATH="$ROOT/node_modules"
+node review/storage.cjs
+node review/pal.cjs
+node review/shift.cjs
+# Native GTK open/save and a fresh Chromium handoff; requires Xvfb, xdotool and ImageMagick:
+node review/native.cjs
+node review/resume.cjs
+# The original canvas Tab selection behavior and its two failed input sequences remain in independent-v32.
+"""
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+". Older screenshots are restored in recorded-review/ from the recorded Git revision.\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")
 print(json.dumps(record,ensure_ascii=False))

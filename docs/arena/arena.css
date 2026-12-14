@@ -22,3 +22,13 @@ input{font:inherit;min-height:42px;border:1px solid var(--line);border-radius:6p
 
 .task-brief{max-inline-size:48rem;margin:3rem auto}.task-brief h1{margin-block:1.25rem}
 .task-brief pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;color:var(--ink);font:1rem/1.6 system-ui,sans-serif;padding:clamp(12px,3vw,28px)}
+
+/* Keep the current task and primary navigation together. */
+main>.intro{margin-bottom:16px}
+main>.tabs{position:sticky;top:0;z-index:5;width:max-content;max-width:100%;margin:0 0 24px auto;box-shadow:0 2px 0 #f8fafc}
+.results-toolbar,#conditions{scroll-margin-top:64px}
+.section-links{display:flex;gap:14px;align-items:center}
+.prepare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prepare-controls .prepare-label{display:grid;gap:4px}
+.meta strong{color:var(--ink);font-weight:650}
+@media(max-width:700px){main>.tabs{width:100%;margin:0 0 20px}.prepare-controls{grid-template-columns:1fr}}

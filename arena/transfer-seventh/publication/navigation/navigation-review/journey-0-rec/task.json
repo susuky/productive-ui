@@ -1,0 +1,516 @@
+{
+  "url": "http://localhost:37301/arena/?view=conditions",
+  "focus": [
+    "SELECT",
+    "prepare-task",
+    "queue",
+    null,
+    "",
+    null,
+    "Queue repair\nWorkshop check-in\nShift handoff\nRecei",
+    "Queue repair",
+    true
+  ],
+  "controls": [
+    [
+      "BUTTON",
+      "skills-tab",
+      "Skills",
+      1001,
+      4,
+      55,
+      40
+    ],
+    [
+      "BUTTON",
+      "runs-tab",
+      "Results",
+      1060,
+      4,
+      71,
+      40
+    ],
+    [
+      "BUTTON",
+      "blind-tab",
+      "Blind review",
+      1135,
+      4,
+      105,
+      40
+    ],
+    [
+      "BUTTON",
+      "conditions-tab",
+      "Run",
+      1244,
+      4,
+      48,
+      40
+    ],
+    [
+      "A",
+      "prepare-prompt",
+      "Task brief",
+      1148,
+      13,
+      59,
+      20
+    ],
+    [
+      "A",
+      "",
+      "Full protocol",
+      1220,
+      13,
+      76,
+      20
+    ],
+    [
+      "SELECT",
+      "prepare-task",
+      "Queue repair\nWorkshop check-in\nShift handoff\nRecei",
+      144,
+      99,
+      274,
+      42
+    ],
+    [
+      "SELECT",
+      "prepare-arm",
+      "No skill\nProductive UI\nModern Web Guidance\nStitch ",
+      430,
+      102,
+      274,
+      42
+    ],
+    [
+      "BUTTON",
+      "copy-prepare",
+      "Copy",
+      643,
+      168,
+      61,
+      41
+    ],
+    [
+      "A",
+      "",
+      "All original observations",
+      732,
+      752,
+      509,
+      41
+    ],
+    [
+      "A",
+      "",
+      "Historical protocol and adapter corrections",
+      925,
+      863,
+      282,
+      19
+    ]
+  ],
+  "top": 183,
+  "viewport": [
+    1440,
+    900
+  ],
+  "visible": [
+    [
+      "BUTTON",
+      "Skills",
+      1001,
+      4,
+      55,
+      40
+    ],
+    [
+      "BUTTON",
+      "Results",
+      1060,
+      4,
+      71,
+      40
+    ],
+    [
+      "BUTTON",
+      "Blind review",
+      1135,
+      4,
+      105,
+      40
+    ],
+    [
+      "BUTTON",
+      "Run",
+      1244,
+      4,
+      48,
+      40
+    ],
+    [
+      "H2",
+      "Run a comparison",
+      144,
+      6,
+      198,
+      34
+    ],
+    [
+      "A",
+      "Task brief",
+      1148,
+      13,
+      59,
+      20
+    ],
+    [
+      "A",
+      "Full protocol",
+      1220,
+      13,
+      76,
+      20
+    ],
+    [
+      "CODE",
+      "node scripts/arena-run.mjs prepare --task queue --arm no-skill --id no-skill-queue-1 --cohort queue-local",
+      158,
+      172,
+      462,
+      33
+    ],
+    [
+      "BUTTON",
+      "Copy",
+      643,
+      168,
+      61,
+      41
+    ],
+    [
+      "P",
+      "In the repository, this creates an isolated candidate and a metadata template. Fill the host-reported model, tools, revision and budget, then give the builder its task and chosen s",
+      144,
+      247,
+      560,
+      65
+    ],
+    [
+      "H3",
+      "Comparison conditions",
+      736,
+      64,
+      560,
+      25
+    ],
+    [
+      "P",
+      "Use the same task, starting code, model and model settings, tools, and total budget. Run each arm in a fresh context. Record the exact skill input before generation.",
+      736,
+      103,
+      560,
+      43
+    ],
+    [
+      "P",
+      "Run at least three independent repetitions per arm. Keep every attempt and every failure. Feedback iterations receive their own run IDs.",
+      736,
+      160,
+      560,
+      43
+    ],
+    [
+      "H3",
+      "Evaluate the delivered files",
+      144,
+      354,
+      560,
+      25
+    ],
+    [
+      "CODE",
+      "node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/no-skill-queue-1/run.json",
+      158,
+      407,
+      527,
+      33
+    ],
+    [
+      "CODE",
+      "node scripts/publish-arena-run.mjs --report PATH",
+      144,
+      473,
+      526,
+      39
+    ],
+    [
+      "CODE",
+      "arena-run.mjs record --metadata PATH --publish",
+      289,
+      576,
+      388,
+      16
+    ],
+    [
+      "H3",
+      "Compare the actual work",
+      736,
+      354,
+      560,
+      25
+    ],
+    [
+      "P",
+      "Inspect task completion, preserved data, recovery, desktop and phone behavior, and first-look clarity. Blind review keeps task clarity and visual craft separate and records ties.",
+      736,
+      393,
+      560,
+      65
+    ],
+    [
+      "P",
+      "Use the same conditions for both sides. Declare every skill in a combination and share one time budget. Compare service-assisted workflows separately.",
+      736,
+      472,
+      560,
+      43
+    ],
+    [
+      "H3",
+      "Published scope",
+      144,
+      633,
+      1152,
+      25
+    ],
+    [
+      "TH",
+      "Evidence",
+      144,
+      670,
+      576,
+      46
+    ],
+    [
+      "TH",
+      "Conditions and coverage",
+      720,
+      670,
+      576,
+      46
+    ],
+    [
+      "TH",
+      "Queue · 4 Dec 2026",
+      144,
+      716,
+      576,
+      90
+    ],
+    [
+      "A",
+      "All original observations",
+      732,
+      752,
+      509,
+      41
+    ],
+    [
+      "TH",
+      "Frozen generation setup",
+      144,
+      807,
+      576,
+      90
+    ],
+    [
+      "A",
+      "Historical protocol and adapter corrections",
+      925,
+      863,
+      282,
+      19
+    ],
+    [
+      "TH",
+      "New runs",
+      144,
+      897,
+      576,
+      90
+    ],
+    [
+      "TD",
+      "The current adapter is queue-v1.4.6. Start a new cohort, record current skill revisions, and use it consistently. Historical queue-v1.4.5 observations retain their original meaning",
+      720,
+      897,
+      576,
+      90
+    ]
+  ],
+  "selectors": [
+    [
+      "prepare-task",
+      "queue",
+      "Queue repair",
+      98.78125,
+      140.78125
+    ],
+    [
+      "prepare-arm",
+      "no-skill",
+      "No skill",
+      101.78125,
+      143.78125
+    ]
+  ],
+  "links": [
+    [
+      "Skip to skills",
+      null,
+      "#conditions",
+      16,
+      -80,
+      109.625,
+      47.25
+    ],
+    [
+      "Productive UI Arena",
+      null,
+      "../",
+      120,
+      -156.625,
+      153.390625,
+      23.25
+    ],
+    [
+      "Work",
+      null,
+      "../work/",
+      1000.1875,
+      -155.84375,
+      34.46875,
+      21.6875
+    ],
+    [
+      "Protocol",
+      null,
+      "?view=conditions",
+      1054.65625,
+      -155.84375,
+      54.78125,
+      21.6875
+    ],
+    [
+      "Source",
+      null,
+      "https://github.com/susuky/productive-ui/tree/main/arena",
+      1129.4375,
+      -155.84375,
+      44.9375,
+      21.6875
+    ],
+    [
+      "Task brief",
+      null,
+      "task-queue.html",
+      1147.578125,
+      12.96875,
+      58.5625,
+      20.140625
+    ],
+    [
+      "Full protocol",
+      null,
+      "protocol.md",
+      1220.140625,
+      12.96875,
+      75.859375,
+      20.140625
+    ],
+    [
+      "All original observations",
+      null,
+      "v08/results.json",
+      732,
+      751.625,
+      508.9375,
+      40.6875
+    ],
+    [
+      "Historical protocol and adapter corrections",
+      null,
+      "v08/protocol.md",
+      925.125,
+      863.375,
+      281.625,
+      19
+    ],
+    [
+      "Seed Library",
+      null,
+      "task-seed-library.html",
+      732,
+      1000.125,
+      81.578125,
+      19
+    ],
+    [
+      "Studio Ledger",
+      null,
+      "task-studio-ledger.html",
+      930.296875,
+      1000.125,
+      91.859375,
+      19
+    ],
+    [
+      "AudioMass",
+      null,
+      "task-audio-regions.html",
+      732,
+      1021.8125,
+      72.265625,
+      19
+    ],
+    [
+      "Runner instructions",
+      null,
+      "https://github.com/susuky/productive-ui/blob/main/arena/README.md",
+      144,
+      1088.1875,
+      129.65625,
+      19
+    ],
+    [
+      "Metadata template",
+      null,
+      "run.example.json",
+      284.703125,
+      1088.1875,
+      125.59375,
+      19
+    ],
+    [
+      "Add an arm and its source",
+      null,
+      "skills.json",
+      421.34375,
+      1088.1875,
+      172.046875,
+      19
+    ],
+    [
+      "Productive UI",
+      null,
+      "../",
+      144,
+      1209.875,
+      82.390625,
+      20.140625
+    ]
+  ]
+}

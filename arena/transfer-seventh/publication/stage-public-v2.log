@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/arena/transfer-seventh/recompute.py", line 79, in <module>
+    orders[metric] = ordering(ranks[metric], aliases)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/nvidia/ping/productive-ui/arena/transfer-seventh/recompute.py", line 37, in ordering
+    assert isinstance(value, list), "Ordering must be an array."
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Ordering must be an array.
+Traceback (most recent call last):
+  File "/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/preparation/stage-public.py", line 58, in <module>
+    subprocess.run(["python3",str(PUBLIC/"recompute.py")],cwd=ROOT,check=True)
+  File "/home/nvidia/miniforge3/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/home/nvidia/ping/productive-ui/arena/transfer-seventh/recompute.py']' returned non-zero exit status 1.

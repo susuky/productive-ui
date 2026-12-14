@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>March studio receipts · Pairbook</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <svg class="brand" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="#284ECD"/><path fill="none" stroke="white" stroke-width="3" d="M9 23V10h9l6 6H12m13-5v13h-9l-6-6h12"/></svg>
+    <strong class="brandName">Pairbook</strong>
+    <h1>March studio receipts</h1>
+    <span id="saved" aria-live="polite"></span>
+    <button id="undo" title="Undo last action" disabled><i data-icon="undo"></i><span>Undo</span></button>
+    <button id="files" aria-haspopup="dialog"><i data-icon="folder"></i><span>Files</span><i data-icon="down"></i></button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="notice" role="alert" hidden></div>
+  <nav class="mobile" aria-label="Workspace sections">
+    <button data-view="receipts" aria-pressed="true">Receipts</button>
+    <button data-view="invoices" aria-pressed="false">Invoices</button>
+    <button data-view="allocations" aria-pressed="false">Allocations</button>
+  </nav>
+  <div id="workspace" hidden>
+    <section id="receipts" class="book paper active" aria-labelledby="receiptsTitle"></section>
+    <section id="invoices" class="book paper" aria-labelledby="invoicesTitle"></section>
+    <aside>
+      <div id="editorSlot">
+        <form id="editor" novalidate>
+          <div class="line">
+            <h2 id="editTitle"><i data-icon="link"></i> New allocation</h2>
+            <button type="button" class="mobile dismiss" aria-label="Close editor"><i data-icon="x"></i></button>
+          </div>
+          <div id="selection"></div>
+          <div class="amountTitle line">
+            <label for="amount">Amount (USD)</label>
+            <button type="button" id="maximum" hidden></button>
+          </div>
+          <div class="field">
+            <span>$</span>
+            <input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="feedback">
+          </div>
+          <div id="feedback" role="alert" hidden></div>
+          <button type="submit" id="allocate">Allocate <i data-icon="arrow"></i></button>
+        </form>
+      </div>
+      <section id="allocations" class="paper" aria-labelledby="activityTitle">
+        <div class="line"><h2 id="activityTitle">Allocations <span class="count" id="allocationCount">0</span></h2><strong id="allocatedSum"></strong></div>
+        <div id="entries"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<div class="mobile" id="dock" hidden>
+  <div id="shortcuts"></div>
+  <button id="review">Allocate</button>
+</div>
+<p id="toast" role="status" hidden></p>
+<dialog id="sheet" aria-labelledby="editTitle"></dialog>
+<dialog id="storage" aria-labelledby="storageTitle">
+  <div class="line"><h2 id="storageTitle">Workspace files</h2><button class="dismiss" aria-label="Close files"><i data-icon="x"></i></button></div>
+  <div id="fileOptions">
+    <button id="download"><i data-icon="save"></i><span>Download workspace JSON<small>All records, allocations and undo history</small></span></button>
+    <button id="open"><i data-icon="folder"></i><span>Open workspace JSON<small>Continue from a saved file</small></span></button>
+    <input type="file" accept=".json,application/json" id="upload" hidden>
+    <button id="csv"><i data-icon="table"></i><span>Export allocations CSV<small>All current allocations in USD cents</small></span></button>
+    <p id="fileError" role="alert" hidden></p>
+  </div>
+  <div id="replace" hidden>
+    <p id="importDescription"></p>
+    <p>Opening this file replaces the workspace saved in this browser.</p>
+    <div class="buttons"><button id="cancel">Cancel</button><button id="confirm" class="primary">Open workspace</button></div>
+  </div>
+</dialog>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="line"><h2 id="detailTitle">Allocation</h2><button class="dismiss" aria-label="Close details"><i data-icon="x"></i></button></div>
+  <div id="detailBody"></div>
+</dialog>
+<template id="list">
+  <div class="line top">
+    <h2><i></i><span class="heading"></span><span class="count"></span></h2>
+    <div class="total"><strong></strong><small></small></div>
+  </div>
+  <div class="tools">
+    <label class="search"><i data-icon="search"></i><input type="search" autocomplete="off"></label>
+    <label class="status">
+      <i data-icon="filter"></i>
+      <select>
+        <option value="">All statuses</option>
+        <option value="none">Unallocated</option>
+        <option value="part">Partial</option>
+        <option value="full">Fully allocated</option>
+      </select>
+      <i data-icon="down"></i>
+    </label>
+  </div>
+  <div class="rows"></div>
+  <div class="empty" hidden><p>No results</p><button>Clear filters</button></div>
+</template>
+</body>
+</html>

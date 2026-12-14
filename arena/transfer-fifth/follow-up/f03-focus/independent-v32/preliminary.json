@@ -1,0 +1,12 @@
+{
+  "product":"SVG-Edit v32",
+  "browser":"Chromium 159.0.8154.6",
+  "entry":"reviewed-v32/site/index.html",
+  "usage":null,
+  "judgement":"三尺寸的偏好、不同重啟模式、色盤資料保存、匯出、上緣物件位置、原生開啟與另存、取消、一次填兩物件、復原及全新瀏覽器續編都實測成功。桌面存在一條可重現的鍵盤誤填路徑，需區分 Tab 在畫布的原有操作與色盤焦點。原生流程使用 Shift 選兩物件並用 Alt+P 進入色盤可成功。",
+  "concerns":[
+    {"case":"canvas-keys","finding":"焦點在畫布時第一次 Tab 同時將焦點移至 Palettes 並從 2 selected 變成 1 selected。之後在色盤按 Enter 填到橢圓。Ctrl+Z 可復原。","evidence":["canvas-keys.json","canvas-keys-0.png","canvas-keys-1.png","canvas-keys-3.png","fallback-0.svg"]},
+    {"case":"small-screen","finding":"320×480 色盤覆蓋畫布下方，Bay 47 文字下半部需收起色盤才能查看。上緣的矩形與圓形持續可選。","evidence":["native-2-fill.png","fallback-2-prepared.png"]}
+  ],
+  "evidence":["native-0.json","native-1.json","native-2.json","resume-0.json","resume-1.json","resume-2.json","storage-0.json","storage-1.json","storage-2.json","private-0.json","private-1.json","private-2.json"]
+}

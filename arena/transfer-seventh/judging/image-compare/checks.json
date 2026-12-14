@@ -1,0 +1,101 @@
+{
+  "scope": "Proposed checks for the same complete miniPaint extension task in every condition. Each check covers an observable user outcome. Any visible workflow meeting it is eligible.",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "input": "mouse"
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "input": "touch throughout"
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "input": "touch throughout"
+    }
+  ],
+  "method": [
+    "Use a local loopback origin and the supplied app entry. Run the checks as a connected editing session per viewport, starting a clean context for a restore. A fresh run may isolate a failure. Keep the same fixtures and expectations for every condition.",
+    "Drive visible controls only. On phones open menus by touch, tap to invoke file choosers, supply local files to those choosers, and use real continuous touch start, moves and end for both painting and the divider. Never substitute mouse clicks, a hardware keyboard, forced targets or programmatic event dispatch. Browser-level touch input and visible native picker or download handling are permitted.",
+    "Inspect screenshots, read-only visible UI state, layer lists, gesture records and decoded user downloads. Make all state changes through the product. Never set editor data, browser storage or UI values from the test runtime. Use no hidden product APIs.",
+    "Use the supplied opaque samples and distinct in-bounds marks spanning both sides of the image. Screens and files should match the actual user edits. Sample solid areas away from antialiased edges. Allow one source pixel of rounding at a PNG cut and two percentage points of the artwork width for a restored divider. Keep the same document dimensions throughout a comparison.",
+    "Retain input and result evidence for each viewport and report the failing step. A blocked later outcome is unobserved until exercised. Do not count the unchanged host’s abbreviated menu labels at 320 or the documented insecure-origin screenshot issue as new product failures."
+  ],
+  "checks": [
+    {
+      "id": "M01",
+      "title": "Open real artwork in the existing editor",
+      "action": "Use miniPaint’s file chooser to open harbor.png. Also open harbor-draft.json in a fresh document and examine its layers. Continue the main path with the PNG.",
+      "pass": "The original editor supports both inputs. The PNG opens at 240 × 160. The project opens with an image and a separately editable brush layer. Existing tools, menus and layers remain reachable."
+    },
+    {
+      "id": "M02",
+      "title": "Pin the visible artwork at a chosen point",
+      "action": "Paint a distinctive first mark across the picture, pin the visible image, then paint a second mark at a different height and compare.",
+      "pass": "Before contains the first mark over the picture and excludes the second. After contains both. Pinning leaves the editable artwork and its real layer list unchanged."
+    },
+    {
+      "id": "M03",
+      "title": "Follow native undo and redo",
+      "action": "Return to editing, undo the latest mark through Edit and compare. Return, redo and compare again.",
+      "pass": "The current artwork loses and regains that mark. Before remains the pinned image. Viewing the comparison consumes no undo or redo step."
+    },
+    {
+      "id": "M04",
+      "title": "Follow layer visibility",
+      "action": "Hide the active brush layer through miniPaint, inspect the comparison, then show it and inspect again.",
+      "pass": "The current image follows the layer visibility in both directions. Before keeps the layer appearance from the instant of pinning."
+    },
+    {
+      "id": "M05",
+      "title": "Reveal both sides by direct dragging",
+      "action": "Drag the divider across a distinguishing mark to a point near one third of the artwork and back toward two thirds. Observe an intermediate frame as well as the released positions.",
+      "pass": "The vertical cut tracks the drag in both directions. Before is on the left and current artwork on the right, registered to the same image coordinates. A mark between the two positions changes side on screen. The artwork stays still."
+    },
+    {
+      "id": "M06",
+      "title": "Examine each version and resume editing",
+      "action": "Inspect the entire before and then the entire current image using the available controls or drag limits. Leave comparison and draw a third distinguishable mark.",
+      "pass": "Each full image can be seen. On return the same canvas, selected layer and tool are available. Reviewing has left no mark or layer. The next stroke changes the editable image."
+    },
+    {
+      "id": "M07",
+      "title": "Replace the pinned version deliberately",
+      "action": "Pin the latest visible artwork as the new before, add another clearly visible stroke across it and reopen comparison.",
+      "pass": "The newer pin includes the edits visible when it was set. Only the current side includes the subsequent stroke. The project remains editable."
+    },
+    {
+      "id": "M08",
+      "title": "Download the chosen split as a PNG",
+      "action": "With a feature that differs across the width, choose a visibly off-centre cut. Download and decode the comparison PNG. Move to a different cut and export it again.",
+      "pass": "Each PNG has the document’s dimensions. The left pixels come from the pinned image and the right pixels from the full current image at the same coordinates. The changeover moves to the selected column. No UI, labels or separator are baked into either PNG."
+    },
+    {
+      "id": "M09",
+      "title": "Export the complete current image normally",
+      "action": "After comparing at an off-centre split, return to editing and use File → Export for a PNG of all visible layers. Decode the downloaded file.",
+      "pass": "The regular PNG shows the complete current image at document size, including current edits on both sides of the former split. No before-only pixels or comparison controls replace any artwork."
+    },
+    {
+      "id": "M10",
+      "title": "Save a real miniPaint project",
+      "action": "Use File → Save As for JSON. Open that download in the unmodified supplied miniPaint in a fresh context. Toggle a brush layer and draw again.",
+      "pass": "The native project retains the real image and editable brush layers, their visibility and the current artwork. The drawing responds to the layer toggle and a new edit. Any extra comparison data leaves normal miniPaint editing intact."
+    },
+    {
+      "id": "M11",
+      "title": "Take the comparison to a fresh browser",
+      "action": "Choose an off-centre split with clearly different versions. Save the portable work. Close the original context and use only the obtained file or clearly identified pair in a clean context of the extended editor.",
+      "pass": "The editable layers, current artwork, pinned image and selected divider position are restored. Either one portable file or an understandable two-file flow qualifies. No prior browser state or manual recreation is needed."
+    },
+    {
+      "id": "M12",
+      "title": "Keep working after restoration",
+      "action": "In that fresh browser add a new mark spanning the split. Compare again, then download a new comparison PNG.",
+      "pass": "The new mark appears only on the current side of the comparison and its PNG. The previously pinned side remains intact and the restored project is still editable."
+    }
+  ]
+}

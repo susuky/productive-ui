@@ -1,0 +1,152 @@
+{
+  "recorded_at": "2026-12-14T09:39:56.303521+00:00",
+  "scope": "獨立操作階段。尚未檢視來源、作者報告、舊審查或上游。Arena 結果摘要本身會顯示歷史版本的連結及文案，尚未開啟該連結。",
+  "request": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "max",
+    "usage": null
+  },
+  "environment": [
+    {
+      "browser": "159.0.8154.6",
+      "url": "http://palette.test:46781/index.html",
+      "css": [
+        1440,
+        900
+      ],
+      "visual": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "touch": 0,
+      "language": "en-US",
+      "secure": false,
+      "fsa": "undefined",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "url": "http://palette.test:46781/index.html",
+      "css": [
+        390,
+        640
+      ],
+      "visual": [
+        390,
+        640
+      ],
+      "dpr": 1,
+      "touch": 1,
+      "language": "en-US",
+      "secure": false,
+      "fsa": "undefined",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    },
+    {
+      "browser": "159.0.8154.6",
+      "url": "http://palette.test:46781/index.html",
+      "css": [
+        320,
+        480
+      ],
+      "visual": [
+        320,
+        480
+      ],
+      "dpr": 1,
+      "touch": 1,
+      "language": "en-US",
+      "secure": false,
+      "fsa": "undefined",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36"
+    }
+  ],
+  "assessment": "需修正。檔案來回、色盤與歷史可完成。偏好記憶實際行為與文案不符。320×480 首次展開色盤時，上緣圖形被尺規與標題列遮蔽大半。",
+  "firstRun": {
+    "focus": "通過。初始下拉，逆向 Cancel、OK、Checkbox、下拉；Checkbox 回退到下拉，正向循環正確。逐項切換三種文字、OK 及 Cancel 後未見選單誤觸。",
+    "evidence": "choices0/trace.jsonl、choices1/、choices2/、scout*/",
+    "remember": "18 案。前兩種選擇即使關閉 Remember，重整及新分頁仍不詢問。另用 320×480 瀏覽器相同設定檔重啟，前兩項勾選及不勾選均寫入 persistent。第三項勾選僅同分頁重整略過。",
+    "restarts": [
+      {
+        "choice": 0,
+        "remember": true,
+        "mode": "prefsAndContent",
+        "checked": true,
+        "choiceCookieType": [
+          "persistent"
+        ],
+        "dialogAfterFullRestart": false
+      },
+      {
+        "choice": 0,
+        "remember": false,
+        "mode": "prefsAndContent",
+        "checked": false,
+        "choiceCookieType": [
+          "persistent"
+        ],
+        "dialogAfterFullRestart": false
+      },
+      {
+        "choice": 1,
+        "remember": true,
+        "mode": "prefsOnly",
+        "checked": true,
+        "choiceCookieType": [
+          "persistent"
+        ],
+        "dialogAfterFullRestart": false
+      },
+      {
+        "choice": 1,
+        "remember": false,
+        "mode": "prefsOnly",
+        "checked": false,
+        "choiceCookieType": [
+          "persistent"
+        ],
+        "dialogAfterFullRestart": false
+      },
+      {
+        "choice": 2,
+        "remember": true,
+        "mode": "noPrefsOrContent",
+        "checked": true,
+        "choiceCookieType": [],
+        "dialogAfterFullRestart": true
+      },
+      {
+        "choice": 2,
+        "remember": false,
+        "mode": "noPrefsOrContent",
+        "checked": false,
+        "choiceCookieType": [],
+        "dialogAfterFullRestart": true
+      }
+    ]
+  },
+  "svg": {
+    "input": "sapphire.svg",
+    "fileSystemAccess": "localhost 原生對話框、鍵盤操作、取消、開檔、紅色、Undo、Redo、另存 channel.svg、換新瀏覽器再開、修改圓及復原可完成。",
+    "lanes": [
+      "os-run",
+      "os-run-fresh",
+      "pier0",
+      "pier1",
+      "pier2",
+      "pier0-fresh",
+      "pier1-fresh",
+      "pier2-fresh"
+    ],
+    "palette": "建立、命名、改名改色、加色、JSON 匯出、跨新瀏覽器匯入、兩物件成組單步變色/復原/重作、另存 SVG，再開續編及繪矩形可完成。",
+    "shortPhone": "原始圖形 y95/90，展開色盤後 y20/15，工作區起點 y59，僅 10px 和 12px 可點。首次以中心點測試擊中 Undo 而未選取圖形，已保存；按外露部分 y65 可完成。使用手掌工具下拖 75px 再切回選取需兩下與一次拖曳。開多選後收合再選只能替第二圖形著色。",
+    "firstFailure": "palette2/、inspectPalette.jpg、viewport-{pan,recover,preselect,control}/"
+  },
+  "remaining": [
+    "上游對照",
+    "來源與文件定位",
+    "Arena 真實產品與報告連結開啟",
+    "原始 fixture 的切換檢查"
+  ]
+}

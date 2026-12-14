@@ -1,0 +1,495 @@
+{
+  "source": "local docs/arena/index.html",
+  "request": {
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  "reviewerSelfReport": {
+    "role": "Independent Arena product reviewer",
+    "model": "GPT-6 based Codex",
+    "effort": null
+  },
+  "usage": null,
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "route": [
+        {
+          "label": "trial seventh-h05",
+          "url": "?q=productive+ui&run=seventh-h05&task=seventh-sound-regions&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 1440,
+          "overflow": 0,
+          "selection": "seventh-h05 · Productive UI · candidate",
+          "raw": "runs/seventh-h05.json",
+          "prompt": "task-seventh-sound-regions.html",
+          "empty": false
+        },
+        {
+          "label": "trial seventh-h04",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 1440,
+          "overflow": 0,
+          "selection": "seventh-h04 · Productive UI · release",
+          "raw": "runs/seventh-h04.json",
+          "prompt": "task-seventh-payment-match.html",
+          "empty": false
+        },
+        {
+          "label": "dropdown with explicit historical release",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 1440,
+          "overflow": 0,
+          "selection": "seventh-h04 · Productive UI · release",
+          "raw": "runs/seventh-h04.json",
+          "prompt": "task-seventh-payment-match.html",
+          "empty": false,
+          "reloadAndFreshContext": true
+        },
+        {
+          "label": "release installs current skill",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=conditions",
+          "view": "conditions",
+          "width": 1440,
+          "overflow": 0,
+          "task": "seventh-payment-match",
+          "arm": "productive-ui",
+          "prompt": "task-seventh-payment-match.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-payment-match --arm productive-ui --id productive-ui-seventh-payment-match-1 --cohort seventh-payment-match-local",
+          "judge": "cat arena/transfer-seventh/judging/payment-match/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-sound-regions oil-ui",
+          "url": "?q=productive+ui&run=seventh-h08&task=seventh-sound-regions&arm=oil-ui&view=conditions",
+          "view": "conditions",
+          "width": 1440,
+          "overflow": 0,
+          "task": "seventh-sound-regions",
+          "arm": "oil-ui",
+          "prompt": "task-seventh-sound-regions.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm oil-ui --id oil-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local",
+          "judge": "cat arena/transfer-seventh/judging/sound-regions/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-image-compare productive-ui",
+          "url": "?q=productive+ui&run=seventh-h03&task=seventh-image-compare&arm=productive-ui&view=conditions",
+          "view": "conditions",
+          "width": 1440,
+          "overflow": 0,
+          "task": "seventh-image-compare",
+          "arm": "productive-ui",
+          "prompt": "task-seventh-image-compare.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local",
+          "judge": "cat arena/transfer-seventh/judging/image-compare/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-payment-match abe-ui-ux",
+          "url": "?q=productive+ui&task=seventh-payment-match&arm=abe-ui-ux&view=conditions",
+          "view": "conditions",
+          "width": 1440,
+          "overflow": 0,
+          "task": "seventh-payment-match",
+          "arm": "abe-ui-ux",
+          "prompt": "task-seventh-payment-match.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-payment-match --arm abe-ui-ux --id abe-ui-ux-seventh-payment-match-1 --cohort seventh-payment-match-local",
+          "judge": "cat arena/transfer-seventh/judging/payment-match/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-image-compare interface-design",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 1440,
+          "overflow": 0,
+          "task": "seventh-image-compare",
+          "arm": "interface-design",
+          "prompt": "task-seventh-image-compare.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local",
+          "judge": "cat arena/transfer-seventh/judging/image-compare/REVIEW.md"
+        },
+        {
+          "label": "unpublished after multiple changes",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=results",
+          "view": "results",
+          "width": 1440,
+          "overflow": 0,
+          "selection": null,
+          "raw": null,
+          "prompt": null,
+          "empty": true,
+          "back": "q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions"
+        },
+        {
+          "label": "empty results",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=results",
+          "view": "results",
+          "width": 1440,
+          "overflow": 0,
+          "selection": null,
+          "raw": null,
+          "prompt": null,
+          "empty": true,
+          "back": "q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "reloadAndFreshContext": true
+        },
+        {
+          "label": "return from empty",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 1440,
+          "overflow": 0,
+          "task": "queue",
+          "arm": "no-skill"
+        }
+      ],
+      "errors": [],
+      "pairs": [],
+      "touch": {
+        "points": 0,
+        "touch": false
+      },
+      "stopped": {
+        "error": "return from empty task {\"url\":\"?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions\",\"view\":\"conditions\",\"width\":1440,\"overflow\":0,\"task\":\"queue\",\"arm\":\"no-skill\"}\n+ actual - expected\n\n+ 'queue'\n- 'seventh-image-compare'\n",
+        "where": [
+          "    at async first (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:69:46)",
+          "    at async Promise.all (index 0)",
+          "    at async preliminary (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:94:93)",
+          "    at async serve (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:9:105)"
+        ],
+        "last": {
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 1440,
+          "overflow": 0,
+          "task": "queue",
+          "arm": "no-skill"
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "route": [
+        {
+          "label": "trial seventh-h05",
+          "url": "?q=productive+ui&run=seventh-h05&task=seventh-sound-regions&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 390,
+          "overflow": 0,
+          "selection": "seventh-h05 · Productive UI · candidate",
+          "raw": "runs/seventh-h05.json",
+          "prompt": "task-seventh-sound-regions.html",
+          "empty": false
+        },
+        {
+          "label": "trial seventh-h04",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 390,
+          "overflow": 0,
+          "selection": "seventh-h04 · Productive UI · release",
+          "raw": "runs/seventh-h04.json",
+          "prompt": "task-seventh-payment-match.html",
+          "empty": false
+        },
+        {
+          "label": "dropdown with explicit historical release",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 390,
+          "overflow": 0,
+          "selection": "seventh-h04 · Productive UI · release",
+          "raw": "runs/seventh-h04.json",
+          "prompt": "task-seventh-payment-match.html",
+          "empty": false,
+          "reloadAndFreshContext": true
+        },
+        {
+          "label": "release installs current skill",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=conditions",
+          "view": "conditions",
+          "width": 390,
+          "overflow": 0,
+          "task": "seventh-payment-match",
+          "arm": "productive-ui",
+          "prompt": "task-seventh-payment-match.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-payment-match --arm productive-ui --id productive-ui-seventh-payment-match-1 --cohort seventh-payment-match-local",
+          "judge": "cat arena/transfer-seventh/judging/payment-match/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-sound-regions oil-ui",
+          "url": "?q=productive+ui&run=seventh-h08&task=seventh-sound-regions&arm=oil-ui&view=conditions",
+          "view": "conditions",
+          "width": 390,
+          "overflow": 0,
+          "task": "seventh-sound-regions",
+          "arm": "oil-ui",
+          "prompt": "task-seventh-sound-regions.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm oil-ui --id oil-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local",
+          "judge": "cat arena/transfer-seventh/judging/sound-regions/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-image-compare productive-ui",
+          "url": "?q=productive+ui&run=seventh-h03&task=seventh-image-compare&arm=productive-ui&view=conditions",
+          "view": "conditions",
+          "width": 390,
+          "overflow": 0,
+          "task": "seventh-image-compare",
+          "arm": "productive-ui",
+          "prompt": "task-seventh-image-compare.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local",
+          "judge": "cat arena/transfer-seventh/judging/image-compare/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-payment-match abe-ui-ux",
+          "url": "?q=productive+ui&task=seventh-payment-match&arm=abe-ui-ux&view=conditions",
+          "view": "conditions",
+          "width": 390,
+          "overflow": 0,
+          "task": "seventh-payment-match",
+          "arm": "abe-ui-ux",
+          "prompt": "task-seventh-payment-match.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-payment-match --arm abe-ui-ux --id abe-ui-ux-seventh-payment-match-1 --cohort seventh-payment-match-local",
+          "judge": "cat arena/transfer-seventh/judging/payment-match/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-image-compare interface-design",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 390,
+          "overflow": 0,
+          "task": "seventh-image-compare",
+          "arm": "interface-design",
+          "prompt": "task-seventh-image-compare.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local",
+          "judge": "cat arena/transfer-seventh/judging/image-compare/REVIEW.md"
+        },
+        {
+          "label": "unpublished after multiple changes",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=results",
+          "view": "results",
+          "width": 390,
+          "overflow": 0,
+          "selection": null,
+          "raw": null,
+          "prompt": null,
+          "empty": true,
+          "back": "q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions"
+        },
+        {
+          "label": "empty results",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=results",
+          "view": "results",
+          "width": 390,
+          "overflow": 0,
+          "selection": null,
+          "raw": null,
+          "prompt": null,
+          "empty": true,
+          "back": "q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "reloadAndFreshContext": true
+        },
+        {
+          "label": "return from empty",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 390,
+          "overflow": 0,
+          "task": "queue",
+          "arm": "no-skill"
+        }
+      ],
+      "errors": [],
+      "pairs": [],
+      "touch": {
+        "points": 1,
+        "touch": true
+      },
+      "stopped": {
+        "error": "return from empty task {\"url\":\"?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions\",\"view\":\"conditions\",\"width\":390,\"overflow\":0,\"task\":\"queue\",\"arm\":\"no-skill\"}\n+ actual - expected\n\n+ 'queue'\n- 'seventh-image-compare'\n",
+        "where": [
+          "    at async first (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:69:46)",
+          "    at async Promise.all (index 1)",
+          "    at async preliminary (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:94:93)",
+          "    at async serve (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:9:105)"
+        ],
+        "last": {
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 390,
+          "overflow": 0,
+          "task": "queue",
+          "arm": "no-skill"
+        }
+      }
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "route": [
+        {
+          "label": "trial seventh-h05",
+          "url": "?q=productive+ui&run=seventh-h05&task=seventh-sound-regions&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 320,
+          "overflow": 0,
+          "selection": "seventh-h05 · Productive UI · candidate",
+          "raw": "runs/seventh-h05.json",
+          "prompt": "task-seventh-sound-regions.html",
+          "empty": false
+        },
+        {
+          "label": "trial seventh-h04",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 320,
+          "overflow": 0,
+          "selection": "seventh-h04 · Productive UI · release",
+          "raw": "runs/seventh-h04.json",
+          "prompt": "task-seventh-payment-match.html",
+          "empty": false
+        },
+        {
+          "label": "dropdown with explicit historical release",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=results",
+          "view": "results",
+          "width": 320,
+          "overflow": 0,
+          "selection": "seventh-h04 · Productive UI · release",
+          "raw": "runs/seventh-h04.json",
+          "prompt": "task-seventh-payment-match.html",
+          "empty": false,
+          "reloadAndFreshContext": true
+        },
+        {
+          "label": "release installs current skill",
+          "url": "?q=productive+ui&run=seventh-h04&task=seventh-payment-match&arm=productive-ui&view=conditions",
+          "view": "conditions",
+          "width": 320,
+          "overflow": 0,
+          "task": "seventh-payment-match",
+          "arm": "productive-ui",
+          "prompt": "task-seventh-payment-match.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-payment-match --arm productive-ui --id productive-ui-seventh-payment-match-1 --cohort seventh-payment-match-local",
+          "judge": "cat arena/transfer-seventh/judging/payment-match/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-sound-regions oil-ui",
+          "url": "?q=productive+ui&run=seventh-h08&task=seventh-sound-regions&arm=oil-ui&view=conditions",
+          "view": "conditions",
+          "width": 320,
+          "overflow": 0,
+          "task": "seventh-sound-regions",
+          "arm": "oil-ui",
+          "prompt": "task-seventh-sound-regions.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm oil-ui --id oil-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local",
+          "judge": "cat arena/transfer-seventh/judging/sound-regions/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-image-compare productive-ui",
+          "url": "?q=productive+ui&run=seventh-h03&task=seventh-image-compare&arm=productive-ui&view=conditions",
+          "view": "conditions",
+          "width": 320,
+          "overflow": 0,
+          "task": "seventh-image-compare",
+          "arm": "productive-ui",
+          "prompt": "task-seventh-image-compare.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local",
+          "judge": "cat arena/transfer-seventh/judging/image-compare/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-payment-match abe-ui-ux",
+          "url": "?q=productive+ui&task=seventh-payment-match&arm=abe-ui-ux&view=conditions",
+          "view": "conditions",
+          "width": 320,
+          "overflow": 0,
+          "task": "seventh-payment-match",
+          "arm": "abe-ui-ux",
+          "prompt": "task-seventh-payment-match.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-payment-match --arm abe-ui-ux --id abe-ui-ux-seventh-payment-match-1 --cohort seventh-payment-match-local",
+          "judge": "cat arena/transfer-seventh/judging/payment-match/REVIEW.md"
+        },
+        {
+          "label": "prepare seventh-image-compare interface-design",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 320,
+          "overflow": 0,
+          "task": "seventh-image-compare",
+          "arm": "interface-design",
+          "prompt": "task-seventh-image-compare.html",
+          "command": "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local",
+          "judge": "cat arena/transfer-seventh/judging/image-compare/REVIEW.md"
+        },
+        {
+          "label": "unpublished after multiple changes",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=results",
+          "view": "results",
+          "width": 320,
+          "overflow": 0,
+          "selection": null,
+          "raw": null,
+          "prompt": null,
+          "empty": true,
+          "back": "q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions"
+        },
+        {
+          "label": "empty results",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=results",
+          "view": "results",
+          "width": 320,
+          "overflow": 0,
+          "selection": null,
+          "raw": null,
+          "prompt": null,
+          "empty": true,
+          "back": "q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "reloadAndFreshContext": true
+        },
+        {
+          "label": "return from empty",
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 320,
+          "overflow": 0,
+          "task": "queue",
+          "arm": "no-skill"
+        }
+      ],
+      "errors": [],
+      "pairs": [],
+      "touch": {
+        "points": 1,
+        "touch": true
+      },
+      "stopped": {
+        "error": "return from empty task {\"url\":\"?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions\",\"view\":\"conditions\",\"width\":320,\"overflow\":0,\"task\":\"queue\",\"arm\":\"no-skill\"}\n+ actual - expected\n\n+ 'queue'\n- 'seventh-image-compare'\n",
+        "where": [
+          "    at async first (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:69:46)",
+          "    at async Promise.all (index 2)",
+          "    at async preliminary (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:94:93)",
+          "    at async serve (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/arena-seventh-final-independent/replay.cjs:9:105)"
+        ],
+        "last": {
+          "url": "?q=productive+ui&task=seventh-image-compare&arm=interface-design&view=conditions",
+          "view": "conditions",
+          "width": 320,
+          "overflow": 0,
+          "task": "queue",
+          "arm": "no-skill"
+        }
+      }
+    }
+  ],
+  "firstExploration": [
+    "Fresh landing showed Skills, search and 20 skills. Recording regions · candidate opened seventh-h05. Results dropdown showed 567 attempts. 320×480 selection via tap + ArrowDown changed seventh-h32 to seventh-h33.",
+    "seventh-h32 showed 12/12, step 5 blocked on short phone, and 768 seconds. Blind active short phone drew h32/h29 and labeled A blocked. My first Reveal attempt before voting timed out on the disabled button. After both choices, reveal identified both trials.",
+    "seventh-payment-match + abe-ui-ux after changing task and arm from seventh-h32 showed No published run and a matching Prepare link. queue-baseline kept its fixture label on return. Mixed URLs resolved to the explicit run.",
+    "Seventh study showed 36/36 builds, 9 groups, 432 records, 720 designated observations and 539/540 intended states, null usage and reported durations. The miniPaint license link ended in MIT-LICENSE.txt. fifth-f03 displayed first focus loss separately from the v29 correction and original score."
+  ],
+  "browser": "152.0.7977.82",
+  "started": "2026-12-14T08:20:25.500Z",
+  "finished": "2026-12-14T08:20:33.951Z"
+}

@@ -1,0 +1,1125 @@
+{
+  "task": "payment-match",
+  "group": 2,
+  "order": [
+    "W31",
+    "W19",
+    "W28",
+    "W23"
+  ],
+  "ranking": [
+    [
+      "W28"
+    ],
+    [
+      "W19"
+    ],
+    [
+      "W23"
+    ],
+    [
+      "W31"
+    ]
+  ],
+  "unobservedPairs": [],
+  "pairwise": [
+    {
+      "pair": [
+        "W31",
+        "W19"
+      ],
+      "winner": "W19",
+      "reason": "第 2、3 步桌面 W19 將 $51.55、原額 $175.00、Partial 和日期放在同一行群，右側立即接著紀錄。W31 名單更緊湊，但原額未並列，歷史要橫讀整頁。320 篩選時 W19 還能同看發票、收款與剛分配的金額，W31 的選單遮住配對欄。"
+    },
+    {
+      "pair": [
+        "W31",
+        "W28"
+      ],
+      "winner": "W28",
+      "reason": "W28 桌面把 ID 和日期對齊成第一欄，姓名與專案成第二欄，兩份清單易於掃讀。320 接收時 W28 第一屏同時看見反白的 PAY-902、INV-2402、兩邊 $51.55 與已配 $123.45。W31 的三個總數清楚，第一屏卻只見空白的選擇框和總數，找細項要往下。"
+    },
+    {
+      "pair": [
+        "W31",
+        "W23"
+      ],
+      "winner": "W23",
+      "reason": "W31 的桌面明細直接露出，W23 則把 $51.55／$175.00、日期、編號、Partial 持續排在同一筆旁邊。兩個手機尺寸篩選時，W23 留得下兩筆 Ari Lee、配對兩端 ID 和分配入口。W31 額外開啟佔滿畫面的挑選器，320 在完成後還會捲出收款餘額。"
+    },
+    {
+      "pair": [
+        "W19",
+        "W28"
+      ],
+      "winner": "W28",
+      "reason": "W19 桌面把輸入與剛配對的紀錄接得最緊，但 320 在完成和接收時只能見到第二列的一部分。W28 的雙欄減少一層文字，兩筆 Ari Lee 在 320 初始及配對後均能同看。接收後底欄仍顯示兩端編號、專案與餘額，W19 回到兩個空選框。"
+    },
+    {
+      "pair": [
+        "W19",
+        "W23"
+      ],
+      "winner": "W19",
+      "reason": "W19 在桌面以右欄上下銜接輸入、回饋、最新分配，兩端 ID 與 $123.45 就在一起。W23 用該位置展示全帳比例，單筆紀錄只剩上方計數。手機 W19 兩端金額與操作並列，W23 底欄壓成兩個 ID 和 Allocate，僅清單一側露出餘額。"
+    },
+    {
+      "pair": [
+        "W28",
+        "W23"
+      ],
+      "winner": "W28",
+      "reason": "W28 的手機頁首把檔案、清單、Undo 併到帳本名旁，390 第一屏放得下 5 筆收款及輸入區。W23 多一層品牌列，完成後底欄只見配對 ID。W28 在篩選和接收後依然並列專案、兩端金額、已配款，桌面也讓同名兩筆編號共用垂直基線。"
+    }
+  ],
+  "observations": "以 60 份主持者原始視窗與 60 份獨立本機操作畫面為基礎。兩組皆依原尺寸，未修改產品或裁切畫面。主持者截圖為多連結檔，存於 host/ 的副本供直接檢視。每個尺寸使用全新送出端及另一全新接收端，來源為本機，對外請求阻擋。W19、W28 開檔及完成訊息為操作欄內文，4.8 秒仍在，不遮擋其他項目。W31 手機步驟 3 在清單選單內，320 步驟 2、5 保留向下滑動後的原畫面。W23 手機提交後只留下底部兩端 ID 與 Allocate。",
+  "evaluatorCorrection": "W31 的 320×480 在第 5 步畫面保存後追加下載時，沿用捲動前座標誤開收款選單，停止畫面與動作保留於 visual/W31/320x480。visual-correction/W31/320x480 完整重做，下載前先觸控滑回頁首，保存 continued.json。W28 步驟 5 點名單上的實際記錄，沒有沿用主持者復原按鈕座標。",
+  "hostManifest": "../../host-visual/group-2.json",
+  "frozenAt": "2026-12-14T05:40:00.395392+00:00",
+  "captures": [
+    {
+      "alias": "W31",
+      "viewport": "1440x900",
+      "record": "visual/W31/1440x900/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:35:26.372Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:35:34.128Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:35:27.402Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:35:32.716Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:35:33.812Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:35:40.407Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:35:46.344Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W31",
+      "viewport": "390x640",
+      "record": "visual/W31/390x640/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:35:46.629Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:35:54.936Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:35:47.627Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:35:53.223Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:35:54.417Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:36:01.290Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:36:07.503Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W31",
+      "viewport": "320x480",
+      "record": "visual/W31/320x480/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:36:07.913Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:36:17.738Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:36:08.901Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:36:15.180Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:36:17.196Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:36:24.096Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:36:30.945Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W19",
+      "viewport": "1440x900",
+      "record": "visual/W19/1440x900/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:36:34.627Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:36:42.309Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:36:35.652Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:36:40.969Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:36:42.059Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:36:48.567Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:36:54.523Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W19",
+      "viewport": "390x640",
+      "record": "visual/W19/390x640/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:36:54.773Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:37:02.623Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:36:55.749Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:37:01.032Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:37:02.221Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:37:08.986Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:37:15.065Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W19",
+      "viewport": "320x480",
+      "record": "visual/W19/320x480/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:37:15.443Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:37:23.293Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:37:16.431Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:37:21.695Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:37:22.895Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:37:29.645Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:37:35.698Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W28",
+      "viewport": "1440x900",
+      "record": "visual/W28/1440x900/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:37:36.175Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:37:44.072Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:37:37.219Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:37:42.516Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:37:43.642Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:37:50.668Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:37:56.606Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W28",
+      "viewport": "390x640",
+      "record": "visual/W28/390x640/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:37:57.051Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:38:05.353Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:37:58.049Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:38:03.597Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:38:04.816Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:38:11.886Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:38:18.128Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W28",
+      "viewport": "320x480",
+      "record": "visual/W28/320x480/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:38:18.587Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:38:26.868Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:38:19.559Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:38:25.119Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:38:26.370Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:38:33.383Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:38:39.643Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W23",
+      "viewport": "1440x900",
+      "record": "visual/W23/1440x900/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:38:40.125Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:38:47.862Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "isMobile": false,
+            "hasTouch": false,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 1440,
+            "innerHeight": 900,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:38:41.186Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:38:46.516Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:38:47.595Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:38:54.132Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:39:00.067Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W23",
+      "viewport": "390x640",
+      "record": "visual/W23/390x640/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:39:00.333Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:39:08.555Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 390,
+              "height": 640
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 390,
+            "innerHeight": 640,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:39:01.310Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:39:06.894Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:39:08.098Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:39:14.948Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:39:21.200Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    },
+    {
+      "alias": "W23",
+      "viewport": "320x480",
+      "record": "visual/W23/320x480/record.json",
+      "contexts": [
+        {
+          "at": "2026-12-14T05:39:21.669Z",
+          "client": "sender",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        },
+        {
+          "at": "2026-12-14T05:39:29.892Z",
+          "client": "receiver",
+          "origin": "http://127.0.0.1:44275",
+          "settings": {
+            "viewport": {
+              "width": 320,
+              "height": 480
+            },
+            "isMobile": true,
+            "hasTouch": true,
+            "locale": "en-US",
+            "deviceScaleFactor": 1,
+            "serviceWorkers": "block",
+            "acceptDownloads": true
+          },
+          "vp": {
+            "innerWidth": 320,
+            "innerHeight": 480,
+            "scale": 1,
+            "dpr": 1
+          },
+          "chromium": "159.0.8154.6"
+        }
+      ],
+      "frames": [
+        {
+          "at": "2026-12-14T05:39:22.661Z",
+          "step": 1,
+          "file": "1.png",
+          "waitMs": 950
+        },
+        {
+          "at": "2026-12-14T05:39:28.257Z",
+          "step": 2,
+          "file": "2.png",
+          "waitMs": 4500
+        },
+        {
+          "at": "2026-12-14T05:39:29.455Z",
+          "step": 3,
+          "file": "3.png",
+          "waitMs": 650
+        },
+        {
+          "at": "2026-12-14T05:39:36.264Z",
+          "step": 4,
+          "file": "4.png",
+          "waitMs": 4800
+        },
+        {
+          "at": "2026-12-14T05:39:42.515Z",
+          "step": 5,
+          "file": "5.png",
+          "waitMs": 4500
+        }
+      ]
+    }
+  ]
+}

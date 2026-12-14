@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>March studio receipts · Ledger</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/svg+xml" href="./ledger.svg">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="open" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l3 3h7a1 1 0 0 1 1 1v2M3 19l3-8h16l-3 9H4z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m-14 5v5h18v-5"/></symbol>
+    <symbol id="csv" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h12a5 5 0 0 1 0 10h-5"/></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h.2m13.6 0h.2"/></symbol>
+    <symbol id="invoice" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 5h4"/></symbol>
+    <symbol id="match" viewBox="0 0 24 24"><path d="m10 8-2 0a5 5 0 1 0 0 10h2m4-10h2a5 5 0 1 1 0 10h-2M8 13h8"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7m-2-7h5m-5 0V6m9 1v6l3 2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><img src="./ledger.svg" width="32" height="32" alt="">Ledger</div>
+      <span class="descriptor">Receipt matching</span>
+      <span id="saved"><svg><use href="#done"/></svg>Saved locally</span>
+      <div class="file-wrap">
+        <button id="files" class="mobile border" aria-expanded="false" aria-controls="actions"><svg><use href="#open"/></svg>Files<svg><use href="#chevron"/></svg></button>
+        <div id="actions">
+          <button id="import" class="border"><svg><use href="#open"/></svg>Open JSON</button>
+          <button id="save" class="border"><svg><use href="#download"/></svg>Download JSON</button>
+          <button id="export" class="border"><svg><use href="#csv"/></svg>Export CSV</button>
+        </div>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>March studio receipts</h1>
+      <button id="undoLast" aria-label="Undo last allocation" disabled><svg><use href="#undo"/></svg>Undo<span class="long"> last</span></button>
+    </div>
+    <p id="alert" role="alert" hidden></p>
+    <nav class="mobile" aria-label="Lists">
+      <button aria-controls="receipts" aria-pressed="true" data-view="receipts">Receipts <span id="rCount"></span></button>
+      <button aria-controls="invoices" aria-pressed="false" data-view="invoices">Invoices <span id="iCount"></span></button>
+      <button aria-controls="activity" aria-pressed="false" data-view="activity">Matches <span id="aCount"></span></button>
+    </nav>
+    <div class="layout">
+      <section id="receipts" class="panel list active" aria-label="Receipts"></section>
+      <section id="invoices" class="panel list" aria-label="Invoices"></section>
+      <section class="panel composer" aria-label="New match">
+        <h2><svg><use href="#match"/></svg>New match</h2>
+        <div class="pair">
+          <div id="pickReceipt" class="pick"></div>
+          <span class="direction"><svg><use href="#down"/></svg></span>
+          <div id="pickInvoice" class="pick"></div>
+        </div>
+        <button id="nextMatch" class="border" hidden></button>
+        <form id="allocation" novalidate>
+          <div class="amount-title">
+            <label for="amount">Amount <small>(USD)</small></label>
+            <button type="button" id="max" disabled>Use max</button>
+          </div>
+          <div class="field"><span>$</span><input type="text" id="amount" placeholder="0.00" inputmode="decimal" autocomplete="off" aria-label="Amount in USD" aria-describedby="feedback"></div>
+          <button class="primary" id="allocate" type="submit"><svg><use href="#match"/></svg>Allocate</button>
+        </form>
+        <p role="status" aria-live="polite" id="feedback" hidden></p>
+      </section>
+      <section id="activity" class="panel" aria-label="Current allocations">
+        <div class="activity-head">
+          <h2>Matches <span class="count" id="countMatches"></span></h2>
+          <button id="historyButton"><svg><use href="#history"/></svg>History</button>
+        </div>
+        <div id="matches"></div>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <dialog aria-labelledby="dialogTitle">
+    <div class="d-head">
+      <h2 id="dialogTitle"></h2>
+      <button aria-label="Close" id="close"><svg><use href="#x"/></svg></button>
+    </div>
+    <div id="details"></div>
+  </dialog>
+  <template id="list">
+    <div class="list-head">
+      <h2><svg class="kind-icon"><use/></svg><span class="kind"></span><span class="count"></span></h2>
+      <div class="total"><small></small><strong></strong></div>
+    </div>
+    <div class="tools">
+      <div class="field find"><svg><use href="#search"/></svg><input type="search" autocomplete="off"><button class="clear" hidden><svg><use href="#x"/></svg></button></div>
+      <div class="filter">
+        <button class="mobile status" aria-haspopup="dialog">All statuses</button>
+        <select>
+          <option value="all">All statuses</option>
+          <option value="open">Unmatched</option>
+          <option value="partial">Partial</option>
+          <option value="full">Matched</option>
+        </select>
+        <svg><use href="#chevron"/></svg>
+      </div>
+    </div>
+    <div class="columns"><span></span><span></span></div>
+    <div class="rows"></div>
+  </template>
+</body>
+</html>

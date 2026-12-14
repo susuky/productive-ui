@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#114738">
+  <title>Receipt matching · Tandem</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <div class="logo">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M1 8.5A7.5 7.5 0 0 1 8.5 1H31v3a6 6 0 0 1-6 6H1Z" fill="#157055"/>
+          <path d="M6 20a7 7 0 0 1 7-7h7v11a7 7 0 0 1-7 7H6Z" fill="#114738"/>
+          <path d="M23 13h7v5a7 7 0 0 1-7 7Z" fill="#81BD66"/>
+        </svg>Tandem
+      </div>
+      <span class="subtitle">Receipt matching</span>
+      <div class="saved" role="status" aria-label="Saved locally" title="Saved locally"><i data-i="check"></i><span>Saved locally</span></div>
+      <div class="desktop files">
+        <button data-action="open"><i data-i="folder"></i>Open JSON</button>
+        <button data-action="save"><i data-i="download"></i>Save JSON</button>
+        <button class="outline" data-action="csv"><i data-i="sheet"></i>Export CSV</button>
+      </div>
+      <div class="mobile actions">
+        <button data-action="undo" disabled><i data-i="undo"></i>Undo</button>
+        <button class="outline" data-action="files">Files<i data-i="chevron"></i></button>
+      </div>
+      <input type="file" id="file" accept=".json,application/json" aria-label="Open workspace JSON" hidden>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="titlebar">
+      <h1>March studio receipts</h1>
+      <div class="actions">
+        <button class="desktop" data-action="undo" disabled><i data-i="undo"></i>Undo</button>
+        <button data-action="allocations" class="outline" id="review">
+          <i data-i="history"></i>Allocations<span class="counter" id="allocationCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <div class="mobile tabs">
+      <button data-tab="receipt" aria-pressed="true"><i data-i="bank"></i>Receipts<span class="counter" id="receiptTabCount"></span></button>
+      <button data-tab="invoice" aria-pressed="false"><i data-i="invoice"></i>Invoices<span class="counter" id="invoiceTabCount"></span></button>
+    </div>
+    <div class="workspace">
+      <section class="book active" id="receipt" aria-label="Receipts"></section>
+      <section class="book" id="invoice" aria-label="Invoices"></section>
+      <aside id="desk" class="desktop">
+        <form id="match" novalidate autocomplete="off">
+          <div class="formHead">
+            <h2>New allocation</h2>
+            <button type="button" class="icon mobile" aria-label="Close allocation" data-action="close"><i data-i="close"></i></button>
+            <i data-i="link" class="desktop"></i>
+          </div>
+          <div class="route">
+            <button type="button" class="endpoint" id="receiptEnd" data-choose="receipt">Select a receipt</button>
+            <button type="button" class="endpoint" id="invoiceEnd" data-choose="invoice">Select an invoice</button>
+          </div>
+          <div class="amountHead">
+            <label for="amount">Amount (USD)</label>
+            <button type="button" id="max" disabled>Use max</button>
+          </div>
+          <div class="money">
+            <span>$</span><input id="amount" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="feedback" spellcheck="false">
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+          <button type="submit" id="allocate"><i data-i="link"></i>Allocate</button>
+        </form>
+        <section class="summary" id="totals" aria-label="Workspace totals"></section>
+      </aside>
+    </div>
+    <div id="dock" class="mobile" hidden>
+      <button id="continue"></button>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-label="New allocation"></dialog>
+  <dialog id="files" aria-labelledby="filesHeading">
+    <div class="dialogHead">
+      <h2 id="filesHeading">Workspace files</h2>
+      <button class="icon" data-action="close" aria-label="Close files"><i data-i="close"></i></button>
+    </div>
+    <button data-action="open"><i data-i="folder"></i>Open JSON</button>
+    <button data-action="save"><i data-i="download"></i>Save JSON</button>
+    <button data-action="csv"><i data-i="sheet"></i>Export CSV</button>
+  </dialog>
+  <dialog id="allocations" aria-labelledby="allocHeading">
+    <div class="dialogHead">
+      <h2 id="allocHeading">Allocations</h2>
+      <button class="icon" aria-label="Close allocations" data-action="close"><i data-i="close"></i></button>
+    </div>
+    <div class="reviewBody">
+      <div class="summary mobile" id="mobileTotals"></div>
+      <div id="entries"></div>
+    </div>
+    <div class="dialogFoot">
+      <button data-action="undo" disabled><i data-i="undo"></i>Undo</button>
+      <button data-action="csv" class="outline"><i data-i="sheet"></i>Export CSV</button>
+    </div>
+  </dialog>
+  <dialog id="replace" aria-labelledby="replaceHeading">
+    <div class="dialogHead">
+      <h2 id="replaceHeading">Open workspace?</h2>
+      <button class="icon" aria-label="Close" data-action="close"><i data-i="close"></i></button>
+    </div>
+    <p id="replaceText"></p>
+    <div class="dialogFoot">
+      <button data-action="close">Cancel</button>
+      <button class="confirm" data-action="replace">Open workspace</button>
+    </div>
+  </dialog>
+  <output id="toast" role="status" hidden></output>
+</body>
+</html>

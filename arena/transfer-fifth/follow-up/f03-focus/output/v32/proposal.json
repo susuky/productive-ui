@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-14T09:36:55.217915+00:00",
+  "source": "independent-v31/viewport-pan and inspectPalette.jpg",
+  "problem": "Opening the palette shifts the drawing upward by half the removed viewport height. Previously visible top shapes become inaccessible behind editor chrome.",
+  "change": "Keep the existing drawing position when the dock opens or closes. No zoom, selection or document data changes.",
+  "candidate": "app/src/editor/panels/PaletteLibrary.js",
+  "baseline": "reviewed-v31",
+  "storageChoice": {
+    "source": "independent-v31/restarts.json and remember-*",
+    "problem": "Remember unchecked still creates a persistent cookie for prefsAndContent and prefsOnly.",
+    "change": "Use a browser-session cookie for an unchecked choice; keep persistent cookie only when checked. Existing URL-based no-storage choice and native storage behavior remain unchanged."
+  },
+  "paletteStorage": {
+    "source": "independent-v31/decline-*",
+    "problem": "Named palettes write to localStorage after the user selects No local storage.",
+    "change": "Use the current explicit storage choice or existing URL-based opt-out when loading and persisting the palette library. Palette edits remain usable in memory and native JSON export remains available. Existing stored palettes are preserved."
+  },
+  "choiceLabel": "The existing checkbox says No prompt in this link for the URL-based no-storage choice, and Remember this choice for browser persistence. English and Traditional Chinese labels updated."
+}

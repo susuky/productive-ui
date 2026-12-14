@@ -1,0 +1,24 @@
+{
+  "product": "Arena",
+  "entry": "docs/arena/index.html",
+  "at": "2026-12-14T10:11:14.338Z",
+  "decision": "NEEDS_REVISION",
+  "judgement": "預設條件、結果與回程均成立。桌面 Run 在自然鍵盤路徑連續兩次焦點被置頂分頁蓋住。",
+  "failures": [
+    {
+      "severity": "需修正",
+      "where": "桌面 Run 頁，鍵盤反向移動焦點",
+      "repro": "?view=results&run=seventh-h32 → Shift+Tab → Enter → Shift+Tab → Shift+Tab",
+      "observed": "置頂分頁蓋住 Full protocol 及 Task brief 的連結文字與焦點。Task brief 的框為 x=1148 y=13 w=59 h=20，中心實際命中 Blind review。",
+      "impact": "無法從畫面辨認目前會開啟的連結。繼續按 Shift+Tab 可到達 Run；Task、Skill、Copy 和結果仍可操作。",
+      "evidence": [
+        "cover-0.png",
+        "cover-1.png",
+        "cover-2.png",
+        "learn-seventh-h32.json",
+        "default-0-run.json"
+      ]
+    }
+  ],
+  "usage": null
+}

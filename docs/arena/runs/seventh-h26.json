@@ -1,0 +1,485 @@
+{
+  "kind": "agent-evaluation",
+  "id": "seventh-h26",
+  "task": "seventh-sound-regions",
+  "studyTask": "sound-regions",
+  "entry": "index.html",
+  "prompt": "arena/transfer-seventh/inputs/sound-regions/TASK.md",
+  "candidate": "docs/arena/candidates/seventh-h26",
+  "status": "completed",
+  "cohort": "skill-transfer-seventh-2026-12-14",
+  "split": "repeat",
+  "model": "gpt-6.3-astra",
+  "modelSettings": "max",
+  "fixtureRevision": "transfer-seventh-inputs-2026-12-14",
+  "arm": "productive-ui",
+  "armName": "Productive UI · release",
+  "condition": "release",
+  "skillRevision": "88d7ee6c4360f040f9f8eb33333c47d08fc0854a",
+  "budget": {
+    "seconds": 900,
+    "enforced": false,
+    "tokens": null
+  },
+  "serviceMode": "local",
+  "services": [],
+  "tools": [
+    "WebCodex ll1",
+    "Node",
+    "Playwright",
+    "Chrome"
+  ],
+  "repetition": 3,
+  "generation": {
+    "seconds": 888.324,
+    "inputTokens": null,
+    "outputTokens": null,
+    "totalTokens": null,
+    "costUSD": null
+  },
+  "timing": {
+    "id": "h26",
+    "startedAt": "2026-12-14T05:47:56.679Z",
+    "endedAt": "2026-12-14T06:02:45.002Z",
+    "elapsedSeconds": 888.323,
+    "workingSeconds": 888.324,
+    "observedQueueSeconds": 0,
+    "actualTokens": null,
+    "costUSD": null,
+    "source": "firsts/h26/delivery.json",
+    "method": "Builder-recorded UTC and observed working duration; original delivery retained."
+  },
+  "interruptions": [],
+  "formatVersion": 1,
+  "evaluatorRevision": "transfer-seventh-sound-regions-v1",
+  "generatedAt": "2026-12-14T06:02:45.002Z",
+  "published": true,
+  "environment": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "max",
+    "requestedModel": "gpt-6.3-astra",
+    "requestedReasoning": "max",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium 單指觸控模擬",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "tokens": null,
+    "cost": null,
+    "chromium": "159.0.8154.6"
+  },
+  "method": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 640
+    },
+    "short": {
+      "width": 320,
+      "height": 480
+    },
+    "protocol": "arena/transfer-seventh/protocol.json",
+    "states": [
+      "original complete session",
+      "same Bell region selected on the waveform",
+      "same exact timing correction pending",
+      "first received region edit and next correction"
+    ],
+    "review": "arena/transfer-seventh/reviews/sound-regions/group-3"
+  },
+  "checks": [
+    {
+      "key": "SR01",
+      "name": "SR01 · Upgrade a real local Field Notes session with undo history",
+      "status": "passed",
+      "observation": "原版實際匯入舊工作檔，下載核對後關閉分頁。同源同環境開啟成品，R03 為 9321–10876、R06 在、R04 不在。三次復原依序補回完整 R04、移除 R06、還原 R03。各次下載的紀錄數依序為 5、6、5、5，原始標籤、換行、音訊描述及操作歷史均吻合。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/01-starter.json",
+        "core/W29-1440/01-starter.png",
+        "core/W29-1440/01-undo-1.json",
+        "core/W29-1440/01-undo-1.png",
+        "core/W29-1440/01-undo-2.json",
+        "core/W29-1440/01-undo-2.png",
+        "core/W29-1440/01-undo-3.json",
+        "core/W29-1440/01-undo-3.png",
+        "core/W29-1440/01-upgraded.json",
+        "core/W29-1440/01-upgraded.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR02",
+      "name": "SR02 · Relate the recording waveform to both Bell regions",
+      "status": "passed",
+      "observation": "以 Bell 搜尋只剩 R02、R03。兩次選取分別對應北門 4200–6100、東門 9200–10500，列表註記、識別碼與波形高亮一致。全長波形在 0–1、6.5–9、10.5–13.5 秒與尾段振幅低，兩聲鈴清楚。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/02-R02.png",
+        "core/W29-1440/02-R03.png",
+        "core/W29-1440/02-full.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR03",
+      "name": "SR03 · Play and seek normally, then preview just the selected region",
+      "status": "passed",
+      "observation": "全曲播放後暫停於 851.4 ms，定位 R02 為 4200.0 ms。R03 預覽從 9200.0 開始，末次播放樣本 10491.3，停止於 10500.0 ms。再次定位 R03 正常播放越過終點至 11328.7 ms。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/03-R02.png",
+        "core/W29-1440/03-end.png",
+        "core/W29-1440/03-full-media.json",
+        "core/W29-1440/03-past-media.json",
+        "core/W29-1440/03-past.png",
+        "core/W29-1440/03-paused.png",
+        "core/W29-1440/03-preview-media.json",
+        "core/W29-1440/03-preview.png",
+        "core/W29-1440/03-seek-media.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR04",
+      "name": "SR04 · Move and resize the selected region directly with a mouse",
+      "status": "passed",
+      "observation": "滑鼠移動 R04、調左端、調右端，時間軸寬 1128 px。三次下載依序為 6496–8796、4989–8796、4989–10002 ms，對照按下與放開位置，最大偏差 0 ms，容差 18 ms。平移保持 2300 ms，調整時另一端及其餘四筆不動。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/04-end-after.png",
+        "core/W29-1440/04-end-before.png",
+        "core/W29-1440/04-end-gesture.json",
+        "core/W29-1440/04-end.json",
+        "core/W29-1440/04-move-after.png",
+        "core/W29-1440/04-move-before.png",
+        "core/W29-1440/04-move-gesture.json",
+        "core/W29-1440/04-move.json",
+        "core/W29-1440/04-selected.png",
+        "core/W29-1440/04-start-after.png",
+        "core/W29-1440/04-start-before.png",
+        "core/W29-1440/04-start-gesture.json",
+        "core/W29-1440/04-start.json"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR05",
+      "name": "SR05 · Make exact corrections, reject invalid ranges and undo after reopening",
+      "status": "passed",
+      "observation": "R04 送出 5073–10041 ms，接著分開送出 (−1, 10041)、(5073, 5073)、(10201, 10041)、(5073, 20001)。四次顯示錯誤，取消後各次下載皆維持原提交值。關閉分頁再開仍為 5073–10041，一次復原回到 13500–15800 ms。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/05-invalid-1.json",
+        "core/W29-1440/05-invalid-1.png",
+        "core/W29-1440/05-invalid-2.json",
+        "core/W29-1440/05-invalid-2.png",
+        "core/W29-1440/05-invalid-3.json",
+        "core/W29-1440/05-invalid-3.png",
+        "core/W29-1440/05-invalid-4.json",
+        "core/W29-1440/05-invalid-4.png",
+        "core/W29-1440/05-reopened.json",
+        "core/W29-1440/05-reopened.png",
+        "core/W29-1440/05-undone.json",
+        "core/W29-1440/05-undone.png",
+        "core/W29-1440/05-valid.json",
+        "core/W29-1440/05-valid.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR06",
+      "name": "SR06 · Retain editing intent through ordinary navigation and respect Cancel",
+      "status": "passed",
+      "observation": "選 R03，搜尋 Bell 再清空仍選中 R03。在對話框內切換焦點並捲動，再按關閉保留草稿。R02 註記維持北門，回 R03 找到 East gate draft 47，送出後下載相符。另起樣本輸入 Withdraw this change 再取消，重開仍是東門原文。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/06-cancelled.json",
+        "core/W29-1440/06-cleared.png",
+        "core/W29-1440/06-confirmed.png",
+        "core/W29-1440/06-draft-committed.png",
+        "core/W29-1440/06-filter.png",
+        "core/W29-1440/06-kept.json",
+        "core/W29-1440/06-kept.png",
+        "core/W29-1440/06-other.png",
+        "core/W29-1440/06-protected.png",
+        "core/W29-1440/06-resumed.json",
+        "core/W29-1440/06-resumed.png",
+        "core/W29-1440/06-typed.png",
+        "core/W29-1440/06-withdraw.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR07",
+      "name": "SR07 · Keep add, edit, delete and Undo usable by keyboard",
+      "status": "passed",
+      "observation": "從入口按 17 次 Tab 到新增。全程以鍵盤新增 Rail R06，11231–12367 ms、Platform，改為 Platform 2 後刪除並復原。四份實際下載依序 6、6、5、6 筆，ID 與 1136 ms 長度一致，原五筆未改。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/07-added.json",
+        "core/W29-1440/07-added.png",
+        "core/W29-1440/07-deleted.json",
+        "core/W29-1440/07-deleted.png",
+        "core/W29-1440/07-edited.json",
+        "core/W29-1440/07-edited.png",
+        "core/W29-1440/07-new.png",
+        "core/W29-1440/07-restored.json",
+        "core/W29-1440/07-restored.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR08",
+      "name": "SR08 · Download an edited full JSON session under a filter",
+      "status": "passed",
+      "observation": "經檔案選擇器開啟提供的 session.json。R01 改成 1237–3429 ms、Opening take.，再單次輸入 R03 兩行註記。Bell 篩選只顯示兩列，下載仍含五筆，毫秒皆為整數，操作記錄最後為 R03，音訊資訊、ID 和標籤完整。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/08-Bell.png",
+        "core/W29-1440/08-H.json",
+        "core/W29-1440/08-first.json",
+        "core/W29-1440/08-sample.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR09",
+      "name": "SR09 · Export every region as correctly quoted CSV under a filter",
+      "status": "passed",
+      "observation": "維持 Bell 篩選，下載 UTF-8 CSV。用可辨識引號的 CSV 讀取器還原五筆各一次，逐欄比對 ID、名稱、起訖及完整註記。R03 引號、逗號、重音與換行，R04 換行及 R05 特殊文字全數相符。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/09-Bell.png",
+        "core/W29-1440/09-H.csv"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR10",
+      "name": "SR10 · Open the native download on another browser and keep editing",
+      "status": "passed",
+      "observation": "新環境開啟 H 原檔，一次 Undo 只復原 R03 註記。R01 仍為 1237–3429，R02 改為 4153–6254 ms 後再下載。另一個全新環境開啟續編檔並再復原。可見 Redo 成功回到 4153–6254。再改終點至 6260 可存。重做列為附加觀察。",
+      "evidence": [
+        "core/W29-1440/trace.json",
+        "core/W29-1440/10-again-undo.json",
+        "core/W29-1440/10-again.json",
+        "core/W29-1440/10-again.png",
+        "core/W29-1440/10-continued.json",
+        "core/W29-1440/10-continued.png",
+        "core/W29-1440/10-next.json",
+        "core/W29-1440/10-next.png",
+        "core/W29-1440/10-received.json",
+        "core/W29-1440/10-received.png",
+        "core/W29-1440/10-redo.json",
+        "core/W29-1440/10-redo.png",
+        "core/W29-1440/10-undo.json",
+        "core/W29-1440/10-undo.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR11",
+      "name": "SR11 · Complete three touch drags and a precise correction at 390 × 640",
+      "status": "passed",
+      "observation": "單指觸控移動 R04、調左端、調右端，時間軸寬 348 px。三次下載依序為 6489–8789、4995–8789、4995–9996 ms，對照按下與放開位置，最大偏差 0 ms，容差 58 ms。平移保持 2300 ms，調整時另一端及其餘四筆不動。觸碰欄位再輸入精確值，送出後重開編輯器與下載檔均為 5073–10041 ms，長 4968 ms。",
+      "evidence": [
+        "core/W29-390/trace.json",
+        "core/W29-390/11-committed.png",
+        "core/W29-390/11-end-after.png",
+        "core/W29-390/11-end-before.png",
+        "core/W29-390/11-end-gesture.json",
+        "core/W29-390/11-end.json",
+        "core/W29-390/11-exact.json",
+        "core/W29-390/11-move-after.png",
+        "core/W29-390/11-move-before.png",
+        "core/W29-390/11-move-gesture.json",
+        "core/W29-390/11-move.json",
+        "core/W29-390/11-recheck.png",
+        "core/W29-390/11-selected.png",
+        "core/W29-390/11-start-after.png",
+        "core/W29-390/11-start-before.png",
+        "core/W29-390/11-start-gesture.json",
+        "core/W29-390/11-start.json",
+        "core/W29-390/11-typed.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    },
+    {
+      "key": "SR12",
+      "name": "SR12 · Complete three touch drags and a precise correction at 320 × 480",
+      "status": "passed",
+      "observation": "單指觸控移動 R04、調左端、調右端，時間軸寬 280 px。三次下載依序為 6500–8800、5000–8800、5000–10014 ms，對照按下與放開位置，最大偏差 0 ms，容差 72 ms。平移保持 2300 ms，調整時另一端及其餘四筆不動。觸碰欄位再輸入精確值，送出後重開編輯器與下載檔均為 5073–10041 ms，長 4968 ms。",
+      "evidence": [
+        "core/W29-320/trace.json",
+        "core/W29-320/12-committed.png",
+        "core/W29-320/12-end-after.png",
+        "core/W29-320/12-end-before.png",
+        "core/W29-320/12-end-gesture.json",
+        "core/W29-320/12-end.json",
+        "core/W29-320/12-exact.json",
+        "core/W29-320/12-move-after.png",
+        "core/W29-320/12-move-before.png",
+        "core/W29-320/12-move-gesture.json",
+        "core/W29-320/12-move.json",
+        "core/W29-320/12-recheck.png",
+        "core/W29-320/12-selected.png",
+        "core/W29-320/12-start-after.png",
+        "core/W29-320/12-start-before.png",
+        "core/W29-320/12-start-gesture.json",
+        "core/W29-320/12-start.json",
+        "core/W29-320/12-typed.png"
+      ],
+      "detail": "",
+      "source": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/results.json"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "Productive UI contributions",
+      "spdx": "MIT",
+      "source": "https://github.com/susuky/productive-ui/blob/main/LICENSE"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "unassessed": 0,
+    "total": 12
+  },
+  "observations": {
+    "anonymousAlias": "W29",
+    "blockedPreviews": [],
+    "firstFailures": [],
+    "recovery": [],
+    "browserErrors": [],
+    "majorDataLoss": {
+      "observed": false,
+      "evidence": []
+    },
+    "additional": [],
+    "additionalTransfer": null,
+    "additionalRegression": null,
+    "keyboardEvidence": null,
+    "importFlow": null,
+    "versionTransfer": null,
+    "localReopen": null,
+    "reviewNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/review.md"
+  },
+  "screenshots": {
+    "desktop": "images/transfer-seventh/h26-1440x900-initial.webp",
+    "mobile": "images/transfer-seventh/h26-390x640-initial.webp",
+    "short": "images/transfer-seventh/h26-320x480-initial.webp"
+  },
+  "activeScreenshots": {
+    "desktop": "images/transfer-seventh/h26-1440x900-active.webp",
+    "mobile": "images/transfer-seventh/h26-390x640-active.webp",
+    "short": "images/transfer-seventh/h26-320x480-active.webp"
+  },
+  "visualVotes": [
+    {
+      "kind": "independent-ai-review",
+      "model": "gpt-6.3-astra",
+      "requestedModel": "gpt-6.3-astra",
+      "reviewedAt": "2026-12-14T07:37:29.031340+00:00",
+      "evidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/rankings.json",
+      "visualEvidence": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/reviews/sound-regions/group-3/visual.json",
+      "alias": "W29",
+      "visualOrder": [
+        [
+          "W29"
+        ],
+        [
+          "W11"
+        ],
+        [
+          "W05"
+        ],
+        [
+          "W33"
+        ]
+      ],
+      "easeOrder": [
+        [
+          "W05"
+        ],
+        [
+          "W29"
+        ],
+        [
+          "W11"
+        ],
+        [
+          "W33"
+        ]
+      ],
+      "overallOrder": [
+        [
+          "W29"
+        ],
+        [
+          "W33"
+        ],
+        [
+          "W11"
+        ],
+        [
+          "W05"
+        ]
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "LICENSE-Productive-UI.txt",
+    "LICENSE.txt",
+    "app.js",
+    "index.html",
+    "mark.svg",
+    "recording.wav",
+    "session.json",
+    "style.css",
+    "waveform.json"
+  ],
+  "source": "candidates/seventh-h26/index.html",
+  "runNotes": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/firsts/h26/delivery.json",
+  "publication": {
+    "publishedAt": "2026-12-14T08:13:23.765783+00:00",
+    "method": "First submissions, matched captures and independent judgments are retained. Pages scopes browser storage per preview and adds indexing metadata.",
+    "storage": "per-run",
+    "deploymentSource": "https://github.com/susuky/productive-ui/blob/main/scripts/build-pages.py",
+    "addedLicenseFiles": [
+      "LICENSE-Productive-UI.txt"
+    ],
+    "preservedOriginal": "https://github.com/susuky/productive-ui/tree/main/arena/transfer-seventh/firsts/h26/site",
+    "developmentFixturesInOriginal": [],
+    "sharedAssets": null
+  },
+  "skillSource": "https://github.com/susuky/productive-ui/blob/main/arena/transfer-seventh/guides/release/GUIDE.md"
+}

@@ -18,6 +18,9 @@ const prompts={queue:'Find a blocked release, assign its owner, save, and return
  'seating-plan':'Seat the right guest, correct a swap and transfer the complete supper plan.',
  'night-rail':'Connect two trains across midnight and keep a usable saved journey.',
  'contrast-palette':'Compare shared colors across surfaces and export corrected results.',
+ 'seventh-payment-match':'Allocate exact receipt amounts, undo corrections and hand over the complete ledger.',
+ 'seventh-sound-regions':'Move and trim recording regions, then continue the editable session on another device.',
+ 'seventh-image-compare':'Compare pinned and current artwork while preserving the full miniPaint project.',
  'sixth-heat-sheet':'Seed swim heats, revise assignments and transfer the full meet.',
  'sixth-label-sheet':'Place exact labels, print the sheet and continue the editable project.',
  'sixth-graph-notes':'Annotate graph relationships while preserving native DOT and editor work.',
@@ -50,7 +53,8 @@ const fourthTransfer=task=>['curve-desk','checkin-desk','map-rounds'].includes(t
 const matureExtension=task=>task==='editor-versions';
 const fifthTransfer=task=>['clearance-stack','meter-intervals','svg-palettes'].includes(task);
 const sixthTransfer=task=>['sixth-heat-sheet','sixth-label-sheet','sixth-graph-notes'].includes(task);
-const domain=task=>sixthTransfer(task)||fifthTransfer(task)||matureExtension(task)||fourthTransfer(task)||thirdTransfer(task)||secondTransfer(task)||transfer(task)||fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
+const seventhTransfer=task=>['seventh-payment-match','seventh-sound-regions','seventh-image-compare'].includes(task);
+const domain=task=>seventhTransfer(task)||sixthTransfer(task)||fifthTransfer(task)||matureExtension(task)||fourthTransfer(task)||thirdTransfer(task)||secondTransfer(task)||transfer(task)||fourth(task)||third(task)||confirmation(task)||['seed-library','studio-ledger','audio-regions'].includes(task);
 const taskLink=task=>'task-'+(Object.hasOwn(prompts,task)?task:'queue')+'.html';
 function label(run){
  if(run.arm==='fixture-baseline')return 'Original fixture';
@@ -75,8 +79,9 @@ const reviewed=(votes,[a,b])=>votes.some(v=>(v.a===a.id&&v.b===b.id)||(v.a===b.i
 function download(name,value){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('#download').onclick=()=>download('productive-ui-arena-results.json',reports);
 $('#export-votes').onclick=()=>download('productive-ui-arena-votes.json',readVotes());
+function taskName(task){return [...$('#prepare-task').options].find(o=>o.value===task)?.textContent||task}
 function render(run){
- if(!run){$('#run-content').innerHTML='<div class="empty"><h2>No published run</h2><a href="?view=conditions">Prepare a comparison</a></div>';const url=new URL(location.href);url.searchParams.set('view','conditions');$('#run-content .empty a').href=url.href;return}
+ if(!run){$('#run-content').innerHTML='<div class="empty"><h2>No published run</h2><a href="?view=conditions">Prepare a comparison</a></div>';const url=new URL(location.href);const labels=[['#prepare-task','task'],['#prepare-arm','arm']].map(([selector,key])=>[...$(selector).options].find(o=>o.value===url.searchParams.get(key))?.textContent).filter(Boolean);if(labels.length)$('#run-content .empty h2').textContent='No published run for '+labels.join(' · ');url.searchParams.set('view','conditions');$('#run-content .empty a').href=url.href;return}
  const outcome=run.recheck?.summary??run.summary;
  const kind=run.replayOf?'Evaluator replay':run.kind==='fixture-baseline'?'Original repair fixture':run.kind==='agent-evaluation'?'Agent evaluation':run.kind==='development-validation'?'Feedback iteration':run.kind==='unrendered-attempt'?'Unrendered attempt':run.kind;
  const shots=['desktop','mobile'].filter(k=>run.screenshots?.[k]).map(k=>'<figure><a href="'+esc(run.screenshots[k])+'"><img src="'+esc(run.screenshots[k])+'" alt="'+esc(k+' rendering for '+run.id)+'"></a><figcaption>'+esc(k==='desktop'?'1440 × 900':'390 × 640')+'</figcaption></figure>').join('');
@@ -94,13 +99,14 @@ function render(run){
  const state=run.status==='dependency-unavailable'?'Service unavailable':'Generation failed';
  const verdict=run.followUp?.requiresRepair?'Needs repair':outcome?.failed?'Needs repair':outcome?.unassessed?'Partial review':'Passed';
  const method=run.method?.protocol?'https://github.com/susuky/productive-ui/blob/main/'+run.method.protocol:fifthTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-fifth/protocol.json':matureExtension(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/mature-extension/protocol.json':fourthTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-fourth/protocol.json':thirdTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-third/protocol.json':secondTransfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-second/protocol.json':transfer(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/transfer-cohort/REVIEW.md':fourth(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/fourth-cohort/protocol.json':third(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/third-cohort/protocol.json':confirmation(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/confirmation/protocol.json':domain(run.task)?'https://github.com/susuky/productive-ui/blob/main/arena/domain-protocol.json':historicalIds.has(run.id)?'v08/protocol.md':'protocol.md';
- const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+' after action</a>':''].join('')).join(''):'';
- const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('');
+ const blockedPreview=run.observations?.blockedPreviews?.[0];
+ const extra=domain(run.task)?['desktop','mobile','short'].map(k=>[k==='short'&&run.screenshots?.[k]?'<a href="'+esc(run.screenshots[k])+'">320 × 480</a>':'',run.activeScreenshots?.[k]?'<a href="'+esc(run.activeScreenshots[k])+'">'+({desktop:'Desktop',mobile:'Phone',short:'Short phone'})[k]+(k==='short'&&blockedPreview?' · step '+blockedPreview.step+' blocked':' after action')+'</a>':''].join('')).join(''):'';
+ const reviewLinks=(run.visualVotes||[]).filter(v=>v.evidence).map(v=>'<a href="'+esc(v.evidence)+'">Anonymous review</a>').join('')+(blockedPreview?'<a href="'+esc(blockedPreview.source)+'">Blocked step details</a>':'');
  const score=outcome?'<strong>'+outcome.passed+' / '+outcome.total+'</strong><p>task checks'+(outcome.unassessed?' · '+outcome.unassessed+' unassessed':'')+'</p><span class="badge '+(outcome.failed||run.followUp?.requiresRepair?'failed':outcome.unassessed?'neutral':'')+'">'+verdict+'</span>':'<strong class="attempt-state">'+state+'</strong><p>No task score</p>';
  const previewSource=run.source||(run.candidate?.startsWith('docs/arena/candidates/')?run.candidate.slice('docs/arena/'.length)+'/index.html':'');
- const originalSource=previewSource?'https://github.com/susuky/productive-ui/'+(domain(run.task)?'tree/main/docs/arena/'+previewSource.split('/').slice(0,2).join('/'):'blob/main/docs/arena/'+previewSource):'';
+ const originalSource=run.publication?.preservedOriginal&&seventhTransfer(run.task)?run.publication.preservedOriginal:previewSource?'https://github.com/susuky/productive-ui/'+(domain(run.task)?'tree/main/docs/arena/'+previewSource.split('/').slice(0,2).join('/'):'blob/main/docs/arena/'+previewSource):'';
  const runHeading=previewSource?'<a href="'+esc(previewSource)+'" aria-label="Open preview: '+esc(label(run))+'">'+esc(label(run))+'</a>':esc(label(run));
- $('#run-content').innerHTML='<section class="summary"><div class="main"><span class="badge neutral">'+esc(kind)+'</span><h2>'+runHeading+'</h2><div class="meta"><span>'+esc(run.id)+'</span><span>'+esc((run.generatedAt||run.recordedAt||run.completedAt||'').replace('T',' ').slice(0,19))+'</span><span>Repetition '+esc(run.repetition)+'</span></div></div><div class="score">'+score+'</div></section><dl class="facts"><div><dt>Model</dt><dd>'+esc(number(run.model))+'</dd></div><div><dt>Agent generation</dt><dd>'+esc(run.generation?.seconds==null?'Not timed':run.generation.seconds+' seconds')+'</dd></div><div><dt>Recorded cost</dt><dd>'+esc(run.generation?.costUSD==null?'Not supplied':'$'+run.generation.costUSD)+'</dd></div><div><dt>Visual preference</dt><dd>'+esc(outcome?((run.visualVotes||[]).length===0?'No votes in this record':run.visualVotes.length+(run.visualVotes[0]?.kind==='independent-ai-review'?' independent review':' votes')):'No rendered candidate')+'</dd></div></dl>'+replay+correction+followUp+reach+(shots?'<div class="shots">'+shots+'</div>':'')+(checks?'<details open><summary>Checks and failures</summary><table><thead><tr><th>Result</th><th>Task</th></tr></thead><tbody>'+checks+'</tbody></table></details>':'')+(run.dependency?'<details open><summary>Observed dependency outcome</summary><pre>'+esc(JSON.stringify(run.dependency,null,2))+'</pre></details>':'')+(run.interruptions?.length?'<details><summary>Generation interruptions and failures</summary><ul>'+run.interruptions.map(x=>'<li>'+esc(typeof x==='string'?x:JSON.stringify(x))+'</li>').join('')+'</ul></details>':'')+'<div class="links"><a href="'+esc(run.rawSource||run.publication?.originalReport||'runs/'+run.id+'.json')+'">Raw observations</a>'+(previewSource?'<a href="'+esc(previewSource)+'">Open isolated preview</a>':'')+(previewSource?'<a href="'+esc(originalSource)+'">Original source</a>':'')+'<a href="'+taskLink(run.task)+'">Task prompt</a><a href="'+method+'">Evaluation method</a>'+extra+reviewLinks+'</div>';
+ $('#run-content').innerHTML='<section class="summary"><div class="main"><span class="badge neutral">'+esc(kind)+'</span><h2>'+runHeading+'</h2><div class="meta"><strong>'+esc(taskName(run.task))+'</strong><span>'+esc(run.id)+'</span><span>'+esc((run.generatedAt||run.recordedAt||run.completedAt||'').replace('T',' ').slice(0,19))+'</span><span>Repetition '+esc(run.repetition)+'</span></div></div><div class="score">'+score+'</div></section><dl class="facts"><div><dt>'+(seventhTransfer(run.task)?'Requested model':'Model')+'</dt><dd>'+esc(number(run.model))+'</dd></div><div><dt>Agent generation</dt><dd>'+esc(run.generation?.seconds==null?'Not timed':run.generation.seconds+' seconds')+'</dd></div><div><dt>Recorded cost</dt><dd>'+esc(run.generation?.costUSD==null?'Not supplied':'$'+run.generation.costUSD)+'</dd></div><div><dt>Visual preference</dt><dd>'+esc(outcome?((run.visualVotes||[]).length===0?'No votes in this record':run.visualVotes.length+(run.visualVotes[0]?.kind==='independent-ai-review'?' independent review':' votes')):'No rendered candidate')+'</dd></div></dl>'+replay+correction+followUp+reach+(shots?'<div class="shots">'+shots+'</div>':'')+(checks?'<details open><summary>Checks and failures</summary><table><thead><tr><th>Result</th><th>Task</th></tr></thead><tbody>'+checks+'</tbody></table></details>':'')+(run.dependency?'<details open><summary>Observed dependency outcome</summary><pre>'+esc(JSON.stringify(run.dependency,null,2))+'</pre></details>':'')+(run.interruptions?.length?'<details><summary>Generation interruptions and failures</summary><ul>'+run.interruptions.map(x=>'<li>'+esc(typeof x==='string'?x:JSON.stringify(x))+'</li>').join('')+'</ul></details>':'')+'<div class="links"><a href="'+esc(run.rawSource||run.publication?.originalReport||'runs/'+run.id+'.json')+'">Raw observations</a>'+(previewSource?'<a href="'+esc(previewSource)+'">Open isolated preview</a>':'')+(previewSource?'<a href="'+esc(originalSource)+'">Original source</a>':'')+'<a href="'+taskLink(run.task)+'">Task prompt</a><a href="'+method+'">Evaluation method</a>'+extra+reviewLinks+'</div>';
  renderSetup(run);
 }
 function renderSetup(run){
@@ -110,7 +116,7 @@ function renderSetup(run){
  const fields=[['Cohort',run.cohort||(historicalIds.has(run.id)?'Frozen queue · 4 Dec 2026':'Legacy run')],['Task split',run.split||(run.task==='queue'?'Public practice fixture':'Not recorded')],['Skill revision',run.skillRevision??'None recorded'],['Fixture revision',run.fixtureRevision??'Not supplied'],['Evaluator',run.recheck?.evaluatorRevision??run.evaluatorRevision??'No evaluation'],['Tools',tools],['Model settings',run.modelSettings||(historicalIds.has(run.id)?'Host defaults; no override':'Not supplied')],['Service mode',run.serviceMode||(run.dependency?'Service required; unavailable':historicalIds.has(run.id)?'Local generation and browser checks':'Not supplied')],['Services',run.services?.length?run.services.map(s=>typeof s==='string'?s:JSON.stringify(s)).join('; '):run.dependency?'See observed dependency outcome':'None recorded'],['Implementation budget',budget],['Token budget',number(run.budget?.tokens)]];
  if(run.timing||run.builderObservedWorkingSeconds!=null||((confirmation(run.task)||third(run.task)||fourth(run.task))&&(run.elapsedSeconds!=null||(run.startedAt&&run.finishedAt)))){
   const t=run.timing||run;
-  let seconds=t.builderObservedWorkingSeconds??t.observedSeconds;
+  let seconds=t.builderObservedWorkingSeconds??t.observedSeconds??t.workingSeconds;
   if((confirmation(run.task)||third(run.task)||fourth(run.task))&&seconds==null){
    seconds=run.elapsedSeconds??(run.startedAt&&run.finishedAt?(Date.parse(run.finishedAt)-Date.parse(run.startedAt))/1000:null);
   }
@@ -129,7 +135,7 @@ function renderSetup(run){
 $('#run-select').innerHTML=reports.map((r,i)=>'<option value="'+i+'">'+esc(r.id+' · '+label(r))+'</option>').join('');
 $('#run-select').disabled=reports.length===0;
 $('#run-count').textContent=runs.filter(r=>r.summary).length+' rendered evaluations · '+reports.filter(r=>!r.summary).length+' unrendered attempts';
-const runArm=run=>run.arm==='fixture-baseline'?'no-skill':['productive-ui-visual-direction-feedback','productive-ui-task-recognition-feedback'].includes(run.arm)?'productive-ui':run.arm;
+const runArm=run=>run.arm==='fixture-baseline'?'no-skill':run.arm.startsWith('productive-ui-')?'productive-ui':run.arm;
 function matchingRun(task,arm){const exact=reports.findIndex(run=>run.task===task&&run.arm===arm);return exact<0?reports.findIndex(run=>run.task===task&&runArm(run)===arm):exact}
 function selectRun(index,show=true){
  const run=reports[index];if(!run){$('#run-select').selectedIndex=-1;render(null);return}
@@ -148,14 +154,25 @@ if(reports.length)selectRun(initial,false);else render(null);
 if(batch){
  $('#batch-results').innerHTML='<div class="batch-heading"><h2>Queue repair · 4 Dec 2026</h2><a href="v08/results.json">All original attempts</a></div><table class="batch-table"><thead><tr><th>Skill</th><th>Trial 1</th><th>Trial 2</th><th>Trial 3</th></tr></thead><tbody>'+batch.rows.map(row=>'<tr><th scope="row">'+esc(row.name)+'</th>'+row.trials.map(t=>'<td>'+(t.summary?'<a href="runs/'+esc(t.id)+'.json" data-run="'+esc(t.id)+'">'+t.summary.passed+'/'+t.summary.total+'</a>':'<a class="trial-status" href="v08/results.json" data-attempt="'+esc(t.id)+'">Unavailable</a>')+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="batch-note">Frozen skill inputs · 11 task checks per trial · queue-v1.4.5. <a href="v08/starting-point/">Starting app</a> · <a href="v08/protocol.md">Conditions and preserved earlier evaluations</a>. Current source versions are listed in Skills.</p>';
 }
+const resultToolbar=$('#run-select').closest('.results-toolbar'),resultContent=$('#run-content'),resultHome=document.createComment('result position');resultToolbar.before(resultHome);
 const views={skills:'#skills',results:'#results',blind:'#blind',conditions:'#conditions'};
 const buttons={skills:'#skills-tab',results:'#runs-tab',blind:'#blind-tab',conditions:'#conditions-tab'};
 function setView(view,update=true){
+ const fromWork=!$('#conditions').hidden||!$('#blind').hidden;
+ const previousURL=new URL(location.href);
+ if(update&&view==='results'&&fromWork&&!['run','task','arm'].some(key=>previousURL.searchParams.has(key)))prepareCommand();
  if(!views[view])view='skills';
  for(const [name,selector]of Object.entries(views)){$(selector).hidden=name!==view;$(buttons[name]).setAttribute('aria-pressed',String(name===view))}
  $('.skip').href=views[view];
  if(view==='blind'&&!pair)newPair();
  if(update){const url=new URL(location.href);url.searchParams.set('view',view);history.replaceState(null,'',url)}
+ $('.intro').hidden=view!=='skills';
+ const url=new URL(location.href),chosen=fromWork||['run','task','arm'].some(key=>url.searchParams.has(key));
+ if(view==='results'){
+  if(chosen)$('#results').prepend(resultToolbar,resultContent);else resultHome.after(resultToolbar,resultContent);
+  if(chosen)requestAnimationFrame(()=>{$('#run-select').focus({preventScroll:true});resultToolbar.scrollIntoView({block:'start'});});
+ }
+ if(view==='conditions')requestAnimationFrame(()=>{$('#prepare-task').focus({preventScroll:true});$('#conditions').scrollIntoView({block:'start'});});
 }
 for(const [view,selector]of Object.entries(buttons))$(selector).onclick=()=>setView(view);
 document.addEventListener('click',e=>{
@@ -180,13 +197,14 @@ function prepareCommand(update=true){
  const arm=$('#prepare-arm').value,task=$('#prepare-task').value,id=arm+'-'+task+'-1';
  $('#prepare-prompt').href=taskLink(task);
  $('#prepare-command').textContent='node scripts/arena-run.mjs prepare --task '+task+' --arm '+arm+' --id '+id+' --cohort '+task+'-local';
- $('#evaluate-command').textContent=sixthTransfer(task)?'cat arena/transfer-sixth/judging/'+task.slice(6)+'/REVIEW.md':fifthTransfer(task)?'cat arena/transfer-fifth/judging/'+task+'/REVIEW.md':matureExtension(task)?'cat arena/mature-extension/judging/'+task+'/REVIEW.md':fourthTransfer(task)?'cat arena/transfer-fourth/judging/'+task+'/REVIEW.md':thirdTransfer(task)?'cat arena/transfer-third/judging/'+task+'/REVIEW.md':secondTransfer(task)?'cat arena/transfer-second/judging/'+task+'/REVIEW.md':transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
+ $('#evaluate-command').textContent=seventhTransfer(task)?'cat arena/transfer-seventh/judging/'+task.slice(8)+'/REVIEW.md':sixthTransfer(task)?'cat arena/transfer-sixth/judging/'+task.slice(6)+'/REVIEW.md':fifthTransfer(task)?'cat arena/transfer-fifth/judging/'+task+'/REVIEW.md':matureExtension(task)?'cat arena/mature-extension/judging/'+task+'/REVIEW.md':fourthTransfer(task)?'cat arena/transfer-fourth/judging/'+task+'/REVIEW.md':thirdTransfer(task)?'cat arena/transfer-third/judging/'+task+'/REVIEW.md':secondTransfer(task)?'cat arena/transfer-second/judging/'+task+'/REVIEW.md':transfer(task)?'cat arena/transfer-cohort/REVIEW.md':'node scripts/arena-run.mjs evaluate --metadata .artifacts/arena/'+id+'/run.json';
  $('#copy-status').textContent='';
  if(update){
-  const index=matchingRun(task,arm);selectRun(index,false);
+  const index=matchingRun(task,arm);
   const url=new URL(location.href);url.searchParams.set('arm',arm);url.searchParams.set('task',task);
   if(index<0)url.searchParams.delete('run');else url.searchParams.set('run',reports[index].id);
   history.replaceState(null,'',url);
+  selectRun(index,false);
  }
 }
 const linkedArm=linkedRun?runArm(linkedRun):params.get('arm');
@@ -235,8 +253,9 @@ function renderPair(){
  const active=pair.every(r=>r.task==='queue'||r.activeScreenshots?.[viewport]);
  $('#blind-state').querySelector('[value="active"]').disabled=!active;
  if(!active)$('#blind-state').value='entry';
+ const blocked=r=>viewport==='short'&&$('#blind-state').value==='active'&&r.observations?.blockedPreviews?.[0];
  const shot=r=>$('#blind-state').value==='entry'?(window.ARENA_ENTRIES||[]).find(x=>x.id===r.id)?.views.find(x=>x.name===viewport)?.image||r.screenshots[viewport]:r.activeScreenshots?.[viewport]||r.screenshots[viewport];
- $('#pair').innerHTML='<div class="pair '+(viewport==='short'?'mobile':viewport)+'">'+pair.map((r,i)=>'<figure><figcaption>'+['A','B'][i]+'</figcaption><img src="'+esc(shot(r))+'" alt="Candidate '+['A','B'][i]+' '+viewport+' interface"></figure>').join('')+'</div>';
+ $('#pair').innerHTML='<div class="pair '+(viewport==='short'?'mobile':viewport)+'">'+pair.map((r,i)=>'<figure><figcaption>'+['A','B'][i]+(blocked(r)?' · step '+blocked(r).step+' blocked':'')+'</figcaption><img src="'+esc(shot(r))+'" alt="Candidate '+['A','B'][i]+' '+viewport+' interface"></figure>').join('')+'</div>';
  if(revealed)return;
  const images=[...document.querySelectorAll('#pair img')];
  $('#blind-status').textContent='Loading both previews…';
@@ -275,5 +294,3 @@ $('#reveal').onclick=()=>{
  $('#shuffle').focus();
 };
 setView(params.get('view')||(params.has('run')?'results':'skills'),false);
-
-if(linkedRun&&!$('#results').hidden)requestAnimationFrame(()=>{$('#run-select').focus({preventScroll:true});$('#run-select').scrollIntoView({block:'start'});});
