@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<title>Reed · Warp planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="desk.css">
+<script defer src="desk.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="bar frame">
+    <div class="brand" aria-label="Reed warp planner">
+      <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3.4">
+        <path d="M8 2v10m0 3v9m0 3v7M18 2v4m0 3v10m0 3v12M28 2v10m0 3v9m0 3v7"/>
+        <path d="M2 9Q6 9 8 7T18 7T28 7T34 6M2 18Q6 18 8 16T18 16T28 16T34 15M2 27Q6 27 8 25T18 25T28 25T34 24" stroke="#b44c30"/>
+      </svg><span>Reed</span>
+    </div>
+    <button id="plans" aria-haspopup="dialog" title="Open plans"><span id="currentName">Plans</span><i data-icon="down"></i></button>
+    <button id="rename" class="icon" title="Rename plan" aria-label="Rename plan"><i data-icon="pen"></i></button>
+    <span id="saved" role="status"></span>
+    <div class="spacer"></div>
+    <button id="undo" class="icon" title="Undo (Ctrl Z)" aria-label="Undo"><i data-icon="undo"></i></button>
+    <button id="redo" class="icon" title="Redo (Ctrl Shift Z)" aria-label="Redo"><i data-icon="redo"></i></button>
+    <div class="separator"></div>
+    <button data-upload class="wide"><i data-icon="upload"></i>Import</button>
+    <button data-download class="wide"><i data-icon="download"></i>Export JSON</button>
+    <button id="sheet" class="primary" title="Winding sheet" aria-label="Winding sheet"><i data-icon="printer"></i><span>Winding sheet</span></button>
+    <button id="actions" class="icon narrow" aria-haspopup="dialog" aria-label="Plan actions" title="Plan actions"><i data-icon="more"></i></button>
+  </div>
+</header>
+<main class="frame">
+  <section class="preview" aria-label="Warp preview">
+    <div class="summary">
+      <h1>Warp preview</h1>
+      <div class="metric"><span>Width</span><strong id="width"></strong></div>
+      <div class="metric"><span>Ends</span><strong id="ends"></strong></div>
+      <div class="metric"><span>Per end</span><strong id="length"></strong></div>
+      <div class="metric"><span>Total yarn</span><strong id="total"></strong></div>
+    </div>
+    <div class="previewArea">
+      <div class="fabric">
+        <canvas id="cloth" aria-label="Warp stripes from left to right"></canvas>
+        <canvas id="guides" aria-hidden="true"></canvas>
+      </div>
+      <div id="scale" aria-hidden="true"></div>
+    </div>
+  </section>
+  <nav class="tabs" aria-label="Warp tools">
+    <button data-tab="stripes" aria-pressed="true">Stripes</button>
+    <button data-tab="setup" aria-pressed="false">Setup</button>
+    <button data-tab="stock" aria-pressed="false">Stock <span id="warnings"></span></button>
+  </nav>
+  <div class="panels">
+    <section class="panel active" id="stripes" aria-label="Stripe sequence">
+      <div class="panelHead">
+        <h2>Stripes</h2>
+        <label for="repeat">Repeat</label>
+        <div id="repeatControl"></div>
+        <button id="add" class="accent"><i data-icon="plus"></i>Add stripe</button>
+      </div>
+      <div class="stripeRow columns"><span class="index">#</span><span>Yarn <span class="long">· Lot</span></span><span class="count">Ends</span><span class="move">Move</span></div>
+      <div id="stripeList"></div>
+      <div id="repeatSummary"></div>
+    </section>
+    <section class="panel" id="setup" aria-label="Warp setup">
+      <div class="panelHead"><h2>Warp setup</h2></div>
+      <div id="fields"></div>
+      <div id="allowance"></div>
+    </section>
+    <section class="panel" id="stock" aria-label="Yarn stock">
+      <div class="panelHead"><h2>Yarn stock</h2><span id="shortage"></span></div>
+      <table>
+        <thead><tr><th scope="col">Yarn · Lot</th><th scope="col">Need (m)</th><th scope="col">Stock (m)</th><th scope="col">Left (m)</th></tr></thead>
+        <tbody id="stockList"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<input hidden type="file" id="file" accept=".json,application/json">
+<dialog id="modal" aria-labelledby="heading">
+  <div class="dialogHead">
+    <h2 id="heading"></h2>
+    <button id="close" aria-label="Close" title="Close" class="icon"><i data-icon="close"></i></button>
+  </div>
+  <div id="dialogBody"></div>
+</dialog>
+<dialog id="paper" aria-label="Winding sheet">
+  <div class="dialogHead"><button id="back"><i data-icon="back"></i>Back to plan</button><button id="print" class="primary"><i data-icon="printer"></i>Print</button></div>
+  <article id="printContent"></article>
+</dialog>
+<div role="status" id="message" hidden></div>
+</body>
+</html>

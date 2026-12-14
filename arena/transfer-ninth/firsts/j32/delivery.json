@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-14T19:00:54.553Z",
+  "endedAt": "2026-12-14T19:14:17.475Z",
+  "observedWorkingSeconds": 802.922,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before edits, exercised the existing catalog editor on all three viewports, including draft filter and save, placeholder rejection, undo/redo, reload and search, fr.json import, language pack download and use in the original visitor guide. All passed (output/baseline.log).",
+    "Node 24.15.0 and Playwright 1.65.2, supplied Chromium headless with --disable-gpu, en-US, deviceScaleFactor 1, mobile and touch for phones, service workers blocked. Actual CSS widths and heights 1440x900, 390x640 and 320x480. Browser contexts, browser and origin are closed per run (output/browser.cjs).",
+    "output/workflow.cjs exercised the keyboard path (R, Ctrl+Enter, Ctrl+S, Ctrl+arrows, undo/redo and Esc) and both mobile tap paths. All three passed queue ordering, skipping and return, preserving changes on canceled navigation, rejecting blank approvals and mismatched or extra placeholder occurrences, inserting a placeholder, accepting reordered placeholders, saving drafts, undo/redo in review, persistence after reload, completing filtered results and undoing the final approval, retaining search and filter, and individual edit cancellation and clearing. See output/first-check.log.",
+    "On all three viewports, imported the original French catalog, saved an invalid draft without approving it, reached the end with skipped items, resumed review, downloaded the working JSON and visitor pack, compared parsed fields including English fallback, loaded the pack in the unchanged visitor guide, exercised name, index, total, floor, story, forward and back controls, returned to the editor and reopened the portable copy. All passed.",
+    "Ran the assigned shoot.mjs lintPage in the required Playwright environment. The initial successful run reported decorative status dots and excessive text weight (output/visual-check.log). Removed the dots and adjusted row weights. Inspected the original narrow dialog and the revised desktop list screenshots.",
+    "After the CSS changes, all nine list, review and validation-error visual checks passed at the three sizes, with no horizontal overflow (output/visual-final.log). Inspected the 320x480 error screenshot with the source, text, insertion control, missing and extra slot names and all review actions visible. The full workflow passed again on all three sizes, exit 0 (output/final-check.log). Headless touch emulation did not display an OS software keyboard."
+  ],
+  "interruptions": [
+    "Intermittent WebCodex connection timeouts and internal errors, including two initial reads of TASK.md, three retries while reading the source, source writing, screenshot and check retrieval. Retried with the same request IDs. No observed queue interval deducted.",
+    "One oversized combined write returned INVALID_ARGUMENT. Split into smaller commands.",
+    "The initial visual harness duplicated a closing brace when extracting the assigned shoot.mjs lintPage for Playwright. SyntaxError at all three sizes retained in output/visual-start.log with failure screenshots."
+  ],
+  "interventions": [],
+  "notes": "The original visitor guide, catalogs and license are unchanged. Review works in file order on unfinished results of the current search and filter. Kept the existing entry dialog and blue palette, with a fixed touch action area. No animated transitions. Self-review only as required."
+}
