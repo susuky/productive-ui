@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Gallery Desk</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script defer src="editor.js"></script>
+</head>
+<body>
+<header id="mast">
+ <div class="bar">
+  <h1><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 1 31 8v2H1V8zM3 12h5v13H3zm10 0h6v13h-6zm11 0h5v13h-5zM1 27h30v3H1z"/></svg>Gallery Desk</h1>
+  <button id="files" class="phone">Catalog <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <nav id="actions" aria-label="Catalog">
+   <button id="open"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2.5 3H19a2 2 0 0 1 2 2v2H7l-3 9H3V6ZM4 20h15l3-9H7"/></svg> Open catalog</button><input id="file" type="file" accept=".json" hidden>
+   <button id="copy" title="Download the complete working catalog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save copy</button>
+   <button id="publish" title="Download the visitor language pack with English for unfinished entries"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7 12 3l8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4m-8 4v10M8 5l8 4v4"/></svg> Language pack</button>
+  </nav>
+  <button id="help" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM5 9h.1M9 9h.1M13 9h.1M17 9h.1M5 12h.1M9 12h.1M13 12h.1M17 12h.1M8 15h8"/></svg></button>
+ </div>
+</header>
+<main>
+ <div class="summary">
+  <button class="phone" id="back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg> List</button>
+  <div id="projectInfo"><h2 id="project"></h2><span id="locale"></span></div>
+  <div id="progress"><span id="approved"></span><progress aria-label="Approved translations"></progress></div>
+  <div class="saving"><span id="saved" role="status"></span><span id="pending" role="status">Unsaved changes</span></div>
+  <div class="history">
+   <button id="undo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10h10a6 6 0 0 1 0 12h-4M9 5l-5 5 5 5"/></svg><span>Undo</span></button>
+   <button id="redo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10H10a6 6 0 0 0 0 12h4M15 5l5 5-5 5"/></svg><span>Redo</span></button>
+  </div>
+ </div>
+ <div id="notice" role="alert" hidden></div>
+ <div id="desk">
+  <section id="queue" aria-label="Translation list">
+   <div class="tools">
+    <label class="find"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" id="search" aria-label="Search" placeholder="Search" autocomplete="off"></label>
+    <label class="filter"><select id="filter" aria-label="Status">
+     <option value="unfinished">Unfinished</option><option value="all">All</option><option value="draft">Draft</option><option value="empty">Empty</option><option value="approved">Approved</option>
+    </select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
+   </div>
+   <ol id="rows" aria-label="Matching entries"></ol>
+   <div id="nothing" hidden>
+    <strong id="none"></strong>
+    <button id="reset">Show all entries</button>
+   </div>
+  </section>
+  <section id="editor" aria-labelledby="key">
+   <div class="entryBar">
+    <span id="state" class="status"></span><h2 id="key"></h2>
+    <div class="step">
+     <button id="prev" title="Previous entry (Alt + ↑)" aria-label="Previous entry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg></button>
+     <span id="count"></span>
+     <button id="next" title="Next entry (Alt + ↓)" aria-label="Next entry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 5l7 7-7 7"/></svg></button>
+    </div>
+   </div>
+   <div id="body">
+    <div class="sourceGroup">
+     <p class="sourceLabel">English</p>
+     <blockquote id="source"></blockquote>
+     <p id="note"></p>
+    </div>
+    <div class="translation">
+     <div class="fieldBar"><label for="target"><span class="translationLabel">Translation </span><span id="language"></span></label>
+      <button id="cancel">Cancel</button>
+      <button id="clear" title="Clear translation and mark as empty">Clear</button>
+     </div>
+     <textarea id="target" rows="4" dir="auto" placeholder="Enter translation" aria-describedby="problem"></textarea>
+     <p id="match"></p><p id="problem" role="alert"></p>
+    </div>
+   </div>
+   <footer>
+    <button id="draft" title="Save draft and advance (Ctrl + S)">Save draft <kbd>Ctrl S</kbd></button>
+    <button class="primary" id="approve" title="Approve and advance (Ctrl + Enter)">Approve <kbd>Ctrl ↵</kbd><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+   </footer>
+  </section>
+  <section id="emptyView" hidden><strong></strong><span></span></section>
+ </div>
+</main>
+<dialog id="shortcuts" aria-labelledby="shortcutTitle">
+ <div class="dialogHeader"><h2 id="shortcutTitle">Keyboard shortcuts</h2><button aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <dl>
+  <dt>Approve &amp; advance</dt><dd>Ctrl Enter</dd>
+  <dt>Save draft &amp; advance</dt><dd>Ctrl S</dd>
+  <dt>Previous / next entry</dt><dd>Alt ↑ / ↓</dd>
+  <dt>Focus search</dt><dd>Ctrl F</dd>
+  <dt>Return to list</dt><dd>Esc</dd>
+  <dt>Undo / redo a save</dt><dd>Ctrl Z / Ctrl Shift Z</dd>
+ </dl>
+ <p>Use ⌘ on Mac. While typing, Undo and Redo edit text. Use the toolbar for saved changes.</p>
+</dialog>
+<dialog id="confirm" aria-labelledby="question">
+ <h2 id="question"></h2><p id="explain"></p>
+ <form method="dialog"><button value="cancel">Cancel</button><button id="accept" class="primary" value="ok"></button></form>
+</dialog>
+</body>
+</html>

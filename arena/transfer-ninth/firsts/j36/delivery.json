@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-14T18:43:03.101Z",
+  "endedAt": "2026-12-14T18:57:44.603Z",
+  "observedWorkingSeconds": 881.502,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Original site on localhost nested path. Actual CSS viewports 320x480, 390x640, 1440x900. Native clipboard paste, export preview, basic with # wrapper, copy, undo and redo exercised at 320 and 1440 before editing.",
+    "Full app rebuilt from output/asciiflow-upstream with node output/asciiflow-build.mjs. Node 24.15, installed Playwright and supplied Chromium headless with GPU disabled. Touch on phones, en-US, device scale 1, service workers and external HTTP requests blocked. Each harness run closes its contexts, browser and temporary server.",
+    "All three viewports. Empty SVG state, supplied api.txt, fit / 1:1, keyboard and touch settings, real native downloads of extended and basic with semicolon, opened independently as image/svg+xml, compared all rows including spaces, checked selectable API text, loaded embedded font, zero external fetches, no XML errors or out-of-bounds text. Clipboard, close, retained editor position, undo, redo, reload and saved settings passed.",
+    "Rendered audit plus axe on text, SVG, menu and dark SVG at all three sizes returned no findings for the export panel. At 200% in both root modes, original phone overflow was 34px / 7px. Reflowed controls and rechecked, resulting panel scroll widths matched client widths (294 / 364 / 1354).",
+    "Final journey with a second, named drawing, XML delimiters, accented text, blank row, code fences, independent reopening, and original drawing reselected. Passing widths: [320, 390, 1440]. See output/pass3.log."
+  ],
+  "interventions": [],
+  "notes": [
+    "Preview and export share the actual SVG element, generated from the same committed text and export settings as clipboard. Export uses a white page, Source Code Pro and its license, selectable SVG text rows and a filename based on the drawing.",
+    "Initial absolute cwd rejected, subsequent work used the assigned relative cwd. Repeated ll1 connection timeouts and one internal error were retried with the same request IDs. Queue durations were not separately measured, so no time was deducted. Python fontTools was absent; font dimensions observed in browser instead.",
+    "Retained original failures including duplicate text button name in pass1 and encoded ampersand in the filename in pass2. Added an accessible format name and used the file list display name for download. First text enlargement results retained in initial-review.log and initial-200-320.png."
+  ]
+}
