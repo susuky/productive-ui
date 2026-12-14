@@ -1,0 +1,1 @@
+require("./server.cjs")(async open=>{for (const dims of [[1440,900],[320,480]]){const p=await open(...dims);console.log((await p.locator('body').innerText()).slice(0,500));await p.screenshot({path:'output/before-'+dims[0]+'.jpg',quality:79});await p.context().close()}})

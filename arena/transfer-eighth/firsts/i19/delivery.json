@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-14T10:36:35Z",
+  "endedAt": "2026-12-14T10:51:11Z",
+  "observedWorkingSeconds": 876,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "check": "Chromium at local nested HTTP path, en-US, scale 1, external requests blocked",
+      "outcome": "Pass. Actual CSS sizes 1440x900 desktop, 390x640 and 320x480 isMobile/hasTouch. No external requests, console errors or page errors on passing runs. Browsers and temporary HTTP servers closed.",
+      "evidence": "output/final.log"
+    },
+    {
+      "check": "Desktop keyboard and phone touch calls, selection, search, text editing, moving and undo",
+      "outcome": "Pass at all three sizes. Keyboard G, held key suppression, typing without calling, jumping from cue 2 to cue 16, moving SND 12 past LX 12.5 under a filter, multiline corrections, persistence after closing the page, recall of already called cues, and end of sheet.",
+      "evidence": "output/check.cjs"
+    },
+    {
+      "check": "Handoff and exports under an active filter",
+      "outcome": "Pass. Compared the JSON against all 24 expected cues, title, revision, next cue, calls and latest action. A fresh browser context rejected an invalid file, opened the download, undid a call, continued and reversed edits in order. Parsed each CSV and compared all seven fields for every ordered row including quotes, commas, multiline and Unicode text.",
+      "evidence": "output/final.log"
+    },
+    {
+      "check": "Sequential run of the entire show",
+      "outcome": "Pass. 24 cues x 3 sizes, 72 calls. Checked original IDs, trigger, action, first following label, first preview visibility, heading clearance and actual viewport dimensions throughout.",
+      "evidence": "output/traverse.log"
+    },
+    {
+      "check": "Move the current cue and change a long note together",
+      "outcome": "Pass. Current ID held through the move, GO followed the new order and two undos restored the old position, note and order. Phone touch scrolling did not call or select another cue.",
+      "evidence": "output/extra.log"
+    },
+    {
+      "check": "Visual inspection",
+      "outcome": "Reviewed real desktop and phone screenshots directly. Reduced vertical spacing, kept position and save controls visible at 320x480, moved call feedback clear of phone navigation and corrected department-number search. No independent reviewers in this individual run.",
+      "evidence": "output/final/"
+    }
+  ],
+  "interventions": [],
+  "failures": [
+    "Initial absolute working-directory request rejected before workspace access. A project-relative command reached this run. An oversized stylesheet write was rejected with INVALID_ARGUMENT and made no change. Split into smaller writes.",
+    "The assigned screenshot utility exited during browser startup (output/baseline.log). Used installed Playwright Chromium for local screenshots, inspection and all interactions.",
+    "Initial desktop and phone detail areas needed minor scrolling and the first small editor hid position controls below the fold (output/views-first.log and output/first/). Corrected spacing and compact field sizes.",
+    "Searching SND 12 originally included SND 10 via ID C-012 (output/run1/390-filter.png). Number queries now use cue labels and the final interaction test checks the two expected matches.",
+    "An immediate tap on Desk after a touch swipe left the 390px sheet open (output/swipe-first.log and output/swipe-first-failure.png). Waiting 850 ms for momentum to settle before tapping passed on both phones. No product change for this timing case."
+  ],
+  "interruptions": [],
+  "unfinished": []
+}

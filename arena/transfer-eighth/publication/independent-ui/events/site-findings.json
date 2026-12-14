@@ -1,0 +1,73 @@
+[
+  {
+    "id": "U1",
+    "scope": "Run",
+    "impact": "只改任務便改變比較版本，使用者難以按相同條件比較。",
+    "action": [
+      "?view=results&run=eighth-i02",
+      "Run",
+      "Task → Sqlime workspaces",
+      "Results"
+    ],
+    "observed": "保留 Productive UI 字樣，release i02 換成 candidate i03，反方向也重現。",
+    "first": "events/central-1440-c.jsonl #57, #65, #90, #98",
+    "evidence": [
+      "screens/discover-320-e-loan-release.png",
+      "screens/discover-320-e-sql-same-skill.png",
+      "screens/discover-320-e-sql-candidate.png"
+    ]
+  },
+  {
+    "id": "U2",
+    "scope": "Browser Back",
+    "impact": "畫面與鍵盤焦點分離，下一次 Tab 跳回結果標題。",
+    "action": [
+      "?view=results&run=eighth-i25",
+      "Open isolated preview",
+      "Back",
+      "Tab"
+    ],
+    "observed": "9/9 次從底部產品入口返回，9/9 次從底部 Task prompt 返回，#run-select 都在視窗上方。",
+    "first": "events/deep-1440-a.jsonl #13",
+    "evidence": [
+      "screens/deep-1440-b-back-cue-desk.png",
+      "screens/deep-390-b-back-cue-desk.png",
+      "screens/deep-320-b-back-cue-desk.png",
+      "screens/focus-1440-c-next-tab.png"
+    ]
+  },
+  {
+    "id": "U3",
+    "scope": "Blind review",
+    "impact": "分享與重新載入會改變觀察的狀態及尺寸。",
+    "action": [
+      "Blind review",
+      "In progress",
+      "Short phone",
+      "Run → Blind review",
+      "Reload or copy URL"
+    ],
+    "observed": "9/9 組在 Run 往返保留，重新載入及全新環境皆回 First look、Desktop。任務保留，配對另抽。",
+    "first": "events/blind-1440-c.jsonl #18, #27, #32",
+    "evidence": [
+      "screens/blind-320-c-blind-chosen-cue-desk.png",
+      "screens/blind-320-c-blind-reload-cue-desk.png"
+    ]
+  },
+  {
+    "id": "U4",
+    "scope": "Find a skill",
+    "impact": "用研究頁任務名稱搜尋無法找到對照研究。",
+    "action": [
+      "Skills",
+      "Find a skill",
+      "Cue Desk / Tool Loans / SQL Workspaces"
+    ],
+    "observed": "3 種尺寸各 3 個名稱都是 0 skills。Rehearsal cues、Tool lending、Sqlime 各有 2 個結果。",
+    "first": "events/discover-320-d.jsonl",
+    "evidence": [
+      "screens/discover-320-d-search-cue-desk.png",
+      "events/discover-320-e.jsonl"
+    ]
+  }
+]

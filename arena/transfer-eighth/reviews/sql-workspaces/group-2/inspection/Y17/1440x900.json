@@ -1,0 +1,2332 @@
+{
+  "SW01": {
+    "cost": {
+      "tap": 0,
+      "click": 32,
+      "keystrokes": 12,
+      "textEntry": 12
+    },
+    "outputs": {},
+    "focus": [],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "sql-people": true,
+      "sql-bookings": true,
+      "sql-workshops": true,
+      "sql-confirmed_roster": true,
+      "sql-counts": true,
+      "sql-schema": true,
+      "sql-error": true,
+      "sql-settings": true,
+      "sqlite-people": true,
+      "sqlite-bookings": true,
+      "sqlite-workshops": true,
+      "sqlite-confirmed_roster": true,
+      "sqlite-counts": true,
+      "sqlite-schema": true,
+      "sqlite-error": true,
+      "sqlite-settings": true
+    },
+    "evidence": [
+      "native2/Y17/1440x900/actions.json",
+      "native2/Y17/1440x900/counts-sql.png",
+      "native2/Y17/1440x900/sql-schema.png",
+      "native2/Y17/1440x900/counts-sqlite.png",
+      "native2/Y17/1440x900/sqlite-schema.png"
+    ]
+  },
+  "SW02": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 22,
+      "textEntry": 3
+    },
+    "outputs": {},
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          260.15625,
+          66,
+          96.953125,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          384.421875,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          467.59375,
+          362.8125,
+          65.96875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          549.5625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          174.4375,
+          1012.890625,
+          152.765625
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "A-note": "Morning roster, \"blue\"\n待確認",
+    "comparisons": {
+      "editor": true,
+      "unexecuted": true,
+      "result": true,
+      "A-note": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/A-before-run.png",
+      "core/Y17/1440x900/A-original.png"
+    ]
+  },
+  "SW03": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 48,
+      "textEntry": 4
+    },
+    "outputs": {
+      "drafts": {
+        "file": "core/Y17/1440x900/drafts-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid seats",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 11
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "waitlisted",
+          0,
+          null,
+          1
+        ],
+        "totalPaid": 10000,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            105,
+            4,
+            11,
+            "waitlisted"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          251.765625,
+          66,
+          105.34375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          358.328125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          493.6875,
+          362.8125,
+          65.96875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          575.65625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          152.765625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          174.4375,
+          1012.890625,
+          152.765625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          238.125,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          453.1875,
+          362.8125,
+          44
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "drafts-drafts": true,
+      "drafts-active": true,
+      "drafts-db": true,
+      "A": true,
+      "B": true,
+      "unexecuted": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/A-current.png",
+      "core/Y17/1440x900/drafts-workshop.sqlite.json"
+    ]
+  },
+  "SW04": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 67,
+      "textEntry": 1
+    },
+    "outputs": {
+      "renamed": {
+        "file": "core/Y17/1440x900/renamed-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          }
+        ],
+        "current": "Unpaid — review",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 11
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "waitlisted",
+          0,
+          null,
+          1
+        ],
+        "totalPaid": 10000,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            105,
+            4,
+            11,
+            "waitlisted"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      },
+      "restored": {
+        "file": "core/Y17/1440x900/restored-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 11
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "waitlisted",
+          0,
+          null,
+          1
+        ],
+        "totalPaid": 10000,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            105,
+            4,
+            11,
+            "waitlisted"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          238.125,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1055.078125,
+          70.59375,
+          97.3125,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          437.203125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          496.78125,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          453.1875,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1285.703125,
+          70.59375,
+          96.5,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1337.609375,
+          385.828125,
+          54.390625,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          453.1875,
+          362.8125,
+          44
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "renamed-drafts": true,
+      "renamed-active": true,
+      "renamed-db": true,
+      "restored-drafts": true,
+      "restored-active": true,
+      "restored-db": true,
+      "A": true,
+      "B": true,
+      "renameOnly": true,
+      "removed": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/B-removed.png",
+      "core/Y17/1440x900/B-undo.png",
+      "core/Y17/1440x900/renamed-workshop.sqlite.json",
+      "core/Y17/1440x900/restored-workshop.sqlite.json"
+    ]
+  },
+  "SW05": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 100,
+      "textEntry": 2
+    },
+    "outputs": {},
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          251.765625,
+          66,
+          105.34375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          358.328125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          575.65625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          152.765625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          601.53125,
+          305.40625,
+          96.09375,
+          36.625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          537.609375,
+          591.671875,
+          267.34375,
+          69.3125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "selection": "SELECT COUNT(*) AS workshop_count FROM workshops;",
+    "comparisons": {
+      "selection": true,
+      "result": true,
+      "schema": true,
+      "A": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/selected-count.png",
+      "core/Y17/1440x900/selection-schema.png"
+    ]
+  },
+  "SW06": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 96,
+      "textEntry": 5
+    },
+    "outputs": {
+      "before": {
+        "file": "core/Y17/1440x900/before-close-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          313.8125,
+          309.109375,
+          71.0625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          251.765625,
+          66,
+          105.34375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          358.328125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          575.65625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          152.765625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1285.703125,
+          70.59375,
+          96.5,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          313.8125,
+          309.109375,
+          71.0625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          251.765625,
+          66,
+          105.34375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          358.328125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          575.65625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1285.703125,
+          70.59375,
+          96.5,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          453.1875,
+          362.8125,
+          44
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "before-drafts": true,
+      "before-active": true,
+      "before-db": true,
+      "C": true,
+      "before": true,
+      "after": true,
+      "result": true,
+      "A": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/before-update.png",
+      "core/Y17/1440x900/C-result.png",
+      "core/Y17/1440x900/after-update.png",
+      "core/Y17/1440x900/before-close-workshop.sqlite.json"
+    ]
+  },
+  "SW07": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 32,
+      "textEntry": 2
+    },
+    "outputs": {},
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          251.765625,
+          66,
+          105.34375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          358.328125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          575.65625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          152.765625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1285.703125,
+          70.59375,
+          96.5,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "reopen": true,
+      "url": true,
+      "continued": true,
+      "A": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/reopened-A.png",
+      "core/Y17/1440x900/reopen-verify.png"
+    ]
+  },
+  "SW08": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 21,
+      "textEntry": 1
+    },
+    "outputs": {
+      "H": {
+        "file": "core/Y17/1440x900/H-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          113.59375,
+          309.109375,
+          38.84375
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          453.1875,
+          362.8125,
+          44
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "H-drafts": true,
+      "H-active": true,
+      "H-db": true,
+      "filter": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/filtered.png",
+      "core/Y17/1440x900/H-workshop.sqlite.json"
+    ]
+  },
+  "SW09": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 7,
+      "textEntry": 0
+    },
+    "outputs": {
+      "A2": {
+        "file": "core/Y17/1440x900/A2-Attendance — 木刻.sql",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "sqlExact": true,
+        "rows": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "match": true
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1152.390625,
+          70.59375,
+          133.3125,
+          36
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "A2": true,
+      "A": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/A2-Attendance — 木刻.sql"
+    ]
+  },
+  "SW10": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 65,
+      "textEntry": 2
+    },
+    "outputs": {
+      "received": {
+        "file": "core/Y17/1440x900/received-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          497.1875,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          238.125,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          251.765625,
+          66,
+          105.34375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          358.328125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          575.65625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1285.703125,
+          70.59375,
+          96.5,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          453.1875,
+          362.8125,
+          44
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "received-drafts": true,
+      "received-active": true,
+      "received-db": true,
+      "A": true,
+      "B": true,
+      "unpaid": true,
+      "database": true,
+      "returned": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/received-B.png",
+      "core/Y17/1440x900/received-verify.png",
+      "core/Y17/1440x900/received-workshop.sqlite.json"
+    ]
+  },
+  "SW11": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 71,
+      "textEntry": 3
+    },
+    "outputs": {
+      "keyboard": {
+        "file": "core/Y17/1440x900/keyboard-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          },
+          {
+            "name": "Notes — 105 回訪",
+            "sql": "SELECT note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          251.765625,
+          66,
+          105.34375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          358.328125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          575.65625,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          152.765625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          387.875,
+          309.109375,
+          71.0625
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          378.109375,
+          152.40625,
+          1012.890625,
+          144
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1055.078125,
+          70.59375,
+          97.3125,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          437.203125,
+          362.8125,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          496.78125,
+          362.8125,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          48,
+          162.4375,
+          309.109375,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          1270.5625,
+          12.796875,
+          121.4375,
+          36
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          538.59375,
+          453.1875,
+          362.8125,
+          44
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "keyboard-drafts": true,
+      "keyboard-active": true,
+      "keyboard-db": true,
+      "keyboard": true,
+      "D": true,
+      "result": true,
+      "A": true,
+      "focus": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/D-focused.png",
+      "core/Y17/1440x900/D-result.png",
+      "core/Y17/1440x900/keyboard-workshop.sqlite.json"
+    ]
+  },
+  "SW12": {
+    "cost": {
+      "tap": 0,
+      "click": 14,
+      "keystrokes": 1,
+      "textEntry": 1
+    },
+    "outputs": {
+      "descending": {
+        "file": "core/Y17/1440x900/descending-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Unpaid — review",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      },
+      "re": {
+        "file": "core/Y17/1440x900/re-export-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Unpaid — review",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        1440,
+        900,
+        1
+      ]
+    ],
+    "comparisons": {
+      "descending-drafts": true,
+      "descending-active": true,
+      "descending-db": true,
+      "re-drafts": true,
+      "re-active": true,
+      "re-db": true,
+      "controls": true,
+      "A": true,
+      "B": true,
+      "recvA": true,
+      "recvB": true,
+      "unexecuted": true
+    },
+    "evidence": [
+      "core/Y17/1440x900/actions.json",
+      "core/Y17/1440x900/touch-desc.png",
+      "core/Y17/1440x900/received-desc.png",
+      "core/Y17/1440x900/descending-workshop.sqlite.json",
+      "core/Y17/1440x900/re-export-workshop.sqlite.json"
+    ]
+  }
+}

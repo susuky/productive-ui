@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <title>The Paper Window · Cue desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <link rel="icon" href="data:,">
+  <script type="module" src="desk.js"></script>
+</head>
+<body>
+  <header>
+    <div class="production">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M2 4h36v6H2zm0 8h16L9 26H2zm36 0H22l9 14h7zM2 28h7l2 9H2zm36 0h-7l-2 9h9z"/><path fill="currentColor" d="m16 22 10 6-10 6z"/></svg>
+      <h1 id="title"></h1>
+      <span id="revision"></span>
+    </div>
+    <div class="files wide" id="tools">
+      <span id="saved" aria-live="polite"></span>
+      <button data-command="open" data-icon="folder">Open JSON</button>
+      <button data-command="json" data-icon="download">Download JSON</button>
+      <button data-command="csv" data-icon="table">Export CSV</button>
+    </div>
+    <div class="narrow">
+      <button id="view" aria-controls="sheet" aria-label="Cue sheet" data-icon="list"><span>Cue sheet</span></button>
+      <button id="files" data-icon="folder" aria-label="Files" title="Files"></button>
+    </div>
+    <input type="file" id="upload" accept=".json,application/json" hidden>
+  </header>
+  <div hidden id="warning" role="alert"><span></span><button id="retry">Retry</button><button id="dismiss" data-icon="close" aria-label="Dismiss"></button></div>
+  <main>
+    <section id="desk" aria-label="Calling desk">
+      <div id="reading" tabindex="0" role="region" aria-label="Next and following cues">
+        <div id="standby"></div>
+        <div id="following"></div>
+      </div>
+    </section>
+    <section id="sheet" aria-label="Cue sheet">
+      <div class="toolbar">
+        <div class="heading wide"><h2>Cue sheet</h2><span id="count"></span></div>
+        <div class="search">
+          <span data-icon="search"></span><input id="find" type="search" placeholder="Search cues" aria-label="Search cues" autocomplete="off">
+          <button id="clear" data-icon="close" aria-label="Clear search" hidden></button>
+        </div>
+        <select id="department" aria-label="Filter by department"></select>
+      </div>
+      <div class="columns wide" aria-hidden="true"><span>#</span><span>Cue</span><span>Trigger</span><span>Action &amp; note</span><span></span></div>
+      <ol id="rows" aria-label="Running order"></ol>
+      <div id="empty" hidden>No cues match.<button id="reset">Show all cues</button></div>
+    </section>
+    <div class="transport">
+      <div class="history">
+        <button id="undo" aria-keyshortcuts="Control+z Meta+z" disabled><span data-icon="undo">Undo</span><small></small></button>
+        <button id="redo" data-icon="redo" aria-label="Redo" hidden></button>
+      </div>
+      <button id="go" aria-keyshortcuts="g Space" disabled><span data-icon="play">GO</span><kbd>G</kbd></button>
+      <button id="return" class="narrow"></button>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="edit">
+      <div class="editFields">
+        <div class="editHead">
+          <div><h2 id="editTitle"></h2><div id="identity"></div></div>
+          <button id="close" type="button" data-icon="close" aria-label="Close and keep draft" title="Close and keep draft"></button>
+        </div>
+        <label>Trigger<input id="trigger" name="trigger" autocomplete="off"></label>
+        <label>Action<input id="action" name="action" autocomplete="off"></label>
+        <label>Note<textarea id="note" name="note" rows="3"></textarea></label>
+        <div class="placement">
+          <label for="position">Position</label>
+          <div class="move">
+            <button type="button" id="up" data-icon="up" aria-label="Move up"></button>
+            <select id="position" aria-label="Position in running order"></select>
+            <button type="button" id="down" data-icon="down" aria-label="Move down"></button>
+          </div>
+          <span id="beside"></span>
+        </div>
+      </div>
+      <div class="dialogBar"><button type="button" id="cancel">Cancel</button><button type="submit" class="primary">Save changes</button></div>
+    </form>
+  </dialog>
+  <dialog id="fileMenu" aria-labelledby="fileTitle">
+    <div><h2 id="fileTitle">Show files</h2><button data-icon="close" aria-label="Close files" id="closeFiles"></button></div>
+    <p id="fileInfo"></p>
+  </dialog>
+  <dialog id="replace" aria-labelledby="replaceTitle">
+    <h2 id="replaceTitle">Replace local show?</h2>
+    <p id="fromFile"></p>
+    <form method="dialog" class="dialogBar"><button value="cancel" autofocus>Cancel</button><button value="open" class="primary">Open show</button></form>
+  </dialog>
+  <div id="live" role="status" class="sr"></div>
+</body>
+</html>

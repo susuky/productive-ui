@@ -1,0 +1,60 @@
+{
+  "filename": "continued/Y06/1440x900/after-reopen.json",
+  "stage": "H",
+  "queries": [
+    {
+      "name": "Attendance — 木刻",
+      "note": "Morning roster, \"blue\"\n待確認",
+      "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+    },
+    {
+      "name": "Unpaid — review",
+      "note": "Call back, après lunch.",
+      "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+    },
+    {
+      "name": "Correct booking 105",
+      "note": "",
+      "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+    }
+  ],
+  "current": "Attendance — 木刻",
+  "currentMatches": true,
+  "draftsMatch": true,
+  "databaseName": "workshop.sqlite",
+  "databaseMatches": true,
+  "counts": {
+    "people": 8,
+    "workshops": 5,
+    "bookings": 17,
+    "confirmed_roster": 12
+  },
+  "totalPaid": 10900,
+  "booking105": {
+    "booking_id": 105,
+    "person_id": 4,
+    "workshop_id": 11,
+    "booked_on": "2026-11-29",
+    "status": "confirmed",
+    "paid_twd": 900,
+    "note": "已補款, café"
+  },
+  "schema": [
+    {
+      "name": "bookings",
+      "type": "table"
+    },
+    {
+      "name": "confirmed_roster",
+      "type": "view"
+    },
+    {
+      "name": "people",
+      "type": "table"
+    },
+    {
+      "name": "workshops",
+      "type": "table"
+    }
+  ]
+}

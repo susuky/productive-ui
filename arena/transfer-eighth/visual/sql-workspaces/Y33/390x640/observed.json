@@ -1,0 +1,230 @@
+{
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "isMobile": true,
+  "hasTouch": true,
+  "serviceWorkers": "block",
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "Clean browser Y33/#fixtures/workshop.sqlite"
+      ],
+      "screenshot": "step-1.png",
+      "sql": "select * from people limit 10",
+      "rows": [
+        [
+          "person_id",
+          "name",
+          "email"
+        ],
+        [
+          "1",
+          "林若晴",
+          "ruo@lantern.example"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "alex.n@lantern.example"
+        ],
+        [
+          "3",
+          "Inés Vidal",
+          "ines@lantern.example"
+        ],
+        [
+          "4",
+          "Mina Shah",
+          "mina@lantern.example"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "alex.r@lantern.example"
+        ],
+        [
+          "6",
+          "吳予安",
+          "yuan@lantern.example"
+        ],
+        [
+          "7",
+          "Noé Martin",
+          "noe@lantern.example"
+        ],
+        [
+          "8",
+          "Eli O'Neil",
+          "eli@lantern.example"
+        ]
+      ],
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "settleMs": 4200,
+      "at": "2026-12-14T13:05:21.711Z"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;",
+        "Tap getByRole('button', { name: 'New query', exact: true })",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Attendance — 木刻",
+        "Tap locator('#confirm')",
+        "Tap locator('#note-toggle')",
+        "Tap getByRole('textbox', { name: 'Query note' })",
+        "Key Control+a",
+        "Type Morning roster",
+        "Tap run"
+      ],
+      "screenshot": "step-2.png",
+      "sql": "SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;",
+      "rows": [
+        [
+          "person_id",
+          "name",
+          "paid_twd"
+        ],
+        [
+          "1",
+          "林若晴",
+          "900"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "900"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "900"
+        ]
+      ],
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "settleMs": 4200,
+      "at": "2026-12-14T13:05:27.928Z"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "Tap getByRole('button', { name: 'New query', exact: true })",
+        "Tap locator('#query-name')",
+        "Key Control+a",
+        "Type Unpaid seats",
+        "Tap locator('#confirm')",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;",
+        "Tap locator('#note-toggle')",
+        "Tap getByRole('textbox', { name: 'Query note' })",
+        "Key Control+a",
+        "Type Call back",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('dialog', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })",
+        "Tap locator('#editor')",
+        "Key Control+a",
+        "Type SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('dialog', { name: /Queries/ }).getByRole('button', { name: /^Unpaid seats/ })",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('dialog', { name: /Queries/ }).getByRole('button', { name: /^Attendance — 木刻/ })"
+      ],
+      "screenshot": "step-3.png",
+      "sql": "SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;",
+      "rows": [],
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "settleMs": 4200,
+      "at": "2026-12-14T13:05:35.057Z"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "Tap locator('#workspace')",
+        "Tap getByRole('button', { name: /Export workspace/ })",
+        "Download workshop.workspace.json → workspace.json",
+        "Clean browser Y33/index.html",
+        "Tap locator('#workspace')",
+        "Tap getByRole('button', { name: /Open workspace/ })",
+        "Choose workspace.json",
+        "Tap locator('#switch-query')",
+        "Tap getByRole('dialog', { name: /Queries/ }).getByRole('button', { name: /^Unpaid seats/ })",
+        "Tap run"
+      ],
+      "screenshot": "step-4.png",
+      "sql": "SELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;",
+      "rows": [
+        [
+          "booking_id",
+          "person_id",
+          "status"
+        ],
+        [
+          "104",
+          "7",
+          "cancelled"
+        ],
+        [
+          "105",
+          "4",
+          "waitlisted"
+        ],
+        [
+          "109",
+          "6",
+          "waitlisted"
+        ],
+        [
+          "112",
+          "1",
+          "cancelled"
+        ],
+        [
+          "115",
+          "3",
+          "cancelled"
+        ],
+        [
+          "117",
+          "4",
+          "cancelled"
+        ]
+      ],
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "settleMs": 4200,
+      "at": "2026-12-14T13:05:42.836Z"
+    }
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1
+}

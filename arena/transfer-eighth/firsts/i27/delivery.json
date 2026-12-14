@@ -1,0 +1,116 @@
+{
+  "startedAt": "2026-12-14T11:40:06.228131920Z",
+  "endedAt": "2026-12-14T11:54:37.283467Z",
+  "observedWorkingSeconds": 871.055,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "check": "Original Sqlime before implementation",
+      "outcome": "Passed using the supplied SQLite and SQL fixtures via fragment and Ctrl+O. Both returned 8 people, 11 confirmed, three tables and the bookings schema. Original toolbar hidden at 320.",
+      "evidence": [
+        "output/original.log",
+        "output/original.png",
+        "output/original-phone.png"
+      ]
+    },
+    {
+      "check": "Desktop Chromium, real keyboard, en-US",
+      "cssViewport": [
+        1440,
+        900
+      ],
+      "visualViewport": [
+        1440,
+        900
+      ],
+      "deviceScaleFactor": 1,
+      "scale": 1,
+      "outcome": "Passed. Ctrl+O upload, Ctrl+Enter selection, Ctrl+/ schema, rename, notes, undo, Save as, unrun edits, switching, Tab indent and Esc. Filtering to 1 exported all 4 drafts. Exact UTF-8 SQL download, local close/reopen, settings return and clean-context JSON import retained selected unrun SQL and committed data. Original view 11, payment 912, added table/view and BLOB 01FF.",
+      "evidence": [
+        "output/desktop-final.log",
+        "output/desktop-audit.png",
+        "output/desktop.json",
+        "output/desktop.sql"
+      ]
+    },
+    {
+      "check": "Mobile Chromium, isMobile and hasTouch, en-US",
+      "cssViewports": [
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "visualViewports": [
+        [
+          390,
+          640
+        ],
+        [
+          320,
+          480
+        ]
+      ],
+      "deviceScaleFactor": 1,
+      "scale": 1,
+      "outcome": "Passed with 54 taps per width plus text input. Native .sql upload at 390 and .sqlite upload at 320. Schema, run, names, multiline notes, edits, long rename, removal, undo, search, downloads, settings return, close/reopen and fresh-context import. Both returned 907 and 11 with three query drafts. No document width overflow.",
+      "evidence": [
+        "output/phone-final.log",
+        "output/audit-390.png",
+        "output/audit-320.png",
+        "output/workspace-320.png",
+        "output/queries-320.png"
+      ]
+    },
+    {
+      "check": "Cross-device handoff with actual downloaded files",
+      "outcome": "Passed desktop to clean 320 touch environment, original 4 queries, 912 and 11. Added and ran a fifth query on the phone. Reopened the second JSON via Ctrl+O on a fresh desktop, Ctrl+Enter returned 17 bookings. Python SQLite separately opened the embedded databases of all four exports.",
+      "evidence": [
+        "output/handoff.log",
+        "output/continued.json"
+      ]
+    },
+    {
+      "check": "Additional native and storage checks",
+      "outcome": "Passed. Noncommitted update discarded on reopen, committed change before a SQL error retained. Run button used selection and kept full SQL. Duplicate name and invalid import preserved work. UTF-8, literal markup, empty lines and trailing whitespace exact on download and reload. Ctrl+U used a local path, Ctrl+S opened original settings, demo returned 10 rows.",
+      "evidence": [
+        "output/edges-final.log",
+        "output/newlines.log"
+      ]
+    },
+    {
+      "check": "Runtime and cleanup",
+      "outcome": "Played from nested HTTP directory /tools/local/sqlime/ on loopback with outside requests blocked. No external requests or uncaught page errors in final suites. Changed JavaScript passed node --check. All test browsers and local servers closed. Original licenses, SQLite runtime, source files and fixtures retained."
+    }
+  ],
+  "failures": [
+    {
+      "observation": "The initial editor clipped the beginning of a five-line query at 320 px after input.",
+      "resolution": "Adjusted phone editor height to grow with short queries. Reran touch tests.",
+      "evidence": [
+        "output/previous-editor-320.png",
+        "output/audit-320.png"
+      ]
+    },
+    {
+      "observation": "Chromium innerText counted empty editable lines twice. A plaintext-only experiment still duplicated breaks.",
+      "resolution": "Read the original editor blocks without counting placeholder breaks. Confirmed exact downloads and reloads.",
+      "evidence": [
+        "output/edges-first.log",
+        "output/newlines-experiment.log",
+        "output/edges-final.log"
+      ]
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}

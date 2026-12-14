@@ -1,0 +1,27 @@
+import {test,viewports,show} from './base.mjs';
+import * as assert from 'node:assert/strict';
+await test(async make=>{
+ const p=await make(viewports[0]);
+ const key=k=>p.keyboard.press(k);
+ for(let i=0;i<3;i++)await key('Tab');
+ assert.equal(await p.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Edit LX 1');
+ await key('Enter');
+ await p.locator('textarea[name=trigger]').waitFor();
+ await key('Escape');
+ assert.equal(await p.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Edit LX 1');
+ await key('g');
+ await p.locator('#search').fill('C-024');
+ await p.locator('button.pencil').click();
+ await p.locator('#position').selectOption('0');
+ await p.locator('#save').click();
+ const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('standby:/stage/')));
+ assert.equal((await read()).nextCueId,'C-002');
+ assert.equal((await read()).cues[0].id,'C-024');
+ await key('Control+z');
+ assert.deepEqual((await read()).cues,show.cues);
+ await key('g');
+ assert.equal((await read()).nextCueId,'C-003');
+ assert.deepEqual((await read()).calledCueIds,['C-001','C-002']);
+ assert.ok(await p.locator('#redo').isHidden());
+ console.log('PASS Tab, Enter, Escape focus; move unrelated final cue to first under filter, undo, new call with hidden next, redo cleared');
+});

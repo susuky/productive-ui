@@ -1,0 +1,55 @@
+{
+  "filename": "core/Y15/390x640/restored.json",
+  "stage": "undo",
+  "queries": [
+    {
+      "name": "Attendance — 木刻",
+      "note": "Morning roster, \"blue\"\n待確認",
+      "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+    },
+    {
+      "name": "Unpaid — review",
+      "note": "Call back, après lunch.",
+      "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+    }
+  ],
+  "current": "Attendance — 木刻",
+  "currentMatches": true,
+  "draftsMatch": true,
+  "databaseName": "workshop.sqlite",
+  "databaseMatches": true,
+  "counts": {
+    "people": 8,
+    "workshops": 5,
+    "bookings": 17,
+    "confirmed_roster": 11
+  },
+  "totalPaid": 10000,
+  "booking105": {
+    "booking_id": 105,
+    "person_id": 4,
+    "workshop_id": 11,
+    "booked_on": "2026-11-29",
+    "status": "waitlisted",
+    "paid_twd": 0,
+    "note": null
+  },
+  "schema": [
+    {
+      "name": "bookings",
+      "type": "table"
+    },
+    {
+      "name": "confirmed_roster",
+      "type": "view"
+    },
+    {
+      "name": "people",
+      "type": "table"
+    },
+    {
+      "name": "workshops",
+      "type": "table"
+    }
+  ]
+}

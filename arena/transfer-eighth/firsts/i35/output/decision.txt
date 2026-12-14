@@ -1,0 +1,11 @@
+The original checkout picker closed after one copy. Keep its searchable physical inventory and native dates but let the picker stay open for repeated choices, showing the borrower and inventory tags in context throughout. Reject the change if a correction needs a repeated search or obscures the remaining tags.
+Comparable reference: Shopify POS search and cart documentation https://help.shopify.com/en/manual/sell-in-person/shopify-pos/inventory-management/searching-for-products — direct add beside each matching physical variant and a cart tied to one customer. Compare a live tray to a separate review below.
+
+Desk task: Keep one member visible across a multi-copy checkout, a correction and a partial return.
+Baseline: original.png and baseline.log record one real checkout, Return and reopened Undo before changes.
+Choice: trays.png compares a count-only review action to keeping the remaining copy tags visible after removing T-005 at 320×480. The latter exposes exactly which drill will go out.
+Result: one checkout holds all items. Editing the member preserves the note, due date and copies. After checkout, the New loan button has focus. A partial return focuses an outstanding copy, and Undo restores the returned copy.
+First failures: first-placeholder.png, first-review.png, audit-initial.json and audit-second.json capture a cut-off phone prompt, borrower scrolled away from the note and accessible name mismatches. The mobile prompt and review header changed and accessible names come from the visible controls. See review320.png and audit-final.log.
+Two-tab correction: adjacent-first.log records an overwrite from a stale basket. adjacent-second.log covers the same inputs, a blocked stale checkout and substituting the next free drill without losing the previous loan. Web Locks serialize checkouts where supported, with availability read again from the desk at commit.
+Flow retest: flow-second.log read local storage immediately after touch before the asynchronous lock completed. flow-third.log waits for the save-driven dialog close before comparing the same data.
+Scope: the existing complete JSON workspace transfers committed records and history. Cancellation of a new loan discards its unsaved basket. No other reviewer participated.

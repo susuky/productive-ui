@@ -1,0 +1,91 @@
+{
+  "id": "SW06",
+  "alias": "Y15",
+  "size": "1440x900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:06:18.699Z",
+  "views": [
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Correct booking 105' }).first()",
+    "edit #editor → UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "click #new-query",
+    "edit #query-name → Verification",
+    "click #submit-query",
+    "edit #editor → SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+    "click #execute",
+    "click #edit-query",
+    "click #remove-query",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Correct booking 105' }).first()",
+    "click #execute",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "click #workspace",
+    "click #export-workspace",
+    "download workshop.sqlite.sqlime.json to replay/Y15/1440x900/before-close.json"
+  ],
+  "evidence": [
+    "replay/Y15/1440x900/SW06.json",
+    "replay/Y15/1440x900/SW06-before-update.png",
+    "replay/Y15/1440x900/SW06-explicit-update.png",
+    "replay/Y15/1440x900/before-close.json",
+    "replay/Y15/1440x900/before-close.json.parsed.json"
+  ],
+  "details": {
+    "verification": {
+      "sql": "SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+      "rows": [
+        [
+          "booking_id",
+          "status",
+          "paid_twd",
+          "note",
+          "people",
+          "workshops",
+          "bookings",
+          "confirmed",
+          "total"
+        ],
+        [
+          "105",
+          "waitlisted",
+          "0",
+          "[NULL]",
+          "8",
+          "5",
+          "17",
+          "11",
+          "10000"
+        ]
+      ]
+    },
+    "explicitUpdate": {
+      "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+      "result": "booking_id\tstatus\tpaid_twd\tnote\n105\tconfirmed\t900\t已補款, café",
+      "text": "SQLite Playground  //\nworkshop.sqlite\nopen file\nopen url\nsettings\nWorkspace ▾\nQueries 3\n+ New\nAttendance — 木刻\n-- Roster, exact IDs SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster, \"blue\" 待確認\nUnpaid — review\nSELECT booking_id, person_id, workshop_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nCall back, après lunch.\nCorrect booking 105\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105; SELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nCorrect booking 105\nSave as\nRemoved “Verification”\nUndo\n×\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nrun \n share\n tables\n .sql\n✓ Saved locally\n1 rows, took 2 ms\nbooking_id\tstatus\tpaid_twd\tnote\n105\tconfirmed\t900\t已補款, café"
+    }
+  },
+  "errors": [],
+  "observation": "切換未觸發 UPDATE，105 維持 waitlisted / 0 / NULL。明確 Run 後僅 105 變成 confirmed / 900 / 已補款, café，檢視 12 列、總額 10900，A/B/C 與目前 A 正確。",
+  "status": "pass",
+  "finished": "2026-12-14T11:06:20.173Z"
+}

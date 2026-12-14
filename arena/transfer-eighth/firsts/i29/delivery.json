@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-14T11:55:53.579Z",
+  "endedAt": "2026-12-14T12:10:18.088Z",
+  "observedWorkingSeconds": 864.509,
+  "observedQueueSeconds": 0,
+  "queueObservations": [],
+  "actualTokens": null,
+  "costUSD": null,
+  "model": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Opened the original application first. Exercised single checkout, item return, reload, Undo and JSON export. See output/baseline.log and output/baseline.png.",
+    "Served locally under /test/ with outside requests blocked. Chromium 159.0.8154.6, en-US, device scale 1. Observed innerWidth × innerHeight 1440×900 desktop, 390×640 and 320×480 mobile with hasTouch and isMobile, maxTouchPoints 1. Playwright taps for mobile controls, field input for dates and text, plus a touch swipe for the long basket.",
+    "All three sizes passed complete original sample comparison, status membership, note and ID searches, duplicate member and tool names, selecting multiple physical IDs, correction, replacing the member, committing one loan and reopening. Invalid dates and empty basket disabled checkout, unavailable copies were disabled, cancelled records and rejected conflicting import matched previous exports.",
+    "All sizes passed partial and final returns, reload and Undo, filtered export, import in an isolated new browser context, subsequent return and Undo of both returns and the checkout. The full restored library matched the original. Single-item checkout and re-lending a returned copy also passed. See output/flow2 and output/final.log.",
+    "Exporting with one matching loan produced all 13 item records on every viewport. Python CSV parsing matched every column including punctuation, accents, line breaks and Chinese text against the full exported workspace.",
+    "Upgraded the original app after native checkout and return at the same URL. Full JSON and two Undos across reloads passed. Keyboard-only new loan, arrow selection, exact ID search, due date typing, multiline note, next member, targeted return and Ctrl+Z passed. A second tab checking out a selected copy disabled submission while preserving the draft and allowing correction. See output/desk3 and output/final.log.",
+    "Custom JSON with extra fields and asOf 2026-12-25 passed partial and overdue filtering, 320×480 touch swipe on a five-tool basket, removal, changing member, four-tool checkout due 2027-01-01, one return, reload and export. Extra fields and item dates preserved. See output/extended1.log.",
+    "Test browsers and temporary HTTP servers closed in each test run."
+  ],
+  "failures": [
+    "Initial phone layout retained desktop column widths, wrapping names and overflowing cards. Original screenshots and logs in output/preview1 and output/geometry-before.log. Corrected grid and retested in output/preview2 and final flows.",
+    "The first CSV checker shadowed the Python csv module. Original failure in output/flow1.log. Isolated parser passed all three original downloads and the final exports.",
+    "First uninterrupted keyboard date entry failed because updating the date constraints repeatedly cleared input. Original screenshot and log in output/desk1 and output/desk1.log. Updated constraints only when changed, retested successfully."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": []
+}

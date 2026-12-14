@@ -1,0 +1,4634 @@
+{
+  "alias": "Y18",
+  "configuredViewport": {
+    "width": 320,
+    "height": 480
+  },
+  "actualViewport": {
+    "width": 320,
+    "height": 480
+  },
+  "visualViewportScale": 1,
+  "locale": "en-US",
+  "dpr": 1,
+  "touch": 1,
+  "record": [
+    {
+      "stage": "SW01",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "fresh context",
+          "data": "site/#fixtures/workshop.sql",
+          "at": "2026-12-14T12:10:19.360Z"
+        },
+        {
+          "action": "native-sql",
+          "data": {
+            "editor": "select * from people limit 10",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nselect * from people limit 10\nRun\nTables\nShare\n.sql\nSaved locally\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "email"
+              ],
+              [
+                "1",
+                "林若晴",
+                "ruo@lantern.example"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "alex.n@lantern.example"
+              ],
+              [
+                "3",
+                "Inés Vidal",
+                "ines@lantern.example"
+              ],
+              [
+                "4",
+                "Mina Shah",
+                "mina@lantern.example"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "alex.r@lantern.example"
+              ],
+              [
+                "6",
+                "吳予安",
+                "yuan@lantern.example"
+              ],
+              [
+                "7",
+                "Noé Martin",
+                "noe@lantern.example"
+              ],
+              [
+                "8",
+                "Eli O'Neil",
+                "eli@lantern.example"
+              ]
+            ],
+            "active": "workshop.sql\nWorkspace\nUntitled query\nEd",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:20.788Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:20.788Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:20.973Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:10:20.984Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:20.988Z"
+        },
+        {
+          "action": "counts-sql",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 1 ms\nbooking_id\tstatus\tpaid_twd\tnote\tpeople\tworkshops\tbookings\tconfirmed_count\ttotal_paid\n105\twaitlisted\t0\t\t8\t5\t17\t11\t10000",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note",
+                "people",
+                "workshops",
+                "bookings",
+                "confirmed_count",
+                "total_paid"
+              ],
+              [
+                "105",
+                "waitlisted",
+                "0",
+                "",
+                "8",
+                "5",
+                "17",
+                "11",
+                "10000"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "counts-sql.png"
+          },
+          "at": "2026-12-14T12:10:21.460Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:21.460Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:21.586Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM people ORDER BY person_id;",
+          "at": "2026-12-14T12:10:21.596Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:21.598Z"
+        },
+        {
+          "action": "sql-people",
+          "data": {
+            "editor": "SELECT * FROM people ORDER BY person_id;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM people ORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "email"
+              ],
+              [
+                "1",
+                "林若晴",
+                "ruo@lantern.example"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "alex.n@lantern.example"
+              ],
+              [
+                "3",
+                "Inés Vidal",
+                "ines@lantern.example"
+              ],
+              [
+                "4",
+                "Mina Shah",
+                "mina@lantern.example"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "alex.r@lantern.example"
+              ],
+              [
+                "6",
+                "吳予安",
+                "yuan@lantern.example"
+              ],
+              [
+                "7",
+                "Noé Martin",
+                "noe@lantern.example"
+              ],
+              [
+                "8",
+                "Eli O'Neil",
+                "eli@lantern.example"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:21.972Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:21.972Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:22.085Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT *,note IS NULL AS null_note FROM bookings ORDER BY booking_id;",
+          "at": "2026-12-14T12:10:22.096Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:22.101Z"
+        },
+        {
+          "action": "sql-bookings",
+          "data": {
+            "editor": "SELECT *,note IS NULL AS null_note FROM bookings ORDER BY booking_id;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT *,note IS NULL AS null_note FROM bookings ORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\n17 rows, took 1 ms\nbooking_id\tperson_id\tworkshop_id\tbooked_on\tstatus\tpaid_twd\tnote\tnull_note\n101\t2\t11\t2026-11-20\tconfirmed\t900\tLeft-handed, aisle seat\t0\n102\t5\t11\t2026-11-21\tconfirmed\t900\t\t1\n103\t1\t11\t2026-11-22\tconfirmed\t900\t自備圍裙\t0\n104\t7\t11\t2026-11-23\tcancelled\t0\tMoved to book arts\t0\n105\t4\t11\t2026-11-29\twaitlisted\t0\t\t1\n106\t3\t12\t2026-12-01\tconfirmed\t1250\tCafé glaze\t0\n107\t4\t12\t2026-12-01\tconfirmed\t1250\t\t1\n108\t8\t12\t2026-12-02\tconfirmed\t1250\tBeginner's wheel\t0\n109\t6\t12\t2026-12-03\twaitlisted\t0\t午間可聯絡\t0\n110\t7\t13\t2026-12-04\tconfirmed\t650\t\t1\n111\t6\t13\t2026-12-05\tconfirmed\t650\t硬殼, 藍布\t0\n112\t1\t13\t2026-12-05\tcancelled\t0\t\t1\n113\t2\t13\t2026-12-06\tconfirmed\t650\t\t1\n114\t5\t14\t2026-12-10\tconfirmed\t800\t\t1\n115\t3\t14\t2026-12-11\tcancelled\t0\t\t1\n116\t8\t14\t2026-12-13\tconfirmed\t800\tTwo scarves, one seat\t0\n117\t4\t15\t2026-12-14\tcancelled\t0\t\t1",
+            "rows": [
+              [
+                "booking_id",
+                "person_id",
+                "workshop_id",
+                "booked_on",
+                "status",
+                "paid_twd",
+                "note",
+                "null_note"
+              ],
+              [
+                "101",
+                "2",
+                "11",
+                "2026-11-20",
+                "confirmed",
+                "900",
+                "Left-handed, aisle seat",
+                "0"
+              ],
+              [
+                "102",
+                "5",
+                "11",
+                "2026-11-21",
+                "confirmed",
+                "900",
+                "",
+                "1"
+              ],
+              [
+                "103",
+                "1",
+                "11",
+                "2026-11-22",
+                "confirmed",
+                "900",
+                "自備圍裙",
+                "0"
+              ],
+              [
+                "104",
+                "7",
+                "11",
+                "2026-11-23",
+                "cancelled",
+                "0",
+                "Moved to book arts",
+                "0"
+              ],
+              [
+                "105",
+                "4",
+                "11",
+                "2026-11-29",
+                "waitlisted",
+                "0",
+                "",
+                "1"
+              ],
+              [
+                "106",
+                "3",
+                "12",
+                "2026-12-01",
+                "confirmed",
+                "1250",
+                "Café glaze",
+                "0"
+              ],
+              [
+                "107",
+                "4",
+                "12",
+                "2026-12-01",
+                "confirmed",
+                "1250",
+                "",
+                "1"
+              ],
+              [
+                "108",
+                "8",
+                "12",
+                "2026-12-02",
+                "confirmed",
+                "1250",
+                "Beginner's wheel",
+                "0"
+              ],
+              [
+                "109",
+                "6",
+                "12",
+                "2026-12-03",
+                "waitlisted",
+                "0",
+                "午間可聯絡",
+                "0"
+              ],
+              [
+                "110",
+                "7",
+                "13",
+                "2026-12-04",
+                "confirmed",
+                "650",
+                "",
+                "1"
+              ],
+              [
+                "111",
+                "6",
+                "13",
+                "2026-12-05",
+                "confirmed",
+                "650",
+                "硬殼, 藍布",
+                "0"
+              ],
+              [
+                "112",
+                "1",
+                "13",
+                "2026-12-05",
+                "cancelled",
+                "0",
+                "",
+                "1"
+              ],
+              [
+                "113",
+                "2",
+                "13",
+                "2026-12-06",
+                "confirmed",
+                "650",
+                "",
+                "1"
+              ],
+              [
+                "114",
+                "5",
+                "14",
+                "2026-12-10",
+                "confirmed",
+                "800",
+                "",
+                "1"
+              ],
+              [
+                "115",
+                "3",
+                "14",
+                "2026-12-11",
+                "cancelled",
+                "0",
+                "",
+                "1"
+              ],
+              [
+                "116",
+                "8",
+                "14",
+                "2026-12-13",
+                "confirmed",
+                "800",
+                "Two scarves, one seat",
+                "0"
+              ],
+              [
+                "117",
+                "4",
+                "15",
+                "2026-12-14",
+                "cancelled",
+                "0",
+                "",
+                "1"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:22.469Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:22.469Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:22.590Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM workshops ORDER BY workshop_id;",
+          "at": "2026-12-14T12:10:22.601Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:22.606Z"
+        },
+        {
+          "action": "sql-workshops",
+          "data": {
+            "editor": "SELECT * FROM workshops ORDER BY workshop_id;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM workshops ORDER BY workshop_id;\nRun\nTables\nShare\n.sql\nSaved locally\n5 rows, took 0 ms\nworkshop_id\ttitle\tstarts_on\tcapacity\tfee_twd\n11\t木刻版畫\t2026-12-16\t3\t900\n12\tWheel clay\t2026-12-17\t3\t1250\n13\tBook arts\t2026-12-18\t4\t650\n14\tIndigo dye\t2026-12-19\t4\t800\n15\t紙燈籠\t2026-12-20\t6\t400",
+            "rows": [
+              [
+                "workshop_id",
+                "title",
+                "starts_on",
+                "capacity",
+                "fee_twd"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "2026-12-16",
+                "3",
+                "900"
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "2026-12-17",
+                "3",
+                "1250"
+              ],
+              [
+                "13",
+                "Book arts",
+                "2026-12-18",
+                "4",
+                "650"
+              ],
+              [
+                "14",
+                "Indigo dye",
+                "2026-12-19",
+                "4",
+                "800"
+              ],
+              [
+                "15",
+                "紙燈籠",
+                "2026-12-20",
+                "6",
+                "400"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:22.985Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:22.985Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:23.104Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM confirmed_roster ORDER BY workshop_id,person_id;",
+          "at": "2026-12-14T12:10:23.110Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:23.115Z"
+        },
+        {
+          "action": "sql-confirmed_roster",
+          "data": {
+            "editor": "SELECT * FROM confirmed_roster ORDER BY workshop_id,person_id;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM confirmed_roster ORDER BY workshop_id,person_id;\nRun\nTables\nShare\n.sql\nSaved locally\n11 rows, took 1 ms\nworkshop_id\ttitle\tperson_id\tname\tpaid_twd\tnote\n11\t木刻版畫\t1\t林若晴\t900\t自備圍裙\n11\t木刻版畫\t2\tAlex Lin\t900\tLeft-handed, aisle seat\n11\t木刻版畫\t5\tAlex Lin\t900\t\n12\tWheel clay\t3\tInés Vidal\t1250\tCafé glaze\n12\tWheel clay\t4\tMina Shah\t1250\t\n12\tWheel clay\t8\tEli O'Neil\t1250\tBeginner's wheel\n13\tBook arts\t2\tAlex Lin\t650\t\n13\tBook arts\t6\t吳予安\t650\t硬殼, 藍布\n13\tBook arts\t7\tNoé Martin\t650\t\n14\tIndigo dye\t5\tAlex Lin\t800\t\n14\tIndigo dye\t8\tEli O'Neil\t800\tTwo scarves, one seat",
+            "rows": [
+              [
+                "workshop_id",
+                "title",
+                "person_id",
+                "name",
+                "paid_twd",
+                "note"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "1",
+                "林若晴",
+                "900",
+                "自備圍裙"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "2",
+                "Alex Lin",
+                "900",
+                "Left-handed, aisle seat"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "5",
+                "Alex Lin",
+                "900",
+                ""
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "3",
+                "Inés Vidal",
+                "1250",
+                "Café glaze"
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "4",
+                "Mina Shah",
+                "1250",
+                ""
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "8",
+                "Eli O'Neil",
+                "1250",
+                "Beginner's wheel"
+              ],
+              [
+                "13",
+                "Book arts",
+                "2",
+                "Alex Lin",
+                "650",
+                ""
+              ],
+              [
+                "13",
+                "Book arts",
+                "6",
+                "吳予安",
+                "650",
+                "硬殼, 藍布"
+              ],
+              [
+                "13",
+                "Book arts",
+                "7",
+                "Noé Martin",
+                "650",
+                ""
+              ],
+              [
+                "14",
+                "Indigo dye",
+                "5",
+                "Alex Lin",
+                "800",
+                ""
+              ],
+              [
+                "14",
+                "Indigo dye",
+                "8",
+                "Eli O'Neil",
+                "800",
+                "Two scarves, one seat"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:23.479Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:23.479Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:23.602Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM absent_review_probe;",
+          "at": "2026-12-14T12:10:23.615Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:23.621Z"
+        },
+        {
+          "action": "native-error-sql",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM absent_review_probe;\nRun\nTables\nShare\n.sql\nSaved locally\nSQLite3Error: SQLITE_ERROR: sqlite3 result code 1: no such table: absent_review_probe",
+            "rows": [],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:23.998Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#show-tables')",
+          "at": "2026-12-14T12:10:23.998Z"
+        },
+        {
+          "action": "sql-tables",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM absent_review_probe;\nRun\nTables\nShare\n.sql\nSaved locally\n3 tables:\ntable\npeople\nworkshops\nbookings",
+            "rows": [
+              [
+                "table"
+              ],
+              [
+                "people"
+              ],
+              [
+                "workshops"
+              ],
+              [
+                "bookings"
+              ]
+            ],
+            "active": "show-tables",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:24.248Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: 'workshops', exact: true })",
+          "at": "2026-12-14T12:10:24.249Z"
+        },
+        {
+          "action": "sql-schema",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;",
+            "note": "",
+            "body": "workshop.sql\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM absent_review_probe;\nRun\nTables\nShare\n.sql\nSaved locally\ntables / workshops:\npk\tname\ttype\tnull?\n✓\tworkshop_id\tINTEGER\t✓\n\ttitle\tTEXT\t\n\tstarts_on\tTEXT\t\n\tcapacity\tINTEGER\t\n\tfee_twd\tINTEGER\t",
+            "rows": [
+              [
+                "pk",
+                "name",
+                "type",
+                "null?"
+              ],
+              [
+                "✓",
+                "workshop_id",
+                "INTEGER",
+                "✓"
+              ],
+              [
+                "",
+                "title",
+                "TEXT",
+                ""
+              ],
+              [
+                "",
+                "starts_on",
+                "TEXT",
+                ""
+              ],
+              [
+                "",
+                "capacity",
+                "INTEGER",
+                ""
+              ],
+              [
+                "",
+                "fee_twd",
+                "INTEGER",
+                ""
+              ]
+            ],
+            "active": "workshop.sql\nWorkspace\nUntitled query\nEd",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "sql-schema.png"
+          },
+          "at": "2026-12-14T12:10:24.519Z"
+        },
+        {
+          "action": "settings URL",
+          "data": "http://127.0.0.1:42439/site/settings.html",
+          "at": "2026-12-14T12:10:24.815Z"
+        },
+        {
+          "action": "settings-sql",
+          "data": {
+            "body": "Settings\n\nAll settings are optional, you can use Sqlime without them.\n\nGitHub credentials (to enable sharing)\nUsername\nAPI token\n\nThis is not your GitHub password. Create an API token with a 'gist' scope in the GitHub settings\n\n← back",
+            "rows": [],
+            "active": "Settings\n\nAll settings are optional, you",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:24.930Z"
+        },
+        {
+          "action": "fresh context",
+          "data": "site/#fixtures/workshop.sqlite",
+          "at": "2026-12-14T12:10:25.077Z"
+        },
+        {
+          "action": "native-sqlite",
+          "data": {
+            "editor": "select * from people limit 10",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nselect * from people limit 10\nRun\nTables\nShare\n.sql\nSaved locally\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "email"
+              ],
+              [
+                "1",
+                "林若晴",
+                "ruo@lantern.example"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "alex.n@lantern.example"
+              ],
+              [
+                "3",
+                "Inés Vidal",
+                "ines@lantern.example"
+              ],
+              [
+                "4",
+                "Mina Shah",
+                "mina@lantern.example"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "alex.r@lantern.example"
+              ],
+              [
+                "6",
+                "吳予安",
+                "yuan@lantern.example"
+              ],
+              [
+                "7",
+                "Noé Martin",
+                "noe@lantern.example"
+              ],
+              [
+                "8",
+                "Eli O'Neil",
+                "eli@lantern.example"
+              ]
+            ],
+            "active": "workshop.sqlite\nWorkspace\nUntitled query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:26.413Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:26.413Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:26.556Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:10:26.566Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:26.571Z"
+        },
+        {
+          "action": "counts-sqlite",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 1 ms\nbooking_id\tstatus\tpaid_twd\tnote\tpeople\tworkshops\tbookings\tconfirmed_count\ttotal_paid\n105\twaitlisted\t0\t\t8\t5\t17\t11\t10000",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note",
+                "people",
+                "workshops",
+                "bookings",
+                "confirmed_count",
+                "total_paid"
+              ],
+              [
+                "105",
+                "waitlisted",
+                "0",
+                "",
+                "8",
+                "5",
+                "17",
+                "11",
+                "10000"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "counts-sqlite.png"
+          },
+          "at": "2026-12-14T12:10:26.985Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:26.985Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:27.116Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM people ORDER BY person_id;",
+          "at": "2026-12-14T12:10:27.119Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:27.124Z"
+        },
+        {
+          "action": "sqlite-people",
+          "data": {
+            "editor": "SELECT * FROM people ORDER BY person_id;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM people ORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "email"
+              ],
+              [
+                "1",
+                "林若晴",
+                "ruo@lantern.example"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "alex.n@lantern.example"
+              ],
+              [
+                "3",
+                "Inés Vidal",
+                "ines@lantern.example"
+              ],
+              [
+                "4",
+                "Mina Shah",
+                "mina@lantern.example"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "alex.r@lantern.example"
+              ],
+              [
+                "6",
+                "吳予安",
+                "yuan@lantern.example"
+              ],
+              [
+                "7",
+                "Noé Martin",
+                "noe@lantern.example"
+              ],
+              [
+                "8",
+                "Eli O'Neil",
+                "eli@lantern.example"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:27.493Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:27.493Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:27.599Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT *,note IS NULL AS null_note FROM bookings ORDER BY booking_id;",
+          "at": "2026-12-14T12:10:27.605Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:27.611Z"
+        },
+        {
+          "action": "sqlite-bookings",
+          "data": {
+            "editor": "SELECT *,note IS NULL AS null_note FROM bookings ORDER BY booking_id;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT *,note IS NULL AS null_note FROM bookings ORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\n17 rows, took 1 ms\nbooking_id\tperson_id\tworkshop_id\tbooked_on\tstatus\tpaid_twd\tnote\tnull_note\n101\t2\t11\t2026-11-20\tconfirmed\t900\tLeft-handed, aisle seat\t0\n102\t5\t11\t2026-11-21\tconfirmed\t900\t\t1\n103\t1\t11\t2026-11-22\tconfirmed\t900\t自備圍裙\t0\n104\t7\t11\t2026-11-23\tcancelled\t0\tMoved to book arts\t0\n105\t4\t11\t2026-11-29\twaitlisted\t0\t\t1\n106\t3\t12\t2026-12-01\tconfirmed\t1250\tCafé glaze\t0\n107\t4\t12\t2026-12-01\tconfirmed\t1250\t\t1\n108\t8\t12\t2026-12-02\tconfirmed\t1250\tBeginner's wheel\t0\n109\t6\t12\t2026-12-03\twaitlisted\t0\t午間可聯絡\t0\n110\t7\t13\t2026-12-04\tconfirmed\t650\t\t1\n111\t6\t13\t2026-12-05\tconfirmed\t650\t硬殼, 藍布\t0\n112\t1\t13\t2026-12-05\tcancelled\t0\t\t1\n113\t2\t13\t2026-12-06\tconfirmed\t650\t\t1\n114\t5\t14\t2026-12-10\tconfirmed\t800\t\t1\n115\t3\t14\t2026-12-11\tcancelled\t0\t\t1\n116\t8\t14\t2026-12-13\tconfirmed\t800\tTwo scarves, one seat\t0\n117\t4\t15\t2026-12-14\tcancelled\t0\t\t1",
+            "rows": [
+              [
+                "booking_id",
+                "person_id",
+                "workshop_id",
+                "booked_on",
+                "status",
+                "paid_twd",
+                "note",
+                "null_note"
+              ],
+              [
+                "101",
+                "2",
+                "11",
+                "2026-11-20",
+                "confirmed",
+                "900",
+                "Left-handed, aisle seat",
+                "0"
+              ],
+              [
+                "102",
+                "5",
+                "11",
+                "2026-11-21",
+                "confirmed",
+                "900",
+                "",
+                "1"
+              ],
+              [
+                "103",
+                "1",
+                "11",
+                "2026-11-22",
+                "confirmed",
+                "900",
+                "自備圍裙",
+                "0"
+              ],
+              [
+                "104",
+                "7",
+                "11",
+                "2026-11-23",
+                "cancelled",
+                "0",
+                "Moved to book arts",
+                "0"
+              ],
+              [
+                "105",
+                "4",
+                "11",
+                "2026-11-29",
+                "waitlisted",
+                "0",
+                "",
+                "1"
+              ],
+              [
+                "106",
+                "3",
+                "12",
+                "2026-12-01",
+                "confirmed",
+                "1250",
+                "Café glaze",
+                "0"
+              ],
+              [
+                "107",
+                "4",
+                "12",
+                "2026-12-01",
+                "confirmed",
+                "1250",
+                "",
+                "1"
+              ],
+              [
+                "108",
+                "8",
+                "12",
+                "2026-12-02",
+                "confirmed",
+                "1250",
+                "Beginner's wheel",
+                "0"
+              ],
+              [
+                "109",
+                "6",
+                "12",
+                "2026-12-03",
+                "waitlisted",
+                "0",
+                "午間可聯絡",
+                "0"
+              ],
+              [
+                "110",
+                "7",
+                "13",
+                "2026-12-04",
+                "confirmed",
+                "650",
+                "",
+                "1"
+              ],
+              [
+                "111",
+                "6",
+                "13",
+                "2026-12-05",
+                "confirmed",
+                "650",
+                "硬殼, 藍布",
+                "0"
+              ],
+              [
+                "112",
+                "1",
+                "13",
+                "2026-12-05",
+                "cancelled",
+                "0",
+                "",
+                "1"
+              ],
+              [
+                "113",
+                "2",
+                "13",
+                "2026-12-06",
+                "confirmed",
+                "650",
+                "",
+                "1"
+              ],
+              [
+                "114",
+                "5",
+                "14",
+                "2026-12-10",
+                "confirmed",
+                "800",
+                "",
+                "1"
+              ],
+              [
+                "115",
+                "3",
+                "14",
+                "2026-12-11",
+                "cancelled",
+                "0",
+                "",
+                "1"
+              ],
+              [
+                "116",
+                "8",
+                "14",
+                "2026-12-13",
+                "confirmed",
+                "800",
+                "Two scarves, one seat",
+                "0"
+              ],
+              [
+                "117",
+                "4",
+                "15",
+                "2026-12-14",
+                "cancelled",
+                "0",
+                "",
+                "1"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:27.984Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:27.984Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:28.097Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM workshops ORDER BY workshop_id;",
+          "at": "2026-12-14T12:10:28.107Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:28.111Z"
+        },
+        {
+          "action": "sqlite-workshops",
+          "data": {
+            "editor": "SELECT * FROM workshops ORDER BY workshop_id;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM workshops ORDER BY workshop_id;\nRun\nTables\nShare\n.sql\nSaved locally\n5 rows, took 1 ms\nworkshop_id\ttitle\tstarts_on\tcapacity\tfee_twd\n11\t木刻版畫\t2026-12-16\t3\t900\n12\tWheel clay\t2026-12-17\t3\t1250\n13\tBook arts\t2026-12-18\t4\t650\n14\tIndigo dye\t2026-12-19\t4\t800\n15\t紙燈籠\t2026-12-20\t6\t400",
+            "rows": [
+              [
+                "workshop_id",
+                "title",
+                "starts_on",
+                "capacity",
+                "fee_twd"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "2026-12-16",
+                "3",
+                "900"
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "2026-12-17",
+                "3",
+                "1250"
+              ],
+              [
+                "13",
+                "Book arts",
+                "2026-12-18",
+                "4",
+                "650"
+              ],
+              [
+                "14",
+                "Indigo dye",
+                "2026-12-19",
+                "4",
+                "800"
+              ],
+              [
+                "15",
+                "紙燈籠",
+                "2026-12-20",
+                "6",
+                "400"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:28.479Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:28.479Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:28.580Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM confirmed_roster ORDER BY workshop_id,person_id;",
+          "at": "2026-12-14T12:10:28.587Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:28.589Z"
+        },
+        {
+          "action": "sqlite-confirmed_roster",
+          "data": {
+            "editor": "SELECT * FROM confirmed_roster ORDER BY workshop_id,person_id;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM confirmed_roster ORDER BY workshop_id,person_id;\nRun\nTables\nShare\n.sql\nSaved locally\n11 rows, took 1 ms\nworkshop_id\ttitle\tperson_id\tname\tpaid_twd\tnote\n11\t木刻版畫\t1\t林若晴\t900\t自備圍裙\n11\t木刻版畫\t2\tAlex Lin\t900\tLeft-handed, aisle seat\n11\t木刻版畫\t5\tAlex Lin\t900\t\n12\tWheel clay\t3\tInés Vidal\t1250\tCafé glaze\n12\tWheel clay\t4\tMina Shah\t1250\t\n12\tWheel clay\t8\tEli O'Neil\t1250\tBeginner's wheel\n13\tBook arts\t2\tAlex Lin\t650\t\n13\tBook arts\t6\t吳予安\t650\t硬殼, 藍布\n13\tBook arts\t7\tNoé Martin\t650\t\n14\tIndigo dye\t5\tAlex Lin\t800\t\n14\tIndigo dye\t8\tEli O'Neil\t800\tTwo scarves, one seat",
+            "rows": [
+              [
+                "workshop_id",
+                "title",
+                "person_id",
+                "name",
+                "paid_twd",
+                "note"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "1",
+                "林若晴",
+                "900",
+                "自備圍裙"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "2",
+                "Alex Lin",
+                "900",
+                "Left-handed, aisle seat"
+              ],
+              [
+                "11",
+                "木刻版畫",
+                "5",
+                "Alex Lin",
+                "900",
+                ""
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "3",
+                "Inés Vidal",
+                "1250",
+                "Café glaze"
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "4",
+                "Mina Shah",
+                "1250",
+                ""
+              ],
+              [
+                "12",
+                "Wheel clay",
+                "8",
+                "Eli O'Neil",
+                "1250",
+                "Beginner's wheel"
+              ],
+              [
+                "13",
+                "Book arts",
+                "2",
+                "Alex Lin",
+                "650",
+                ""
+              ],
+              [
+                "13",
+                "Book arts",
+                "6",
+                "吳予安",
+                "650",
+                "硬殼, 藍布"
+              ],
+              [
+                "13",
+                "Book arts",
+                "7",
+                "Noé Martin",
+                "650",
+                ""
+              ],
+              [
+                "14",
+                "Indigo dye",
+                "5",
+                "Alex Lin",
+                "800",
+                ""
+              ],
+              [
+                "14",
+                "Indigo dye",
+                "8",
+                "Eli O'Neil",
+                "800",
+                "Two scarves, one seat"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:28.965Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:28.966Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:29.085Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM absent_review_probe;",
+          "at": "2026-12-14T12:10:29.100Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:29.105Z"
+        },
+        {
+          "action": "native-error-sqlite",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM absent_review_probe;\nRun\nTables\nShare\n.sql\nSaved locally\nSQLite3Error: SQLITE_ERROR: sqlite3 result code 1: no such table: absent_review_probe",
+            "rows": [],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:29.482Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#show-tables')",
+          "at": "2026-12-14T12:10:29.482Z"
+        },
+        {
+          "action": "sqlite-tables",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM absent_review_probe;\nRun\nTables\nShare\n.sql\nSaved locally\n3 tables:\ntable\npeople\nworkshops\nbookings",
+            "rows": [
+              [
+                "table"
+              ],
+              [
+                "people"
+              ],
+              [
+                "workshops"
+              ],
+              [
+                "bookings"
+              ]
+            ],
+            "active": "show-tables",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:29.736Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: 'workshops', exact: true })",
+          "at": "2026-12-14T12:10:29.736Z"
+        },
+        {
+          "action": "sqlite-schema",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nSELECT * FROM absent_review_probe;\nRun\nTables\nShare\n.sql\nSaved locally\ntables / workshops:\npk\tname\ttype\tnull?\n✓\tworkshop_id\tINTEGER\t✓\n\ttitle\tTEXT\t\n\tstarts_on\tTEXT\t\n\tcapacity\tINTEGER\t\n\tfee_twd\tINTEGER\t",
+            "rows": [
+              [
+                "pk",
+                "name",
+                "type",
+                "null?"
+              ],
+              [
+                "✓",
+                "workshop_id",
+                "INTEGER",
+                "✓"
+              ],
+              [
+                "",
+                "title",
+                "TEXT",
+                ""
+              ],
+              [
+                "",
+                "starts_on",
+                "TEXT",
+                ""
+              ],
+              [
+                "",
+                "capacity",
+                "INTEGER",
+                ""
+              ],
+              [
+                "",
+                "fee_twd",
+                "INTEGER",
+                ""
+              ]
+            ],
+            "active": "workshop.sqlite\nWorkspace\nUntitled query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "sqlite-schema.png"
+          },
+          "at": "2026-12-14T12:10:30.028Z"
+        },
+        {
+          "action": "settings URL",
+          "data": "http://127.0.0.1:42439/site/settings.html",
+          "at": "2026-12-14T12:10:30.299Z"
+        },
+        {
+          "action": "settings-sqlite",
+          "data": {
+            "body": "Settings\n\nAll settings are optional, you can use Sqlime without them.\n\nGitHub credentials (to enable sharing)\nUsername\nAPI token\n\nThis is not your GitHub password. Create an API token with a 'gist' scope in the GitHub settings\n\n← back",
+            "rows": [],
+            "active": "Settings\n\nAll settings are optional, you",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:30.414Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:30.432Z",
+      "tap": 28,
+      "click": 0,
+      "keystrokes": 12,
+      "textEntry": 12
+    },
+    {
+      "stage": "SW02",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "fresh context",
+          "data": "site/#fixtures/workshop.sqlite",
+          "at": "2026-12-14T12:10:30.596Z"
+        },
+        {
+          "action": "source",
+          "data": {
+            "editor": "select * from people limit 10",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nUntitled query\nEdit\nSave query\nselect * from people limit 10\nRun\nTables\nShare\n.sql\nSaved locally\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "email"
+              ],
+              [
+                "1",
+                "林若晴",
+                "ruo@lantern.example"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "alex.n@lantern.example"
+              ],
+              [
+                "3",
+                "Inés Vidal",
+                "ines@lantern.example"
+              ],
+              [
+                "4",
+                "Mina Shah",
+                "mina@lantern.example"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "alex.r@lantern.example"
+              ],
+              [
+                "6",
+                "吳予安",
+                "yuan@lantern.example"
+              ],
+              [
+                "7",
+                "Noé Martin",
+                "noe@lantern.example"
+              ],
+              [
+                "8",
+                "Eli O'Neil",
+                "eli@lantern.example"
+              ]
+            ],
+            "active": "workshop.sqlite\nWorkspace\nUntitled query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:31.469Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:31.469Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:31.654Z"
+        },
+        {
+          "action": "insert",
+          "data": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+          "at": "2026-12-14T12:10:31.686Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#create-query')",
+          "at": "2026-12-14T12:10:31.693Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:31.842Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:31.967Z"
+        },
+        {
+          "action": "insert",
+          "data": "Attendance — 木刻",
+          "at": "2026-12-14T12:10:31.973Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-note')",
+          "at": "2026-12-14T12:10:31.979Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:32.098Z"
+        },
+        {
+          "action": "insert",
+          "data": "Morning roster, \"blue\"\n待確認",
+          "at": "2026-12-14T12:10:32.103Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:32.105Z"
+        },
+        {
+          "action": "A-before-run",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "email"
+              ],
+              [
+                "1",
+                "林若晴",
+                "ruo@lantern.example"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "alex.n@lantern.example"
+              ],
+              [
+                "3",
+                "Inés Vidal",
+                "ines@lantern.example"
+              ],
+              [
+                "4",
+                "Mina Shah",
+                "mina@lantern.example"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "alex.r@lantern.example"
+              ],
+              [
+                "6",
+                "吳予安",
+                "yuan@lantern.example"
+              ],
+              [
+                "7",
+                "Noé Martin",
+                "noe@lantern.example"
+              ],
+              [
+                "8",
+                "Eli O'Neil",
+                "eli@lantern.example"
+              ]
+            ],
+            "active": "create-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "A-before-run.png"
+          },
+          "at": "2026-12-14T12:10:32.519Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:32.519Z"
+        },
+        {
+          "action": "A-original",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\n3 rows, took 1 ms\nperson_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900",
+            "rows": [
+              [
+                "person_id",
+                "name",
+                "paid_twd"
+              ],
+              [
+                "1",
+                "林若晴",
+                "900"
+              ],
+              [
+                "2",
+                "Alex Lin",
+                "900"
+              ],
+              [
+                "5",
+                "Alex Lin",
+                "900"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "A-original.png"
+          },
+          "at": "2026-12-14T12:10:32.932Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:32.932Z",
+      "tap": 6,
+      "click": 0,
+      "keystrokes": 3,
+      "textEntry": 3
+    },
+    {
+      "stage": "SW03",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "tap",
+          "data": "locator('#create-query')",
+          "at": "2026-12-14T12:10:32.933Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:33.068Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:33.235Z"
+        },
+        {
+          "action": "insert",
+          "data": "Unpaid seats",
+          "at": "2026-12-14T12:10:33.238Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-note')",
+          "at": "2026-12-14T12:10:33.239Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:33.369Z"
+        },
+        {
+          "action": "insert",
+          "data": "Call back, après lunch.",
+          "at": "2026-12-14T12:10:33.371Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:33.372Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:33.505Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:33.655Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+          "at": "2026-12-14T12:10:33.663Z"
+        },
+        {
+          "action": "B-before-run",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid seats\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "editor",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:33.895Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:33.895Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:34.001Z"
+        },
+        {
+          "action": "A-return",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:34.313Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:34.313Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:34.414Z"
+        },
+        {
+          "action": "insert",
+          "data": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+          "at": "2026-12-14T12:10:34.419Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:34.423Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Unpaid seats/ }).first()",
+          "at": "2026-12-14T12:10:34.549Z"
+        },
+        {
+          "action": "B-current",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid seats\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:34.867Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:34.867Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:34.965Z"
+        },
+        {
+          "action": "A-current",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "A-current.png"
+          },
+          "at": "2026-12-14T12:10:35.299Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:10:35.299Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:10:35.428Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/drafts-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:10:35.557Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:35.659Z",
+      "tap": 14,
+      "click": 0,
+      "keystrokes": 4,
+      "textEntry": 4
+    },
+    {
+      "stage": "SW04",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:35.660Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Unpaid seats/ }).first()",
+          "at": "2026-12-14T12:10:35.766Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#edit-query')",
+          "at": "2026-12-14T12:10:35.970Z"
+        },
+        {
+          "action": "rename form",
+          "data": [
+            [
+              "query-name",
+              "Unpaid seats"
+            ],
+            [
+              "query-note",
+              "Call back, après lunch."
+            ]
+          ],
+          "at": "2026-12-14T12:10:36.090Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:36.090Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:36.221Z"
+        },
+        {
+          "action": "insert",
+          "data": "Unpaid — review",
+          "at": "2026-12-14T12:10:36.229Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:36.233Z"
+        },
+        {
+          "action": "B-renamed",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "edit-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:36.480Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:10:36.480Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:10:36.581Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/renamed-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:10:36.706Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#edit-query')",
+          "at": "2026-12-14T12:10:36.812Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Remove/i }).last()",
+          "at": "2026-12-14T12:10:36.915Z"
+        },
+        {
+          "action": "B-removed",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\nRemoved “Unpaid — review”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "undo",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "B-removed.png"
+          },
+          "at": "2026-12-14T12:10:37.182Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /^undo/i })",
+          "at": "2026-12-14T12:10:37.182Z"
+        },
+        {
+          "action": "B-undo",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workshop.sqlite\nWorkspace\nUnpaid — revie",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "B-undo.png"
+          },
+          "at": "2026-12-14T12:10:37.464Z"
+        },
+        {
+          "action": "B-restored",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workshop.sqlite\nWorkspace\nUnpaid — revie",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:37.581Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:37.582Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:37.698Z"
+        },
+        {
+          "action": "A-after-undo",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:38.014Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:10:38.014Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:10:38.133Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/restored-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:10:38.270Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:38.373Z",
+      "tap": 14,
+      "click": 0,
+      "keystrokes": 1,
+      "textEntry": 1
+    },
+    {
+      "stage": "SW05",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "tap",
+          "data": "locator('#create-query')",
+          "at": "2026-12-14T12:10:38.374Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:38.483Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:38.618Z"
+        },
+        {
+          "action": "insert",
+          "data": "Correct booking 105",
+          "at": "2026-12-14T12:10:38.620Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:38.622Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:38.751Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:38.866Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+          "at": "2026-12-14T12:10:38.874Z"
+        },
+        {
+          "action": "C-probe",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "editor",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:39.112Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:39.112Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+End",
+          "at": "2026-12-14T12:10:39.214Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.217Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.226Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.228Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.229Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.235Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.237Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.238Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.242Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.244Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.246Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.259Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.267Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.272Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.284Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.294Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.299Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.303Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.311Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.316Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.330Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.337Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.344Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.347Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.351Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.354Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.360Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.365Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.369Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.372Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.379Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.387Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.392Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.399Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.405Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.410Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.414Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.426Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.428Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.430Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.435Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.437Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.439Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.443Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.449Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.454Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.461Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.464Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.467Z"
+        },
+        {
+          "action": "key",
+          "data": "Shift+ArrowLeft",
+          "at": "2026-12-14T12:10:39.477Z"
+        },
+        {
+          "action": "selection-before-execute",
+          "data": "SELECT COUNT(*) AS workshop_count FROM workshops;",
+          "at": "2026-12-14T12:10:39.483Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+Enter",
+          "at": "2026-12-14T12:10:39.484Z"
+        },
+        {
+          "action": "selected-count",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 3 ms\nworkshop_count\n5",
+            "rows": [
+              [
+                "workshop_count"
+              ],
+              [
+                "5"
+              ]
+            ],
+            "active": "editor",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "selected-count.png"
+          },
+          "at": "2026-12-14T12:10:39.767Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#show-tables')",
+          "at": "2026-12-14T12:10:39.767Z"
+        },
+        {
+          "action": "selection-tables",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nTables\nShare\n.sql\nSaved locally\n3 tables:\ntable\npeople\nworkshops\nbookings",
+            "rows": [
+              [
+                "table"
+              ],
+              [
+                "people"
+              ],
+              [
+                "workshops"
+              ],
+              [
+                "bookings"
+              ]
+            ],
+            "active": "show-tables",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:39.998Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: 'workshops', exact: true })",
+          "at": "2026-12-14T12:10:39.998Z"
+        },
+        {
+          "action": "selection-schema",
+          "data": {
+            "editor": "SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nSELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;\nRun\nTables\nShare\n.sql\nSaved locally\ntables / workshops:\npk\tname\ttype\tnull?\n✓\tworkshop_id\tINTEGER\t✓\n\ttitle\tTEXT\t\n\tstarts_on\tTEXT\t\n\tcapacity\tINTEGER\t\n\tfee_twd\tINTEGER\t",
+            "rows": [
+              [
+                "pk",
+                "name",
+                "type",
+                "null?"
+              ],
+              [
+                "✓",
+                "workshop_id",
+                "INTEGER",
+                "✓"
+              ],
+              [
+                "",
+                "title",
+                "TEXT",
+                ""
+              ],
+              [
+                "",
+                "starts_on",
+                "TEXT",
+                ""
+              ],
+              [
+                "",
+                "capacity",
+                "INTEGER",
+                ""
+              ],
+              [
+                "",
+                "fee_twd",
+                "INTEGER",
+                ""
+              ]
+            ],
+            "active": "workshop.sqlite\nWorkspace\nCorrect bookin",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "selection-schema.png"
+          },
+          "at": "2026-12-14T12:10:40.268Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:40.268Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:40.407Z"
+        },
+        {
+          "action": "A-after-selection",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:40.717Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:40.717Z",
+      "tap": 9,
+      "click": 0,
+      "keystrokes": 53,
+      "textEntry": 2
+    },
+    {
+      "stage": "SW06",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:40.718Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Correct booking 105/ }).first()",
+          "at": "2026-12-14T12:10:40.832Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:41.024Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:41.133Z"
+        },
+        {
+          "action": "insert",
+          "data": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+          "at": "2026-12-14T12:10:41.151Z"
+        },
+        {
+          "action": "C-not-run",
+          "data": {
+            "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "editor",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:41.274Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:41.274Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:41.403Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#create-query')",
+          "at": "2026-12-14T12:10:41.601Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:41.716Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:41.833Z"
+        },
+        {
+          "action": "insert",
+          "data": "Verification",
+          "at": "2026-12-14T12:10:41.843Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:41.845Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:41.967Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:42.081Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:10:42.089Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:42.208Z"
+        },
+        {
+          "action": "before-update",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nVerification\nEdit\n+ New query\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 1 ms\nbooking_id\tstatus\tpaid_twd\tnote\tpeople\tworkshops\tbookings\tconfirmed_count\ttotal_paid\n105\twaitlisted\t0\t\t8\t5\t17\t11\t10000",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note",
+                "people",
+                "workshops",
+                "bookings",
+                "confirmed_count",
+                "total_paid"
+              ],
+              [
+                "105",
+                "waitlisted",
+                "0",
+                "",
+                "8",
+                "5",
+                "17",
+                "11",
+                "10000"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "before-update.png"
+          },
+          "at": "2026-12-14T12:10:42.583Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#edit-query')",
+          "at": "2026-12-14T12:10:42.584Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Remove/i }).last()",
+          "at": "2026-12-14T12:10:42.697Z"
+        },
+        {
+          "action": "verification-removed",
+          "data": {
+            "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nRemoved “Verification”\nUndo\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "undo",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:42.936Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:42.936Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Correct booking 105/ }).first()",
+          "at": "2026-12-14T12:10:43.049Z"
+        },
+        {
+          "action": "C-ready",
+          "data": {
+            "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nRemoved “Verification”\nUndo\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:43.362Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:43.363Z"
+        },
+        {
+          "action": "C-result",
+          "data": {
+            "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nRemoved “Verification”\nUndo\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 2 ms\nbooking_id\tstatus\tpaid_twd\tnote\n105\tconfirmed\t900\t已補款, café",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note"
+              ],
+              [
+                "105",
+                "confirmed",
+                "900",
+                "已補款, café"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "C-result.png"
+          },
+          "at": "2026-12-14T12:10:43.735Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#create-query')",
+          "at": "2026-12-14T12:10:43.735Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:43.865Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:43.981Z"
+        },
+        {
+          "action": "insert",
+          "data": "Verification",
+          "at": "2026-12-14T12:10:43.983Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:43.984Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:44.098Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:44.213Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:10:44.216Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:44.333Z"
+        },
+        {
+          "action": "after-update",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nVerification\nEdit\n+ New query\nRemoved “Verification”\nUndo\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 1 ms\nbooking_id\tstatus\tpaid_twd\tnote\tpeople\tworkshops\tbookings\tconfirmed_count\ttotal_paid\n105\tconfirmed\t900\t已補款, café\t8\t5\t17\t12\t10900",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note",
+                "people",
+                "workshops",
+                "bookings",
+                "confirmed_count",
+                "total_paid"
+              ],
+              [
+                "105",
+                "confirmed",
+                "900",
+                "已補款, café",
+                "8",
+                "5",
+                "17",
+                "12",
+                "10900"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "after-update.png"
+          },
+          "at": "2026-12-14T12:10:44.735Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#edit-query')",
+          "at": "2026-12-14T12:10:44.735Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Remove/i }).last()",
+          "at": "2026-12-14T12:10:44.850Z"
+        },
+        {
+          "action": "verification-removed",
+          "data": {
+            "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nRemoved “Verification”\nUndo\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "undo",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:45.098Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:45.098Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:45.197Z"
+        },
+        {
+          "action": "H-current",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:46.020Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:10:46.020Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:10:46.131Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/before-close-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:10:46.250Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:46.812Z",
+      "tap": 26,
+      "click": 0,
+      "keystrokes": 5,
+      "textEntry": 5
+    },
+    {
+      "stage": "SW07",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "same-context close",
+          "data": "http://127.0.0.1:42439/site/#fixtures/workshop.sqlite",
+          "at": "2026-12-14T12:10:46.814Z"
+        },
+        {
+          "action": "same-context open",
+          "data": "http://127.0.0.1:42439/site/index.html",
+          "at": "2026-12-14T12:10:47.222Z"
+        },
+        {
+          "action": "reopened-A",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workshop.sqlite\nWorkspace\nAttendance — 木",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "reopened-A.png"
+          },
+          "at": "2026-12-14T12:10:48.005Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#create-query')",
+          "at": "2026-12-14T12:10:48.005Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:48.175Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:48.298Z"
+        },
+        {
+          "action": "insert",
+          "data": "Verification",
+          "at": "2026-12-14T12:10:48.300Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:48.302Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:48.416Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:48.530Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:10:48.564Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:48.686Z"
+        },
+        {
+          "action": "reopen-verify",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nVerification\nEdit\n+ New query\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 5 ms\nbooking_id\tstatus\tpaid_twd\tnote\tpeople\tworkshops\tbookings\tconfirmed_count\ttotal_paid\n105\tconfirmed\t900\t已補款, café\t8\t5\t17\t12\t10900",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note",
+                "people",
+                "workshops",
+                "bookings",
+                "confirmed_count",
+                "total_paid"
+              ],
+              [
+                "105",
+                "confirmed",
+                "900",
+                "已補款, café",
+                "8",
+                "5",
+                "17",
+                "12",
+                "10900"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "reopen-verify.png"
+          },
+          "at": "2026-12-14T12:10:49.086Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#edit-query')",
+          "at": "2026-12-14T12:10:49.086Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Remove/i }).last()",
+          "at": "2026-12-14T12:10:49.219Z"
+        },
+        {
+          "action": "verification-removed",
+          "data": {
+            "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nRemoved “Verification”\nUndo\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "undo",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:49.467Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:49.467Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:49.574Z"
+        },
+        {
+          "action": "again-A",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:49.884Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:49.884Z",
+      "tap": 9,
+      "click": 0,
+      "keystrokes": 2,
+      "textEntry": 2
+    },
+    {
+      "stage": "SW08",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:10:49.886Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:10:50.001Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/H-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:10:50.141Z"
+        },
+        {
+          "action": "H-exported",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workspace-toggle",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:50.363Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:50.363Z",
+      "tap": 2,
+      "click": 0,
+      "keystrokes": 0,
+      "textEntry": 0
+    },
+    {
+      "stage": "SW09",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "tap",
+          "data": "locator('#download-query')",
+          "at": "2026-12-14T12:10:50.365Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/A2-Attendance — 木刻.sql",
+          "at": "2026-12-14T12:10:50.487Z"
+        },
+        {
+          "action": "sql-exported",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "download-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:50.706Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:50.706Z",
+      "tap": 1,
+      "click": 0,
+      "keystrokes": 0,
+      "textEntry": 0
+    },
+    {
+      "stage": "SW10",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "fresh context",
+          "data": "site/index.html",
+          "at": "2026-12-14T12:10:50.824Z"
+        },
+        {
+          "action": "fresh-receiver",
+          "data": {
+            "editor": "",
+            "note": "",
+            "body": "new.db\nWorkspace\nUntitled query\nEdit\nSave query\nRun\nTables\nShare\n.sql\nSaved locally\n\nRun SQL query to see the results\nor load the demo database.\n\nClick the logo anytime to start from scratch.\n\nVisit settings to enable sharing.\n\nFunctions • About",
+            "rows": [],
+            "active": "new.db\nWorkspace\nUntitled query\nEdit\nSav",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:51.806Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:10:51.806Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#open-workspace')",
+          "at": "2026-12-14T12:10:52.054Z"
+        },
+        {
+          "action": "file",
+          "data": "core/Y18/320x480/H-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:10:52.229Z"
+        },
+        {
+          "action": "imported-SW10",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workspace-toggle",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:52.882Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:52.882Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Unpaid — review/ }).first()",
+          "at": "2026-12-14T12:10:53.008Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:53.203Z"
+        },
+        {
+          "action": "received-B",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\n5 rows, took 1 ms\nbooking_id\tperson_id\tworkshop_id\tstatus\n104\t7\t11\tcancelled\n109\t6\t12\twaitlisted\n112\t1\t13\tcancelled\n115\t3\t14\tcancelled\n117\t4\t15\tcancelled",
+            "rows": [
+              [
+                "booking_id",
+                "person_id",
+                "workshop_id",
+                "status"
+              ],
+              [
+                "104",
+                "7",
+                "11",
+                "cancelled"
+              ],
+              [
+                "109",
+                "6",
+                "12",
+                "waitlisted"
+              ],
+              [
+                "112",
+                "1",
+                "13",
+                "cancelled"
+              ],
+              [
+                "115",
+                "3",
+                "14",
+                "cancelled"
+              ],
+              [
+                "117",
+                "4",
+                "15",
+                "cancelled"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "received-B.png"
+          },
+          "at": "2026-12-14T12:10:53.623Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#create-query')",
+          "at": "2026-12-14T12:10:53.623Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#query-name')",
+          "at": "2026-12-14T12:10:53.762Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:53.899Z"
+        },
+        {
+          "action": "insert",
+          "data": "Verification",
+          "at": "2026-12-14T12:10:53.906Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#submit-query')",
+          "at": "2026-12-14T12:10:53.909Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:10:54.038Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:54.148Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+          "at": "2026-12-14T12:10:54.157Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#execute')",
+          "at": "2026-12-14T12:10:54.275Z"
+        },
+        {
+          "action": "received-verify",
+          "data": {
+            "editor": "SELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nVerification\nEdit\n+ New query\nSELECT b.booking_id,b.status,b.paid_twd,b.note,(SELECT count(*) FROM people) AS people,(SELECT count(*) FROM workshops) AS workshops,(SELECT count(*) FROM bookings) AS bookings,(SELECT count(*) FROM confirmed_roster) AS confirmed_count,(SELECT sum(paid_twd) FROM bookings) AS total_paid FROM bookings b WHERE b.booking_id=105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 2 ms\nbooking_id\tstatus\tpaid_twd\tnote\tpeople\tworkshops\tbookings\tconfirmed_count\ttotal_paid\n105\tconfirmed\t900\t已補款, café\t8\t5\t17\t12\t10900",
+            "rows": [
+              [
+                "booking_id",
+                "status",
+                "paid_twd",
+                "note",
+                "people",
+                "workshops",
+                "bookings",
+                "confirmed_count",
+                "total_paid"
+              ],
+              [
+                "105",
+                "confirmed",
+                "900",
+                "已補款, café",
+                "8",
+                "5",
+                "17",
+                "12",
+                "10900"
+              ]
+            ],
+            "active": "execute",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "received-verify.png"
+          },
+          "at": "2026-12-14T12:10:54.701Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#edit-query')",
+          "at": "2026-12-14T12:10:54.701Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Remove/i }).last()",
+          "at": "2026-12-14T12:10:54.838Z"
+        },
+        {
+          "action": "verification-removed",
+          "data": {
+            "editor": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nCorrect booking 105\nEdit\n+ New query\nRemoved “Verification”\nUndo\nUPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "undo",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:55.090Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:10:55.090Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:10:55.198Z"
+        },
+        {
+          "action": "received-A",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:55.503Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:10:55.503Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:10:55.625Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/received-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:10:55.771Z"
+        }
+      ],
+      "at": "2026-12-14T12:10:55.876Z",
+      "tap": 16,
+      "click": 0,
+      "keystrokes": 2,
+      "textEntry": 2
+    },
+    {
+      "stage": "SW11",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#create-query')",
+            "rev": true,
+            "count": 12,
+            "path": [
+              "workspace-toggle",
+              "db-name",
+              "reset",
+              "workshop.sqlite\nWorkspace\n",
+              "download-query",
+              "save",
+              "show-tables",
+              "execute",
+              "editor",
+              "dismiss",
+              "undo",
+              "note-preview"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                213.015625,
+                64,
+                98.984375,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:56.317Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:56.317Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#query-name')",
+            "rev": false,
+            "count": 0,
+            "path": [],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                32,
+                142.8125,
+                256,
+                40.78125
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:56.430Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:56.430Z"
+        },
+        {
+          "action": "insert",
+          "data": "Notes — 回訪",
+          "at": "2026-12-14T12:10:56.435Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#submit-query')",
+            "rev": false,
+            "count": 4,
+            "path": [
+              "query-name",
+              "query-note",
+              "copy-sql",
+              "cancel-query"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                212.40625,
+                372.359375,
+                75.59375,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:56.564Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:56.564Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#editor')",
+            "rev": false,
+            "count": 3,
+            "path": [
+              "create-query",
+              "undo",
+              "dismiss"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "3px none rgb(24, 37, 53)",
+              "boxShadow": "rgb(8, 106, 181) 0px 0px 0px 1px inset",
+              "rect": [
+                8,
+                168,
+                304,
+                158.71875
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:56.754Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:56.754Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT note FROM bookings WHERE booking_id = 105;",
+          "at": "2026-12-14T12:10:56.757Z"
+        },
+        {
+          "action": "D-created",
+          "data": {
+            "editor": "SELECT note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nNotes — 回訪\nEdit\n+ New query\nRemoved “Verification”\nUndo\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "editor",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:57.000Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#choose-query')",
+            "rev": true,
+            "count": 5,
+            "path": [
+              "editor",
+              "dismiss",
+              "undo",
+              "create-query",
+              "edit-query"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                8,
+                64,
+                139.28125,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:57.169Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:57.169Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+            "rev": false,
+            "count": 3,
+            "path": [
+              "choose-query",
+              "close-queries",
+              "query-search"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                17,
+                212.1875,
+                286,
+                72.1875
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:57.436Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:57.436Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#choose-query')",
+            "rev": true,
+            "count": 0,
+            "path": [],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                8,
+                64,
+                153.015625,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:57.623Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:57.623Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "getByRole('button', { name: /Notes — 回訪/ }).first()",
+            "rev": false,
+            "count": 6,
+            "path": [
+              "choose-query",
+              "close-queries",
+              "query-search",
+              "Attendance — 木刻",
+              "Unpaid — review",
+              "Correct booking 105"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                17,
+                402.75,
+                286,
+                68.1875
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:57.907Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:57.907Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#editor')",
+            "rev": false,
+            "count": 5,
+            "path": [
+              "choose-query",
+              "edit-query",
+              "create-query",
+              "undo",
+              "dismiss"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "3px none rgb(24, 37, 53)",
+              "boxShadow": "rgb(8, 106, 181) 0px 0px 0px 1px inset",
+              "rect": [
+                8,
+                168,
+                304,
+                100.796875
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:58.242Z"
+        },
+        {
+          "action": "D-focused",
+          "data": {
+            "editor": "SELECT note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nNotes — 回訪\nEdit\n+ New query\nRemoved “Verification”\nUndo\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "editor",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "D-focused.png"
+          },
+          "at": "2026-12-14T12:10:58.382Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+Enter",
+          "at": "2026-12-14T12:10:58.382Z"
+        },
+        {
+          "action": "D-result",
+          "data": {
+            "editor": "SELECT note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nNotes — 回訪\nEdit\n+ New query\nRemoved “Verification”\nUndo\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 0 ms\nnote\n已補款, café",
+            "rows": [
+              [
+                "note"
+              ],
+              [
+                "已補款, café"
+              ]
+            ],
+            "active": "editor",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "D-result.png"
+          },
+          "at": "2026-12-14T12:10:58.703Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#edit-query')",
+            "rev": false,
+            "count": 9,
+            "path": [
+              "editor",
+              "@Escape",
+              "execute",
+              "show-tables",
+              "save",
+              "download-query",
+              "reset",
+              "db-name",
+              "workspace-toggle",
+              "choose-query"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                165.015625,
+                64,
+                44,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:58.933Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:58.933Z"
+        },
+        {
+          "action": "rename form",
+          "data": [
+            [
+              "query-name",
+              "Notes — 回訪"
+            ],
+            [
+              "query-note",
+              ""
+            ]
+          ],
+          "at": "2026-12-14T12:10:59.033Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#query-name')",
+            "rev": false,
+            "count": 0,
+            "path": [],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                32,
+                169.21875,
+                256,
+                40.78125
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:59.045Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:10:59.045Z"
+        },
+        {
+          "action": "insert",
+          "data": "Notes — 105 回訪",
+          "at": "2026-12-14T12:10:59.047Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#submit-query')",
+            "rev": false,
+            "count": 4,
+            "path": [
+              "query-name",
+              "query-note",
+              "remove-query",
+              "cancel-query"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                223.296875,
+                345.96875,
+                64.703125,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:59.113Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:59.113Z"
+        },
+        {
+          "action": "D-renamed",
+          "data": {
+            "editor": "SELECT note FROM bookings WHERE booking_id = 105;",
+            "note": "",
+            "body": "workshop.sqlite\nWorkspace\nNotes — 105 回訪\nEdit\n+ New query\nRemoved “Verification”\nUndo\nSELECT note FROM bookings WHERE booking_id = 105;\nRun\nTables\nShare\n.sql\nSaved locally\n1 rows, took 0 ms\nnote\n已補款, café",
+            "rows": [
+              [
+                "note"
+              ],
+              [
+                "已補款, café"
+              ]
+            ],
+            "active": "edit-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:59.318Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#choose-query')",
+            "rev": true,
+            "count": 1,
+            "path": [
+              "edit-query"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                8,
+                64,
+                153.015625,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:59.369Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:59.369Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+            "rev": false,
+            "count": 3,
+            "path": [
+              "choose-query",
+              "close-queries",
+              "query-search"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                17,
+                204.1875,
+                286,
+                72.1875
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:59.556Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:59.556Z"
+        },
+        {
+          "action": "return-A",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:10:59.842Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#workspace-toggle')",
+            "rev": true,
+            "count": 1,
+            "path": [
+              "choose-query"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                203.046875,
+                5.5,
+                108.953125,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:59.882Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:10:59.882Z"
+        },
+        {
+          "action": "focus",
+          "data": {
+            "to": "locator('#export-workspace')",
+            "rev": false,
+            "count": 1,
+            "path": [
+              "workspace-toggle"
+            ],
+            "style": {
+              "focusVisible": true,
+              "outline": "2px solid rgb(8, 106, 181)",
+              "boxShadow": "none",
+              "rect": [
+                39.390625,
+                60.984375,
+                265.21875,
+                44
+              ]
+            }
+          },
+          "at": "2026-12-14T12:10:59.999Z"
+        },
+        {
+          "action": "key",
+          "data": "Enter",
+          "at": "2026-12-14T12:11:00.000Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/keyboard-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:11:00.013Z"
+        }
+      ],
+      "at": "2026-12-14T12:11:00.208Z",
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 74,
+      "textEntry": 3
+    },
+    {
+      "stage": "SW12",
+      "outcome": "observed",
+      "events": [
+        {
+          "action": "fresh context",
+          "data": "site/index.html",
+          "at": "2026-12-14T12:11:00.481Z"
+        },
+        {
+          "action": "fresh-receiver",
+          "data": {
+            "editor": "",
+            "note": "",
+            "body": "new.db\nWorkspace\nUntitled query\nEdit\nSave query\nRun\nTables\nShare\n.sql\nSaved locally\n\nRun SQL query to see the results\nor load the demo database.\n\nClick the logo anytime to start from scratch.\n\nVisit settings to enable sharing.\n\nFunctions • About",
+            "rows": [],
+            "active": "new.db\nWorkspace\nUntitled query\nEdit\nSav",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:01.357Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:11:01.357Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#open-workspace')",
+          "at": "2026-12-14T12:11:01.505Z"
+        },
+        {
+          "action": "file",
+          "data": "core/Y18/320x480/H-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:11:01.645Z"
+        },
+        {
+          "action": "imported-SW12",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workspace-toggle",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:02.299Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:11:02.299Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Unpaid — review/ }).first()",
+          "at": "2026-12-14T12:11:02.452Z"
+        },
+        {
+          "action": "touch-B",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:02.762Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#editor')",
+          "at": "2026-12-14T12:11:02.763Z"
+        },
+        {
+          "action": "key",
+          "data": "Control+a",
+          "at": "2026-12-14T12:11:02.863Z"
+        },
+        {
+          "action": "insert",
+          "data": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+          "at": "2026-12-14T12:11:02.873Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:11:02.883Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:11:03.017Z"
+        },
+        {
+          "action": "touch-A",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:03.332Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:11:03.332Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Unpaid — review/ }).first()",
+          "at": "2026-12-14T12:11:03.430Z"
+        },
+        {
+          "action": "touch-desc",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "touch-desc.png"
+          },
+          "at": "2026-12-14T12:11:03.769Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:11:03.769Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:11:03.897Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/descending-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:11:04.018Z"
+        },
+        {
+          "action": "fresh context",
+          "data": "site/index.html",
+          "at": "2026-12-14T12:11:04.311Z"
+        },
+        {
+          "action": "fresh-receiver",
+          "data": {
+            "editor": "",
+            "note": "",
+            "body": "new.db\nWorkspace\nUntitled query\nEdit\nSave query\nRun\nTables\nShare\n.sql\nSaved locally\n\nRun SQL query to see the results\nor load the demo database.\n\nClick the logo anytime to start from scratch.\n\nVisit settings to enable sharing.\n\nFunctions • About",
+            "rows": [],
+            "active": "new.db\nWorkspace\nUntitled query\nEdit\nSav",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:05.164Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:11:05.164Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#open-workspace')",
+          "at": "2026-12-14T12:11:05.298Z"
+        },
+        {
+          "action": "file",
+          "data": "core/Y18/320x480/descending-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:11:05.428Z"
+        },
+        {
+          "action": "imported-SW12",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workspace-toggle",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:06.082Z"
+        },
+        {
+          "action": "received-desc",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "workspace-toggle",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320,
+            "screenshot": "received-desc.png"
+          },
+          "at": "2026-12-14T12:11:06.217Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:11:06.217Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Attendance — 木刻/ }).first()",
+          "at": "2026-12-14T12:11:06.337Z"
+        },
+        {
+          "action": "received-touch-A",
+          "data": {
+            "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認",
+            "body": "workshop.sqlite\nWorkspace\nAttendance — 木刻\nEdit\n+ New query\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:06.664Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#choose-query')",
+          "at": "2026-12-14T12:11:06.664Z"
+        },
+        {
+          "action": "tap",
+          "data": "getByRole('button', { name: /Unpaid — review/ }).first()",
+          "at": "2026-12-14T12:11:06.763Z"
+        },
+        {
+          "action": "received-touch-B",
+          "data": {
+            "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch.",
+            "body": "workshop.sqlite\nWorkspace\nUnpaid — review\nEdit\n+ New query\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nRun\nTables\nShare\n.sql\nSaved locally\nRun SQL query to see the results",
+            "rows": [],
+            "active": "choose-query",
+            "viewport": {
+              "width": 320,
+              "height": 480,
+              "visualViewportScale": 1
+            },
+            "scrollWidth": 320
+          },
+          "at": "2026-12-14T12:11:07.062Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#workspace-toggle')",
+          "at": "2026-12-14T12:11:07.062Z"
+        },
+        {
+          "action": "tap",
+          "data": "locator('#export-workspace')",
+          "at": "2026-12-14T12:11:07.163Z"
+        },
+        {
+          "action": "download",
+          "data": "core/Y18/320x480/re-export-workshop.sqlite.workspace.json",
+          "at": "2026-12-14T12:11:07.306Z"
+        }
+      ],
+      "at": "2026-12-14T12:11:07.409Z",
+      "tap": 19,
+      "click": 0,
+      "keystrokes": 1,
+      "textEntry": 1
+    }
+  ]
+}

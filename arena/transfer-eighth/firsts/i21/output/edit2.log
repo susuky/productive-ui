@@ -1,0 +1,46 @@
+assign [
+  'plaintext-only',
+  '  Hi  \n\n世界  \n',
+  '  Hi  \n\n世界  \n',
+  '  Hi  \n\n世界  \n',
+  12
+]
+insert [
+  'plaintext-only',
+  '  Hi  \n\n\n世界  \n\n',
+  '  Hi  世界  ',
+  '  Hi  <div><br></div><div>世界  </div><div><br></div>',
+  0
+]
+enter [
+  'plaintext-only',
+  '  Hi  \n\n\n世界  \n\n\n',
+  '  Hi  世界  \n',
+  '  Hi  <div><br></div><div>世界  </div><div>\n<br></div>',
+  1
+]
+assign [
+  'plaintext-only',
+  "select 'a';\nselect 'b';\n",
+  "select 'a';\nselect 'b';\n",
+  "select 'a';\nselect 'b';\n",
+  23
+]
+insert [
+  'plaintext-only',
+  "select 'a';\nselect 'b';\n\n",
+  "select 'a';select 'b';",
+  "select 'a';<div>select 'b';</div><div><br></div>",
+  0
+]
+enter [
+  'plaintext-only',
+  "select 'a';\nselect 'b';\n\n\n",
+  "select 'a';select 'b';\n",
+  "select 'a';<div>select 'b';</div><div>\n<br></div>",
+  1
+]
+assign [ 'plaintext-only', '', '', '', 0 ]
+insert [ 'plaintext-only', '', '', '', 0 ]
+enter [ 'plaintext-only', '\n\n', '\n\n', '\n\n', 0 ]
+[ [ 0, 1, 8192 ], [ 2, 1, 16384 ], [ 2, 0, 16384 ], [ 2, 1, 16384 ] ]

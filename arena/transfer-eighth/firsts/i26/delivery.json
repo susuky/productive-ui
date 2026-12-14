@@ -1,0 +1,101 @@
+{
+  "startedAt": "2026-12-14T11:26:06.173641632Z",
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "result": "pass",
+      "scope": "Original product opened over loopback HTTP before changes. Verified six open loans, item return, Undo, single checkout, reload, JSON download, Undo to complete sample.",
+      "evidence": [
+        "output/original.png",
+        "output/baseline.log"
+      ]
+    },
+    {
+      "result": "pass",
+      "scope": "Desktop Chromium, en-US, actual CSS and visual viewport 1440 × 900, scale and device pixel ratio 1. Keyboard Tab, Shift+Tab, arrow keys, Enter, Escape, date segments and multiline entry. Disambiguated Jamie Park M-001 and M-007, two available drill copies, removed T-024, switched member, blocked T-001 and invalid due date, committed L-009 once, reopened with a blank next loan. Verified search and all five status filters, individual return, reload, Undo, old product data at the same path, a competing tab and a single checkout.",
+      "evidence": [
+        "output/keyboard-initial.cjs",
+        "output/final.log",
+        "output/final-basket.png"
+      ]
+    },
+    {
+      "result": "pass",
+      "scope": "With two matching rows displayed, JSON exactly equaled the whole expected workspace. Strict CSV parse matched all ten columns of each of 13 items from 9 loans, including dates, returned state, accents, Chinese, quotes, commas and line breaks. Fresh browser context rejected an invalid import, imported the downloaded file, reloaded and undid the return then the checkout back to the complete sample.",
+      "evidence": [
+        "output/final-northbank.json",
+        "output/final-loan-items.csv",
+        "output/final-csv.log"
+      ]
+    },
+    {
+      "result": "pass",
+      "scope": "Chromium isMobile and hasTouch, en-US. Each phone used 32 taps in the main flow including changing member, removing every item and refilling, note, review, checkout, next member, partial then full return, reopen and Undo. Actual CSS and visual viewports stayed 390 × 640 and 320 × 480 with scale 1, device pixel ratio 1, touch points 1, no horizontal overflow. Inspected representative screenshots.",
+      "evidence": [
+        "output/touch.cjs",
+        "output/final-touch.log",
+        "output/final-320-open.png",
+        "output/final-320-review.png",
+        "output/final-390-tools.png",
+        "output/final-390-partial.png"
+      ]
+    },
+    {
+      "result": "pass",
+      "scope": "Ctrl+Enter with an empty basket and unavailable results left records untouched. Toggling the same ID removed it. Three-tool checkout used one action, a returned copy could be lent again, and Undo restored each state across reload. On each phone imported a desktop JSON into a new context, undid twice, rejected a duplicate outstanding asset, scrolled the picker and basket by touch, checked out at least eight tools with a long note, then undid the checkout.",
+      "evidence": [
+        "output/extra.cjs",
+        "output/final-extra.log"
+      ]
+    },
+    {
+      "result": "pass",
+      "scope": "Each phone used an imported working date of 2026-12-26, a default due date of 2027-01-02, and touch focus with keyboard date entry to set 2027-01-13. The item return used the working date. Undo restored exact nested custom fields on members, assets, loans and items.",
+      "evidence": [
+        "output/date.cjs",
+        "output/date.log"
+      ]
+    },
+    {
+      "result": "pass",
+      "scope": "Localhost-only HTTP at /desk/index.html with outside requests blocked. Zero outside requests or page errors in the final workflows. Native application JS passed syntax check. Visual lint at 1440 × 900 and 320 × 480 reported no issues. Retained the actual mobile run in place of the duplicate lint image. Browsers and temporary servers closed.",
+      "evidence": [
+        "output/harness.cjs",
+        "output/layout/report.json",
+        "output/layout/page-1440x900.png"
+      ]
+    }
+  ],
+  "priorFailures": [
+    "The system Chromium command lookup returned no binary on PATH. The bundled Chromium worked in Playwright. The initial visual lint launcher exited early due to host browser sandbox availability (output/lint1.log). Repeated lint with installed Playwright managing Chromium via output/chrome.cjs.",
+    "The first combined source write was rejected as invalid. A split command was misclassified as an external worker and a helper failed to store a missing result. Rechecked the same request, then used the dedicated file writer for source text. No extra workers were used.",
+    "Date field segment entry initially lost the value. Set the minimum only when it changes. Retained output/keys1.log and output/keys1-failure.png. Full date entry passed on the final version.",
+    "Loan search Enter moved focus and erroneously activated Return. Prevented the default key action. Retained output/keys2.log and output/keys2-failure.png. The final keyboard check verifies separate focus and activation.",
+    "Bottom edge of the two-line note met the footer at 320 px (output/taps1-320-review.png). Reduced narrow-screen padding to leave space.",
+    "The first Ctrl+Enter test exposed a collision with the picker Enter handler and checkout of an unintended copy in a test context. Excluded modified Enter from the picker. Retained output/extra1.log and output/extra1-failure.png. Final shortcut tests passed."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "design": "Kept the Northbank green ledger and native controls. Desktop places identity, basket and terms beside the searchable catalog. A phone keeps review and checkout actions within reach while the catalog or basket scrolls. Selection, availability, focus and totals change immediately without an animation delay. Self-reviewed screenshots and workflows within the assigned run. Original source and license metadata are in site/original/.",
+  "queueEvidence": {
+    "method": "Queued statuses were observed. The service exposes creation and final update but no separate queue exit timestamp. First-command UTC intervals below include process launch and are upper bounds, so no elapsed time was deducted. The image observation overlapped other work.",
+    "queuedToFirstRunnerTimestampUpperBoundSeconds": [
+      2.225,
+      4.877,
+      3.5
+    ],
+    "jobIds": [
+      "1f0713aa14794135a4ee5b09c7280bd5",
+      "d9d4b162cb7945d1815901bc666d3f62",
+      "47b6971ff6db4dbfa40f3732e50d1a28",
+      "73b439b356f94488aa9aee74a19561f8"
+    ]
+  },
+  "endedAt": "2026-12-14T11:40:45.673547Z",
+  "observedWorkingSeconds": 879.5
+}

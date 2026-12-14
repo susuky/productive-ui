@@ -1,0 +1,121 @@
+{
+  "alias": "Y09",
+  "started": "2026-12-14T12:57:54.925Z",
+  "configuredViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "actualViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "visualViewportScale": 1,
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "touchPoints": 1,
+  "scrollWidth": 390,
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "fresh context; open /index.html",
+        "tap locator('#filesButton')",
+        "tap locator('#importWork')",
+        "choose sample.json"
+      ],
+      "settleMs": 6200,
+      "screenshot": "step-1.png",
+      "at": "2026-12-14T12:58:01.927Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "2026-12-14 Loans Opened sample.json. Open Overdue Partial Returned All Open M-008 2026-12-13 2026-12-20 花園整地，週日歸還。 T-016 Return T-020 Return Open M-002 2026-12-11 2026-12-18 T-021 Return Partial M-007"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "tap locator('#newLoan')",
+        "tap getByRole('button', { name: /^.+ M-001$/ })",
+        "tap getByRole('button', { name: /^[^·]+ T-002$/ })",
+        "tap getByRole('button', { name: /^[^·]+ T-003$/ })",
+        "tap getByRole('button', { name: /^Review/ })",
+        "tap + enter \"2026-12-21\" in locator('#due')",
+        "tap + enter \"Bench repair\" in locator('#note')"
+      ],
+      "settleMs": 700,
+      "screenshot": "step-2.png",
+      "at": "2026-12-14T12:58:03.905Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "2026-12-14 Loans Opened sample.json. Open Overdue Partial Returned All Open M-008 2026-12-13 2026-12-20 花園整地，週日歸還。 T-016 Return T-020 Return Open M-002 2026-12-11 2026-12-18 T-021 Return Partial M-007 Review loan Cancel M-001 Change Basket · 2 Add tools T-002 Remove T-003 Remove 2026-12-14 2026-12-21 Note Bench repair Check out 2 tools"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "tap getByRole('button', { name: /^Check out/ })",
+        "tap getByRole('button', { name: /Return .*T-002/ })",
+        "tap + enter \"M-001\" in locator('#search')"
+      ],
+      "settleMs": 6200,
+      "screenshot": "step-3.png",
+      "at": "2026-12-14T12:58:10.618Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "2026-12-14 Loans Open Overdue Partial Returned All M-001 Partial M-001 2026-12-14 2026-12-21 Bench repair T-002 2026-12-14 T-003 Return Open M-001 2026-12-07 2026-12-15 T-010 Return"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "tap locator('#filesButton')",
+        "tap locator('#exportWork')",
+        "download handoff-northbank.json",
+        "clean receiver /index.html",
+        "tap locator('#filesButton')",
+        "tap locator('#importWork')",
+        "choose handoff-northbank.json",
+        "tap getByRole('button', { name: /Return .*T-003/ })"
+      ],
+      "settleMs": 6200,
+      "screenshot": "step-4.png",
+      "at": "2026-12-14T12:58:18.127Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "2026-12-14 Loans T-003 returned · L-009 complete Open Overdue Partial Returned All Open M-008 2026-12-13 2026-12-20 花園整地，週日歸還。 T-016 Return T-020 Return Open M-002 2026-12-11 2026-12-18 T-021 Return Partial M-007"
+    }
+  ],
+  "sourceErrors": [],
+  "externalRequests": [],
+  "errors": [],
+  "finished": "2026-12-14T12:58:18.128Z"
+}

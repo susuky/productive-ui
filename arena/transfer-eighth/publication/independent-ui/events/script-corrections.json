@@ -1,0 +1,74 @@
+[
+  {
+    "origin": "events/journey-390-a.jsonl",
+    "step": "activate #results>p>a[href=\"transfer-eighth-study.html\"]",
+    "screen": "screens/journey-390-a-stopped.png",
+    "failure": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+    "cause": "連結導頁時讀取前一頁的焦點，舊 DOM 正在卸載。",
+    "correction": "等待被啟用連結的目標 URL 與 load 事件，再讀焦點。",
+    "repeat": "events/journey-390-b.jsonl"
+  },
+  {
+    "origin": "events/journey-320-a.jsonl",
+    "step": "activate #results>p>a[href=\"transfer-eighth-study.html\"]",
+    "screen": "screens/journey-320-a-stopped.png",
+    "failure": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+    "cause": "連結導頁時讀取前一頁的焦點，舊 DOM 正在卸載。",
+    "correction": "等待被啟用連結的目標 URL 與 load 事件，再讀焦點。",
+    "repeat": "events/journey-320-b.jsonl"
+  },
+  {
+    "origin": "events/journey-1440-a.jsonl",
+    "step": "from-task-cue-desk",
+    "screen": "screens/journey-1440-a-stopped.png",
+    "failure": "Error: Run preselected eighth-cue-desk",
+    "cause": "Run 首頁在 arena.js 完成前採樣，首筆值為預設 Queue，隨後的截圖已顯示 Rehearsal cues。",
+    "correction": "等待被啟用連結的目標 URL 與 load 事件，再讀選單。",
+    "repeat": "events/journey-1440-b.jsonl"
+  },
+  {
+    "origin": "events/deep-390-a.jsonl",
+    "step": "focus #cue-desk a[href*=\"run=eighth-i25\"]",
+    "screen": "screens/deep-390-a-stopped.png",
+    "failure": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+    "cause": "連結導頁時讀取前一頁的焦點，舊 DOM 正在卸載。",
+    "correction": "等待被啟用連結的目標 URL 與 load 事件，再讀焦點。",
+    "repeat": "events/deep-390-b.jsonl"
+  },
+  {
+    "origin": "events/deep-320-a.jsonl",
+    "step": "focus #cue-desk a[href*=\"run=eighth-i25\"]",
+    "screen": "screens/deep-320-a-stopped.png",
+    "failure": "page.evaluate: Execution context was destroyed, most likely because of a navigation",
+    "cause": "連結導頁時讀取前一頁的焦點，舊 DOM 正在卸載。",
+    "correction": "等待被啟用連結的目標 URL 與 load 事件，再讀焦點。",
+    "repeat": "events/deep-320-b.jsonl"
+  },
+  {
+    "origin": "events/discover-390-d.jsonl",
+    "step": "activate #clear-skills",
+    "screen": "screens/discover-390-d-stopped.png",
+    "failure": "locator.waitFor: Timeout 3800ms exceeded.",
+    "cause": "有相符結果時 Clear filters 隱藏。測試腳本假設該按鈕一直可見。",
+    "correction": "零結果使用 Clear filters，有結果後由 Arena 首頁開始下一筆搜尋。",
+    "repeat": "events/discover-390-e.jsonl"
+  },
+  {
+    "origin": "events/discover-1440-d.jsonl",
+    "step": "activate #clear-skills",
+    "screen": "screens/discover-1440-d-stopped.png",
+    "failure": "locator.waitFor: Timeout 3800ms exceeded.",
+    "cause": "有相符結果時 Clear filters 隱藏。測試腳本假設該按鈕一直可見。",
+    "correction": "零結果使用 Clear filters，有結果後由 Arena 首頁開始下一筆搜尋。",
+    "repeat": "events/discover-1440-e.jsonl"
+  },
+  {
+    "origin": "events/discover-320-d.jsonl",
+    "step": "activate #clear-skills",
+    "screen": "screens/discover-320-d-stopped.png",
+    "failure": "locator.waitFor: Timeout 3800ms exceeded.",
+    "cause": "有相符結果時 Clear filters 隱藏。測試腳本假設該按鈕一直可見。",
+    "correction": "零結果使用 Clear filters，有結果後由 Arena 首頁開始下一筆搜尋。",
+    "repeat": "events/discover-320-e.jsonl"
+  }
+]

@@ -1,0 +1,142 @@
+{
+  "status": "accept",
+  "phase": "pre-freeze-method-recheck",
+  "at": "2026-12-14T08:16:49.678573+00:00",
+  "initialRecord": "results.json",
+  "initialStatus": "pending",
+  "nativeRecheck": "recheck-native.json",
+  "sourceFormatsByViewport": 6,
+  "exactStatementSelections": 3,
+  "inputOracles": {
+    "cue": true,
+    "loans": true,
+    "sql": true
+  },
+  "assignment": {
+    "positions": {
+      "release": [
+        3,
+        2,
+        2,
+        2
+      ],
+      "candidate": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "no-skill": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "oil-ui": [
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    "before": {
+      "release before candidate": 5,
+      "release before no-skill": 5,
+      "release before oil-ui": 5,
+      "candidate before no-skill": 4,
+      "candidate before oil-ui": 4,
+      "no-skill before oil-ui": 5
+    },
+    "adjacent": {
+      "release -> candidate": 2,
+      "release -> no-skill": 3,
+      "release -> oil-ui": 2,
+      "candidate -> release": 2,
+      "candidate -> no-skill": 2,
+      "candidate -> oil-ui": 2,
+      "no-skill -> release": 2,
+      "no-skill -> candidate": 2,
+      "no-skill -> oil-ui": 3,
+      "oil-ui -> release": 2,
+      "oil-ui -> candidate": 3,
+      "oil-ui -> no-skill": 2
+    },
+    "taskPrecedence": {
+      "cue-desk": {
+        "release before candidate": 2,
+        "release before no-skill": 1,
+        "release before oil-ui": 2,
+        "candidate before no-skill": 1,
+        "candidate before oil-ui": 1,
+        "no-skill before oil-ui": 2
+      },
+      "tool-loans": {
+        "release before candidate": 2,
+        "release before no-skill": 2,
+        "release before oil-ui": 2,
+        "candidate before no-skill": 1,
+        "candidate before oil-ui": 2,
+        "no-skill before oil-ui": 2
+      },
+      "sql-workspaces": {
+        "release before candidate": 1,
+        "release before no-skill": 2,
+        "release before oil-ui": 1,
+        "candidate before no-skill": 2,
+        "candidate before oil-ui": 1,
+        "no-skill before oil-ui": 1
+      }
+    },
+    "designated": 720,
+    "productChecks": 432,
+    "visualScenes": 432,
+    "pairsPerOutcome": 54
+  },
+  "planning": {
+    "tasks": 3,
+    "conditions": 4,
+    "attempts": 3,
+    "submissions": 36,
+    "distinctAliases": 36,
+    "builderRunsAtCheck": 0,
+    "changedAssignmentFields": [
+      "position"
+    ],
+    "independentReviewGroups": 9
+  },
+  "adoption": {
+    "allRequired": true,
+    "visual": {
+      "pair": [
+        "candidate",
+        "oil-ui"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9
+    },
+    "overall": {
+      "pair": [
+        "candidate",
+        "release"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9,
+      "minimumWinsPerTask": 2
+    },
+    "function": "For every task and each of its twelve core checks, candidate passes across three attempts must be at least formal-release passes. Candidate task totals must not decline. No new major data loss/corruption; preserve the complete upstream and original working features. Failed, blocked and unobserved are not passes. Pooled gains cannot offset a regressed core check.",
+    "usageRelation": "Actual token/cost observations remain null until the Host exposes them. The 20% efficiency goal stays unmet and no efficiency improvement is claimed. A candidate passing every functional and preference gate may be released as that measured improvement; the joint plan efficiency checkbox remains open.",
+    "comparativeEvidence": "For a task/core, if either candidate or release has no observed pass/fail result across its attempts, non-regression is unresolved even when both pass counts are zero. A confirmed all-fail comparison is reported as such; do not describe it as functional correctness. Preserve blocked/unobserved denominators and exclude unresolved evidence from a release decision."
+  },
+  "usage": {
+    "hostTokenFieldsExposed": false,
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "efficiencyGate": "unmet",
+    "evidence": "Host collaboration metadata exposes model, effort and agent status, with no actual token or cost counters. Source size and duration are not substitutes."
+  },
+  "preservedInitialIssues": [
+    "320px selection overran statement in the first probe. Verified the exact selected text using Shift+ArrowLeft in the recheck.",
+    "The original first method decision remains pending in results.json. This record supersedes it for the amended method only."
+  ]
+}

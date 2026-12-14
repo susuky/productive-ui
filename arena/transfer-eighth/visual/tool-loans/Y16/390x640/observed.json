@@ -1,0 +1,227 @@
+{
+  "alias": "Y16",
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "scroll": [
+    0,
+    0
+  ],
+  "width": 390,
+  "settleMs": 4800,
+  "deviceScaleFactor": 1,
+  "isMobile": true,
+  "hasTouch": true,
+  "browser": "159.0.8154.6",
+  "locale": "en-US",
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "action": "Open sample.json",
+      "actions": [
+        [
+          "open",
+          "Y16",
+          "http://127.0.0.1:46019/index.html",
+          {
+            "actualViewport": [
+              390,
+              640
+            ],
+            "visualViewportScale": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "width": 390
+          }
+        ],
+        [
+          "tap",
+          "locator('#filesButton')"
+        ],
+        [
+          "tap",
+          "locator('#importWork')"
+        ],
+        [
+          "choose",
+          "original/sample.json"
+        ]
+      ],
+      "screenshot": "step-1.png",
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 390,
+      "at": "2026-12-14T11:40:48.376Z",
+      "elapsedMs": 5433,
+      "excerpt": "Northbank Tool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\n\nOpened sample.json.\n\nOpen\nOverdue\nPartial\nReturned\nAll\n陳雨安\nM-008\nL-008\n2 out\n2026-12-13\n2026-12-20\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan Vale\nM-002\nL-007\n1 out\n2026-12-11\n2026-12-18\nStep ladder\nT-021\nReturn\nJamie Park\nM-007\nL-006\n1 of 2 out\n2026-12-10\n2026-12-14\nToday\nCase, charger and two batteries.\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nR"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "action": "M-001 + T-002 and T-003, due 2026-12-21, note Bench repair, before commit",
+      "actions": [
+        [
+          "tap",
+          "locator('#newLoan')"
+        ],
+        [
+          "tap",
+          "getByRole('button', { name: /M-001/ })"
+        ],
+        [
+          "tap",
+          "getByRole('button', { name: /T-002/ })"
+        ],
+        [
+          "tap",
+          "getByRole('button', { name: /T-003/ })"
+        ],
+        [
+          "tap",
+          "locator('#review')"
+        ],
+        [
+          "fill",
+          "locator('#due')",
+          "2026-12-21"
+        ],
+        [
+          "fill",
+          "locator('textarea')",
+          "Bench repair"
+        ]
+      ],
+      "screenshot": "step-2.png",
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 390,
+      "at": "2026-12-14T11:40:54.172Z",
+      "elapsedMs": 11229,
+      "excerpt": "-08\n2026-12-13\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nDetail sander\nT-006\nReturn\nJamie Park\nM-001\nL-004\n1 out\n2026-12-07\n2026-12-15\nSpirit level, 90 cm\nT-010\nReturn\nEllis Bell\nM-009\nL-003\n1 out\n2026-12-04\n2026-12-11\nOverdue\nRaised beds by the east gate.\nGarden fork\nT-017\nReturn\nReview loan\nCancel\nJamie ParkM-001\nChange\nmember\n\nBasket\nAdd tools\nCordless drillT-002\nCordless drillT-003\nBorrowed\nDue\nNote\n2 tools\nCheck out"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "action": "Commit, return T-002, find M-001",
+      "actions": [
+        [
+          "tap",
+          "getByRole('button', { name: /Check out/ })"
+        ],
+        [
+          "tap",
+          "getByRole('button', { name: /Return .*T-002/ })"
+        ],
+        [
+          "fill",
+          "locator('#search')",
+          "M-001"
+        ]
+      ],
+      "screenshot": "step-3.png",
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 390,
+      "at": "2026-12-14T11:40:59.409Z",
+      "elapsedMs": 16466,
+      "excerpt": "Northbank Tool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\n\nOpen\nOverdue\nPartial\nReturned\nAll\nJamie Park\nM-001\nL-009\n1 of 2 out\n2026-12-14\n2026-12-21\nBench repair\nCordless drill\nT-002\nReturned\n2026-12-14\nCordless drill\nT-003\nReturn\nJamie Park\nM-001\nL-004\n1 out\n2026-12-07\n2026-12-15\nSpirit level, 90 cm\nT-010\nReturn"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "action": "Download JSON, open file in a new context, return T-003",
+      "actions": [
+        [
+          "tap",
+          "locator('#filesButton')"
+        ],
+        [
+          "tap",
+          "locator('#exportWork')"
+        ],
+        [
+          "download",
+          "northbank.json",
+          "visual/Y16/390x640/transfer.json"
+        ],
+        [
+          "open",
+          "Y16",
+          "http://127.0.0.1:46019/index.html",
+          {
+            "actualViewport": [
+              390,
+              640
+            ],
+            "visualViewportScale": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "width": 390
+          }
+        ],
+        [
+          "tap",
+          "locator('#filesButton')"
+        ],
+        [
+          "tap",
+          "locator('#importWork')"
+        ],
+        [
+          "choose",
+          "review/group-2/visual/Y16/390x640/transfer.json"
+        ],
+        [
+          "tap",
+          "getByRole('button', { name: /Return .*T-003/ })"
+        ]
+      ],
+      "screenshot": "step-4.png",
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 390,
+      "at": "2026-12-14T11:41:05.685Z",
+      "elapsedMs": 22742,
+      "excerpt": "Northbank Tool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\n\nT-003 returned · L-009 complete\n\nOpen\nOverdue\nPartial\nReturned\nAll\n陳雨安\nM-008\nL-008\n2 out\n2026-12-13\n2026-12-20\n花園整地，週日歸還。\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\nMorgan Vale\nM-002\nL-007\n1 out\n2026-12-11\n2026-12-18\nStep ladder\nT-021\nReturn\nJamie Park\nM-007\nL-006\n1 of 2 out\n2026-12-10\n2026-12-14\nToday\nCase, charger and two batteries.\nCordless drill\nT-001\nReturn\nStud fi"
+    }
+  ]
+}

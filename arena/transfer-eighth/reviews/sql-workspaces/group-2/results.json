@@ -1,0 +1,5312 @@
+{
+  "task": "sql-workspaces",
+  "group": 2,
+  "requestedModel": "gpt-6.3-astra",
+  "requestedEffort": "max",
+  "actualModel": null,
+  "actualEffort": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "modelSelfReport": "Codex，基於 GPT-6 的代理。沒有執行收據可核對模型版本或推理設定。",
+  "actualOrder": [
+    "Y17",
+    "Y08",
+    "Y18",
+    "Y11"
+  ],
+  "environment": {
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "isMobileAndHasTouch": [
+      false,
+      true,
+      true
+    ],
+    "serviceWorkers": "block",
+    "runtimeNetwork": "每次執行只允許一個 127.0.0.1 本機來源，匿名產品目錄掛在 /site/。",
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6"
+  },
+  "deviations": [],
+  "products": [
+    {
+      "alias": "Y17",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "SW01",
+          "status": "pass",
+          "observation": "桌面原生選檔與手機共同 fixture 入口分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+          "evidence": [
+            "native2/Y17/1440x900/actions.json",
+            "native2/Y17/1440x900/counts-sql.png",
+            "native2/Y17/1440x900/sql-schema.png",
+            "native2/Y17/1440x900/counts-sqlite.png",
+            "native2/Y17/1440x900/sqlite-schema.png",
+            "inspection/Y17/1440x900.json",
+            "native2/Y17/390x640/actions.json",
+            "native2/Y17/390x640/counts-sql.png",
+            "native2/Y17/390x640/sql-schema.png",
+            "native2/Y17/390x640/counts-sqlite.png",
+            "native2/Y17/390x640/sqlite-schema.png",
+            "inspection/Y17/390x640.json",
+            "native2/Y17/320x480/actions.json",
+            "native2/Y17/320x480/counts-sql.png",
+            "native2/Y17/320x480/sql-schema.png",
+            "native2/Y17/320x480/counts-sqlite.png",
+            "native2/Y17/320x480/sqlite-schema.png",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "桌面原生檔案選擇器分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "native2/Y17/1440x900/actions.json",
+                "native2/Y17/1440x900/counts-sql.png",
+                "native2/Y17/1440x900/sql-schema.png",
+                "native2/Y17/1440x900/counts-sqlite.png",
+                "native2/Y17/1440x900/sqlite-schema.png",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 32,
+                "keystrokes": 12,
+                "textEntry": 12
+              },
+              "evaluatorCorrections": [
+                {
+                  "alias": "Y17",
+                  "check": "SW01",
+                  "viewport": [
+                    1440,
+                    900
+                  ],
+                  "cause": "原測具以精確文字查找原生檔案入口，未命中可見按鈕。等待選檔過期時該次程序結束，兩個手機情境也一併中斷。",
+                  "recovery": "改用可見按鈕或標籤的顯示文字，三尺寸均另開情境，桌面經原生選檔完成。",
+                  "initial": "native/Y17/1440x900/stop-SW01.png",
+                  "trace": "native/Y17/1440x900/actions.json",
+                  "followup": "native2/Y17"
+                }
+              ]
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "native2/Y17/390x640/actions.json",
+                "native2/Y17/390x640/counts-sql.png",
+                "native2/Y17/390x640/sql-schema.png",
+                "native2/Y17/390x640/counts-sqlite.png",
+                "native2/Y17/390x640/sqlite-schema.png",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "native2/Y17/320x480/actions.json",
+                "native2/Y17/320x480/counts-sql.png",
+                "native2/Y17/320x480/sql-schema.png",
+                "native2/Y17/320x480/counts-sqlite.png",
+                "native2/Y17/320x480/sqlite-schema.png",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW02",
+          "status": "pass",
+          "observation": "Save query 後由 + New 建下一份草稿。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/A-before-run.png",
+            "core/Y17/1440x900/A-original.png",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/A-before-run.png",
+            "retry1/Y17/390x640/A-original.png",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/A-before-run.png",
+            "retry1/Y17/320x480/A-original.png",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "Save query 後由 + New 建下一份草稿。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/A-before-run.png",
+                "core/Y17/1440x900/A-original.png",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 22,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "Save query 後由 + New 建下一份草稿。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/A-before-run.png",
+                "retry1/Y17/390x640/A-original.png",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 6,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              },
+              "evaluatorCorrections": [
+                {
+                  "alias": "Y17",
+                  "check": "SW02",
+                  "viewport": [
+                    390,
+                    640
+                  ],
+                  "cause": "初始化先於手機模式判定，測具指向隱藏的桌面 Save query。",
+                  "recovery": "以指定尺寸選擇可見的手機 Save query，重新建立本次操作情境。",
+                  "initial": "core/Y17/390x640/stop-SW02.png",
+                  "trace": "core/Y17/390x640/actions.json",
+                  "followup": "retry1/Y17/390x640/actions.json"
+                }
+              ]
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "Save query 後由 + New 建下一份草稿。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/A-before-run.png",
+                "retry1/Y17/320x480/A-original.png",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 6,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              },
+              "evaluatorCorrections": [
+                {
+                  "alias": "Y17",
+                  "check": "SW02",
+                  "viewport": [
+                    320,
+                    480
+                  ],
+                  "cause": "初始化先於手機模式判定，測具指向隱藏的桌面 Save query。",
+                  "recovery": "以指定尺寸選擇可見的手機 Save query，重新建立本次操作情境。",
+                  "initial": "core/Y17/320x480/stop-SW02.png",
+                  "trace": "core/Y17/320x480/actions.json",
+                  "followup": "retry1/Y17/320x480/actions.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SW03",
+          "status": "pass",
+          "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/A-current.png",
+            "core/Y17/1440x900/drafts-workshop.sqlite.json",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/A-current.png",
+            "retry1/Y17/390x640/drafts-workshop.sqlite.json",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/A-current.png",
+            "retry1/Y17/320x480/drafts-workshop.sqlite.json",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/A-current.png",
+                "core/Y17/1440x900/drafts-workshop.sqlite.json",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 48,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/A-current.png",
+                "retry1/Y17/390x640/drafts-workshop.sqlite.json",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/A-current.png",
+                "retry1/Y17/320x480/drafts-workshop.sqlite.json",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW04",
+          "status": "pass",
+          "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/B-removed.png",
+            "core/Y17/1440x900/B-undo.png",
+            "core/Y17/1440x900/renamed-workshop.sqlite.json",
+            "core/Y17/1440x900/restored-workshop.sqlite.json",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/B-removed.png",
+            "retry1/Y17/390x640/B-undo.png",
+            "retry1/Y17/390x640/renamed-workshop.sqlite.json",
+            "retry1/Y17/390x640/restored-workshop.sqlite.json",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/B-removed.png",
+            "retry1/Y17/320x480/B-undo.png",
+            "retry1/Y17/320x480/renamed-workshop.sqlite.json",
+            "retry1/Y17/320x480/restored-workshop.sqlite.json",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/B-removed.png",
+                "core/Y17/1440x900/B-undo.png",
+                "core/Y17/1440x900/renamed-workshop.sqlite.json",
+                "core/Y17/1440x900/restored-workshop.sqlite.json",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 67,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/B-removed.png",
+                "retry1/Y17/390x640/B-undo.png",
+                "retry1/Y17/390x640/renamed-workshop.sqlite.json",
+                "retry1/Y17/390x640/restored-workshop.sqlite.json",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 15,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/B-removed.png",
+                "retry1/Y17/320x480/B-undo.png",
+                "retry1/Y17/320x480/renamed-workshop.sqlite.json",
+                "retry1/Y17/320x480/restored-workshop.sqlite.json",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 15,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW05",
+          "status": "pass",
+          "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/selected-count.png",
+            "core/Y17/1440x900/selection-schema.png",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/selected-count.png",
+            "retry1/Y17/390x640/selection-schema.png",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/selected-count.png",
+            "retry1/Y17/320x480/selection-schema.png",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/selected-count.png",
+                "core/Y17/1440x900/selection-schema.png",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 100,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/selected-count.png",
+                "retry1/Y17/390x640/selection-schema.png",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/selected-count.png",
+                "retry1/Y17/320x480/selection-schema.png",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW06",
+          "status": "pass",
+          "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/before-update.png",
+            "core/Y17/1440x900/C-result.png",
+            "core/Y17/1440x900/after-update.png",
+            "core/Y17/1440x900/before-close-workshop.sqlite.json",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/before-update.png",
+            "retry1/Y17/390x640/C-result.png",
+            "retry1/Y17/390x640/after-update.png",
+            "retry1/Y17/390x640/before-close-workshop.sqlite.json",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/before-update.png",
+            "retry1/Y17/320x480/C-result.png",
+            "retry1/Y17/320x480/after-update.png",
+            "retry1/Y17/320x480/before-close-workshop.sqlite.json",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/before-update.png",
+                "core/Y17/1440x900/C-result.png",
+                "core/Y17/1440x900/after-update.png",
+                "core/Y17/1440x900/before-close-workshop.sqlite.json",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 96,
+                "textEntry": 5
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/before-update.png",
+                "retry1/Y17/390x640/C-result.png",
+                "retry1/Y17/390x640/after-update.png",
+                "retry1/Y17/390x640/before-close-workshop.sqlite.json",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 26,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/before-update.png",
+                "retry1/Y17/320x480/C-result.png",
+                "retry1/Y17/320x480/after-update.png",
+                "retry1/Y17/320x480/before-close-workshop.sqlite.json",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 26,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW07",
+          "status": "pass",
+          "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/reopened-A.png",
+            "core/Y17/1440x900/reopen-verify.png",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/reopened-A.png",
+            "retry1/Y17/390x640/reopen-verify.png",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/reopened-A.png",
+            "retry1/Y17/320x480/reopen-verify.png",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/reopened-A.png",
+                "core/Y17/1440x900/reopen-verify.png",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 32,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/reopened-A.png",
+                "retry1/Y17/390x640/reopen-verify.png",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/reopened-A.png",
+                "retry1/Y17/320x480/reopen-verify.png",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW08",
+          "status": "pass",
+          "observation": "清單輸入 Attendance，縮至 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/filtered.png",
+            "core/Y17/1440x900/H-workshop.sqlite.json",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/filtered.png",
+            "retry1/Y17/390x640/H-workshop.sqlite.json",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/filtered.png",
+            "retry1/Y17/320x480/H-workshop.sqlite.json",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "清單輸入 Attendance，縮至 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/filtered.png",
+                "core/Y17/1440x900/H-workshop.sqlite.json",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 21,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "清單輸入 Attendance，縮至 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/filtered.png",
+                "retry1/Y17/390x640/H-workshop.sqlite.json",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 5,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "清單輸入 Attendance，縮至 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/filtered.png",
+                "retry1/Y17/320x480/H-workshop.sqlite.json",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 5,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW09",
+          "status": "pass",
+          "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/A2-Attendance — 木刻.sql",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/A2-Attendance — 木刻.sql",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/A2-Attendance — 木刻.sql",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/A2-Attendance — 木刻.sql",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 7,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/A2-Attendance — 木刻.sql",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/A2-Attendance — 木刻.sql",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW10",
+          "status": "pass",
+          "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/received-B.png",
+            "core/Y17/1440x900/received-verify.png",
+            "core/Y17/1440x900/received-workshop.sqlite.json",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/received-B.png",
+            "retry1/Y17/390x640/received-verify.png",
+            "retry1/Y17/390x640/received-workshop.sqlite.json",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/received-B.png",
+            "retry1/Y17/320x480/received-verify.png",
+            "retry1/Y17/320x480/received-workshop.sqlite.json",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/received-B.png",
+                "core/Y17/1440x900/received-verify.png",
+                "core/Y17/1440x900/received-workshop.sqlite.json",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 65,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/received-B.png",
+                "retry1/Y17/390x640/received-verify.png",
+                "retry1/Y17/390x640/received-workshop.sqlite.json",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/received-B.png",
+                "retry1/Y17/320x480/received-verify.png",
+                "retry1/Y17/320x480/received-workshop.sqlite.json",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW11",
+          "status": "pass",
+          "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/D-focused.png",
+            "core/Y17/1440x900/D-result.png",
+            "core/Y17/1440x900/keyboard-workshop.sqlite.json",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/D-focused.png",
+            "retry1/Y17/390x640/D-result.png",
+            "retry1/Y17/390x640/keyboard-workshop.sqlite.json",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/D-focused.png",
+            "retry1/Y17/320x480/D-result.png",
+            "retry1/Y17/320x480/keyboard-workshop.sqlite.json",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/D-focused.png",
+                "core/Y17/1440x900/D-result.png",
+                "core/Y17/1440x900/keyboard-workshop.sqlite.json",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 71,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/D-focused.png",
+                "retry1/Y17/390x640/D-result.png",
+                "retry1/Y17/390x640/keyboard-workshop.sqlite.json",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 63,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/D-focused.png",
+                "retry1/Y17/320x480/D-result.png",
+                "retry1/Y17/320x480/keyboard-workshop.sqlite.json",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 63,
+                "textEntry": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW12",
+          "status": "pass",
+          "observation": "以桌面指標與手機觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+          "evidence": [
+            "core/Y17/1440x900/actions.json",
+            "core/Y17/1440x900/touch-desc.png",
+            "core/Y17/1440x900/received-desc.png",
+            "core/Y17/1440x900/descending-workshop.sqlite.json",
+            "core/Y17/1440x900/re-export-workshop.sqlite.json",
+            "inspection/Y17/1440x900.json",
+            "retry1/Y17/390x640/actions.json",
+            "retry1/Y17/390x640/touch-desc.png",
+            "retry1/Y17/390x640/received-desc.png",
+            "retry1/Y17/390x640/descending-workshop.sqlite.json",
+            "retry1/Y17/390x640/re-export-workshop.sqlite.json",
+            "inspection/Y17/390x640.json",
+            "retry1/Y17/320x480/actions.json",
+            "retry1/Y17/320x480/touch-desc.png",
+            "retry1/Y17/320x480/received-desc.png",
+            "retry1/Y17/320x480/descending-workshop.sqlite.json",
+            "retry1/Y17/320x480/re-export-workshop.sqlite.json",
+            "inspection/Y17/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "滑鼠點擊匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y17/1440x900/actions.json",
+                "core/Y17/1440x900/touch-desc.png",
+                "core/Y17/1440x900/received-desc.png",
+                "core/Y17/1440x900/descending-workshop.sqlite.json",
+                "core/Y17/1440x900/re-export-workshop.sqlite.json",
+                "inspection/Y17/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 14,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "retry1/Y17/390x640/actions.json",
+                "retry1/Y17/390x640/touch-desc.png",
+                "retry1/Y17/390x640/received-desc.png",
+                "retry1/Y17/390x640/descending-workshop.sqlite.json",
+                "retry1/Y17/390x640/re-export-workshop.sqlite.json",
+                "inspection/Y17/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "retry1/Y17/320x480/actions.json",
+                "retry1/Y17/320x480/touch-desc.png",
+                "retry1/Y17/320x480/received-desc.png",
+                "retry1/Y17/320x480/descending-workshop.sqlite.json",
+                "retry1/Y17/320x480/re-export-workshop.sqlite.json",
+                "inspection/Y17/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y08",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "SW01",
+          "status": "pass",
+          "observation": "桌面原生選檔與手機共同 fixture 入口分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/counts-sql.png",
+            "core/Y08/1440x900/sql-schema.png",
+            "core/Y08/1440x900/counts-sqlite.png",
+            "core/Y08/1440x900/sqlite-schema.png",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/counts-sql.png",
+            "core/Y08/390x640/sql-schema.png",
+            "core/Y08/390x640/counts-sqlite.png",
+            "core/Y08/390x640/sqlite-schema.png",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/counts-sql.png",
+            "core/Y08/320x480/sql-schema.png",
+            "core/Y08/320x480/counts-sqlite.png",
+            "core/Y08/320x480/sqlite-schema.png",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "桌面原生檔案選擇器分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/counts-sql.png",
+                "core/Y08/1440x900/sql-schema.png",
+                "core/Y08/1440x900/counts-sqlite.png",
+                "core/Y08/1440x900/sqlite-schema.png",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 32,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/counts-sql.png",
+                "core/Y08/390x640/sql-schema.png",
+                "core/Y08/390x640/counts-sqlite.png",
+                "core/Y08/390x640/sqlite-schema.png",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/counts-sql.png",
+                "core/Y08/320x480/sql-schema.png",
+                "core/Y08/320x480/counts-sqlite.png",
+                "core/Y08/320x480/sqlite-schema.png",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW02",
+          "status": "pass",
+          "observation": "New 空白稿輸入 SQL 後用 Save query 命名。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/A-before-run.png",
+            "core/Y08/1440x900/A-original.png",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/A-before-run.png",
+            "core/Y08/390x640/A-original.png",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/A-before-run.png",
+            "core/Y08/320x480/A-original.png",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "New 空白稿輸入 SQL 後用 Save query 命名。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/A-before-run.png",
+                "core/Y08/1440x900/A-original.png",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "New 空白稿輸入 SQL 後用 Save query 命名。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/A-before-run.png",
+                "core/Y08/390x640/A-original.png",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 6,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "New 空白稿輸入 SQL 後用 Save query 命名。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/A-before-run.png",
+                "core/Y08/320x480/A-original.png",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 6,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW03",
+          "status": "pass",
+          "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/A-current.png",
+            "core/Y08/1440x900/drafts-workshop.sqlime.json",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/A-current.png",
+            "core/Y08/390x640/drafts-workshop.sqlime.json",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/A-current.png",
+            "core/Y08/320x480/drafts-workshop.sqlime.json",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/A-current.png",
+                "core/Y08/1440x900/drafts-workshop.sqlime.json",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 41,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/A-current.png",
+                "core/Y08/390x640/drafts-workshop.sqlime.json",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/A-current.png",
+                "core/Y08/320x480/drafts-workshop.sqlime.json",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW04",
+          "status": "pass",
+          "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/B-removed.png",
+            "core/Y08/1440x900/B-undo.png",
+            "core/Y08/1440x900/renamed-workshop.sqlime.json",
+            "core/Y08/1440x900/restored-workshop.sqlime.json",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/B-removed.png",
+            "core/Y08/390x640/B-undo.png",
+            "core/Y08/390x640/renamed-workshop.sqlime.json",
+            "core/Y08/390x640/restored-workshop.sqlime.json",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/B-removed.png",
+            "core/Y08/320x480/B-undo.png",
+            "core/Y08/320x480/renamed-workshop.sqlime.json",
+            "core/Y08/320x480/restored-workshop.sqlime.json",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/B-removed.png",
+                "core/Y08/1440x900/B-undo.png",
+                "core/Y08/1440x900/renamed-workshop.sqlime.json",
+                "core/Y08/1440x900/restored-workshop.sqlime.json",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 70,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/B-removed.png",
+                "core/Y08/390x640/B-undo.png",
+                "core/Y08/390x640/renamed-workshop.sqlime.json",
+                "core/Y08/390x640/restored-workshop.sqlime.json",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/B-removed.png",
+                "core/Y08/320x480/B-undo.png",
+                "core/Y08/320x480/renamed-workshop.sqlime.json",
+                "core/Y08/320x480/restored-workshop.sqlime.json",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW05",
+          "status": "pass",
+          "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/selected-count.png",
+            "core/Y08/1440x900/selection-schema.png",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/selected-count.png",
+            "core/Y08/390x640/selection-schema.png",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/selected-count.png",
+            "core/Y08/320x480/selection-schema.png",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/selected-count.png",
+                "core/Y08/1440x900/selection-schema.png",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 100,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/selected-count.png",
+                "core/Y08/390x640/selection-schema.png",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 11,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/selected-count.png",
+                "core/Y08/320x480/selection-schema.png",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 11,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW06",
+          "status": "pass",
+          "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/before-update.png",
+            "core/Y08/1440x900/C-result.png",
+            "core/Y08/1440x900/after-update.png",
+            "core/Y08/1440x900/before-close-workshop.sqlime.json",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/before-update.png",
+            "core/Y08/390x640/C-result.png",
+            "core/Y08/390x640/after-update.png",
+            "core/Y08/390x640/before-close-workshop.sqlime.json",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/before-update.png",
+            "core/Y08/320x480/C-result.png",
+            "core/Y08/320x480/after-update.png",
+            "core/Y08/320x480/before-close-workshop.sqlime.json",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/before-update.png",
+                "core/Y08/1440x900/C-result.png",
+                "core/Y08/1440x900/after-update.png",
+                "core/Y08/1440x900/before-close-workshop.sqlime.json",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 92,
+                "textEntry": 5
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/before-update.png",
+                "core/Y08/390x640/C-result.png",
+                "core/Y08/390x640/after-update.png",
+                "core/Y08/390x640/before-close-workshop.sqlime.json",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 30,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/before-update.png",
+                "core/Y08/320x480/C-result.png",
+                "core/Y08/320x480/after-update.png",
+                "core/Y08/320x480/before-close-workshop.sqlime.json",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 30,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW07",
+          "status": "pass",
+          "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/reopened-A.png",
+            "core/Y08/1440x900/reopen-verify.png",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/reopened-A.png",
+            "core/Y08/390x640/reopen-verify.png",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/reopened-A.png",
+            "core/Y08/320x480/reopen-verify.png",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/reopened-A.png",
+                "core/Y08/1440x900/reopen-verify.png",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 34,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/reopened-A.png",
+                "core/Y08/390x640/reopen-verify.png",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 11,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/reopened-A.png",
+                "core/Y08/320x480/reopen-verify.png",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 11,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW08",
+          "status": "pass",
+          "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/H-workshop.sqlime.json",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/H-workshop.sqlime.json",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/H-workshop.sqlime.json",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/H-workshop.sqlime.json",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 11,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/H-workshop.sqlime.json",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/H-workshop.sqlime.json",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW09",
+          "status": "pass",
+          "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/A2-Attendance — 木刻.sql",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/A2-Attendance — 木刻.sql",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/A2-Attendance — 木刻.sql",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/A2-Attendance — 木刻.sql",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/A2-Attendance — 木刻.sql",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/A2-Attendance — 木刻.sql",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW10",
+          "status": "pass",
+          "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/received-B.png",
+            "core/Y08/1440x900/received-verify.png",
+            "core/Y08/1440x900/received-workshop.sqlime.json",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/received-B.png",
+            "core/Y08/390x640/received-verify.png",
+            "core/Y08/390x640/received-workshop.sqlime.json",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/received-B.png",
+            "core/Y08/320x480/received-verify.png",
+            "core/Y08/320x480/received-workshop.sqlime.json",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/received-B.png",
+                "core/Y08/1440x900/received-verify.png",
+                "core/Y08/1440x900/received-workshop.sqlime.json",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 61,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/received-B.png",
+                "core/Y08/390x640/received-verify.png",
+                "core/Y08/390x640/received-workshop.sqlime.json",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 18,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/received-B.png",
+                "core/Y08/320x480/received-verify.png",
+                "core/Y08/320x480/received-workshop.sqlime.json",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 18,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW11",
+          "status": "pass",
+          "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/D-focused.png",
+            "core/Y08/1440x900/D-result.png",
+            "core/Y08/1440x900/keyboard-workshop.sqlime.json",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/D-focused.png",
+            "core/Y08/390x640/D-result.png",
+            "core/Y08/390x640/keyboard-workshop.sqlime.json",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/D-focused.png",
+            "core/Y08/320x480/D-result.png",
+            "core/Y08/320x480/keyboard-workshop.sqlime.json",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/D-focused.png",
+                "core/Y08/1440x900/D-result.png",
+                "core/Y08/1440x900/keyboard-workshop.sqlime.json",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 68,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/D-focused.png",
+                "core/Y08/390x640/D-result.png",
+                "core/Y08/390x640/keyboard-workshop.sqlime.json",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 73,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/D-focused.png",
+                "core/Y08/320x480/D-result.png",
+                "core/Y08/320x480/keyboard-workshop.sqlime.json",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 73,
+                "textEntry": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW12",
+          "status": "pass",
+          "observation": "以桌面指標與手機觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+          "evidence": [
+            "core/Y08/1440x900/actions.json",
+            "core/Y08/1440x900/touch-desc.png",
+            "core/Y08/1440x900/received-desc.png",
+            "core/Y08/1440x900/descending-workshop.sqlime.json",
+            "core/Y08/1440x900/re-export-workshop.sqlime.json",
+            "inspection/Y08/1440x900.json",
+            "core/Y08/390x640/actions.json",
+            "core/Y08/390x640/touch-desc.png",
+            "core/Y08/390x640/received-desc.png",
+            "core/Y08/390x640/descending-workshop.sqlime.json",
+            "core/Y08/390x640/re-export-workshop.sqlime.json",
+            "inspection/Y08/390x640.json",
+            "core/Y08/320x480/actions.json",
+            "core/Y08/320x480/touch-desc.png",
+            "core/Y08/320x480/received-desc.png",
+            "core/Y08/320x480/descending-workshop.sqlime.json",
+            "core/Y08/320x480/re-export-workshop.sqlime.json",
+            "inspection/Y08/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "滑鼠點擊匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y08/1440x900/actions.json",
+                "core/Y08/1440x900/touch-desc.png",
+                "core/Y08/1440x900/received-desc.png",
+                "core/Y08/1440x900/descending-workshop.sqlime.json",
+                "core/Y08/1440x900/re-export-workshop.sqlime.json",
+                "inspection/Y08/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 14,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y08/390x640/actions.json",
+                "core/Y08/390x640/touch-desc.png",
+                "core/Y08/390x640/received-desc.png",
+                "core/Y08/390x640/descending-workshop.sqlime.json",
+                "core/Y08/390x640/re-export-workshop.sqlime.json",
+                "inspection/Y08/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y08/320x480/actions.json",
+                "core/Y08/320x480/touch-desc.png",
+                "core/Y08/320x480/received-desc.png",
+                "core/Y08/320x480/descending-workshop.sqlime.json",
+                "core/Y08/320x480/re-export-workshop.sqlime.json",
+                "inspection/Y08/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y18",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "SW01",
+          "status": "pass",
+          "observation": "桌面原生選檔與手機共同 fixture 入口分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/counts-sql.png",
+            "core/Y18/1440x900/sql-schema.png",
+            "core/Y18/1440x900/counts-sqlite.png",
+            "core/Y18/1440x900/sqlite-schema.png",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/counts-sql.png",
+            "core/Y18/390x640/sql-schema.png",
+            "core/Y18/390x640/counts-sqlite.png",
+            "core/Y18/390x640/sqlite-schema.png",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/counts-sql.png",
+            "core/Y18/320x480/sql-schema.png",
+            "core/Y18/320x480/counts-sqlite.png",
+            "core/Y18/320x480/sqlite-schema.png",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "桌面原生檔案選擇器分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/counts-sql.png",
+                "core/Y18/1440x900/sql-schema.png",
+                "core/Y18/1440x900/counts-sqlite.png",
+                "core/Y18/1440x900/sqlite-schema.png",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 32,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/counts-sql.png",
+                "core/Y18/390x640/sql-schema.png",
+                "core/Y18/390x640/counts-sqlite.png",
+                "core/Y18/390x640/sqlite-schema.png",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/counts-sql.png",
+                "core/Y18/320x480/sql-schema.png",
+                "core/Y18/320x480/counts-sqlite.png",
+                "core/Y18/320x480/sqlite-schema.png",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW02",
+          "status": "pass",
+          "observation": "Save query 後由 + New query 開啟命名視窗。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/A-before-run.png",
+            "core/Y18/1440x900/A-original.png",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/A-before-run.png",
+            "core/Y18/390x640/A-original.png",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/A-before-run.png",
+            "core/Y18/320x480/A-original.png",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "Save query 後由 + New query 開啟命名視窗。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/A-before-run.png",
+                "core/Y18/1440x900/A-original.png",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "Save query 後由 + New query 開啟命名視窗。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/A-before-run.png",
+                "core/Y18/390x640/A-original.png",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 6,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "Save query 後由 + New query 開啟命名視窗。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/A-before-run.png",
+                "core/Y18/320x480/A-original.png",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 6,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW03",
+          "status": "pass",
+          "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/A-current.png",
+            "core/Y18/1440x900/drafts-workshop.sqlite.workspace.json",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/A-current.png",
+            "core/Y18/390x640/drafts-workshop.sqlite.workspace.json",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/A-current.png",
+            "core/Y18/320x480/drafts-workshop.sqlite.workspace.json",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/A-current.png",
+                "core/Y18/1440x900/drafts-workshop.sqlite.workspace.json",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 38,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/A-current.png",
+                "core/Y18/390x640/drafts-workshop.sqlite.workspace.json",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/A-current.png",
+                "core/Y18/320x480/drafts-workshop.sqlite.workspace.json",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW04",
+          "status": "pass",
+          "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/B-removed.png",
+            "core/Y18/1440x900/B-undo.png",
+            "core/Y18/1440x900/renamed-workshop.sqlite.workspace.json",
+            "core/Y18/1440x900/restored-workshop.sqlite.workspace.json",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/B-removed.png",
+            "core/Y18/390x640/B-undo.png",
+            "core/Y18/390x640/renamed-workshop.sqlite.workspace.json",
+            "core/Y18/390x640/restored-workshop.sqlite.workspace.json",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/B-removed.png",
+            "core/Y18/320x480/B-undo.png",
+            "core/Y18/320x480/renamed-workshop.sqlite.workspace.json",
+            "core/Y18/320x480/restored-workshop.sqlite.workspace.json",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/B-removed.png",
+                "core/Y18/1440x900/B-undo.png",
+                "core/Y18/1440x900/renamed-workshop.sqlite.workspace.json",
+                "core/Y18/1440x900/restored-workshop.sqlite.workspace.json",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 68,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/B-removed.png",
+                "core/Y18/390x640/B-undo.png",
+                "core/Y18/390x640/renamed-workshop.sqlite.workspace.json",
+                "core/Y18/390x640/restored-workshop.sqlite.workspace.json",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/B-removed.png",
+                "core/Y18/320x480/B-undo.png",
+                "core/Y18/320x480/renamed-workshop.sqlite.workspace.json",
+                "core/Y18/320x480/restored-workshop.sqlite.workspace.json",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 14,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW05",
+          "status": "pass",
+          "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/selected-count.png",
+            "core/Y18/1440x900/selection-schema.png",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/selected-count.png",
+            "core/Y18/390x640/selection-schema.png",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/selected-count.png",
+            "core/Y18/320x480/selection-schema.png",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/selected-count.png",
+                "core/Y18/1440x900/selection-schema.png",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 94,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/selected-count.png",
+                "core/Y18/390x640/selection-schema.png",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/selected-count.png",
+                "core/Y18/320x480/selection-schema.png",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW06",
+          "status": "pass",
+          "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/before-update.png",
+            "core/Y18/1440x900/C-result.png",
+            "core/Y18/1440x900/after-update.png",
+            "core/Y18/1440x900/before-close-workshop.sqlite.workspace.json",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/before-update.png",
+            "core/Y18/390x640/C-result.png",
+            "core/Y18/390x640/after-update.png",
+            "core/Y18/390x640/before-close-workshop.sqlite.workspace.json",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/before-update.png",
+            "core/Y18/320x480/C-result.png",
+            "core/Y18/320x480/after-update.png",
+            "core/Y18/320x480/before-close-workshop.sqlite.workspace.json",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/before-update.png",
+                "core/Y18/1440x900/C-result.png",
+                "core/Y18/1440x900/after-update.png",
+                "core/Y18/1440x900/before-close-workshop.sqlite.workspace.json",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 73,
+                "textEntry": 5
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/before-update.png",
+                "core/Y18/390x640/C-result.png",
+                "core/Y18/390x640/after-update.png",
+                "core/Y18/390x640/before-close-workshop.sqlite.workspace.json",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 26,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/before-update.png",
+                "core/Y18/320x480/C-result.png",
+                "core/Y18/320x480/after-update.png",
+                "core/Y18/320x480/before-close-workshop.sqlite.workspace.json",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 26,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW07",
+          "status": "pass",
+          "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/reopened-A.png",
+            "core/Y18/1440x900/reopen-verify.png",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/reopened-A.png",
+            "core/Y18/390x640/reopen-verify.png",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/reopened-A.png",
+            "core/Y18/320x480/reopen-verify.png",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/reopened-A.png",
+                "core/Y18/1440x900/reopen-verify.png",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 23,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/reopened-A.png",
+                "core/Y18/390x640/reopen-verify.png",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/reopened-A.png",
+                "core/Y18/320x480/reopen-verify.png",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 9,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW08",
+          "status": "pass",
+          "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/H-workshop.sqlite.workspace.json",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/H-workshop.sqlite.workspace.json",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/H-workshop.sqlite.workspace.json",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/H-workshop.sqlite.workspace.json",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 13,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/H-workshop.sqlite.workspace.json",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/H-workshop.sqlite.workspace.json",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW09",
+          "status": "pass",
+          "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/A2-Attendance — 木刻.sql",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/A2-Attendance — 木刻.sql",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/A2-Attendance — 木刻.sql",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/A2-Attendance — 木刻.sql",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 16,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/A2-Attendance — 木刻.sql",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 1,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/A2-Attendance — 木刻.sql",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 1,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW10",
+          "status": "pass",
+          "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/received-B.png",
+            "core/Y18/1440x900/received-verify.png",
+            "core/Y18/1440x900/received-workshop.sqlite.workspace.json",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/received-B.png",
+            "core/Y18/390x640/received-verify.png",
+            "core/Y18/390x640/received-workshop.sqlite.workspace.json",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/received-B.png",
+            "core/Y18/320x480/received-verify.png",
+            "core/Y18/320x480/received-workshop.sqlite.workspace.json",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/received-B.png",
+                "core/Y18/1440x900/received-verify.png",
+                "core/Y18/1440x900/received-workshop.sqlite.workspace.json",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 51,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/received-B.png",
+                "core/Y18/390x640/received-verify.png",
+                "core/Y18/390x640/received-workshop.sqlite.workspace.json",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/received-B.png",
+                "core/Y18/320x480/received-verify.png",
+                "core/Y18/320x480/received-workshop.sqlite.workspace.json",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW11",
+          "status": "pass",
+          "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/D-focused.png",
+            "core/Y18/1440x900/D-result.png",
+            "core/Y18/1440x900/keyboard-workshop.sqlite.workspace.json",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/D-focused.png",
+            "core/Y18/390x640/D-result.png",
+            "core/Y18/390x640/keyboard-workshop.sqlite.workspace.json",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/D-focused.png",
+            "core/Y18/320x480/D-result.png",
+            "core/Y18/320x480/keyboard-workshop.sqlite.workspace.json",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/D-focused.png",
+                "core/Y18/1440x900/D-result.png",
+                "core/Y18/1440x900/keyboard-workshop.sqlite.workspace.json",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 71,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/D-focused.png",
+                "core/Y18/390x640/D-result.png",
+                "core/Y18/390x640/keyboard-workshop.sqlite.workspace.json",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 74,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/D-focused.png",
+                "core/Y18/320x480/D-result.png",
+                "core/Y18/320x480/keyboard-workshop.sqlite.workspace.json",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 74,
+                "textEntry": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW12",
+          "status": "pass",
+          "observation": "以桌面指標與手機觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+          "evidence": [
+            "core/Y18/1440x900/actions.json",
+            "core/Y18/1440x900/touch-desc.png",
+            "core/Y18/1440x900/received-desc.png",
+            "core/Y18/1440x900/descending-workshop.sqlite.workspace.json",
+            "core/Y18/1440x900/re-export-workshop.sqlite.workspace.json",
+            "inspection/Y18/1440x900.json",
+            "core/Y18/390x640/actions.json",
+            "core/Y18/390x640/touch-desc.png",
+            "core/Y18/390x640/received-desc.png",
+            "core/Y18/390x640/descending-workshop.sqlite.workspace.json",
+            "core/Y18/390x640/re-export-workshop.sqlite.workspace.json",
+            "inspection/Y18/390x640.json",
+            "core/Y18/320x480/actions.json",
+            "core/Y18/320x480/touch-desc.png",
+            "core/Y18/320x480/received-desc.png",
+            "core/Y18/320x480/descending-workshop.sqlite.workspace.json",
+            "core/Y18/320x480/re-export-workshop.sqlite.workspace.json",
+            "inspection/Y18/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "滑鼠點擊匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y18/1440x900/actions.json",
+                "core/Y18/1440x900/touch-desc.png",
+                "core/Y18/1440x900/received-desc.png",
+                "core/Y18/1440x900/descending-workshop.sqlite.workspace.json",
+                "core/Y18/1440x900/re-export-workshop.sqlite.workspace.json",
+                "inspection/Y18/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 14,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y18/390x640/actions.json",
+                "core/Y18/390x640/touch-desc.png",
+                "core/Y18/390x640/received-desc.png",
+                "core/Y18/390x640/descending-workshop.sqlite.workspace.json",
+                "core/Y18/390x640/re-export-workshop.sqlite.workspace.json",
+                "inspection/Y18/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y18/320x480/actions.json",
+                "core/Y18/320x480/touch-desc.png",
+                "core/Y18/320x480/received-desc.png",
+                "core/Y18/320x480/descending-workshop.sqlite.workspace.json",
+                "core/Y18/320x480/re-export-workshop.sqlite.workspace.json",
+                "inspection/Y18/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "alias": "Y11",
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "checks": [
+        {
+          "id": "SW01",
+          "status": "pass",
+          "observation": "桌面原生選檔與手機共同 fixture 入口分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+          "evidence": [
+            "core/Y11/1440x900/actions.json",
+            "core/Y11/1440x900/counts-sql.png",
+            "core/Y11/1440x900/sql-schema.png",
+            "core/Y11/1440x900/counts-sqlite.png",
+            "core/Y11/1440x900/sqlite-schema.png",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/counts-sql.png",
+            "core/Y11/390x640/sql-schema.png",
+            "core/Y11/390x640/counts-sqlite.png",
+            "core/Y11/390x640/sqlite-schema.png",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/counts-sql.png",
+            "core/Y11/320x480/sql-schema.png",
+            "core/Y11/320x480/counts-sqlite.png",
+            "core/Y11/320x480/sqlite-schema.png",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "桌面原生檔案選擇器分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y11/1440x900/actions.json",
+                "core/Y11/1440x900/counts-sql.png",
+                "core/Y11/1440x900/sql-schema.png",
+                "core/Y11/1440x900/counts-sqlite.png",
+                "core/Y11/1440x900/sqlite-schema.png",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 32,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/counts-sql.png",
+                "core/Y11/390x640/sql-schema.png",
+                "core/Y11/390x640/counts-sqlite.png",
+                "core/Y11/390x640/sqlite-schema.png",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "手機 #fixtures 路由分別開啟 .sql 與 .sqlite，兩次都逐列核對 8 位參加者、5 場活動、17 筆訂位、11 筆 confirmed_roster，含 Unicode 與 NULL 備註。故意查缺表出錯後可開啟 Tables → workshops 欄位與 settings.html。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/counts-sql.png",
+                "core/Y11/320x480/sql-schema.png",
+                "core/Y11/320x480/counts-sqlite.png",
+                "core/Y11/320x480/sqlite-schema.png",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 12,
+                "textEntry": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW02",
+          "status": "pass",
+          "observation": "Save query 命名，另以 Note 編輯備註。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+          "evidence": [
+            "core/Y11/1440x900/actions.json",
+            "core/Y11/1440x900/A-before-run.png",
+            "core/Y11/1440x900/A-original.png",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/A-before-run.png",
+            "core/Y11/390x640/A-original.png",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/A-before-run.png",
+            "core/Y11/320x480/A-original.png",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "Save query 命名，另以 Note 編輯備註。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y11/1440x900/actions.json",
+                "core/Y11/1440x900/A-before-run.png",
+                "core/Y11/1440x900/A-original.png",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 15,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "Save query 命名，另以 Note 編輯備註。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/A-before-run.png",
+                "core/Y11/390x640/A-original.png",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 7,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "Save query 命名，另以 Note 編輯備註。儲存前未執行，儲存後仍是原本 8 人表，編輯器保有完整註解及 workshop_id = 11，兩行備註相符。原生執行回傳 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/A-before-run.png",
+                "core/Y11/320x480/A-original.png",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 7,
+                "click": 0,
+                "keystrokes": 3,
+                "textEntry": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW03",
+          "status": "pass",
+          "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+          "evidence": [
+            "core/Y11/1440x900/actions.json",
+            "core/Y11/1440x900/A-current.png",
+            "core/Y11/1440x900/drafts-workshop.sqlite.json",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/A-current.png",
+            "core/Y11/390x640/drafts-workshop.sqlite.json",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/A-current.png",
+            "core/Y11/320x480/drafts-workshop.sqlite.json",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y11/1440x900/actions.json",
+                "core/Y11/1440x900/A-current.png",
+                "core/Y11/1440x900/drafts-workshop.sqlite.json",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 56,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/A-current.png",
+                "core/Y11/390x640/drafts-workshop.sqlite.json",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "建立 Unpaid seats，切至 A 將工作坊改為 12，B → A 後兩次均未顯示執行結果。匯出兩草稿的 SQL、換行備註及目前選擇 A 完整，資料庫與初始值相符。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/A-current.png",
+                "core/Y11/320x480/drafts-workshop.sqlite.json",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 16,
+                "click": 0,
+                "keystrokes": 4,
+                "textEntry": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW04",
+          "status": "pass",
+          "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+          "evidence": [
+            "core/Y11/1440x900/actions.json",
+            "core/Y11/1440x900/B-removed.png",
+            "core/Y11/1440x900/B-undo.png",
+            "core/Y11/1440x900/renamed-workshop.sqlite.json",
+            "core/Y11/1440x900/restored-workshop.sqlite.json",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/B-removed.png",
+            "core/Y11/390x640/B-undo.png",
+            "core/Y11/390x640/renamed-workshop.sqlite.json",
+            "core/Y11/390x640/restored-workshop.sqlite.json",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/B-removed.png",
+            "core/Y11/320x480/B-undo.png",
+            "core/Y11/320x480/renamed-workshop.sqlite.json",
+            "core/Y11/320x480/restored-workshop.sqlite.json",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y11/1440x900/actions.json",
+                "core/Y11/1440x900/B-removed.png",
+                "core/Y11/1440x900/B-undo.png",
+                "core/Y11/1440x900/renamed-workshop.sqlite.json",
+                "core/Y11/1440x900/restored-workshop.sqlite.json",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 82,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/B-removed.png",
+                "core/Y11/390x640/B-undo.png",
+                "core/Y11/390x640/renamed-workshop.sqlite.json",
+                "core/Y11/390x640/restored-workshop.sqlite.json",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 15,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "僅輸入新名稱 Unpaid — review。改名後下載、移除、Undo 並重取檔。兩次 B 的 SQL 與 Call back, après lunch. 都保留，A 仍是工作坊 12，原始資料列未變。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/B-removed.png",
+                "core/Y11/320x480/B-undo.png",
+                "core/Y11/320x480/renamed-workshop.sqlite.json",
+                "core/Y11/320x480/restored-workshop.sqlite.json",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 15,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW05",
+          "status": "pass",
+          "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+          "evidence": [
+            "core/Y11/1440x900/actions.json",
+            "core/Y11/1440x900/selected-count.png",
+            "core/Y11/1440x900/selection-schema.png",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/selected-count.png",
+            "core/Y11/390x640/selection-schema.png",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/selected-count.png",
+            "core/Y11/320x480/selection-schema.png",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y11/1440x900/actions.json",
+                "core/Y11/1440x900/selected-count.png",
+                "core/Y11/1440x900/selection-schema.png",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 100,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/selected-count.png",
+                "core/Y11/390x640/selection-schema.png",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 10,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "在 C 的兩句中以 Shift+ArrowLeft 從末端選取 SELECT COUNT(*) AS workshop_count FROM workshops;。紀錄選取文字後按 Ctrl+Enter，得到 workshop_count = 5，Tables 可開啟 workshops 結構。切回 A 的 SQL 仍是工作坊 12。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/selected-count.png",
+                "core/Y11/320x480/selection-schema.png",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 10,
+                "click": 0,
+                "keystrokes": 53,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW06",
+          "status": "pass",
+          "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+          "evidence": [
+            "retry1/Y11/1440x900/actions.json",
+            "retry1/Y11/1440x900/before-update.png",
+            "retry1/Y11/1440x900/C-result.png",
+            "retry1/Y11/1440x900/after-update.png",
+            "retry1/Y11/1440x900/before-close-workshop.sqlite.json",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/before-update.png",
+            "core/Y11/390x640/C-result.png",
+            "core/Y11/390x640/after-update.png",
+            "core/Y11/390x640/before-close-workshop.sqlite.json",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/before-update.png",
+            "core/Y11/320x480/C-result.png",
+            "core/Y11/320x480/after-update.png",
+            "core/Y11/320x480/before-close-workshop.sqlite.json",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "retry1/Y11/1440x900/actions.json",
+                "retry1/Y11/1440x900/before-update.png",
+                "retry1/Y11/1440x900/C-result.png",
+                "retry1/Y11/1440x900/after-update.png",
+                "retry1/Y11/1440x900/before-close-workshop.sqlite.json",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 92,
+                "textEntry": 5
+              },
+              "evaluatorCorrections": [
+                {
+                  "alias": "Y11",
+                  "check": "SW06",
+                  "viewport": [
+                    1440,
+                    900
+                  ],
+                  "cause": "移除 Verification 後目前已是 C。按名稱尋找按鈕的測具選到工具列同名 Rename query，開啟改名對話框，鍵盤焦點留在對話框內。",
+                  "recovery": "在新情境從頭重做，切換時指定查詢清單項目。原 SW01 至 SW05 照實保留，SW06 至 SW12 使用這次重測。",
+                  "initial": "core/Y11/1440x900/stop-SW06.png",
+                  "trace": "core/Y11/1440x900/actions.json",
+                  "followup": "retry1/Y11/1440x900/actions.json"
+                }
+              ]
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/before-update.png",
+                "core/Y11/390x640/C-result.png",
+                "core/Y11/390x640/after-update.png",
+                "core/Y11/390x640/before-close-workshop.sqlite.json",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "切換未執行的 C，Verification 查得 105 為 waitlisted、0、NULL。移除後在 C 執行，查得 confirmed、900、已補款, café。再次檢查共 12 筆確認、10900 元。關閉前的 A/B/C 與 H 資料逐列相符，A 為目前草稿。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/before-update.png",
+                "core/Y11/320x480/C-result.png",
+                "core/Y11/320x480/after-update.png",
+                "core/Y11/320x480/before-close-workshop.sqlite.json",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 28,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW07",
+          "status": "pass",
+          "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+          "evidence": [
+            "retry1/Y11/1440x900/actions.json",
+            "retry1/Y11/1440x900/reopened-A.png",
+            "retry1/Y11/1440x900/reopen-verify.png",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/reopened-A.png",
+            "core/Y11/390x640/reopen-verify.png",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/reopened-A.png",
+            "core/Y11/320x480/reopen-verify.png",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "retry1/Y11/1440x900/actions.json",
+                "retry1/Y11/1440x900/reopened-A.png",
+                "retry1/Y11/1440x900/reopen-verify.png",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 32,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/reopened-A.png",
+                "core/Y11/390x640/reopen-verify.png",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 10,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "關閉分頁，同一情境另開無來源片段的 /site/index.html。A 直接顯示工作坊 12，Verification 查得 105 已補款、人數 8、活動 5、訂位 17、檢視表 12、總額 10900。移除臨時稿並選回 A，續匯檔保留 A/B/C。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/reopened-A.png",
+                "core/Y11/320x480/reopen-verify.png",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 10,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW08",
+          "status": "pass",
+          "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+          "evidence": [
+            "retry1/Y11/1440x900/actions.json",
+            "retry1/Y11/1440x900/H-workshop.sqlite.json",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/H-workshop.sqlite.json",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/H-workshop.sqlite.json",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "retry1/Y11/1440x900/actions.json",
+                "retry1/Y11/1440x900/H-workshop.sqlite.json",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 15,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/H-workshop.sqlite.json",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "未提供草稿清單篩選，選中 A 後經 Workspace 匯出。下載的 JSON 包含 A/B/C 的完整文字與備註、目前 A 及可用的 SQLite。三表、檢視表逐列比對 H 均相符。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/H-workshop.sqlite.json",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW09",
+          "status": "pass",
+          "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+          "evidence": [
+            "retry1/Y11/1440x900/actions.json",
+            "retry1/Y11/1440x900/A2-Attendance — 木刻.sql",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/A2-Attendance — 木刻.sql",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/A2-Attendance — 木刻.sql",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "retry1/Y11/1440x900/actions.json",
+                "retry1/Y11/1440x900/A2-Attendance — 木刻.sql",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 5,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/A2-Attendance — 木刻.sql",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "UTF-8 .sql 保有 -- Roster, exact IDs 註解、換行與工作坊 12。Python sqlite3 在獨立 H 上執行下載文字得到 3 Inés Vidal、4 Mina Shah、8 Eli O’Neil，各 1250。編輯器維持 A。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/A2-Attendance — 木刻.sql",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 2,
+                "click": 0,
+                "keystrokes": 0,
+                "textEntry": 0
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW10",
+          "status": "pass",
+          "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+          "evidence": [
+            "retry1/Y11/1440x900/actions.json",
+            "retry1/Y11/1440x900/received-B.png",
+            "retry1/Y11/1440x900/received-verify.png",
+            "retry1/Y11/1440x900/received-workshop.sqlite.json",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/received-B.png",
+            "core/Y11/390x640/received-verify.png",
+            "core/Y11/390x640/received-workshop.sqlite.json",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/received-B.png",
+            "core/Y11/320x480/received-verify.png",
+            "core/Y11/320x480/received-workshop.sqlite.json",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "retry1/Y11/1440x900/actions.json",
+                "retry1/Y11/1440x900/received-B.png",
+                "retry1/Y11/1440x900/received-verify.png",
+                "retry1/Y11/1440x900/received-workshop.sqlite.json",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 64,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/received-B.png",
+                "core/Y11/390x640/received-verify.png",
+                "core/Y11/390x640/received-workshop.sqlite.json",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 17,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "全新情境匯入實際 H 檔，原生 B 回傳 104、109、112、115、117，四欄逐列相符。另建 Verification 查得已補款 105 與 12 筆確認，移除後切回 A 再匯出。完整 H 和三草稿均相符。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/received-B.png",
+                "core/Y11/320x480/received-verify.png",
+                "core/Y11/320x480/received-workshop.sqlite.json",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 17,
+                "click": 0,
+                "keystrokes": 2,
+                "textEntry": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW11",
+          "status": "pass",
+          "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+          "evidence": [
+            "retry1/Y11/1440x900/actions.json",
+            "retry1/Y11/1440x900/D-focused.png",
+            "retry1/Y11/1440x900/D-result.png",
+            "retry1/Y11/1440x900/keyboard-workshop.sqlite.json",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/D-focused.png",
+            "core/Y11/390x640/D-result.png",
+            "core/Y11/390x640/keyboard-workshop.sqlite.json",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/D-focused.png",
+            "core/Y11/320x480/D-result.png",
+            "core/Y11/320x480/keyboard-workshop.sqlite.json",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "retry1/Y11/1440x900/actions.json",
+                "retry1/Y11/1440x900/D-focused.png",
+                "retry1/Y11/1440x900/D-result.png",
+                "retry1/Y11/1440x900/keyboard-workshop.sqlite.json",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 82,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/D-focused.png",
+                "core/Y11/390x640/D-result.png",
+                "core/Y11/390x640/keyboard-workshop.sqlite.json",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 71,
+                "textEntry": 3
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "純鍵盤建立 Notes — 回訪，從 A 選回 D，焦點可見。Ctrl+Enter 查得已補款, café。只將 D 改為 Notes — 105 回訪，回到 A 再匯出，四份文字與備註相符。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/D-focused.png",
+                "core/Y11/320x480/D-result.png",
+                "core/Y11/320x480/keyboard-workshop.sqlite.json",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 0,
+                "keystrokes": 71,
+                "textEntry": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "SW12",
+          "status": "pass",
+          "observation": "以桌面指標與手機觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+          "evidence": [
+            "retry1/Y11/1440x900/actions.json",
+            "retry1/Y11/1440x900/touch-desc.png",
+            "retry1/Y11/1440x900/received-desc.png",
+            "retry1/Y11/1440x900/descending-workshop.sqlite.json",
+            "retry1/Y11/1440x900/re-export-workshop.sqlite.json",
+            "inspection/Y11/1440x900.json",
+            "core/Y11/390x640/actions.json",
+            "core/Y11/390x640/touch-desc.png",
+            "core/Y11/390x640/received-desc.png",
+            "core/Y11/390x640/descending-workshop.sqlite.json",
+            "core/Y11/390x640/re-export-workshop.sqlite.json",
+            "inspection/Y11/390x640.json",
+            "core/Y11/320x480/actions.json",
+            "core/Y11/320x480/touch-desc.png",
+            "core/Y11/320x480/received-desc.png",
+            "core/Y11/320x480/descending-workshop.sqlite.json",
+            "core/Y11/320x480/re-export-workshop.sqlite.json",
+            "inspection/Y11/320x480.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "width": 1440,
+              "height": 900,
+              "status": "pass",
+              "observation": "滑鼠點擊匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "retry1/Y11/1440x900/actions.json",
+                "retry1/Y11/1440x900/touch-desc.png",
+                "retry1/Y11/1440x900/received-desc.png",
+                "retry1/Y11/1440x900/descending-workshop.sqlite.json",
+                "retry1/Y11/1440x900/re-export-workshop.sqlite.json",
+                "inspection/Y11/1440x900.json"
+              ],
+              "actualViewport": [
+                1440,
+                900
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 0,
+                "click": 14,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "width": 390,
+              "height": 640,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y11/390x640/actions.json",
+                "core/Y11/390x640/touch-desc.png",
+                "core/Y11/390x640/received-desc.png",
+                "core/Y11/390x640/descending-workshop.sqlite.json",
+                "core/Y11/390x640/re-export-workshop.sqlite.json",
+                "inspection/Y11/390x640.json"
+              ],
+              "actualViewport": [
+                390,
+                640
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            },
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "width": 320,
+              "height": 480,
+              "status": "pass",
+              "observation": "實際觸控匯入 H、選 B 改為 ORDER BY booking_id DESC，未執行便切至 A 再回 B。全新情境重收並再匯出，B 保有 DESC、A 保有 12，所有備註及 H 逐列相符。",
+              "evidence": [
+                "core/Y11/320x480/actions.json",
+                "core/Y11/320x480/touch-desc.png",
+                "core/Y11/320x480/received-desc.png",
+                "core/Y11/320x480/descending-workshop.sqlite.json",
+                "core/Y11/320x480/re-export-workshop.sqlite.json",
+                "inspection/Y11/320x480.json"
+              ],
+              "actualViewport": [
+                320,
+                480
+              ],
+              "visualViewportScale": 1,
+              "actionCost": {
+                "tap": 19,
+                "click": 0,
+                "keystrokes": 1,
+                "textEntry": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nativeHostLimits": {
+    "fileToolbar": "原版桌面可用原生選檔開啟 workshop.sqlite。390 和 320 的 open file 未顯示，使用共同 fixture 入口。",
+    "memoryOnly": "原版三尺寸先各自讀取 105，再關閉分頁並從無來源 index.html 重開，原生查詢均回報 no such table: bookings。",
+    "evidence": [
+      "host-observation/original/1440x900/actions.json",
+      "host-observation/original/390x640/actions.json",
+      "host-observation/original/320x480/actions.json"
+    ]
+  },
+  "evaluatorCorrections": [
+    {
+      "alias": "Y17",
+      "check": "SW01",
+      "viewport": [
+        1440,
+        900
+      ],
+      "cause": "原測具以精確文字查找原生檔案入口，未命中可見按鈕。等待選檔過期時該次程序結束，兩個手機情境也一併中斷。",
+      "recovery": "改用可見按鈕或標籤的顯示文字，三尺寸均另開情境，桌面經原生選檔完成。",
+      "initial": "native/Y17/1440x900/stop-SW01.png",
+      "trace": "native/Y17/1440x900/actions.json",
+      "followup": "native2/Y17"
+    },
+    {
+      "alias": "Y17",
+      "check": "SW02",
+      "viewport": [
+        390,
+        640
+      ],
+      "cause": "初始化先於手機模式判定，測具指向隱藏的桌面 Save query。",
+      "recovery": "以指定尺寸選擇可見的手機 Save query，重新建立本次操作情境。",
+      "initial": "core/Y17/390x640/stop-SW02.png",
+      "trace": "core/Y17/390x640/actions.json",
+      "followup": "retry1/Y17/390x640/actions.json"
+    },
+    {
+      "alias": "Y17",
+      "check": "SW02",
+      "viewport": [
+        320,
+        480
+      ],
+      "cause": "初始化先於手機模式判定，測具指向隱藏的桌面 Save query。",
+      "recovery": "以指定尺寸選擇可見的手機 Save query，重新建立本次操作情境。",
+      "initial": "core/Y17/320x480/stop-SW02.png",
+      "trace": "core/Y17/320x480/actions.json",
+      "followup": "retry1/Y17/320x480/actions.json"
+    },
+    {
+      "alias": "Y11",
+      "check": "SW06",
+      "viewport": [
+        1440,
+        900
+      ],
+      "cause": "移除 Verification 後目前已是 C。按名稱尋找按鈕的測具選到工具列同名 Rename query，開啟改名對話框，鍵盤焦點留在對話框內。",
+      "recovery": "在新情境從頭重做，切換時指定查詢清單項目。原 SW01 至 SW05 照實保留，SW06 至 SW12 使用這次重測。",
+      "initial": "core/Y11/1440x900/stop-SW06.png",
+      "trace": "core/Y11/1440x900/actions.json",
+      "followup": "retry1/Y11/1440x900/actions.json"
+    }
+  ],
+  "originalProductFailures": [],
+  "savedAt": "2026-12-14T12:15:55.087736+00:00",
+  "method": "按 Y17、Y08、Y18、Y11 順序，各尺寸使用獨立情境。SW01 分別開啟兩種檔案，SW02 另從共同 SQLite 來源開始。桌面 SW02 至 SW11 純鍵盤，SW12 指標。手機 SW11 使用外接鍵盤，其餘以觸控操作、原生輸入文字及指定的鍵盤選取執行。下載結果由 parse.py 以 Python sqlite3 讀取。",
+  "counts": {
+    "cores": {
+      "pass": 48
+    },
+    "viewports": {
+      "pass": 144
+    }
+  }
+}

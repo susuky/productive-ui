@@ -1,0 +1,80 @@
+{
+  "startedAt": "2026-12-14T10:55:53.474Z",
+  "endedAt": "2026-12-14T11:08:33.942Z",
+  "observedWorkingSeconds": 760.468,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "CSS viewport and local runtime",
+      "status": "passed",
+      "outcome": "The requested and measured CSS sizes were 1440×900, 390×640 and 320×480 in Chromium, en-US, scale 1. Both phones used isMobile and hasTouch. Playwright served a nested path on 127.0.0.1 with all other origins blocked. No requests to other origins or page errors appeared in final runs.",
+      "evidence": [
+        "output/browser.cjs",
+        "output/verify-final.log",
+        "output/1440-desk.png",
+        "output/390-desk.png",
+        "output/320-desk.png"
+      ]
+    },
+    {
+      "name": "Running order and calling",
+      "status": "passed",
+      "outcome": "Called all 24 original cues at each size via keyboard or taps. Matched every current ID, department, exact number, trigger, action, note and following preview. All original cues and previews fit without internal scrolling. Exercised end of sheet and Undo, selecting SND 12 without marking skipped cues, recalling an already called cue and undoing that call.",
+      "evidence": [
+        "output/all-cues.cjs",
+        "output/verify-final.log",
+        "output/workflow-final.log",
+        "output/320-decimal.png"
+      ]
+    },
+    {
+      "name": "Corrections, filtering and position",
+      "status": "passed",
+      "outcome": "At all sizes edited multiline text and moved the current LX 12.5 to position 16. Moved a different cue while filtered and verified the active cue stayed selected. Undid the following call and correction in sequence while retaining earlier calls. Tested cancellation, typing G in search and form fields, keyboard auto-repeat suppression and the desktop department filter.",
+      "evidence": [
+        "output/edit-other.cjs",
+        "output/verify-final.log",
+        "output/390-sheet.png",
+        "output/320-edit.png",
+        "output/320-decimal-sheet.png"
+      ]
+    },
+    {
+      "name": "Local save, handoff and full exports",
+      "status": "passed",
+      "outcome": "Closed and reopened the page, then used Undo. Downloaded the filtered show, opened JSON with the file chooser in a separate Chromium process, undid the last call and continued. Compared the entire exported cue array against the 24 expected records. Parsed each filtered CSV export using Python csv and compared all seven fields against the full JSON, including Chinese, accents, commas, double quotes and embedded line breaks.",
+      "evidence": [
+        "output/process.cjs",
+        "output/checkcsv.py",
+        "output/workflow-final.log",
+        "output/handoff-320.json",
+        "output/handoff-320.csv"
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "stage": "Command setup",
+      "observed": "The runner rejected the absolute cwd argument before workspace access.",
+      "resolution": "Used a project-relative working directory for the first successful read and all subsequent commands."
+    },
+    {
+      "stage": "First phone layout measurement",
+      "observed": "The 320×480 test initially measured 322×483. The header's intrinsic width expanded the implicit grid column.",
+      "resolution": "Constrained the grid column to minmax(0,1fr) and simplified the narrow header. The same browser configuration then measured 320×480 across calls, editing, sheet navigation and file handoff.",
+      "evidence": [
+        "output/layout-initial.log",
+        "output/first-failure.png",
+        "output/layout-second.log",
+        "output/verify-final.log"
+      ]
+    }
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": []
+}

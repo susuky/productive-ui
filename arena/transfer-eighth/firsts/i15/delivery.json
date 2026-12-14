@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-14T10:05:41.828Z",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "observedQueueSeconds": 6.668,
+  "queueBasis": "Only commands actually reported queued with a creation timestamp and a runner clock reading were deducted. Observed intervals in seconds were 1.214, 2.182, 1.139 and 2.133 (rounded total 6.668). Other waiting, including browser startup, is counted as work.",
+  "checks": [
+    "Opened the original workshop.sqlite and workshop.sql through input/product over local HTTP before changing site. Saw 8 people, queried 11 confirmed records and opened the 3-table schema. See output/baseline.log and output/before-*.png.",
+    "Ran the full local file workflow on Chromium at actual CSS 1440x900 using keyboard navigation and at 390x640 and 320x480 using touch, en-US, scale 1. All three passed. Viewport and document widths matched. Browser contexts blocked external requests. See output/final.log and output/final/.",
+    "Opened a real SQLite file on desktop and 320, SQL on 390. Saved unexecuted SQL, made three drafts, edited text, renamed, changed multilingual multiline notes, switched, removed, undid, executed a database update, added a table and view, read the native schema, visited Settings and returned, closed and reopened at index.html with the selected unrun query preserved.",
+    "Downloaded JSON and UTF-8 SQL through the UI. Opened each actual JSON in a clean browser context and ran a new query in Sqlime. All three databases had 8 people, 11 confirmed records, updated capacity 9 and new_view returning updated. Independent SQLite reads also found 5 workshops and 17 bookings. The unexecuted INSERT stayed inert. All 32 newline cases matched. See output/verification.log.",
+    "Checked selection through Ctrl+Enter and Run. Unselected DELETE stayed inert and both statements were exported and restored. Checked native Ctrl+O, Ctrl+/, Ctrl+S, Tab, invalid JSON, SQL error, unfinished transaction, last-query removal with undo, and recovery. Passed. See output/selection.log and output/extra-final.log.",
+    "Opened both fixture URL forms. Verified long title and note, a focused mobile form and a real horizontal swipe across 695px results inside a 304px region. Passed. See output/stress.log.",
+    "34 local upstream assertions passed on rerun, with IndexedDB isolated between tests, original mock sharing calls and two live Gist scenarios skipped. The 404 belongs to the intentional invalid URL case. See output/native-recheck.log.",
+    "Visual self-review of keyboard and touch states. Final layout lint passed for all three sizes. All original file paths remain. Local test servers and browsers closed. See output/lint-final/report.json."
+  ],
+  "failuresAndCorrections": [
+    "First smoke check found extra line breaks from contenteditable blank rows. Adjusted the original editor text extraction and retested typed, inserted, filled and restored text. Initial logs in output/smoke.log and output/lines.log.",
+    "Two screenshot helper Chrome launches exited early. Used the installed Chromium headless shell with GPU disabled. Initial logs in output/lint.log and output/lint-retry.log.",
+    "The first integrated test could not reopen a page in the single-page Playwright context. Changed the harness to explicit browser contexts. All three original failures kept in output/flow-a.log and output/a/.",
+    "The first upstream run missed the header text at narrow width. Preserved the original heading while keeping a one-line mobile title. See output/native.log and output/native-recheck.log."
+  ],
+  "unfinished": [],
+  "limitations": [
+    "Mobile checks used Chromium touch emulation with focused fields, without a physical phone software keyboard. Visual and interaction review was performed by the implementer. Live GitHub calls were excluded."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "endedAt": "2026-12-14T10:20:09.284Z",
+  "observedWorkingSeconds": 860.788
+}

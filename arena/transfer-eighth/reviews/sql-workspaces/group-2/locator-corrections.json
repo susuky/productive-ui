@@ -1,0 +1,54 @@
+[
+  {
+    "alias": "Y17",
+    "check": "SW01",
+    "viewport": [
+      1440,
+      900
+    ],
+    "cause": "原測具以精確文字查找原生檔案入口，未命中可見按鈕。等待選檔過期時該次程序結束，兩個手機情境也一併中斷。",
+    "recovery": "改用可見按鈕或標籤的顯示文字，三尺寸均另開情境，桌面經原生選檔完成。",
+    "initial": "native/Y17/1440x900/stop-SW01.png",
+    "trace": "native/Y17/1440x900/actions.json",
+    "followup": "native2/Y17"
+  },
+  {
+    "alias": "Y17",
+    "check": "SW02",
+    "viewport": [
+      390,
+      640
+    ],
+    "cause": "初始化先於手機模式判定，測具指向隱藏的桌面 Save query。",
+    "recovery": "以指定尺寸選擇可見的手機 Save query，重新建立本次操作情境。",
+    "initial": "core/Y17/390x640/stop-SW02.png",
+    "trace": "core/Y17/390x640/actions.json",
+    "followup": "retry1/Y17/390x640/actions.json"
+  },
+  {
+    "alias": "Y17",
+    "check": "SW02",
+    "viewport": [
+      320,
+      480
+    ],
+    "cause": "初始化先於手機模式判定，測具指向隱藏的桌面 Save query。",
+    "recovery": "以指定尺寸選擇可見的手機 Save query，重新建立本次操作情境。",
+    "initial": "core/Y17/320x480/stop-SW02.png",
+    "trace": "core/Y17/320x480/actions.json",
+    "followup": "retry1/Y17/320x480/actions.json"
+  },
+  {
+    "alias": "Y11",
+    "check": "SW06",
+    "viewport": [
+      1440,
+      900
+    ],
+    "cause": "移除 Verification 後目前已是 C。按名稱尋找按鈕的測具選到工具列同名 Rename query，開啟改名對話框，鍵盤焦點留在對話框內。",
+    "recovery": "在新情境從頭重做，切換時指定查詢清單項目。原 SW01 至 SW05 照實保留，SW06 至 SW12 使用這次重測。",
+    "initial": "core/Y11/1440x900/stop-SW06.png",
+    "trace": "core/Y11/1440x900/actions.json",
+    "followup": "retry1/Y11/1440x900/actions.json"
+  }
+]

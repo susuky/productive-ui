@@ -1,0 +1,129 @@
+{
+  "id": "SW11",
+  "alias": "Y06",
+  "size": "320x480",
+  "viewport": [
+    320,
+    480
+  ],
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:09:57.936Z",
+  "views": [
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "Fresh browser context index.html",
+    "tap #workspace",
+    "tap #import",
+    "file picker replay/Y06/320x480/H.json",
+    "kbd #current",
+    {
+      "to": "locator('#current')",
+      "tabCount": 1,
+      "reverse": false,
+      "via": [
+        "workspace"
+      ],
+      "focus": {
+        "visible": true,
+        "outline": "2px solid rgb(0, 139, 245)",
+        "shadow": "none",
+        "border": "0px none rgb(0, 0, 0)",
+        "onScreen": true
+      }
+    },
+    "kbd locator('button:visible').filter({ hasText: '+ New' }).first()",
+    {
+      "to": "locator('button:visible').filter({ hasText: '+ New' }).first()",
+      "tabCount": 1,
+      "reverse": false,
+      "via": [
+        "×"
+      ],
+      "focus": {
+        "visible": true,
+        "outline": "2px solid rgb(0, 139, 245)",
+        "shadow": "none",
+        "border": "0px none rgb(0, 102, 185)",
+        "onScreen": true
+      }
+    },
+    "edit #name-input → Notes — 回訪",
+    {
+      "to": "locator('#name-input')",
+      "tabCount": 0,
+      "reverse": false,
+      "via": [],
+      "focus": {
+        "visible": true,
+        "outline": "2px solid rgb(0, 139, 245)",
+        "shadow": "none",
+        "border": "1px solid rgb(204, 204, 204)",
+        "onScreen": true
+      }
+    },
+    "kbd locator('dialog:visible button').last()",
+    {
+      "to": "locator('dialog:visible button').last()",
+      "tabCount": 3,
+      "reverse": false,
+      "via": [
+        "name-input",
+        "note-input",
+        "Cancel"
+      ],
+      "focus": {
+        "visible": true,
+        "outline": "2px solid rgb(0, 139, 245)",
+        "shadow": "none",
+        "border": "0px none rgb(255, 255, 255)",
+        "onScreen": true
+      }
+    },
+    "edit #editor → SELECT note FROM bookings WHERE booking_id = 105;",
+    {
+      "to": "locator('#editor')",
+      "tabCount": 3,
+      "reverse": false,
+      "via": [
+        "current",
+        "save-query",
+        "more"
+      ],
+      "focus": {
+        "visible": true,
+        "outline": "3px none rgb(0, 0, 0)",
+        "shadow": "none",
+        "border": "0px none rgb(0, 139, 245)",
+        "onScreen": true
+      }
+    },
+    "kbd #current"
+  ],
+  "evidence": [
+    "keyboard/Y06/320x480/SW11.json",
+    "replay/Y06/320x480/H.json",
+    "keyboard/Y06/320x480/SW11-first-blocked.png"
+  ],
+  "details": {},
+  "errors": [],
+  "firstException": "Error: Tab path to locator('#current') repeated: editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc\n    at reach (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:13:20)\n    at async hit (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:19:112)\n    at async browse (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:50:36)\n    at async Object.choose (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:52:30)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:185:3\n    at async runCase (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:24:18)\n    at async journey (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:182:2)\n    at async Promise.all (index 1)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:209:131\n    at async withBrowser (/home/nvidia/ping/productive-ui/.artifacts/jo",
+  "observation": "Tab path to locator('#current') repeated: editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc/more/editor/Esc",
+  "status": "blocked",
+  "finalVisibleText": " SQLite Playground  // workshop.sqlite\nWorkspace\nNotes — 回訪\nSaved locally\nSave as…\nSELECT note FROM bookings WHERE booking_id = 105;\nrun \n share\n tables\nRun SQL query to see the results",
+  "finished": "2026-12-14T11:10:00.634Z"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "SW04",
+  "alias": "Y01",
+  "size": "1440x900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:07:22.622Z",
+  "views": [
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "click locator('button:not(#edit-query):visible').filter({ hasText: 'Unpaid seats' }).first()",
+    "click #edit-query",
+    "edit #query-name → Unpaid — review",
+    "click #submit-name",
+    "edit #note → Call back, après lunch.",
+    "click #remove-query",
+    "click locator('button:visible').filter({ hasText: 'Undo' }).first()",
+    "click locator('button:not(#edit-query):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "click #workspace-actions",
+    "click #export-workspace",
+    "download workshop.sqlite.workspace.json to core/Y01/1440x900/restored.json"
+  ],
+  "evidence": [
+    "core/Y01/1440x900/SW04.json",
+    "core/Y01/1440x900/SW04-removed.png",
+    "core/Y01/1440x900/restored.json",
+    "core/Y01/1440x900/restored.json.parsed.json"
+  ],
+  "details": {
+    "removed": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": "SQLite Playground //\nworkshop.sqlite\nOpen File\nOpen Url\nSettings\nWorkspace\nQueries 1\nNew query\nAttendance — 木刻\nMorning roster, \"blue\"\nAttendance — 木刻\nSaved locally\nNote\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nDownload\n.sql\nDeleted “Unpaid — review”\nUndo\nRun SQL query to see the results"
+    },
+    "restored": {
+      "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+      "result": "",
+      "text": "SQLite Playground //\nworkshop.sqlite\nOpen File\nOpen Url\nSettings\nWorkspace\nQueries 2\nNew query\nAttendance — 木刻\nMorning roster, \"blue\"\nUnpaid — review\nCall back, après lunch.\nUnpaid — review\nSaved locally\nNote\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\nEsc to leave editor\nDownload\n.sql\nRun SQL query to see the results"
+    }
+  },
+  "errors": [],
+  "observation": "B 更名 Unpaid — review 後刪除並按 Undo，B 名稱、SQL、筆記復原，A2 和底層資料完整。",
+  "status": "pass",
+  "finished": "2026-12-14T11:07:23.422Z"
+}

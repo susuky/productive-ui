@@ -1,0 +1,1487 @@
+{
+  "SW01": {
+    "cost": {
+      "tap": 28,
+      "click": 0,
+      "keystrokes": 12,
+      "textEntry": 12
+    },
+    "outputs": {},
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "sql-people": true,
+      "sql-bookings": true,
+      "sql-workshops": true,
+      "sql-confirmed_roster": true,
+      "sql-counts": true,
+      "sql-schema": true,
+      "sql-error": true,
+      "sql-settings": true,
+      "sqlite-people": true,
+      "sqlite-bookings": true,
+      "sqlite-workshops": true,
+      "sqlite-confirmed_roster": true,
+      "sqlite-counts": true,
+      "sqlite-schema": true,
+      "sqlite-error": true,
+      "sqlite-settings": true
+    },
+    "evidence": [
+      "native2/Y17/320x480/actions.json",
+      "native2/Y17/320x480/counts-sql.png",
+      "native2/Y17/320x480/sql-schema.png",
+      "native2/Y17/320x480/counts-sqlite.png",
+      "native2/Y17/320x480/sqlite-schema.png"
+    ]
+  },
+  "SW02": {
+    "cost": {
+      "tap": 6,
+      "click": 0,
+      "keystrokes": 3,
+      "textEntry": 3
+    },
+    "outputs": {},
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "A-note": "Morning roster, \"blue\"\n待確認",
+    "comparisons": {
+      "editor": true,
+      "unexecuted": true,
+      "result": true,
+      "A-note": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/A-before-run.png",
+      "retry1/Y17/320x480/A-original.png"
+    ]
+  },
+  "SW03": {
+    "cost": {
+      "tap": 14,
+      "click": 0,
+      "keystrokes": 4,
+      "textEntry": 4
+    },
+    "outputs": {
+      "drafts": {
+        "file": "retry1/Y17/320x480/drafts-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid seats",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 11
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "waitlisted",
+          0,
+          null,
+          1
+        ],
+        "totalPaid": 10000,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            105,
+            4,
+            11,
+            "waitlisted"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "drafts-drafts": true,
+      "drafts-active": true,
+      "drafts-db": true,
+      "A": true,
+      "B": true,
+      "unexecuted": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/A-current.png",
+      "retry1/Y17/320x480/drafts-workshop.sqlite.json"
+    ]
+  },
+  "SW04": {
+    "cost": {
+      "tap": 15,
+      "click": 0,
+      "keystrokes": 1,
+      "textEntry": 1
+    },
+    "outputs": {
+      "renamed": {
+        "file": "retry1/Y17/320x480/renamed-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          }
+        ],
+        "current": "Unpaid — review",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 11
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "waitlisted",
+          0,
+          null,
+          1
+        ],
+        "totalPaid": 10000,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            105,
+            4,
+            11,
+            "waitlisted"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      },
+      "restored": {
+        "file": "retry1/Y17/320x480/restored-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 11
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "waitlisted",
+          0,
+          null,
+          1
+        ],
+        "totalPaid": 10000,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            105,
+            4,
+            11,
+            "waitlisted"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "renamed-drafts": true,
+      "renamed-active": true,
+      "renamed-db": true,
+      "restored-drafts": true,
+      "restored-active": true,
+      "restored-db": true,
+      "A": true,
+      "B": true,
+      "renameOnly": true,
+      "removed": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/B-removed.png",
+      "retry1/Y17/320x480/B-undo.png",
+      "retry1/Y17/320x480/renamed-workshop.sqlite.json",
+      "retry1/Y17/320x480/restored-workshop.sqlite.json"
+    ]
+  },
+  "SW05": {
+    "cost": {
+      "tap": 9,
+      "click": 0,
+      "keystrokes": 53,
+      "textEntry": 2
+    },
+    "outputs": {},
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "selection": "SELECT COUNT(*) AS workshop_count FROM workshops;",
+    "comparisons": {
+      "selection": true,
+      "result": true,
+      "schema": true,
+      "A": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/selected-count.png",
+      "retry1/Y17/320x480/selection-schema.png"
+    ]
+  },
+  "SW06": {
+    "cost": {
+      "tap": 26,
+      "click": 0,
+      "keystrokes": 5,
+      "textEntry": 5
+    },
+    "outputs": {
+      "before": {
+        "file": "retry1/Y17/320x480/before-close-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "before-drafts": true,
+      "before-active": true,
+      "before-db": true,
+      "C": true,
+      "before": true,
+      "after": true,
+      "result": true,
+      "A": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/before-update.png",
+      "retry1/Y17/320x480/C-result.png",
+      "retry1/Y17/320x480/after-update.png",
+      "retry1/Y17/320x480/before-close-workshop.sqlite.json"
+    ]
+  },
+  "SW07": {
+    "cost": {
+      "tap": 9,
+      "click": 0,
+      "keystrokes": 2,
+      "textEntry": 2
+    },
+    "outputs": {},
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "reopen": true,
+      "url": true,
+      "continued": true,
+      "A": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/reopened-A.png",
+      "retry1/Y17/320x480/reopen-verify.png"
+    ]
+  },
+  "SW08": {
+    "cost": {
+      "tap": 5,
+      "click": 0,
+      "keystrokes": 1,
+      "textEntry": 1
+    },
+    "outputs": {
+      "H": {
+        "file": "retry1/Y17/320x480/H-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "H-drafts": true,
+      "H-active": true,
+      "H-db": true,
+      "filter": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/filtered.png",
+      "retry1/Y17/320x480/H-workshop.sqlite.json"
+    ]
+  },
+  "SW09": {
+    "cost": {
+      "tap": 2,
+      "click": 0,
+      "keystrokes": 0,
+      "textEntry": 0
+    },
+    "outputs": {
+      "A2": {
+        "file": "retry1/Y17/320x480/A2-Attendance — 木刻.sql",
+        "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+        "sqlExact": true,
+        "rows": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "match": true
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "A2": true,
+      "A": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/A2-Attendance — 木刻.sql"
+    ]
+  },
+  "SW10": {
+    "cost": {
+      "tap": 16,
+      "click": 0,
+      "keystrokes": 2,
+      "textEntry": 2
+    },
+    "outputs": {
+      "received": {
+        "file": "retry1/Y17/320x480/received-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "received-drafts": true,
+      "received-active": true,
+      "received-db": true,
+      "A": true,
+      "B": true,
+      "unpaid": true,
+      "database": true,
+      "returned": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/received-B.png",
+      "retry1/Y17/320x480/received-verify.png",
+      "retry1/Y17/320x480/received-workshop.sqlite.json"
+    ]
+  },
+  "SW11": {
+    "cost": {
+      "tap": 0,
+      "click": 0,
+      "keystrokes": 63,
+      "textEntry": 3
+    },
+    "outputs": {
+      "keyboard": {
+        "file": "retry1/Y17/320x480/keyboard-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          },
+          {
+            "name": "Notes — 105 回訪",
+            "sql": "SELECT note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Attendance — 木刻",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          211.359375,
+          53,
+          55.640625,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          159.125,
+          270,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          354.84375,
+          270,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          11,
+          132.96875,
+          298,
+          154.8125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          13,
+          53,
+          198.359375,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          129.921875,
+          270,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          13,
+          53,
+          198.359375,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          362.109375,
+          270,
+          90.3125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          11,
+          132.96875,
+          298,
+          83.1875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          267,
+          53,
+          40,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          198.1875,
+          270,
+          46
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          230.796875,
+          270,
+          43.578125
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          283.171875,
+          270,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          13,
+          53,
+          198.359375,
+          44
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          129.921875,
+          270,
+          72.6875
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          195.65625,
+          6,
+          114.34375,
+          40
+        ]
+      },
+      {
+        "focusVisible": true,
+        "outline": "2px solid rgb(7, 93, 172)",
+        "boxShadow": "none",
+        "rect": [
+          25,
+          190.6875,
+          270,
+          44
+        ]
+      }
+    ],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "keyboard-drafts": true,
+      "keyboard-active": true,
+      "keyboard-db": true,
+      "keyboard": true,
+      "D": true,
+      "result": true,
+      "A": true,
+      "focus": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/D-focused.png",
+      "retry1/Y17/320x480/D-result.png",
+      "retry1/Y17/320x480/keyboard-workshop.sqlite.json"
+    ]
+  },
+  "SW12": {
+    "cost": {
+      "tap": 19,
+      "click": 0,
+      "keystrokes": 1,
+      "textEntry": 1
+    },
+    "outputs": {
+      "descending": {
+        "file": "retry1/Y17/320x480/descending-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Unpaid — review",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      },
+      "re": {
+        "file": "retry1/Y17/320x480/re-export-workshop.sqlite.json",
+        "queries": [
+          {
+            "name": "Attendance — 木刻",
+            "sql": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+            "note": "Morning roster, \"blue\"\n待確認"
+          },
+          {
+            "name": "Unpaid — review",
+            "sql": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+            "note": "Call back, après lunch."
+          },
+          {
+            "name": "Correct booking 105",
+            "sql": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;",
+            "note": ""
+          }
+        ],
+        "current": "Unpaid — review",
+        "exactQueries": true,
+        "draftsMatch": true,
+        "currentMatch": true,
+        "rowCounts": {
+          "people": 8,
+          "bookings": 17,
+          "workshops": 5,
+          "confirmed_roster": 12
+        },
+        "view": [
+          [
+            "CREATE VIEW confirmed_roster AS\nSELECT b.workshop_id, w.title, b.person_id, p.name, b.paid_twd, b.note\nFROM bookings AS b\nJOIN workshops AS w USING (workshop_id)\nJOIN people AS p USING (person_id)\nWHERE b.status = 'confirmed'"
+          ]
+        ],
+        "databaseMatch": true,
+        "mismatch": {},
+        "booking105": [
+          105,
+          4,
+          11,
+          "2026-11-29",
+          "confirmed",
+          900,
+          "已補款, café",
+          0
+        ],
+        "totalPaid": 10900,
+        "A2": [
+          [
+            3,
+            "Inés Vidal",
+            1250
+          ],
+          [
+            4,
+            "Mina Shah",
+            1250
+          ],
+          [
+            8,
+            "Eli O'Neil",
+            1250
+          ]
+        ],
+        "B": [
+          [
+            104,
+            7,
+            11,
+            "cancelled"
+          ],
+          [
+            109,
+            6,
+            12,
+            "waitlisted"
+          ],
+          [
+            112,
+            1,
+            13,
+            "cancelled"
+          ],
+          [
+            115,
+            3,
+            14,
+            "cancelled"
+          ],
+          [
+            117,
+            4,
+            15,
+            "cancelled"
+          ]
+        ]
+      }
+    },
+    "focus": [],
+    "viewportObservations": [
+      [
+        320,
+        480,
+        1
+      ]
+    ],
+    "comparisons": {
+      "descending-drafts": true,
+      "descending-active": true,
+      "descending-db": true,
+      "re-drafts": true,
+      "re-active": true,
+      "re-db": true,
+      "controls": true,
+      "A": true,
+      "B": true,
+      "recvA": true,
+      "recvB": true,
+      "unexecuted": true
+    },
+    "evidence": [
+      "retry1/Y17/320x480/actions.json",
+      "retry1/Y17/320x480/touch-desc.png",
+      "retry1/Y17/320x480/received-desc.png",
+      "retry1/Y17/320x480/descending-workshop.sqlite.json",
+      "retry1/Y17/320x480/re-export-workshop.sqlite.json"
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "id": "TL08",
+  "alias": "Y02",
+  "attempt": "original",
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "viewport": [
+    1440,
+    900
+  ],
+  "size": "1440x900",
+  "actions": [
+    [
+      "fill",
+      "locator('#search')",
+      "M-001"
+    ],
+    [
+      "observe",
+      "filtered"
+    ],
+    [
+      "screenshot",
+      "filtered.png"
+    ],
+    [
+      "check",
+      "filtered list excludes unrelated loans",
+      true
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y02/original/TL08/H.json"
+    ],
+    [
+      "check",
+      "H exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ]
+  ],
+  "files": [
+    "filtered.png",
+    "H.json"
+  ],
+  "problems": [],
+  "started": "2026-12-14T11:48:38.066Z",
+  "steps": [
+    {
+      "what": "filtered",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 1440,
+      "content": "Northbank Tool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nT-003\nNew loan\nOpen\n2\nOverdue\n0\nPartial\n1\nCompleted\n0\nAll\n2\n\nMember & loan\tDue date\tTools\tNote\n\nJamie Park\nM-001\nL-009\n1 of 2 out\n\t\nDue\nDec 21\nOut Dec 14\n\t\nT-002\nCordless drill\nReturn\nT-003\nCordless drill\nReturned\nDec 14\n\tBench repair, \"blue\"\nAprès la classe.\n\nJamie Park\nM-001\nL-004\n\t\nDue\nDec 15\nOut Dec 7\n\t\nT-010\nSpirit level, 90 cm\nReturn\n\t",
+      "controls": [
+        "filesButton Files",
+        "undo Undo return of T-003 on L-009 Undo T-003",
+        "newLoan New loan",
+        "button Open loans Open 2 true",
+        "button Overdue loans Overdue 0 false",
+        "button Partially returned loans Partial 1 false",
+        "button Completed loans Completed 0 false",
+        "button All loans All 2 false",
+        "search Search loans M-001",
+        "button Return Cordless drill · T-002 Return",
+        "button Return Spirit level, 90 cm · T-010 Return"
+      ]
+    }
+  ],
+  "H": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 13,
+    "outstanding": 8,
+    "availableCount": 16,
+    "available": [
+      "T-003",
+      "T-004",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-002",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-001",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "Bench repair, \"blue\"\nAprès la classe.",
+        "items": [
+          {
+            "assetId": "T-002",
+            "returnedOn": null
+          },
+          {
+            "assetId": "T-003",
+            "returnedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "historyCount": 2,
+    "diff": []
+  },
+  "completed": true,
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "scroll": [
+    0,
+    0
+  ],
+  "width": 1440,
+  "ended": "2026-12-14T11:48:38.861Z",
+  "actionCounts": {
+    "fill": 1,
+    "observe": 1,
+    "screenshot": 1,
+    "check": 2,
+    "click": 3,
+    "download": 1
+  }
+}

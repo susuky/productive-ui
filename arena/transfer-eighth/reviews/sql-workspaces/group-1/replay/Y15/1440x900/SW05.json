@@ -1,0 +1,117 @@
+{
+  "id": "SW05",
+  "alias": "Y15",
+  "size": "1440x900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:06:17.351Z",
+  "views": [
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "click #new-query",
+    "edit #query-name → Correct booking 105",
+    "click #submit-query",
+    "edit #editor → SELECT * FROM absent_review_probe;\nSELECT COUNT(*) AS workshop_count FROM workshops;",
+    "Ctrl+End, Shift+Left × 49",
+    "Ctrl+Enter",
+    "click #show-tables",
+    "click locator('#result button').filter({ hasText: 'workshops' }).first()",
+    "click locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "click #workspace",
+    "click #export-workspace",
+    "download workshop.sqlite.sqlime.json to replay/Y15/1440x900/after-selection.json"
+  ],
+  "evidence": [
+    "replay/Y15/1440x900/SW05.json",
+    "replay/Y15/1440x900/SW05-selected-run.png",
+    "replay/Y15/1440x900/after-selection.json",
+    "replay/Y15/1440x900/after-selection.json.parsed.json"
+  ],
+  "details": {
+    "selectionBeforeExecution": "SELECT COUNT(*) AS workshop_count FROM workshops;",
+    "selectedResult": [
+      [
+        "workshop_count"
+      ],
+      [
+        "5"
+      ]
+    ],
+    "workshops": {
+      "tables": [
+        [
+          "table"
+        ],
+        [
+          "\n                \n                    people\n                \n            "
+        ],
+        [
+          "\n                \n                    workshops\n                \n            "
+        ],
+        [
+          "\n                \n                    bookings\n                \n            "
+        ]
+      ],
+      "columns": [
+        [
+          "pk",
+          "name",
+          "type",
+          "null?"
+        ],
+        [
+          "✓",
+          "workshop_id",
+          "INTEGER",
+          "✓"
+        ],
+        [
+          "",
+          "title",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "starts_on",
+          "TEXT",
+          ""
+        ],
+        [
+          "",
+          "capacity",
+          "INTEGER",
+          ""
+        ],
+        [
+          "",
+          "fee_twd",
+          "INTEGER",
+          ""
+        ]
+      ]
+    }
+  },
+  "errors": [],
+  "observation": "執行前原生選取範圍恰為第二句，Ctrl+Enter 得 workshop_count=5。Tables 可開 workshops 五個欄位，返回 A 保留原文與雙行筆記。",
+  "status": "pass",
+  "finished": "2026-12-14T11:06:18.698Z"
+}

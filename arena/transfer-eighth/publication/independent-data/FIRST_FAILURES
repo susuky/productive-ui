@@ -1,0 +1,15 @@
+第八輪公開轉換首輪問題
+採樣基準為各 run 的 publication.publishedAt = 2026-12-14T13:44:27.486934+00:00，原始網站來源固定，未推送。本次僅寫入本審查目錄。下列欄位同時出現在 docs/arena/runs/eighth-iNN.json 及 docs/arena/data.js。檔名未列前綴時，相對於 arena/transfer-eighth/。
+
+1. 首次問題與恢復紀錄在公開欄位成為空集合。publication/publish.py 第 156–157 行僅查 products[*].firstFailures / recovery，36 份公開 observations.firstFailures 與 recovery 全為 []。各組原判的結構不一，原始資料仍在。應保留層級與原始語義，另外露出首次操作、評審更正及重做證據，維持既有 432 項終判及 720 個指定觀察。已知例子如下。
+   - i17 Y16 的 reviews/tool-loans/group-2/results.json 中 TL04 指明鍵盤送出前原始截圖被覆寫。core/Y16/original/TL04/ 有旅程與下載，唯一 before-keyboard-submit.png 位於 core/Y16/recovery/TL04/。公開 evidence 指到兩趟，但丟掉了影像被覆寫的說明。i14 的 Y23 TL04 另有首次中斷與修正。
+   - i30 Y03 的 reviews/sql-workspaces/group-3/results.json.evaluatorCorrections 記錄 SW01 原生檔案定位中斷、SW08 首次未使用篩選，後者該次篩選觀察為 unobserved。三尺寸 filter-replay 才有正確篩選。
+   - 原始九組中至少 18 個核心項的原判另列 reviewerRecovery、reviewerInterruption、evaluatorCorrection 或 firstObservationAndRecovery。公開 checks 只保留通過狀態、觀察、證據與來源，detail 固定空白。另有產品級、組級首次紀錄，位置見 results.json。
+   - firsts/i07/delivery.json.interruptions 有瀏覽器與命令執行中斷，interventions 為 []，公開 interruptions 為 []。firsts/i33/delivery.json.interventions 為協調者更正指南檔名並保持計時，原始無 interruptions 欄，卻出現在公開 interruptions。publication/publish.py 將 interventions 寫入 interruptions。請保留原語義，無從據此推定有人為介入。建構者記載的初次失敗及未完成項與評審中斷分列。
+2. 16 份 visualVotes[0].reviewedAt 為 null。publication/publish.py 第 169 行只辨識 judgedAt / utc / savedAt。reviews/cue-desk/group-2/rankings.json 的 at、reviews/tool-loans/group-1/rankings.json 與 reviews/sql-workspaces/group-1/rankings.json 的 recordedAt、reviews/tool-loans/group-2/rankings.json 的 timestamp 均有 UTC 時間。每組四份，明細見 results.json。
+3. docs/arena/arena.js 第 111、113 行僅對第七輪使用 publication.preservedOriginal 與 Requested model，導致第八輪的 Original source 指向 docs/arena/candidates/eighth-iNN/ 網站複本，Model 將派送請求當作一般模型欄顯示。第 120 行 Model settings 也沒有說明是請求值。原始網站與請求欄位已存在於 run。實際模型、推理設定、token 與費用無回執，保持 null。
+4. 12 份 SQL run 的 upstreamSource 全與 publication.preservedOriginal 相同，指向各自完成品 firsts/iNN/site。應指向 inputs/sql-workspaces/product 或 protocol.json 中的 Sqlime 固定版本。各完成品的原始連結和授權各自保留。
+5. 兩次視覺操作修正與兩次等待調整在公開圖缺少批次說明。216 圖的路徑都符合指定盲審 visual，12 張出自修正操作後的批次，另 12 張來自調整等待時間的批次。公開 preview-sources.json 的 note 皆為空字串，observations.blockedPreviews 一律為 []。首趟與盲審使用批次的逐張位置見 results.json 的 visualAttemptMapping。
+   - i10 Y19 的 reviews/cue-desk/group-1/inspection/Y19-awaiting-confirmation/，三尺寸第 2 步 blocked、第 3–4 步 unobserved。原始第 1 步為 step-1.png.png，漏按 Open show。i03 Y15 的 reviews/sql-workspaces/group-1/visual-attempts/Y15-blank-dialog/，三尺寸第 3 步 blocked、第 4 步 unobserved，New blank query 正等待輸入名稱。兩者各尺寸均留 first-blocked.png。兩組的 initial 和 active 圖皆來自修正操作後的盲審批次。
+   - i11 Y04、i08 Y32 的 reviews/tool-loans/group-1/preliminary/ 各三尺寸四步均 observed，初次等待 5100 ms，正式圖依各步等待 14500、5100、6500、14500 ms。這是 protocol.json 指定的自然消退等待。原始來源與時間應列於同一份追溯表。
+   - Y15 和 Y06 的 reviews/sql-workspaces/group-1/attempts.json 首次腳本及原始 core 讀回有 6 個 fail、15 個 blocked，與 adoption-review/evidence-details.json 逐條對上。請分開呈現腳本原始標記與固定盲審終判。

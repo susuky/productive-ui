@@ -1,0 +1,65 @@
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const data=JSON.parse(fs.readFileSync('input/sample.json'))
+const out='output/'+process.argv[2];fs.mkdirSync(out)
+data.asOf="2026-12-25"
+data.network='Å — Northbank'
+data.loans[2].items[1].memo='Check red tag'
+data.members[3].phone='001234'
+data.loans[2].extension='custom value'
+fs.writeFileSync(out+'/custom.json',JSON.stringify(data))
+require('./serve.cjs')(async({launch})=>{
+ const p=await launch(320,480),tap=s=>p.locator(s).tap()
+ const text=async(s,v)=>{await tap(s);await p.keyboard.press('Control+a');await p.keyboard.insertText(v)}
+ const before=p.waitForEvent('filechooser')
+ try{
+   await tap('#filesButton');await tap('#importWork')
+   await (await before).setFiles(out+'/custom.json')
+   await p.locator('#files').waitFor({state:'hidden'})
+   assert.equal(await p.innerText('#asOf'),data.asOf)
+   await tap('[data-view=overdue]')
+   assert.equal(await p.locator('#loans tr').count(),6)
+   await tap('[data-view=partial]')
+   assert.match(await p.innerText('#loans'),/Overdue/)
+   await p.screenshot({path:out+'/overdue.png'})
+   await tap('#newLoan')
+   await text('#find','雨安')
+   await tap('#results button')
+   for (const id of ['T-002','T-003','T-007','T-009','T-023']){
+     await text('#find',id);await tap('#results button')
+   }
+   await tap('#review')
+   assert.equal(await p.inputValue('#borrowed'),data.asOf)
+   assert.equal(await p.inputValue('#due'),'2027-01-01')
+   await p.screenshot({path:out+'/large-basket.png'})
+   assert.equal(await p.locator('#basket li').count(),5)
+   const cdp=await p.context().newCDPSession(p)
+   const touch=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x:145,y}]:[]})
+   await touch('touchStart',370)
+   for(let y=350;y>115;y-=25)await touch('touchMove',y)
+   await touch('touchEnd')
+   await p.waitForFunction(()=>document.querySelector('#reviewBody').scrollTop>0)
+   await text('#note','Nöel, 二\nGift')
+   await tap('#asset')
+   await text('#find','t-023')
+   await tap('#results button')
+   await tap('#review')
+   await tap('#member')
+   await text('#find','m-010')
+   await tap('#results button')
+   await tap('#submitLoan')
+   await p.reload()
+   await tap('[data-asset="T-009"]')
+   await p.reload()
+   await tap('#filesButton')
+   const get=p.waitForEvent('download')
+   await tap('#exportWork')
+   await (await get).saveAs(out+'/saved.json')
+   const edited=JSON.parse(fs.readFileSync(out+'/saved.json'))
+   const initial=structuredClone(edited)
+   initial.loans.shift()
+   initial.history=[]
+   assert.deepEqual(initial,data)
+   assert.deepEqual(edited.loans[0],{id:'L-009',memberId:'M-010',borrowedOn:data.asOf,dueOn:'2027-01-01',note:'Nöel, 二\nGift',items:['T-002','T-003','T-007','T-009'].map(assetId=>({assetId,returnedOn:assetId==='T-009'?data.asOf:null}))})
+   console.log('Custom fields, new asOf, partial and overdue, touch scroll, 5-tool review, correction and 4-tool commit, partial save exact')
+ }catch(e){console.error(e);await p.screenshot({path:out+'/failure.png'});process.exitCode=1}
+})

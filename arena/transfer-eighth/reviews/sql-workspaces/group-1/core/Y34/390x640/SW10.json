@@ -1,0 +1,141 @@
+{
+  "id": "SW10",
+  "alias": "Y34",
+  "size": "390x640",
+  "viewport": [
+    390,
+    640
+  ],
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:11:08.328Z",
+  "views": [
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    },
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "Fresh browser context index.html",
+    "tap #workspace",
+    "tap #import",
+    "file picker core/Y34/390x640/H.json",
+    "tap #switcher",
+    "tap locator('button:not(#rename):visible').filter({ hasText: 'Unpaid — review' }).first()",
+    "tap #execute",
+    "tap #switcher",
+    "tap locator('button:visible').filter({ hasText: 'New' }).first()",
+    "edit #query-name → Verification",
+    "tap #commit",
+    "edit #editor → SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+    "tap #execute",
+    "tap #more",
+    "tap #remove",
+    "tap #switcher",
+    "tap locator('button:not(#rename):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #workspace",
+    "tap #export",
+    "download workshop.sqlite.workspace.json to core/Y34/390x640/received.json"
+  ],
+  "evidence": [
+    "core/Y34/390x640/SW10.json",
+    "core/Y34/390x640/H.json",
+    "core/Y34/390x640/SW10-received-unpaid.png",
+    "core/Y34/390x640/SW10-verification-H.png",
+    "core/Y34/390x640/received.json",
+    "core/Y34/390x640/received.json.parsed.json"
+  ],
+  "details": {
+    "received": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nSwitch queries\n3\nAttendance — 木刻\nSave as\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun\nshare\ntables\nRemoved “Verification”\nUndo\nRun SQL query to see the results"
+    },
+    "unpaid": [
+      [
+        "booking_id",
+        "person_id",
+        "workshop_id",
+        "status"
+      ],
+      [
+        "104",
+        "7",
+        "11",
+        "cancelled"
+      ],
+      [
+        "109",
+        "6",
+        "12",
+        "waitlisted"
+      ],
+      [
+        "112",
+        "1",
+        "13",
+        "cancelled"
+      ],
+      [
+        "115",
+        "3",
+        "14",
+        "cancelled"
+      ],
+      [
+        "117",
+        "4",
+        "15",
+        "cancelled"
+      ]
+    ],
+    "verification": {
+      "sql": "SELECT booking_id,status,paid_twd,COALESCE(note,'[NULL]') AS note,(SELECT COUNT(*) FROM people) AS people,(SELECT COUNT(*) FROM workshops) AS workshops,(SELECT COUNT(*) FROM bookings) AS bookings,(SELECT COUNT(*) FROM confirmed_roster) AS confirmed,(SELECT SUM(paid_twd) FROM bookings) AS total FROM bookings WHERE booking_id=105;",
+      "rows": [
+        [
+          "booking_id",
+          "status",
+          "paid_twd",
+          "note",
+          "people",
+          "workshops",
+          "bookings",
+          "confirmed",
+          "total"
+        ],
+        [
+          "105",
+          "confirmed",
+          "900",
+          "已補款, café",
+          "8",
+          "5",
+          "17",
+          "12",
+          "10900"
+        ]
+      ]
+    }
+  },
+  "errors": [],
+  "observation": "乾淨環境直接匯入實際 H.json。B 原生查詢得 104、109、112、115、117，Verification 確認 105 更新與檢視 12 筆，再匯出保留全部原文、筆記、目前 A 與 H 資料。",
+  "status": "pass",
+  "finished": "2026-12-14T11:11:11.342Z"
+}

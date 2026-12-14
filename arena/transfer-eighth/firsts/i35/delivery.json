@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-14T12:36:06.617128977Z",
+  "endedAt": "2026-12-14T12:50:36.522944Z",
+  "observedWorkingSeconds": 869.906,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS. Operated original checkout, individual Return and Undo after reload before editing. Original source, sample and MIT attribution retained in site/original/.",
+    "PASS. All local runtime assets served from /library/tools/ on one 127.0.0.1 origin with external requests blocked. Actual Chromium CSS viewports 1440x900, 390x640 and 320x480, locale en-US and deviceScaleFactor 1. Phones used isMobile and hasTouch.",
+    "PASS. Same-key saved workspace retained prior fields and history. All 24 assets, 12 members, 8 loans, 11 original item rows and asOf matched the full supplied sample. Open, overdue, partial, completed and all filters returned expected IDs.",
+    "PASS. Desktop keyboard selected duplicate-name members by ID, two same-name drills and other copies. Removed an item, changed member, corrected an invalid due date, preserved multiline Unicode note and checked out 3 copies under one new loan. Empty and unavailable selections left storage unchanged.",
+    "PASS. Keyboard individual return, untouched neighbors, remaining-item focus, reload, Undo and Redo. Filtered export retained all 9 loans. Python CSV round-trip compared 14 item rows and all ten columns, including quoted and multiline text.",
+    "PASS. Actual downloads imported into clean 390px and then 320px contexts. Invalid JSON rejected. Touch checkout, correction, partial and complete returns, history after transfer, single-item lending, released copy re-lent, next-member reset and reload passed. Native phone date and select pickers used Playwright fill/selectOption after taps.",
+    "PASS. Two live tabs attempted the same T-002. After the repair the second checkout remained open, accepted T-003 instead and retained the first loan. See output/adjacent-second.log.",
+    "PASS. Bundled rendered audit, axe and both 200% text modes on ledger, member and tool selection at all three sizes and separate mobile review screens. No reported violations in output/audit-final.json.",
+    "All test processes completed. Each harness closed its own browser and HTTP server. Relevant screenshots, first failures, scripts, actual downloads and logs remain under output/."
+  ],
+  "interventions": [],
+  "failures": [
+    "Initial mobile placeholder clipped and borrower scrolled away during note entry. Shorter prompt and borrower in the mobile review header fixed both.",
+    "Initial axe label-content-name-mismatch in borrower buttons. Replaced the overridden label with visible text and an accessible suffix.",
+    "First stale-tab checkout overwrote the prior borrower. Re-read stored inventory at commit and serialize checkouts with Web Locks on localhost. Retest passed.",
+    "A rerun read storage before the asynchronous checkout completed. Retest waited for the visible dialog close. See output/flow-second.log and output/flow-third.log."
+  ],
+  "unfinished": [],
+  "interruptions": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "SW08",
+  "alias": "Y01",
+  "size": "1440x900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:07:27.585Z",
+  "views": [
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "edit locator('input:visible[placeholder*=\"ind\"],input:visible[type=\"search\"],input:visible[placeholder*=\"earch\"],input:visible[placeholder*=\"ilter\"]').first() → Attendance",
+    "click #workspace-actions",
+    "click #export-workspace",
+    "download workshop.sqlite.workspace.json to core/Y01/1440x900/H.json"
+  ],
+  "evidence": [
+    "core/Y01/1440x900/SW08.json",
+    "core/Y01/1440x900/SW08-filter.png",
+    "core/Y01/1440x900/H.json",
+    "core/Y01/1440x900/H.json.parsed.json"
+  ],
+  "details": {
+    "filtered": "SQLite Playground //\nworkshop.sqlite\nOpen File\nOpen Url\nSettings\nWorkspace\nQueries 3\nNew query\nAttendance — 木刻\nMorning roster, \"blue\"\nAttendance — 木刻\nSaved locally\nNote\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\nDownload\n.sql\nDeleted “Verification”\nUndo\nRun SQL query to see the results"
+  },
+  "errors": [],
+  "observation": "以 Attendance 縮小查詢清單後，下載的 JSON 包含完整三份 SQL／筆記、目前 A、SQLite 三表與檢視；每列均與獨立 H 相符。",
+  "status": "pass",
+  "finished": "2026-12-14T11:07:27.913Z"
+}

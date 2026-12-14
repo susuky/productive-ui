@@ -1,0 +1,62 @@
+{
+  "id": "SW02",
+  "alias": "Y06",
+  "size": "1440x900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:13:40.057Z",
+  "views": [
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "Fresh browser context #fixtures/workshop.sqlite",
+    "edit #editor → -- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+    "click #save-query",
+    "edit #name-input → Attendance — 木刻",
+    "edit #note-input → Morning roster, \"blue\"\n待確認",
+    "click locator('dialog:visible button').last()",
+    "click #workspace",
+    "click #export",
+    "download workshop.sqlite.workspace.json to continued/Y06/1440x900/A-unexecuted.json",
+    "click #execute"
+  ],
+  "evidence": [
+    "continued/Y06/1440x900/SW02.json",
+    "continued/Y06/1440x900/A-unexecuted.json",
+    "continued/Y06/1440x900/A-unexecuted.json.parsed.json",
+    "continued/Y06/1440x900/SW02-A-run.png"
+  ],
+  "details": {
+    "unexecuted": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+      "result": "person_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+      "text": " SQLite Playground  // workshop.sqlite\nopen file\nopen url\nsettings\nWorkspace\nQueries 1\n+ New\nAttendance — 木刻\nMorning roster, \"blue\" 待確認\nAttendance — 木刻\nRename & note\nSaved locally\nSave as…\n.sql\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nrun \n share\n tables\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example"
+    },
+    "executed": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+      "result": "person_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900",
+      "text": " SQLite Playground  // workshop.sqlite\nopen file\nopen url\nsettings\nWorkspace\nQueries 1\n+ New\nAttendance — 木刻\nMorning roster, \"blue\" 待確認\nAttendance — 木刻\nRename & note\nSaved locally\nSave as…\n.sql\nMorning roster, \"blue\"\n待確認\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;\nrun \n share\n tables\n3 rows, took 1 ms\nperson_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900"
+    }
+  },
+  "errors": [],
+  "observation": "未執行的 A 與雙行筆記已保存，儲存未出現 A 結果。按 Run 得 1 林若晴、2 Alex Lin、5 Alex Lin，各 900。",
+  "status": "pass",
+  "finished": "2026-12-14T11:13:41.562Z"
+}

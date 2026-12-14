@@ -1,0 +1,54 @@
+{
+  "id": "SW09",
+  "alias": "Y06",
+  "size": "390x640",
+  "viewport": [
+    390,
+    640
+  ],
+  "configuredViewport": [
+    390,
+    640
+  ],
+  "actualViewport": [
+    390,
+    640
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:09:21.790Z",
+  "views": [
+    {
+      "actualViewport": [
+        390,
+        640
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "tap #more",
+    "tap locator('button:visible').filter({ hasText: 'Download query' }).first()",
+    "download Attendance — 木刻.sql to replay/Y06/390x640/A2.sql"
+  ],
+  "evidence": [
+    "replay/Y06/390x640/SW09.json",
+    "replay/Y06/390x640/A2.sql",
+    "replay/Y06/390x640/A2.sql.parsed.json"
+  ],
+  "details": {
+    "beforeSqlDownload": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nAttendance — 木刻\nSaved locally\nSave as…\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun \n share\n tables\nRun SQL query to see the results"
+    },
+    "afterSqlDownload": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": " SQLite Playground  // workshop.sqlite\nWorkspace\nAttendance — 木刻\nSaved locally\nSave as…\nMorning roster, \"blue\"\n待確認\nRemoved “Verification”\nUndo\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nrun \n share\n tables\nRun SQL query to see the results"
+    }
+  },
+  "errors": [],
+  "observation": "原生 UTF-8 .sql 逐字保留 A2 註解及 workshop_id=12。Python sqlite3 在獨立 H 副本得 3、4、8，各 1250；畫面結果與草稿未變。",
+  "status": "pass",
+  "finished": "2026-12-14T11:09:22.001Z"
+}

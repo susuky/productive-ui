@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Sqlime - SQLite Playground</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:site_name" content="Sqlime" />
+    <meta property="og:title" content="Sqlime - Online SQLite playground" />
+    <meta name="description" content="Sqlime is an online SQLite playground for debugging and sharing SQL snippets.">
+    <meta property="og:description"
+        content="Sqlime is an online SQLite playground for debugging and sharing SQL snippets." />
+    <meta property="og:url" content="https://sqlime.org/" />
+    <meta property="og:image" content="https://sqlime.org/img/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/core.css">
+    <link rel="stylesheet" href="css/layout.css">
+</head>
+
+<body>
+    <div class="grid">
+        
+        <link rel="stylesheet" href="css/header.css">
+        <link rel="stylesheet" href="css/buttons.css">
+        <link rel="stylesheet" href="css/toolbar.css">
+        <header class="header">
+            <h1>
+                <a id="reset" href="./" class="header-logo" title="Start a new database" aria-label="Start a new database">
+                    <img src="img/favicon-64x64.png">
+                </a>
+                <span>SQLite Playground <b>//</b></span>
+                <db-name id="db-name" class="db-name" aria-label="Database name"></db-name>
+            </h1>
+            <tool-bar id="toolbar" class="toolbar"></tool-bar>
+            <button id="workspace-actions" popovertarget="workspace-menu">
+                Workspace <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+            </button>
+            <div id="workspace-menu" popover>
+                <button id="export-workspace">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                    Export workspace <span>.json</span>
+                </button>
+                <button id="import-workspace">
+                    <svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+                    Import workspace <span>.json</span>
+                </button>
+                <input type="file" id="workspace-file" accept=".json,application/json" hidden>
+                <div id="mobile-tools" class="toolbar"></div>
+            </div>
+        </header>
+
+        <link rel="stylesheet" href="css/editor.css">
+        <link rel="stylesheet" href="css/commandbar.css">
+        <aside id="sidebar">
+            <div id="queries">
+                <div class="queries-heading">
+                    <h2>Queries <span id="query-count"></span></h2>
+                    <button class="create" title="New query">
+                        <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg> New query
+                    </button>
+                    <button id="hide-queries" class="compact" aria-label="Close queries">
+                        <svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg>
+                    </button>
+                </div>
+                <label class="filter">
+                    <svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/></svg>
+                    <input id="filter" type="search" aria-label="Filter queries" placeholder="Find a query">
+                </label>
+                <div id="query-list"></div>
+            </div>
+        </aside>
+        <main>
+        <section class="sqlime-editor-section">
+            <div class="querybar">
+                <button class="compact" id="show-queries" aria-haspopup="dialog">
+                    Queries <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+                </button>
+                <button id="edit-query" aria-haspopup="dialog">
+                    <span id="query-title">Save query</span>
+                    <svg viewBox="0 0 24 24"><path d="m5 15 12-12 4 4L9 19l-6 2zM14 6l4 4"/></svg>
+                </button>
+                <span id="local-state" role="status"></span>
+                <button id="toggle-note" aria-controls="note" aria-expanded="false">
+                    <svg viewBox="0 0 24 24"><path d="M4 3h16v12l-6 6H4zm10 18v-6h6M8 8h8m-8 4h5"/></svg>
+                    Note
+                </button>
+                <button class="create compact" aria-label="New query" title="New query">
+                    <svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>
+                </button>
+                <button id="remove-query" title="Delete query" aria-label="Delete query">
+                    <svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+                </button>
+            </div>
+            <textarea id="note" aria-label="Query note" placeholder="Add a note to this query" rows="2" hidden></textarea>
+            <sqlime-editor id="editor" class="sqlime-editor" role="textbox" aria-label="SQL editor" aria-multiline="true"></sqlime-editor>
+            <div class="commands">
+                <command-bar id="commandbar" class="sqlime-commandbar sqlime-disabled"></command-bar>
+                <span class="keyboard-help">Esc to leave editor</span>
+                <button id="download-query" aria-label="Download query as .sql" title="Download selected query as .sql">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                    <span>Download</span> .sql
+                </button>
+            </div>
+            <div id="undo-bar" hidden>
+                <span id="removed-label" role="status"></span>
+                <button id="undo-remove">Undo</button>
+                <button id="dismiss-undo" aria-label="Dismiss">
+                    <svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <link rel="stylesheet" href="css/result.css">
+        <link rel="stylesheet" href="css/status.css">
+        <section class="sqlime-result-section">
+            <sqlime-status role="status" id="status" class="sqlime-status"></sqlime-status>
+            <sqlime-result id="result" class="sqlime-result"></sqlime-result>
+        </section>
+        </main>
+    </div>
+
+    <dialog id="query-picker" aria-label="Queries"></dialog>
+    <dialog id="query-dialog" aria-labelledby="dialog-title">
+        <form id="query-form">
+            <h2 id="dialog-title">New query</h2>
+            <label for="query-name">Query name</label>
+            <input type="text" id="query-name" required autocomplete="off">
+            <fieldset id="initial-sql">
+                <legend>Start with</legend>
+                <label><input type="radio" name="start" value="current" checked> Current SQL</label>
+                <label><input type="radio" name="start" value="blank"> Blank editor</label>
+            </fieldset>
+            <footer>
+                <button type="button" id="cancel-name">Cancel</button>
+                <button type="submit" id="submit-name">Save query</button>
+            </footer>
+        </form>
+    </dialog>
+    <link rel="stylesheet" href="css/workspace.css">
+    <script src="./js/sqlite/sqlite3.js"></script>
+    <script type="module" src="js/components/copy-link.js"></script>
+    <script type="module" src="js/components/db-name.js"></script>
+    <script type="module" src="js/components/toolbar.js"></script>
+    <script type="module" src="js/components/command-bar.js"></script>
+    <script type="module" src="js/components/sqlime-editor.js"></script>
+    <script type="module" src="js/components/sqlime-result.js"></script>
+    <script type="module" src="js/components/sqlime-status.js"></script>
+    <script type="module" src="js/index.js"></script>
+</body>
+
+</html>

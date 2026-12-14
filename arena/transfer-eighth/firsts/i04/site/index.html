@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131618">
+<title>The Paper Window · Cue desk</title>
+<link rel="stylesheet" href="desk.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sprites" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 21Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M4 3H20V15L14 21H4ZM14 21V15H20M8 8H16M8 12H12"/></symbol>
+ <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 16L16.5 3.5Q18 2 19.5 3.5L21 5Q22 6 21 7L8 20L3 21ZM14 6L18 10"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M9 5H21M9 12H21M9 19H21M3 5H4M3 12H4M3 19H4"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="M3 13L9 19L21 5"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12L11 15L16 9"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M5 9L12 16L19 9"/></symbol>
+ <symbol id="loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1V5M1 12H5M12 23V19M23 12H19"/></symbol>
+ <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M3 9H14A6 6 0 0 1 14 21H10M9 3L3 9L9 15"/></symbol>
+ <symbol id="upArrow" viewBox="0 0 24 24"><path d="M12 21V3M5 10L12 3L19 10"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M4 16V21H20V16M12 3V15M6 9L12 15L18 9"/></symbol>
+ <symbol id="open" viewBox="0 0 24 24"><path d="M2 20V4H9L12 7H19V11M2 20L6 11H22L18 20Z"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3H21V21H3ZM3 9H21M3 15H21M10 9V21"/></symbol>
+ <symbol id="LX" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M4 20L6 18M20 4L18 6M20 20L18 18"/></symbol>
+ <symbol id="SND" viewBox="0 0 24 24"><path stroke-width="2.3" d="M2 10V14M7 5V19M12 2V22M17 7V17M22 10V14"/></symbol>
+ <symbol id="FLY" viewBox="0 0 24 24"><path d="M4 3H20M6 4V11M18 4V11M3 12H21V15H3ZM12 15V22M8 19L12 22L16 19"/></symbol>
+</svg>
+<header class="top">
+ <svg class="logo" aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M2 4H12L23 18L12 32H2L13 18ZM16 4H25L36 18L25 32H16L27 18Z"/></svg>
+ <h1 id="title"></h1><span id="revision"></span>
+ <span id="saved"><svg class="ic"><use href="#tick"/></svg>Saved locally</span>
+ <button id="switch" class="soft" aria-controls="sheet"></button>
+ <button id="files" class="soft" aria-haspopup="dialog">Files<svg class="ic"><use href="#down"/></svg></button>
+</header>
+<p role="alert" id="warning" hidden></p>
+<main>
+ <section id="desk" aria-label="Calling desk">
+  <div id="call" tabindex="0" role="region" aria-label="Standby and following cues"></div>
+  <div class="controls">
+   <div class="meter"><span id="total"></span><div id="strip" aria-hidden="true"></div></div>
+   <div class="keys">
+    <button id="undo" class="soft" aria-keyshortcuts="Control+Z Meta+Z"><span><svg class="ic"><use href="#back"/></svg> Undo</span><small></small></button>
+    <button id="redo" class="soft" hidden aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z"><svg class="ic mirror"><use href="#back"/></svg></button>
+    <button id="go" class="primary" aria-keyshortcuts="g Space" title="Call next cue (G)"><svg class="ic"><use href="#play"/></svg>GO<kbd>G</kbd><span class="sr" id="goTarget"></span></button>
+   </div>
+  </div>
+ </section>
+ <section id="sheet" aria-labelledby="listTitle">
+  <div class="toolbar">
+   <h2 id="listTitle">Cue sheet</h2><span id="count"></span>
+   <div class="find"><svg class="ic"><use href="#glass"/></svg>
+    <input type="search" id="search" placeholder="Search cues" aria-label="Search cues" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+    <button id="clear" aria-label="Clear search" hidden><svg class="ic"><use href="#cross"/></svg></button>
+   </div>
+   <button id="locate" title="Show next cue in full sheet" aria-label="Locate next cue in full sheet" class="soft"><svg class="ic"><use href="#loc"/></svg></button>
+  </div>
+  <div id="rows" role="region" aria-label="Running order" tabindex="0"></div>
+ </section>
+</main>
+<dialog id="editor" aria-labelledby="editHeading">
+ <form id="form">
+  <div class="dhead">
+   <div><h2 id="editHeading"></h2><div id="editRef"></div></div>
+   <button type="button" class="close" aria-label="Close editor"><svg class="ic"><use href="#cross"/></svg></button>
+  </div>
+  <div class="formBody">
+   <label for="trigger">Trigger</label><textarea id="trigger" rows="2"></textarea>
+   <label for="action">Action</label><textarea id="action" rows="2"></textarea>
+   <label for="noteText">Note</label><textarea id="noteText" rows="3"></textarea>
+   <label for="position">Move to position</label>
+   <div class="move"><select id="position"></select>
+   <button type="button" class="soft" id="earlier" aria-label="Move up one position"><svg class="ic"><use href="#upArrow"/></svg></button>
+   <button type="button" class="soft" id="later" aria-label="Move down one position"><svg class="ic reverse"><use href="#upArrow"/></svg></button></div>
+  </div>
+  <p class="error" role="alert" hidden></p>
+  <div class="dfoot"><button id="cancel" type="button" class="soft">Cancel</button><button type="submit" class="primary" id="save">Save changes</button></div>
+ </form>
+</dialog>
+<dialog id="transfer" aria-labelledby="transferTitle">
+ <div class="dhead"><h2 id="transferTitle">Show files</h2><button class="close" aria-label="Close files"><svg class="ic"><use href="#cross"/></svg></button></div>
+ <div id="summary"></div>
+ <button class="file" id="json"><svg class="ic"><use href="#download"/></svg><span>Download show JSON<small>All cues, calling position and undo history</small></span></button>
+ <button class="file" id="csv"><svg class="ic"><use href="#grid"/></svg><span>Export cue sheet CSV<small>All cues in running order</small></span></button>
+ <button class="file" id="openFile"><svg class="ic"><use href="#open"/></svg><span>Open show JSON<small>Replaces the show on this device</small></span></button>
+ <input type="file" hidden id="upload" accept=".json,application/json">
+ <p class="error" role="alert" hidden></p>
+</dialog>
+<div id="live" class="sr" role="status"></div>
+<script id="original" type="application/json">
+{
+  "show": {
+    "title": "The Paper Window",
+    "revision": "Rehearsal A"
+  },
+  "cues": [
+    {
+      "id": "C-001",
+      "scene": "One",
+      "department": "LX",
+      "number": "1",
+      "trigger": "House doors open",
+      "action": "House lights at 70%",
+      "note": "Preset before audience enters."
+    },
+    {
+      "id": "C-002",
+      "scene": "One",
+      "department": "SND",
+      "number": "1",
+      "trigger": "Five-minute call",
+      "action": "Play foyer bell once",
+      "note": "Confirm front of house is ready."
+    },
+    {
+      "id": "C-003",
+      "scene": "One",
+      "department": "LX",
+      "number": "2",
+      "trigger": "Stage manager says places",
+      "action": "House out; stage warm",
+      "note": "Keep the aisle light visible."
+    },
+    {
+      "id": "C-004",
+      "scene": "One",
+      "department": "SND",
+      "number": "2",
+      "trigger": "Actor reaches the desk",
+      "action": "Start soft footsteps",
+      "note": "Under dialogue."
+    },
+    {
+      "id": "C-005",
+      "scene": "One",
+      "department": "FLY",
+      "number": "1",
+      "trigger": "Letter is lifted",
+      "action": "Lower paper window",
+      "note": "Wait for the actor to clear the mark."
+    },
+    {
+      "id": "C-006",
+      "scene": "One",
+      "department": "LX",
+      "number": "3",
+      "trigger": "Door closes",
+      "action": "Side light to 40%",
+      "note": "Original door cue."
+    },
+    {
+      "id": "C-007",
+      "scene": "One",
+      "department": "SND",
+      "number": "3",
+      "trigger": "Clock is touched",
+      "action": "One clock chime",
+      "note": "Do not run the full clock track."
+    },
+    {
+      "id": "C-008",
+      "scene": "One",
+      "department": "LX",
+      "number": "3.5",
+      "trigger": "Window opens",
+      "action": "Window fade over 4 seconds",
+      "note": "Same scene, separate light cue."
+    },
+    {
+      "id": "C-009",
+      "scene": "One",
+      "department": "SND",
+      "number": "3.5",
+      "trigger": "Glass meets the table",
+      "action": "Short glass ring",
+      "note": "Check the full cue number."
+    },
+    {
+      "id": "C-010",
+      "scene": "One",
+      "department": "FLY",
+      "number": "2",
+      "trigger": "Actor exits left",
+      "action": "Close front gauze",
+      "note": "End of scene one."
+    },
+    {
+      "id": "C-011",
+      "scene": "Two",
+      "department": "LX",
+      "number": "10",
+      "trigger": "Gauze is fully closed",
+      "action": "Night blue preset",
+      "note": "Scene two begins here."
+    },
+    {
+      "id": "C-012",
+      "scene": "Two",
+      "department": "SND",
+      "number": "10",
+      "trigger": "First word: Here",
+      "action": "River bed under voice",
+      "note": "Only after the spoken line."
+    },
+    {
+      "id": "C-013",
+      "scene": "Two",
+      "department": "LX",
+      "number": "11",
+      "trigger": "Lantern is raised",
+      "action": "Lantern special on",
+      "note": "Avoid the empty chair."
+    },
+    {
+      "id": "C-014",
+      "scene": "Two",
+      "department": "FLY",
+      "number": "3",
+      "trigger": "Both actors face upstage",
+      "action": "Raise gauze",
+      "note": "Check the desk edge is clear."
+    },
+    {
+      "id": "C-015",
+      "scene": "Two",
+      "department": "SND",
+      "number": "11",
+      "trigger": "Foot touches the bridge",
+      "action": "Wood creak",
+      "note": "One playback."
+    },
+    {
+      "id": "C-016",
+      "scene": "Two",
+      "department": "LX",
+      "number": "12",
+      "trigger": "Hand leaves the rail",
+      "action": "Bridge look to 65%",
+      "note": "Read the percentage in full."
+    },
+    {
+      "id": "C-017",
+      "scene": "Two",
+      "department": "SND",
+      "number": "12",
+      "trigger": "Second knock",
+      "action": "Two short knocks",
+      "note": "Distinct from LX 12."
+    },
+    {
+      "id": "C-018",
+      "scene": "Two",
+      "department": "LX",
+      "number": "12.5",
+      "trigger": "Final word: morning",
+      "action": "Warm crossfade over 8 seconds",
+      "note": "Separate cue from LX 12."
+    },
+    {
+      "id": "C-019",
+      "scene": "Two",
+      "department": "SND",
+      "number": "12.5",
+      "trigger": "Actor sits",
+      "action": "Stop river bed",
+      "note": "Stop, not a new track."
+    },
+    {
+      "id": "C-020",
+      "scene": "Two",
+      "department": "FLY",
+      "number": "4",
+      "trigger": "Blackout complete",
+      "action": "Lower gauze",
+      "note": "待全暗再降下。"
+    },
+    {
+      "id": "C-021",
+      "scene": "Bows",
+      "department": "LX",
+      "number": "20",
+      "trigger": "Curtain call ready",
+      "action": "Bows look",
+      "note": "Check both actors are ready."
+    },
+    {
+      "id": "C-022",
+      "scene": "Bows",
+      "department": "SND",
+      "number": "20",
+      "trigger": "First bow",
+      "action": "Start bows music",
+      "note": "Volume 55%."
+    },
+    {
+      "id": "C-023",
+      "scene": "Bows",
+      "department": "LX",
+      "number": "21",
+      "trigger": "Final bow",
+      "action": "House lights to 80%",
+      "note": "Keep the stage at bows level."
+    },
+    {
+      "id": "C-024",
+      "scene": "Bows",
+      "department": "SND",
+      "number": "21",
+      "trigger": "Audience leaves",
+      "action": "Fade bows music",
+      "note": "Notes may contain commas, accents: après."
+    }
+  ],
+  "nextCueId": "C-001",
+  "calledCueIds": [],
+  "history": []
+}
+
+</script>
+</body>
+</html>

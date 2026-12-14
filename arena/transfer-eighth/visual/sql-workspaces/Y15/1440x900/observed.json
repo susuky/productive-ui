@@ -1,0 +1,110 @@
+{
+  "alias": "Y15",
+  "start": "2026-12-14T10:55:50.947Z",
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "isMobile": false,
+  "hasTouch": false,
+  "serviceWorkers": "block",
+  "settleMs": 3550,
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "Open site/#fixtures/workshop.sqlite"
+      ],
+      "screenshot": "step-1.png",
+      "time": "2026-12-14T10:55:54.608Z",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "editor": "select * from people limit 10",
+      "result": "person_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example",
+      "visibleText": "SQLite Playground  //\nworkshop.sqlite\nopen file\nopen url\nsettings\nWorkspace ▾\nQueries 1\n+ New\nUntitled\nselect * from people limit 10\nUntitled\nSave query\nselect * from people limit 10\nrun \n share\n tables\n .sql\n✓ Saved locally\n8 rows, took 1 ms\nperson_id\tname\temail\n1\t林若晴\truo@lantern.example\n2\tAlex Lin\talex.n@lantern.example\n3\tInés Vidal\tines@lantern.example\n4\tMina Shah\tmina@lantern.example\n5\tAlex Lin\talex.r@lantern.example\n6\t吳予安\tyuan@lantern.example\n7\tNoé Martin\tnoe@lantern.example\n8\tEli O'Neil\teli@lantern.example"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "edit #editor → SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;",
+        "click #save-query",
+        "edit #query-name → Attendance — 木刻",
+        "edit #query-note → Morning roster",
+        "click #submit-query",
+        "click #execute"
+      ],
+      "screenshot": "step-2.png",
+      "time": "2026-12-14T10:55:58.591Z",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "editor": "SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;",
+      "result": "person_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900",
+      "visibleText": "SQLite Playground  //\nworkshop.sqlite\nopen file\nopen url\nsettings\nWorkspace ▾\nQueries 1\n+ New\nAttendance — 木刻\nSELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;\nMorning roster\nAttendance — 木刻\nSave as\nMorning roster\nSELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id;\nrun \n share\n tables\n .sql\n✓ Saved locally\n3 rows, took 1 ms\nperson_id\tname\tpaid_twd\n1\t林若晴\t900\n2\tAlex Lin\t900\n5\tAlex Lin\t900"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "click #new-query",
+        "edit #query-name → Unpaid seats",
+        "edit #query-note → Call back",
+        "click #submit-query",
+        "edit #editor → SELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;",
+        "click locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+        "edit #editor → SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;",
+        "click locator('button:not(#edit-query)').filter({ hasText: 'Unpaid seats' }).first()",
+        "click locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()"
+      ],
+      "screenshot": "step-3.png",
+      "time": "2026-12-14T10:56:02.792Z",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "editor": "SELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;",
+      "result": "",
+      "visibleText": "SQLite Playground  //\nworkshop.sqlite\nopen file\nopen url\nsettings\nWorkspace ▾\nQueries 2\n+ New\nAttendance — 木刻\nSELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster\nUnpaid seats\nSELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nCall back\nAttendance — 木刻\nSave as\nMorning roster\nSELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nrun \n share\n tables\n .sql\n✓ Saved locally\nRun SQL query to see the results"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "click #workspace",
+        "click #export-workspace",
+        "download workshop.sqlite.sqlime.json to visual/Y15/1440x900/workspace.json",
+        "Clean receiver site/index.html",
+        "click #workspace",
+        "click #import-workspace",
+        "file picker visual/Y15/1440x900/workspace.json",
+        "click locator('button:not(#edit-query)').filter({ hasText: 'Unpaid seats' }).first()",
+        "click #execute"
+      ],
+      "screenshot": "step-4.png",
+      "time": "2026-12-14T10:56:07.879Z",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "editor": "SELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;",
+      "result": "booking_id\tperson_id\tstatus\n104\t7\tcancelled\n105\t4\twaitlisted\n109\t6\twaitlisted\n112\t1\tcancelled\n115\t3\tcancelled\n117\t4\tcancelled",
+      "visibleText": "SQLite Playground  //\nworkshop.sqlite\nopen file\nopen url\nsettings\nWorkspace ▾\nQueries 2\n+ New\nAttendance — 木刻\nSELECT person_id, name, paid_twd FROM confirmed_roster WHERE workshop_id = 12 ORDER BY person_id;\nMorning roster\nUnpaid seats\nSELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nCall back\nUnpaid seats\nSave as\nCall back\nSELECT booking_id, person_id, status FROM bookings WHERE paid_twd = 0 ORDER BY booking_id;\nrun \n share\n tables\n .sql\n✓ Saved locally\n6 rows, took 1 ms\nbooking_id\tperson_id\tstatus\n104\t7\tcancelled\n105\t4\twaitlisted\n109\t6\twaitlisted\n112\t1\tcancelled\n115\t3\tcancelled\n117\t4\tcancelled"
+    }
+  ]
+}

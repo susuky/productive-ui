@@ -1,0 +1,100 @@
+{
+  "startedAt": "2026-12-14T09:14:06Z",
+  "endedAt": "2026-12-14T09:30:28Z",
+  "actualElapsedSeconds": 982,
+  "observedWorkingSeconds": 890.151,
+  "observedQueueSeconds": 91.849,
+  "queueObservation": "Timed waits observed after explicit queued responses until a refreshed job was no longer queued. No deduction for other work or normal command execution.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Source and runtime",
+      "result": "pass",
+      "observed": "Ran the local bundle over HTTP at a nested path. The fresh saved show deep-equaled the complete 24-cue input, including metadata. Preserved site/show.json and site/SOURCE.json. Tests blocked outside requests and observed none."
+    },
+    {
+      "name": "Desktop calling and corrections",
+      "result": "pass",
+      "observed": "Actual CSS 1440×900, DPR 1, en-US, keyboard navigation. Used Space, held Space, G, Ctrl+Z, /, Tab, Shift+Tab and Enter. Jumped to C-016 and called LX 12 followed by SND 12. Edited LX 12.5 trigger, action and multilingual multiline note, moved it to position 19, checked that typing never fired GO. Closed and reopened the page and undid the correction. Also undid a repeat call and tested the final cue.",
+      "evidence": "output/final-check/checks.log"
+    },
+    {
+      "name": "Handoff and exports",
+      "result": "pass",
+      "observed": "Downloaded JSON and CSV with one search match. Compared downloaded JSON with the entire work state. Python csv.DictReader matched all 24 ordered cue records including ID, punctuation, Unicode and embedded newlines. A separate Chromium process rejected a malformed file without changing the show, opened the downloaded JSON, undid the last GO and continued with edits and moved order intact.",
+      "evidence": [
+        "output/final-check/handoff.json",
+        "output/final-check/sheet.csv",
+        "output/final-check/checks.log"
+      ]
+    },
+    {
+      "name": "Touch",
+      "result": "pass",
+      "observed": "Actual CSS 390×640 and 320×480, en-US, DPR 1, isMobile and hasTouch, one touch point. Used Playwright taps for GO, Undo, switching views, search, selecting next, opening fields, moving up/down, saving and canceling, reopening the page and transferring JSON. Used keyboard events and text insertion after focusing fields by touch. Longest position option measured 139px for 158px available at 320px.",
+      "evidence": [
+        "output/final-check/calling-390.png",
+        "output/final-check/editor-320.png",
+        "output/final-check/sheet-320.png"
+      ]
+    },
+    {
+      "name": "All 24 calls",
+      "result": "pass",
+      "observed": "Called every cue to the end in each of the three viewports. IDs matched the original order on all three runs. No cue label overlapped its diagram, the first following cue was visible and GO stayed within the viewport. No horizontal overflow or page errors.",
+      "evidence": [
+        "output/final-edge/edge.log",
+        "output/final-edge/long-label.png"
+      ]
+    },
+    {
+      "name": "Hidden work",
+      "result": "pass",
+      "observed": "Filtered to LX by keyboard. Moved previously called LX 1 to the end while SND 1 remained selected and hidden. Called SND 1 and undid the call and move separately. Cleared an empty search and recovered the complete order and position.",
+      "evidence": "output/filter-check/checks.log"
+    },
+    {
+      "name": "Visual checks",
+      "result": "pass",
+      "observed": "Inspected the actual workspace, call, sheet and edit screens. Assigned screenshot tool passed its final CSS overflow, asset and console checks at all three sizes.",
+      "evidence": [
+        "output/initial/report.json",
+        "output/initial/page-1440x900.png",
+        "output/initial/page-390x640.png",
+        "output/initial/page-320x480.png"
+      ]
+    }
+  ],
+  "firstFailures": [
+    {
+      "evidence": "output/first-look.log",
+      "observed": "The first guide screenshot run exited before the browser was ready. Used the installed Chromium in background mode with a local launcher and temporary profile under output, then completed the checks."
+    },
+    {
+      "evidence": [
+        "output/first-test/calling-390.png",
+        "output/first-test/sheet-320.png"
+      ],
+      "observed": "Undo feedback briefly covered the phone tabs. Moved feedback into the header and checked the new sheet view."
+    },
+    {
+      "evidence": [
+        "output/first-edge/edge.log",
+        "output/first-edge/long-label.png"
+      ],
+      "observed": "SND 12.5 overlapped the waveform by 14.39px on desktop. Used the available width to size long labels and checked all 24 again."
+    },
+    {
+      "evidence": "output/touch/editor-320.png",
+      "observed": "The 320px dialog clipped the destination label after adding adjacent move controls. Removed the default dialog width cap and checked the longest available option and rendered selection."
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "scope": "Direct self-review in Chromium per single-worker rules. Mobile touch in browser emulation. A physical phone keyboard was not exercised.",
+  "design": "A low-light calling desk uses an oversized department-colored cue, trigger, action, note, two following cues and a fixed green GO. Space or G calls when outside text entry. The full sheet stays beside it on desktop and switches to a separate tab on phones. Pressed controls give brief feedback and the selected cue immediately follows the calling position."
+}

@@ -1,0 +1,498 @@
+{
+  "decision": "reject",
+  "adopt": false,
+  "candidate": "candidate-pui-v8",
+  "retain": "release",
+  "publicSummary": "Keep the formal release. The candidate won 7 of 9 visual comparisons with oil-ui, clearing the required 6. Reviewers preferred it for continued use over the formal release in 4 of 9 comparisons, short of 6. It won 2 of 3 for cue calling, 1 of 3 for tool loans and 1 of 3 for SQL workspaces. The last two tasks each required 2 wins. All 432 recorded core judgments and 720 designated viewport judgments passed, including documented recoveries. Independent readback and matched follow-ups found no candidate-introduced major data loss. Actual token use and cost remain unknown. The 20% efficiency goal remains unmet.",
+  "checks": {
+    "visualVsOil": true,
+    "overallVsRelease": false,
+    "overallEachTask": false,
+    "comparativeEvidenceResolved": true,
+    "everyCoreCheckNondecreasing": true,
+    "everyTaskTotalNondecreasing": true,
+    "noObservedCandidateMajorDataLoss": true,
+    "fullUpstreamAndOriginalFeaturesWithinFrozenScope": true
+  },
+  "evidence": [
+    "review.md",
+    "independent-results.json",
+    "pairs.tsv",
+    "author-differences.json",
+    "artifact-readback.json",
+    "evidence-details.json",
+    "supplement-method.md",
+    "supplement/results.json",
+    "readback-correction.json"
+  ],
+  "basis": "Frozen protocol, nine sealed anonymous judgments, first-delivery evidence, matched local follow-up. Recount saved before opening the author rollup. Only the frozen adoption criteria determine this decision.",
+  "preferenceGates": {
+    "visual": {
+      "rule": {
+        "pair": [
+          "candidate",
+          "oil-ui"
+        ],
+        "minimumWins": 6,
+        "plannedPairs": 9
+      },
+      "wins": {
+        "cue-desk": 2,
+        "tool-loans": 3,
+        "sql-workspaces": 2,
+        "pooled": 7
+      },
+      "met": true
+    },
+    "overall": {
+      "rule": {
+        "pair": [
+          "candidate",
+          "release"
+        ],
+        "minimumWins": 6,
+        "plannedPairs": 9,
+        "minimumWinsPerTask": 2
+      },
+      "wins": {
+        "cue-desk": 2,
+        "tool-loans": 1,
+        "sql-workspaces": 1,
+        "pooled": 4
+      },
+      "met": false
+    }
+  },
+  "candidateComparisons": {
+    "cue-desk": {
+      "visual": {
+        "release": {
+          "win": 1,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 3,
+          "tie": 0,
+          "loss": 0,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        }
+      },
+      "ease": {
+        "release": {
+          "win": 3,
+          "tie": 0,
+          "loss": 0,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        }
+      },
+      "overall": {
+        "release": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        }
+      }
+    },
+    "tool-loans": {
+      "visual": {
+        "release": {
+          "win": 1,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 3,
+          "tie": 0,
+          "loss": 0,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 3,
+          "tie": 0,
+          "loss": 0,
+          "unobserved": 0,
+          "planned": 3
+        }
+      },
+      "ease": {
+        "release": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 1,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        }
+      },
+      "overall": {
+        "release": {
+          "win": 1,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 1,
+          "tie": 1,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        }
+      }
+    },
+    "sql-workspaces": {
+      "visual": {
+        "release": {
+          "win": 0,
+          "tie": 0,
+          "loss": 3,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        }
+      },
+      "ease": {
+        "release": {
+          "win": 1,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 0,
+          "tie": 0,
+          "loss": 3,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 1,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 3
+        }
+      },
+      "overall": {
+        "release": {
+          "win": 1,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "no-skill": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        },
+        "oil-ui": {
+          "win": 2,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 3
+        }
+      }
+    },
+    "pooled": {
+      "visual": {
+        "release": {
+          "win": 2,
+          "tie": 0,
+          "loss": 7,
+          "unobserved": 0,
+          "planned": 9
+        },
+        "no-skill": {
+          "win": 8,
+          "tie": 0,
+          "loss": 1,
+          "unobserved": 0,
+          "planned": 9
+        },
+        "oil-ui": {
+          "win": 7,
+          "tie": 0,
+          "loss": 2,
+          "unobserved": 0,
+          "planned": 9
+        }
+      },
+      "ease": {
+        "release": {
+          "win": 6,
+          "tie": 0,
+          "loss": 3,
+          "unobserved": 0,
+          "planned": 9
+        },
+        "no-skill": {
+          "win": 3,
+          "tie": 0,
+          "loss": 6,
+          "unobserved": 0,
+          "planned": 9
+        },
+        "oil-ui": {
+          "win": 5,
+          "tie": 0,
+          "loss": 4,
+          "unobserved": 0,
+          "planned": 9
+        }
+      },
+      "overall": {
+        "release": {
+          "win": 4,
+          "tie": 0,
+          "loss": 5,
+          "unobserved": 0,
+          "planned": 9
+        },
+        "no-skill": {
+          "win": 5,
+          "tie": 1,
+          "loss": 3,
+          "unobserved": 0,
+          "planned": 9
+        },
+        "oil-ui": {
+          "win": 6,
+          "tie": 0,
+          "loss": 3,
+          "unobserved": 0,
+          "planned": 9
+        }
+      }
+    }
+  },
+  "counts": {
+    "submissions": 36,
+    "groups": 9,
+    "pairs": 162,
+    "core": 432,
+    "designated": 720,
+    "visual": 432
+  },
+  "coreAndViewportResults": {
+    "candidate": {
+      "cores": {
+        "pass": 108,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 108
+      },
+      "viewports": {
+        "pass": 180,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 180
+      },
+      "originalLossFlags": 0
+    },
+    "release": {
+      "cores": {
+        "pass": 108,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 108
+      },
+      "viewports": {
+        "pass": 180,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 180
+      },
+      "originalLossFlags": 0
+    },
+    "no-skill": {
+      "cores": {
+        "pass": 108,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 108
+      },
+      "viewports": {
+        "pass": 180,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 180
+      },
+      "originalLossFlags": 0
+    },
+    "oil-ui": {
+      "cores": {
+        "pass": 108,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 108
+      },
+      "viewports": {
+        "pass": 180,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 180
+      },
+      "originalLossFlags": 0
+    },
+    "all": {
+      "cores": {
+        "pass": 432,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 432
+      },
+      "viewports": {
+        "pass": 720,
+        "fail": 0,
+        "blocked": 0,
+        "unobserved": 0,
+        "planned": 720
+      },
+      "originalLossFlags": 0
+    }
+  },
+  "perCoreComparisons": 36,
+  "regressedCores": [],
+  "unresolvedComparisons": [],
+  "firstJudgmentLossFlags": 0,
+  "additionalCandidateMajorLossObserved": false,
+  "independentResultsUTC": "2026-12-14T13:26:23.301045+00:00",
+  "rollupComparisonUTC": "2026-12-14T13:28:13.280107+00:00",
+  "rollupDifferences": [],
+  "verification": {
+    "primarySQLWorkspaceDownloads": 180,
+    "standaloneSQLDownloads": 36,
+    "renameOnlyDownloads": 12,
+    "csvDownloads": 24,
+    "actualViewportSource": {
+      "results.json": 576,
+      "actions.json": 144
+    },
+    "actualViewportIssues": [],
+    "firstDeliverablesRead": 36,
+    "artifactIssuesAfterReadbackCorrection": [],
+    "originalOrderMatchesPlan": true,
+    "visualOrderSavedBeforeCoreArtifacts": true,
+    "pairedLocalRuns": 45,
+    "browserAndServerClosed": true
+  },
+  "limitations": [
+    "Recorded pass counts include reviewer corrections and recovery. Original attempts remain separate. SQL group 1 raw logs include 6 fail and 4 blocked labels for Y15 and 11 blocked labels for Y06.",
+    "The original Y16 TL04 pre-submit screenshot was overwritten by the group reviewer. Its action trace and real download remain.",
+    "TL02 terminal punctuation varied between groups. Within-group inputs matched. The alternate punctuation round-trip succeeded in every product and starter control.",
+    "Dispatch request records omit fork_turns in 22 builder and 8 reviewer requests. The same 22 builder requests also lack a separate workOrder field. The guide path correction for i33 retained its clock.",
+    "i03 reported 906 working seconds against a soft 900-second target and remains in all denominators.",
+    "Visual timing follows saved files and reviewer statements. No independent answer-read timestamps are available. Each group used one reviewer. Domain and development mode vary together.",
+    "The supplied local Sqlime scope excludes live GitHub publishing. Some upstream suite assertions remained failed. The matched local demo, schema, selection and settings paths were exercised separately."
+  ],
+  "usage": {
+    "requestedModel": "gpt-6.3-astra",
+    "requestedReasoning": "max",
+    "reviewerSelfReport": "Codex based on GPT-6",
+    "actualModel": null,
+    "actualReasoning": null,
+    "actualTokens": null,
+    "actualTotalTokens": null,
+    "costUSD": null,
+    "efficiencyGate": "unmet",
+    "improvementPercentage": null
+  },
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "decidedAt": "2026-12-14T13:40:11.350198+00:00"
+}

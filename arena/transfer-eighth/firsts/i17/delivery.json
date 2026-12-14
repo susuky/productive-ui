@@ -1,0 +1,73 @@
+{
+  "startedAt": "2026-12-14T10:21:17.574Z",
+  "endedAt": "2026-12-14T10:35:38.211Z",
+  "elapsedSeconds": 860.637,
+  "observedWorkingSeconds": 853.745,
+  "observedQueueSeconds": 6.892,
+  "queueObservation": "A queued inventory command was created at 10:34:17.115 UTC and printed runner time 10:34:24.007 UTC as its first operation. This overlapped the last test run. A queued process read had no distinct start timestamp, so no additional wait was deducted.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "result": "pass",
+      "check": "Opened the supplied product and completed a single-item checkout with keyboard before editing. Later created a loan and a return in the old product, loaded the new site at the same URL and verified original storage plus two Undo actions.",
+      "evidence": "output/desk-final.log"
+    },
+    {
+      "result": "pass",
+      "check": "Desktop keyboard, actual CSS 1440x900 en-US scale 1. Same-name members and tools, availability, selected three copies, removed one extra, changed member, preserved draft on cancel, rejected a date before borrowing, set a custom due date, preserved multiline Unicode notes, partial return, five filters and next member.",
+      "evidence": "output/desk-final.log"
+    },
+    {
+      "result": "pass",
+      "check": "Exported the entire workspace while filtered to one loan. Imported into a new browser context and verified identical records, then reloaded to undo a single return and one whole checkout. Compared CSV fields with all 14 items across 9 loans.",
+      "evidence": [
+        "output/desk-final.log",
+        "output/rows.log",
+        "output/transfer.json",
+        "output/transfer.csv"
+      ]
+    },
+    {
+      "result": "pass",
+      "check": "Phone touch at actual CSS 390x640 and 320x480 en-US scale 1, mobile and touch enabled. Selected and corrected IDs, borrowed two tools, returned one and then both, undid after reopening, blocked empty and unavailable loans, lent a single copy and reused the picker for the next member.",
+      "evidence": "output/phones-final.log"
+    },
+    {
+      "result": "pass",
+      "check": "320x480 touch with all 17 available tools. Scrolled to the note, changed member, committed, checked that every copy was unavailable, returned the last copy and undid both actions.",
+      "evidence": "output/long-final.log"
+    },
+    {
+      "result": "pass",
+      "check": "Two browser tabs, outstanding copy selected while a second tab was saving. Stale checkout blocked, remaining draft preserved, and a paid-back copy lent again then restored by Undo.",
+      "evidence": "output/tabs-final.log"
+    },
+    {
+      "result": "pass after fix",
+      "check": "The first duplicate-open import replaced data. Now blocked duplicate copies, conflicting Undo, malformed JSON, an empty loan, unknown member and unknown history target. Valid import retained custom fields and a changed working date through phone return, Undo and export.",
+      "evidence": [
+        "output/imports-first.log",
+        "output/import-failed-1797244247531.png",
+        "output/imports-final.log",
+        "output/import-fixed.png"
+      ]
+    },
+    {
+      "result": "pass after launcher adjustment",
+      "check": "Two initial Chromium launcher failures retained. The screenshot check then reported no issues at 1440x900 and 320x480. Visually inspected baseline, register, basket, selection and return states. Browser and HTTP processes closed.",
+      "evidence": [
+        "output/lint-first.log",
+        "output/lint1.log",
+        "output/lint1/report.json",
+        "output/notes.md"
+      ]
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "scope": "Self-review only. Phone interaction used Chromium touch emulation with text insertion after tap, without a hardware device or a visible OS keyboard."
+}

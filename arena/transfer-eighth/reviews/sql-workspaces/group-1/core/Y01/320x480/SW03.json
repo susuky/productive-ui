@@ -1,0 +1,69 @@
+{
+  "id": "SW03",
+  "alias": "Y01",
+  "size": "320x480",
+  "viewport": [
+    320,
+    480
+  ],
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:07:21.881Z",
+  "views": [
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "tap button[title=\"New query\"]:visible",
+    "edit #query-name → Unpaid seats",
+    "tap locator('label').filter({ hasText: 'Blank editor' }).first()",
+    "tap #submit-name",
+    "edit #editor → SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+    "tap #toggle-note",
+    "edit #note → Call back, après lunch.",
+    "tap #show-queries",
+    "tap locator('button:not(#edit-query):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "edit #editor → -- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+    "tap #show-queries",
+    "tap locator('button:not(#edit-query):visible').filter({ hasText: 'Unpaid seats' }).first()",
+    "tap #show-queries",
+    "tap locator('button:not(#edit-query):visible').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #workspace-actions",
+    "tap #export-workspace",
+    "download workshop.sqlite.workspace.json to core/Y01/320x480/two-drafts.json"
+  ],
+  "evidence": [
+    "core/Y01/320x480/SW03.json",
+    "core/Y01/320x480/two-drafts.json",
+    "core/Y01/320x480/two-drafts.json.parsed.json",
+    "core/Y01/320x480/SW03-A2.png"
+  ],
+  "details": {
+    "B": {
+      "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;",
+      "result": "",
+      "text": "workshop.sqlite\nOpen File\nWorkspace\nQueries\nUnpaid seats\nNote\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results"
+    },
+    "A2": {
+      "editor": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;",
+      "result": "",
+      "text": "workshop.sqlite\nOpen File\nWorkspace\nQueries\nAttendance — 木刻\nNote\n-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;\nRun\nShare\nTables\n.sql\nRun SQL query to see the results"
+    }
+  },
+  "errors": [],
+  "observation": "B 保存獨立文字和筆記；A 的 workshop_id 改為 12 後來回切換，兩份 SQL 與筆記逐字相符。未出現兩者的查詢結果。",
+  "status": "pass",
+  "finished": "2026-12-14T11:07:22.936Z"
+}

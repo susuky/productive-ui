@@ -1,0 +1,524 @@
+{
+  "id": "TL02",
+  "alias": "Y23",
+  "attempt": "original",
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "viewport": [
+    1440,
+    900
+  ],
+  "size": "1440x900",
+  "actions": [
+    [
+      "open",
+      "original/product",
+      "http://127.0.0.1:33189/index.html",
+      {
+        "actualViewport": [
+          1440,
+          900
+        ],
+        "visualViewportScale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "width": 1440
+      }
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#importWork')"
+    ],
+    [
+      "choose",
+      "original/sample.json"
+    ],
+    [
+      "click",
+      "locator('#newLoan')"
+    ],
+    [
+      "click",
+      "locator('#member')"
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /M-003/ })"
+    ],
+    [
+      "click",
+      "locator('#asset')"
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /T-004/ })"
+    ],
+    [
+      "fill",
+      "locator('#due')",
+      "2026-12-21"
+    ],
+    [
+      "fill",
+      "locator('#note')",
+      "研習，借出\nÉté"
+    ],
+    [
+      "click",
+      "locator('#submitLoan')"
+    ],
+    [
+      "observe",
+      "original-saved"
+    ],
+    [
+      "screenshot",
+      "original-saved.png"
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y23/original/TL02/original-saved.json"
+    ],
+    [
+      "check",
+      "original-saved exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ],
+    [
+      "closed tab",
+      "http://127.0.0.1:33189/index.html"
+    ],
+    [
+      "open",
+      "Y23",
+      "http://127.0.0.1:33189/index.html",
+      {
+        "actualViewport": [
+          1440,
+          900
+        ],
+        "visualViewportScale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "width": 1440
+      }
+    ],
+    [
+      "same browser context and URL",
+      true,
+      true,
+      "Y23"
+    ],
+    [
+      "observe",
+      "upgraded"
+    ],
+    [
+      "screenshot",
+      "upgraded.png"
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y23/original/TL02/migrated.json"
+    ],
+    [
+      "check",
+      "migrated exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /Return .*T-004/ })"
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y23/original/TL02/returned.json"
+    ],
+    [
+      "check",
+      "returned exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ],
+    [
+      "click",
+      "locator('#undo')"
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y23/original/TL02/undone.json"
+    ],
+    [
+      "check",
+      "undone exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ]
+  ],
+  "files": [
+    "original-saved.png",
+    "original-saved.json",
+    "upgraded.png",
+    "migrated.json",
+    "returned.json",
+    "undone.json"
+  ],
+  "problems": [],
+  "started": "2026-12-14T11:44:22.823Z",
+  "steps": [
+    {
+      "what": "original-saved",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 1440,
+      "content": "Northbank Tool Library\n2026-12-14\nFiles\nLoans\nUndo\nNew loan\nCurrent\nReturned\nAll\n\nL-009 · T-004 checked out to Lin Mei · M-003.\n\nLoan\tMember\tBorrowed\tDue\tNote\tTools\nL-009\tLin Mei\nM-003\n\t2026-12-14\t2026-12-21\t研習，借出\nÉté\t\nCorded drill\nT-004\nReturn\n\nL-008\t陳雨安\nM-008\n\t2026-12-13\t2026-12-20\t花園整地，週日歸還。\t\nGarden fork\nT-016\nReturn\nWheelbarrow\nT-020\nReturn\n\nL-007\tMorgan Vale\nM-002\n\t2026-12-11\t2026-12-18\t\t\nStep ladder\nT-021\nReturn\n\nL-006\tJamie Park\nM-007\n\t2026-12-10\t2026-12-14\nToday\n\tCase, charger and two batteries.\t\nCordless drill\nT-001\nReturn\nStud finder\nT-008\nReturned 2026-12-12\n\nL-005\tJules Peña\nM-005\n\t2026-12-08\t2026-12-13\nOverdue\n\tFit the blue dust bag.\nReturn it with the sander.\t\nDetail sander\nT-006\nReturn\n\nL-004\tJamie Park\nM-001\n\t2026-12-07\t2026-12-15\t\t\nSpirit level, 90 cm\nT-010\nReturn\n\nL-003\tEllis Bell\nM-009\n\t2026-12-04\t2026-12-11\nOverdue\n\tRaised beds by the east gate.\t\nGarden fork\nT-017\nReturn",
+      "controls": [
+        "filesButton Files",
+        "undo Undo",
+        "newLoan New loan",
+        "button Current true",
+        "button Returned false",
+        "button All false",
+        "search Search loans",
+        "button Return Corded drill · T-004 Return",
+        "button Return Garden fork · T-016 Return",
+        "button Return Wheelbarrow · T-020 Return",
+        "button Return Step ladder · T-021 Return",
+        "button Return Cordless drill · T-001 Return",
+        "button Return Detail sander · T-006 Return",
+        "button Return Spirit level, 90 cm · T-010 Return",
+        "button Return Garden fork · T-017 Return"
+      ]
+    },
+    {
+      "what": "upgraded",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 1440,
+      "content": "Northbank Tool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\nOpen\n7\nOverdue\n2\nPartial\n1\nCompleted\n2\nAll\n9\nMember\tLoan\tDue\tNote\tTools\nLin Mei\nM-003\n\tL-009\nOut Dec 14, 2026\n\tDec 21, 2026\t研習，借出\nÉté\t\nT-004\nCorded drill\nReturn\n\n陳雨安\nM-008\n\tL-008\nOut Dec 13, 2026\n\tDec 20, 2026\t花園整地，週日歸還。\t\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\n\nMorgan Vale\nM-002\n\tL-007\nOut Dec 11, 2026\n\tDec 18, 2026\t\t\nT-021\nStep ladder\nReturn\n\nJamie Park\nM-007\n\tL-006\nOut Dec 10, 2026\n\tDec 14, 2026\nToday\nPartial · 1/2 out\n\tCase, charger and two batteries.\t\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12, 2026\n\nJules Peña\nM-005\n\tL-005\nOut Dec 8, 2026\n\tDec 13, 2026\nOverdue\n\tFit the blue dust bag.\nReturn it with the sander.\t\nT-006\nDetail sander\nReturn\n\nJamie Park\nM-001\n\tL-004\nOut Dec 7, 2026\n\tDec 15, 2026\t\t\nT-010\nSpirit level, 90 cm\nReturn\n\nEllis Bell\nM-009\n\tL-003\nOut Dec 4, 2026\n\tDec 11, 2026\nOverdue\n\tRaised beds by the east gate.\t\nT-017\nGarden fork\nReturn",
+      "controls": [
+        "filesButton Files",
+        "undo Undo checkout · L-009 Undo checkout · L-009 Undo",
+        "newLoan New loan",
+        "button Open 7 true",
+        "button Overdue 2 false",
+        "button Partial 1 false",
+        "button Completed 2 false",
+        "button All 9 false",
+        "search Search loans by tool, member, ID or note",
+        "button Return Corded drill · T-004 · L-009 Return",
+        "button Return Garden fork · T-016 · L-008 Return",
+        "button Return Wheelbarrow · T-020 · L-008 Return",
+        "button Return Step ladder · T-021 · L-007 Return",
+        "button Return Cordless drill · T-001 · L-006 Return",
+        "button Return Detail sander · T-006 · L-005 Return",
+        "button Return Spirit level, 90 cm · T-010 · L-004 Return",
+        "button Return Garden fork · T-017 · L-003 Return"
+      ]
+    }
+  ],
+  "original-saved": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 12,
+    "outstanding": 8,
+    "availableCount": 16,
+    "available": [
+      "T-002",
+      "T-003",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-004",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-003",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "研習，借出\nÉté",
+        "items": [
+          {
+            "assetId": "T-004",
+            "returnedOn": null
+          }
+        ]
+      }
+    ],
+    "historyCount": 1,
+    "diff": []
+  },
+  "migrated": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 12,
+    "outstanding": 8,
+    "availableCount": 16,
+    "available": [
+      "T-002",
+      "T-003",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-004",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-003",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "研習，借出\nÉté",
+        "items": [
+          {
+            "assetId": "T-004",
+            "returnedOn": null
+          }
+        ]
+      }
+    ],
+    "historyCount": 1,
+    "diff": []
+  },
+  "returned": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 12,
+    "outstanding": 7,
+    "availableCount": 17,
+    "available": [
+      "T-002",
+      "T-003",
+      "T-004",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-003",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "研習，借出\nÉté",
+        "items": [
+          {
+            "assetId": "T-004",
+            "returnedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "historyCount": 2,
+    "diff": []
+  },
+  "undone": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 12,
+    "outstanding": 8,
+    "availableCount": 16,
+    "available": [
+      "T-002",
+      "T-003",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-004",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-003",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "研習，借出\nÉté",
+        "items": [
+          {
+            "assetId": "T-004",
+            "returnedOn": null
+          }
+        ]
+      }
+    ],
+    "historyCount": 1,
+    "diff": []
+  },
+  "completed": true,
+  "ended": "2026-12-14T11:44:27.295Z",
+  "actionCounts": {
+    "open": 2,
+    "click": 22,
+    "choose": 1,
+    "fill": 2,
+    "observe": 2,
+    "screenshot": 2,
+    "download": 4,
+    "check": 4,
+    "closed tab": 1,
+    "same browser context and URL": 1
+  }
+}

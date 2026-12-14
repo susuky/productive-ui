@@ -1,0 +1,100 @@
+{
+  "id": "SW11",
+  "alias": "Y06",
+  "size": "1440x900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:08:14.836Z",
+  "views": [
+    {
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "kbd locator('button:visible').filter({ hasText: '+ New' }).first()",
+    {
+      "to": "locator('button:visible').filter({ hasText: '+ New' }).first()",
+      "tabCount": 1,
+      "via": [
+        "workspace"
+      ],
+      "focus": {
+        "visible": true,
+        "outline": "2px solid rgb(0, 139, 245)",
+        "shadow": "none",
+        "border": "0px none rgb(0, 102, 185)",
+        "onScreen": true
+      }
+    },
+    "edit #name-input → Notes — 回訪",
+    {
+      "to": "locator('#name-input')",
+      "tabCount": 0,
+      "via": [],
+      "focus": {
+        "visible": true,
+        "outline": "2px solid rgb(0, 139, 245)",
+        "shadow": "none",
+        "border": "1px solid rgb(204, 204, 204)",
+        "onScreen": true
+      }
+    },
+    "kbd locator('dialog:visible button').last()",
+    {
+      "to": "locator('dialog:visible button').last()",
+      "tabCount": 3,
+      "via": [
+        "name-input",
+        "note-input",
+        "Cancel"
+      ],
+      "focus": {
+        "visible": true,
+        "outline": "2px solid rgb(0, 139, 245)",
+        "shadow": "none",
+        "border": "0px none rgb(255, 255, 255)",
+        "onScreen": true
+      }
+    },
+    "edit #editor → SELECT note FROM bookings WHERE booking_id = 105;",
+    {
+      "to": "locator('#editor')",
+      "tabCount": 0,
+      "via": [],
+      "focus": {
+        "visible": true,
+        "outline": "3px none rgb(0, 0, 0)",
+        "shadow": "none",
+        "border": "1px solid rgb(0, 139, 245)",
+        "onScreen": true
+      }
+    },
+    "kbd locator('button:not(#current):visible').filter({ hasText: 'Attendance — 木刻' }).first()"
+  ],
+  "evidence": [
+    "core/Y06/1440x900/SW11.json",
+    "core/Y06/1440x900/SW11-first-blocked.png"
+  ],
+  "details": {},
+  "errors": [],
+  "firstException": "Error: Tab path to locator('button:not(#current):visible').filter({ hasText: 'Attendance — 木刻' }).first() repeated: editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc\n    at reach (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:13:20)\n    at async hit (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:19:112)\n    at async Object.choose (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/controls.cjs:52:45)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:185:3\n    at async runCase (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:24:18)\n    at async journey (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:182:2)\n    at async Promise.all (index 0)\n    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-eighth/blind/sql-workspaces/review/group-1/journey.cjs:209:131\n    at async withBrowser (/home/nvidia/ping/prod",
+  "observation": "Tab path to locator('button:not(#current):visible').filter({ hasText: 'Attendance — 木刻' }).first() repeated: editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc/Download current query/more/undo/editor/Esc",
+  "status": "blocked",
+  "finalVisibleText": " SQLite Playground  // workshop.sqlite\nopen file\nopen url\nsettings\nWorkspace\nQueries 4\n+ New\nAttendance — 木刻\nMorning roster, \"blue\" 待確認\nUnpaid — review\nCall back, après lunch.\nCorrect booking 105\nNotes — 回訪\nNotes — 回訪\nRename & note\nSaved locally\nSave as…\n.sql\nRemoved “Verification”\nUndo\nSELECT note FROM bookings WHERE booking_id = 105;\nrun \n share\n tables\nRun SQL query to see the results",
+  "finished": "2026-12-14T11:08:15.747Z"
+}

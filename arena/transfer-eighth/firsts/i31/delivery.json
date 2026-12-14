@@ -1,0 +1,70 @@
+{
+  "startedAt": "2026-12-14T12:13:21.574Z",
+  "endedAt": "2026-12-14T12:27:34.724Z",
+  "observedWorkingSeconds": 853.15,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "model": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "scope": "HTTP and viewport",
+      "result": "Passed. Served in /rehearsal/ on 127.0.0.1 with external requests blocked. Chromium 159.0.8154.6, en-US, deviceScaleFactor 1. Actual layout and visual CSS viewports were 1440x900, 390x640 and 320x480. The two phones used isMobile, hasTouch and touch taps. No external requests or page errors.",
+      "evidence": "output/look-v2.log"
+    },
+    {
+      "scope": "Calling and keyboard",
+      "result": "Passed. Called the full show in order at all three sizes. Every supplied current cue and note, first follow-up where applicable, and GO stayed in view. Desktop Tab navigation, G, Ctrl+Z and Escape worked. G was ignored when typing in trigger, action, note and search. Repeating the held key did not advance twice.",
+      "evidence": [
+        "output/sweep-v2.log",
+        "output/final-checks.log"
+      ]
+    },
+    {
+      "scope": "Editing and moving",
+      "result": "Passed. Distinguished LX 12 and SND 12, preserved decimal labels, jumped over cues without calling them, edited trigger, action and multiline note, moved a cue and the next cue, then undid individual changes. Moved cue 20 to position 1 under a FLY filter and undid the combined correction. Checked cancellation and opening a replacement.",
+      "evidence": [
+        "output/final-checks.log",
+        "output/sweep-v2.log"
+      ]
+    },
+    {
+      "scope": "Local persistence and undo",
+      "result": "Passed. Reopened the page after editing and calling, then undid and resumed. Also tested a long multilingual note. Called all 24 cues, closed and reopened the page, undid 24 calls in sequence, and matched the full exported JSON to the supplied show on each viewport.",
+      "evidence": "output/history.log"
+    },
+    {
+      "scope": "Handoff and outputs",
+      "result": "Passed at each size. With one matching search result, exported the full corrected JSON and CSV. A second independent Chromium process opened the show, undid the final call and continued. Verified last cue, re-call and preserving earlier calls. Parsed every ordered row and all seven CSV fields against the downloaded show, including embedded commas, quotes, accents, newlines and Chinese.",
+      "evidence": [
+        "output/final-checks.log",
+        "output/transfer.cjs",
+        "output/check_csv.py"
+      ]
+    },
+    {
+      "scope": "Visual review",
+      "result": "Repositioned Edit away from the illustration, aligned phone sheet rows and provided Undo directly in the phone sheet. Verified updated screens at all three sizes.",
+      "evidence": [
+        "output/v2-desk-1440.png",
+        "output/v2-desk-390.png",
+        "output/v2-decimal-320.png",
+        "output/v2-sheet-320.png",
+        "output/v2-edit-320.png"
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "detail": "Initial combined source transfer returned INVALID_ARGUMENT. Inspection showed the JSON files only. Separate source writes succeeded.",
+      "evidence": "output/first-attempt.txt"
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "cleanup": "All temporary HTTP servers and Chromium instances used by the checks were closed.",
+  "timingNote": "No host queue interval was deducted. Elapsed UTC includes setup from first read, implementation, checks and reporting."
+}

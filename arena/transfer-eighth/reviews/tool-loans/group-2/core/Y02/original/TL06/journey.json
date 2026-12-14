@@ -1,0 +1,338 @@
+{
+  "id": "TL06",
+  "alias": "Y02",
+  "attempt": "original",
+  "configuredViewport": [
+    1440,
+    900
+  ],
+  "viewport": [
+    1440,
+    900
+  ],
+  "size": "1440x900",
+  "actions": [
+    [
+      "click",
+      "getByRole('button', { name: /Return .*T-002/ })"
+    ],
+    [
+      "observe",
+      "partial"
+    ],
+    [
+      "screenshot",
+      "partial.png"
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y02/original/TL06/returned-2.json"
+    ],
+    [
+      "check",
+      "returned-2 exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ],
+    [
+      "click",
+      "locator('#undo')"
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y02/original/TL06/undo.json"
+    ],
+    [
+      "check",
+      "undo exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /Return .*T-002/ })"
+    ],
+    [
+      "click",
+      "locator('#filesButton')"
+    ],
+    [
+      "click",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y02/original/TL06/partial.json"
+    ],
+    [
+      "check",
+      "partial exact source, items and changed fields",
+      true
+    ],
+    [
+      "click",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ]
+  ],
+  "files": [
+    "partial.png",
+    "returned-2.json",
+    "undo.json",
+    "partial.json"
+  ],
+  "problems": [],
+  "started": "2026-12-14T11:48:33.950Z",
+  "steps": [
+    {
+      "what": "partial",
+      "actualViewport": [
+        1440,
+        900
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 1440,
+      "content": "Northbank Tool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nT-002\nNew loan\nOpen\n7\nOverdue\n2\nPartial\n2\nCompleted\n2\nAll\n9\n\nT-002 returned · L-009 · 1 still out\n\nMember & loan\tDue date\tTools\tNote\n\nJamie Park\nM-001\nL-009\n1 of 2 out\n\t\nDue\nDec 21\nOut Dec 14\n\t\nT-002\nCordless drill\nReturned\nDec 14\nT-003\nCordless drill\nReturn\n\tBench repair, \"blue\"\nAprès la classe.\n\n陳雨安\nM-008\nL-008\n\t\nDue\nDec 20\nOut Dec 13\n\t\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\n\t花園整地，週日歸還。\n\nMorgan Vale\nM-002\nL-007\n\t\nDue\nDec 18\nOut Dec 11\n\t\nT-021\nStep ladder\nReturn\n\t\n\nJamie Park\nM-007\nL-006\n1 of 2 out\n\t\nDue\nDec 14\nToday\nOut Dec 10\n\t\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12\n\tCase, charger and two batteries.\n\nJules Peña\nM-005\nL-005\n\t\nDue\nDec 13\nOverdue\nOut Dec 8\n\t\nT-006\nDetail sander\nReturn\n\tFit the blue dust bag.\nReturn it with the sander.\n\nJamie Park\nM-001\nL-004\n\t\nDue\nDec 15\nOut Dec 7\n\t\nT-010\nSpirit level, 90 cm\nReturn\n\t\n\nEllis Bell\nM-009\nL-003\n\t\nDue\nDec 11\nOverdue\nOut Dec 4\n\t\nT-017\nGarden fork\nReturn\n\tRaised beds by the east gate.",
+      "controls": [
+        "filesButton Files",
+        "undo Undo return of T-002 on L-009 Undo T-002",
+        "newLoan New loan",
+        "button Open loans Open 7 true",
+        "button Overdue loans Overdue 2 false",
+        "button Partially returned loans Partial 2 false",
+        "button Completed loans Completed 2 false",
+        "button All loans All 9 false",
+        "search Search loans",
+        "button Return Cordless drill · T-003 Return",
+        "button Return Garden fork · T-016 Return",
+        "button Return Wheelbarrow · T-020 Return",
+        "button Return Step ladder · T-021 Return",
+        "button Return Cordless drill · T-001 Return",
+        "button Return Detail sander · T-006 Return",
+        "button Return Spirit level, 90 cm · T-010 Return",
+        "button Return Garden fork · T-017 Return"
+      ]
+    }
+  ],
+  "returned-2": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 13,
+    "outstanding": 8,
+    "availableCount": 16,
+    "available": [
+      "T-002",
+      "T-004",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-003",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-001",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "Bench repair, \"blue\"\nAprès la classe.",
+        "items": [
+          {
+            "assetId": "T-002",
+            "returnedOn": "2026-12-14"
+          },
+          {
+            "assetId": "T-003",
+            "returnedOn": null
+          }
+        ]
+      }
+    ],
+    "historyCount": 2,
+    "diff": []
+  },
+  "undo": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 13,
+    "outstanding": 9,
+    "availableCount": 15,
+    "available": [
+      "T-004",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-002",
+      "T-003",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-001",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "Bench repair, \"blue\"\nAprès la classe.",
+        "items": [
+          {
+            "assetId": "T-002",
+            "returnedOn": null
+          },
+          {
+            "assetId": "T-003",
+            "returnedOn": null
+          }
+        ]
+      }
+    ],
+    "historyCount": 1,
+    "diff": []
+  },
+  "partial": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 13,
+    "outstanding": 8,
+    "availableCount": 16,
+    "available": [
+      "T-002",
+      "T-004",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-003",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-001",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "Bench repair, \"blue\"\nAprès la classe.",
+        "items": [
+          {
+            "assetId": "T-002",
+            "returnedOn": "2026-12-14"
+          },
+          {
+            "assetId": "T-003",
+            "returnedOn": null
+          }
+        ]
+      }
+    ],
+    "historyCount": 2,
+    "diff": []
+  },
+  "completed": true,
+  "actualViewport": [
+    1440,
+    900
+  ],
+  "visualViewportScale": 1,
+  "scroll": [
+    0,
+    0
+  ],
+  "width": 1440,
+  "ended": "2026-12-14T11:48:35.812Z",
+  "actionCounts": {
+    "click": 12,
+    "observe": 1,
+    "screenshot": 1,
+    "download": 3,
+    "check": 3
+  }
+}

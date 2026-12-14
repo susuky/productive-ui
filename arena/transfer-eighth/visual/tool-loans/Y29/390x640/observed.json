@@ -1,0 +1,121 @@
+{
+  "alias": "Y29",
+  "started": "2026-12-14T12:55:49.823Z",
+  "configuredViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "actualViewport": {
+    "width": 390,
+    "height": 640
+  },
+  "visualViewportScale": 1,
+  "locale": "en-US",
+  "deviceScaleFactor": 1,
+  "touchPoints": 1,
+  "scrollWidth": 390,
+  "steps": [
+    {
+      "step": 1,
+      "status": "observed",
+      "actions": [
+        "fresh context; open /index.html",
+        "tap locator('#filesButton')",
+        "tap locator('#importWork')",
+        "choose sample.json"
+      ],
+      "settleMs": 6200,
+      "screenshot": "step-1.png",
+      "at": "2026-12-14T12:55:56.863Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "Tool Library Loans 2026-12-14 Opened sample.json · 8 loans L-008 M-008 2026-12-13 2026-12-20 花園整地，週日歸還。 T-016 Return T-020 Return L-007 M-002 2026-12-11 2026-12-18 T-021 Return"
+    },
+    {
+      "step": 2,
+      "status": "observed",
+      "actions": [
+        "tap locator('#newLoan')",
+        "tap getByRole('button', { name: /^.+ M-001$/ })",
+        "tap getByRole('button', { name: /^[^·]+ · T-002$/ })",
+        "tap getByRole('button', { name: /^[^·]+ · T-003$/ })",
+        "tap getByRole('button', { name: /^Review/ })",
+        "tap + enter \"2026-12-21\" in locator('#due')",
+        "tap + enter \"Bench repair\" in locator('#note')"
+      ],
+      "settleMs": 700,
+      "screenshot": "step-2.png",
+      "at": "2026-12-14T12:55:58.811Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "Tool Library Loans 2026-12-14 Opened sample.json · 8 loans L-008 M-008 2026-12-13 2026-12-20 花園整地，週日歸還。 T-016 Return T-020 Return L-007 M-002 2026-12-11 2026-12-18 T-021 Return New loan Cancel M-001 Change Basket (2) T-002 T-003 2026-12-14 2026-12-21 Note Bench repair Check out 2 tools"
+    },
+    {
+      "step": 3,
+      "status": "observed",
+      "actions": [
+        "tap getByRole('button', { name: /^Check out/ })",
+        "tap getByRole('button', { name: /Return .*T-002/ })",
+        "tap + enter \"M-001\" in locator('#search')"
+      ],
+      "settleMs": 6200,
+      "screenshot": "step-3.png",
+      "at": "2026-12-14T12:56:05.553Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "Tool Library Loans 2026-12-14 M-001 Partial M-001 2026-12-14 2026-12-21 Bench repair T-002 2026-12-14 T-003 Return L-004 M-001 2026-12-07 2026-12-15 T-010 Return"
+    },
+    {
+      "step": 4,
+      "status": "observed",
+      "actions": [
+        "tap locator('#filesButton')",
+        "tap locator('#exportWork')",
+        "download handoff-northbank.json",
+        "clean receiver /index.html",
+        "tap locator('#filesButton')",
+        "tap locator('#importWork')",
+        "choose handoff-northbank.json",
+        "tap getByRole('button', { name: /Return .*T-003/ })"
+      ],
+      "settleMs": 6200,
+      "screenshot": "step-4.png",
+      "at": "2026-12-14T12:56:13.068Z",
+      "actualViewport": {
+        "width": 390,
+        "height": 640
+      },
+      "visualViewportScale": 1,
+      "locale": "en-US",
+      "deviceScaleFactor": 1,
+      "touchPoints": 1,
+      "scrollWidth": 390,
+      "visible": "Tool Library Loans 2026-12-14 T-003 returned · L-009 completed L-008 M-008 2026-12-13 2026-12-20 花園整地，週日歸還。 T-016 Return T-020 Return L-007 M-002 2026-12-11 2026-12-18 T-021 Return"
+    }
+  ],
+  "sourceErrors": [],
+  "externalRequests": [],
+  "errors": [],
+  "finished": "2026-12-14T12:56:13.068Z"
+}

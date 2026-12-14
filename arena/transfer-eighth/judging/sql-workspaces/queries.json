@@ -1,0 +1,19 @@
+{
+  "A": {
+    "name": "Attendance — 木刻",
+    "note": "Morning roster, \"blue\"\n待確認",
+    "originalSQL": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 11\nORDER BY person_id;",
+    "currentSQL": "-- Roster, exact IDs\nSELECT person_id, name, paid_twd\nFROM confirmed_roster\nWHERE workshop_id = 12\nORDER BY person_id;"
+  },
+  "B": {
+    "name": "Unpaid — review",
+    "originalName": "Unpaid seats",
+    "note": "Call back, après lunch.",
+    "currentSQL": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id;"
+  },
+  "C": {
+    "name": "Correct booking 105",
+    "note": "",
+    "currentSQL": "UPDATE bookings SET status = 'confirmed', paid_twd = 900, note = '已補款, café' WHERE booking_id = 105;\nSELECT booking_id, status, paid_twd, note FROM bookings WHERE booking_id = 105;"
+  }
+}

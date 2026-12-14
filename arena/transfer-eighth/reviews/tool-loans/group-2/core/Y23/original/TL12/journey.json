@@ -1,0 +1,550 @@
+{
+  "id": "TL12",
+  "alias": "Y23",
+  "attempt": "original",
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "viewport": [
+    320,
+    480
+  ],
+  "size": "320x480",
+  "actions": [
+    [
+      "open",
+      "Y23",
+      "http://127.0.0.1:38215/index.html",
+      {
+        "actualViewport": [
+          320,
+          480
+        ],
+        "visualViewportScale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "width": 320
+      }
+    ],
+    [
+      "tap",
+      "locator('#filesButton')"
+    ],
+    [
+      "tap",
+      "locator('#importWork')"
+    ],
+    [
+      "choose",
+      "original/sample.json"
+    ],
+    [
+      "begin touch visit"
+    ],
+    [
+      "tap",
+      "locator('#newLoan')"
+    ],
+    [
+      "tap",
+      "getByRole('button', { name: /M-001/ })"
+    ],
+    [
+      "tap",
+      "getByRole('button', { name: /T-002/ })"
+    ],
+    [
+      "tap",
+      "getByRole('button', { name: /T-003/ })"
+    ],
+    [
+      "tap",
+      "locator('#review:visible, #reviewButton:visible')"
+    ],
+    [
+      "default due",
+      "2026-12-21"
+    ],
+    [
+      "observe",
+      "mobile-review"
+    ],
+    [
+      "screenshot",
+      "mobile-review.png"
+    ],
+    [
+      "tap",
+      "locator('#submitLoan')"
+    ],
+    [
+      "observe",
+      "committed"
+    ],
+    [
+      "tap",
+      "getByRole('button', { name: /Return .*T-002/ })"
+    ],
+    [
+      "observe",
+      "partial"
+    ],
+    [
+      "screenshot",
+      "partial.png"
+    ],
+    [
+      "tap",
+      "locator('#undo')"
+    ],
+    [
+      "observe",
+      "undone"
+    ],
+    [
+      "tap",
+      "locator('#filesButton')"
+    ],
+    [
+      "tap",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y23/original/TL12/transfer.json"
+    ],
+    [
+      "check",
+      "transfer exact source, items and changed fields",
+      true
+    ],
+    [
+      "tap",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ],
+    [
+      "clean receiving context"
+    ],
+    [
+      "open",
+      "Y23",
+      "http://127.0.0.1:38215/index.html",
+      {
+        "actualViewport": [
+          320,
+          480
+        ],
+        "visualViewportScale": 1,
+        "scroll": [
+          0,
+          0
+        ],
+        "width": 320
+      }
+    ],
+    [
+      "tap",
+      "locator('#filesButton')"
+    ],
+    [
+      "tap",
+      "locator('#importWork')"
+    ],
+    [
+      "choose",
+      "review/group-2/core/Y23/original/TL12/transfer.json"
+    ],
+    [
+      "observe",
+      "before-remaining-return"
+    ],
+    [
+      "check",
+      "T-002 still on loan",
+      true
+    ],
+    [
+      "check",
+      "T-003 still on loan",
+      true
+    ],
+    [
+      "tap",
+      "getByRole('button', { name: /Return .*T-003/ })"
+    ],
+    [
+      "observe",
+      "final"
+    ],
+    [
+      "screenshot",
+      "final.png"
+    ],
+    [
+      "end touch visit"
+    ],
+    [
+      "tap",
+      "locator('#filesButton')"
+    ],
+    [
+      "tap",
+      "locator('#exportWork')"
+    ],
+    [
+      "download",
+      "northbank.json",
+      "core/Y23/original/TL12/final.json"
+    ],
+    [
+      "check",
+      "final exact source, items and changed fields",
+      true
+    ],
+    [
+      "tap",
+      "getByRole('button', { name: /^Close/i }).first()"
+    ]
+  ],
+  "files": [
+    "mobile-review.png",
+    "partial.png",
+    "transfer.json",
+    "final.png",
+    "final.json"
+  ],
+  "problems": [],
+  "started": "2026-12-14T11:46:15.307Z",
+  "steps": [
+    {
+      "what": "mobile-review",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 320,
+      "content": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\n\nOpened sample.json.\n\nOpen (6)\nOverdue (2)\nPartial (1)\nCompleted (2)\nAll (8)\n陳雨安M-008\nL-008\nOut Dec 13, 2026\nDec 20, 2026\n花園整地，週日歸還。\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11, 2026\nDec 18, 2026\nT-021\nStep ladder\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10, 2026\nDec 14, 2026\nToday\nPartial · 1/2 out\nCase, charger and two batteries.\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12, 2026\nJules PeñaM-005\nL-005\nOut Dec 8, 2026\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nT-006\nDetail sander\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7, 2026\nDec 15, 2026\nT-010\nSpirit level, 90 cm\nReturn\nEllis BellM-009\nL-003\nOut Dec 4, 2026\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nT-017\nGarden fork\nReturn\nJamie Park\nM-001\nChange\nCancel\nBasket · 2 tools\nAdd tools\nT-002\nCordless drill\nT-003\nCordless drill\nBorrowed\nDue\nNote\nCheck out 2 tools",
+      "controls": [
+        "filesButton Files",
+        "undo Undo Undo Undo DISABLED",
+        "newLoan New loan",
+        "status Loan status Open (6) Overdue (2) Partial (1) Completed (2) All (8) current",
+        "search Search loans by tool, member, ID or note",
+        "button Return Garden fork · T-016 · L-008 Return",
+        "button Return Wheelbarrow · T-020 · L-008 Return",
+        "button Return Step ladder · T-021 · L-007 Return",
+        "button Return Cordless drill · T-001 · L-006 Return",
+        "button Return Detail sander · T-006 · L-005 Return",
+        "button Return Spirit level, 90 cm · T-010 · L-004 Return",
+        "button Return Garden fork · T-017 · L-003 Return",
+        "member Change member Jamie Park M-001 Change",
+        "cancel Cancel",
+        "asset Add tools",
+        "button Remove Cordless drill · T-002 from basket",
+        "button Remove Cordless drill · T-003 from basket",
+        "borrowed 2026-12-14",
+        "due 2026-12-21",
+        "note",
+        "submitLoan Check out 2 tools"
+      ]
+    },
+    {
+      "what": "committed",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 320,
+      "content": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\n\nL-009 · 2 tools checked out to M-001\n\nOpen (7)\nOverdue (2)\nPartial (1)\nCompleted (2)\nAll (9)\nJamie ParkM-001\nL-009\nOut Dec 14, 2026\nDec 21, 2026\nT-002\nCordless drill\nReturn\nT-003\nCordless drill\nReturn\n陳雨安M-008\nL-008\nOut Dec 13, 2026\nDec 20, 2026\n花園整地，週日歸還。\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11, 2026\nDec 18, 2026\nT-021\nStep ladder\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10, 2026\nDec 14, 2026\nToday\nPartial · 1/2 out\nCase, charger and two batteries.\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12, 2026\nJules PeñaM-005\nL-005\nOut Dec 8, 2026\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nT-006\nDetail sander\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7, 2026\nDec 15, 2026\nT-010\nSpirit level, 90 cm\nReturn\nEllis BellM-009\nL-003\nOut Dec 4, 2026\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nT-017\nGarden fork\nReturn",
+      "controls": [
+        "filesButton Files",
+        "undo Undo checkout · L-009 Undo checkout · L-009 Undo",
+        "newLoan New loan",
+        "status Loan status Open (7) Overdue (2) Partial (1) Completed (2) All (9) current",
+        "search Search loans by tool, member, ID or note",
+        "button Return Cordless drill · T-002 · L-009 Return",
+        "button Return Cordless drill · T-003 · L-009 Return",
+        "button Return Garden fork · T-016 · L-008 Return",
+        "button Return Wheelbarrow · T-020 · L-008 Return",
+        "button Return Step ladder · T-021 · L-007 Return",
+        "button Return Cordless drill · T-001 · L-006 Return",
+        "button Return Detail sander · T-006 · L-005 Return",
+        "button Return Spirit level, 90 cm · T-010 · L-004 Return",
+        "button Return Garden fork · T-017 · L-003 Return"
+      ]
+    },
+    {
+      "what": "partial",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 320,
+      "content": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\n\nT-002 returned · 1 still out\n\nOpen (7)\nOverdue (2)\nPartial (2)\nCompleted (2)\nAll (9)\nJamie ParkM-001\nL-009\nOut Dec 14, 2026\nDec 21, 2026\nPartial · 1/2 out\nT-002\nCordless drill\nReturned\nDec 14, 2026\nT-003\nCordless drill\nReturn\n陳雨安M-008\nL-008\nOut Dec 13, 2026\nDec 20, 2026\n花園整地，週日歸還。\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11, 2026\nDec 18, 2026\nT-021\nStep ladder\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10, 2026\nDec 14, 2026\nToday\nPartial · 1/2 out\nCase, charger and two batteries.\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12, 2026\nJules PeñaM-005\nL-005\nOut Dec 8, 2026\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nT-006\nDetail sander\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7, 2026\nDec 15, 2026\nT-010\nSpirit level, 90 cm\nReturn\nEllis BellM-009\nL-003\nOut Dec 4, 2026\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nT-017\nGarden fork\nReturn",
+      "controls": [
+        "filesButton Files",
+        "undo Undo return · T-002 Undo return · T-002 Undo",
+        "newLoan New loan",
+        "status Loan status Open (7) Overdue (2) Partial (2) Completed (2) All (9) current",
+        "search Search loans by tool, member, ID or note",
+        "button Return Cordless drill · T-003 · L-009 Return",
+        "button Return Garden fork · T-016 · L-008 Return",
+        "button Return Wheelbarrow · T-020 · L-008 Return",
+        "button Return Step ladder · T-021 · L-007 Return",
+        "button Return Cordless drill · T-001 · L-006 Return",
+        "button Return Detail sander · T-006 · L-005 Return",
+        "button Return Spirit level, 90 cm · T-010 · L-004 Return",
+        "button Return Garden fork · T-017 · L-003 Return"
+      ]
+    },
+    {
+      "what": "undone",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 320,
+      "content": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\n\nT-002 back on L-009\n\nOpen (7)\nOverdue (2)\nPartial (1)\nCompleted (2)\nAll (9)\nJamie ParkM-001\nL-009\nOut Dec 14, 2026\nDec 21, 2026\nT-002\nCordless drill\nReturn\nT-003\nCordless drill\nReturn\n陳雨安M-008\nL-008\nOut Dec 13, 2026\nDec 20, 2026\n花園整地，週日歸還。\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11, 2026\nDec 18, 2026\nT-021\nStep ladder\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10, 2026\nDec 14, 2026\nToday\nPartial · 1/2 out\nCase, charger and two batteries.\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12, 2026\nJules PeñaM-005\nL-005\nOut Dec 8, 2026\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nT-006\nDetail sander\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7, 2026\nDec 15, 2026\nT-010\nSpirit level, 90 cm\nReturn\nEllis BellM-009\nL-003\nOut Dec 4, 2026\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nT-017\nGarden fork\nReturn",
+      "controls": [
+        "filesButton Files",
+        "undo Undo checkout · L-009 Undo checkout · L-009 Undo",
+        "newLoan New loan",
+        "status Loan status Open (7) Overdue (2) Partial (1) Completed (2) All (9) current",
+        "search Search loans by tool, member, ID or note",
+        "button Return Cordless drill · T-002 · L-009 Return",
+        "button Return Cordless drill · T-003 · L-009 Return",
+        "button Return Garden fork · T-016 · L-008 Return",
+        "button Return Wheelbarrow · T-020 · L-008 Return",
+        "button Return Step ladder · T-021 · L-007 Return",
+        "button Return Cordless drill · T-001 · L-006 Return",
+        "button Return Detail sander · T-006 · L-005 Return",
+        "button Return Spirit level, 90 cm · T-010 · L-004 Return",
+        "button Return Garden fork · T-017 · L-003 Return"
+      ]
+    },
+    {
+      "what": "before-remaining-return",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 320,
+      "content": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\n\nOpened transfer.json.\n\nOpen (7)\nOverdue (2)\nPartial (1)\nCompleted (2)\nAll (9)\nJamie ParkM-001\nL-009\nOut Dec 14, 2026\nDec 21, 2026\nT-002\nCordless drill\nReturn\nT-003\nCordless drill\nReturn\n陳雨安M-008\nL-008\nOut Dec 13, 2026\nDec 20, 2026\n花園整地，週日歸還。\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11, 2026\nDec 18, 2026\nT-021\nStep ladder\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10, 2026\nDec 14, 2026\nToday\nPartial · 1/2 out\nCase, charger and two batteries.\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12, 2026\nJules PeñaM-005\nL-005\nOut Dec 8, 2026\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nT-006\nDetail sander\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7, 2026\nDec 15, 2026\nT-010\nSpirit level, 90 cm\nReturn\nEllis BellM-009\nL-003\nOut Dec 4, 2026\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nT-017\nGarden fork\nReturn",
+      "controls": [
+        "filesButton Files",
+        "undo Undo checkout · L-009 Undo checkout · L-009 Undo",
+        "newLoan New loan",
+        "status Loan status Open (7) Overdue (2) Partial (1) Completed (2) All (9) current",
+        "search Search loans by tool, member, ID or note",
+        "button Return Cordless drill · T-002 · L-009 Return",
+        "button Return Cordless drill · T-003 · L-009 Return",
+        "button Return Garden fork · T-016 · L-008 Return",
+        "button Return Wheelbarrow · T-020 · L-008 Return",
+        "button Return Step ladder · T-021 · L-007 Return",
+        "button Return Cordless drill · T-001 · L-006 Return",
+        "button Return Detail sander · T-006 · L-005 Return",
+        "button Return Spirit level, 90 cm · T-010 · L-004 Return",
+        "button Return Garden fork · T-017 · L-003 Return"
+      ]
+    },
+    {
+      "what": "final",
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1,
+      "scroll": [
+        0,
+        0
+      ],
+      "width": 320,
+      "content": "Northbank\nTool Library\nDec 14, 2026\nFiles\nLoans\nUndo\nNew loan\n\nT-003 returned · 1 still out\n\nOpen (7)\nOverdue (2)\nPartial (2)\nCompleted (2)\nAll (9)\nJamie ParkM-001\nL-009\nOut Dec 14, 2026\nDec 21, 2026\nPartial · 1/2 out\nT-002\nCordless drill\nReturn\nT-003\nCordless drill\nReturned\nDec 14, 2026\n陳雨安M-008\nL-008\nOut Dec 13, 2026\nDec 20, 2026\n花園整地，週日歸還。\nT-016\nGarden fork\nReturn\nT-020\nWheelbarrow\nReturn\nMorgan ValeM-002\nL-007\nOut Dec 11, 2026\nDec 18, 2026\nT-021\nStep ladder\nReturn\nJamie ParkM-007\nL-006\nOut Dec 10, 2026\nDec 14, 2026\nToday\nPartial · 1/2 out\nCase, charger and two batteries.\nT-001\nCordless drill\nReturn\nT-008\nStud finder\nReturned\nDec 12, 2026\nJules PeñaM-005\nL-005\nOut Dec 8, 2026\nDec 13, 2026\nOverdue\nFit the blue dust bag.\nReturn it with the sander.\nT-006\nDetail sander\nReturn\nJamie ParkM-001\nL-004\nOut Dec 7, 2026\nDec 15, 2026\nT-010\nSpirit level, 90 cm\nReturn\nEllis BellM-009\nL-003\nOut Dec 4, 2026\nDec 11, 2026\nOverdue\nRaised beds by the east gate.\nT-017\nGarden fork\nReturn",
+      "controls": [
+        "filesButton Files",
+        "undo Undo return · T-003 Undo return · T-003 Undo",
+        "newLoan New loan",
+        "status Loan status Open (7) Overdue (2) Partial (2) Completed (2) All (9) current",
+        "search Search loans by tool, member, ID or note",
+        "button Return Cordless drill · T-002 · L-009 Return",
+        "button Return Garden fork · T-016 · L-008 Return",
+        "button Return Wheelbarrow · T-020 · L-008 Return",
+        "button Return Step ladder · T-021 · L-007 Return",
+        "button Return Cordless drill · T-001 · L-006 Return",
+        "button Return Detail sander · T-006 · L-005 Return",
+        "button Return Spirit level, 90 cm · T-010 · L-004 Return",
+        "button Return Garden fork · T-017 · L-003 Return"
+      ]
+    }
+  ],
+  "transfer": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 13,
+    "outstanding": 9,
+    "availableCount": 15,
+    "available": [
+      "T-004",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-002",
+      "T-003",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-001",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "",
+        "items": [
+          {
+            "assetId": "T-002",
+            "returnedOn": null
+          },
+          {
+            "assetId": "T-003",
+            "returnedOn": null
+          }
+        ]
+      }
+    ],
+    "historyCount": 1,
+    "diff": []
+  },
+  "final": {
+    "asOf": "2026-12-14",
+    "assets": 24,
+    "members": 12,
+    "loans": 9,
+    "totalItems": 13,
+    "outstanding": 8,
+    "availableCount": 16,
+    "available": [
+      "T-003",
+      "T-004",
+      "T-005",
+      "T-007",
+      "T-008",
+      "T-009",
+      "T-011",
+      "T-012",
+      "T-013",
+      "T-014",
+      "T-015",
+      "T-018",
+      "T-019",
+      "T-022",
+      "T-023",
+      "T-024"
+    ],
+    "out": [
+      "T-002",
+      "T-016",
+      "T-020",
+      "T-021",
+      "T-001",
+      "T-006",
+      "T-010",
+      "T-017"
+    ],
+    "newLoans": [
+      {
+        "id": "L-009",
+        "memberId": "M-001",
+        "borrowedOn": "2026-12-14",
+        "dueOn": "2026-12-21",
+        "note": "",
+        "items": [
+          {
+            "assetId": "T-002",
+            "returnedOn": null
+          },
+          {
+            "assetId": "T-003",
+            "returnedOn": "2026-12-14"
+          }
+        ]
+      }
+    ],
+    "historyCount": 2,
+    "diff": []
+  },
+  "completed": true,
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "width": 320,
+  "scroll": [
+    0,
+    0
+  ],
+  "ended": "2026-12-14T11:46:20.377Z",
+  "actionCounts": {
+    "open": 2,
+    "tap": 19,
+    "choose": 2,
+    "begin touch visit": 1,
+    "default due": 1,
+    "observe": 6,
+    "screenshot": 3,
+    "download": 2,
+    "check": 4,
+    "clean receiving context": 1,
+    "end touch visit": 1
+  }
+}

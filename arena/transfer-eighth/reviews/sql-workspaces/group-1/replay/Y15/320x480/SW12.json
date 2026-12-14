@@ -1,0 +1,95 @@
+{
+  "id": "SW12",
+  "alias": "Y15",
+  "size": "320x480",
+  "viewport": [
+    320,
+    480
+  ],
+  "configuredViewport": [
+    320,
+    480
+  ],
+  "actualViewport": [
+    320,
+    480
+  ],
+  "visualViewportScale": 1,
+  "started": "2026-12-14T11:06:28.989Z",
+  "views": [
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    },
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    },
+    {
+      "actualViewport": [
+        320,
+        480
+      ],
+      "visualViewportScale": 1
+    }
+  ],
+  "actions": [
+    "Fresh browser context index.html",
+    "tap #workspace",
+    "tap #import-workspace",
+    "file picker replay/Y15/320x480/H.json",
+    "tap #browse",
+    "tap locator('button:not(#edit-query)').filter({ hasText: 'Unpaid — review' }).first()",
+    "edit #editor → SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+    "tap #browse",
+    "tap locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #browse",
+    "tap locator('button:not(#edit-query)').filter({ hasText: 'Unpaid — review' }).first()",
+    "tap #workspace",
+    "tap #export-workspace",
+    "download workshop.sqlite.sqlime.json to replay/Y15/320x480/descending.json",
+    "Fresh browser context index.html",
+    "tap #workspace",
+    "tap #import-workspace",
+    "file picker replay/Y15/320x480/descending.json",
+    "tap #browse",
+    "tap locator('button:not(#edit-query)').filter({ hasText: 'Attendance — 木刻' }).first()",
+    "tap #browse",
+    "tap locator('button:not(#edit-query)').filter({ hasText: 'Unpaid — review' }).first()",
+    "tap #workspace",
+    "tap #export-workspace",
+    "download workshop.sqlite.sqlime.json to replay/Y15/320x480/after-touch.json"
+  ],
+  "evidence": [
+    "replay/Y15/320x480/SW12.json",
+    "replay/Y15/320x480/H.json",
+    "replay/Y15/320x480/descending.json",
+    "replay/Y15/320x480/descending.json.parsed.json",
+    "replay/Y15/320x480/descending.json",
+    "replay/Y15/320x480/SW12-received-desc.png",
+    "replay/Y15/320x480/after-touch.json",
+    "replay/Y15/320x480/after-touch.json.parsed.json"
+  ],
+  "details": {
+    "descendingDraft": {
+      "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+      "result": "",
+      "text": "workshop.sqlite\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nrun \n share\n tables\n .sql\n✓ Saved locally\nRun SQL query to see the results"
+    },
+    "receivedDescending": {
+      "editor": "SELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;",
+      "result": "",
+      "text": "workshop.sqlite\nWorkspace ▾\nQueries ▾\nUnpaid — review\nSave as\nCall back, après lunch.\nSELECT booking_id, person_id, workshop_id, status\nFROM bookings\nWHERE paid_twd = 0\nORDER BY booking_id DESC;\nrun \n share\n tables\n .sql\n✓ Saved locally\nRun SQL query to see the results"
+    }
+  },
+  "errors": [],
+  "observation": "兩個全新觸控環境用原生選檔、切換、修改 B 降序但不執行，再匯出匯入。B 降序與 A2 保留，全部筆記、資料和檢視相符。",
+  "status": "pass",
+  "finished": "2026-12-14T11:06:32.829Z"
+}

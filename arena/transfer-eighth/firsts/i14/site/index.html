@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loans · Northbank Tool Library</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="sample.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap line">
+      <div class="brand">
+        <svg viewBox="0 0 42 40" aria-hidden="true" fill="none">
+          <path fill="#ffca52" d="M3 35V7l7-4 19 18V6l9-4v28l-7 5-19-18v14Z"/>
+          <path fill="#fffdf0" d="m3 38 10-5.5 7 3.5-7-7zM38 1 28 6.5 21 3l7 7Z"/>
+        </svg>
+        <span>Northbank <span>Tool Library</span></span>
+      </div>
+      <time id="asOf"></time>
+      <button id="filesButton" aria-haspopup="dialog"><span data-icon="folder"></span>Files</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar">
+      <h1>Loans</h1>
+      <button id="undo" disabled><span data-icon="undo"></span>Undo</button>
+      <button id="newLoan" class="primary" aria-haspopup="dialog"><span data-icon="add"></span>New loan</button>
+      <p role="status" id="message"></p>
+    </div>
+    <div class="filters">
+      <nav aria-label="Loan status" id="views"></nav>
+      <select id="status" aria-label="Loan status"></select>
+      <div class="lookup">
+        <span data-icon="search"></span>
+        <input id="search" type="search" aria-label="Search loans by tool, member, ID or note" placeholder="Tool, member, ID or note">
+      </div>
+    </div>
+    <table aria-label="Loans">
+      <thead>
+        <tr><th>Member</th><th>Loan</th><th>Due</th><th>Note</th><th>Tools</th></tr>
+      </thead>
+      <tbody id="loans"></tbody>
+    </table>
+    <div id="empty" hidden>No matching loans. <button id="reset">Show all</button></div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="panel">
+      <div class="head">
+        <h2 id="editTitle">New loan</h2>
+        <button type="button" id="member" hidden></button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+      <div class="workbench">
+        <section id="picker" aria-labelledby="pickTitle">
+          <label id="pickTitle" for="find">Choose member</label>
+          <div class="lookup">
+            <span data-icon="search"></span>
+            <input type="search" id="find" placeholder="Name or ID" autocomplete="off" autofocus aria-controls="results">
+          </div>
+          <div id="results"></div>
+          <div id="preview">
+            <div id="tags"></div>
+            <button type="button" id="review" class="primary" disabled>Review</button>
+          </div>
+        </section>
+        <form id="checkout">
+          <div id="ticket">
+            <div class="line">
+              <h3 id="count" aria-live="polite">Basket</h3>
+              <button type="button" id="asset"><span data-icon="add"></span>Add tools</button>
+            </div>
+            <div id="basket"></div>
+            <div class="dates">
+              <label>Borrowed<input id="borrowed" type="date" required></label>
+              <label>Due<input id="due" type="date" required></label>
+            </div>
+            <label for="note">Note</label>
+            <textarea id="note" rows="2"></textarea>
+          </div>
+          <div class="actions">
+            <p id="problem" role="alert"></p>
+            <button class="primary" id="submitLoan" disabled>Check out</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="files" aria-labelledby="fileTitle">
+    <div class="head">
+      <h2 id="fileTitle">Files</h2>
+      <button data-close>Close</button>
+    </div>
+    <div class="files">
+      <button id="exportWork"><span data-icon="download"></span>Export workspace (JSON)</button>
+      <button id="exportRows"><span data-icon="download"></span>Export all loan items (CSV)</button>
+      <button id="importWork"><span data-icon="upload"></span>Replace workspace (JSON)</button>
+      <input id="upload" type="file" accept=".json,application/json" hidden>
+      <p role="alert" id="fileError"></p>
+    </div>
+  </dialog>
+</body>
+</html>

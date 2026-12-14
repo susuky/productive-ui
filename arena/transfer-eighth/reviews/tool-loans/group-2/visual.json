@@ -1,0 +1,70 @@
+{
+  "task": "tool-loans",
+  "group": 2,
+  "requested": {
+    "model": "gpt-6.3-astra",
+    "effort": "max"
+  },
+  "actualModel": null,
+  "actualEffort": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "modelSelfReport": "Codex (GPT-6 family). No deployment name, reasoning setting or usage receipt surfaced.",
+  "actualOrder": [
+    "Y23",
+    "Y02",
+    "Y16",
+    "Y07"
+  ],
+  "deviations": [],
+  "environment": {
+    "node": "24.15.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "isMobileAndHasTouch": "true for 390×640 and 320×480, false for 1440×900",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "network": "loopback HTTP only, context.route blocks other origins",
+    "source": "original/sample.json"
+  },
+  "order": [
+    [
+      "Y02"
+    ],
+    [
+      "Y23"
+    ],
+    [
+      "Y07"
+    ],
+    [
+      "Y16"
+    ]
+  ],
+  "unobservedPairs": [],
+  "reasons": {
+    "Y02": "會員 ID 緊貼姓名，借單編號和藍色 1 of 2 out 徽記聚在表頭。T-002 轉灰、T-003 留黃，桌面與窄螢幕對齊一致；Undo 直接帶出工具編號。320 寬仍完整顯示核對視窗，桌面中央的窄視窗讓背景暗區稍多。",
+    "Y23": "工具圖和黃色資產牌容易辨認，桌面左右對照已選清單與籃子，手機底部的送出鈕在 320 寬仍完整。手機工具 ID、名稱分行，兩支同型鑽的圖樣重複，會員第二張借單露出的資訊少於 Y02。",
+    "Y16": "六欄桌面與手機直接列出五種篩選，借出日與到期日清楚。手機兩排篩選和窄版標題占高，兩支同名工具的識別編號顏色淡，部分歸還後要依右側小字逐項辨識。",
+    "Y07": "桌面雙欄籃子有綠色入籃標記和鍵盤提示。手機紫色 Partial 1/2 引導清楚，320 仍看得到送出鈕，兩支鑽的工具編號與已還狀態字級偏小、色差較弱。"
+  },
+  "settling": "每張額外等候 4800 ms。檔案與歸還結果保留在頁面文字區，未遮擋內容。Y23 另等 11800 ms 確認開檔訊息持續顯示。",
+  "input": "Fresh contexts by size and on receipt. click on desktop, tap on phones, native file chooser and form editing. Preliminary Y23 title selector did not match its visible button, switched to T-002 text. No product step omitted.",
+  "evidence": "visual/{alias}/{width}x{height}/observed.json, step-1.png ... step-4.png, transfer.json",
+  "timestamp": "2026-12-14T11:42:28.137Z"
+}

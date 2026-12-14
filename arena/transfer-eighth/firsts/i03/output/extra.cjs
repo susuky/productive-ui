@@ -1,0 +1,24 @@
+const host=require('./host.cjs'),assert=require('node:assert/strict');
+host(async({url,open})=>{
+const p=await open(); await p.goto(url+'#fixtures/workshop.sql');await p.waitForSelector('#result tr');
+const q='SELECT count(*) FROM confirmed_roster;';
+const source=q+"\nINSERT INTO bookings(booking_id) VALUES(-1);";
+await p.fill('#editor',source);await p.keyboard.press('Control+Home');await p.keyboard.press('Shift+End');
+console.log('selection',await p.evaluate(()=>getSelection().toString()));await p.keyboard.press('Control+Enter');assert((await p.locator('#result').innerText()).includes('11'));
+await p.keyboard.press('Shift+Tab');console.log('focus',await p.evaluate(()=>document.activeElement.id));
+await p.locator('#save-query').press('Enter');await p.keyboard.type('Only SELECT');await p.keyboard.press('Enter');
+await p.locator('#new-query').press('Enter');await p.keyboard.type('Other');await p.keyboard.press('Enter');await p.keyboard.type("SELECT 42;");
+console.log('new blank',await p.evaluate(()=>editor.value));assert.equal(await p.evaluate(()=>editor.value),"SELECT 42;");
+await p.locator('.draft').first().press('Enter');console.log('restored',await p.evaluate(()=>[editor.value,getSelection().toString()]));
+assert.equal(await p.evaluate(()=>editor.value),source);
+await p.reload();await p.waitForSelector('#db-name.ready');
+console.log('reloaded',await p.evaluate(()=>[editor.value,getSelection().toString()]));
+assert.equal(await p.evaluate(()=>getSelection().toString()),q);
+await p.locator('#execute').click();assert((await p.locator('#result').innerText()).includes('11'));
+await p.fill('#editor',"BEGIN; UPDATE people SET name='Pending' WHERE person_id=1;");
+await p.keyboard.press('Control+Enter');await p.waitForFunction(()=>document.querySelector('#persistence').textContent.includes('Transaction'));
+await p.reload();await p.waitForSelector('#db-name.ready');
+await p.fill('#editor',"SELECT name FROM people WHERE person_id=1;");await p.keyboard.press('Control+Enter');const name=await p.locator('#result').innerText();
+console.log('uncommitted data after reload',name);assert(name.includes('林若晴'));
+console.log('PASS');
+});
