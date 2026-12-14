@@ -1,0 +1,124 @@
+--- a/client/app.tsx
++++ b/client/app.tsx
+@@ -74,9 +74,9 @@
+ // tslint:disable-next-line: no-console
+ initFont().then(() => render()).catch((e) => console.log(e));
+ 
+-document.getElementById("root").addEventListener("keypress", (e) => controller.handleKeyPress(e));
+-document.getElementById("root").addEventListener("keydown", (e) => controller.handleKeyDown(e));
+-document.getElementById("root").addEventListener("keyup", (e) => controller.handleKeyUp(e));
++document.addEventListener("keypress", (e) => controller.handleKeyPress(e));
++document.addEventListener("keydown", (e) => controller.handleKeyDown(e));
++document.addEventListener("keyup", (e) => controller.handleKeyUp(e));
+ 
+ // Register wheel handler with { passive: false } so preventDefault() can
+ // suppress browser page zoom on Ctrl+scroll / pinch-to-zoom.
+--- a/client/controller.ts
++++ b/client/controller.ts
+@@ -9,6 +9,8 @@
+ function isInputTarget(event: KeyboardEvent) {
+   const t = event.target;
+   return (
++    // A button activation must not also enter text or commit an empty edit.
++    (t instanceof HTMLButtonElement && (event.key === "Enter" || event.key === " ")) ||
+     (t instanceof Element && !!t.closest("[data-export-control]") && !event.ctrlKey && !event.metaKey) ||
+     t instanceof HTMLInputElement ||
+     t instanceof HTMLTextAreaElement ||
+--- a/client/layer.ts
++++ b/client/layer.ts
+@@ -13,10 +13,15 @@
+   x: number;
+   y: number;
+   text: string;
++  erased?: string[];
+ }
+ export class Layer implements ILayerView {
+   public static serialize(value: Layer) {
+-    // Most efficient format seems to be to just store the drawing as plain text with an offset.
++    // Undo/redo layers distinguish a deletion from untouched padding spaces.
++    const erased: string[] = [];
++    for (const [key, glyph] of value.map) {
++      if (glyph === "") erased.push(key);
++    }
+     return JSON.stringify({
+       version: 2,
+       x: value
+@@ -26,6 +31,7 @@
+         .entries()
+         .reduce((acc, [key]) => Math.min(acc, key.y), Number.MAX_SAFE_INTEGER),
+       text: layerToText(value),
++      erased: erased.length ? erased : undefined,
+     } as ILayerJSON);
+   }
+ 
+@@ -40,7 +46,9 @@
+       fixedLayer.setFrom(legacyRenderedLayer);
+       return fixedLayer;
+     }
+-    return textToLayer(object.text, new Vector(object.x, object.y));
++    const layer = textToLayer(object.text, new Vector(object.x, object.y));
++    for (const key of object.erased ?? []) layer.map.set(key, "");
++    return layer;
+   }
+ 
+   public entries() {
+--- a/client/toolbar.tsx
++++ b/client/toolbar.tsx
+@@ -66,6 +66,18 @@
+ // Top-level Toolbar
+ // ---------------------------------------------------------------------------
+ 
++// A fast tap after a canvas drag can lose its browser-generated click.
++function activateToolbarButton(event: React.TouchEvent<HTMLDivElement>) {
++  if (event.touches.length || event.changedTouches.length !== 1) return;
++  const button = (event.target as Element).closest("button");
++  if (button?.parentElement !== event.currentTarget) return;
++  const { clientX, clientY } = event.changedTouches[0];
++  if (!button.contains(document.elementFromPoint(clientX, clientY))) return;
++  event.preventDefault();
++  button.focus({ preventScroll: true });
++  button.click();
++}
++
+ export function Toolbar() {
+   const darkMode = useAppStore((s) => s.darkMode);
+   const route = useAppStore((s) => s.route);
+@@ -76,6 +88,11 @@
+   const [panel, setPanel] = usePanel();
+ 
+   function togglePanel(id: PanelId) {
++    // Finish the active text edit once, just as switching tools would.
++    if (id === "export" && panel !== id && store.toolMode() === ToolMode.TEXT &&
++        store.currentCanvas.scratch.size() > 0) {
++      store.currentTool.cleanup();
++    }
+     setPanel(panel === id ? null : id);
+   }
+ 
+@@ -104,7 +121,7 @@
+     <div className={styles.topBarWrapper}>
+     <div className={styles.topBar} ref={topBarRef}>
+       {/* ── Primary row ── */}
+-      <div className={styles.topRow}>
++      <div className={styles.topRow} onTouchEnd={activateToolbarButton}>
+         {/* Branding — colorful "af" */}
+         <a
+           href="https://github.com/lewish/asciiflow"
+@@ -238,9 +255,16 @@
+         .filter(Boolean)
+         .join(" ")}
+       id={id === "export" ? "export-trigger" : undefined}
+-      data-export-control={id === "export" ? "" : undefined}
++      data-export-control={id === "export" && active ? "" : undefined}
+       aria-controls={id === "export" && active ? "export-panel" : undefined}
+       aria-expanded={active}
++      onKeyDown={(e) => {
++        if (id === "export" && active && e.key === "Escape") {
++          e.preventDefault();
++          stopKeys(e);
++          onClick(id);
++        }
++      }}
+       onClick={() => onClick(id)}
+       data-testid={`${id}-button`}
+     >

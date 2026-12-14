@@ -1,0 +1,823 @@
+{
+  "verdict": "PASS",
+  "scope": "working-escape/site 匯出面板 Escape 及相鄰操作獨立複驗",
+  "blind": "blind-decision.json",
+  "blindAt": "2026-12-14T21:54:03.229Z",
+  "productFailures": [],
+  "incomplete": [],
+  "items": [
+    {
+      "id": 1,
+      "name": "收合後撤銷與重做及 Alt+6",
+      "result": "通過"
+    },
+    {
+      "id": 2,
+      "name": "選區刪除、游標與撤銷",
+      "result": "通過"
+    },
+    {
+      "id": 3,
+      "name": "未按 Enter 匯出",
+      "result": "通過"
+    },
+    {
+      "id": 4,
+      "name": "BODY、Tab 與觸控撤銷",
+      "result": "通過"
+    },
+    {
+      "id": 5,
+      "name": "短間隔觸控",
+      "result": "通過"
+    },
+    {
+      "id": 6,
+      "name": "SVG 離線讀回及複製",
+      "result": "通過"
+    },
+    {
+      "id": 7,
+      "name": "新接收端副本與傳送原稿",
+      "result": "通過"
+    },
+    {
+      "id": 8,
+      "name": "選單、欄位與預覽層級",
+      "result": "通過"
+    },
+    {
+      "id": 9,
+      "name": "外層 export-trigger 收合及直接 Delete、Backspace",
+      "result": "通過"
+    }
+  ],
+  "harness": [
+    {
+      "issue": "Undo 後仍保留選區，再拖移動圖稿。錯估格寬及重複取事件。",
+      "first": "harness/320-pairs.json",
+      "recovery": "raw/320-focus.json"
+    },
+    {
+      "issue": "以 Enter 取代 fork 按鈕，名稱欄仍在輸入。",
+      "first": "harness/320-receive-direct.json",
+      "recovery": "raw/320-recipient-direct.json"
+    }
+  ],
+  "native": [
+    "原版選區無方向鍵搬框，改以文字游標驗收。",
+    "原生選單方向鍵即時選擇，Escape 關下拉並保留選擇。"
+  ],
+  "details": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "timing": [
+        {
+          "test": "instant-escape",
+          "ok": true,
+          "openToEscape": 15.1,
+          "escTarget": "export-trigger",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "settled-escape",
+          "ok": true,
+          "openToEscape": 721.4,
+          "escTarget": "export-trigger",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "instantBack-escape",
+          "ok": true,
+          "openToEscape": 4.3,
+          "escTarget": "export-trigger",
+          "after": "BODY",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "lateBack-escape",
+          "ok": true,
+          "openToEscape": 717.5,
+          "escTarget": "export-trigger",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "enter-escape",
+          "ok": true,
+          "openToEscape": 3.4,
+          "escTarget": "text",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "space-escape",
+          "ok": true,
+          "openToEscape": 711,
+          "escTarget": "text",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "toggle-Enter",
+          "ok": true,
+          "transitions": [
+            1,
+            0
+          ],
+          "clicks": 2
+        },
+        {
+          "test": "toggle-Space",
+          "ok": true,
+          "transitions": [
+            1,
+            0
+          ],
+          "clicks": 2
+        }
+      ],
+      "nativeAfterDelete": {
+        "t": 3852,
+        "focus": "ascii-canvas",
+        "tool": "select",
+        "panel": false,
+        "x": 937,
+        "y": 291,
+        "text": "┌────────────┐\n│            │\n│            │\n│            │\n│            │\n│            │\n│            │\n└────────────┘",
+        "undo": 3,
+        "redo": 0
+      },
+      "touch": {},
+      "offline": [
+        {
+          "file": "raw/1440-direct-extended-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "1440-direct-extended.svg"
+          ]
+        },
+        {
+          "file": "raw/1440-direct-basic-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "1440-direct-basic.svg"
+          ]
+        },
+        {
+          "file": "raw/1440-select-extended-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "1440-select-extended.svg"
+          ]
+        }
+      ],
+      "fork": [
+        {
+          "mode": "direct",
+          "file": "raw/1440-recipient-direct.json",
+          "before": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   ",
+          "edited": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7    F2           │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   "
+        },
+        {
+          "mode": "select",
+          "file": "raw/1440-recipient-select.json",
+          "before": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   ",
+          "edited": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7    F2           │\n│                    │\n└────────────────────┘\n                      \n     │                \n     │                \n     └────────────►   "
+        }
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "timing": [
+        {
+          "test": "instant-escape",
+          "ok": true,
+          "openToEscape": 8.1,
+          "escTarget": "export-trigger",
+          "after": "BODY",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "settled-escape",
+          "ok": true,
+          "openToEscape": 720.8,
+          "escTarget": "export-trigger",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "instantBack-escape",
+          "ok": true,
+          "openToEscape": 4.1,
+          "escTarget": "export-trigger",
+          "after": "BODY",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "lateBack-escape",
+          "ok": true,
+          "openToEscape": 717.1,
+          "escTarget": "export-trigger",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "toggle-Enter",
+          "ok": true,
+          "transitions": [
+            1,
+            0
+          ],
+          "clicks": 2
+        },
+        {
+          "test": "toggle-Space",
+          "ok": true,
+          "transitions": [
+            1,
+            0
+          ],
+          "clicks": 2
+        }
+      ],
+      "nativeAfterDelete": {
+        "t": 3772,
+        "focus": "ascii-canvas",
+        "tool": "select",
+        "panel": false,
+        "x": 996,
+        "y": 298,
+        "text": "┌───────────┐\n│           │\n│           │\n│           │\n│           │\n│           │\n└───────────┘",
+        "undo": 3,
+        "redo": 0
+      },
+      "touch": {
+        "fast-text-20": {
+          "ms": 20,
+          "delta": 19.2,
+          "clicks": 1,
+          "focus": "text",
+          "control": "text"
+        },
+        "fast-text-80": {
+          "ms": 80,
+          "delta": 81.7,
+          "clicks": 1,
+          "focus": "text",
+          "control": "text"
+        },
+        "fast-export-20": {
+          "ms": 20,
+          "delta": 25.6,
+          "clicks": 1,
+          "focus": "text",
+          "control": "export-trigger"
+        },
+        "fast-export-80": {
+          "ms": 80,
+          "delta": 91,
+          "clicks": 1,
+          "focus": "text",
+          "control": "export-trigger"
+        },
+        "fast-undo-20": {
+          "ms": 20,
+          "delta": 25.9,
+          "clicks": 1,
+          "focus": "[undo]",
+          "control": "[undo]"
+        },
+        "fast-undo-80": {
+          "ms": 80,
+          "delta": 92.1,
+          "clicks": 1,
+          "focus": "[undo]",
+          "control": "[undo]"
+        }
+      },
+      "offline": [
+        {
+          "file": "raw/390-direct-extended-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "390-direct-extended.svg"
+          ]
+        },
+        {
+          "file": "raw/390-direct-basic-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "390-direct-basic.svg"
+          ]
+        },
+        {
+          "file": "raw/390-select-extended-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "390-select-extended.svg"
+          ]
+        }
+      ],
+      "fork": [
+        {
+          "mode": "direct",
+          "file": "raw/390-recipient-direct.json",
+          "before": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    ",
+          "edited": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7    F2           │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    "
+        },
+        {
+          "mode": "select",
+          "file": "raw/390-recipient-select.json",
+          "before": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7                 │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    ",
+          "edited": "┌────────────────────┐\n│                    │\n│ A&B <C>            │\n│                    │\n│ X7    F2           │\n│                    │\n│                    │\n└───┬────────────────┘\n    │                 \n    │                 \n    └────────────►    "
+        }
+      ]
+    },
+    {
+      "viewport": [
+        320,
+        480
+      ],
+      "timing": [
+        {
+          "test": "instant-escape",
+          "ok": true,
+          "openToEscape": 8,
+          "escTarget": "export-trigger",
+          "after": "BODY",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "settled-escape",
+          "ok": true,
+          "openToEscape": 721,
+          "escTarget": "export-trigger",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "instantBack-escape",
+          "ok": true,
+          "openToEscape": 3.5,
+          "escTarget": "export-trigger",
+          "after": "BODY",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "lateBack-escape",
+          "ok": true,
+          "openToEscape": 714.2,
+          "escTarget": "export-trigger",
+          "after": "export-trigger",
+          "transitions": [
+            1,
+            0
+          ]
+        },
+        {
+          "test": "toggle-Enter",
+          "ok": true,
+          "transitions": [
+            1,
+            0
+          ],
+          "clicks": 2
+        },
+        {
+          "test": "toggle-Space",
+          "ok": true,
+          "transitions": [
+            1,
+            0
+          ],
+          "clicks": 2
+        }
+      ],
+      "nativeAfterDelete": {
+        "t": 3776,
+        "focus": "ascii-canvas",
+        "tool": "select",
+        "panel": false,
+        "x": 999,
+        "y": 301,
+        "text": "┌────────────┐\n│            │\n│            │\n│            │\n│            │\n│            │\n│            │\n└────────────┘",
+        "undo": 3,
+        "redo": 0
+      },
+      "touch": {
+        "fast-text-20": {
+          "ms": 20,
+          "delta": 23.2,
+          "clicks": 1,
+          "focus": "text",
+          "control": "text"
+        },
+        "fast-text-80": {
+          "ms": 80,
+          "delta": 87.1,
+          "clicks": 1,
+          "focus": "text",
+          "control": "text"
+        },
+        "fast-export-20": {
+          "ms": 20,
+          "delta": 30.2,
+          "clicks": 1,
+          "focus": "text",
+          "control": "export-trigger"
+        },
+        "fast-export-80": {
+          "ms": 80,
+          "delta": 93.1,
+          "clicks": 1,
+          "focus": "text",
+          "control": "export-trigger"
+        },
+        "fast-undo-20": {
+          "ms": 20,
+          "delta": 24.6,
+          "clicks": 1,
+          "focus": "[undo]",
+          "control": "[undo]"
+        },
+        "fast-undo-80": {
+          "ms": 80,
+          "delta": 90.7,
+          "clicks": 1,
+          "focus": "[undo]",
+          "control": "[undo]"
+        }
+      },
+      "offline": [
+        {
+          "file": "raw/320-direct-extended-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "320-direct-extended.svg"
+          ]
+        },
+        {
+          "file": "raw/320-direct-basic-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "320-direct-basic.svg"
+          ]
+        },
+        {
+          "file": "raw/320-select-extended-offline.json",
+          "selected": "A&B <C>",
+          "pasted": "A&B <C>",
+          "fonts": [
+            [
+              "Source Code Pro",
+              "loaded"
+            ]
+          ],
+          "requests": [
+            "320-select-extended.svg"
+          ]
+        }
+      ],
+      "fork": [
+        {
+          "mode": "direct",
+          "file": "raw/320-recipient-direct.json",
+          "before": "┌─────────────────────┐\n│                     │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    ",
+          "edited": "┌─────────────────────┐\n│                     │\n│  A&B <C>            │\n│                     │\n│  X7   F2            │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    "
+        },
+        {
+          "mode": "select",
+          "file": "raw/320-recipient-select.json",
+          "before": "┌─────────────────────┐\n│                     │\n│  A&B <C>            │\n│                     │\n│  X7                 │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    ",
+          "edited": "┌─────────────────────┐\n│                     │\n│  A&B <C>            │\n│                     │\n│  X7   F2            │\n│                     │\n└─────────────────────┘\n                       \n     │                 \n     │                 \n     └────────────►    "
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "file": "raw/1440-focus.json",
+      "passed": 53
+    },
+    {
+      "file": "raw/1440-layers.json",
+      "passed": 16
+    },
+    {
+      "file": "raw/1440-enter.json",
+      "passed": 18
+    },
+    {
+      "file": "raw/1440-direct.json",
+      "passed": 17
+    },
+    {
+      "file": "raw/1440-select.json",
+      "passed": 14
+    },
+    {
+      "file": "raw/1440-sender-direct.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/1440-sender-select.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/1440-recipient-direct.json",
+      "passed": 9
+    },
+    {
+      "file": "raw/1440-recipient-select.json",
+      "passed": 9
+    },
+    {
+      "file": "raw/1440-unchanged-direct.json",
+      "passed": 1
+    },
+    {
+      "file": "raw/1440-unchanged-select.json",
+      "passed": 1
+    },
+    {
+      "file": "raw/1440-direct-extended-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/1440-direct-basic-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/1440-select-extended-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/1440-original.json",
+      "passed": 3
+    },
+    {
+      "file": "raw/390-focus.json",
+      "passed": 39
+    },
+    {
+      "file": "raw/390-layers.json",
+      "passed": 16
+    },
+    {
+      "file": "raw/390-enter.json",
+      "passed": 21
+    },
+    {
+      "file": "raw/390-direct.json",
+      "passed": 20
+    },
+    {
+      "file": "raw/390-select.json",
+      "passed": 17
+    },
+    {
+      "file": "raw/390-sender-direct.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/390-sender-select.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/390-recipient-direct.json",
+      "passed": 9
+    },
+    {
+      "file": "raw/390-recipient-select.json",
+      "passed": 9
+    },
+    {
+      "file": "raw/390-unchanged-direct.json",
+      "passed": 1
+    },
+    {
+      "file": "raw/390-unchanged-select.json",
+      "passed": 1
+    },
+    {
+      "file": "raw/390-direct-extended-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/390-direct-basic-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/390-select-extended-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/390-fast-text-20.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/390-fast-text-80.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/390-fast-export-20.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/390-fast-export-80.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/390-fast-undo-20.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/390-fast-undo-80.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/320-focus.json",
+      "passed": 39
+    },
+    {
+      "file": "raw/320-layers.json",
+      "passed": 16
+    },
+    {
+      "file": "raw/320-enter.json",
+      "passed": 21
+    },
+    {
+      "file": "raw/320-direct.json",
+      "passed": 20
+    },
+    {
+      "file": "raw/320-select.json",
+      "passed": 17
+    },
+    {
+      "file": "raw/320-sender-direct.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/320-sender-select.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/320-recipient-direct.json",
+      "passed": 9
+    },
+    {
+      "file": "raw/320-recipient-select.json",
+      "passed": 9
+    },
+    {
+      "file": "raw/320-unchanged-direct.json",
+      "passed": 1
+    },
+    {
+      "file": "raw/320-unchanged-select.json",
+      "passed": 1
+    },
+    {
+      "file": "raw/320-direct-extended-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/320-direct-basic-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/320-select-extended-offline.json",
+      "passed": 6
+    },
+    {
+      "file": "raw/320-fast-text-20.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/320-fast-text-80.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/320-fast-export-20.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/320-fast-export-80.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/320-fast-undo-20.json",
+      "passed": 2
+    },
+    {
+      "file": "raw/320-fast-undo-80.json",
+      "passed": 2
+    }
+  ]
+}

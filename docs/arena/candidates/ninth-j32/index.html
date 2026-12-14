@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Gallery Desk</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="editor.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-3" transform="translate(0 -2)"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<main>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M2 10 15 3l13 7H2Zm3 13h20M2 27h26M7 14v6m5-6v6m6-6v6m5-6v6"/></svg>Gallery Desk</h1>
+    <small id="saved" role="status"></small>
+    <nav aria-label="Catalog">
+      <button id="files" popovertarget="fileActions"><svg aria-hidden="true"><use href="#folder"/></svg>Files</button>
+      <div popover id="fileActions">
+        <button id="open"><svg aria-hidden="true"><use href="#folder"/></svg>Open catalog</button>
+        <button id="copy"><svg aria-hidden="true"><use href="#down"/></svg>Save copy</button>
+        <button id="publish"><svg aria-hidden="true"><use href="#down"/></svg>Language pack</button>
+      </div>
+      <input id="file" type="file" accept=".json" hidden>
+      <button id="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg aria-hidden="true"><use href="#return"/></svg></button>
+      <button id="redo" class="icon" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg class="flip" aria-hidden="true"><use href="#return"/></svg></button>
+    </nav>
+  </header>
+  <section aria-labelledby="project">
+    <div class="projectbar">
+      <div class="meta">
+        <h2 id="project"></h2>
+        <div class="stats"><progress id="progress" aria-label="Approved translations"></progress><span id="count"></span></div>
+      </div>
+      <button class="primary" id="review" aria-keyshortcuts="r" disabled>Review unfinished <span id="total"></span> <kbd>R</kbd></button>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" aria-label="Search" placeholder="Search keys or text">
+      </label>
+      <label class="statusFilter"><span>Status</span>
+        <select id="filter" aria-label="Status">
+          <option value="all">All</option>
+          <option value="unfinished">Unfinished</option>
+          <option value="empty">Empty</option>
+          <option value="draft">Draft</option>
+          <option value="approved">Approved</option>
+        </select>
+      </label>
+      <small id="shown"></small>
+    </div>
+    <div id="empty" hidden><p>No matching translations</p><button id="reset">Show all</button></div>
+    <ol id="rows"></ol>
+  </section>
+</main>
+<dialog id="editor" aria-labelledby="key">
+  <form>
+    <div class="heading">
+      <div class="meta">
+        <span id="mode" aria-live="polite"></span>
+        <h2 id="key" tabindex="-1"></h2>
+      </div>
+      <div id="reviewHistory">
+        <button type="button" id="reviewUndo" class="icon" aria-label="Undo" title="Undo (Ctrl+Z)"><svg aria-hidden="true"><use href="#return"/></svg></button>
+        <button type="button" id="reviewRedo" class="icon" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg class="flip" aria-hidden="true"><use href="#return"/></svg></button>
+      </div>
+      <button type="button" id="cancel" class="quiet" title="Cancel (Esc)">Cancel</button>
+    </div>
+    <div id="sheet">
+      <div class="info"><span id="state" class="badge"></span><span id="note"></span></div>
+      <blockquote id="source"></blockquote>
+      <div class="targetLine">
+        <label for="target">Translation <span id="locale"></span></label>
+        <button type="button" id="clear" class="quiet">Clear</button>
+      </div>
+      <textarea rows="3" id="target" aria-describedby="source note problem"></textarea>
+      <div id="tokens"></div>
+      <p id="problem" role="alert"></p>
+    </div>
+    <footer>
+      <div id="movement">
+        <button type="button" id="previous" class="quiet" aria-keyshortcuts="Control+ArrowUp Meta+ArrowUp"><svg class="flip" aria-hidden="true"><use href="#arrow"/></svg>Previous <kbd>Ctrl ↑</kbd></button>
+        <button type="button" id="skip" class="quiet" aria-keyshortcuts="Control+ArrowDown Meta+ArrowDown">Skip <kbd>Ctrl ↓</kbd><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="commit">
+        <button type="button" id="draft" aria-keyshortcuts="Control+s Meta+s">Save draft <kbd>Ctrl S</kbd></button>
+        <button type="submit" id="approve" class="primary" aria-keyshortcuts="Control+Enter Meta+Enter"><span>Approve</span><kbd>Ctrl ↵</kbd></button>
+      </div>
+    </footer>
+  </form>
+  <div id="finish" hidden>
+    <h2 id="result" tabindex="-1"></h2>
+    <p id="summary"></p>
+    <div class="commit">
+      <button id="finishUndo">Undo</button>
+      <button id="close">Back to catalog</button>
+      <button class="primary" id="again">Review remaining</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="leave" aria-labelledby="leaveQuestion">
+  <form method="dialog">
+    <h2 id="leaveQuestion">Save your changes?</h2>
+    <div class="commit">
+      <button value="keep" autofocus>Keep editing</button>
+      <button value="discard">Discard</button>
+      <button value="draft" class="primary">Save draft</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

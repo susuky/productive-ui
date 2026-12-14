@@ -1,0 +1,116 @@
+--- a/client/controller.ts
++++ b/client/controller.ts
+@@ -8,9 +8,16 @@
+ 
+ function isInputTarget(event: KeyboardEvent) {
+   const t = event.target;
++  if (t instanceof HTMLButtonElement) {
++    // Let the button activate. An extra Enter in the text tool clears redo.
++    if (event.key === "Enter" || event.key === " ") return true;
++    if (t.dataset.testid === "export-button") {
++      return t.getAttribute("aria-expanded") === "true";
++    }
++  }
+   return (
+     t instanceof HTMLInputElement ||
+-    (t instanceof Element && !!t.closest('[data-testid="export-dialog"], [data-testid="export-button"]')) ||
++    (t instanceof Element && !!t.closest('[data-testid="export-dialog"]')) ||
+     t instanceof HTMLTextAreaElement ||
+     (t instanceof HTMLElement && t.isContentEditable)
+   );
+--- a/client/toolbar.tsx
++++ b/client/toolbar.tsx
+@@ -66,6 +66,19 @@
+ // Top-level Toolbar
+ // ---------------------------------------------------------------------------
+ 
++// Preserve one activation and the native focus when a canvas drag suppresses click.
++function activateToolbarButton(event: React.TouchEvent<HTMLDivElement>) {
++  if (event.touches.length || event.changedTouches.length !== 1) return;
++  const button = (event.target as Element).closest("button");
++  if (button?.parentElement !== event.currentTarget) return;
++  const { clientX, clientY } = event.changedTouches[0];
++  if (button.contains(document.elementFromPoint(clientX, clientY))) {
++    event.preventDefault();
++    button.focus({ preventScroll: true });
++    button.click();
++  }
++}
++
+ export function Toolbar() {
+   const darkMode = useAppStore((s) => s.darkMode);
+   const route = useAppStore((s) => s.route);
+@@ -76,6 +89,11 @@
+   const [panel, setPanel] = usePanel();
+ 
+   function togglePanel(id: PanelId) {
++    // Commit pending typing once, before either export format reads the drawing.
++    if (id === "export" && panel !== id &&
++        store.toolMode() === ToolMode.TEXT && store.currentCanvas.scratch.size() > 0) {
++      store.textTool.cleanup();
++    }
+     setPanel(panel === id ? null : id);
+   }
+ 
+@@ -104,7 +122,7 @@
+     <div className={styles.topBarWrapper}>
+     <div className={styles.topBar} ref={topBarRef}>
+       {/* ── Primary row ── */}
+-      <div className={styles.topRow}>
++      <div className={styles.topRow} onTouchEnd={activateToolbarButton}>
+         {/* Branding — colorful "af" */}
+         <a
+           href="https://github.com/lewish/asciiflow"
+--- a/client/layer.ts
++++ b/client/layer.ts
+@@ -13,10 +13,16 @@
+   x: number;
+   y: number;
+   text: string;
++  erased?: string[];
+ }
+ export class Layer implements ILayerView {
+   public static serialize(value: Layer) {
+     // Most efficient format seems to be to just store the drawing as plain text with an offset.
++    // An undo layer must distinguish explicit deletions from plain text padding.
++    const erased: string[] = [];
++    for (const [key, glyph] of value.map) {
++      if (glyph === "") erased.push(key);
++    }
+     return JSON.stringify({
+       version: 2,
+       x: value
+@@ -26,6 +32,7 @@
+         .entries()
+         .reduce((acc, [key]) => Math.min(acc, key.y), Number.MAX_SAFE_INTEGER),
+       text: layerToText(value),
++      erased: erased.length ? erased : undefined,
+     } as ILayerJSON);
+   }
+ 
+@@ -40,7 +47,9 @@
+       fixedLayer.setFrom(legacyRenderedLayer);
+       return fixedLayer;
+     }
+-    return textToLayer(object.text, new Vector(object.x, object.y));
++    const layer = textToLayer(object.text, new Vector(object.x, object.y));
++    for (const key of object.erased ?? []) layer.map.set(key, "");
++    return layer;
+   }
+ 
+   public entries() {
+--- a/client/app.tsx
++++ b/client/app.tsx
+@@ -74,9 +74,9 @@
+ // tslint:disable-next-line: no-console
+ initFont().then(() => render()).catch((e) => console.log(e));
+ 
+-document.getElementById("root").addEventListener("keypress", (e) => controller.handleKeyPress(e));
+-document.getElementById("root").addEventListener("keydown", (e) => controller.handleKeyDown(e));
+-document.getElementById("root").addEventListener("keyup", (e) => controller.handleKeyUp(e));
++document.addEventListener("keypress", (e) => controller.handleKeyPress(e));
++document.addEventListener("keydown", (e) => controller.handleKeyDown(e));
++document.addEventListener("keyup", (e) => controller.handleKeyUp(e));
+ 
+ // Register wheel handler with { passive: false } so preventDefault() can
+ // suppress browser page zoom on Ctrl+scroll / pinch-to-zoom.

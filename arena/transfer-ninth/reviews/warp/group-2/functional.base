@@ -1,0 +1,25 @@
+let ctx,p,cdp,alias,w,h,dir,record,mobile,session=0,phase='functional',owner,file,recipient,workflow='W01'
+const sample=async(name,photo=false)=>{await wait(200);let doc=await aria();fs.writeFileSync(dir+'/'+name+'.txt',doc);if(photo)await shot(name);log('read',name);emit(alias,w,name,doc.split('\n').filter(x=>/definition:|cm wide|Total yarn|row "Total |cm .*ends| m total|status: [ITRS]| short"|2\.65|3\.20 m short/.test(x)).map(l=>l.trim()).slice(0,5).join(' / '))}
+const mode=()=>alias.slice(-2)
+const field=n=>role(mode()==='08'&&n!=='Plan name'?'spinbutton':'textbox',n)
+const rep=()=>field(({ '08':'Repeats','18':'Repeat','06':'Repeat count','30':'Repeats'})[mode()])
+const ends=i=>field(['08','18'].includes(mode())?'Stripe '+i+' ends':'Ends for stripe '+i)
+const plans=async()=>act(btn(/^Plans/))
+const imp=async f=>{if(mode()==='30'){if(mobile)await act('Share');await act("Import JSON");await choose("Choose JSON file",f);if(await btn("Import plan").count())await act("Import plan")}else{await plans();await choose('Import JSON',f)}}
+const design=async()=>{if(mobile&&await btn('Stripes').count()&&!await rep().count())await act('Stripes')}
+const stock=async()=>{if(mobile&&await btn(/^(Yarn )?Stock/i).count())await act(btn(/^(Yarn )?Stock/i).first())}
+const setup=async()=>{if(mode()==='06')await act(mobile?'Setup':'Plan settings');else if(mode()==='30')await act(mobile?'Setup':'Warp Setup');else if(mobile)await act('Setup')}
+const doneSetup=async(commit=true)=>{if(mode()==='06'||mode()==='30')await act(commit?(mode()==='06'?'Apply changes':'Apply setup'):'Cancel');else await design()}
+const top=async()=>{if(mobile){for(let i=0;i<7&&await p.evaluate(()=>scrollY>0);i++)await drag(72,h*.25,72,h*.82)}else await key('Control+Home')}
+const undo=async()=>await act(btn(/^Undo/),true)
+const toolsMenu=async()=>{if(mobile&&['30','06'].includes(mode()))await act(btn(/^Share/))}
+const exp=async sub=>{await toolsMenu();const f=await download("Export JSON",sub,true);if(await role('dialog').count())await act('Close');return f}
+const prep=async(a,width)=>{
+ await start(a,width);save(dir+'/viewport.json',{...record,origin,tool:browser.version()});await imp(orig("breakwater.json"));await wait(4500);await sample("W01",true)
+ workflow='W02';await set(ends(3),8);await top();await sample('W02-wide',true);await undo();await sample('W02-undo',true)
+ workflow='W03';await setup();await sample('W03-setup');await doneSetup(false);workflow='W04';await stock();await sample('W04-stock',mobile)
+ workflow='W05';await setup();await set(field('Pieces'),2);if(mode()==='06')await set(field('Repeats'),5,'Tab',true);await doneSetup();if(mode()!=='06')await set(rep(),5);await set(ends(3),8);await sample('W05');await stock();await sample('W05-stock');await design()
+ workflow='W06';await act("Add stripe");await sample('W06-add')
+}
+const inspectScreen=async()=>emit(alias,w,(await aria()).split('\n').filter(x=>!/(option|rowheader|cell |group|columnheader|stripe [1-6]|stripe [1-6] |stripe [1-6]"|option)/i.test(x)).join('\n').slice(-1350))
+

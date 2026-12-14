@@ -1,0 +1,73 @@
+- banner:
+  - navigation "Plan tools":
+    - text: Reed room
+    - button "Plans"
+    - button "Undo add stripe 2"
+    - button "Redo" [disabled]
+    - text: Saved locally
+    - button "Import JSON"
+    - button "Export JSON"
+    - button "Winding sheet"
+- main:
+  - region "Plan":
+    - heading "Steps, rename plan" [level=1]:
+      - button "Steps, rename plan": Steps
+    - text: Width 12 cm Ends 48 Length / end 125 cm Total yarn 60.00 m
+    - button "Warp Setup"
+  - region "Warp preview":
+    - heading "Warp preview" [level=2]
+    - text: "#2 · S08 · 6 ends"
+    - group "Preview scale":
+      - button "Full width" [pressed]
+      - button "1 repeat"
+    - img "3 repeats, 48 ends from left to right. Stripe 1, I09, 10 ends. Stripe 2, S08, 6 ends"
+  - region "Stripe editor":
+    - heading "Stripes" [level=2]
+    - button "Add stripe"
+    - text: Repeats 16 ends each
+    - button "Decrease repeats"
+    - textbox "Repeats": "3"
+    - button "Increase repeats"
+    - text: "# Yarn & lot Ends"
+    - list:
+      - listitem:
+        - button "Highlight stripe 1": "1"
+        - button "Change yarn for stripe 1, Indigo I09": Indigo I09
+        - button "Decrease ends for stripe 1"
+        - textbox "Ends for stripe 1": "10"
+        - button "Increase ends for stripe 1"
+        - button "Stripe 1 actions"
+      - listitem:
+        - button "Highlight stripe 2" [pressed]: "2"
+        - button "Change yarn for stripe 2, Saffron S08": Saffron S08
+        - button "Decrease ends for stripe 2"
+        - textbox "Ends for stripe 2": "6"
+        - button "Increase ends for stripe 2"
+        - button "Stripe 2 actions"
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - text: In stock
+    - checkbox "All cones"
+    - text: All cones
+    - table "Cone inventory in metres":
+      - rowgroup:
+        - row "Yarn & lot Ends Need (m) Stock (m) Balance (m)":
+          - columnheader "Yarn & lot"
+          - columnheader "Ends"
+          - columnheader "Need (m)"
+          - columnheader "Stock (m)"
+          - columnheader "Balance (m)"
+      - rowgroup:
+        - row "Indigo I09 30 37.50 72.00 34.50":
+          - rowheader "Indigo I09"
+          - cell "30"
+          - cell "37.50"
+          - cell "72.00"
+          - cell "34.50"
+        - row "Saffron S08 18 22.50 34.50 12.00":
+          - rowheader "Saffron S08"
+          - cell "18"
+          - cell "22.50"
+          - cell "34.50"
+          - cell "12.00"
+- status

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed room · Warp planner</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="studio.css">
+<script defer src="desk.js"></script>
+</head>
+<body>
+<header>
+ <div class="bar frame">
+   <div class="brand"><img src="mark.svg" width="33" height="33" alt="">Reed room</div>
+   <button id="plans" class="plain"><i data-icon="folder"></i>Plans<i data-icon="chevron" class="wide"></i></button>
+   <span class="spacer"></span>
+   <button class="plain square" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><i data-icon="undo"></i></button>
+   <button class="plain square" id="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled><i data-icon="redo"></i></button>
+   <span class="divider"></span>
+   <button id="export" class="outline" aria-label="Export JSON" title="Export editable JSON"><i data-icon="download"></i><span class="wide">Export JSON</span></button>
+   <button id="sheet" class="primary" aria-label="Winding sheet"><i data-icon="printer"></i><span class="wide">Winding sheet</span><span class="compact">Sheet</span></button>
+ </div>
+</header>
+<main class="frame">
+ <section aria-label="Warp preview" class="preview">
+   <div class="intro">
+    <div class="identity"><h1><button class="plain" id="rename" title="Rename plan"><span id="name"></span><i data-icon="pen"></i></button></h1><span id="saved" role="status"></span></div>
+    <div class="summary" id="summary"></div>
+   </div>
+   <div class="cloth"><canvas id="warp" role="img"></canvas><div id="markers"></div></div>
+   <div class="previewTools">
+     <span id="previewLabel"></span>
+     <div class="segment"><button id="full" aria-pressed="true">Full warp</button><button id="single" aria-pressed="false">1 repeat</button></div>
+   </div>
+ </section>
+ <nav aria-label="Edit plan">
+  <button data-tab="stripes" aria-pressed="true">Stripes</button>
+  <button data-tab="setup" aria-pressed="false">Setup</button>
+  <button data-tab="stock" aria-pressed="false">Stock <span id="alerts"></span></button>
+ </nav>
+ <div id="workspace">
+  <section id="stripes" class="active">
+   <div class="sectionHead">
+    <h2>Stripes</h2>
+    <label for="repeat">Repeat</label><div class="steps" id="repeatSteps"></div>
+    <button class="outline" id="add"><i data-icon="plus"></i>Add<span class="wide"> stripe</span></button>
+   </div>
+   <div class="stripeRow labels"><span>#</span><span>Yarn</span><span>Ends</span><span class="wide">Order</span></div>
+   <ol id="list"></ol>
+   <div class="foot" id="sequence"></div>
+  </section>
+  <section id="setup">
+   <div class="sectionHead"><h2>Warp setup</h2></div>
+   <div id="fields"></div>
+   <details id="math"><summary>Length calculation</summary><p id="calculation"></p></details>
+  </section>
+  <section id="stock">
+   <div class="sectionHead"><h2>Yarn stock</h2><label class="check"><input id="all" type="checkbox">All cones</label></div>
+   <table><thead><tr><th>Yarn</th><th>Pull (m)</th><th>Stock (m)</th><th>Left (m)</th></tr></thead><tbody id="cones"></tbody></table>
+   <div id="balance" class="foot" role="status"></div>
+  </section>
+ </div>
+</main>
+<div id="message" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" class="square plain" aria-label="Close"><i data-icon="close"></i></button></div>
+ <div id="content"></div>
+</dialog>
+<article id="printout"></article>
+</body>
+</html>

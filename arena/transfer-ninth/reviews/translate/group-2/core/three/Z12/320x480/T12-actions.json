@@ -1,0 +1,77 @@
+{
+  "verified": [
+    {
+      "key": "guide.hello",
+      "source": "Welcome, {guest}!",
+      "translation": "嗨，{guest}！",
+      "targetMatches": true,
+      "keyShown": true,
+      "sourceShown": true,
+      "rect": {
+        "x": 14,
+        "y": 277.28125,
+        "width": 292,
+        "height": 95
+      }
+    },
+    {
+      "key": "tour.progress",
+      "source": "Stop {index} of {total}",
+      "translation": "第 {index} 站，共 {total} 站",
+      "targetMatches": true,
+      "keyShown": true,
+      "sourceShown": true,
+      "rect": {
+        "x": 14,
+        "y": 277.28125,
+        "width": 292,
+        "height": 95
+      }
+    },
+    {
+      "key": "visit.hint",
+      "source": "You can visit the objects in any order.",
+      "translation": "可自由參觀每件展品。",
+      "targetMatches": true,
+      "keyShown": true,
+      "sourceShown": true,
+      "rect": {
+        "x": 14,
+        "y": 274.21875,
+        "width": 292,
+        "height": 95
+      }
+    }
+  ],
+  "steps": [
+    {
+      "phase": "entry",
+      "actions": []
+    },
+    {
+      "phase": "guide.hello",
+      "actions": [
+        "getByRole('button', { name: /^Approve\\b/i }).visible().first()"
+      ]
+    },
+    {
+      "phase": "tour.progress",
+      "actions": [
+        "getByRole('button', { name: /^Next translation/ }).visible().first()",
+        "getByRole('button', { name: /^Approve\\b/i }).visible().first()"
+      ]
+    },
+    {
+      "phase": "visit.hint",
+      "actions": [
+        "getByRole('button', { name: /^Next translation/ }).visible().first()",
+        "getByRole('button', { name: /^Approve\\b/i }).visible().first()"
+      ]
+    }
+  ],
+  "base": 8,
+  "entry": 0,
+  "processing": 5,
+  "total": 5,
+  "saved": 3
+}

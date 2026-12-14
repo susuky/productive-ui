@@ -1,0 +1,67 @@
+- banner:
+  - text: Reed
+  - button "Plans · Steps": Steps
+  - status: Saved locally
+  - button "Undo add stripe 2 (Ctrl+Z)"
+  - button "Redo (Ctrl+Shift+Z)" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - heading "Reed warp planner" [level=1]
+  - region "Warp preview":
+    - text: 12 cm wide 48 ends 125 cm / end 4 ends / cm
+    - group "Preview width":
+      - button "Full warp" [pressed]
+      - button "1 repeat"
+    - button "Plan settings"
+    - img "Full warp from left to right, 3 × 10 I09, 6 S08"
+  - region "Stripe order":
+    - heading "Stripe order" [level=2]
+    - text: Repeat
+    - button "Decrease repeat count"
+    - textbox "Repeat count": "3"
+    - button "Increase repeat count"
+    - button "Add stripe"
+    - text: No. Yarn Ends Order 1
+    - button "Change yarn for stripe 1, Indigo I09"
+    - button "Decrease ends for stripe 1"
+    - textbox "Ends for stripe 1": "10"
+    - button "Increase ends for stripe 1"
+    - button "Move stripe 1 earlier" [disabled]
+    - button "Move stripe 1 later"
+    - button "More actions for stripe 1"
+    - text: "2"
+    - button "Change yarn for stripe 2, Saffron S08"
+    - button "Decrease ends for stripe 2"
+    - textbox "Ends for stripe 2": "6"
+    - button "Increase ends for stripe 2"
+    - button "Move stripe 2 earlier"
+    - button "Move stripe 2 later" [disabled]
+    - button "More actions for stripe 2"
+    - text: 16 ends × 3 repeats 48 ends
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - text: In stock
+    - table:
+      - rowgroup:
+        - row "Yarn Ends Pull (m) Stock (m) Balance":
+          - columnheader "Yarn"
+          - columnheader "Ends"
+          - columnheader "Pull (m)"
+          - columnheader "Stock (m)"
+          - columnheader "Balance"
+      - rowgroup:
+        - row "Indigo I09 30 37.50 72.00 34.50 m left":
+          - rowheader "Indigo I09"
+          - cell "30"
+          - cell "37.50"
+          - cell "72.00"
+          - cell "34.50 m left"
+        - row "Saffron S08 18 22.50 34.50 12.00 m left":
+          - rowheader "Saffron S08"
+          - cell "18"
+          - cell "22.50"
+          - cell "34.50"
+          - cell "12.00 m left"
+    - text: Total yarn 60.00 m
+- status

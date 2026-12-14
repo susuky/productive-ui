@@ -1,0 +1,1 @@
+Build a phone and desktop warp planner for our weaving studio so we can design and preview stripes, check yarn stock, undo changes, resume work and share an editable plan and a printable winding sheet.

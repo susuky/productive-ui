@@ -1,0 +1,4 @@
+function R(name,role='button'){return page.getByRole(role,{name,exact:typeof name==='string'}).first()}
+async function activate(loc,m='Enter'){if(mob){log('tap',await loc.ariaSnapshot());await loc.tap()}else{let i=0;while(!(await loc.evaluate(e=>e===document.activeElement))&&i++<36){await key('Tab');await page.waitForTimeout(18)}if(i>36)throw Error('tab cycle '+await loc.ariaSnapshot());await key(m)}await wait(390)}
+const btn=name=>activate(R(name)),aria=async()=>console.log((await page.locator('body').ariaSnapshot()).slice(0,2000));
+await key('Control+a');await type('Desk');await key('Enter');await wait(500);if(await R('rename').isVisible())await key('Escape');await wait(300);await btn('box');await drag(60,160,250,300);await btn('text');await tap(80,210);await type('A&B <C>');await key('Enter');await wait(250);await btn('arrow');await drag(100,330,220,380);await capture(1,'Desk，框內輸入 A&B <C>，下方畫箭頭。');await btn('export');await look()

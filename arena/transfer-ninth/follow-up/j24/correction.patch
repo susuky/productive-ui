@@ -1,0 +1,124 @@
+--- a/client/app.tsx
++++ b/client/app.tsx
+@@ -74,9 +74,9 @@
+ // tslint:disable-next-line: no-console
+ initFont().then(() => render()).catch((e) => console.log(e));
+ 
+-document.getElementById("root").addEventListener("keypress", (e) => controller.handleKeyPress(e));
+-document.getElementById("root").addEventListener("keydown", (e) => controller.handleKeyDown(e));
+-document.getElementById("root").addEventListener("keyup", (e) => controller.handleKeyUp(e));
++document.addEventListener("keypress", (e) => controller.handleKeyPress(e));
++document.addEventListener("keydown", (e) => controller.handleKeyDown(e));
++document.addEventListener("keyup", (e) => controller.handleKeyUp(e));
+ 
+ // Register wheel handler with { passive: false } so preventDefault() can
+ // suppress browser page zoom on Ctrl+scroll / pinch-to-zoom.
+--- a/client/controller.ts
++++ b/client/controller.ts
+@@ -9,6 +9,8 @@
+ function isInputTarget(event: KeyboardEvent) {
+   const t = event.target;
+   return (
++    // Activating a control must not also type a space or commit the text tool.
++    (t instanceof HTMLButtonElement && (event.key === "Enter" || event.key === " ")) ||
+     t instanceof HTMLInputElement ||
+     t instanceof HTMLTextAreaElement ||
+     t instanceof HTMLSelectElement ||
+--- a/client/layer.ts
++++ b/client/layer.ts
+@@ -13,10 +13,15 @@
+   x: number;
+   y: number;
+   text: string;
++  erased?: string[];
+ }
+ export class Layer implements ILayerView {
+   public static serialize(value: Layer) {
+-    // Most efficient format seems to be to just store the drawing as plain text with an offset.
++    // Undo/redo layers distinguish a deletion from untouched padding spaces.
++    const erased: string[] = [];
++    for (const [key, glyph] of value.map) {
++      if (glyph === "") erased.push(key);
++    }
+     return JSON.stringify({
+       version: 2,
+       x: value
+@@ -26,6 +31,7 @@
+         .entries()
+         .reduce((acc, [key]) => Math.min(acc, key.y), Number.MAX_SAFE_INTEGER),
+       text: layerToText(value),
++      erased: erased.length ? erased : undefined,
+     } as ILayerJSON);
+   }
+ 
+@@ -40,7 +46,9 @@
+       fixedLayer.setFrom(legacyRenderedLayer);
+       return fixedLayer;
+     }
+-    return textToLayer(object.text, new Vector(object.x, object.y));
++    const layer = textToLayer(object.text, new Vector(object.x, object.y));
++    for (const key of object.erased ?? []) layer.map.set(key, "");
++    return layer;
+   }
+ 
+   public entries() {
+--- a/client/toolbar.tsx
++++ b/client/toolbar.tsx
+@@ -66,6 +66,18 @@
+ // Top-level Toolbar
+ // ---------------------------------------------------------------------------
+ 
++// A fast tap after a canvas drag can lose its browser-generated click.
++function activateToolbarButton(event: React.TouchEvent<HTMLDivElement>) {
++  if (event.touches.length || event.changedTouches.length !== 1) return;
++  const button = (event.target as Element).closest("button");
++  if (button?.parentElement !== event.currentTarget) return;
++  const { clientX, clientY } = event.changedTouches[0];
++  if (!button.contains(document.elementFromPoint(clientX, clientY))) return;
++  event.preventDefault();
++  button.focus({ preventScroll: true });
++  button.click();
++}
++
+ export function Toolbar() {
+   const darkMode = useAppStore((s) => s.darkMode);
+   const route = useAppStore((s) => s.route);
+@@ -76,6 +88,11 @@
+   const [panel, setPanel] = usePanel();
+ 
+   function togglePanel(id: PanelId) {
++    // Keep the exported text and the next undo step on the same edit.
++    if (id === "export" && panel !== id && store.toolMode() === ToolMode.TEXT &&
++        store.currentCanvas.scratch.size() > 0) {
++      store.currentTool.cleanup();
++    }
+     setPanel(panel === id ? null : id);
+   }
+ 
+@@ -109,7 +126,7 @@
+     }}>
+     <div className={styles.topBar} ref={topBarRef}>
+       {/* ── Primary row ── */}
+-      <div className={styles.topRow}>
++      <div className={styles.topRow} onTouchEnd={activateToolbarButton}>
+         {/* Branding — colorful "af" */}
+         <a
+           href="https://github.com/lewish/asciiflow"
+@@ -241,14 +258,15 @@
+         .join(" ")}
+       onClick={(event) => {
+         onClick(id);
+-        if (id === "export" && !active && event.detail === 0) {
++        // The toolbar also forwards taps through click() with zero detail.
++        if (id === "export" && !active && event.isTrusted && event.detail === 0) {
+           requestAnimationFrame(() => document.querySelector<HTMLSelectElement>(
+             "[data-export-controls] select"
+           )?.focus());
+         }
+       }}
+       id={id === "export" ? "export-trigger" : undefined}
+-      data-export-controls={id === "export" ? "" : undefined}
++      data-export-controls={id === "export" && active ? "" : undefined}
+       aria-expanded={active}
+       data-testid={`${id}-button`}
+     >

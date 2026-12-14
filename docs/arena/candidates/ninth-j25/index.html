@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
+<title>Reed Room · Warp planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="controls.css">
+<link rel="stylesheet" href="phone.css">
+<script type="module" src="room.js"></script>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="frame top">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g stroke-linecap="round" stroke-width="4"><path stroke="#234338" d="M7 5v25M14 5v25M21 5v25M28 5v25"/><path stroke="#faf9f5" stroke-width="7" d="M4 15h6m8 0h6M11 22h6m8 0h6"/><path stroke="#ac492c" d="M2 15h9m6 0h8M10 22h8m6 0h9"/></g></svg><span>Reed Room</span></div>
+<h1><button id="plans" type="button" data-action="plans" aria-haspopup="dialog" title="Open plans, import JSON or start a new plan"><span id="planName">Warp planner</span><span data-icon="down"></span></button></h1>
+<span id="saved"></span>
+<div class="tools">
+<button id="undo" data-action="undo" aria-keyshortcuts="Control+z Meta+z" aria-label="Undo" disabled><span data-icon="undo"></span></button>
+<button id="redo" data-action="redo" aria-keyshortcuts="Control+Shift+z Meta+Shift+z" aria-label="Redo" disabled><span data-icon="redo"></span></button>
+<button data-action="import" class="desktop file"><span data-icon="upload"></span>Import</button>
+<button data-action="export" class="desktop file"><span data-icon="download"></span>Export JSON</button>
+<button data-action="sheet" class="desktop primary"><span data-icon="print"></span>Winding sheet</button>
+<button data-action="share" class="mobile" aria-haspopup="dialog" aria-label="Share, print or import plan"><span data-icon="share"></span></button>
+</div>
+</div>
+</header>
+<div class="frame"><div id="warn" role="alert" hidden></div><div id="live" role="status" class="visuallyHidden"></div></div>
+<main class="frame">
+<section class="swatch" aria-label="Warp preview">
+<div class="metrics" id="metrics"></div>
+<div class="textile">
+<canvas id="warp" role="img"></canvas>
+<div id="rail" aria-hidden="true"></div>
+</div>
+<div class="previewTools">
+<div class="seg" role="group" aria-label="Preview scale">
+<button data-action="full" aria-pressed="true">Full warp</button>
+<button data-action="one" aria-pressed="false">1 repeat</button>
+</div>
+<div class="repeats">Repeat <span id="repeat"></span></div>
+</div>
+</section>
+<section class="editor" aria-label="Edit plan">
+<nav aria-label="Work area">
+<button data-action="stripes" aria-pressed="true"><span data-icon="stripes"></span>Stripes</button>
+<button data-action="setup" aria-pressed="false"><span data-icon="sliders"></span>Setup</button>
+<button data-action="stock" class="mobile" aria-pressed="false">Stock <span id="count"></span></button>
+</nav>
+<div id="stripes">
+<div class="tabletop"><span id="perRepeat"></span><span>Ends</span><button data-action="add" class="ink"><span data-icon="plus"></span>Add<span class="desktop"> stripe</span></button></div>
+<ol id="rows"></ol>
+</div>
+<div id="setup" hidden></div>
+</section>
+<section id="stock" aria-labelledby="stockTitle">
+<div class="stockTop"><h2 id="stockTitle">Yarn stock</h2><span id="short"></span><button id="filter" data-action="filter" aria-pressed="false">All cones</button></div>
+<div id="inventory"></div>
+</section>
+</main>
+<input hidden type="file" id="file" accept=".json,application/json">
+<dialog id="popup" aria-labelledby="dialogTitle"></dialog>
+</div>
+<div id="printout"></div>
+</body></html>

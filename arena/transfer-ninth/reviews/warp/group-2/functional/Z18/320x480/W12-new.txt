@@ -1,0 +1,36 @@
+- banner:
+  - text: Reed room
+  - button "Plans"
+  - button "Undo" [disabled]
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet": Sheet
+- main:
+  - region "Warp preview":
+    - heading "Rename plan, Steps" [level=1]:
+      - button "Rename plan, Steps": Steps
+    - status: Saved locally
+    - text: 1 cm wide 8 ends 1.50 m / end 12.00 m total
+    - img "Full warp, 8 ends from left to right. C01 × 8"
+    - text: 8 ends × 1 repeat
+    - button "Full warp" [pressed]
+    - button "1 repeat"
+  - navigation "Edit plan":
+    - button "Stripes" [pressed]
+    - button "Setup"
+    - button "Stock"
+  - text: Repeat
+  - button "Decrease Repeat" [disabled]
+  - textbox "Repeat": "1"
+  - button "Increase Repeat"
+  - button "Add"
+  - text: "# Yarn Ends"
+  - list:
+    - listitem:
+      - text: "01"
+      - button "Stripe 1 yarn, Chalk C01": Chalk C01
+      - button "Decrease Stripe 1 ends"
+      - textbox "Stripe 1 ends": "8"
+      - button "Increase Stripe 1 ends"
+      - button "Actions for stripe 1"
+  - text: 8 ends × 1 repeat = 8 ends

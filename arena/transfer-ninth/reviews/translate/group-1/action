@@ -1,0 +1,8 @@
+set -eu
+cat > tmprequest 
+cat tmprequest >> calls.log
+echo -e '\n// ---' >> calls.log
+mv tmprequest request
+while ! test -f response; do sleep 0.1; done
+cat response
+rm response

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery Desk</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="editor.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Gallery Desk</h1><small role="status"></small></header>
+  <nav>
+    <button id="open">Open catalog</button><input id="file" type="file" accept=".json" hidden>
+    <button id="copy">Save copy</button>
+    <button id="publish">Language pack</button>
+    <button id="undo">Undo</button>
+    <button id="redo">Redo</button>
+  </nav>
+  <section>
+    <h2 id="project"></h2>
+    <div class="tools">
+      <label>Search <input type="search" id="search"></label>
+      <label>Status
+        <select id="filter">
+          <option value="all">All</option>
+          <option value="empty">Empty</option>
+          <option value="draft">Draft</option>
+          <option value="approved">Approved</option>
+        </select>
+      </label>
+    </div>
+    <p id="count"></p>
+    <ol id="rows"></ol>
+  </section>
+</main>
+<dialog id="editor">
+  <form>
+    <h2 id="key"></h2>
+    <p id="note"></p>
+    <blockquote id="source"></blockquote>
+    <label>Translation<textarea rows="3" id="target"></textarea></label>
+    <p id="problem" role="alert"></p>
+    <div>
+      <button id="draft" type="button">Save draft</button>
+      <button class="primary" type="submit">Approve</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="cancel" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

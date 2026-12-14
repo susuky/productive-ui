@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:,">
+<title>Reed room · Warp planner</title>
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="desk.js"></script>
+</head>
+<body>
+<div id="desk">
+<header>
+<div class="wrap toolbar">
+  <span class="identity"><svg aria-hidden="true" width="35" height="34" viewBox="0 0 36 34" fill="none"><path stroke="#243959" stroke-width="4.6" d="M6 1v32M18 1v32M30 1v32"/><path stroke="#bb5138" stroke-width="5" d="M0 6h12m12 0h12M12 17h12M0 28h12m12 0h12"/><path stroke="#819359" stroke-width="5" d="M12 6h12M0 17h12m12 0h12M12 28h12"/></svg><span>Reed room</span></span>
+  <button id="plans" data-act="plans" aria-label="Open plans" class="plan"><span id="name"></span><i data-icon="chevron"></i></button>
+  <button data-act="rename" class="wide icon" aria-label="Rename plan" title="Rename plan"><i data-icon="pen"></i></button>
+  <small id="saved" class="wide" role="status"></small>
+  <span class="grow"></span>
+  <button data-act="undo" class="icon" aria-label="Undo" title="Undo (Ctrl Z)"><i data-icon="undo"></i></button>
+  <button data-act="redo" class="icon" aria-label="Redo" title="Redo (Ctrl Shift Z)"><i data-icon="redo"></i></button>
+  <button data-act="import" class="wide" id="import"><i data-icon="in"></i>Import</button>
+  <button data-act="export" class="wide"><i data-icon="out"></i>Export</button>
+  <button data-act="print" class="wide primary"><i data-icon="print"></i>Winding sheet</button>
+  <button data-act="share" class="mobile icon primary" aria-label="Share, export or print"><i data-icon="share"></i></button>
+</div>
+</header>
+<main class="wrap">
+  <section id="warp" aria-label="Warp preview">
+    <div class="overview">
+      <dl id="stats"></dl>
+      <div class="switch">
+        <button data-act="full" aria-pressed="true">Full warp</button>
+        <button data-act="single" aria-pressed="false">One repeat</button>
+      </div>
+    </div>
+    <div id="cloth">
+      <canvas id="preview" role="img" aria-label="Warp, left to right"></canvas>
+      <div id="marks"></div>
+    </div>
+    <div id="scale" aria-hidden="true"></div>
+  </section>
+  <div id="error" role="alert" hidden></div>
+  <nav class="mobile" aria-label="Workspace">
+    <button data-tab="stripes" aria-pressed="true">Stripes</button>
+    <button data-tab="setup" aria-pressed="false">Setup</button>
+    <button data-tab="stock" aria-pressed="false">Stock <span id="badge"></span></button>
+  </nav>
+  <div class="panels">
+    <section id="stripes" class="active" aria-labelledby="order">
+      <div class="bar"><h2 id="order">Stripe order</h2><button data-act="add" class="accent"><i data-icon="plus"></i>Add stripe</button></div>
+      <div id="rows"></div>
+    </section>
+    <section id="setup" aria-labelledby="dimensions">
+      <div class="bar"><h2 id="dimensions">Warp setup</h2></div>
+      <div class="fields" id="fields"></div>
+      <details id="formula"><summary>Length calculation</summary><div></div></details>
+    </section>
+    <section id="stock" aria-labelledby="inventory">
+      <div class="bar"><h2 id="inventory">Yarn stock</h2><span id="balance"></span></div>
+      <div id="cones"></div>
+    </section>
+  </div>
+  <div id="mobileSave" class="mobile"></div>
+</main>
+<dialog id="box" aria-labelledby="modalTitle"></dialog>
+</div>
+<article id="paper"></article>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+</body>
+</html>

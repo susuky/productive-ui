@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reed Room · Warp planner</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="icon" type="image/svg+xml" href="reed.svg">
+  <script type="module" src="planner.js"></script>
+</head>
+<body>
+<div id="workspace" hidden>
+  <header class="top">
+    <div class="wrap toolbar">
+      <div class="brand"><img src="reed.svg" alt="" width="34" height="34"><span>Reed Room</span></div>
+      <button id="plans" class="plain" data-icon="folder">Plans <span data-icon="down"></span></button>
+      <span class="spacer"></span>
+      <span id="saved" role="status">Saved on device</span>
+      <div class="pair">
+        <button id="undo" class="icon" aria-label="Undo" title="Undo (Ctrl+Z)" data-icon="undo"></button>
+        <button id="redo" class="icon" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" data-icon="redo"></button>
+      </div>
+      <span class="rule"></span>
+      <button id="import" class="plain wide" data-icon="upload">Import</button>
+      <button id="export" class="plain" data-icon="download" aria-label="Export JSON" title="Download editable plan (.json)"><span class="wide">Export JSON</span></button>
+      <button id="sheet" class="ink" data-icon="print" aria-label="Winding sheet"><span class="wide">Winding sheet</span><span class="phone">Sheet</span></button>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <section class="sample" aria-label="Warp preview">
+      <div class="titlebar">
+        <h1><button id="name" aria-label="Edit plan name"><span></span><i data-icon="edit"></i></button></h1>
+        <div class="switch" role="group" aria-label="Preview width">
+          <button id="full" aria-pressed="true">Full warp</button>
+          <button id="single" aria-pressed="false">One repeat</button>
+        </div>
+      </div>
+      <div id="loom">
+        <div id="ruler" aria-hidden="true"></div>
+        <button id="fabric" title="Choose a stripe to edit" aria-label="Edit a stripe in the warp preview">
+          <canvas id="weave" role="img"></canvas>
+          <span id="markers"></span>
+        </button>
+      </div>
+      <div class="summary">
+        <dl id="metrics"></dl>
+        <button id="setup" class="outline" data-icon="settings" aria-label="Warp settings"><span class="wide">Warp settings</span><span class="phone">Setup</span></button>
+      </div>
+    </section>
+    <div class="tabs phone">
+      <button data-view="stripes" aria-pressed="true">Stripes</button>
+      <button data-view="stock" aria-pressed="false">Stock <span id="short"></span></button>
+      <span class="spacer"></span>
+      <button class="rust" data-add data-icon="plus">Add stripe</button>
+    </div>
+    <section class="sequence" id="stripes" aria-label="Stripe sequence">
+      <div class="titlebar wide">
+        <h2>Stripe sequence</h2>
+        <button class="rust" data-add data-icon="plus">Add stripe</button>
+      </div>
+      <div class="repeat">
+        <div><strong>Repeats</strong> <span id="per"></span></div>
+        <div id="repeat-count"></div>
+      </div>
+      <div class="column-head row"><span>#</span><span>Yarn</span><span>Ends</span></div>
+      <ol id="order"></ol>
+      <div id="feedback" role="status"></div>
+    </section>
+    <section id="stock" aria-label="Yarn stock">
+      <div class="stock-head">
+        <h2 class="wide">Yarn stock</h2>
+        <span id="supply" role="status"></span>
+        <label><input id="all" type="checkbox">All cones</label>
+      </div>
+      <table aria-label="Stock by yarn code">
+        <thead><tr><th>Yarn</th><th>Ends</th><th>To pull <span>(m)</span></th><th>Stock <span>(m)</span></th><th>Balance <span>(m)</span></th></tr></thead>
+        <tbody id="ledger"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<div id="paper">
+  <div class="paper-actions">
+    <button class="plain" id="back" data-icon="back">Planner</button>
+    <button class="ink" id="print" data-icon="print">Print / Save PDF</button>
+  </div>
+  <article id="sheet-content"></article>
+</div>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="dialog-head"><h2 id="panel-title"></h2><button class="icon" id="close" aria-label="Close" data-icon="close"></button></div>
+  <div id="panel-content"></div>
+</dialog>
+<p id="loading" role="status">Opening the winding desk…</p>
+</body>
+</html>

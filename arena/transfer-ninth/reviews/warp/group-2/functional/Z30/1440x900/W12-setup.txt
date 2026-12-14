@@ -1,0 +1,77 @@
+- banner:
+  - navigation "Plan tools":
+    - text: Reed room
+    - button "Plans"
+    - button "Undo" [disabled]
+    - button "Redo" [disabled]
+    - text: Saved locally
+    - button "Import JSON"
+    - button "Export JSON"
+    - button "Winding sheet"
+- main:
+  - region "Plan":
+    - heading "Steps, rename plan" [level=1]:
+      - button "Steps, rename plan": Steps
+    - text: Width 1 cm Ends 8 Length / end 158 cm Total yarn 12.64 m
+    - button "Warp Setup"
+  - region "Warp preview":
+    - heading "Warp preview" [level=2]
+    - group "Preview scale":
+      - button "Full width" [pressed]
+      - button "1 repeat"
+    - img "1 repeats, 8 ends from left to right. Stripe 1, C01, 8 ends"
+  - region "Stripe editor":
+    - heading "Stripes" [level=2]
+    - button "Add stripe"
+    - text: Repeats 8 ends each
+    - button "Decrease repeats" [disabled]
+    - textbox "Repeats": "1"
+    - button "Increase repeats"
+    - text: "# Yarn & lot Ends"
+    - list:
+      - listitem:
+        - button "Highlight stripe 1": "1"
+        - button "Change yarn for stripe 1, Chalk C01": Chalk C01
+        - button "Decrease ends for stripe 1"
+        - textbox "Ends for stripe 1": "8"
+        - button "Increase ends for stripe 1"
+        - button "Stripe 1 actions"
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - text: In stock
+    - checkbox "All cones"
+    - text: All cones
+    - table "Cone inventory in metres":
+      - rowgroup:
+        - row "Yarn & lot Ends Need (m) Stock (m) Balance (m)":
+          - columnheader "Yarn & lot"
+          - columnheader "Ends"
+          - columnheader "Need (m)"
+          - columnheader "Stock (m)"
+          - columnheader "Balance (m)"
+      - rowgroup:
+        - row "Chalk C01 8 12.64 300.00 287.36":
+          - rowheader "Chalk C01"
+          - cell "8"
+          - cell "12.64"
+          - cell "300.00"
+          - cell "287.36"
+- status
+- dialog "Warp setup":
+  - heading "Warp setup" [level=2]
+  - button "Close"
+  - text: Sett
+  - textbox "Sett ends/cm": "4"
+  - text: ends/cm Pieces
+  - textbox "Pieces": "2"
+  - text: Cloth per piece
+  - textbox "Cloth per piece cm": "40"
+  - text: cm Gap between pieces
+  - textbox "Gap between pieces cm": "6"
+  - text: cm Loom waste
+  - textbox "Loom waste cm": "35"
+  - text: cm Take-up
+  - textbox "Take-up %": "5"
+  - text: "% 2 cm wide · 125 cm per end 10.00 m total · All yarn in stock"
+  - button "Cancel"
+  - button "Apply setup"

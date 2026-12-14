@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Gallery Desk</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="editor.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="disk" viewBox="0 0 24 24"><path d="M9 20H6a5 5 0 0 1-1-9.9A7 7 0 0 1 18.8 9a5.5 5.5 0 0 1 .2 10.7"/><path d="m9 14 3 3 5-5"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l2 2h8a2 2 0 0 1 2 2v2H7a2 2 0 0 0-2 1.3L2 18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-1.4L23 10h-2"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M4 10h10a5 5 0 0 1 0 10H9M9 5l-5 5 5 5"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><path stroke-width="3.5" d="M5 12h.1m6.9 0h.1m6.9 0h.1"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1M8.5 9h.1M12 9h.1m3.4 0h.1m3.4 0h.1M5 12h.1M8.5 12h.1M12 12h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+  <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="angle" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="note-icon" viewBox="0 0 24 24"><path d="M8 8h8m-8 4h5M3 20V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="eraser" viewBox="0 0 24 24"><path d="m6 19-4-4L14 3l7 7-9 9H6zm0-8 7 7m-2 1h10"/></symbol>
+  <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM15 5l4 4"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <path fill="currentColor" d="M1 31V15a12 12 0 0 1 23-5A11 11 0 0 0 9 20v11zM12 31V20a10 10 0 0 1 20 0v11H24V20a2 2 0 0 0-4 0v11Z"/>
+    </svg>Gallery Desk</div>
+    <button id="back" class="mobile ghost" aria-label="Back to messages"><svg class="ic flip"><use href="#arr"/></svg><span>Messages</span></button>
+    <span id="saved"><svg class="ic"><use href="#disk"/></svg><span>Saved on device</span></span>
+    <nav aria-label="History">
+      <button id="undo" class="ghost" aria-label="Undo" title="Undo" disabled><svg class="ic"><use href="#return"/></svg><span>Undo</span></button>
+      <button id="redo" class="ghost" aria-label="Redo" title="Redo" disabled><svg class="ic flip"><use href="#return"/></svg><span>Redo</span></button>
+    </nav>
+    <button id="more" class="mobile ghost" aria-label="Catalog actions" aria-expanded="false" aria-controls="actions"><svg class="ic"><use href="#dots"/></svg></button>
+    <input id="file" type="file" accept=".json" hidden>
+    <nav id="actions" aria-label="Catalog">
+      <button id="open" class="ghost"><svg class="ic"><use href="#folder"/></svg>Open catalog</button>
+      <button id="copy" class="ghost"><svg class="ic"><use href="#down"/></svg>Save copy</button>
+      <button id="publish" title="Download a visitor language pack"><svg class="ic"><use href="#globe"/></svg>Language pack</button>
+      <button id="help" class="ghost" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><svg class="ic"><use href="#keys"/></svg><span>Keyboard shortcuts</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="project">
+    <img src="harbor.svg" alt="" width="116" height="78">
+    <div class="name"><h1 id="project"></h1>
+      <p><span>English</span><svg class="ic"><use href="#arr"/></svg><span id="language"></span> <span id="locale"></span></p>
+    </div>
+    <div class="progress">
+      <div><span id="count"></span><strong id="percent"></strong></div>
+      <progress id="bar" aria-label="Approved translations"></progress>
+    </div>
+  </section>
+  <div class="desk">
+    <section class="catalog" aria-label="Catalog messages">
+      <div class="tools">
+        <label class="search"><svg class="ic"><use href="#lens"/></svg><input id="search" type="search" placeholder="Search messages" aria-label="Search messages" title="Search by source, translation or key" autocomplete="off"><kbd>/</kbd></label>
+        <label class="filters">
+          <select id="filter" aria-label="Status">
+            <option value="unfinished">Unfinished</option>
+            <option value="all">All</option>
+            <option value="draft">Draft</option>
+            <option value="empty">Empty</option>
+            <option value="approved">Approved</option>
+          </select><svg class="ic"><use href="#angle"/></svg>
+        </label>
+      </div>
+      <ol id="rows" aria-label="Translations"></ol>
+      <div id="noResults" class="blank" hidden><strong>No messages found</strong><button id="reset">Show all messages</button></div>
+      <div id="launch" class="mobile"><button id="review" class="primary"><span></span><svg class="ic"><use href="#arr"/></svg></button></div>
+    </section>
+    <section id="workspace" aria-label="Translation editor">
+      <form id="editor" hidden>
+        <div class="position">
+          <h2 id="key"></h2><span id="status" class="badge"></span>
+          <div class="step">
+            <span id="index"></span>
+            <button type="button" class="ghost" id="prev" aria-label="Previous message" title="Previous message (Alt + ↑)"><svg class="ic flip"><use href="#angle"/></svg></button>
+            <button type="button" class="ghost" id="next" aria-label="Next message" title="Next message (Alt + ↓)"><svg class="ic"><use href="#angle"/></svg></button>
+          </div>
+        </div>
+        <div class="body">
+          <section class="original" aria-label="Source">
+            <h3>English</h3>
+            <blockquote id="source"></blockquote>
+            <p class="note"><svg class="ic"><use href="#note-icon"/></svg><span id="note"></span></p>
+          </section>
+          <div class="target-label">
+            <label for="target"><span>Translation</span><span id="to"></span><span id="targetLocale"></span></label>
+            <button type="button" class="ghost" id="cancel" title="Cancel edits (Esc)" hidden>Cancel</button>
+            <button type="button" class="ghost" id="clear" title="Mark as empty"><svg class="ic"><use href="#eraser"/></svg>Clear</button>
+          </div>
+          <textarea id="target" placeholder="Enter translation" rows="3" aria-describedby="note problem" dir="auto" autocomplete="off"></textarea>
+          <div id="placeholders" hidden><span>Placeholders</span><div id="slots"></div></div>
+          <p id="problem" role="alert"></p>
+        </div>
+        <footer>
+          <button type="button" class="ghost" id="skip" title="Skip to next message (Alt + ↓)">Skip<svg class="ic"><use href="#arr"/></svg></button>
+          <button type="button" id="draft" title="Save draft &amp; continue">Save draft<kbd data-key="S"></kbd></button>
+          <button id="approve" type="submit" class="primary"><svg class="ic"><use href="#check"/></svg><span>Approve &amp; next</span><kbd data-key="↵"></kbd></button>
+        </footer>
+      </form>
+      <div class="blank" id="finished" hidden>
+        <svg class="ic"><use href="#check"/></svg>
+        <h2></h2>
+        <p></p>
+        <button id="continue" class="primary"></button>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="announcement" class="sr-only" role="status"></div>
+<dialog id="shortcuts" aria-labelledby="shortTitle">
+  <div><h2 id="shortTitle">Keyboard shortcuts</h2><button class="ghost" id="close" aria-label="Close"><svg class="ic"><use href="#x"/></svg></button></div>
+  <dl>
+    <dt>Approve &amp; next</dt><dd><kbd data-key="↵"></kbd></dd>
+    <dt>Save draft &amp; next</dt><dd><kbd data-key="S"></kbd></dd>
+    <dt>Previous / next message</dt><dd><kbd>Alt ↑</kbd> <kbd>Alt ↓</kbd></dd>
+    <dt>Insert missing placeholder</dt><dd><kbd>Alt P</kbd></dd>
+    <dt>Search messages</dt><dd><kbd data-key="K"></kbd></dd>
+    <dt>Edit selection</dt><dd><kbd>Enter</kbd></dd>
+    <dt>Cancel edit / return to list</dt><dd><kbd>Esc</kbd></dd>
+    <dt>Undo / redo</dt><dd><kbd data-key="Z"></kbd> <kbd data-key="Shift Z"></kbd></dd>
+    <dt>Shortcuts outside text fields</dt><dd><kbd>?</kbd></dd>
+  </dl>
+</dialog>
+</body>
+</html>

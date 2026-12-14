@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reed · Warp planner</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="reed.css">
+<script type="module" src="app.js"></script>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><img src="mark.svg" width="34" height="34" alt=""><span>Reed</span></div>
+    <button id="plans" class="title" aria-haspopup="dialog"><span id="job"></span><i data-icon="down"></i></button>
+    <span id="saved" role="status"></span>
+    <div class="tools">
+      <button id="undo" class="icon" aria-label="Undo"><i data-icon="undo"></i></button>
+      <button id="redo" class="icon" aria-label="Redo"><i data-icon="redo"></i></button>
+      <button id="export" class="bordered desktop"><i data-icon="download"></i>Export JSON</button>
+      <button id="sheet" class="primary desktop"><i data-icon="paper"></i>Winding sheet</button>
+      <button id="share" class="icon mobile" title="Share plan" aria-label="Share plan and winding sheet"><i data-icon="share"></i></button>
+    </div>
+  </div>
+  <div id="error" role="alert" hidden><span></span> <button>Dismiss</button></div>
+  <div id="warning" role="alert" hidden>Changes on this device aren’t saved. <button id="retry">Retry</button></div>
+</header>
+<main class="wrap">
+  <h1 class="sr">Reed warp planner</h1>
+  <section class="result" aria-label="Warp preview">
+    <div class="facts">
+      <div id="metrics"></div>
+      <button class="mobile icon" id="zoom" aria-label="Zoom to one repeat"><i data-icon="zoom"></i></button>
+      <div class="view" role="group" aria-label="Preview width"><button id="full" aria-pressed="true">Full warp</button><button id="one" aria-pressed="false">1 repeat</button></div>
+      <button id="setup" class="bordered desktop"><i data-icon="settings"></i>Plan settings</button>
+    </div>
+    <div id="selvedge">
+      <canvas id="sample" role="img" aria-label="Warp preview"></canvas>
+      <div id="marks"></div>
+    </div>
+    <div id="scale" aria-hidden="true"></div>
+  </section>
+  <nav class="mobile" aria-label="Plan sections">
+    <button id="editTab" aria-pressed="true">Stripes</button>
+    <button id="stockTab" aria-pressed="false">Stock <span id="alert"></span></button>
+    <button id="config"><i data-icon="settings"></i>Setup</button>
+  </nav>
+  <div class="panes">
+    <section id="order" aria-label="Stripe order">
+      <div class="sectionTitle">
+        <h2 class="desktop">Stripe order</h2>
+        <div id="repeat"></div>
+        <button class="bordered" id="add"><i data-icon="plus"></i>Add stripe</button>
+      </div>
+      <div class="row legends"><span>No.</span><span>Yarn</span><span>Ends</span><span>Order</span></div>
+      <div id="stripes"></div>
+      <div id="summary"></div>
+    </section>
+    <section id="stock" aria-label="Yarn stock">
+      <div class="sectionTitle"><h2>Yarn stock</h2><span id="flag"></span></div>
+      <div id="report"></div>
+    </section>
+  </div>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+  <div class="panelHeader"><h2 id="heading"></h2><button id="close" class="icon" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<input type="file" hidden id="file" accept=".json,application/json">
+<div id="notice" role="status" class="sr"></div>
+<article id="print"></article>
+</body>
+</html>

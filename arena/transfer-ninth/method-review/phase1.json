@@ -1,0 +1,525 @@
+{
+  "phase": 1,
+  "status": "limited_design_review_only",
+  "prospective": true,
+  "fullAcceptance": null,
+  "clearToStartBuilders": false,
+  "scope": {
+    "read": [
+      "protocol-draft.json",
+      "private/assignment-slot-plan.json",
+      "guide-preparation.json",
+      "WORKING_PLAN.md — experiment, review, baseline and acceptance requirements"
+    ],
+    "exposure": "WORKING_PLAN.md §1 讀取基線時同段顯示一行歷史彙總，未開啟該連結、歷史試驗檔或任何開發成績，計算只採本次 36 列預排。此方法審查者不擔任匿名成品評審。",
+    "excluded": [
+      "guide contents",
+      "product solutions",
+      "mutable author inputs",
+      "historical trial files",
+      "development decision and outcomes"
+    ],
+    "notAssessed": [
+      "actual dispatch or usage",
+      "native runtime or completeness",
+      "scoring keys and feasibility",
+      "readiness for release"
+    ]
+  },
+  "dispatch": {
+    "requested": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "max",
+      "freshBuilderContexts": 36,
+      "freshReviewContexts": 9
+    },
+    "observedHost": {
+      "actualModel": null,
+      "actualReasoning": null,
+      "actualTokens": null,
+      "actualTotalTokens": null,
+      "costUSD": null
+    },
+    "efficiency": {
+      "status": "unmet",
+      "comparison": "quality-matched routine work",
+      "statistic": "median actual Host tokens",
+      "requiredReductionVsRelease": 0.2
+    },
+    "clarification": "修訂 usage.evidence，與 dispatchRecords 一致。記錄派工要求、fork、工作單、回傳代理與自述。自述和要求分列，未提供 Host 執行回條。"
+  },
+  "constraints": {
+    "stage": "specified_in_draft_only",
+    "allConditions": "相同 ll1 權限、工作起點、檔案、服務、網路與免費來源。開發可查免費一手文件。無付費 API、模型呼叫或轉送、外加工作者、GPU 工作。",
+    "reviewRuntime": "Node 24.15, Playwright 1.65.2, Chromium 159.0.8154.6；每件獨立乾淨瀏覽器，單一可信本機 HTTP 來源，封鎖外部請求與 service workers。en-US、DPR 1，桌面鍵盤、兩手機 mobile 與 touch。記錄實際 CSS 尺寸和縮放。",
+    "softTargetSeconds": 900,
+    "clock": "Runner UTC；首次讀取工作區起，至第一次交件，含讀說明、開發、建置、自測。另記原始起訖和實等時段，只扣窗內可觀測且未重疊計算的排隊等待。",
+    "exceptions": "時限超出、失敗、未交同留原格；缺紀錄填 null。另記服務與排隊偏差。"
+  },
+  "allocationInterpretation": {
+    "rowSource": "private/assignment-slot-plan.json rows",
+    "method": "以 slot × repetition 分組，逐列統計位置，按 position 或 1 + ((wave − 1) mod 4) 比較組內六對。事後才比對所附彙總。",
+    "pooledForwardReverse": "[左方較早次數, 右方較早次數]，位置分布按 1、2、3、4。",
+    "review": "通過草案的位置及先後平衡。",
+    "build": "各位置接近平衡，先後有偏。保留既定輪次，記錄實際順序、排隊與服務漂移。建構輪次平衡不列為新增門檻。"
+  },
+  "review": {
+    "sequence": [
+      "新上下文依匿名預排順序用公開任務、無答案動作及中性入口，在三尺寸各四狀態操作、截圖，保留阻塞。",
+      "四件視覺排序、並列、未觀測配對與理由存入 visual.json，才開隱藏答案。",
+      "再開乾淨瀏覽器跑核心及接手，存真實產出、首錯、補救與下一次修改。保存易用與整體排序。",
+      "全部九組首判保存後解盲。作者主張在盲評後查閱，評測器更正、修復與重測另列。"
+    ],
+    "pairOutcomes": [
+      "win",
+      "tie",
+      "loss",
+      "unobserved"
+    ],
+    "priority": "已標未觀測優先，缺件或缺乏觀測關係維持未觀測。並列僅限觀察後明確同級，只有明確勝出計入勝數。",
+    "coreOutcomes": [
+      "pass",
+      "fail",
+      "blocked",
+      "unobserved"
+    ],
+    "nonRegression": "按題逐項比三次 pass 數及逐題總數，候選皆須 ≥ 正式。任側該項無實測 pass 或 fail 則未決，不採納。實測雙方全錯仍列錯。另檢原生及既有功能完整保留。",
+    "majorLoss": "原始資料、已儲存改動或承諾流程中進行中的草稿可重現遺失或損毀，按記載復原途徑仍不可取回。首證保存後先固定相同輸入與意圖，再測同組四件和適用的原始起點。另列明確確認的破壞、原生繼承、首輪與補測。解盲後任一候選新增重大損失均否決。",
+    "interpretation": "每種開發模式只有一個領域。逐題呈現三次重複與合併描述，模式和領域效果無法分離。"
+  },
+  "beforeBuilders": [
+    "指定三個陌生領域與固定槽位、公開需求和共同起始材料，獨立開發入場裁定分開記錄。",
+    "註明計畫起始基線與本次正式版本的關係、固定完整套件和競品選擇依據。",
+    "凍結原生起點、授權、原始碼與建置方式，核對原始操作、資料、交接功能和預定 source/patch 對照。",
+    "凍結各題 12 核心、判準與輸出真值，指定適用尺寸、步驟與單一核心彙整方式，定義阻塞、繼承及補測的記錄位置。",
+    "凍結各題 4 種無答案視覺步驟、匿名入口與啟動環境，確保視覺階段隱藏答案、來源、身分與作者聲明。",
+    "下一階段獨立實跑 READY 資料，確認原生保留與公平性，才由主責決定派工。"
+  ],
+  "recordedAt": "2026-12-14T15:07:31.337826+00:00",
+  "calculations": {
+    "n": 36,
+    "nUniqueIds": 36,
+    "nUniqueAliases": 36,
+    "groups": 9,
+    "nCells": 12,
+    "nCellsWithThree": 12,
+    "countsByCondition": {
+      "no-skill": 9,
+      "oil-ui": 9,
+      "candidate": 9,
+      "release": 9
+    },
+    "countsBySlot": {
+      "new-product": 12,
+      "existing-product": 12,
+      "mature-extension": 12
+    },
+    "countsByRepetition": {
+      "1": 12,
+      "2": 12,
+      "3": 12
+    },
+    "allGroupsFourConditions": true,
+    "allGroupsPositionsOneToFour": true,
+    "nWaves": 12,
+    "everyWaveOnePerSlot": true,
+    "distinctConditionsInWave": true,
+    "expectedRepByWave": true,
+    "reviewOrder": {
+      "positions": {
+        "new-product": {
+          "no-skill": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "release": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "candidate": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "oil-ui": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "existing-product": {
+          "no-skill": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "release": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "candidate": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "oil-ui": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "mature-extension": {
+          "no-skill": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "release": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "candidate": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "oil-ui": [
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "pooledPositions": {
+        "no-skill": [
+          2,
+          3,
+          2,
+          2
+        ],
+        "release": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "candidate": [
+          2,
+          2,
+          2,
+          3
+        ],
+        "oil-ui": [
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      "beforeBySlot": {
+        "no-skill before release": {
+          "new-product": 2,
+          "existing-product": 2,
+          "mature-extension": 1
+        },
+        "no-skill before candidate": {
+          "new-product": 2,
+          "existing-product": 2,
+          "mature-extension": 1
+        },
+        "no-skill before oil-ui": {
+          "new-product": 2,
+          "existing-product": 1,
+          "mature-extension": 1
+        },
+        "release before candidate": {
+          "new-product": 2,
+          "existing-product": 1,
+          "mature-extension": 2
+        },
+        "release before oil-ui": {
+          "new-product": 1,
+          "existing-product": 1,
+          "mature-extension": 2
+        },
+        "candidate before oil-ui": {
+          "new-product": 1,
+          "existing-product": 1,
+          "mature-extension": 2
+        }
+      },
+      "pooledForwardReverse": {
+        "no-skill before release": [
+          5,
+          4
+        ],
+        "no-skill before candidate": [
+          5,
+          4
+        ],
+        "no-skill before oil-ui": [
+          4,
+          5
+        ],
+        "release before candidate": [
+          5,
+          4
+        ],
+        "release before oil-ui": [
+          4,
+          5
+        ],
+        "candidate before oil-ui": [
+          4,
+          5
+        ]
+      },
+      "allDistinctPerTask": true,
+      "balancedPooledPosition": true,
+      "pairCheckPerTask": true,
+      "pairCheckPooled": true
+    },
+    "buildWaveOrder": {
+      "positions": {
+        "new-product": {
+          "no-skill": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "release": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "candidate": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "oil-ui": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "existing-product": {
+          "no-skill": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "release": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "candidate": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "oil-ui": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        "mature-extension": {
+          "no-skill": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "release": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "candidate": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "oil-ui": [
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "pooledPositions": {
+        "no-skill": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "release": [
+          2,
+          3,
+          2,
+          2
+        ],
+        "candidate": [
+          3,
+          2,
+          2,
+          2
+        ],
+        "oil-ui": [
+          2,
+          2,
+          2,
+          3
+        ]
+      },
+      "beforeBySlot": {
+        "no-skill before release": {
+          "new-product": 1,
+          "existing-product": 0,
+          "mature-extension": 1
+        },
+        "no-skill before candidate": {
+          "new-product": 1,
+          "existing-product": 1,
+          "mature-extension": 2
+        },
+        "no-skill before oil-ui": {
+          "new-product": 2,
+          "existing-product": 2,
+          "mature-extension": 3
+        },
+        "release before candidate": {
+          "new-product": 0,
+          "existing-product": 1,
+          "mature-extension": 1
+        },
+        "release before oil-ui": {
+          "new-product": 1,
+          "existing-product": 2,
+          "mature-extension": 2
+        },
+        "candidate before oil-ui": {
+          "new-product": 1,
+          "existing-product": 1,
+          "mature-extension": 1
+        }
+      },
+      "pooledForwardReverse": {
+        "no-skill before release": [
+          2,
+          7
+        ],
+        "no-skill before candidate": [
+          4,
+          5
+        ],
+        "no-skill before oil-ui": [
+          7,
+          2
+        ],
+        "release before candidate": [
+          2,
+          7
+        ],
+        "release before oil-ui": [
+          5,
+          4
+        ],
+        "candidate before oil-ui": [
+          3,
+          6
+        ]
+      },
+      "allDistinctPerTask": true,
+      "balancedPooledPosition": true,
+      "pairCheckPerTask": false,
+      "pairCheckPooled": false
+    },
+    "reviewMatchesDeclaredPositions": true,
+    "reviewMatchesDeclaredPairs": true,
+    "identifiersAgreeBetweenPreparationAndDraft": {
+      "release": true,
+      "competitor": true
+    }
+  },
+  "plannedDenominators": {
+    "firstSubmissions": 36,
+    "firstSubmissionsPerTaskCondition": 3,
+    "pairPerTaskPerDimension": 3,
+    "pairPooledPerDimension": 9,
+    "pairsPerGroupPerDimension": 6,
+    "pairsPerTaskPerDimension": 18,
+    "pairsPooledPerDimension": 54,
+    "dimensions": [
+      "visual",
+      "ease",
+      "overall"
+    ],
+    "pairOutcomesAcrossDimensions": 162,
+    "coresPerFirst": 12,
+    "coresPerConditionPerTask": 36,
+    "coresPerCondition": 108,
+    "coreDecisions": 432,
+    "perCoreCandidateReleaseComparisons": 36,
+    "visualStatesPerViewport": 4,
+    "viewportCount": 3,
+    "plannedVisualStateSlots": 432
+  },
+  "predeclaredPreferences": {
+    "visual": {
+      "pair": [
+        "candidate",
+        "oil-ui"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9
+    },
+    "overall": {
+      "pair": [
+        "candidate",
+        "release"
+      ],
+      "minimumWins": 6,
+      "plannedPairs": 9,
+      "minimumWinsPerTask": 2
+    }
+  },
+  "draftFieldsAwaitingInputs": {
+    "tasks": [],
+    "inputPreparation": {},
+    "upstream": {},
+    "environment.entry": {},
+    "review.states": {},
+    "review.coreAggregation": "To be finalized with independent task feasibility and viewport coverage before any builder. Twelve cores per product, all four planned visual states at all three sizes."
+  }
+}

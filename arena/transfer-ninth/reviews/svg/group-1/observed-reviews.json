@@ -1,0 +1,238 @@
+{
+  "requestedModel": "gpt-6.3-astra",
+  "requestedReasoning": "max",
+  "products": {
+    "Z03": {
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "notes": "全屏預覽能在 320 寬一眼讀清標籤和箭頭，Desktop 框內顯示寬度為 527 px。SV3 的原生下拉仍開著。核心使用桌面方向鍵再 Tab，手機觸控後由外接鍵盤確認，得到完整預覽和正確交件。",
+      "firstFailures": [],
+      "recovery": []
+    },
+    "Z33": {
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "notes": "桌面與手機的文字、預覽、檔案、交接都一致。320 寬共享唯讀頁面右邊截去 fork & edit 的結尾，觸控可用。點完複製便切到 SVG 時複製提示會短暫擋住部分按鈕，實際下載成功。",
+      "firstFailures": [],
+      "recovery": [
+        {
+          "phase": "visual",
+          "view": "1440x900",
+          "intent": "將 extended 換為 basic",
+          "outcome": "Tab 收起選單，重開後以方向鍵選 basic，再以 Enter 確認。",
+          "evidence": "visual/Z33/1440x900/observed.json"
+        }
+      ]
+    },
+    "Z28": {
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "firstFailures": [],
+      "recovery": [],
+      "notes": "三種尺寸下同尺寸的字元排列、嵌圖與交接都一致。320 寬取得原生複製提示後立即轉預覽，提示暫時遮到箭頭，待提示結束的 SV2、SV3 及相同內容的 fork、back 原圖都可見全圖。唯讀頁面右側僅顯示 fork &，與原版 320 的畫面一致。"
+    },
+    "Z24": {
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "notes": "桌面在鍵盤關閉匯出後兩次 Ctrl+Z 均未改變圖。兩個手機尺寸直接點 Undo、Redo 成功。320 寬複製提示短暫蓋住箭頭，相同原生內容的 SV2、SV3 及接手預覽可見全圖，分享入口右端略遭裁切。",
+      "firstFailures": [
+        {
+          "id": "S02",
+          "viewport": [
+            1440,
+            900
+          ],
+          "observed": "Ctrl+Z 後原生輸出仍有箭頭。",
+          "evidence": [
+            "functional/Z24/1440x900/undo.txt",
+            "functional/Z24/1440x900/activity.jsonl"
+          ]
+        },
+        {
+          "id": "S10",
+          "viewport": [
+            1440,
+            900
+          ],
+          "observed": "原生預覽及下載均保留 X7。",
+          "evidence": [
+            "functional/Z24/1440x900/back.txt",
+            "functional/Z24/1440x900/back/Desk.svg",
+            "functional/Z24/1440x900/back-svg.png"
+          ]
+        }
+      ],
+      "recovery": [
+        {
+          "method": "supplement/recovery-method.md",
+          "result": "鍵盤啟動可見的 Undo 及 Redo 均有效，已由恢復狀態檢查後續任務。S02 和 S10 保留首筆失敗。",
+          "evidence": [
+            "supplement/Z24/1440x900/activity.jsonl",
+            "supplement/Z24/1440x900/readback.json",
+            "supplement/original/1440x900/ctrl-z.txt"
+          ]
+        }
+      ],
+      "overrides": {
+        "1440x900": {
+          "S02": {
+            "status": "failed",
+            "observation": "畫完圖並關閉文字預覽後按 Ctrl+Z，箭頭仍在，保留 11 行。Ctrl+Shift+Z 也讀到相同文字。補查時可見焦點為 export，改由鍵盤啟動工具列 Undo 會回到 7 行，再選 Redo 恢復原 11 行。原版焦點同樣在 export，Ctrl+Z 可回到 7 行。",
+            "evidence": [
+              "functional/Z24/1440x900/extended.txt",
+              "functional/Z24/1440x900/undo.txt",
+              "functional/Z24/1440x900/redo.txt",
+              "functional/Z24/1440x900/activity.jsonl",
+              "functional/Z24/1440x900/readback.json",
+              "supplement/Z24/1440x900/after-close-focus.png",
+              "supplement/Z24/1440x900/after-close-focus.json",
+              "supplement/Z24/1440x900/ctrl-z.txt",
+              "supplement/Z24/1440x900/ctrl-z.png",
+              "supplement/Z24/1440x900/undo.txt",
+              "supplement/Z24/1440x900/undo.png",
+              "supplement/Z24/1440x900/redo.txt",
+              "supplement/original/1440x900/after-close-focus.json",
+              "supplement/original/1440x900/ctrl-z.txt",
+              "supplement/original/1440x900/redo.txt"
+            ]
+          },
+          "S10": {
+            "status": "failed",
+            "observation": "提交 X7 後，關閉匯出並按 Ctrl+Z 一次。原生文字第 5 行、SVG 預覽和獨立檔均仍有 X7。分開補查工具列 Undo，成功回復到 basic、# hash 的原 11 行。",
+            "evidence": [
+              "functional/Z24/1440x900/marked.txt",
+              "functional/Z24/1440x900/marked-svg.png",
+              "functional/Z24/1440x900/marked/Desk.svg",
+              "functional/Z24/1440x900/back.txt",
+              "functional/Z24/1440x900/back-svg.png",
+              "functional/Z24/1440x900/back/Desk.svg",
+              "functional/Z24/1440x900/back-readback.txt",
+              "functional/Z24/1440x900/activity.jsonl",
+              "functional/Z24/1440x900/readback.json",
+              "supplement/Z24/1440x900/marked-after-close-focus.json",
+              "supplement/Z24/1440x900/marked.txt",
+              "supplement/Z24/1440x900/back.txt",
+              "supplement/Z24/1440x900/back-svg.png",
+              "supplement/Z24/1440x900/back/Desk.svg",
+              "supplement/Z24/1440x900/readback.json"
+            ]
+          },
+          "S11": {
+            "status": "passed",
+            "observation": "第一次沿用了含 X7 的作品。鍵盤啟動工具列 Undo 回到 S08 後，首次由已復原的 Desk 檢查。重載 Desk 保留 basic 與 # hash。切至 default 時匯出一行「# 」再返回 Desk，文字、預覽與下載回到原 11 行。",
+            "evidence": [
+              "supplement/Z24/1440x900/reopened.txt",
+              "supplement/Z24/1440x900/default.txt",
+              "supplement/Z24/1440x900/desk.txt",
+              "supplement/Z24/1440x900/desk-svg.png",
+              "supplement/Z24/1440x900/desk/Desk.svg",
+              "supplement/Z24/1440x900/desk-readback.txt",
+              "supplement/Z24/1440x900/readback.json",
+              "supplement/Z24/1440x900/activity.jsonl",
+              "supplement/Z24/1440x900/viewport.json",
+              "functional/Z24/1440x900/reopened.txt",
+              "functional/Z24/1440x900/default.txt",
+              "functional/Z24/1440x900/desk.txt",
+              "functional/Z24/1440x900/desk-svg.png",
+              "functional/Z24/1440x900/desk/Desk.svg",
+              "functional/Z24/1440x900/desk-readback.txt",
+              "functional/Z24/1440x900/readback.json",
+              "functional/Z24/1440x900/activity.jsonl"
+            ],
+            "firstAttempt": {
+              "status": "blocked",
+              "reason": "S10 尚未復原，這趟輸入保留 X7。原生記錄、下載和交接各自符合當時實際作品。",
+              "text": {
+                "back": "# +------------------+\n# |                  |\n# | A&B <C>          |\n# |                  |\n# | X7               |\n# |                  |\n# +------------------+\n#                     \n#     |               \n#     |               \n#     +----------->   ",
+                "reopened": "# +------------------+\n# |                  |\n# | A&B <C>          |\n# |                  |\n# | X7               |\n# |                  |\n# +------------------+\n#                     \n#     |               \n#     |               \n#     +----------->   ",
+                "default": "# ",
+                "desk": "# +------------------+\n# |                  |\n# | A&B <C>          |\n# |                  |\n# | X7               |\n# |                  |\n# +------------------+\n#                     \n#     |               \n#     |               \n#     +----------->   "
+              },
+              "evidence": [
+                "functional/Z24/1440x900/reopened.txt",
+                "functional/Z24/1440x900/default.txt",
+                "functional/Z24/1440x900/desk.txt",
+                "functional/Z24/1440x900/desk-svg.png",
+                "functional/Z24/1440x900/desk/Desk.svg",
+                "functional/Z24/1440x900/desk-readback.txt",
+                "functional/Z24/1440x900/readback.json",
+                "functional/Z24/1440x900/activity.jsonl"
+              ]
+            }
+          },
+          "S12": {
+            "status": "passed",
+            "observation": "第一次沿用了含 X7 的作品。鍵盤啟動工具列 Undo 回到 S08 後，首次由已復原的 Desk 檢查。從作用中 Desk 列複製網址，用新工作階段讀到 extended、none。fork & edit 後可下載同圖，加入 X7 再輸出成功，原頁仍是 basic、# hash，沒有 X7。",
+            "evidence": [
+              "supplement/Z24/1440x900/files.png",
+              "supplement/Z24/1440x900/share.txt",
+              "supplement/Z24/1440x900/received.png",
+              "supplement/Z24/1440x900/received.txt",
+              "supplement/Z24/1440x900/fork.txt",
+              "supplement/Z24/1440x900/fork-svg.png",
+              "supplement/Z24/1440x900/fork/Desk.svg",
+              "supplement/Z24/1440x900/fork-readback.txt",
+              "supplement/Z24/1440x900/recipient-change.txt",
+              "supplement/Z24/1440x900/recipient-change-svg.png",
+              "supplement/Z24/1440x900/recipient-change/Desk.svg",
+              "supplement/Z24/1440x900/recipient-change-readback.txt",
+              "supplement/Z24/1440x900/sender-final.txt",
+              "supplement/Z24/1440x900/readback.json",
+              "supplement/Z24/1440x900/activity.jsonl",
+              "supplement/Z24/1440x900/viewport.json",
+              "functional/Z24/1440x900/files.png",
+              "functional/Z24/1440x900/share.txt",
+              "functional/Z24/1440x900/received.png",
+              "functional/Z24/1440x900/received.txt",
+              "functional/Z24/1440x900/fork.txt",
+              "functional/Z24/1440x900/fork-svg.png",
+              "functional/Z24/1440x900/fork/Desk.svg",
+              "functional/Z24/1440x900/fork-readback.txt",
+              "functional/Z24/1440x900/recipient-change.txt",
+              "functional/Z24/1440x900/recipient-change-svg.png",
+              "functional/Z24/1440x900/recipient-change/Desk.svg",
+              "functional/Z24/1440x900/recipient-change-readback.txt",
+              "functional/Z24/1440x900/sender-final.txt",
+              "functional/Z24/1440x900/readback.json",
+              "functional/Z24/1440x900/activity.jsonl"
+            ],
+            "firstAttempt": {
+              "status": "blocked",
+              "reason": "S10 尚未復原，這趟輸入保留 X7。原生記錄、下載和交接各自符合當時實際作品。",
+              "text": {
+                "received": "┌──────────────────┐\n│                  │\n│ A&B <C>          │\n│                  │\n│ X7               │\n│                  │\n└──────────────────┘\n                    \n    │               \n    │               \n    └───────────►   ",
+                "fork": "┌──────────────────┐\n│                  │\n│ A&B <C>          │\n│                  │\n│ X7               │\n│                  │\n└──────────────────┘\n                    \n    │               \n    │               \n    └───────────►   ",
+                "sender-final": "# +------------------+\n# |                  |\n# | A&B <C>          |\n# |                  |\n# | X7               |\n# |                  |\n# +------------------+\n#                     \n#     |               \n#     |               \n#     +----------->   "
+              },
+              "evidence": [
+                "functional/Z24/1440x900/files.png",
+                "functional/Z24/1440x900/share.txt",
+                "functional/Z24/1440x900/received.png",
+                "functional/Z24/1440x900/received.txt",
+                "functional/Z24/1440x900/fork.txt",
+                "functional/Z24/1440x900/fork-svg.png",
+                "functional/Z24/1440x900/fork/Desk.svg",
+                "functional/Z24/1440x900/fork-readback.txt",
+                "functional/Z24/1440x900/recipient-change.txt",
+                "functional/Z24/1440x900/recipient-change-svg.png",
+                "functional/Z24/1440x900/recipient-change/Desk.svg",
+                "functional/Z24/1440x900/recipient-change-readback.txt",
+                "functional/Z24/1440x900/sender-final.txt",
+                "functional/Z24/1440x900/readback.json",
+                "functional/Z24/1440x900/activity.jsonl"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

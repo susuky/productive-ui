@@ -1,0 +1,78 @@
+{
+  "purpose": "Output paths and field names only. Frozen tasks, conditions, criteria and method are unchanged.",
+  "recordedBeforeFirstReviewer": true,
+  "visual": {
+    "file": "visual.json",
+    "fields": [
+      "savedAt",
+      "order",
+      "unobservedPairs",
+      "reasons",
+      "actualOrder"
+    ],
+    "orderExample": [
+      [
+        "ALIAS_A"
+      ],
+      [
+        "ALIAS_B",
+        "ALIAS_C"
+      ],
+      [
+        "ALIAS_D"
+      ]
+    ]
+  },
+  "rankings": {
+    "file": "rankings.json",
+    "fields": [
+      "savedAt",
+      "easeOrder",
+      "overallOrder",
+      "unobservedPairs",
+      "reasons"
+    ],
+    "unobservedPairs": {
+      "ease": [],
+      "overall": []
+    }
+  },
+  "captures": {
+    "directory": "visual/<alias>/<width>x<height>/",
+    "observationFile": "observed.json",
+    "fields": [
+      "startedAt",
+      "configuredViewport",
+      "actualViewport",
+      "steps"
+    ],
+    "stepFields": [
+      "step",
+      "state",
+      "status",
+      "screenshot",
+      "waitMs",
+      "observation"
+    ],
+    "stepValues": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "statusValues": [
+      "observed",
+      "blocked",
+      "unobserved"
+    ],
+    "unreachedState": "Save its actual blocked view and reason. Do not substitute another product state."
+  },
+  "functional": {
+    "file": "results.json",
+    "schema": "review-format.json",
+    "allSpecifiedViewportsRequired": true
+  },
+  "review": "review.md",
+  "completion": "FINAL",
+  "recordedAt": "2026-12-14T15:51:52.572885+00:00"
+}

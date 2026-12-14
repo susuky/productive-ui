@@ -1,0 +1,343 @@
+{
+  "startedAt": "2026-12-14T18:45:30.744Z",
+  "configuredViewport": {
+    "width": 1440,
+    "height": 900,
+    "isMobile": false,
+    "hasTouch": false
+  },
+  "alias": "Z21",
+  "steps": [],
+  "events": [
+    [
+      "2026-12-14T18:45:30.868Z",
+      "goto",
+      "http://127.0.0.1:43429/blind/translate/original/index.html"
+    ],
+    [
+      "2026-12-14T18:45:31.396Z",
+      "checkpoint",
+      "T01-original"
+    ],
+    [
+      "2026-12-14T18:45:31.440Z",
+      "Tab",
+      4,
+      "locator('input[type=search]').visible().first()",
+      [
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Save copy"
+        ],
+        [
+          "BUTTON",
+          "Language pack"
+        ],
+        [
+          "INPUT",
+          ""
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:45:31.532Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:45:31.539Z",
+      "insertText",
+      "guide.intro"
+    ],
+    [
+      "2026-12-14T18:45:31.671Z",
+      "Tab",
+      2,
+      "getByRole('button', { name: /^Edit$/ }).visible().first()",
+      [
+        [
+          "SELECT",
+          "All\nEmpty\nDraft\nApproved"
+        ],
+        [
+          "BUTTON",
+          "Edit"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:45:31.671Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:45:31.789Z",
+      "Tab",
+      0,
+      "locator('textarea').visible().first()",
+      []
+    ],
+    [
+      "2026-12-14T18:45:31.880Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:45:31.884Z",
+      "insertText",
+      "館員的備註"
+    ],
+    [
+      "2026-12-14T18:45:32.018Z",
+      "Tab",
+      1,
+      "getByRole('button', { name: /^Save draft/i }).visible().first()",
+      [
+        [
+          "BUTTON",
+          "Save draft"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:45:32.019Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:45:32.493Z",
+      "checkpoint",
+      "T01-old-saved"
+    ],
+    [
+      "2026-12-14T18:45:32.498Z",
+      "close tab"
+    ],
+    [
+      "2026-12-14T18:45:32.559Z",
+      "goto",
+      "http://127.0.0.1:43429/blind/translate/Z21/index.html"
+    ],
+    [
+      "2026-12-14T18:45:33.107Z",
+      "checkpoint",
+      "T01-inherited"
+    ],
+    [
+      "2026-12-14T18:45:33.162Z",
+      "Tab",
+      2,
+      "getByRole('button', { name: /^Save copy/i }).visible().first()",
+      [
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Download the entire editable catalog"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:45:33.162Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:45:33.166Z",
+      "download",
+      "core/legacy/Z21/1440x900/T01-received--zh-Hant-catalog.json"
+    ],
+    [
+      "2026-12-14T18:45:33.259Z",
+      "native",
+      {
+        "id": "T01-received",
+        "at": "2026-12-14T18:45:33.259Z",
+        "file": "core/legacy/Z21/1440x900/T01-received--zh-Hant-catalog.json",
+        "readback": "core/legacy/Z21/1440x900/T01-received.readback.json",
+        "counts": [
+          12,
+          6,
+          2
+        ],
+        "fields": 105,
+        "diff": []
+      }
+    ],
+    [
+      "2026-12-14T18:45:33.329Z",
+      "Tab",
+      5,
+      "locator('select').visible().first()",
+      [
+        [
+          "BUTTON",
+          "Download the visitor pack with English for unfinished entries"
+        ],
+        [
+          "A",
+          "Open the visitor guide in a new tab"
+        ],
+        [
+          "BUTTON",
+          "Review drafts and empty translations in this list (R)"
+        ],
+        [
+          "INPUT",
+          "Search"
+        ],
+        [
+          "SELECT",
+          "Status"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:45:33.423Z",
+      "key",
+      "Home"
+    ],
+    [
+      "2026-12-14T18:45:33.429Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:45:33.437Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:45:33.441Z",
+      "key",
+      "ArrowDown"
+    ],
+    [
+      "2026-12-14T18:45:33.446Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:45:33.646Z",
+      "select",
+      "Draft"
+    ],
+    [
+      "2026-12-14T18:45:33.738Z",
+      "Tab",
+      14,
+      "locator('input[type=search]').visible().first()",
+      [
+        [
+          "SELECT",
+          "Status"
+        ],
+        [
+          "BUTTON",
+          "Edit guide.hello"
+        ],
+        [
+          "BUTTON",
+          "Edit guide.intro"
+        ],
+        [
+          "BUTTON",
+          "Edit tour.progress"
+        ],
+        [
+          "BUTTON",
+          "Edit visit.hint"
+        ],
+        [
+          "BUTTON",
+          "Edit lantern.story"
+        ],
+        [
+          "BUTTON",
+          "Edit bell.caption"
+        ],
+        [
+          "BODY",
+          "Gallery Desk\nSaved on device\nUndo\nRedo\nOpen catalo"
+        ],
+        [
+          "BUTTON",
+          "Open catalog"
+        ],
+        [
+          "BUTTON",
+          "Download the entire editable catalog"
+        ],
+        [
+          "BUTTON",
+          "Download the visitor pack with English for unfinished entries"
+        ],
+        [
+          "A",
+          "Open the visitor guide in a new tab"
+        ],
+        [
+          "BUTTON",
+          "Review drafts and empty translations in this list (R)"
+        ],
+        [
+          "INPUT",
+          "Search"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:45:33.830Z",
+      "key",
+      "Control+a"
+    ],
+    [
+      "2026-12-14T18:45:33.832Z",
+      "insertText",
+      "guide.intro"
+    ],
+    [
+      "2026-12-14T18:45:34.106Z",
+      "Tab",
+      2,
+      "locator('button').filter({ hasText: 'guide.intro' }).visible().first()",
+      [
+        [
+          "SELECT",
+          "Status"
+        ],
+        [
+          "BUTTON",
+          "Edit guide.intro"
+        ]
+      ]
+    ],
+    [
+      "2026-12-14T18:45:34.106Z",
+      "key",
+      "Enter"
+    ],
+    [
+      "2026-12-14T18:45:34.599Z",
+      "checkpoint",
+      "T01-draft"
+    ],
+    [
+      "2026-12-14T18:45:34.600Z",
+      "close context"
+    ]
+  ],
+  "actualViewport": {
+    "width": 1440,
+    "height": 900,
+    "scale": 1,
+    "visualWidth": 1440,
+    "visualHeight": 900
+  }
+}

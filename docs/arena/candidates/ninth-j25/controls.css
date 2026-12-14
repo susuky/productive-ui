@@ -1,0 +1,53 @@
+dialog{color:inherit;background:var(--white);border:1px solid #c8cbbe;border-radius:16px;width:min(440px,100% - 24px);max-width:none;max-height:calc(100dvh - 28px);padding:0;overscroll-behavior:contain;box-shadow:0 20px 90px #20231e3b}
+dialog::backdrop{background:#14211f66}
+body:has(dialog[open]){overflow:hidden}
+.dialogHead,.printBar{position:sticky;top:0;z-index:3;justify-content:space-between;background:var(--white);border-bottom:1px solid var(--line);padding:7px 12px 7px 20px}
+.dialogHead h2{font-size:1.55rem;padding-top:4px;overflow-wrap:anywhere}
+.dialogHead button{width:44px;height:44px}
+.commands,.choices,.plansList{padding:8px 12px}
+.command,.choices button,.planItem{min-height:48px;width:100%;gap:14px;text-align:left;justify-content:flex-start}
+.actions{padding:8px 10px;gap:4px}
+.actions .command{justify-content:center;gap:6px;color:var(--pine);padding-inline:4px;font-size:.94rem}
+.plansList{border-block:1px solid var(--line)}
+.planItem{justify-content:space-between;padding:12px}
+.planItem b,.planItem small{display:block;overflow-wrap:anywhere}
+.planItem small{font-weight:400;margin-top:3px;color:var(--text);font-size:.88rem}
+.planItem[aria-pressed=true],.choices [aria-pressed=true]{background:#e2eee5}
+.hint,.problem{padding:8px 20px 18px;font-size:.9rem;overflow-wrap:anywhere}
+.hint{color:var(--text)}
+.choices button{min-height:54px;font-size:1rem}
+.choices .icon{visibility:hidden}
+.choices [aria-pressed=true] .icon{visibility:visible;color:var(--pine)}
+.choices .thread{width:35px;height:35px}
+.amount{margin-left:auto;font-weight:400;color:var(--text);font-size:.92rem}
+#newStripe{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 20px;position:sticky;bottom:0;background:var(--white);border-top:1px solid var(--line)}
+#newStripe input{width:68px;border:1px solid #c7ccc6;border-radius:7px;height:42px;text-align:center;font-size:1.1rem;margin-left:4px}
+#addError:empty{display:none}
+.sheetDialog{width:min(690px,100% - 20px)}
+.printBar{justify-content:flex-end;top:58px;padding:7px 16px}
+.sheet{padding:20px;overflow-wrap:anywhere}
+.sheet h2{font-size:2rem}
+.sheet h3{font-size:1.4rem;margin-top:19px}
+.sheet p,.checks{font-size:.92rem;margin-block:7px}
+.sheet tr>*:first-child,.sheet table:first-of-type tr>*:nth-child(2){text-align:left}
+.sheet tr>*{padding-block:7px}
+.specs,.checks{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.specs{margin-top:12px}
+.sample{width:19px;height:19px;border-radius:3px;margin-right:8px;vertical-align:middle;print-color-adjust:exact}
+@media print{
+@page{margin:14mm}
+:root,body{font-size:11pt;color:#111;background:white}
+#app,dialog,dialog::backdrop{display:none!important}
+body:has(dialog[open]){overflow:visible}
+#printout{display:block!important}
+.folio{font-size:10pt;border-bottom:1pt solid #222;padding-bottom:6pt;margin-bottom:12pt}
+.sheet{padding:0}
+.sheet h2{font-size:24pt}
+.sheet h3{font-size:15pt}
+.sheet th,.sheet td,.sheet p,.sheet b,.checks{font-size:10pt;color:black}
+.sheet h3,.sheet h2,.sheet p,.sheet thead{break-after:avoid}
+.sheet tr,.specs,.checks{break-inside:avoid}
+.sheet tr>*{padding-block:5pt}
+.sheet table{table-layout:auto}
+.sheet .sample{display:inline-block}
+}

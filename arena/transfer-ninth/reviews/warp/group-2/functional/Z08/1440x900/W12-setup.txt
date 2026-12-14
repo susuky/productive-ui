@@ -1,0 +1,87 @@
+- banner:
+  - text: Reed room
+  - button "Plans"
+  - status "Saved on this device": Saved
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - region "Plan summary":
+    - textbox "Plan name": Steps
+    - term: Warp ends
+    - definition: "8"
+    - term: Width
+    - definition: 2 cm
+    - term: Per end
+    - definition: 125 cm
+    - button "In stock · Check stock": In stock
+  - region "Warp preview":
+    - 'img "Warp preview · 1 × 8 ends. Left to right: 8 C01"'
+  - region "Stripes":
+    - heading "Stripes" [level=2]
+    - strong: "8"
+    - text: ends Repeats
+    - button "Decrease Repeats" [disabled]
+    - spinbutton "Repeats": "1"
+    - button "Increase Repeats"
+    - text: "1"
+    - combobox "Stripe 1 yarn":
+      - option "Chalk · C01" [selected]
+      - option "Indigo · I07"
+      - option "Terracotta · T11"
+      - option "Reed · R03"
+      - option "Madder · M15"
+      - option "Indigo · I09"
+      - option "Saffron · S08"
+      - option "Fog · F04"
+    - button "Decrease Stripe 1 ends"
+    - spinbutton "Stripe 1 ends": "8"
+    - button "Increase Stripe 1 ends"
+    - button "Move up stripe 1" [disabled]
+    - button "Move down stripe 1" [disabled]
+    - button "Duplicate stripe 1"
+    - button "Delete stripe 1" [disabled]
+    - button "Add stripe"
+  - region "Setup":
+    - heading "Setup" [level=2]
+    - text: Sett
+    - spinbutton "Sett": "4"
+    - text: ends/cm Cloth per piece
+    - spinbutton "Cloth per piece": "40"
+    - text: cm Pieces
+    - spinbutton "Pieces": "2"
+    - text: Gap between pieces
+    - spinbutton "Gap between pieces": "6"
+    - text: cm Loom waste
+    - spinbutton "Loom waste": "35"
+    - text: cm Take-up
+    - spinbutton "Take-up": "5"
+    - text: "%"
+    - group: Length per end 125 cm
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - checkbox "All cones"
+    - text: All cones Enough yarn for this warp
+    - table:
+      - rowgroup:
+        - row "Yarn Ends Pull (m) Have (m) Left (m)":
+          - columnheader "Yarn"
+          - columnheader "Ends"
+          - columnheader "Pull (m)"
+          - columnheader "Have (m)"
+          - columnheader "Left (m)"
+      - rowgroup:
+        - row "Chalk C01 8 10.00 300.00 290.00":
+          - rowheader "Chalk C01"
+          - cell "8"
+          - cell "10.00"
+          - cell "300.00"
+          - cell "290.00"
+      - rowgroup:
+        - row "Total 8 10.00":
+          - rowheader "Total"
+          - cell "8"
+          - cell "10.00"
+          - cell
+  - status

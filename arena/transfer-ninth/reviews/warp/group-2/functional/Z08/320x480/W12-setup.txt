@@ -1,0 +1,38 @@
+- banner:
+  - button "Plans"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - region "Plan summary":
+    - textbox "Plan name": Steps
+    - term: Warp ends
+    - definition: "8"
+    - term: Width
+    - definition: 2 cm
+    - term: Per end
+    - definition: 125 cm
+    - button "In stock · Check stock": In stock
+  - region "Warp preview":
+    - 'img "Warp preview · 1 × 8 ends. Left to right: 8 C01"'
+  - navigation "Planner sections":
+    - button "Stripes"
+    - button "Setup" [pressed]
+    - button "Stock"
+  - region "Setup":
+    - text: Sett
+    - spinbutton "Sett": "4"
+    - text: ends/cm Cloth per piece
+    - spinbutton "Cloth per piece": "40"
+    - text: cm Pieces
+    - spinbutton "Pieces": "2"
+    - text: Gap between pieces
+    - spinbutton "Gap between pieces": "6"
+    - text: cm Loom waste
+    - spinbutton "Loom waste": "35"
+    - text: cm Take-up
+    - spinbutton "Take-up": "5"
+    - text: "%"
+    - group: Length per end 125 cm
+  - status

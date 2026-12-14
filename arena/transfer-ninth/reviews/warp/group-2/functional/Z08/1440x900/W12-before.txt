@@ -1,0 +1,111 @@
+- banner:
+  - text: Reed room
+  - button "Plans"
+  - status "Saved on this device": Saved
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - region "Plan summary":
+    - textbox "Plan name": Steps
+    - term: Warp ends
+    - definition: "48"
+    - term: Width
+    - definition: 12 cm
+    - term: Per end
+    - definition: 125 cm
+    - button "In stock · Check stock": In stock
+  - region "Warp preview":
+    - 'img "Warp preview · 3 × 16 ends. Left to right: 10 I09, 6 S08"'
+    - button "Show one repeat": 1 repeat
+  - region "Stripes":
+    - heading "Stripes" [level=2]
+    - strong: "16"
+    - text: ends Repeats
+    - button "Decrease Repeats"
+    - spinbutton "Repeats": "3"
+    - button "Increase Repeats"
+    - text: "1"
+    - combobox "Stripe 1 yarn":
+      - option "Chalk · C01"
+      - option "Indigo · I07"
+      - option "Terracotta · T11"
+      - option "Reed · R03"
+      - option "Madder · M15"
+      - option "Indigo · I09" [selected]
+      - option "Saffron · S08"
+      - option "Fog · F04"
+    - button "Decrease Stripe 1 ends"
+    - spinbutton "Stripe 1 ends": "10"
+    - button "Increase Stripe 1 ends"
+    - button "Move up stripe 1" [disabled]
+    - button "Move down stripe 1"
+    - button "Duplicate stripe 1"
+    - button "Delete stripe 1"
+    - text: "2"
+    - combobox "Stripe 2 yarn":
+      - option "Chalk · C01"
+      - option "Indigo · I07"
+      - option "Terracotta · T11"
+      - option "Reed · R03"
+      - option "Madder · M15"
+      - option "Indigo · I09"
+      - option "Saffron · S08" [selected]
+      - option "Fog · F04"
+    - button "Decrease Stripe 2 ends"
+    - spinbutton "Stripe 2 ends": "6"
+    - button "Increase Stripe 2 ends"
+    - button "Move up stripe 2"
+    - button "Move down stripe 2" [disabled]
+    - button "Duplicate stripe 2"
+    - button "Delete stripe 2"
+    - button "Add stripe"
+  - region "Setup":
+    - heading "Setup" [level=2]
+    - text: Sett
+    - spinbutton "Sett": "4"
+    - text: ends/cm Cloth per piece
+    - spinbutton "Cloth per piece": "40"
+    - text: cm Pieces
+    - spinbutton "Pieces": "2"
+    - text: Gap between pieces
+    - spinbutton "Gap between pieces": "6"
+    - text: cm Loom waste
+    - spinbutton "Loom waste": "35"
+    - text: cm Take-up
+    - spinbutton "Take-up": "5"
+    - text: "%"
+    - group: Length per end 125 cm
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - checkbox "All cones"
+    - text: All cones Enough yarn for this warp
+    - table:
+      - rowgroup:
+        - row "Yarn Ends Pull (m) Have (m) Left (m)":
+          - columnheader "Yarn"
+          - columnheader "Ends"
+          - columnheader "Pull (m)"
+          - columnheader "Have (m)"
+          - columnheader "Left (m)"
+      - rowgroup:
+        - row "Indigo I09 30 37.50 72.00 34.50":
+          - rowheader "Indigo I09"
+          - cell "30"
+          - cell "37.50"
+          - cell "72.00"
+          - cell "34.50"
+        - row "Saffron S08 18 22.50 34.50 12.00":
+          - rowheader "Saffron S08"
+          - cell "18"
+          - cell "22.50"
+          - cell "34.50"
+          - cell "12.00"
+      - rowgroup:
+        - row "Total 48 60.00":
+          - rowheader "Total"
+          - cell "48"
+          - cell "60.00"
+          - cell
+  - status

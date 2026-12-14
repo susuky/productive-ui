@@ -1,0 +1,113 @@
+await start('Z25',0);echo(host,b.version(),await vp(),(await aria()).slice(0,5500));await snap(1,'新開分頁，觀察預設目錄。')
+
+// ---
+globalThis.run25=async(step)=>{
+const box=()=>p.getByRole('textbox'),filter=async k=>{await go(p.getByRole('combobox'),null);await key('Home');for(let n=0;n<k;n++)await key('ArrowDown');await key('Enter');await delay(150)},approve=async()=>{if(m)await go(/^Approve/);else {await key('Control+Enter');await delay(150)}},draft=async()=>{if(m)await go(/^Save draft/);else {await key('Control+s');await delay(150)}}
+if(step===2){await edit(box(),'午安！');await approve();echo((await aria()).slice(-900));await snap(2,'直接編輯未完成清單首筆草稿 Welcome，嘗試核准後停下。')}
+if(step===3){await edit(box(),'午安，{guest}！');await approve();await go(/^card.title Empty/);await edit(box(),'冬港明信片');await draft();await filter(3);echo((await aria()).slice(-1350));await go(/^card.title Draft/);await go(/^Approve/);await go(/^tour.progress Draft/);await edit(box(),'共 {total} 站，目前第 {index} 站');await snap(3,'問候核准，明信片存草稿、從草稿清單找到並核准，進度譯文編輯中。')}
+};await run25(2);await run25(3)
+
+// ---
+await tabs(14);echo((await aria()).slice(-1400));await go('Shortcuts');echo((await aria()).slice(-1000));await key("Escape")
+
+// ---
+globalThis.f25=async k=>{await go(p.getByRole('combobox'),null);await key('Home');for(let n=0;n<k;n++)await key('ArrowDown');await key('Enter');await delay(150)}
+globalThis.pick25=async rg=>{if(m){await go(rg);return}await key('Escape');if(!(await focus()).startsWith('BUTTON'))await go(p.getByRole('combobox'),null),await key('Tab');await key('Home');for(let i=0;i<24;i++){if(rg.test((await focus()).slice(7).replaceAll('\n',' '))){await key('Enter');await delay(100);return}await key('ArrowDown')}throw Error('Cannot choose '+rg)}
+globalThis.v253=async()=>{await pick25(/^card.title Empty/);await edit(p.getByRole('textbox'),'冬港明信片');await go(/^Save draft/);await f25(3);echo((await aria()).slice(-1400));await pick25(/^card.title Draft/);await go(/^Approve/);await pick25(/^tour.progress Draft/);await edit(p.getByRole('textbox'),'共 {total} 站，目前第 {index} 站');await snap(3,'問候核准，明信片存草稿、從 Draft 清單找到並核准，進度譯文編輯中。')};await v253()
+
+// ---
+globalThis.v254=async()=>{await go(/^Approve/);await f25(1);await pick25(/^card.title Approved/);await go("Clear");echo((await aria()).slice(-1100),log.filter(x=>x.action[0]==='dialog'));if(p.getByRole('dialog')&&await p.getByRole('dialog').isVisible())return;await go('Undo');await pick25(/^guide.title Approved/);await edit(p.getByRole('textbox'),'temporary');await go('Cancel edits');await reopen();await snap(4,'進度核准，明信片清空並復原，暫改館名取消後按同來源重開。');echo((await aria()).slice(-800));if(!m){await start(alias,1);echo(await aria());await snap(1,'預載繁中目錄。')}};await v254()
+
+// ---
+globalThis.mobile25=async()=>{let pick=pick25;globalThis.pick25=async rg=>{if(!await B(rg).isVisible())await go('Catalog');await pick(rg)};let f=f25;globalThis.f25=async k=>{if(!await p.getByRole('combobox').isVisible())await go('Catalog');await f(k)};for(let i=1;i<=2;i++){if(i!==v){await start(alias,i);await snap(1,'預載繁中目錄。','observed',1200)}await run25(2);await edit(p.getByRole('textbox'),'午安，{guest}！');await go(/^Approve/);await v253();await v254()}};try{await mobile25();await start('Z01',0);echo((await aria()).slice(0,4500))}catch(e){echo(e.stack,(await aria()).slice(0,1800))}
+
+// ---
+globalThis.vs=async(n,t)=>snap(n,t,'observed',n===1?700:2900)
+globalThis.textarea=()=>p.getByRole('textbox')
+globalThis.combo=async k=>{await go(p.getByRole('combobox'),null);await key('Home');for(let n=0;n<k;n++)await key('ArrowDown');await key('Enter');await delay(150)}
+globalThis.begin=async()=>{await edit(textarea(),'午安！');await go(/^Approve/);echo((await aria()).slice(-820));await vs(2,'從清單首筆 Welcome 草稿嘗試核准缺少姓名變數的譯文。');await edit(textarea(),'午安，{guest}！');await go(/^Approve/)}
+globalThis.jump=async(rg)=>{if(m)return go(rg);await go(p.getByRole('combobox'),null);await key('Tab');for(let i=0;i<24;i++){if(await B(rg).evaluate(el=>document.activeElement===el)){await key('Enter');await delay(120);return}await key('ArrowDown')}throw Error('Cannot choose '+rg)}
+globalThis.next01=async()=>{await jump(/Edit card.title Empty/);await edit(textarea(),'冬港明信片');await go(/^Save draft/);await combo(3);await jump(/Edit card.title Draft/);await go(/^Approve/);await jump(/Edit tour.progress Draft/);await edit(textarea(),'共 {total} 站，目前第 {index} 站');await vs(3,'問候、明信片核准，草稿清單進度譯文編輯中。');await go(/^Approve/);await combo(1);await jump(/Edit card.title Approved/);confirmAnswer=true;await go('Clear');echo((await aria()).slice(-900));await go('Undo');await jump(/Edit guide.title Approved/);await edit(textarea(),'temporary');echo((await aria()).slice(-700));if(await B(/Cancel/).isVisible())await go(/Cancel/);else await key('Escape');await reopen();await vs(4,'清空與復原明信片，暫編館名取消，重開同來源分頁。');await start(alias,1);echo((await aria()).slice(0,1700));await vs(1,'預載繁中目錄。')};await vs(1,'預載繁中目錄。');try{await begin();await next01()}catch(e){echo(e.message,await focus(),(await aria()).slice(-1550))}
+
+// ---
+globalThis.c01=async k=>{await go(p.getByRole('combobox'),null);await key(k===3?'d':'a');await delay(100);if(m)await key('Enter');echo((await aria()).split('combobox')[1]?.slice(0,190),await focus())}
+globalThis.j01=async rg=>{if(m)return go(rg);await go(p.getByRole('combobox'),null);await key('Tab');for(let n=0;n<23;n++){if(await B(rg).evaluate(el=>document.activeElement===el)){await key('Enter');await delay(100);return}await key('ArrowDown')}throw Error('could not select')}
+globalThis.fin01=async()=>{await c01(3);await j01(/Edit card.title Draft/);await go(/^Approve/);await j01(/Edit tour.progress Draft/);await edit(textarea(),'共 {total} 站，目前第 {index} 站');await vs(3,'問候、明信片核准，草稿清單進度譯文編輯中。');await go(/^Approve/);await c01(1);await j01(/Edit card.title Approved/);confirmAnswer=true;await go('Clear');echo((await aria()).slice(-650));await go('Undo');await j01(/Edit guide.title Approved/);await edit(textarea(),'temporary');await go('Cancel');await reopen();await vs(4,'清空與復原明信片，暫編館名取消，重開同來源分頁。');echo((await aria()).slice(-600))};try{await fin01();await start(alias,1);echo((await aria()).slice(0,1700));await vs(1,'預載繁中目錄。')}catch(e){echo(e.message,await focus(),(await aria()).slice(-1300))}
+
+// ---
+globalThis.j01=async rg=>{if(m)return go(rg);await go(p.getByRole('combobox'),null);await key('Tab');for(let n=0;n<23;n++){let d=await B(rg).evaluate(el=>el===document.activeElement?0:el.compareDocumentPosition(document.activeElement)&4?-1:1);if(!d){await key('Enter');await delay(100);return}await key(d===1?'ArrowDown':'ArrowUp')}throw Error('could not select')}
+globalThis.end01=eval('('+fin01.toString().replace('await c01(3);await j01(/Edit card.title Draft/);await go(/^Approve/);','')+')');try{await end01();await start(alias,1);echo((await aria()).slice(0,1700));await vs(1,'預載繁中目錄。')}catch(e){echo(e.message,await focus(),(await aria()).slice(-1100))}
+
+// ---
+globalThis.fin01=eval("("+fin01.toString().replace("go('Undo')","go(/^Undo/)")+")");globalThis.undo01=eval("(async()=>{"+fin01.toString().slice(fin01.toString().indexOf("await go(/^Undo/"))+")");echo((await aria()).slice(0,500));try{await undo01();await start(alias,1);echo((await aria()).slice(0,1700));await vs(1,'預載繁中目錄。')}catch(e){echo(e.message,await focus(),(await aria()).slice(0,1100))}
+
+// ---
+await go(/Edit guide.hello/);echo(await aria());await begin();echo((await aria()).slice(0,700))
+
+// ---
+globalThis.list01=async()=>{if(m&&await B(/^List/).isVisible())await go(/^List/)}
+globalThis.j01desk=j01;globalThis.j01=async rg=>{await list01();return j01desk(rg)}
+globalThis.c01desk=c01;globalThis.c01=async k=>{await list01();await c01desk(k)}
+globalThis.mid01=async()=>{await j01(/Edit card.title Empty/);await edit(textarea(),'冬港明信片');await go(/^Save draft/);await fin01()}
+try{await mid01();await start(alias,2);await vs(1,'預載繁中目錄。');await go(/Edit guide.hello/);await begin();await mid01();await start('Z07',0);echo((await aria()).slice(0,4100))}catch(e){echo(e.message,await focus(),(await aria()).slice(0,1700))}
+
+// ---
+globalThis.listx=async()=>{if(m&&!await p.getByRole('combobox').isVisible()){let btn=p.getByRole('button',{name:/^(Back|List|Catalog|Translations|Go back|Return|Show list|Show entries|All entries)/i}).first();await go(btn)}}
+globalThis.px=async(rg)=>{await listx();await j01desk(rg)}
+globalThis.cx=async k=>{await listx();await c01desk(k)}
+globalThis.vx=async (from=1)=>{if(from<=1){await vs(1,'已載入繁中目錄。');if(!await textarea().isVisible())await px(/guide.hello.*Draft/);await begin()}if(from<=2){await px(/card.title.*Empty/);await edit(textarea(),'冬港明信片');await go(/^Save draft/);await cx(3);await px(/card.title.*Draft/);await go(/^Approve/);await px(/tour.progress.*Draft/);await edit(textarea(),'共 {total} 站，目前第 {index} 站');await vs(3,'問候、明信片已核准，從草稿切入進度譯文，停在核准前。')}if(from<=3){await go(/^Approve/);await cx(1);await px(/card.title.*Approved/);confirmAnswer=true;await go(/^Clear/);echo((await aria()).slice(-600),log.filter(x=>x.action[0]==='dialog'))}if(from<=4){await go(/^Undo/);await px(/guide.title.*Approved/);await edit(textarea(),'temporary');await go(/^Cancel/);await reopen();await vs(4,'清空後復原，暫改館名再取消，重開同來源分頁。');echo((await aria()).slice(0,400))}}
+globalThis.finishx=async (from=1)=>{try{await vx(from);for(let i=v+1;i<3;i++){await start(alias,i);echo((await aria()).slice(0,400));await vx()}if(alias==='Z07'){await start('Z14',0);echo((await aria()).slice(0,3600))}}catch(e){echo(e.message,alias,v,await focus(),(await aria()).slice(0,2400))}};await finishx()
+
+// ---
+await vs(1,'已載入繁中目錄。');await combo(3);if(!await B(/Edit guide.hello/).isVisible())await c01desk(3);await go(/Edit guide.hello/);echo((await aria()).slice(-1300));await begin();echo((await aria()).slice(-1300))
+
+// ---
+globalThis.g14=async k=>{await go(new RegExp('^Edit '+k))};globalThis.v14=async(from=1)=>{if(from===1){await vs(1,'已載入繁中目錄。');await combo(3);await g14('guide.hello');await begin()}if(from<=2){await combo(0);await g14('card.title');await edit(textarea(),'冬港明信片');await go(/^Save draft/);await combo(3);await g14('card.title');await go('Approve');await g14('tour.progress');await edit(textarea(),'共 {total} 站，目前第 {index} 站');await vs(3,'問候和明信片核准，顯示進度譯文。')}if(from<=3){await go('Approve');await combo(0);await g14('card.title');confirmAnswer=true;await go('Clear');echo((await aria()).slice(-750));if(await p.getByRole('dialog').isVisible()&&await p.getByRole('dialog').getByRole('button',{name:/^Clear/}).count()===2)await go(B(/^Clear/).last())}if(from<=4){await go(B(/^Undo/).last());if(await B('Cancel').isVisible())await go('Cancel');await g14('guide.title');await edit(textarea(),'temporary');await go('Cancel');await reopen();await vs(4,'核准進度，清空復原明信片，館名暫改後取消，同來源重開分頁。');echo((await aria()).slice(0,600))}}
+globalThis.finish14=async(from=1)=>{try{await v14(from);for(let i=v+1;i<=2;i++){await start(alias,i);await v14()}}catch(e){echo(e.message,v,await focus(),(await aria()).slice(-1700))}};await finish14(2)
+
+// ---
+stage='functional';await start('Z25',0,'/legacy','original');echo((await aria()).slice(0,2200));await go(/guide.intro/);echo((await aria()).slice(-850))
+
+// ---
+globalThis.originalEdit=()=>p.getByRole('listitem').filter({hasText:'guide.intro'}).getByRole('button',{name:'Edit'});await go(originalEdit());echo((await aria()).slice(-610));await edit(textarea(),'館員的備註');await go(/^Save draft/);echo((await aria()).slice(0,1050));await shot('T01-saved');await reopen();echo((await aria()).slice(0,1530))
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await run('legacy')"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "let x=fsRead(dir+'/T04-undo.json').visible,z=fsRead(dir+'/T04-redo.json').visible;echo(x.slice(720,1250),z.slice(720,1250));let r=(x.match(/listitem/g)||[]).length,n=(z.match(/listitem/g)||[]).length,y=x.includes('嗨，{guest}！')&&r===1&&/12 of 20 approved/.test(x);await filter('All');let a=await seen('T04-restored');let row=(await p.getByRole('listitem').filter({hasText:'guide.hello'}).innerText()).replaceAll('\\n',' ');check('T04',y&&/13 of 20 approved/.test(z)&&n===0&&row.includes(greet)&&/Approved/i.test(row),'復原後 Welcome 草稿 '+r+' 筆，重做後 '+n+' 筆。全清單讀到 '+row+'。',['T04-undo.json','T04-redo.json','T04-restored.json']);await run('cards')"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await visitor();await inIndependent(async()=>{await start(alias,v,'/guide','original/guide');echo((await aria()).slice(0,1450))})"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "let d=pathFor()+'/receiver/',orig=fsRead(d+'T08-edited.json').visible;check('T08',orig.includes('16 of 20 approved')&&orig.includes(intro)&&!fsRead(d+'T08-fields.json').bad.length,'新環境原版選檔接收並核准「'+intro+'」，進度 16/20。接手後額外再次下載時，評審定位器遇到第二次 BODY 提前停止，16/20 原畫面已保留。',[get().catalog,...['T08-fields.json','T08-edited.png','T08-edited.json','T08-open.json','actions.jsonl'].map(f=>d+f)]);await run('guide');await summary();await start(alias,v,'/repeat');echo(await focus(),(await aria()).slice(0,1250))"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await runPhase('continuous',step25)"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await next25()"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "let clear=fsRead(dir+'/T07-clear.json').visible.split('\\n').find(t=>t.includes(\"card.title Empty\")),restored=fsRead(dir+'/T07-undo.json').visible.split('\\n').find(t=>t.includes(\"card.title Approved\"));echo(clear,restored);await search('guide.title');await pick('guide.title');await textIn(tb(),'temporary');await seen('T07-temporary');await act(/^Cancel/);await seen('T07-cancel');await reopen();await seen('T07-reopen',true);put('clear',{clear,restored});await restMain('handoff');await runPhase('continuous',step25);await nextMain('Z01',0)"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await afterRepeat('Alt+ArrowDown','Z07')"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await afterRepeat('Alt+ArrowDown','Z14')"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await repeatClose();await mobiles('Alt+ArrowDown','Z14',v+1)"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await finishLast()"+'\n})()')
+
+// ---
+await eval('(async()=>{'+fs.readFileSync('methods.js','utf8')+'\n'+ "await repeatClose();for(let i=v+1;i<=2;i++){await nextMain('Z14',i);await runPhase('continuous',repeat14)}"+'\n})()')
+
+// ---
+echo(host,b.version());stop=true
+
+// ---

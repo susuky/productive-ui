@@ -1,0 +1,53 @@
+- banner:
+  - text: Reed
+  - button "Plans · Steps": Steps
+  - status: Saved locally
+  - button "Undo (Ctrl+Z)" [disabled]
+  - button "Redo (Ctrl+Shift+Z)" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - heading "Reed warp planner" [level=1]
+  - region "Warp preview":
+    - text: 9 cm wide 36 ends 125 cm / end 4 ends / cm
+    - group "Preview width":
+      - button "Full warp" [pressed]
+      - button "1 repeat"
+    - button "Plan settings"
+    - img "Full warp from left to right, 3 × 12 C01"
+  - region "Stripe order":
+    - heading "Stripe order" [level=2]
+    - text: Repeat
+    - button "Decrease repeat count"
+    - textbox "Repeat count": "3"
+    - button "Increase repeat count"
+    - button "Add stripe"
+    - text: No. Yarn Ends Order 1
+    - button "Change yarn for stripe 1, Chalk C01"
+    - button "Decrease ends for stripe 1"
+    - textbox "Ends for stripe 1": "12"
+    - button "Increase ends for stripe 1"
+    - button "Move stripe 1 earlier" [disabled]
+    - button "Move stripe 1 later" [disabled]
+    - button "More actions for stripe 1"
+    - text: 12 ends × 3 repeats 36 ends
+  - region "Yarn stock":
+    - heading "Yarn stock" [level=2]
+    - text: In stock
+    - table:
+      - rowgroup:
+        - row "Yarn Ends Pull (m) Stock (m) Balance":
+          - columnheader "Yarn"
+          - columnheader "Ends"
+          - columnheader "Pull (m)"
+          - columnheader "Stock (m)"
+          - columnheader "Balance"
+      - rowgroup:
+        - row "Chalk C01 36 45.00 300.00 255.00 m left":
+          - rowheader "Chalk C01"
+          - cell "36"
+          - cell "45.00"
+          - cell "300.00"
+          - cell "255.00 m left"
+    - text: Total yarn 45.00 m
+- status

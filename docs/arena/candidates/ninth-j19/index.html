@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed room · Warp planner</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div id="desk">
+  <header class="mast">
+    <nav class="wrap" aria-label="Plan tools">
+      <div class="brand"><img src="mark.svg" width="33" height="33" alt=""><span>Reed room</span></div>
+      <button data-do="plans" id="plans" class="plain"><i data-icon="folder"></i> Plans <i data-icon="chevron"></i></button>
+      <div class="history">
+        <button data-do="undo" id="undo" class="plain square" aria-label="Undo" disabled><i data-icon="undo"></i></button>
+        <button data-do="redo" id="redo" class="plain square" aria-label="Redo" disabled><i data-icon="redo"></i></button>
+      </div>
+      <span id="saveState"><i data-icon="check"></i>Saved locally</span>
+      <div class="exports">
+        <button data-do="import" class="plain"><i data-icon="in"></i>Import JSON</button>
+        <button data-do="export" class="outline"><i data-icon="out"></i>Export JSON</button>
+        <button data-do="sheet" class="primary"><i data-icon="print"></i>Winding sheet</button>
+      </div>
+      <button class="primary" data-do="share" id="share"><i data-icon="share"></i> Share</button>
+    </nav>
+  </header>
+  <div id="saveError" class="error" role="alert" hidden>Local save failed. <button data-do="save">Retry</button> <button data-do="export">Export JSON</button></div>
+  <main class="wrap">
+    <section class="headline" aria-label="Plan">
+      <h1><button class="plain" id="name" data-do="rename" title="Rename plan"><span id="planName">Warp planner</span><i data-icon="pencil"></i></button></h1>
+      <div id="metrics"></div>
+      <button class="outline" data-do="setup" id="setup"><i data-icon="sliders"></i><span class="desktop">Warp </span>Setup</button>
+    </section>
+    <div class="workspace">
+      <section class="preview" aria-label="Warp preview">
+        <div class="previewBar">
+          <h2>Warp preview</h2>
+          <span id="readout"></span>
+          <div class="switch" role="group" aria-label="Preview scale">
+            <button data-do="wide" aria-pressed="true">Full width</button>
+            <button data-do="unit" aria-pressed="false">1 repeat</button>
+          </div>
+        </div>
+        <div id="fabric">
+          <canvas role="img" id="warp" aria-label="Warp preview"></canvas>
+          <div id="markers" aria-hidden="true"></div>
+        </div>
+        <div id="ruler" aria-hidden="true"></div>
+      </section>
+      <nav class="tabs" aria-label="Workspace">
+        <button data-do="stripes" aria-pressed="true">Stripes</button>
+        <button data-do="stock" aria-pressed="false"><span class="tabLabel">Yarn stock</span> <span id="stockBadge"></span></button>
+      </nav>
+      <section class="panel editor" aria-label="Stripe editor">
+        <div class="panelTop">
+          <h2>Stripes</h2>
+          <button data-do="add" class="primary" id="add"><i data-icon="plus"></i>Add stripe</button>
+        </div>
+        <div id="repeats"></div>
+        <div class="stripeHead"><span>#</span><span>Yarn &amp; lot</span><span>Ends</span></div>
+        <ol id="stripes"></ol>
+      </section>
+      <section class="panel inventory" aria-label="Yarn stock">
+        <div class="panelTop">
+          <h2>Yarn stock</h2>
+          <span id="stockState"></span>
+          <label class="tick"><input type="checkbox" id="allLots">All cones</label>
+        </div>
+        <div id="stockRows"></div>
+      </section>
+    </div>
+  </main>
+  <div role="status" id="notice"></div>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<section id="paper" aria-label="Winding sheet"></section>
+</body>
+</html>

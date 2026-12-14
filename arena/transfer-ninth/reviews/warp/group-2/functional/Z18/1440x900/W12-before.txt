@@ -1,0 +1,81 @@
+- banner:
+  - text: Reed room
+  - button "Plans"
+  - button "Undo"
+  - button "Redo" [disabled]
+  - button "Export JSON"
+  - button "Winding sheet"
+- main:
+  - region "Warp preview":
+    - heading "Rename plan, Steps" [level=1]:
+      - button "Rename plan, Steps": Steps
+    - status: Saved locally
+    - text: 12 cm wide 48 ends 1.25 m / end 60.00 m total
+    - img "Full warp, 48 ends from left to right. I09 × 10, S08 × 6"
+    - text: 02 · S08 · 6 ends
+    - button "Full warp" [pressed]
+    - button "1 repeat"
+  - heading "Stripes" [level=2]
+  - text: Repeat
+  - button "Decrease Repeat"
+  - textbox "Repeat": "3"
+  - button "Increase Repeat"
+  - button "Add stripe"
+  - text: "# Yarn Ends Order"
+  - list:
+    - listitem:
+      - text: "01"
+      - button "Stripe 1 yarn, Indigo I09": Indigo I09
+      - button "Decrease Stripe 1 ends"
+      - textbox "Stripe 1 ends": "10"
+      - button "Increase Stripe 1 ends"
+      - button "Move up stripe 1" [disabled]
+      - button "Move down stripe 1"
+      - button "Actions for stripe 1"
+    - listitem:
+      - text: "02"
+      - button "Stripe 2 yarn, Saffron S08": Saffron S08
+      - button "Decrease Stripe 2 ends"
+      - textbox "Stripe 2 ends": "6"
+      - button "Increase Stripe 2 ends"
+      - button "Move up stripe 2"
+      - button "Move down stripe 2" [disabled]
+      - button "Actions for stripe 2"
+  - text: 16 ends × 3 repeats = 48 ends
+  - heading "Warp setup" [level=2]
+  - text: Sett
+  - textbox "Sett": "4"
+  - text: ends/cm Cloth per piece
+  - textbox "Cloth per piece": "40"
+  - text: cm Pieces
+  - textbox "Pieces": "2"
+  - text: Gap between pieces
+  - textbox "Gap between pieces": "6"
+  - text: cm Loom waste
+  - textbox "Loom waste": "35"
+  - text: cm Take-up
+  - textbox "Take-up": "5"
+  - text: "%"
+  - group: Length calculation
+  - heading "Yarn stock" [level=2]
+  - checkbox "All cones"
+  - text: All cones
+  - table:
+    - rowgroup:
+      - row "Yarn Pull (m) Stock (m) Left (m)":
+        - columnheader "Yarn"
+        - columnheader "Pull (m)"
+        - columnheader "Stock (m)"
+        - columnheader "Left (m)"
+    - rowgroup:
+      - row "Indigo I09 37.50 72.00 34.50":
+        - cell "Indigo I09"
+        - cell "37.50"
+        - cell "72.00"
+        - cell "34.50"
+      - row "Saffron S08 22.50 34.50 12.00":
+        - cell "Saffron S08"
+        - cell "22.50"
+        - cell "34.50"
+        - cell "12.00"
+  - status: All yarns in stock

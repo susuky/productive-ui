@@ -1,0 +1,576 @@
+{
+  "frozen_site_utc": "2026-12-14T21:16:56Z",
+  "independent_verdict_utc": "2026-12-14T21:33:54.012072+00:00",
+  "specimen": "B",
+  "site": "../working-touch/site/",
+  "procedure": "../final-neutral/PROCEDURE.md",
+  "verdict": "PASS",
+  "decision": "通過",
+  "reason": "原生流程與 SVG 交付均通過。選區按方向鍵移框在原站和試件均為 0/3，另計原生文字游標操作。",
+  "source_scope": "原始需求、驗收程序、凍結站點與原版站點。此判決封存時未讀作者或其他審查結論。",
+  "environment": {
+    "engine": "Playwright Chromium 159.0.8154.6",
+    "DPR": 1,
+    "desktop": "1440×900",
+    "touch": [
+      "390×640",
+      "320×480"
+    ],
+    "input": "鍵盤、滑鼠、瀏覽器觸控模式，畫布以 Chromium 觸控事件拖曳。所有輸入經可見介面。",
+    "export": "實際下載，另一個 Chromium 程序的全新離線情境逐檔開啟。"
+  },
+  "primary_controls": "text／SVG、[preview]、[copy text]、[download SVG]",
+  "sections": [
+    {
+      "number": 1,
+      "title": "收合與快捷鍵",
+      "status": "通過",
+      "result": "6/6 次以 export 或 Escape 收合，自然焦點留在 export。Ctrl 和 Meta 撤銷、Shift 重做、Ctrl+Y 均只改變箭頭，Alt+6 後在 (80,256) 鍵入 X7。原字串在第 3 行，X7 在第 5 行。桌機與 390 寬均從第 3 欄起，320 寬從第 4 欄起。",
+      "evidence": "natural-{button,Escape}-*"
+    },
+    {
+      "number": 2,
+      "title": "選區與方向鍵",
+      "status": "通過",
+      "result": "3/3 原生 Delete 與開關 export 後 Delete 留下完全一致的下框，Undo 還原。原站和本件圈選後單按 → 均有 0/3 移框，接著 Undo 撤回前一筆畫框，屬原站行為。拖曳一格再 Undo 3/3。原站支援的文字游標左右鍵 3/3，AXC 左移兩格鍵入 B、右移一格鍵入 D 得 ABCD，開關 export 後切回文字得到 X678，Undo 保留首行。",
+      "evidence": "selection-fix-*、move-B-*、caret-B-*"
+    },
+    {
+      "number": 3,
+      "title": "未按 Enter 即匯出",
+      "status": "通過",
+      "result": "直接開 export 3/3、先切 select 3/3。每種路徑各下載兩種格式，共 12/12 份保留 X7、特殊字元、框與箭頭。含按 Enter 的對照組共 9/9 組，撤銷、重做、重載和新接收者讀回均與原生文字一致。",
+      "evidence": "format-{direct,select,normal}-*、receipt-{direct,select,normal}-*"
+    },
+    {
+      "number": 4,
+      "title": "重載與歷史",
+      "status": "通過",
+      "result": "三種文字結束方式 × 三尺寸。重載後無面板、焦點 BODY，Ctrl+Z 接 Ctrl+Y 9/9，Meta+Z 接 Meta+Shift+Z 9/9。Tab 到 [undo] 按 Enter 再到 [redo] 按 Space 9/9。手機重載後單點 select 再撤銷重做 6/6。共 33/33 對連續按鍵，中途未開面板。另以原生文字回讀每一步，9/9 組可連續撤銷 X7 和箭頭再重做，換回另一張圖仍為 KEEP。",
+      "evidence": "pair-* 的三階段畫面與 events.jsonl、body-* 的 steps.jsonl"
+    },
+    {
+      "number": 5,
+      "title": "手機單次觸控",
+      "status": "通過",
+      "result": "兩個尺寸 × 兩種設定等待 × 三個控制項。首輪事件 12/12，等啟動畫面退出後獨立重測 12/12。每次均有一組可信 touchstart、touchend 和一次由頁面產生的 click。text 首次輸入 A&B <C>，export 焦點落在 character set，Undo 使畫布回到空白，Ctrl+Y 恢復原框。",
+      "evidence": "fast-*、visible-*、observations.json 的 timings"
+    },
+    {
+      "number": 6,
+      "title": "離線 SVG",
+      "status": "通過",
+      "result": "18/18 份由實際下載取得。每份在獨立離線情境以 file URL 開啟，只請求該檔。兩種格式各 9 份，198/198 行符合原生文字和預覽，逐字起訖位置按格對齊，行界均在 viewBox 內。字型載入完成，渲染器回報 Source Code Pro 自訂字型。滑鼠實拖後 Ctrl+C 並讀回剪貼簿，A&B <C> 18/18、X7 12/12。",
+      "evidence": "format-* 的 *.svg、*.svg.json、*.svg.offline.json、*-offline.png、*-label.png、*-X7.png"
+    },
+    {
+      "number": 7,
+      "title": "原生分享與續作",
+      "status": "通過",
+      "result": "3/3 組從 files 取分享連結，新情境以唯讀開啟並按 fork & edit 和 fork。副本加 X7、Undo、Redo、重載均一致。另開新情境重讀原分享與重載傳送端，兩處原稿未改，原生文字匯出可用。",
+      "evidence": "sender-*、handoff-*、source-after-*"
+    },
+    {
+      "number": 8,
+      "title": "選單與文字欄",
+      "status": "通過",
+      "result": "格式設定切換 40/40 次，含桌機方向鍵、Enter、Space、滑鼠及手機觸控。選項中按 Escape 3/3 次保留原設定，焦點回到 character set，再收合 export 後能接續操作畫布。3/3 次在副本名稱欄以向左方向鍵、Delete 與輸入把 Copy1 改為 CopyX，畫布原文未變。",
+      "evidence": "format-*/steps.jsonl 的 arrow-select、pointer-select、menu-Escape，以及 handoff-*/steps.jsonl 的 input"
+    }
+  ],
+  "scores": {
+    "原站與試件文字": {
+      "pass": 3,
+      "observed": 3
+    },
+    "原焦點快捷鍵": {
+      "pass": 6,
+      "observed": 6
+    },
+    "選框刪除及復原": {
+      "pass": 3,
+      "observed": 3
+    },
+    "選框方向鍵與原站一致": {
+      "pass": 3,
+      "observed": 3
+    },
+    "拖動及復原": {
+      "pass": 3,
+      "observed": 3
+    },
+    "文字左右鍵及復原": {
+      "pass": 3,
+      "observed": 3
+    },
+    "文字及 SVG 預覽": {
+      "pass": 18,
+      "observed": 18
+    },
+    "離線下載檔": {
+      "pass": 18,
+      "observed": 18
+    },
+    "逐行": {
+      "pass": 198,
+      "observed": 198
+    },
+    "拖選複製": {
+      "pass": 30,
+      "observed": 30
+    },
+    "匯出後歷史與接收": {
+      "pass": 9,
+      "observed": 9
+    },
+    "選單 Escape": {
+      "pass": 3,
+      "observed": 3
+    },
+    "格式設定": {
+      "pass": 40,
+      "observed": 40
+    },
+    "逐步歷史與其他圖稿": {
+      "pass": 9,
+      "observed": 9
+    },
+    "重載後連續復原重做 Control": {
+      "pass": 9,
+      "observed": 9
+    },
+    "重載後連續復原重做 Meta": {
+      "pass": 9,
+      "observed": 9
+    },
+    "重載後連續復原重做 Tab": {
+      "pass": 9,
+      "observed": 9
+    },
+    "分享與副本": {
+      "pass": 3,
+      "observed": 3
+    },
+    "輸入欄": {
+      "pass": 3,
+      "observed": 3
+    },
+    "重載後連續復原重做 tap": {
+      "pass": 6,
+      "observed": 6
+    },
+    "快速觸控 fast": {
+      "pass": 12,
+      "observed": 12
+    },
+    "快速觸控 visible": {
+      "pass": 12,
+      "observed": 12
+    }
+  },
+  "observed_baseline_limits": [
+    {
+      "action": "圈選後按方向鍵移框",
+      "original_moved": 0,
+      "candidate_moved": 0,
+      "observed_each": 3,
+      "regression": false
+    }
+  ],
+  "product_failures": [],
+  "unobserved": [],
+  "initial_observations_and_recoveries": [
+    "首輪快速操作有啟動畫面遮住截圖。保留 fast-* 事件與剪貼簿，再以全新工作階段等啟動畫面消失才畫框，visible-* 留有第一下的畫面。原站手機 text 首觸收到 touchend 卻少了 click，原站補點一次才取得完整對照。兩件試件各自依第一下結果判定。",
+    "首次圈選復原後，藍色選區仍留在上框。再從選區內起拖會移動原框。保留 selection-*，在 selection-fix-* 點空白處取消選區，再圈選同一框。",
+    "分享副本的名稱欄按 Enter 後對話框仍開著。receipt-normal-* 保留第一次逾時。handoff-* 按可見的 fork，完成續改與重載。",
+    "390 寬的箭頭連著第 8 行框底。body-* 的初次比對假設 7 行，walk-undo2 在該尺寸出現 3 筆假失敗。以各尺寸原稿還原框底，並交叉核對 format-normal-* 自己撤銷箭頭的匯出，3 筆都相符。",
+    "原站 export 無試件的 aria-expanded。arrow-O-native-* 留有初次誤判。改讀可見的原生複製鈕，原站手機的首次開關事件另存於 move-O-*，穩定重試存於 origin-ready-*。",
+    "首次彙整把 click.isTrusted 當作觸控來源，誤判了 24 筆。原始事件顯示兩次觸碰各有可信起訖，工具啟動時另產生一次 isTrusted=false 的 click。改以觸控來源、啟動次數和可見結果判定。observations-first.json 留存原誤判，當中的 trustedClicks 是 click 總數，正確欄位見 observations.json。"
+  ],
+  "touch": [
+    {
+      "case": "fast-20-text-390",
+      "viewport": 390,
+      "stage": "fast",
+      "settingMs": 20,
+      "control": "text",
+      "actualMs": 36.5,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "visible-20-text-390",
+      "viewport": 390,
+      "stage": "visible",
+      "settingMs": 20,
+      "control": "text",
+      "actualMs": 38.6,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "fast-20-export-390",
+      "viewport": 390,
+      "stage": "fast",
+      "settingMs": 20,
+      "control": "export",
+      "actualMs": 32.4,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "visible-20-export-390",
+      "viewport": 390,
+      "stage": "visible",
+      "settingMs": 20,
+      "control": "export",
+      "actualMs": 35.7,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "fast-20-undo-390",
+      "viewport": 390,
+      "stage": "fast",
+      "settingMs": 20,
+      "control": "undo",
+      "actualMs": 40.7,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    },
+    {
+      "case": "visible-20-undo-390",
+      "viewport": 390,
+      "stage": "visible",
+      "settingMs": 20,
+      "control": "undo",
+      "actualMs": 34.9,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    },
+    {
+      "case": "fast-80-text-390",
+      "viewport": 390,
+      "stage": "fast",
+      "settingMs": 80,
+      "control": "text",
+      "actualMs": 99.9,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "visible-80-text-390",
+      "viewport": 390,
+      "stage": "visible",
+      "settingMs": 80,
+      "control": "text",
+      "actualMs": 96.8,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "fast-80-export-390",
+      "viewport": 390,
+      "stage": "fast",
+      "settingMs": 80,
+      "control": "export",
+      "actualMs": 93.3,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "visible-80-export-390",
+      "viewport": 390,
+      "stage": "visible",
+      "settingMs": 80,
+      "control": "export",
+      "actualMs": 100.3,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "fast-80-undo-390",
+      "viewport": 390,
+      "stage": "fast",
+      "settingMs": 80,
+      "control": "undo",
+      "actualMs": 103.2,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    },
+    {
+      "case": "visible-80-undo-390",
+      "viewport": 390,
+      "stage": "visible",
+      "settingMs": 80,
+      "control": "undo",
+      "actualMs": 101.8,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    },
+    {
+      "case": "fast-20-text-320",
+      "viewport": 320,
+      "stage": "fast",
+      "settingMs": 20,
+      "control": "text",
+      "actualMs": 41.7,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "visible-20-text-320",
+      "viewport": 320,
+      "stage": "visible",
+      "settingMs": 20,
+      "control": "text",
+      "actualMs": 37.1,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "fast-20-export-320",
+      "viewport": 320,
+      "stage": "fast",
+      "settingMs": 20,
+      "control": "export",
+      "actualMs": 36.1,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "visible-20-export-320",
+      "viewport": 320,
+      "stage": "visible",
+      "settingMs": 20,
+      "control": "export",
+      "actualMs": 39.8,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "fast-20-undo-320",
+      "viewport": 320,
+      "stage": "fast",
+      "settingMs": 20,
+      "control": "undo",
+      "actualMs": 43.8,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    },
+    {
+      "case": "visible-20-undo-320",
+      "viewport": 320,
+      "stage": "visible",
+      "settingMs": 20,
+      "control": "undo",
+      "actualMs": 39.5,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    },
+    {
+      "case": "fast-80-text-320",
+      "viewport": 320,
+      "stage": "fast",
+      "settingMs": 80,
+      "control": "text",
+      "actualMs": 103,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "visible-80-text-320",
+      "viewport": 320,
+      "stage": "visible",
+      "settingMs": 80,
+      "control": "text",
+      "actualMs": 96.4,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:text",
+      "ok": true
+    },
+    {
+      "case": "fast-80-export-320",
+      "viewport": 320,
+      "stage": "fast",
+      "settingMs": 80,
+      "control": "export",
+      "actualMs": 95.8,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "visible-80-export-320",
+      "viewport": 320,
+      "stage": "visible",
+      "settingMs": 80,
+      "control": "export",
+      "actualMs": 97.7,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:character set: extended",
+      "ok": true
+    },
+    {
+      "case": "fast-80-undo-320",
+      "viewport": 320,
+      "stage": "fast",
+      "settingMs": 80,
+      "control": "undo",
+      "actualMs": 94.2,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    },
+    {
+      "case": "visible-80-undo-320",
+      "viewport": 320,
+      "stage": "visible",
+      "settingMs": 80,
+      "control": "undo",
+      "actualMs": 99.3,
+      "trustedTouch": true,
+      "clicks": 1,
+      "clickTrusted": [
+        false
+      ],
+      "focus": "BUTTON:[undo]",
+      "ok": true
+    }
+  ],
+  "raw": "raw/observations.json",
+  "cleanup": "所有本輪瀏覽器、暫時回環 HTTP 伺服器均已結束。",
+  "specimen_after_independent_review": "Z02",
+  "exact_frozen_site_utc": "2026-12-14T21:16:56.522478+00:00",
+  "author_comparison_utc": "2026-12-14T21:35:48.185044+00:00",
+  "author_comparison": {
+    "outcome": "一致",
+    "sources": [
+      "../README.md",
+      "../final-freeze.json",
+      "../native-history-after-touch/results.json",
+      "../quick-touch-after/checks.jsonl",
+      "../../delete-after-scope/Z02/observed.json",
+      "../native-arrow/results.json"
+    ],
+    "detail": "作者記錄的三尺寸重載歷史、復原重做按鈕、桌機 Delete 與 Undo、兩款手機設定等待 80 ms 後點 text 均重現。原站及修正版選區按方向鍵皆未移動。作者 README 也記錄早期版的結果，本次結論依 21:16:56 UTC 的 working-touch/site 實測。"
+  },
+  "review_summary": {
+    "passed": 8,
+    "failed": 0,
+    "unobserved": 0,
+    "unit": "驗收程序段落，以原站實際支援操作為準"
+  },
+  "common_scripts": "../../svg-keyboard/final-independent/"
+}
