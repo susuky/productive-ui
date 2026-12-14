@@ -1,0 +1,110 @@
+2026-12-14T19:54:11.264Z v24.15.0 1.65.2 159.0.8154.6
+1440 initial viewport [ 1440, 900, 1440, 900 ] cells { w: 10, h: 21 }
+320 initial viewport [ 320, 480, 320, 480 ] cells { w: 10, h: 21 }
+390 initial viewport [ 390, 640, 390, 640 ] cells { w: 10, h: 21 }
+320 native draw ┌───────────────┐
+│               │
+│               │
+│               │
+│               │
+└───────────────┘
+390 native draw ┌──────────────────┐
+│                  │
+│                  │
+│                  │
+│                  │
+│                  │
+│                  │
+└──────────────────┘
+1440 native draw ┌───────────────────────────────────────────────────────────────────────┐
+│                                                                       │
+│                                                                       │
+│                                                                       │
+│                                                                       │
+│                                                                       │
+│                                                                       │
+│                                                                       │
+│                                                                       │
+│                                                                       │
+└───────────────────────────────────────────────────────────────────────┘
+320 FAIL AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '┌───────────────┐\n' +
++   '│               │\n' +
++   '│               │\n' +
++   '│               │\n' +
++   '│               │\n' +
++   '└───────────────┘'
+- ''
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j30/output/baseline.cjs:4:33
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j30/output/browser.cjs:52:9
+    at async Promise.all (index 2)
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j30/output/browser.cjs:17:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '┌───────────────┐\n' +
+    '│               │\n' +
+    '│               │\n' +
+    '│               │\n' +
+    '│               │\n' +
+    '└───────────────┘',
+  expected: '',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+390 FAIL AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '┌──────────────────┐\n' +
++   '│                  │\n' +
++   '│                  │\n' +
++   '│                  │\n' +
++   '│                  │\n' +
++   '│                  │\n' +
++   '│                  │\n' +
++   '└──────────────────┘'
+- ''
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j30/output/baseline.cjs:4:33
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j30/output/browser.cjs:52:9
+    at async Promise.all (index 1)
+    at async run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j30/output/browser.cjs:17:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '┌──────────────────┐\n' +
+    '│                  │\n' +
+    '│                  │\n' +
+    '│                  │\n' +
+    '│                  │\n' +
+    '│                  │\n' +
+    '│                  │\n' +
+    '└──────────────────┘',
+  expected: '',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+1440 export [ 1440, 900, 1440, 900 ] ┌──────────────────┐
+│                  │
+│ API              │
+│                  │
+│                  │
+│                  │
+│                  │
+└───┬──────────────┘
+    │               
+    │               
+    └───────────►   
+1440 configured [ 1440, 900, 1440, 900 ] # +------------------+
+# |                  |
+# | API              |
+# |                  |
+# |                  |
+# |                  |
+# |                  |
+# +---+--------------+
+#     |               
+#     |               
+#     +----------->   
+1440 PASS native
