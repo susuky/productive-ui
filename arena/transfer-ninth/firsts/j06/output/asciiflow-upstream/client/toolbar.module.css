@@ -1,0 +1,671 @@
+/* ==========================================================================
+   Top bar — floating, content-fit, terminal aesthetic with box-drawing
+   ========================================================================== */
+
+.topBarWrapper {
+  position: fixed;
+  top: var(--space-xl);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding: 0 var(--space-xl);
+  box-sizing: border-box;
+}
+
+.topBar {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg);
+  border: var(--border);
+  user-select: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+/* --- Primary row --- */
+
+.topRow {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-md);
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+/* --- Secondary row (contextual: file list, help, export, freeform chars) --- */
+
+.secondRow {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg);
+  border: var(--border);
+  border-top: none;
+  margin-top: -1px;
+  padding: var(--space-md);
+  white-space: normal;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+/* --- Branding --- */
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.brand:hover {
+  opacity: 0.7;
+}
+
+/* --- Plain text menu triggers --- */
+
+.menuBarBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-md);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1;
+  outline: none;
+}
+
+.menuBarBtn:hover {
+  color: var(--color-text);
+}
+
+.menuBarBtnActive {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+/* --- Separator: box-drawing vertical │ --- */
+
+.sep {
+  color: var(--color-border);
+  padding: 0 var(--space-sm);
+  line-height: 1;
+  font-size: var(--font-size);
+}
+
+/* --- Tool tabs --- */
+
+.toolTab {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: var(--space-sm) var(--space-sm);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  line-height: 1;
+  outline: none;
+}
+
+.toolTab:hover {
+  color: var(--color-text);
+}
+
+.toolTabActive {
+  font-weight: bold;
+}
+
+/* --- Bracket-wrapped action buttons --- */
+
+.actionBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  padding: 0 var(--space-xs);
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  outline: none;
+}
+
+.actionBtn:hover {
+  opacity: 0.7;
+}
+
+/* --- Shared drawing banner --- */
+
+.sharedBanner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-text-muted);
+}
+
+/* --- File list (in second row) --- */
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.fileRowActive {
+  font-weight: bold;
+}
+
+.fileRowName {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  outline: none;
+  white-space: pre;
+}
+
+.fileRowName:hover {
+  color: var(--color-accent);
+}
+
+.fileRowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+}
+
+.fileRowAction {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 0 var(--space-xs);
+  outline: none;
+}
+
+.fileRowAction:hover {
+  color: var(--color-text);
+}
+
+/* --- Inline rename input --- */
+
+.fileRowRenameInput {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+  border: none;
+  padding: 0;
+  outline: none;
+}
+
+.fileRowRenameInput::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* --- Inline confirm (delete confirmation) --- */
+
+.fileRowConfirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
+  color: var(--color-danger);
+  font-size: var(--font-size);
+}
+
+/* --- Draw panel (in second row) --- */
+
+.drawPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.drawHint {
+  color: var(--color-text-muted);
+}
+
+.drawExpandBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  outline: none;
+}
+
+.drawExpandBtn:hover {
+  color: var(--color-text);
+}
+
+/* --- Character picker (in second row) --- */
+
+.charPicker {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.charBtn {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  outline: none;
+}
+
+.charBtn:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-light);
+}
+
+.charBtnActive {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+/* --- Help content (inline in second row, table layout) --- */
+
+.helpContent {
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.helpGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--space-md);
+}
+
+.helpGrid > span {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.helpGrid > span:nth-child(odd) {
+  white-space: nowrap;
+}
+
+.helpSection {
+  color: var(--color-text-muted);
+  font-weight: bold;
+}
+
+.helpDivider {
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-xs) 0;
+}
+
+.helpExplainer {
+  color: var(--color-text-muted);
+}
+
+.helpLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.helpLink:hover {
+  opacity: 0.7;
+}
+
+/* --- Export panel --- */
+
+.topBarWrapper :is(button, a, select, [tabindex]):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-text), var(--color-accent));
+  outline-offset: -2px;
+}
+
+.exportActive {
+  max-height: calc(100dvh - 2 * var(--space-xl));
+}
+
+.exportActive .topBar {
+  flex: none;
+}
+
+.exportActive .secondRow {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  max-width: 100%;
+}
+
+.exportPanel {
+  --blue: color-mix(in srgb, var(--color-accent) 55%, var(--color-text));
+  --muted: color-mix(in srgb, var(--color-text-muted) 38%, var(--color-text));
+  --green: color-mix(in srgb, var(--color-success) 56%, var(--color-text));
+  --teal: color-mix(in srgb, var(--color-cyan) 60%, var(--color-text));
+  --violet: color-mix(in srgb, var(--color-purple) 65%, var(--color-text));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  color: var(--color-text);
+  min-width: 0;
+}
+
+.exportRow, .exportActions, .exportOptions, .format {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.exportRow {
+  gap: 4px 12px;
+}
+
+.exportActions {
+  gap: var(--space-sm);
+  margin-left: auto;
+}
+
+.exportPanel button {
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.3;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  min-height: 34px;
+  padding: 4px;
+}
+
+.exportPanel button:hover, .exportOptions select:hover {
+  background: var(--color-bg-hover);
+}
+
+.format {
+  background: var(--color-bg-raised);
+}
+
+.format button {
+  min-width: 44px;
+  padding: 4px 8px;
+  color: var(--muted);
+  box-shadow: inset 0 -1px var(--color-border);
+}
+
+.format button[aria-pressed=true] {
+  color: var(--blue);
+  background: var(--color-bg-hover);
+  box-shadow: inset 0 -2px currentColor;
+  font-weight: bold;
+}
+
+.exportOptions {
+  gap: 4px 12px;
+}
+
+.exportOptions label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  max-width: 100%;
+}
+
+.exportOptions label > span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.exportOptions select {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--teal);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  width: auto;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 2px 3px;
+}
+
+.exportOptions label:last-child select {
+  color: var(--violet);
+}
+
+.exportOptions label > span::after {
+  content: ":";
+}
+
+.exportActions button {
+  font-size: 14px;
+}
+
+.exportActions .copyText {
+  color: var(--green);
+}
+
+.exportActions .download {
+  background: #37658d;
+  color: white;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.exportActions .download:hover {
+  background: #254e75;
+}
+
+.exportActions .download:focus-visible {
+  outline-color: white;
+  outline-offset: -4px;
+}
+
+.exportActions .download:disabled {
+  background: var(--color-bg-hover);
+  color: var(--muted);
+  cursor: default;
+}
+
+.svgFigure {
+  margin: 0;
+  min-width: 0;
+}
+
+.svgStage {
+  --art-height: clamp(112px, min(56dvh, 100dvh - 272px), 530px);
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 112px;
+  max-height: var(--art-height);
+  padding: 10px;
+  background: radial-gradient(var(--color-border) 0.75px, transparent 1px) center / 10px 10px var(--color-bg-raised);
+  border: 1px solid var(--color-border-light);
+}
+
+.svgStage svg {
+  flex: none;
+  margin: auto;
+  display: block;
+  user-select: text;
+  cursor: text;
+  height: auto;
+  width: min(100%, calc(var(--art-height) * var(--ratio)), calc(1.25 * var(--width)));
+  box-shadow: 0 0 0 1px var(--color-border), 0 2px 4px rgb(46 52 64 / 12%);
+}
+
+.svgStage.actual svg {
+  width: var(--width);
+}
+
+.svgCaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-md);
+  color: var(--muted);
+  font-size: 14px;
+  padding-top: var(--space-sm);
+}
+
+.svgCaption span:first-child {
+  flex: 1;
+  color: var(--color-text);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.svgCaption button {
+  min-height: 30px;
+  padding-right: 0;
+}
+
+.empty {
+  border-top: var(--border);
+  color: var(--muted);
+  padding: var(--space-md) 0;
+}
+
+.exportPreview {
+  border-top: var(--border);
+  padding: var(--space-md) 0;
+  overflow: auto;
+  max-height: 40dvh;
+  max-width: 100%;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  user-select: text;
+}
+
+.exportPreviewText {
+  font-family: var(--font-mono);
+  font-size: var(--font-size);
+  color: var(--color-text);
+  white-space: pre;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 838px) {
+  .exportOptions {
+    order: 1;
+    flex: 0 0 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .exportActive {
+    max-height: calc(100dvh - 2 * var(--space-sm));
+  }
+
+  .topRow button {
+    min-height: 29px;
+  }
+
+  .exportRow {
+    gap: 5px;
+  }
+
+  .exportOptions {
+    gap: 4px 8px;
+  }
+
+  .exportOptions label {
+    flex: 1 1 135px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+
+  .exportOptions label > span::after {
+    content: none;
+  }
+
+  .exportOptions select, .exportActions button, .format button {
+    min-height: 36px;
+  }
+
+  .exportOptions select {
+    font-size: 15px;
+  }
+
+  .exportActions .copyText span {
+    display: none;
+  }
+
+  .svgStage {
+    padding: 8px;
+  }
+}
+
+/* --- View panel (in second row) --- */
+
+.viewPanel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  color: var(--color-text-muted);
+  flex-wrap: wrap;
+}
+
+.viewLabel {
+  color: var(--color-text-muted);
+}
+
+.viewValue {
+  color: var(--color-text);
+  font-weight: bold;
+}
+
+/* --- Mobile: responsive top bar --- */
+
+@media (max-width: 768px) {
+  .topBarWrapper {
+    top: var(--space-sm);
+    padding: 0 var(--space-sm);
+  }
+
+}

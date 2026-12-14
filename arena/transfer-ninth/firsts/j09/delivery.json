@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-14T16:20:05.674Z",
+  "endedAt": "2026-12-14T16:34:36.048Z",
+  "observedWorkingSeconds": 870.374,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, ran output/native.cjs against the original build. The API sample pasted, previewed and copied as extended and basic with # wrapping at 1440x900, 390x640 and 320x480. Also drew a box, undid and redid on desktop.",
+    "Built from output/asciiflow-upstream with node output/asciiflow-build.mjs. All final runs used Node 24.15.0, Playwright 1.65.2, Chromium 159.0.8154.6 headless with GPU disabled, en-US, DPR 1, blocked service workers and off-origin requests, loopback HTTP at /tools/asciiflow/. Actual CSS viewports were 1440x900 desktop and 390x640 and 320x480 mobile with touch.",
+    "output/final-check.log passed all three sizes. Verified empty state, native text preview and clipboard, extended and basic/# downloads, unchanged drawing, exact XML serialization of the inline preview, standalone browser rendering, matching per-row contents, selection including whitespace and trailing spaces, and no page errors.",
+    "output/final-exercise.log passed all three sizes. Desktop used Tab, Space, Enter, arrow keys, Home and Escape through all 24 character set/wrap combinations. Dark named drawing included XML characters, literal tags, non-ASCII labels and a blank row. The downloaded Filter & Queue.svg opened, selected and copied exactly. Text edit, undo, redo, reload and saved wrapping passed.",
+    "On both phones touch-drew a box, opened the export panel, switched to basic, scrolled and chose semicolon wrapping, panned the 100% view on both axes, fitted, downloaded, reopened and checked text selection, returned, drew a line, undid and redid. Reviewed deciding screenshots.",
+    "output/edge.log passed all three sizes. A 154-column, 62-row drawing fitted without scroll or clipping, retained its 1572x1334 output size and exact downloaded text. Undo and redo refreshed the open preview. On desktop also previewed pending typed text, continued typing, committed, closed and undid from the keyboard."
+  ],
+  "interventions": [],
+  "failures": [
+    "Initial esbuild attempt failed on a mismatched JSX tag, corrected and rebuilt. See output/first-build.log.",
+    "An early single-text SVG flattened line breaks during browser selection. Switched to independent text rows after output/selection.cjs. The earlier single-node test then failed strict matching at all three sizes. Updated the check to address the row group and verify the selection. See output/preview.log.",
+    "The first named download encoded & as %26. Resolved the original file name from the drawing list and retested. On each phone two rapid synthetic swipe trials timed out after 3500 ms awaiting preview SVG. The tap generated pointer and touch events without a click. Holding the pen still for 130 ms before lift produced the normal click in both subsequent touch runs. The rapid-fling case remains a limitation of those runs. Logs and original failure screenshots retained under output/."
+  ],
+  "notes": "Use export → preview SVG → download SVG. Includes the supplied regular font and OFL notice, separate selectable text rows, a 16 px margin and the active light or dark paper color. Fit and 100% affect only the preview. Browser and loopback server processes exited after the checks. No separately identified queue interval."
+}

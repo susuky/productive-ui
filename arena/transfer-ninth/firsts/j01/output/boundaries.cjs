@@ -1,0 +1,24 @@
+require('./run.cjs')(async({page:p,width,phone,act,assert,fs})=>{
+ const data={schema:'reed-warp/1',name:'Boundary',endsPerCm:6,clothCm:100,pieces:1,gapCm:8,loomCm:0,takeUpPct:0,repeat:1,stripes:[{yarn:'C01',ends:299},{yarn:'C01',ends:1}]};
+ await p.setInputFiles('#file',{name:'boundary.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await p.waitForFunction(()=>document.querySelector('#name').value==='Boundary');
+ if(phone)await act('[data-section=stock]');
+ const stock=p.locator('#inventory tr');
+ assert.equal(await stock.count(),1);
+ assert.equal(await p.locator('#short').innerText(),'In stock');
+ assert.equal(await stock.locator('td').last().innerText(),'0.00');
+ if(phone)await act('[data-section=stripes]');
+ await act('[data-i="1"] [data-do=inc]');
+ if(phone)await act('[data-section=stock]');
+ assert.equal(await stock.locator('td').last().innerText(),'1.00 short');
+ await p.reload();await p.waitForSelector('#rows li');await act('#undo');
+ assert.equal(await p.locator('#ends1').inputValue(),'1');
+ await act('#redo');
+ assert.equal(await p.locator('#ends1').inputValue(),'2');
+ await act('[data-do=sheet]');
+ assert.equal(await p.locator('#content table').first().locator('tbody tr').count(),2);
+ await p.evaluate(()=>window.addEventListener('beforeprint',()=>window.startedPrint=true,{once:true}));
+ await act('[data-do=print]');
+ assert.ok(await p.evaluate(()=>window.startedPrint));
+ console.log('Exact stock, 1 m deficit, history after reload, adjacent identical yarn rows on sheet, native beforeprint pass',width);
+});

@@ -1,0 +1,42 @@
+require('./run.cjs')(async({p,width,height,phone,touch,fit,assert,shot,out})=>{
+ const el=s=>p.locator(s);
+ await el('#name').waitFor();
+ await p.evaluate(()=>document.fonts.ready);
+ await fit('Start');
+ await shot('final');
+ if(!phone) {
+   await p.keyboard.press('Tab');
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'plans');
+   await p.keyboard.press('Enter');
+   await el('#panel').waitFor();
+   await p.keyboard.press('Escape');
+   await el('#panel').waitFor({state:'hidden'});
+ }
+ const input=el('[data-stepper="0"] input');
+ await input.fill('1.5');await input.press('Enter');
+ assert.equal(await input.inputValue(),'14');
+ assert.ok((await el('[data-row="0"] #feedback').innerText()).includes('positive whole'));
+ await touch('[data-actions="0"]');await touch('[data-action=copy]');
+ assert.equal(await el('#order li').count(),7);
+ await touch('#undo');
+ await touch('[data-stepper="0"] [data-change="1"]');
+ assert.equal(await input.inputValue(),'15');
+ await touch('[data-stepper="0"] [data-change="-1"]');
+ assert.equal(await input.inputValue(),'14');
+ await touch('#plans');await touch('[data-book="1"]');
+ assert.equal(await el('#name span').innerText(),'Dusk');
+ await p.reload();await el('#name').waitFor();
+ assert.equal(await el('#name span').innerText(),'Dusk');
+ await touch('#sheet');await fit('Dusk print');
+ if(!phone)await p.pdf({path:out+'/dusk.pdf',format:'A4'});
+ await touch('#back');await touch('#setup');
+ await el('[name=clothCm]').fill('100');
+ await el('[name=takeUpPct]').fill('10');
+ await el('[name=loomCm]').fill('0');
+ await el('[name=gapCm]').fill('0');
+ await touch('#settings-form button[type=submit]');
+ assert.ok((await el('#metrics').innerText()).includes('110 cm'));
+ await touch('#undo');
+ assert.ok((await el('#metrics').innerText()).includes('210 cm'));
+ console.log('PASS invalid edit + duplicate recovery, steppers, undo, Dusk resume, exact 110 cm rounding');
+});

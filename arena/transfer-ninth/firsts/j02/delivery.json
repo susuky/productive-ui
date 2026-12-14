@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-14T15:42:02.275Z",
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, used the original app to filter/search, submit an invalid placeholder, save a draft, undo, redo, approve, reload, download both files, open French and reopen the downloaded catalog. Loaded its visitor pack and changed guest and stop. Passed. See output/baseline.log.",
+    "All browser checks used Node 24.15.0, Playwright 1.65.2 and the specified Chromium 159.0.8154.6 executable headless with --disable-gpu, en-US, scale 1 and service workers blocked. The server used a nested path on a single 127.0.0.1 origin, with external requests blocked. Phones used isMobile and hasTouch. Test processes exited after closing the browser and server.",
+    "1440x900 CSS desktop. Reviewed the eight unfinished zh-Hant entries as a filtered set in original order. Used Alt+arrows, entry list arrows and Enter, Ctrl+K, Ctrl+S, Ctrl+Enter, Escape, Ctrl+Z and redo. Tested missing, extra, duplicate and reordered slots, empty text, invalid drafts, search and status changes, clear/undo/redo, history branching and reload. Passed. See output/keyboard.log.",
+    "Malformed import kept the working catalog. Opened fr.json, downloaded and reopened a catalog, compared all visitor strings to the approval and source fallback rules. Loaded both exported languages in the separate guide and tested guest, progress, floor, story, previous, next and final stop. Passed. See output/keyboard.log.",
+    "390x640 and 320x480 CSS touch viewports. Tapped Review, row, placeholder insertion, previous or next, Catalog, Cancel, Approve, Save draft, Clear, Undo and Redo. Downloaded working data, reloaded, opened French, approved all five unfinished items through completion, undid and redid the last, viewed all, downloaded the pack and used it in the visitor guide. Passed at both sizes. See output/touch.log.",
+    "Additional catalog test with extra metadata, repeated named substitutions, caret insertion, last-to-first navigation, independent edit buffers across searches, native text undo, synthetic IME key event, and a long single-entry phone catalog. Final pass in output/cases-b.log.",
+    "Inspected original and revised screenshots. Ran the assigned shoot.mjs lintPage function inside the required Playwright contexts. Final desktop, phone lists, editors and invalid states had zero reported lint findings or horizontal overflow. See output/final.log and output/final-*.png."
+  ],
+  "failures": [
+    "Before the first read the connector rejected an absolute working-directory argument. The equivalent project-relative path succeeded.",
+    "The first visual check flagged a 7px progress track and mobile select text under 16px. Resized both. Original findings retained in output/first.log.",
+    "During the long phone test, a tap inside an existing placeholder caused insertion to split it. Approval correctly failed. Changed insertion to preserve the existing name and reran the same case successfully. See output/cases-a.log, output/cases-a-failure.png and output/cases-b.log."
+  ],
+  "interventions": [],
+  "notes": [
+    "Unfinished is the default when a catalog has pending work. Desktop uses a paired list and editor. Phones use the same queue with a full-screen editor. Changes in selection are immediate. Both original catalogs, the independent guide and license remain intact.",
+    "Pending text survives navigation and filtering on the current page. Committed changes use the original saved-catalog key. The original download formats are unchanged.",
+    "Visual review was performed directly without a second reviewer. Phone checks used touch emulation. Physical on-screen keyboards were not exercised. No browser test timeouts or outside interventions."
+  ],
+  "endedAt": "2026-12-14T15:56:37.846Z",
+  "observedWorkingSeconds": 875.571
+}

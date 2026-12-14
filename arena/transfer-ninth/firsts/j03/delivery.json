@@ -1,0 +1,29 @@
+{
+  "startedAt": "2026-12-14T15:48:21.243Z",
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "interventions": [],
+  "source": "output/asciiflow-upstream",
+  "build": "node output/asciiflow-build.mjs",
+  "outcome": "Export → preview SVG → download SVG. The file contains the same text nodes as the live preview, Source Code Pro and its OFL notice. The white sheet, fixed cell grid and drawing-derived filename are deliberate. As with text export, unfinished text stays editable until committed.",
+  "checks": [
+    "Operated the unmodified client first. Drew a box, undid/redid it, pasted the supplied API example, checked text preview, switched to basic and hash, copied and returned. Compared inline and full-screen stages on the 320px phone. See output/baseline.log.",
+    "Used Node 24.15 and headless Chromium 159 with GPU disabled, en-US, scale 1, service workers blocked, localhost subpath and external requests blocked. Measured CSS viewports 1440x900 desktop, 390x640 and 320x480 touch.",
+    "output/final.log passed at all sizes. Keyboard and touch export, empty state, native downloads from both inner edges on phones, correction, copy, zoom, Esc/close, undo, redo, reload. Reopened downloaded bytes in separate SVG documents and checked rows, glyph bounds and embedded font. Selected API in preview and in the standalone SVG, then verified the full standalone selection including blank rows, indentation and trailing spaces. Verified another drawing survived.",
+    "output/matrix-final.log passed. Compared all 24 combinations of the two character sets and twelve wrappers against text export and parsed downloaded XML. Verified CJK and escaped punctuation, aligned box x positions, and scrolled a 1140x780 SVG at 100% by keyboard and touch then restored fit.",
+    "output/regression-final.log passed all 28 upstream browser tests with the installed playwright/test import. output/verified.log reported zero rendered audit findings and axe violations on export and light/dark SVG previews. Inspected 200% text with both root modes and tapped download at 320x480 in both.",
+    "output/recovery.log passed. Simulated a failed object URL creation, observed an error, preserved the preview and downloaded again at 1440 and 320. Kept an uncommitted text draft intact, committed it and re-exported. All temporary servers and browsers closed."
+  ],
+  "failures": [
+    "output/journey1.log exposed an escaped ampersand in the filename. Used the original drawing label. output/journey2.log raced a drawing switch because both files started with the same box corner. Replayed using an exact destination wait.",
+    "output/matrix1.log retained timeouts for rapid repeated downloads and a diagonal swipe checked only for vertical movement. Replayed at 410ms intervals with a vertical swipe. Fixed the mixed-script line shift seen in the first image by sizing fallback runs separately.",
+    "Initial audit used the dark surface behind the white SVG rect for contrast. Added white sheet background and reduced excess height at 200% text. Original images and results remain in output/."
+  ],
+  "endedAt": "2026-12-14T16:03:25.392Z",
+  "observedWorkingSeconds": 904.149
+}

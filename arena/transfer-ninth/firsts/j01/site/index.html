@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Warp planner · Reed room</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./planner.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="mast">
+      <div class="wrap bar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" width="34" height="34" role="img" aria-label="Reed room">
+            <g fill="currentColor"><path d="M4 3h7v18H4zM14 3h7v8h-7zM24 3h7v18h-7zM14 14h7v19h-7zM4 25h7v8H4zM24 25h7v8h-7z"/><path d="M1 23h11M23 23h11M12 13h11" stroke="#B55231" stroke-width="2.6"/></g>
+          </svg>
+          <span>Reed room</span>
+        </div>
+        <button data-do="plans" class="plain" id="plans" aria-label="Plans" title="Open or create a plan"><i data-icon="folder"></i>Plans<i data-icon="down"></i></button>
+        <div class="push actions">
+          <button data-do="undo" id="undo" class="plain" title="Undo (Ctrl Z)" aria-label="Undo"><i data-icon="undo"></i><span>Undo</span></button>
+          <button data-do="redo" id="redo" class="plain" title="Redo (Ctrl Shift Z)" aria-label="Redo"><i data-icon="redo"></i><span>Redo</span></button>
+          <span class="rule"></span>
+          <button data-do="import" class="plain desk" title="Import a plan"><i data-icon="upload"></i>Import</button>
+          <button data-do="export" class="outline" aria-label="Export JSON" title="Download editable JSON"><i data-icon="download"></i><span>Export JSON</span></button>
+          <button data-do="sheet" class="primary" aria-label="Print winding sheet" title="Print winding sheet"><i data-icon="print"></i><span>Print sheet</span></button>
+        </div>
+        <input type="file" accept=".json,application/json" id="file" hidden>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div class="nameBox"><input id="name" aria-label="Plan name" autocomplete="off" spellcheck="false"><button data-do="rename" class="plain" aria-label="Rename plan"><i data-icon="pencil"></i></button></div>
+        <span id="saved" role="status"></span>
+        <div class="switch mobile" aria-label="Preview range">
+          <button data-do="full" aria-pressed="true">Full</button>
+          <button data-do="single" aria-pressed="false">1×</button>
+        </div>
+      </div>
+      <div class="work">
+        <section class="preview box" aria-label="Warp preview">
+          <div class="sectionHead desk">
+            <h2>Warp preview</h2>
+            <div class="switch push" aria-label="Preview range">
+              <button data-do="full" aria-pressed="true">Full warp</button>
+              <button data-do="single" aria-pressed="false">One repeat</button>
+            </div>
+          </div>
+          <div id="loom">
+            <canvas id="cloth" role="img" aria-label="Warp stripes"></canvas>
+            <div id="ticks" aria-hidden="true"></div>
+          </div>
+          <dl class="measure">
+            <div><dt>Width</dt><dd id="width"></dd></div>
+            <div><dt>Total ends</dt><dd id="ends"></dd></div>
+            <div><dt>Per end</dt><dd id="length"></dd></div>
+            <div><dt>Total yarn</dt><dd id="total"></dd></div>
+          </dl>
+        </section>
+        <section class="editor box" aria-label="Plan editor">
+          <nav class="tabs" aria-label="Plan sections">
+            <button data-section="stripes" aria-pressed="true"><i data-icon="stripes"></i>Stripes</button>
+            <button data-section="setup" aria-pressed="false"><i data-icon="settings"></i><span class="desk">Warp </span>Setup</button>
+            <button data-section="stock" aria-pressed="false" class="mobile">Stock<span id="mobileShort"></span></button>
+          </nav>
+          <div id="stripes">
+            <div class="stripHeader">
+              <label for="repeat">Repeats</label><div id="repeatBox"></div>
+              <button data-do="add" class="primary push"><i data-icon="plus"></i>Add stripe</button>
+            </div>
+            <div class="stripeLabels small"><span>Yarn</span><span>Ends</span></div>
+            <ol id="rows"></ol>
+            <div class="foot"><span id="subtotal"></span><button class="plain" data-do="reverse"><i data-icon="reverse"></i>Reverse</button></div>
+          </div>
+          <div id="setup" hidden>
+            <div id="settings"></div>
+            <div class="calc"><h3>Length per end</h3><div id="breakdown"></div></div>
+          </div>
+        </section>
+        <section id="stock" class="stock box" aria-label="Yarn stock">
+          <div class="sectionHead">
+            <h2>Yarn stock</h2>
+            <span id="short"></span>
+            <label class="push all"><input id="showAll" type="checkbox">All yarns</label>
+          </div>
+          <table>
+            <thead><tr><th>Yarn</th><th><span class="desk">Total </span>ends</th><th>Need (m)</th><th>Stock (m)</th><th>Balance (m)</th></tr></thead>
+            <tbody id="inventory"></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+    <div id="notice" role="status" hidden></div>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="modalHead"><h2 id="modalTitle"></h2><button class="plain push" data-do="close" aria-label="Close"><i data-icon="x"></i></button></div>
+      <div id="content"></div>
+    </dialog>
+  </div>
+  <article id="printable"></article>
+</body>
+</html>

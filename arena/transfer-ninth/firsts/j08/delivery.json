@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-14T16:13:02.954Z",
+  "endedAt": "2026-12-14T16:27:52.855Z",
+  "observedWorkingSeconds": 889.901,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Operated the original editor and guide before changing site. Tested rejection of a missing slot, draft and approval, undo/redo, reload, both downloads, French import and guide substitution (output/baseline.log).",
+    "Final desktop 1440x900. Keyboard-only movement and commits, composition handling, multiline drafts, no results, reload, native and saved Undo/Redo, unchanged save, changed branch, cancel, draft slot errors and retry after a failed device write passed (output/final-flows.log).",
+    "Compared complete downloaded catalogs and pack strings to expected values, reopened saved JSON, loaded the visitor download in the unchanged guide, checked substituted guest, floor, progress, English fallback, next, previous and story. French duplicate placeholders, range insertion, metadata, multiple pending edits, Home/End and shortcuts also passed (output/final-more.log).",
+    "Actual mobile CSS viewports 390x640 and 320x480. Tapped labels and inner button edges, skipped and restored pending edits, reloaded, fixed placeholders, navigated from bottom row, completed remaining approvals, undid and redid, cleared a filtered record and verified the mobile pack (output/final-mobile.log).",
+    "Chromium 159 headless, GPU disabled, en-US, DPR 1, mobile touch contexts on phones, localhost only and service workers blocked. Final rendered audit had zero findings across the three sizes, including root enlarged and fixed-root 200% text checks. Axe returned no violations in initial and editor states, pending edit, mobile error and Files (output/final-report.json, output/final-more.log). Servers and browsers closed in finally blocks."
+  ],
+  "interventions": [],
+  "failures": [
+    "First large editor write request returned INVALID_ARGUMENT before changing the file. Split the same source into smaller writes.",
+    "Initial axe reports flagged list button names and a hidden phone heading. First native Undo left Suivan and the subsequent test timed out after 2800 ms while pending work remained. Both phone runs initially jumped to guide.intro after Redo instead of tour.done. See output/first*.log, first-report.json and original screenshots.",
+    "An extra pending preview audit reported a zero-size baseline label in output/more.log. Switched to an explicitly hidden saved copy. All final reruns passed."
+  ],
+  "notes": "Unfinished defaults to drafts and empty entries. Approve and Save draft advance within filtered matches. Pending work and undo history are tab-scoped. Downloads use the full saved catalog. The original visitor app, catalog files and license remain unchanged."
+}

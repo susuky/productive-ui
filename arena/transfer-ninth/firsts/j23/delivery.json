@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-14T16:35:22.878Z",
+  "endedAt": "2026-12-14T16:49:45.987Z",
+  "observedWorkingSeconds": 863.109,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before implementation, exercised existing search, filtering, edit, rejected approval, save, undo/redo, reload, French import, clear and both downloads. Loaded the exported language pack in the original visitor guide and edited a draft by touch. Passed. See output/baseline.log and base*.png.",
+    "Isolated local HTTP at /museum/ with outside requests blocked, Node 24.15.0, Playwright 1.65.2 and Chromium 159.0.8154.6. CSS viewports measured at 1440x900, 390x640 and 320x480. Final layout measurements showed no horizontal overflow. See output/layout.log, catalog-*.png and review-*.png.",
+    "Keyboard-only pass reviewed the eight unfinished Traditional Chinese entries, skipping and revisiting one. Validated approval, rejection without mutation, inline insertion, draft, undo/redo, previous, cancel, completion and reload. All 20 approved entries checked after completion, including unchanged originals. Passed.",
+    "Checked query and status scope, original single-entry edit / clear / cancel, undo branching, invalid upload and retry, duplicated and reordered placeholders, metadata and JSON round trip. Passed.",
+    "On both touch sizes, tested approval, draft, insertion, skip, previous, undo/redo, discard and keep editing, reload, file actions, French import, partial export and reimport of the editable copy. Compared visitor JSON to expected translated strings and English fallbacks. Used exported packs in the unchanged visitor app for name, stop, floor, story and navigation at all three objects. Passed. See output/workflows.log.",
+    "Additional checks of composition and repeat key events, translation search, incomplete draft, empty-only and draft-only passes, completion download and approved-entry edit undo passed in output/extra.log.",
+    "Initial mobile layout had a clipped search hint and wrapping saved indicator. Shortened phone labels and rechecked. The supplementary 320x262 resized viewport initially hid the input. Adjusted scrolling and confirmed the full field and approval control fit. This was a viewport resize, not an OS keyboard. See output/initial-*.png and edge-small.png.",
+    "First supplementary run read the previous key immediately after dismissing discard. Its failure screenshot shows the new key. Preserved output/edges-first.log, edges-first.cjs and failure-1797266826072.png. Waited for the dialog action before asserting the transition on rerun. Passed, including long text and end of pass in output/edges.log.",
+    "Compared supplied catalogs, license and independent visitor guide sources with the site by text diff. No changes. Browser sessions and temporary HTTP servers closed."
+  ],
+  "interventions": [],
+  "notes": "Review uses the current search and status scope. Approved entries are bypassed, and skipped or draft entries are available for a subsequent pass. Existing storage key and formats retained. Visual and functional checks performed by the builder. One queued response had no measured queue interval, so elapsed time is reported without deduction."
+}

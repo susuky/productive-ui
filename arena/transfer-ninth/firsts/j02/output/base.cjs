@@ -1,0 +1,28 @@
+require('./runner.cjs')('baseline',async({open,log,capture,download,upload,data,assert,base,fs})=>{
+ const p=await open(),first=await data(p);
+ assert.deepEqual(first,JSON.parse(fs.readFileSync('input/inputs/catalogs/zh-Hant.json')));
+ await capture(p,'original');
+ await p.selectOption('#filter','draft');
+ await p.fill('#search','guest');
+ await p.getByText('Edit',{exact:true}).click();
+ await capture(p,'original-edit');
+ await p.fill('#target','您好');
+ await p.click('.primary');
+ log('blocked',await p.innerText('#problem'));
+ await p.click('#draft');assert.equal((await data(p)).entries[1].status,'draft');
+ await p.click('#undo');assert.deepEqual(await data(p),first);
+ await p.click('#redo');assert.equal((await data(p)).entries[1].target,'您好');
+ await p.getByText('Edit',{exact:true}).click();
+ await p.fill('#target','您好，{guest}');
+ await p.click('.primary');
+ await p.reload();await p.waitForSelector('#rows li');
+ const copy=await download(p,'#copy'), pack=await download(p,'#publish');assert.deepEqual(copy,await data(p));
+ assert.equal(pack.strings['guide.hello'],'您好，{guest}');assert.equal(pack.strings['tour.progress'],'Stop {index} of {total}');
+ await p.setInputFiles('#file','site/catalogs/fr.json');await p.waitForFunction(()=>document.querySelector('#project').textContent.includes('fr'));
+ await upload(p,copy);await p.waitForFunction(()=>document.querySelector('#project').textContent.includes('zh-Hant'));
+ assert.deepEqual(await data(p),copy);log('edit, history, reload, FR and catalog re-import pass');
+ await p.goto(base+'guide/');await p.getByText('Welcome, Ari!').waitFor();
+ await upload(p,pack);await p.getByText('您好，Ari').waitFor();await p.fill('#guest','Mia');
+ await p.click('#more');await p.click('#next');log('visitor',await p.innerText('main'));
+ const m=await open(320,480);await m.selectOption('#filter','draft');await m.locator('#rows button').first().tap();await capture(m,'original-phone');
+});

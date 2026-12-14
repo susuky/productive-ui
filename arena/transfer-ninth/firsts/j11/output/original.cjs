@@ -1,0 +1,40 @@
+require('./check.cjs')(async ({open,assert,read})=>{
+ const p=await open();
+ await p.waitForSelector('#rows li');
+ await p.screenshot({path:'output/original.png'});
+ assert.equal(await p.locator('#rows li').count(),20);
+ await p.selectOption('#filter','draft');
+ await p.fill('#search','guide.hello');
+ await p.click('#rows button');
+ await p.fill('#target','歡迎');
+ await p.click('.primary');
+ assert.match(await p.textContent('#problem'),/guest/);
+ await p.click('#draft');
+ await p.click('#undo');
+ await p.click('#redo');
+ await p.click('#rows button');
+ await p.fill('#target','歡迎 {guest}');
+ await p.click('.primary');
+ await p.reload();
+ await p.waitForSelector('#rows li');
+ assert.match(await p.textContent('#rows'),/歡迎/);
+ console.log('Original search/filter, editor, mismatch, draft, undo/redo, approve, reload OK');
+ for(const [btn,f] of [['copy','original-copy'],['publish','original-pack']]){
+  const [d]=await Promise.all([p.waitForEvent('download'),p.click('#'+btn)]);
+  await d.saveAs('output/'+f+'.json');
+ }
+ await p.setInputFiles('#file','site/catalogs/fr.json');
+ await p.waitForFunction(()=>document.querySelector('#project').textContent.endsWith('fr'));
+ await p.setInputFiles('#file','output/original-copy.json');
+ await p.waitForFunction(()=>document.querySelector('#project').textContent.endsWith('zh-Hant'));
+ console.log('Original import, exports and catalog round trip OK');
+ await p.goto(new URL('guide/',p.url()).href);
+ await p.waitForFunction(()=>document.querySelector('#title').textContent==='Beacon House');
+ await p.setInputFiles('#file','output/original-pack.json');
+ await p.waitForFunction(()=>document.querySelector('#hello').textContent==='歡迎 Ari');
+ await p.fill('#guest','Eva'); await p.click('#next'); await p.click('#more');
+ assert.equal(await p.textContent('#hello'),'歡迎 Eva');
+ assert.equal(await p.textContent('#progress'),'Stop 2 of 3');
+ assert.ok(await p.isVisible('#story')); await p.click('#back');
+ console.log('Original pack with guest, next, story, English fallback and back OK');
+});
