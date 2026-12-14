@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e35">
+  <title>Receipt matching · Tandem</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./DMSans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap toolbar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M2 13 8 3h13l-5.9 10H2Zm0 16 8-13h7L9 29Z"/>
+          <path fill="#fff" d="m30 19-6 10H11l5.9-10H30Zm0-16-8 13h-7l8-13Z"/>
+        </svg>Tandem
+      </div>
+      <span class="subtitle">Receipt matching</span>
+      <div id="saved" role="status"></div>
+      <button id="undo" class="tool" disabled title="Undo last action"><i data-icon="undo"></i>Undo</button>
+      <div class="file-tools">
+        <button id="files" class="tool" aria-expanded="false" aria-controls="file-actions">Files <i data-icon="down"></i></button>
+        <div id="file-actions">
+          <button class="tool" id="open"><i data-icon="folder"></i>Open JSON</button>
+          <button class="tool" id="save"><i data-icon="download"></i>Download JSON</button>
+          <button class="tool" id="export"><i data-icon="sheet"></i>Export CSV</button>
+        </div>
+      </div>
+      <input id="workspace" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="overview" aria-label="Workspace totals">
+      <div><h1 id="title">March studio receipts</h1></div>
+      <dl class="totals">
+        <div><dt>Available</dt><dd id="available">—</dd></div>
+        <div><dt>Owed</dt><dd id="owed">—</dd></div>
+        <div><dt>Allocated</dt><dd id="allocated">—</dd></div>
+      </dl>
+    </section>
+
+    <div class="desk">
+      <div class="column" id="receipt-column"></div>
+      <div class="column" id="invoice-column"></div>
+      <form id="match" class="ticket" novalidate>
+        <div class="heading">
+          <h2><i data-icon="link"></i>New allocation</h2>
+          <button type="button" id="clear" class="link" hidden>Clear</button>
+        </div>
+        <div class="pair">
+          <button type="button" class="pick" id="pick-receipt">
+            <span class="pick-head"><span>Receipt</span><span>Available</span></span>
+            <span class="choice"></span>
+          </button>
+          <button type="button" class="pick" id="pick-invoice">
+            <span class="pick-head"><span>Invoice</span><span>Owed</span></span>
+            <span class="choice"></span>
+          </button>
+        </div>
+        <div class="perforation"></div>
+        <div class="amount-area">
+          <div class="amount-label">
+            <label for="amount">Amount (USD)</label>
+            <button id="max" class="link" type="button" disabled>Use max</button>
+          </div>
+          <div class="amount-input"><span>$</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="alert"></div>
+          <div id="alert" role="alert"></div>
+          <div class="preview">
+            <div><span>Available after</span><strong id="after-receipt">—</strong></div>
+            <div><span>Owed after</span><strong id="after-invoice">—</strong></div>
+          </div>
+        </div>
+        <button id="allocate" type="submit"><i data-icon="link"></i>Allocate</button>
+      </form>
+    </div>
+    <section class="log panel" aria-labelledby="log-title">
+      <div class="heading">
+        <h2 id="log-title"><i data-icon="list"></i>Allocations <span id="count" class="count">0</span></h2>
+        <span class="log-total" id="log-total"></span>
+      </div>
+      <div id="entries"></div>
+    </section>
+  </main>
+  <dialog id="picker" aria-label="Select a record"></dialog>
+  <dialog id="replace" aria-labelledby="open-title">
+    <h2 id="open-title">Open workspace?</h2>
+    <p id="replacement"></p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="open">Open workspace</button>
+    </form>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

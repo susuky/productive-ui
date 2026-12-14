@@ -1,0 +1,104 @@
+{
+  "startedAt": "2026-12-14T04:56:46.307Z",
+  "endedAt": "2026-12-14T05:11:32.726Z",
+  "elapsedSeconds": 886.419,
+  "observedWorkingSeconds": 882.419,
+  "observedQueueSeconds": 4,
+  "queueObservation": "Only two explicitly queued runner jobs counted. 05:06:54.852 to 05:06:58 and 05:07:35.445 to 05:07:37 UTC at first command output, rounded down individually to 3 and 1 whole seconds.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "passed": true,
+      "checks": [
+        "File chooser opens layered draft",
+        "Pin after a stroke, then paint again",
+        "Touch cancellation rolls back",
+        "Full views and drag",
+        "Return preserved native JSON, active tool/layer and history",
+        "File > Save As and Save project agree",
+        "Undo survives review",
+        "Redo survives review",
+        "Hide and show update only After",
+        "First empty context restores all layers, active ID, before, after and split",
+        "Second empty context reopens continued work from File > Save As",
+        "Replace, cancel, repin, paint again",
+        "Unmodified editor reopened, retained layers and accepted new paint"
+      ],
+      "splitPx": 166,
+      "failure": null
+    },
+    {
+      "viewport": [
+        320,
+        480
+      ],
+      "passed": true,
+      "checks": [
+        "File chooser opens layered draft",
+        "Pin after a stroke, then paint again",
+        "Touch cancellation rolls back",
+        "Full views and drag",
+        "Return preserved native JSON, active tool/layer and history",
+        "File > Save As and Save project agree",
+        "Undo survives review",
+        "Redo survives review",
+        "Hide and show update only After",
+        "First empty context restores all layers, active ID, before, after and split",
+        "Second empty context reopens continued work from File > Save As",
+        "Replace, cancel, repin, paint again",
+        "Unmodified editor reopened, retained layers and accepted new paint"
+      ],
+      "splitPx": 166,
+      "failure": null
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "passed": true,
+      "checks": [
+        "File chooser opens layered draft",
+        "Pin after a stroke, then paint again",
+        "Keyboard arrows, Home, End, PageDown and history isolation",
+        "Full views and drag",
+        "Return preserved native JSON, active tool/layer and history",
+        "File > Save As and Save project agree",
+        "Undo survives review",
+        "Redo survives review",
+        "Hide and show update only After",
+        "First empty context restores all layers, active ID, before, after and split",
+        "Second empty context reopens continued work from File > Save As",
+        "Replace, cancel, repin, paint again",
+        "Unmodified editor reopened, retained layers and accepted new paint"
+      ],
+      "splitPx": 166,
+      "failure": null
+    },
+    "output/baseline.log records unmodified miniPaint file chooser, draft, stroke and PNG downloads at all three sizes. output/layout-inplace-320.png and output/layout-review-320.png compare layouts.",
+    "output/journey5.log and output/journey.json record the final browser run. Chromium at en-US, scale 1, one loopback origin under /paint/ with external requests blocked. Desktop mouse and keyboard, isMobile/hasTouch on phones, touchscreen taps, browser touch sequences for drawing, dragging and cancellation. Browser file choosers handled at every opening. /native/ serves the supplied unmodified app for independent reopen.",
+    "output/keys.log records desktop O, Tab to launcher, Enter to pin and compare, ArrowRight, Shift+ArrowRight, Tab to export, Enter download, Escape to launcher. Phone menu paging and PNG open succeeded.",
+    "1440 boundary 166 art (240, 160) view vs expected 0 download vs expected 0 diff from before 267 diff from after 777\n320 boundary 166 art (240, 160) view vs expected 0 download vs expected 0 diff from before 272 diff from after 766\n390 boundary 166 art (240, 160) view vs expected 0 download vs expected 0 diff from before 272 diff from after 766",
+    "output/pixels.py compared every RGBA pixel of the saved proof and displayed artwork with independent crops of the two native PNG downloads. Each download was 240 × 160.",
+    "output/audit2.log and output/audit.json cover PNG import, brush and review. Review had no rendered audit findings at normal or both 2x text settings, and no axe violations at normal size. The underlying editor retains label, range and region accessibility findings as well as small native controls. See output/audit.json.",
+    "node --check site/src/js/compare.js passed. Temporary browser and HTTP servers closed in the test harness."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "failures": [
+    "First mobile probe found File covered by mobile navigation. Fixed the overlap and repeated on both phones. See output/probe.log and output/probe2.log.",
+    "The first fresh desktop keyboard file chooser timed out. Reopened through File > Open in later journeys and separately ran the keyboard route successfully. See output/journey1.log and output/keys.log.",
+    "Rapid swipes suppressed the next touch compatibility click in the first three journeys. The modal now handles touch release over the originating button. Both phone downloads passed on final replay.",
+    "The fourth run read the 390px cancellation before restoration. Added explicit touchcancel handling and allowed 80ms for the observation. Final replay restored 120 after cancel and reached 53 then 166 pixels. Early logs retained in output/journey1.log through output/journey4.log."
+  ],
+  "unfinished": [
+    "Underlying miniPaint accessibility findings outside the comparison controls remain, recorded in output/audit.json."
+  ]
+}

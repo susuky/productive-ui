@@ -1,0 +1,80 @@
+require('./harness.cjs')(async({create,snap,fs,path,assert})=>{
+ for(const [w,h] of [[390,640],[320,480]]){
+  let p=await create(w,h);
+  const loc=s=>p.locator(s);
+  const tap=async selector=>loc(selector).tap();
+  const field=s=>loc(s).innerText();
+  const picture=async name=>{
+    const dims=await p.evaluate(()=>[innerWidth,innerHeight,document.documentElement.scrollWidth]);
+    assert.deepEqual(dims,[w,h,w]);
+    const over=await p.evaluate(()=>Array.from(document.querySelectorAll('button:not([hidden]),input,select,.record,.line,.value,.person,h2')).filter(node=>node.getBoundingClientRect().width && (node.getBoundingClientRect().right>innerWidth+1||node.getBoundingClientRect().left< -1)).map(node=>node.id||node.textContent));
+    assert.deepEqual(over,[]);
+    await snap(p,'phone-'+w+'-'+name);
+  };
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('tandem:')))));
+  const text=async(s,t)=>{await tap(s);await p.keyboard.insertText(t);};
+  const pick=async id=>tap('[data-id="'+id+'"]');
+  const file=async(button,name)=>{
+    await tap('#files');await picture('files');
+    const dl=p.waitForEvent('download');await tap(button);const result=await dl;
+    const to=path.resolve('output','phone-'+w+name);await result.saveAs(to);return fs.readFileSync(to,'utf-8');
+  };
+  const swipe=async direction=>{
+    const cdp=await p.context().newCDPSession(p);
+    const y=direction>0?h*.76:h*.25;
+    const dispatch=(type,position)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:position===null?[]:[{x:112,y:position}]});
+    await dispatch('touchStart',y);
+    for(let i=1;i<=12;i++){await dispatch('touchMove',y-direction*i*h*.039);await p.waitForTimeout(19)}
+    await dispatch('touchEnd',null);await p.waitForTimeout(380);await cdp.detach();
+  };
+  await picture('start');
+  await tap('#pick-receipt');
+  await text('#receipt-search','Ari');
+  await picture('receipts');
+  await pick('PAY-903');
+  await tap('#pick-invoice');await text('#invoice-search','Ari');
+  assert.equal(await loc('#invoice-list .record').count(),2);
+  await picture('ari');await pick('INV-2403');
+  await text('#amount','200.01');await tap('#allocate');
+  assert.equal((await state()).allocations.length,0);
+  assert.match(await field('#alert'),/available/);
+  await picture('invalid');
+  await tap('#max');
+  assert.equal(await loc('#amount').inputValue(),'200.00');
+  if(w===320)await swipe(1);
+  await picture('preview');
+  await tap('#allocate');assert.equal(await field('#allocated'),'$200.00');
+  assert.match(await field('#pick-invoice'),/\$60.00/);
+  await tap('#pick-receipt');
+  assert.equal(await loc('#receipt-search').inputValue(),'Ari');
+  await tap('#receipt-panel .erase');
+  if(w===320)await swipe(1);
+  await picture('picker');
+  await pick('PAY-905');await text('#amount','60');await tap('#allocate');
+  assert.equal(await field('#allocated'),'$260.00');
+  await p.waitForTimeout(3000);
+  await swipe(1);await picture('allocated');
+  assert.equal(await loc('.entry').count(),2);
+  await tap('#pick-invoice');
+  assert.match(await field('[data-id="INV-2403"]'),/Full/);
+  await tap('#invoice-panel .close-picker');await swipe(-1);
+  const expected=await state();
+  assert.deepEqual(JSON.parse(await file('#save','.json')),expected);
+  assert.equal(await file('#export','.csv'),'receiptId,invoiceId,amountCents\r\nPAY-903,INV-2403,20000\r\nPAY-905,INV-2403,6000\r\n');
+  await p.reload();await p.waitForSelector('#undo:not(:disabled)');await tap('#undo');
+  assert.equal(await field('#allocated'),'$200.00');
+  await tap('#max');await tap('#allocate');assert.equal(await field('#allocated'),'$260.00');
+  await tap('[data-remove="0"]');assert.equal(await field('#allocated'),'$60.00');
+  await tap('#undo');assert.equal(await field('#allocated'),'$260.00');
+  await p.context().close();
+  p=await create(w,h);
+  await tap('#files');
+  const chooser=p.waitForEvent('filechooser');await tap('#open');await (await chooser).setFiles('output/phone-'+w+'.json');
+  await p.waitForSelector('#undo:not(:disabled)');assert.deepEqual(await state(),expected);
+  await tap('#undo');await text('#amount','0.01');await tap('#allocate');
+  assert.equal(await field('#allocated'),'$200.01');
+  await p.waitForTimeout(3000);await picture('continued');
+  await p.context().close();
+  console.log('PASS '+w+'×'+h+' touch picker + search, two Ari Lee invoices, receipt overage denied, max, 2 payments on workshop, full status, retained search, complete CSV and JSON downloads, reload + undo, remove + restore, fresh browser context open + undo + continue by $0.01.');
+ }
+});

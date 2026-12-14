@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-14T04:45:18Z",
+  "endedAt": "2026-12-14T04:59:38Z",
+  "observedWorkingSeconds": 860,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS node --check site/app.js. Local nested-path HTTP testing used Chromium, en-US, scale 1, outside requests blocked. No uncaught page errors or outside requests in final checks.",
+    "PASS actual CSS 1440x900, keyboard only. All supplied records and original fields present. Checked 17 invalid attempts with no state change, remaining-balance limits, one receipt split over invoices, multiple receipts on a single invoice, Ari Lee IDs and projects, search, partial/full statuses, and retained choices and typed amount under filtering.",
+    "PASS output/keyboard-final.log. Both restrictive filters active, downloaded all 6 allocations totaling 122374 cents. Compared complete original fields, history and current allocations in output/handoff.json, and exact integer cents and ID rows in output/allocations.csv. Reloaded and undid an allocation and an earlier removal. In a fresh context opened that download, undid the last action and continued by one cent. Cancel and confirm replacement passed.",
+    "PASS output/touch-final.log. Actual CSS 390x640 and 320x480 with isMobile and hasTouch. Touch taps, swipes and text entry, search, Ari Lee choices, excessive amount rejection, use max, two payments applied to the workshop, full status, download JSON and CSV, reload and undo, remove and restore. Fresh browser contexts opened downloaded JSON, undid and continued. Checked width on captured views.",
+    "PASS output/import-check.log. Incomplete, unknown-ID, negative, zero, fractional-cent and excessive allocations at the end of an imported file were rejected as a whole. Previous records, history and undo retained.",
+    "Previous test failures retained. In output/kb1.log an exhausted receipt was submitted without an invoice, so the missing invoice message took precedence. The test then supplied the invoice. In kb2.log the assertion read state before the close handler completed. Waiting for the displayed total passed in kb3.log. In kb4.log and kb5.log a repeated file-chooser event timed out. Traced keyboard events in output/reopen.log, kept the Playwright listener active and reran the full keyboard workflow successfully."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "timingNote": "Runner UTC of the first RUN.md and input/TASK.md read recorded from their matching first-access time, 04:45:18 UTC. No observed queue interval deducted."
+}

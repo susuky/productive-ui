@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-14T04:46:29Z",
+  "endedAt": "2026-12-14T05:01:17Z",
+  "observedWorkingSeconds": 888,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before changes, operated starter open, play, pause, seek R03, add, edit, delete, undo and full session save under a filter. Preserved the resulting v1 session in output/starter-export.json and exercised its original history after upgrade.",
+    "Verified Chromium en-US DPR 1 CSS viewports 1440×900, 390×640 and 320×480 over a local HTTP subdirectory with off-origin requests blocked. Saved initial, selected and dialog screenshots in output/verified-*.png.",
+    "output/gestures-verified.log passed mouse and both mobile touchStart/move/end sequences. Moved R03 at fixed duration, adjusted each edge, rejected a crossed edge, cancelled touch, reloaded, undid and redid. Previews stopped at 11.862 s desktop, 11.082 s at 390, 11.220 s at 320. Full playback continued. Overlapping R02/R03 retained distinct times.",
+    "output/transfer-verified.log passed keyboard Tab, Enter, arrows and Ctrl+Z. Reload restored draft, filter and selection. Filtered download retained all six records, metadata and history. Independently parsed all five CSV columns including quoted multiline text and Zoë. Clean 320 context opened actual JSON, undid, continued draft, added, deleted, undid and re-exported. Clean 390 context imported returned file and undid.",
+    "output/limits.log passed exact bounds, rejected negative, missing, fractional, equal and oversize limits, touched from both recording ends, retried failed local storage, restored and discarded new draft. output/navigation.log passed browser Back with R03 draft and query.",
+    "Initial checks found a 23 px ruler target and mismatched CSV accessible label. Fixed and replayed the bundled rendered audit and axe on main and dialog at all sizes with zero findings in output/audit-verified.log. Both 200% text modes retained viewport width. Reviewed short phone and desktop frames, separated overlapping ID marks and compacted Bell rows."
+  ],
+  "failures": [
+    "First layout prototype lacked the device viewport declaration. Corrected it for the two comparison frames before building the product.",
+    "Original rendered audit and axe findings retained in output/audit-before.log. Both were resolved.",
+    "One screenshot read was attempted before capture finished. It was reopened successfully after completion."
+  ],
+  "interventions": [],
+  "unfinished": []
+}

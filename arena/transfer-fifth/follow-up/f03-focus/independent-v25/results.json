@@ -1,0 +1,266 @@
+{
+  "product": "reviewed-v25/site/index.html",
+  "freeze": "2026-12-14T04:32:12.567487Z",
+  "contract": "../REVIEW-v25.md",
+  "verdict": "FAIL",
+  "blocking_issue": "從文字編輯中直接 Save 或 Save As，緊接 Ctrl/Meta 復原及重做後，續打遺失。",
+  "coverage": [
+    {
+      "area": 1,
+      "topic": "本次追加的原生驗收",
+      "verdict": "PASS",
+      "observations": "組字、圖形、同一份文件歷史、群組和屬性操作符合契約。取消選檔發出可信任的 cancel，圖層、檔名、選取及歷史保留。",
+      "evidence": [
+        "basic3/doc1440.json",
+        "basic/doc390.json",
+        "basic/doc320.json",
+        "follow/doc320.json",
+        "follow/twolayers320-next.svg",
+        "finalchecks/cancel320.json",
+        "basic2/draw320.json",
+        "basic2/draw320-draw.svg",
+        "add/layer390-with-layer.svg",
+        "fresh/basic4-390-next.svg",
+        "basic/prop320.json",
+        "basic/prop320-fields.svg",
+        "hits/canvas320.json",
+        "hits/canvas320-canvas.svg",
+        "words/xys320-reed.svg",
+        "restored/words0-320-next.svg",
+        "finalchecks/move320-loft.svg",
+        "finalchecks/layoutAgain390-next.svg"
+      ]
+    },
+    {
+      "area": 2,
+      "topic": "本輪完整輸入與鍵盤流程",
+      "verdict": "PASS",
+      "observations": "逐字、整段、Ctrl+C/V 系統剪貼簿輸入皆可按 Enter、Tab 或離欄提交。鍵盤到達 Undo／Redo 可連續執行，Escape 退出後選物件可用方向鍵。",
+      "evidence": [
+        "geometry/dims1440.json",
+        "geometry/dims390.json",
+        "geometry/dims320.json",
+        "geometry/dims320-13.svg",
+        "fresh/dims13-320.json",
+        "calculated.json",
+        "basic/key320.json",
+        "hits/tab1440.json",
+        "hits/tab320-keys.svg"
+      ]
+    },
+    {
+      "area": 3,
+      "topic": "調色盤與原生動作交錯",
+      "verdict": "PASS",
+      "observations": "七個提交逐步復原重做，無修改儲存不增歷史。重名自動產生 Salt Pin (2)，新環境匯入真實 JSON 後可操作。",
+      "evidence": [
+        "paint3/flow1440.json",
+        "paint2/flow390.json",
+        "paint2/flow320.json",
+        "paint2/flow320-persist.json",
+        "paint2/flow320-same.json",
+        "paint/flow320-renamed.json",
+        "paint/transfer320.json",
+        "paint/transfer320-more.svg",
+        "fresh/paint3-320-next.svg"
+      ]
+    },
+    {
+      "area": 4,
+      "topic": "可見文字與子節點填色",
+      "verdict": "PASS",
+      "observations": "單選與混合多選都可填色，明示色和繼承色可整批還原，排除物件與描邊維持原值。",
+      "evidence": [
+        "paint/multi320.json",
+        "paint/shift390.json",
+        "finalchecks/multi1440.json",
+        "finalchecks/multi320-restore.svg",
+        "finalchecks/multi320-all.svg",
+        "finalchecks/multi320-gold.svg",
+        "rendered/finalchecks/multi320-gold.png",
+        "finalchecks/colorAgain320-next.svg"
+      ]
+    },
+    {
+      "area": 5,
+      "topic": "數值箭頭邊界",
+      "verdict": "PASS",
+      "observations": "小數及單位換算後的步進即時提交。零、負座標和低於 1 px 的合法尺寸可存，負尺寸被拒絕。",
+      "evidence": [
+        "geometry/limits320.json",
+        "geometry/limits320-12.svg",
+        "geometry/limits320-16.svg",
+        "restored/zero-320.json",
+        "geometry/upstream1440.json",
+        "geometry/upstream1440-00.svg",
+        "calculated.json"
+      ]
+    },
+    {
+      "area": 6,
+      "topic": "邊界與草稿提交",
+      "verdict": "PASS",
+      "observations": "上下限阻擋步進時，合法草稿本身會提交。寬高、負座標及 opacity 的歷史、下載與重開一致。",
+      "evidence": [
+        "geometry/limits1440.json",
+        "geometry/limits390.json",
+        "geometry/limits390-02.svg",
+        "fresh/limits02-390.json",
+        "geometry/dims1440-11.svg",
+        "calculated.json"
+      ]
+    },
+    {
+      "area": 7,
+      "topic": "圓角單位與歷史後立即續編",
+      "verdict": "PASS",
+      "observations": "八種數值與圓角單位、mm 基礎顯示、步進及還原可用。焦點在文字輸入時，快捷鍵或重新進文字再重做後可直接輸入。",
+      "evidence": [
+        "geometry/round320.json",
+        "geometry/round320-07.svg",
+        "add/base1440.json",
+        "add/base320-radius.svg",
+        "fresh/baseradius-320.json",
+        "words/canvas320.json",
+        "words/canvas320-canvas.svg",
+        "words/fresh390.json",
+        "restored/words4-390-next.svg"
+      ]
+    },
+    {
+      "area": 8,
+      "topic": "文字中段、選區與持續編輯",
+      "verdict": "PASS",
+      "observations": "重複字元、中段剪貼、方向、復原後新分支、選區組字取消與連續提交均符合預期。復原其他物件或調色盤時保留位置。",
+      "evidence": [
+        "words/typed1440.json",
+        "words/typed320-typed.svg",
+        "words/compose320.json",
+        "words/compose320-across.png",
+        "words/compose320-cancel.png",
+        "words/compose320-compose.svg",
+        "restored/words2-320-next.svg",
+        "words/others390.json",
+        "words/others390-others.svg"
+      ]
+    },
+    {
+      "area": 9,
+      "topic": "舊版原生多行檔的直接定位",
+      "verdict": "PASS",
+      "observations": "三種來源、兩種排版與三尺寸共 18 組。正逆向及跨行選取可復原。桌面每組有一次可信任 dblclick，手機連點實際為兩次點按。",
+      "evidence": [
+        "explore/old1440-bluff.svg",
+        "hits/export320-bluff.svg",
+        "hits/oldcedar1440.json",
+        "hits/oldloft390.json",
+        "hits/oldcedar320.json",
+        "hits/oldcedar320-reverse.png",
+        "hits/oldcedar320-edit.svg",
+        "restored/hits0-320-next.svg",
+        "boundary/compact1440.json",
+        "boundary/legacy320-edge.svg",
+        "measured.json"
+      ]
+    },
+    {
+      "area": 10,
+      "topic": "原生輸入與另存後歷史",
+      "verdict": "FAIL",
+      "observations": "快速重入屬性、文件復原與重做通過。在原文字編輯中儲存或另存，再按快捷鍵後，直接續打沒有寫入文件或歷史。三尺寸均可重現。",
+      "evidence": [
+        "follow/tap320.json",
+        "follow/tap320-rapid.svg",
+        "focus3/activeAs1440.json",
+        "focus/activeAs390.json",
+        "focus/activeAs320.json",
+        "focus3/activeAs1440-direct.svg",
+        "focus/activeAs390-direct.svg",
+        "focus/activeAs320-direct.svg",
+        "focus/activeAs320-reenter.svg",
+        "focus/activeSave320.json",
+        "focus/activeSaveZ320.json",
+        "focus/left320.json",
+        "follow/ime320.json",
+        "follow/ime320-after.svg",
+        "restored/words5-320-next.svg",
+        "finalchecks/original1440.json",
+        "finalchecks/original1440-next.svg"
+      ]
+    }
+  ],
+  "primary_reproduction": {
+    "source": "Bluff-22.svg",
+    "steps": [
+      "Text 點第二行 Red cedar",
+      "End、Shift+Left 反向選取 r，逐字鍵入 q",
+      "不退出文字編輯，選 Save As",
+      "Ctrl+Z、Ctrl+Y，立即鍵入 ke",
+      "另存"
+    ],
+    "expected": "Red cedaqke",
+    "actual": "Red cedaq",
+    "history": "2→1→2→2",
+    "reopened": "重新進入原文字後可鍵入 go 並保存為 Red cedaqgo。",
+    "traces": "measured.json",
+    "variants": [
+      "activeAs",
+      "activeSave",
+      "activeSaveZ",
+      "left",
+      "ime"
+    ],
+    "source_explanation": [
+      "../reviewed-v25/source/src/editor/extensions/ext-opensave/ext-opensave.js",
+      "../reviewed-v25/source/src/editor/EditorStartup.js",
+      "../reviewed-v25/source/src/editor/panels/TopPanel.js"
+    ]
+  },
+  "measurement": {
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mode": "desktop mouse, Chromium isMobile + hasTouch, DPR 1, original viewport meta, scale 1",
+    "render": "/usr/bin/python3 gi Rsvg 2.58.0 + Cairo 96 dpi",
+    "nativeV25SVG": 482,
+    "nativeUpstreamSVG": 14,
+    "svgInputs": 5,
+    "svgRenders": 501,
+    "parsedPalettes": 18,
+    "geometryCasesReopened": 150,
+    "geometryDiscrepancies": 0,
+    "primaryFiles": [
+      "preliminary.md",
+      "measured.json",
+      "calculated.json",
+      "native.json",
+      "runs.json"
+    ],
+    "nativeCancel": [
+      1440,
+      390,
+      320
+    ],
+    "historySteps": 7,
+    "gestureCases": 18,
+    "desktopDblclicks": 6,
+    "mobileDblclicks": 0
+  },
+  "uncompletedHarnessRuns": {
+    "count": 51,
+    "reason": "初次探索和選取目標、定位、選單遮罩及零寬等待造成的中斷，全部保留原始檔。成功重驗對照見 review.md。",
+    "inventory": "runs.json"
+  },
+  "environment": "沒有啟動 HTTP 伺服器，Playwright route 只讀靜態檔。所有測試程序已退出。"
+}

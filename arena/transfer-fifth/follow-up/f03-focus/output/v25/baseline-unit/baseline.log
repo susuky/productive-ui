@@ -1,0 +1,577 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/output/v25/baseline-unit[39m
+
+ [31m❯[39m tests/unit/text-actions.test.js [2m([22m[2m43 tests[22m[2m | [22m[31m35 failed[39m[2m)[22m[32m 62[2mms[22m[39m
+       [32m✓[39m should export textActionsMethod as singleton instance[32m 7[2mms[22m[39m
+       [32m✓[39m should have all public methods[32m 2[2mms[22m[39m
+       [32m✓[39m should set the input element[32m 1[2mms[22m[39m
+[31m       [31m×[31m should set current text element and enter edit mode[39m[32m 11[2mms[22m[39m
+[31m       [31m×[31m should start editing a text element[39m[32m 2[2mms[22m[39m
+[31m       [31m×[31m should initialize text editing for current element[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle empty text content[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should return early if no current text[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should switch to text edit mode[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should accept x, y coordinates for cursor positioning[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should switch to select mode[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should select element when selectElem is true[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should delete empty text elements[39m[32m 3[2mms[22m[39m
+[31m       [31m×[31m should exit text edit mode if currently in it[39m[32m 1[2mms[22m[39m
+       [32m✓[39m should do nothing if not in text edit mode[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle mouse down event[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle mouse move event[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle mouse up event[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should exit text mode if clicked outside text element[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should set cursor position[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should accept undefined index[39m[32m 1[2mms[22m[39m
+       [32m✓[39m should not expose private methods[32m 1[2mms[22m[39m
+       [32m✓[39m should not expose private fields[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle complete edit workflow[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle text with transform attribute[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle empty text element[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle text element without parent[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle setCursor with undefined index[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle setCursor with empty input[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle text with no transform[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle getIndexFromPoint with single character[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle getIndexFromPoint outside text range[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle getIndexFromPoint at end of text[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle mouseUp clicking outside text[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle toEditMode with no arguments[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle toSelectMode without selectElem[39m[32m 1[2mms[22m[39m
+       [32m✓[39m should handle clear when not in textedit mode[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle init with no current text[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle mouseMove during selection[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle mouseMove without shift key[39m[32m 1[2mms[22m[39m
+[31m       [31m×[31m should handle mouseDown with different mouse button[39m[32m 2[2mms[22m[39m
+[31m       [31m×[31m should handle mouseUp with valid cursor position[39m[32m 1[2mms[22m[39m
+       [32m✓[39m should handle toSelectMode with valid element[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 35 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mselect[2m > [22mshould set current text element and enter edit mode
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.select packages/svgcanvas/core/text-actions.js:[2m361:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m128:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mstart[2m > [22mshould start editing a text element
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m135:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22minit[2m > [22mshould initialize text editing for current element
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m142:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22minit[2m > [22mshould handle empty text content
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m160:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22minit[2m > [22mshould return early if no current text
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m167:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mtoEditMode[2m > [22mshould switch to text edit mode
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m175:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mtoEditMode[2m > [22mshould accept x, y coordinates for cursor positioning
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m182:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mtoSelectMode[2m > [22mshould switch to select mode
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m191:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mtoSelectMode[2m > [22mshould select element when selectElem is true
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m198:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mtoSelectMode[2m > [22mshould delete empty text elements
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m215:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mclear[2m > [22mshould exit text edit mode if currently in it
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m225:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mmouseDown[2m > [22mshould handle mouse down event
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m242:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mmouseMove[2m > [22mshould handle mouse move event
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m254:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mmouseUp[2m > [22mshould handle mouse up event
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m264:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mmouseUp[2m > [22mshould exit text mode if clicked outside text element
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m274:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22msetCursor[2m > [22mshould set cursor position
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m289:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22msetCursor[2m > [22mshould accept undefined index
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m298:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle complete edit workflow
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m350:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle text with transform attribute
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m369:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle empty text element
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m378:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle text element without parent
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m391:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle setCursor with undefined index
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m397:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle setCursor with empty input
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m405:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle text with no transform
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m413:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle getIndexFromPoint with single character
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m420:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle getIndexFromPoint outside text range
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m428:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle getIndexFromPoint at end of text
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m436:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle mouseUp clicking outside text
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m444:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle toEditMode with no arguments
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m452:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle toSelectMode without selectElem
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m458:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle init with no current text
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m473:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle mouseMove during selection
+[31m[1mTypeError[22m: this[#curtext].getNumberOfChars is not a function[39m
+[36m [2m❯[22m TextActions.init packages/svgcanvas/core/text-actions.js:[2m548:31[22m[39m
+    [90m546|[39m     }
+    [90m547|[39m
+    [90m548|[39m     [35mconst[39m len [33m=[39m [35mthis[39m[33m.[39m#curtext[33m.[39m[34mgetNumberOfChars[39m()
+    [90m   |[39m                               [31m^[39m
+    [90m549|[39m
+    [90m550|[39m     [35mthis[39m[33m.[39m#textbb [33m=[39m [34mutilsGetBBox[39m([35mthis[39m[33m.[39m#curtext)
+[90m [2m❯[22m TextActions.toEditMode packages/svgcanvas/core/text-actions.js:[2m450:27[22m[39m
+[90m [2m❯[22m TextActions.start packages/svgcanvas/core/text-actions.js:[2m370:27[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m478:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle mouseMove without shift key
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'x')[39m
+[36m [2m❯[22m #getIndexFromPoint packages/svgcanvas/core/text-actions.js:[2m218:39[22m[39m
+    [90m216|[39m       [35mconst[39m glyph [33m=[39m [35mthis[39m[33m.[39m#renderedChars[charpos]
+    [90m217|[39m       [35mconst[39m offset [33m=[39m [35mthis[39m[33m.[39m#inputOffsets[charpos]
+    [90m218|[39m       [35mreturn[39m offset [33m+[39m (mouseX [33m>[39m glyph[33m.[39mx [33m+[39m glyph[33m.[39mwidth [33m/[39m [34m2[39m [33m?[39m [34m1[39m [33m:[39m [34m0[39m)
+    [90m   |[39m                                       [31m^[39m
+    [90m219|[39m     }
+    [90m220|[39m     [90m// Out of text range, look at mouse coords.[39m
+[90m [2m❯[22m #setEndSelectionFromPoint packages/svgcanvas/core/text-actions.js:[2m254:39[22m[39m
+[90m [2m❯[22m TextActions.mouseMove packages/svgcanvas/core/text-actions.js:[2m398:35[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m488:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle mouseDown with different mouse button
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'x')[39m
+[36m [2m❯[22m #getIndexFromPoint packages/svgcanvas/core/text-actions.js:[2m218:39[22m[39m
+    [90m216|[39m       [35mconst[39m glyph [33m=[39m [35mthis[39m[33m.[39m#renderedChars[charpos]
+    [90m217|[39m       [35mconst[39m offset [33m=[39m [35mthis[39m[33m.[39m#inputOffsets[charpos]
+    [90m218|[39m       [35mreturn[39m offset [33m+[39m (mouseX [33m>[39m glyph[33m.[39mx [33m+[39m glyph[33m.[39mwidth [33m/[39m [34m2[39m [33m?[39m [34m1[39m [33m:[39m [34m0[39m)
+    [90m   |[39m                                       [31m^[39m
+    [90m219|[39m     }
+    [90m220|[39m     [90m// Out of text range, look at mouse coords.[39m
+[90m [2m❯[22m #setCursorFromPoint packages/svgcanvas/core/text-actions.js:[2m241:44[22m[39m
+[90m [2m❯[22m TextActions.mouseDown packages/svgcanvas/core/text-actions.js:[2m384:29[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m494:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/35]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/unit/text-actions.test.js[2m > [22mTextActions[2m > [22mIntegration scenarios[2m > [22mshould handle mouseUp with valid cursor position
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'x')[39m
+[36m [2m❯[22m #getIndexFromPoint packages/svgcanvas/core/text-actions.js:[2m218:39[22m[39m
+    [90m216|[39m       [35mconst[39m glyph [33m=[39m [35mthis[39m[33m.[39m#renderedChars[charpos]
+    [90m217|[39m       [35mconst[39m offset [33m=[39m [35mthis[39m[33m.[39m#inputOffsets[charpos]
+    [90m218|[39m       [35mreturn[39m offset [33m+[39m (mouseX [33m>[39m glyph[33m.[39mx [33m+[39m glyph[33m.[39mwidth [33m/[39m [34m2[39m [33m?[39m [34m1[39m [33m:[39m [34m0[39m)
+    [90m   |[39m                                       [31m^[39m
+    [90m219|[39m     }
+    [90m220|[39m     [90m// Out of text range, look at mouse coords.[39m
+[90m [2m❯[22m #setEndSelectionFromPoint packages/svgcanvas/core/text-actions.js:[2m254:39[22m[39m
+[90m [2m❯[22m TextActions.mouseUp packages/svgcanvas/core/text-actions.js:[2m410:35[22m[39m
+[90m [2m❯[22m tests/unit/text-actions.test.js:[2m502:25[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/35]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m35 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (43)[39m
+[2m   Start at [22m 12:18:50
+[2m   Duration [22m 921ms[2m (transform 88ms, setup 34ms, import 89ms, tests 62ms, environment 562ms)[22m
+
