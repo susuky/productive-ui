@@ -117,7 +117,7 @@ function render(run){
 function renderHistory(run){
  const link=(href,text)=>href?'<a href="'+esc(href)+'">'+esc(text)+'</a>':'';
  const record=(title,value,source)=>{
-  if(value==null||value===''||Array.isArray(value)&&!value.length)return '';
+  if(value==null||value===''||typeof value==='object'&&!Object.keys(value).length)return '';
   const content=typeof value==='string'?esc(value):esc(JSON.stringify(value,null,2));
   return '<dt>'+esc(title)+'</dt><dd><pre>'+content+'</pre>'+link(source,'Source')+'</dd>';
  };
