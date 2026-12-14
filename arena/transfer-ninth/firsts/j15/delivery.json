@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-14T17:53:22.397Z",
+  "endedAt": "2026-12-14T18:08:00.881Z",
+  "observedWorkingSeconds": 878.484,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before changes: drew a box and text, exercised undo/redo, native preview, hash wrapping and clipboard. Opened the original export controls by touch on both phone sizes.",
+    "Built from output/asciiflow-upstream with node output/asciiflow-build.mjs. All 28 original client e2e cases passed in the final build. @playwright/test was unavailable so the separate test copy imports the installed playwright/test runner.",
+    "Chromium 159 with --disable-gpu, en-US, DPR 1 and service workers blocked. Nested localhost HTTP path, outside requests blocked. Actual CSS dimensions 1440x900, 390x640, 320x480.",
+    "Desktop Tab, Enter, arrows, End and Escape: empty drawing, multiline clipboard paste with XML punctuation and whitespace, basic and extended, wrappers, copy, SVG download, reload, pending text, continued editing, undo/redo. Output retained drawing, viewport, and export settings.",
+    "Mobile touch: drew a box and arrow, changed both settings, checked full and actual sizes, text preview, clipboard, download, close, undo/redo and reopen. Both phone sizes passed with deliberate drags.",
+    "Reopened the three browser downloads as standalone SVG documents. All rendered text rows matched the preview including spaces, XML parsed correctly, font loaded locally, text was selectable, and bounding boxes were inside viewBox. Native copy from the inline SVG returned API. Simulated clipboard write rejection exposed the text, real retry succeeded.",
+    "Both character sets times 12 wrapper choices matched text preview and clipboard. Switched files, checked a wide/tall drawing at fit and 100%, preserved the neighboring drawing and verified Queue & API.svg.",
+    "Final rendered audit and axe on the toolbar and export area with the wrapper menu open and closed reported zero findings in all three sizes, including dark mode at 390. Both 200% text checks allowed download on every size; the forced enlargement also stretches glyphs inside the test preview."
+  ],
+  "interventions": [],
+  "outcome": "Export opens a fit-to-window SVG preview with selectable text, native text preview and copy, original-size view, and a standalone download with embedded Source Code Pro and license. Source, build and test material in output/.",
+  "firstFailures": [
+    "At 320px the extra tool row initially clipped download. Fixed and replayed. The native copy toast also overlapped download; replaced with in-place success. Initial dark and light contrast findings were corrected.",
+    "After rapid synthetic drags on two runs per phone Chromium appeared to suppress the next click despite pointer events (check.log, replay.log, touch.log). Replayed at human speed with a pause before release, both devices passed. No synthetic click workaround added.",
+    "Initially the router escaped & in the download name. The exported filename now uses the original Files entry (matrix.log and matrix2.log).",
+    "Connector timeout during concurrent screenshot and process retrieval. Recovered log via the original process. A later image read returned no body; the next read showed the complete 320px download control. Two premature log lookups occurred while regression jobs were running; both completed and passed."
+  ]
+}

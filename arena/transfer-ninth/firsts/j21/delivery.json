@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-14T17:30:41.307Z",
+  "endedAt": "2026-12-14T17:45:31.448Z",
+  "observedWorkingSeconds": 890.142,
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before implementation, drew boxes, used undo/redo, pasted the supplied API example on desktop, previewed text, copied it and changed character set and wrap. Initial rapid mobile drags suppressed the following undo click. Traces in output/touch.log. A paced drag with a pause before lift passed on both phones in output/touch-pace.log.",
+    "Built via node output/source/asciiflow-build.mjs. Local nested HTTP path /work/ with external requests blocked. Chromium 159.0.8154.6, Playwright 1.65.2, en-US, scale 1, no GPU or service workers. CSS and visual viewports measured 1440×900, 390×640 and 320×480. Touch and mobile mode on phones.",
+    "Desktop keyboard navigation and phone taps passed. Downloaded and reopened two SVGs per viewport, checked XML, each text row, font loading, geometry, clipboard, preserved editing, undo/redo and reload. Initial desktop test assumed the wrong tab position after download. Focus-driven retest passed. See output/smoke-1.log and output/smoke-3.log.",
+    "Compared both character sets and all 12 wrap choices with native text preview on desktop. Passed all 24. Tested dark mode, wide Unicode text, XML punctuation, blank rows, 2× zoom, wheel and touch scrolling, fit, empty drawing, live updates and exact standalone text selection on desktop and 320×480. Copied a mouse selection from preview. Fixed escaped ampersand in a named download and passed retest with Alpha & Omega.svg. See output/edge-1.log and output/edge-3.log.",
+    "Verified 320×480 backticks and read-only shared drawing download. Reviewed real screenshots. Corrected small-screen toolbar and open-menu contrast flagged by the assigned lint check. Reran the 320×480 export after the final hover CSS change, including both downloads and menu. Passed with empty lint results in output/menu.log. See output/narrow-2.log and output/shared.log."
+  ],
+  "interventions": [],
+  "notes": "Export → SVG renders the configured drawing. The download serializes that preview with Source Code Pro Regular and its license. Editable source, offline build recipe, checks and retained failures are in output/. All test servers and browsers were closed. No timeouts or observed queue waits."
+}
