@@ -4,7 +4,7 @@
   "purpose": "Restore canvas arrow movement after pointer-activated history actions, while keeping keyboard toolbar focus.",
   "firstSubmissionChanged": false,
   "frozenSkillChanged": false,
-  "reviewStatus": "failed independent-v25",
+  "reviewStatus": "failed independent-v26",
   "localVerification": {
     "observedAt": "2026-12-13T17:45:53.945Z",
     "originalReproductions": 3,
@@ -23,36 +23,38 @@
     ],
     "independentReview": "pending"
   },
-  "revision": "document-history-v25",
+  "revision": "document-history-v26",
   "localValidation": {
     "status": "passed-author-replay",
-    "evidence": "output/v25/report.md"
+    "evidence": "output/v26/readback.json",
+    "nativeSvg": 27,
+    "candidateFlows": 12,
+    "freshReopens": 3
   },
-  "updatedAt": "2026-12-14T05:07:10.003924+00:00",
-  "independentReview": "independent-v25",
-  "previousVersion": "reviewed-v24",
+  "updatedAt": "2026-12-14T05:22:40.399545+00:00",
+  "independentReview": "independent-v26",
+  "previousVersion": "reviewed-v25",
   "typingRepair": "Remove delayed automatic selection after new text creation; retain native textActions cursor.",
-  "patch": "reviewed-v25/first-to-v25.patch",
-  "change": "Use one input index for rendered text selection; independent review found Save clears the active text session.",
-  "incrementalPatch": "reviewed-v25/v24-to-v25.patch",
+  "patch": "reviewed-v26/first-to-v26.patch",
+  "change": "Preserve the native text editing session through Save and Save As; independent review retained phone double-tap selection failure.",
+  "incrementalPatch": "reviewed-v26/v25-to-v26.patch",
   "remainingObservedProblems": [
-    "Save or Save As clears text selection. Immediate Undo/Redo and typing do not continue editing the saved text."
+    "Phone double taps leave a collapsed text caret; replacing a word instead inserts within the word. See the independent review for incomplete historical, layer and desktop branches."
   ],
   "status": "failed-independent-review",
-  "reviewEntry": "reviewed-v25/site/index.html",
-  "reviewContract": "REVIEW-v25.md",
-  "frozenAt": "2026-12-14T04:32:12.567487+00:00",
-  "previousObservedProblems": "independent-v23/FINAL",
+  "reviewEntry": "reviewed-v26/site/index.html",
+  "reviewContract": "REVIEW-v26.md",
+  "frozenAt": "2026-12-14T04:57:35.814757+00:00",
+  "previousObservedProblems": "independent-v25/FINAL",
   "latestIndependent": {
-    "version": "v25",
-    "status": "failed",
-    "evidence": "independent-v25/FINAL",
-    "results": "independent-v25/results.json"
-  },
-  "upstreamPatch": "reviewed-v25/upstream-to-v25.patch",
-  "currentDevelopment": {
     "version": "v26",
-    "status": "pending-independent-review",
-    "frozenAt": "2026-12-14T04:57:35.814757+00:00"
+    "status": "failed",
+    "evidence": "independent-v26/FINAL",
+    "results": "independent-v26/results.json"
+  },
+  "upstreamPatch": "reviewed-v26/upstream-to-v26.patch",
+  "currentDevelopment": {
+    "version": "v27",
+    "status": "in-progress-not-frozen"
   }
 }

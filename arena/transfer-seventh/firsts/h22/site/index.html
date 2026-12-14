@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#113f38">
+<title>March studio receipts · Receipt matching</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="ledger.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="bank" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5v1H2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+  <symbol id="bill" viewBox="0 0 24 24"><path d="M5 22V2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2zM9 9h6m-6 4h4"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M3 10h11a6 6 0 0 1 0 12H8M3 10l6-6m-6 6 6 6" transform="translate(0 -1)"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v4M3 20l3-8h16l-3 8z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M11 10v10"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#11453d"/><path fill="#cbf59c" d="M8 9h14v6H14v10l-6 6z"/><path fill="white" d="M32 31H18v-6h8V15l6-6z"/><path d="M13 27 27 13" stroke="#cbf59c" stroke-width="4"/></svg>
+    <h1>March studio receipts</h1>
+    <span id="saved">Local workspace</span>
+  </div>
+  <div class="tools">
+    <button id="undoBtn" aria-label="Undo" disabled><svg><use href="#undo"/></svg><span>Undo</span></button>
+    <button id="redoBtn" aria-label="Redo" disabled><svg><use href="#undo"/></svg><span>Redo</span></button>
+    <div class="files">
+      <button id="filesBtn" aria-expanded="false" aria-controls="fileActions">Files<svg><use href="#down"/></svg></button>
+      <div id="fileActions">
+        <button id="openBtn"><svg><use href="#open"/></svg>Open JSON</button>
+        <button id="jsonBtn"><svg><use href="#download"/></svg>Download JSON</button>
+        <button id="csvBtn"><svg><use href="#table"/></svg>Export CSV</button>
+        <span id="mobileSaved"></span>
+      </div>
+    </div>
+    <input type="file" id="openFile" accept=".json,application/json" aria-label="Open workspace JSON" hidden>
+  </div>
+</header>
+<main>
+  <nav aria-label="Workspace">
+    <button data-tab="receipts">Receipts</button>
+    <button data-tab="invoices">Invoices</button>
+    <button data-tab="allocations">Allocations <span id="tabCount"></span></button>
+  </nav>
+  <section class="book" id="receipts" aria-label="Receipts"></section>
+  <section class="book" id="invoices" aria-label="Invoices"></section>
+  <form id="slip" aria-label="Match receipt to invoice" novalidate>
+    <div class="topline">
+      <h2 id="mode">New allocation</h2>
+      <div id="editing" hidden><button type="button" id="remove">Remove</button><button type="button" id="cancel">Cancel</button></div>
+    </div>
+    <div class="pair">
+      <button type="button" id="from" class="end"></button>
+      <svg class="link"><use href="#arrow"/></svg>
+      <button type="button" id="to" class="end"></button>
+    </div>
+    <div class="tear"></div>
+    <div class="amountTitle">
+      <label for="amount">Amount <span>(USD)</span></label>
+      <span id="limit"></span>
+    </div>
+    <div class="enter">
+      <div class="money">
+        <label for="amount">$</label>
+        <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount (USD)" aria-describedby="limit message">
+        <button type="button" id="max">Max</button>
+      </div>
+      <button type="submit" id="allocate"><span>Allocate</span><svg><use href="#arrow"/></svg></button>
+    </div>
+    <div role="status" id="message"></div>
+  </form>
+  <section id="allocations" aria-label="Current allocations">
+    <div class="summary"><h2>Allocations <span id="count"></span></h2><b id="sum"></b></div>
+    <div id="matches"></div>
+  </section>
+</main>
+<template id="ledgerList">
+  <div class="bookhead">
+    <div class="bookTitle"><h2></h2><div class="total"></div></div>
+    <div class="filters">
+      <div class="query">
+        <svg><use href="#search"/></svg><input type="search" autocomplete="off" spellcheck="false">
+        <button type="button" class="clear" hidden><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="chooser">
+        <button class="status" aria-expanded="false"><svg><use href="#filter"/></svg><span>All</span><svg><use href="#down"/></svg></button>
+        <div class="options" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="list"></div>
+</template>
+<dialog aria-labelledby="openTitle">
+  <h2 id="openTitle">Open workspace?</h2>
+  <p id="openText"></p>
+  <div><button id="cancelOpen">Cancel</button><button id="confirmOpen">Open workspace</button></div>
+</dialog>
+</body>
+</html>
