@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-14T00:30:48Z",
+  "endedAt": "2026-12-14T00:45:28Z",
+  "observedWorkingSeconds": 880,
+  "observedQueueSeconds": 0,
+  "queueNote": "Two connector calls briefly returned queued. No separate queue interval was measurable, so all tool time is counted as working time.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "changes": "GraphvizOnline with original Ace, examples, split and full views, direct adjacency from Graphviz JSON0 and multiline notes keyed by DOT ID. Blue node and incident edges update in place. Share uses local compressed graph URLs with separate review metadata. Open and save review files through File. Original modified sources retained in site/upstream alongside the shared runtime in site.",
+  "checks": [
+    {
+      "result": "pass",
+      "evidence": "output/final.log",
+      "check": "Chromium en-US DPR 1, HTTP /app/ with outside requests blocked. Actual CSS dimensions 1440x900 desktop, 390x640 touch and 320x480 touch. Selected both Check nodes directly, checked incoming and outgoing lists, entered independent multilingual multiline notes, used neighbor navigation, kept zoom through DOT view, switched to neato, copied shared URL, reloaded, reopened on the next size in a clean context, opened the original example, imported the downloaded review and rechecked both notes."
+    },
+    {
+      "result": "pass",
+      "evidence": "output/native4.log",
+      "check": "All three viewports downloaded SVG, PNG, JSON, XDOT, plain and PS from native output, switched through raw SVG, edited Ace with quoted IDs, duplicate edges and a changed label, recovered syntax errors via Undo, tested clipboard paste and applied Monokai via native settings. Desktop mouse pan and splitter, keyboard Find, Ctrl+comma and Tab to Enter on a node passed."
+    },
+    {
+      "result": "pass",
+      "evidence": "output/engines2.log",
+      "check": "All ten engines with positioned input at all three sizes, note and selection retained, source and sink empty lists, malformed review rejected with active note preserved."
+    },
+    {
+      "result": "pass",
+      "evidence": "output/position.log",
+      "check": "Ace selection retained at identical position through a Diagram to DOT round trip at all sizes. Reopened edited graph via Share in clean contexts and verified selected ID, new direct neighbor and previous note."
+    },
+    {
+      "result": "pass",
+      "evidence": "output/inspect-final/report.json",
+      "check": "Three browser screenshots, no lint findings, runtime console errors, broken images or page overflow. Reviewed desktop and phone captures directly."
+    }
+  ],
+  "firstPassIssues": [
+    "Supplied baseline phones used 980 CSS pixels. Added viewport and mobile views. See output/baseline.log.",
+    "Chromium was absent on shell PATH. Used installed Playwright executable. Initial Node import of the browser Viz bundle did not expose instance, inspected the supplied UMD exports instead.",
+    "First settings and note captures showed a blank numeric font-size setting and clipped option suffix. Used numeric size and compact marker.",
+    "Native1 targeted a noninteractive Ace line. Switched to visible Ace content. Native2 and native3 had shortcut timeouts following focus changes. Routed focused keyboard commands to Ace and rechecked after focus settled. See output/native1.log through output/native4.log.",
+    "Initial two guide screenshot launches exited early. A shorter in-run temporary profile path worked. Guide then flagged small mobile select fonts. Raised to 16px. Long engine name and overlapping patchwork labels on narrow tiles fixed for preview. See output/inspect-first.log, output/inspect-second.log, output/inspect-third.log and output/engines1-patchwork-320.png."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [
+    "No independent reviewer under single-worker assignment. Phone checks used Chromium touch emulation. A physical phone keyboard, multi-touch pinch and remote URL fetches were not exercised."
+  ],
+  "evidence": "output/ contains the browser scripts, baseline and iteration logs, PNG captures, shared URLs and downloaded outputs. All temporary servers and browsers stopped."
+}

@@ -1,0 +1,64 @@
+- banner:
+  - button "Undo meet import": Undo
+  - button "Redo" [disabled]
+  - button "Import"
+  - button "Export"
+  - button "Print sheets": Print
+- main:
+  - heading "Riverside Club Meet" [level=1]
+  - time: Mar 20, 2027
+  - navigation "Events":
+    - button "50 m Freestyle" [pressed]
+    - button "100 m Freestyle Draft": 100 m Freestyle
+  - button "Reseed"
+  - status: meet import
+  - region "Heat 1":
+    - heading "Heat 1" [level=2]
+    - text: 5 swimming · 1 vacant
+    - button "Edit heat 1, lane 1 Lucas Kao East · S010 00:37.00"
+    - button "Swap or move Lucas Kao · East · S010, Heat 1, lane 1"
+    - button "Edit heat 1, lane 2 Noah Lin North, Masters · S002 00:31.85"
+    - button "Swap or move Noah Lin · North, Masters · S002, Heat 1, lane 2"
+    - button "Edit heat 1, lane 3 Mila Wong East · S003 00:34.20"
+    - button "Swap or move Mila Wong · East · S003, Heat 1, lane 3"
+    - button "Edit heat 1, lane 4 Zoe Wang West · S011 00:34.75"
+    - button "Swap or move Zoe Wang · West · S011, Heat 1, lane 4"
+    - button "Fill heat 1, lane 5 Vacant Fill lane"
+    - button "Edit heat 1, lane 6 Leo Yang South · S012 Unseeded"
+    - button "Swap or move Leo Yang · South · S012, Heat 1, lane 6"
+  - region "Heat 2":
+    - heading "Heat 2" [level=2]
+    - text: 6 swimming
+    - button "Edit heat 2, lane 1 Oliver Tsai South · S008 00:32.95"
+    - button "Swap or move Oliver Tsai · South · S008, Heat 2, lane 1"
+    - button "Edit heat 2, lane 2 Ava Chen South · S007 00:29.04 Corrected"
+    - button "Swap or move Ava Chen · South · S007, Heat 2, lane 2"
+    - button "Edit heat 2, lane 3 Liam Wu East · S004 00:30.90"
+    - button "Swap or move Liam Wu · East · S004, Heat 2, lane 3"
+    - button "Edit heat 2, lane 4 Chloe Huang North · S009 00:31.20"
+    - button "Swap or move Chloe Huang · North · S009, Heat 2, lane 4"
+    - button "Edit heat 2, lane 5 Ava Chen North · S001 00:32.40"
+    - button "Swap or move Ava Chen · North · S001, Heat 2, lane 5"
+    - button "Edit heat 2, lane 6 Emma Chen West · S005 00:33.05"
+    - button "Swap or move Emma Chen · West · S005, Heat 2, lane 6"
+  - heading "Scratches" [level=2]
+  - text: "1"
+  - button "Edit Scratched, prior H1 · L2 – Ethan Lee Scratch · H1 · L2 West · S006 00:35.60"
+- dialog "Reseed 50 m Freestyle?":
+  - heading "Reseed 50 m Freestyle?" [level=2]
+  - button "Close"
+  - paragraph: Replace manual placements using saved times. The fastest six swim last. Scratches stay out.
+  - list:
+    - listitem: Ava Chen North · S001 H2 · L5 → H2 · L1
+    - listitem: Noah Lin North, Masters · S002 H1 · L2 → H2 · L5
+    - listitem: Mila Wong East · S003 H1 · L3 → H1 · L4
+    - listitem: Liam Wu East · S004 H2 · L3 → H2 · L4
+    - listitem: Emma Chen West · S005 H2 · L6 → H1 · L3
+    - listitem: Ava Chen South · S007 H2 · L2 → H2 · L3
+    - listitem: Oliver Tsai South · S008 H2 · L1 → H2 · L6
+    - listitem: Chloe Huang North · S009 H2 · L4 → H2 · L2
+    - listitem: Lucas Kao East · S010 H1 · L1 → H1 · L5
+    - listitem: Zoe Wang West · S011 H1 · L4 → H1 · L2
+    - listitem: Leo Yang South · S012 H1 · L6 → H1 · L1
+  - button "Cancel"
+  - button "Reseed event"
