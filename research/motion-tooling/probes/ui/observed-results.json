@@ -1,0 +1,113 @@
+{
+  "checkedAtTaipei": "2026-12-15",
+  "numeric": {
+    "environment": {
+      "node": "v24.24.0"
+    },
+    "observations": [
+      {
+        "library": "Ola 1.2.2",
+        "name": "numeric interpolation",
+        "classification": "capability",
+        "midpoint": 50.00000000000284,
+        "endpoint": 100,
+        "inputMutated": true
+      },
+      {
+        "library": "Ola 1.2.2",
+        "name": "retarget preserves position and velocity",
+        "classification": "capability",
+        "beforePosition": 50.00000000000284,
+        "afterPosition": 50.00000000000284,
+        "beforeVelocity": 499.99999999999994,
+        "afterVelocity": 499.99999999999994
+      },
+      {
+        "library": "Ola 1.2.2",
+        "name": "zero duration passed to set retains previous duration",
+        "classification": "integration_contract",
+        "requestedTarget": 100,
+        "observed": 0,
+        "durationSeconds": 0.3
+      },
+      {
+        "library": "Ola 1.2.2",
+        "name": "rewrapping the same input object",
+        "classification": "integration_contract",
+        "error": "Cannot redefine property: _x"
+      },
+      {
+        "library": "Shifty 3.0.9",
+        "name": "numeric tween and seek",
+        "classification": "capability",
+        "midpoint": 50
+      },
+      {
+        "library": "Shifty 3.0.9",
+        "name": "stop resolves completion and heartbeat keeps scheduling",
+        "classification": "integration_contract",
+        "completionResolved": true,
+        "queuedCallbacksBefore": 1,
+        "queuedCallbacksAfterDrainingOne": 1
+      },
+      {
+        "library": "Shifty 3.0.9",
+        "name": "cancel then dispose",
+        "classification": "correct_cleanup",
+        "cancellationObserved": true
+      },
+      {
+        "library": "Shifty 3.0.9",
+        "name": "dispose without stopping an active tween",
+        "classification": "api_misuse",
+        "error": "Cannot read properties of undefined (reading 'length')"
+      },
+      {
+        "library": "CreateJS TweenJS",
+        "name": "seek, override and target cleanup",
+        "classification": "capability",
+        "packageVersion": "1.0.2",
+        "bundleReportedVersion": "1.0.0",
+        "bundleBuildDate": "Thu, 14 Sep 2017 19:47:47 GMT",
+        "midpoint": 50,
+        "replacementMidpoint": 50,
+        "activeAfterRemove": false
+      }
+    ],
+    "rerunByParentOnLl1": "exit 0"
+  },
+  "lottie": {
+    "version": "5.13.0",
+    "observedBy": "parent on ll1",
+    "observations": [
+      {
+        "name": "SVG render and autoplay under reduced motion",
+        "classification": "integration_contract",
+        "reduceMotion": true,
+        "isPaused": false,
+        "frameAdvanced": true,
+        "renderedSvgAndPath": true
+      },
+      {
+        "name": "goToAndStop(30,true)",
+        "classification": "capability",
+        "currentFrame": 30,
+        "isPaused": true
+      },
+      {
+        "name": "destroy removes DOM and registration",
+        "classification": "correct_cleanup",
+        "domChildren": 0,
+        "registryCount": 0
+      },
+      {
+        "name": "20 mount/seek/destroy cycles",
+        "classification": "correct_cleanup",
+        "cycles": 20,
+        "domChildren": 0,
+        "registryCount": 0,
+        "pageErrors": []
+      }
+    ]
+  }
+}

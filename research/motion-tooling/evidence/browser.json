@@ -1,0 +1,208 @@
+{
+  "versions": {
+    "motion": "15.0.2",
+    "animejs": "5.0.1",
+    "konva": "10.14.0",
+    "react": "19.3.1"
+  },
+  "browser": "152.0.7977.82",
+  "checks": [
+    {
+      "name": "existing WAAPI interrupted position is continuous",
+      "ok": true,
+      "actual": {
+        "before": 144.538,
+        "after": 144.538,
+        "endpoint": "translateX(40px)"
+      },
+      "expected": "difference < 0.5px"
+    },
+    {
+      "name": "React keyed DOM order commits during layout animation",
+      "ok": true,
+      "actual": [
+        "Gamma",
+        "Beta",
+        "Alpha"
+      ],
+      "expected": [
+        "Gamma",
+        "Beta",
+        "Alpha"
+      ]
+    },
+    {
+      "name": "React layout retarget retains three keyed records",
+      "ok": true,
+      "actual": [
+        "Alpha",
+        "Beta",
+        "Gamma"
+      ],
+      "expected": [
+        "Alpha",
+        "Beta",
+        "Gamma"
+      ]
+    },
+    {
+      "name": "React exit retains painted node and marks it inert",
+      "ok": true,
+      "actual": {
+        "retained": true,
+        "inert": true
+      },
+      "expected": {
+        "retained": true,
+        "inert": true
+      }
+    },
+    {
+      "name": "React reenter removes inert and retains input",
+      "ok": true,
+      "actual": {
+        "inert": false,
+        "value": "Retain this note"
+      },
+      "expected": {
+        "inert": false,
+        "value": "Retain this note"
+      }
+    },
+    {
+      "name": "Anime overlapping timeline controls object and DOM",
+      "ok": true,
+      "actual": {
+        "progress": 100,
+        "duration": 600,
+        "transform": "translateX(70px)",
+        "opacity": "0.7",
+        "path": "1000 0"
+      },
+      "expected": "progress=100, duration=600, x=70px, opacity=0.7"
+    },
+    {
+      "name": "Anime scope reverts authored box styles",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "name": "Konva hit graph chooses top overlapping node",
+      "ok": true,
+      "actual": "block",
+      "expected": "block"
+    },
+    {
+      "name": "Konva real pointer event reaches top shape",
+      "ok": true,
+      "actual": [
+        "block"
+      ],
+      "expected": [
+        "block"
+      ]
+    },
+    {
+      "name": "Konva hit graph follows scene ordering",
+      "ok": true,
+      "actual": "disk",
+      "expected": "disk"
+    },
+    {
+      "name": "Konva native drag commits object coordinates",
+      "ok": true,
+      "actual": {
+        "x": 140,
+        "y": 120
+      },
+      "expected": {
+        "x": 140,
+        "y": 120
+      }
+    },
+    {
+      "name": "Konva JSON restores edited geometry",
+      "ok": true,
+      "actual": {
+        "x": 140,
+        "y": 120
+      },
+      "expected": {
+        "x": 140,
+        "y": 120
+      }
+    },
+    {
+      "name": "Konva destroy removes stage canvas",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "MotionConfig user honors reduced motion at navigation",
+      "ok": true,
+      "actual": 160,
+      "expected": 160
+    },
+    {
+      "name": "Anime scope selects reduced-motion branch at navigation",
+      "ok": true,
+      "actual": "true",
+      "expected": "true"
+    },
+    {
+      "name": "Anime scope refreshes on live media change",
+      "ok": true,
+      "actual": "true",
+      "expected": "true"
+    }
+  ],
+  "observations": [
+    {
+      "name": "layout intermediate transforms",
+      "value": [
+        "matrix(1, 0, 0, 1, 0, 53.2038)",
+        "none",
+        "matrix(1, 0, 0, 1, 0, -53.2038)"
+      ]
+    },
+    {
+      "name": "Anime timeline sampled at 400ms",
+      "value": {
+        "progress": 100,
+        "duration": 600,
+        "transform": "translateX(70px)",
+        "opacity": "0.7",
+        "path": "1000 0"
+      }
+    },
+    {
+      "name": "Motion default compared with explicit user policy under reduced motion",
+      "value": {
+        "configured-x": 160,
+        "default-x": 19.4395
+      }
+    },
+    {
+      "name": "live reduced-motion preference during Motion transition",
+      "value": {
+        "matches": true,
+        "configuredX": 37.1637,
+        "anime": "true"
+      }
+    },
+    {
+      "name": "Motion current hook and next transition after live preference change",
+      "value": {
+        "liveHook": "false",
+        "nextMove": {
+          "configuredX": 139.841,
+          "hook": "false",
+          "matches": true
+        }
+      }
+    }
+  ],
+  "errors": []
+}

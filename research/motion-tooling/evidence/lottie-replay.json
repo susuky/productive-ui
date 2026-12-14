@@ -1,0 +1,45 @@
+{
+  "observedAt": "2026-12-14T20:38:50.065Z",
+  "environment": {
+    "node": "v24.15.0",
+    "browser": "152.0.7977.82"
+  },
+  "cases": [
+    {
+      "library": "Lottie-web 5.13.0",
+      "name": "rendered SVG and autoplay under reduced motion",
+      "classification": "integration_contract",
+      "version": "5.13.0",
+      "reduceMotion": true,
+      "isPaused": false,
+      "currentFrame": 1.0010399999999997,
+      "svgCount": 1,
+      "pathCount": 1,
+      "registryCount": 1,
+      "consequence": "Player must receive an explicit static-frame/reduced-motion policy from its host."
+    },
+    {
+      "library": "Lottie-web 5.13.0",
+      "name": "explicit static frame",
+      "classification": "capability",
+      "currentFrame": 30,
+      "isPaused": true
+    },
+    {
+      "library": "Lottie-web 5.13.0",
+      "name": "destroy removes DOM and registration",
+      "classification": "correct_cleanup",
+      "domChildren": 0,
+      "registryCount": 0
+    },
+    {
+      "library": "Lottie-web 5.13.0",
+      "name": "20 mount/seek/destroy cycles",
+      "classification": "correct_cleanup",
+      "cycles": 20,
+      "domChildren": 0,
+      "registryCount": 0,
+      "pageErrors": []
+    }
+  ]
+}

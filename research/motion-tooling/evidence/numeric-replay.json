@@ -1,0 +1,80 @@
+{
+  "observedAt": "2026-12-14T20:38:49.997Z",
+  "environment": {
+    "node": "v24.15.0"
+  },
+  "cases": [
+    {
+      "library": "Ola 1.2.2",
+      "name": "numeric interpolation",
+      "classification": "capability",
+      "midpoint": 50.00000000000284,
+      "endpoint": 100,
+      "inputMutated": true
+    },
+    {
+      "library": "Ola 1.2.2",
+      "name": "retarget preserves position and velocity",
+      "classification": "capability",
+      "beforePosition": 50.00000000000284,
+      "afterPosition": 50.00000000000284,
+      "beforeVelocity": 499.99999999999994,
+      "afterVelocity": 499.99999999999994
+    },
+    {
+      "library": "Ola 1.2.2",
+      "name": "zero duration passed to set retains previous duration",
+      "classification": "integration_contract",
+      "requestedTarget": 100,
+      "observed": 0,
+      "durationSeconds": 0.3,
+      "consequence": "Use the target directly for reduced motion; set(values,0) is not a snap API."
+    },
+    {
+      "library": "Ola 1.2.2",
+      "name": "rewrapping the same input object",
+      "classification": "integration_contract",
+      "error": "Cannot redefine property: _x",
+      "consequence": "Construct from a fresh numeric object, outside repeated render paths."
+    },
+    {
+      "library": "Shifty 3.0.9",
+      "name": "numeric tween and seek",
+      "classification": "capability",
+      "midpoint": 50
+    },
+    {
+      "library": "Shifty 3.0.9",
+      "name": "stop resolves completion and heartbeat keeps scheduling",
+      "classification": "integration_contract",
+      "completionResolved": true,
+      "queuedCallbacksBefore": 1,
+      "queuedCallbacksAfterDrainingOne": 1,
+      "consequence": "Stop is a successful completion path. Owners of a shared engine decide when to turn its scheduler off."
+    },
+    {
+      "library": "Shifty 3.0.9",
+      "name": "cancel then dispose",
+      "classification": "correct_cleanup",
+      "cancellationObserved": true
+    },
+    {
+      "library": "Shifty 3.0.9",
+      "name": "dispose without stopping an active tween",
+      "classification": "api_misuse",
+      "error": "Cannot read properties of undefined (reading 'length')",
+      "consequence": "dispose deletes fields; stop/cancel first. This case is not reported as a library defect."
+    },
+    {
+      "library": "CreateJS TweenJS",
+      "name": "seek, override and target cleanup",
+      "classification": "capability",
+      "packageVersion": "1.0.2",
+      "bundleReportedVersion": "1.0.0",
+      "bundleBuildDate": "Thu, 14 Sep 2017 19:47:47 GMT",
+      "midpoint": 50,
+      "replacementMidpoint": 50,
+      "activeAfterRemove": false
+    }
+  ]
+}
