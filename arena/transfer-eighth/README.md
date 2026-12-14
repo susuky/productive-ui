@@ -70,3 +70,8 @@ python3 -m http.server 8408 --bind 127.0.0.1 --directory .artifacts/replays/eigh
 Open the local server, follow `comparison.json` and `REVIEW.md`, and use the original native files. To make a fresh visual judgment, save it before opening `judging/` or the recorded review. [Recompute source](recompute.py), [replay preparation](prepare-replay.py) and [fixed checks](judging/) are included.
 
 The public site adds per-run storage scope and indexing metadata during the Pages build. Original first submissions remain available unchanged under `firsts/`. Public guides, products, source and research preserve their respective licenses.
+
+
+## 作者輸出封存
+
+較大的首次作者 output/ 以同層 author-output.tar.xz 保存，包含原始測試、截圖、失敗與程式。於該首次交付目錄執行 tar -xJf author-output.tar.xz 恢復原路徑。[封存說明及原始版本](../author-output-archives.md)提供完整索引；可用產品、匿名原判和原生下載維持原入口。

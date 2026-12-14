@@ -1,6 +1,0 @@
-- Desktop keyboard users investigate bookings in Sqlime and return on compact touch screens.
-- The existing SQL editor and Run action stay primary. Named queries sit beside it and fold into the current-query selector on phones.
-- Keep the original header, editor, command bar, table and settings. Expose the original narrow-screen toolbar in Files.
-- Switch instantly between drafts while preserving the working database. A single working area keeps the result next to the query.
-- Use Sqlime’s native sans and monospace stacks, citrus logo, white surface and blue actions. A light blue selection and heavier title identify the current query.
-- Update active state without motion. Show local persistence, reversible removal and actionable import errors inline. Use native dialogs for editing and switching on phones.

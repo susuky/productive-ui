@@ -88,3 +88,8 @@ git archive c2507b505dbaf8556fb5dc75fbaa2e16c2c1ec4c arena/transfer-seventh/revi
 ```
 
 原圖與當時原判位於 `$destination/arena/transfer-seventh/reviews/`；上方重算及重播命令仍使用目前保留的資料與程式。
+
+
+## 作者輸出封存
+
+較大的首次作者 output/ 以同層 author-output.tar.xz 保存，包含原始測試、截圖、失敗與程式。於該首次交付目錄執行 tar -xJf author-output.tar.xz 恢復原路徑。[封存說明及原始版本](../author-output-archives.md)提供完整索引；可用產品、匿名原判和原生下載維持原入口。
