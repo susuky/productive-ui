@@ -1,0 +1,67 @@
+{
+  "startedAt": "2026-12-14T03:27:56Z",
+  "endedAt": "2026-12-14T03:42:40Z",
+  "observedWorkingSeconds": 884,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "check": "Original data and runtime",
+      "result": "Passed. Local HTTP at /workspace/standalone/ with external requests blocked during product runs. All six receipts, five invoices and original non-matching fields exactly compared after download, including Unicode, quotes and line breaks. No page errors or external requests in the product journeys.",
+      "evidence": "output/release-qa.log"
+    },
+    {
+      "check": "Desktop keyboard matching",
+      "result": "Passed. 1440×900 en-US, scale 1. Tab and Enter through independent search and status filters, partial and full matches. PAY-903 to INV-2403 for 12345 cents left 7655 available and 13655 owed. PAY-905 paid another 6000. PAY-901 split across INV-2401 and INV-2402. Edit, remove, undo twice, reload, undo and redo passed. Empty, missing side, zero, negative, incomplete decimal, three decimals, exponent, receipt excess and invoice excess did not commit.",
+      "evidence": "output/qa.mjs"
+    },
+    {
+      "check": "Closed tab and retry",
+      "result": "Passed. Closed a tab after allocating $338.75, opened a new one and undid the restored allocation. Invalid workspace followed by valid retry recovered the four exported matches.",
+      "evidence": "output/reopen.log"
+    },
+    {
+      "check": "Filtered export and fresh clients",
+      "result": "Passed. Compared the full four-row CSV including header and integer cents. Opened the downloaded JSON in a fresh 390×640 touch context, compared full workspace, reloaded, undid, changed to $49.99 and exported again. Fresh 320×480 touch context opened that file, reloaded, undid and continued with PAY-906 to INV-2405 for $125. Both rejected an invalid workspace and preserved previous work.",
+      "evidence": [
+        "output/release-transfer.json",
+        "output/release-matches.csv",
+        "output/release-390.json",
+        "output/release-320.json"
+      ]
+    },
+    {
+      "check": "Phone touch",
+      "result": "Passed. Actual CSS viewports 390×640 and 320×480, en-US, scale 1, isMobile and hasTouch. Touchscreen taps and browser touch swipes. Filtered both lists away from the selected Ari Lee pair, preserved draft, rejected excess and completed the intended $123.45 allocation. Changed to $175, reloaded, undid and redid.",
+      "evidence": "output/mobile.log"
+    },
+    {
+      "check": "Rendered audit and text enlargement",
+      "result": "Passed in the changed state at all three sizes. auditInterface with body, 12 px text and 24 px target recorded zero findings, axe recorded no violations. Both 2× text modes reported complete with zero rendered findings and no horizontal page overflow.",
+      "evidence": "output/release-audit.log"
+    },
+    {
+      "check": "Design inspection",
+      "result": "Compared two paired-balance arrangements at 320×480 and inspected the resulting product in desktop and phone states.",
+      "evidence": [
+        "output/design.md",
+        "output/studies.png",
+        "output/1440-result.png",
+        "output/320-phone-filter.png",
+        "output/390-second-continued.png"
+      ]
+    }
+  ],
+  "failures": [
+    "Initial audits exposed missing phone Files label, mismatched accessible names and 2× mobile text crowding. The second run retained a desktop allocation-count name mismatch. Corrected and reran. See output/first-audit.log and output/second-audit.log.",
+    "Initial 320×480 transfer journey attempted to tap PAY-906 after one short swipe while it was still beneath the allocation area. Replayed using two touch swipes. See output/initial-qa.log and output/release-qa.log.",
+    "Development probe for optional Brotli support failed. Used the original local variable TTF and its license.",
+    "One command containing multiple source writes returned no result. Checked the intended paths, confirmed they were unchanged, and applied smaller edits."
+  ],
+  "unfinished": [],
+  "interruptions": [],
+  "interventions": []
+}

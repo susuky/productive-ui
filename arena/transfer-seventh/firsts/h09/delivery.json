@@ -1,0 +1,187 @@
+{
+  "startedAt": "2026-12-14T02:56:06.698Z",
+  "endedAt": "2026-12-14T03:10:22.839Z",
+  "observedWorkingSeconds": 856.141,
+  "observedQueueSeconds": 0,
+  "elapsedSeconds": 856.141,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "outcome": "completed",
+  "workflow": "Open an illustration or project, edit and choose Pin before. Make more edits and choose Compare. Drag on the artwork or use the focused divider with arrow keys. Edit returns to the native canvas. Export split PNG downloads the last split. Save project and native File > Save As both save a miniPaint JSON with optional comparison data. Open that JSON in this editor to restore the pin and split.",
+  "checks": [
+    {
+      "name": "Native editor baseline",
+      "result": "Original miniPaint loaded at 1440 × 900, 390 × 640 and 320 × 480. Opened its mobile panels.",
+      "log": "output/native.log"
+    },
+    {
+      "name": "End-to-end checks over loopback HTTP with external requests blocked",
+      "result": "passed",
+      "locale": "en-US",
+      "runs": [
+        {
+          "width": 1440,
+          "checks": [
+            "native File > Open > Open File harbor-draft.json",
+            "brush before pin",
+            "pin, paint again",
+            "review modes, divider mouse & keyboard",
+            "pixel-perfect split",
+            "editor unchanged, portable saved",
+            "undo, compare, redo, compare",
+            "hide and show active layer",
+            "native complete PNG",
+            "native JSON preserved layers",
+            "select tool and manually selected image layer preserved",
+            "cancel and replace before",
+            "fresh context restored comparison and accepted edit",
+            "ordinary miniPaint reopens JSON and matching layers"
+          ],
+          "touchStarts": 0,
+          "success": true,
+          "cssViewport": [
+            1440,
+            900
+          ],
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "splitAtPixel": 85,
+          "splitPNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "nativePNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "freshEditSplitPNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "screenshot": "output/split-1440.png"
+        },
+        {
+          "width": 390,
+          "checks": [
+            "native File > Open > Open File harbor.png",
+            "brush before pin",
+            "pin, paint again",
+            "review modes, divider touch",
+            "pixel-perfect split",
+            "editor unchanged, portable saved",
+            "undo, compare, redo, compare",
+            "hide and show active layer",
+            "native complete PNG",
+            "native JSON preserved layers",
+            "select tool and manually selected image layer preserved",
+            "cancel and replace before",
+            "fresh context restored comparison and accepted edit",
+            "ordinary miniPaint reopens JSON and matching layers"
+          ],
+          "touchStarts": 51,
+          "success": true,
+          "cssViewport": [
+            390,
+            640
+          ],
+          "deviceScaleFactor": 1,
+          "isMobile": true,
+          "hasTouch": true,
+          "splitAtPixel": 75,
+          "splitPNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "nativePNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "freshEditSplitPNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "screenshot": "output/split-390.png"
+        },
+        {
+          "width": 320,
+          "checks": [
+            "native File > Open > Open File harbor-draft.json",
+            "brush before pin",
+            "pin, paint again",
+            "review modes, divider touch",
+            "pixel-perfect split",
+            "editor unchanged, portable saved",
+            "undo, compare, redo, compare",
+            "hide and show active layer",
+            "native complete PNG",
+            "native JSON preserved layers",
+            "select tool and manually selected image layer preserved",
+            "cancel and replace before",
+            "fresh context restored comparison and accepted edit",
+            "ordinary miniPaint reopens JSON and matching layers"
+          ],
+          "touchStarts": 51,
+          "success": true,
+          "cssViewport": [
+            320,
+            480
+          ],
+          "deviceScaleFactor": 1,
+          "isMobile": true,
+          "hasTouch": true,
+          "splitAtPixel": 75,
+          "splitPNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "nativePNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "freshEditSplitPNG": {
+            "width": 240,
+            "height": 160,
+            "mismatchedRGBAChannels": 0
+          },
+          "screenshot": "output/split-320.png"
+        }
+      ],
+      "log": "output/check-4.log",
+      "script": "output/check.cjs"
+    },
+    {
+      "name": "Independent 137 × 289 portrait PNG",
+      "result": "Passed at 1440 and 320. Desktop Home and End exports match all after and all before, respectively.",
+      "log": "output/portrait-2.log"
+    },
+    {
+      "name": "Cross-viewport portable JSON",
+      "result": "Desktop to 320 and 390 to desktop both restored layer IDs, selected layer, before pixels and divider. An additional native edit left the pin and position unchanged.",
+      "log": "output/transfer.log"
+    }
+  ],
+  "priorFailures": [
+    "The first desktop file chooser wait timed out. A listener before keyboard navigation made the chooser observable. The initial phone export test looked for a select instead of the native checked radio. See output/check-1.log.",
+    "Initial split screenshots exposed miniPaint canvas stacking above the handle. Set explicit stacking order and inspected the corrected screenshots.",
+    "Tab repeatedly focused the native layer color wrapper after drawing. Updated focus handling and document order. See output/check-2.log and output/order.log.",
+    "The portrait test initially used Shift+Tab from export to reach the divider. The correct traversal is Tab. See output/portrait.log."
+  ],
+  "limitations": [
+    "Ordinary miniPaint opens the editable layers and ignores the optional comparison field. Use this version to preserve that field when resaving."
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "timingNote": "No separately measured queue interval was deducted. Elapsed time includes all command and browser waits."
+}

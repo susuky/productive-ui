@@ -1,0 +1,18 @@
+viewport [ 1440, 900, 1440, 900, 'en-US', 0 ]
+PASS Normal Tab, Enter, text entry, missing receipt/invoice and Ari project choice
+PASS Reject missing, zero, negative, fractions of cents, incomplete decimals, exponent, excess receipt value. Split 175.00 across two invoices.
+PASS Two receipts for one invoice. Reject invoice overage by one cent and zero balance. Reload, Undo, reload, Redo.
+PASS Filtered exports match every original data field, all three actions and all three CSV rows in integer cents.
+file selection opened
+PASS Remove an earlier allocation and undo. Invalid JSON leaves prior work intact.
+viewport [ 1440, 900, 1440, 900, 'en-US', 0 ]
+file selection opened
+PASS Fresh desktop context opens downloaded JSON, undoes, continues at 159.99 and retains a cent after reload.
+viewport [ 390, 640, 390, 640, 'en-US', 1 ]
+file selection opened
+PASS 390 touch import, undo, filter, rejected amount, split matching with hidden selected row, edge tap on last invoice, reload, undo/redo, dialogs, JSON and CSV downloads.
+viewport [ 320, 480, 320, 480, 'en-US', 1 ]
+file selection opened
+PASS 320 touch import, undo, filter, rejected amount, split matching with hidden selected row, edge tap on last invoice, reload, undo/redo, dialogs, JSON and CSV downloads.
+viewport [ 320, 480, 320, 480, 'en-US', 1 ]
+PASS First storage write deliberately failed. Unchanged work, retry succeeds once for 338.75, multiline detail preserved.

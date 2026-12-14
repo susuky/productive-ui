@@ -1,0 +1,32 @@
+require('./browser.cjs')(async ({open,mobile,log})=>{
+ const {p,shot,state,hit,drag,key}=await open('stock')
+ await shot('baseline')
+ log(await state())
+ const file=p.waitForEvent('filechooser',{timeout:6000}).catch(()=>null)
+ if(mobile){
+  await hit('#main_menu_0_0')
+  await hit('#main_menu_1_2')
+  await shot('baseline-open')
+  await hit('#main_menu_2_0')
+ }else{
+  await key('Tab')
+  log('focus',await p.evaluate(()=>document.activeElement.id))
+  await key('ArrowDown');await key('ArrowDown');await key('ArrowRight');await key('Enter')
+ }
+ const f=await file
+ if(!f)return log('chooser not opened')
+ await f.setFiles('input/fixtures/harbor-draft.json')
+ await p.waitForFunction(()=>AppConfig.layers.length===2)
+ await p.waitForTimeout(100)
+ log(await state())
+ await shot('baseline-draft')
+ await drag('#canvas_minipaint',.12,.9,.25)
+ log(await state())
+ await hit('#main_menu_0_0');await hit('#main_menu_1_5')
+ await p.waitForTimeout(160)
+ await shot('baseline-export')
+ log(await p.locator('#popups').innerText())
+ const dl=p.waitForEvent('download',{timeout:4500}).catch(()=>null)
+ await hit('#popups button:has-text("OK")')
+ log((await dl)?.suggestedFilename())
+})

@@ -1,0 +1,61 @@
+site/ [ 1440, 900, 1, 0, 'en-US' ]
+Original undo {
+  id: 'R06',
+  label: 'Trade',
+  startMs: 9200,
+  endMs: 10200,
+  note: '',
+  tags: []
+} focus BUTTON#.record
+PASS upgrade original app
+site/ [ 1440, 900, 1, 0, 'en-US' ]
+Opening input/session.json BUTTON#open.
+draft Third note, "East"
+Zoë
+Escape next focus BUTTON#.edit pending
+keyboard start focus BUTTON#.edge start
+keyboard end focus BUTTON#.edge end
+Keyboard changes {
+  id: 'R03',
+  label: 'Bell',
+  startMs: 9301,
+  endMs: 10601,
+  note: 'Second bell — east gate.',
+  tags: [ 'east' ]
+}
+Invalid range Use whole milliseconds from 0 to 20000. Start must be before end.
+Save focus BUTTON#.edit
+Filtered export {
+  drafts: [ { id: 'R02', fields: [Object] } ],
+  filter: 'bell',
+  redo: [],
+  selectedId: 'R03',
+  openEditor: null
+} 4
+site/ [ 1440, 900, 1, 0, 'en-US' ]
+Opening output/v4-all.json BUTTON#open.
+site/ [ 1440, 900, 1, 0, 'en-US' ]
+Opening output/v4-return.json BUTTON#open.
+PASS keyboard/draft/validation/handoff
+site/ [ 1440, 900, 1, 0, 'en-US' ]
+Preview playing { paused: false, time: 9.279868 }
+Stopped { paused: true, time: 10.5 }
+Ordinary playback { paused: false, time: 10.578551 }
+PASS playback preview/full, add, delete
+site/ [ 1440, 900, 1, 0, 'en-US' ]
+desktop move [ 10200, 11500 ]
+desktop start [ 9700, 11500 ]
+desktop end [ 9700, 13000 ]
+PASS desktop drag
+site/ [ 390, 640, 1, 1, 'en-US' ]
+track { x: 23, y: 71.09375, width: 344, height: 139 }
+390 move expected [ 12049, 13349 ] actual [ 12049, 13349 ] events 1
+390 start expected [ 10189, 13349 ] actual [ 10189, 13349 ] events 2
+390 end expected [ 10189, 15384 ] actual [ 10189, 15384 ] events 3
+PASS touch 390
+site/ [ 320, 480, 1, 1, 'en-US' ]
+track { x: 23, y: 31, width: 274, height: 130 }
+320 move expected [ 12777, 14077 ] actual [ 12777, 14077 ] events 1
+320 start expected [ 10441, 14077 ] actual [ 10441, 14077 ] events 2
+320 end expected [ 10441, 16632 ] actual [ 10441, 16632 ] events 3
+PASS touch 320

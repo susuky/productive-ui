@@ -1,0 +1,48 @@
+site/ [ 320, 480, 1, 1, 'en-US' ]
+matches 320 [ 'R05Wind1710018750Checked by Zoë, "quiet" section.#ambientSeekEdit' ]
+PASS handoff to phone 320
+site/ [ 390, 640, 1, 1, 'en-US' ]
+matches 390 [ 'R05Wind1710018750Checked by Zoë, "quiet" section.#ambientSeekEdit' ]
+PASS handoff to phone 390
+site/ [ 320, 480, 1, 1, 'en-US' ]
+Undo events [
+  [ 'pointerdown', '', 'svg', 254, 194 ],
+  [ 'pointerup', '', 'svg', 254, 194 ]
+]
+FAIL touch limits, invalid endpoints, cancellation and undo AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      endMs: 3100,
+      id: 'R01',
+      label: 'Market entrance',
+...
+    {
++     endMs: 20000,
+-     endMs: 1300,
+      id: 'R03',
+      label: 'Bell',
+      note: 'Second bell — east gate.',
++     startMs: 18700,
+-     startMs: 0,
+      tags: [
+        'east'
+      ]
+    },
+    {
+
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h05/output/edge.cjs:55:347
+    at async check (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h05/output/edge.cjs:9:7)
+    at async /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h05/output/edge.cjs:43:2
+    at async go (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-seventh/runs/h05/output/harness.cjs:28:2) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+site/ [ 1440, 900, 1, 0, 'en-US' ]
+PASS draft and failed writes

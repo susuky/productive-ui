@@ -1,0 +1,66 @@
+{
+  "startedAt": "2026-12-14T02:26:57Z",
+  "endedAt": "2026-12-14T02:41:17Z",
+  "observedWorkingSeconds": 860,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Unmodified miniPaint baseline",
+      "result": "Passed before implementation. Opened the supplied layered JSON through File > Open, painted and downloaded the native PNG at all three sizes.",
+      "evidence": "output/baseline.log"
+    },
+    {
+      "name": "Browser and input",
+      "result": "Observed CSS 1440x900, 390x640 and 320x480, en-US, device scale 1. Desktop mouse and keyboard, phone isMobile and hasTouch with tap, native file chooser and touch event drags. Local HTTP /paint/ with /stock/ on the same origin and external requests blocked. No outside requests in the final logs.",
+      "evidence": "output/final.log"
+    },
+    {
+      "name": "Pin, review and return",
+      "result": "Passed at all sizes for harbor-draft.json and harbor.png. Preserved the brush stroke present at pin time. Before, split and after matched the expected native composites after painting, undo, redo and toggling layer visibility. Canceled and confirmed pin replacement. Review and dragging preserved native project data, tool, active layer, zoom, canvas position and undo/redo indices.",
+      "evidence": "output/final-{1440,390,320}.json"
+    },
+    {
+      "name": "Divider and download",
+      "result": "The handle was the topmost hit target. Dragged it from center to 74 of 240 pixels at all sizes. All RGBA values in downloaded 240x160 split PNGs matched pinned left and current right. Desktop ArrowRight moved one pixel. Home and End produced the full current and pinned images respectively.",
+      "evidence": "output/final-dragged-{1440,390,320}.png and output/final-{1440,390,320}-split.png"
+    },
+    {
+      "name": "Native and portable files",
+      "result": "The native File > Export PNG matched the full current composite. File > Save As JSON matched the native document immediately before saving. Stock miniPaint reopened both JSON variants. In clean contexts, File > Open restored layers, the pin and the split from Save project. New strokes appeared in After with the original pin intact. Malformed JSON retained the open document.",
+      "evidence": "output/final.log"
+    },
+    {
+      "name": "Cross-device portability",
+      "result": "Restored the desktop proof on both phones and the 320px proof on desktop. From full Before, Export split PNG preserved the original boundary and all 153600 channel values at each size. Returning after a second drag retained the document state.",
+      "evidence": "output/cross.log"
+    },
+    {
+      "name": "Additional illustration and input",
+      "result": "Passed at all sizes with a separate 192x192 local image. Pinned after a brush edit, added more strokes and pencil work, selected the original image, compared, and returned with pencil active, original layer selected and all six history actions intact. Used desktop keyboard navigation, Space, Enter and Escape.",
+      "evidence": "output/other-final.log"
+    },
+    {
+      "name": "Transparent artwork",
+      "result": "Passed on 1024x768, 375x520 and 305x360 artwork created through File > New. Sampled transparent and opaque pixels and restored the same split and alpha values in a clean browser.",
+      "evidence": "output/alpha.log"
+    },
+    {
+      "name": "Visual review",
+      "result": "Inspected real editor, review, native dialogs and phone screenshots. The assigned screenshot tool passed console, image and horizontal overflow checks. Its warnings about the supplied host's compact numeric fields and tool panels were retained to preserve the existing editor. Self-review only under the independent work order.",
+      "evidence": "output/shoot-headless.log and output/ui-check/report.json"
+    },
+    {
+      "name": "Earlier failed checks and fixes",
+      "result": "Initial phone menu taps were blocked by the menu backdrop. A first native JSON check used the state from before undo/redo, while native redo changes a brush status field. Corrected the overlay and compared with the actual pre-save document. Visual inspection then revealed the grip behind the host canvas. Raised it and tested the hit target. The first screenshot tool launch exited early and succeeded with installed headless Chromium. The additional desktop test first tabbed away from Pin, then found Space was consumed by native pan. Used reverse Tab from the canvas and isolated Space on the focused buttons. All affected checks subsequently passed.",
+      "evidence": "output/first.log, output/next.log, output/shoot.log, output/other.log, output/other-retest.log, output/other-final.log and output/final.log"
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "notes": "Save project in Compare writes a miniPaint JSON with an additional comparison member. File > Save As stays native. Use File > Open to resume the comparison. The review fits a differently sized pinned image to the current canvas for a split. Full Before uses its own dimensions. Temporary browser and HTTP processes exited."
+}

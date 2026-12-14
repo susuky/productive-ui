@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-14T03:12:19Z",
+  "endedAt": "2026-12-14T03:27:06Z",
+  "observedWorkingSeconds": 887,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Original supplied miniPaint. Opened harbor-draft.json, painted and opened native Save As. Initial Ctrl+O automation timed out and an inherited drag-and-drop notification intercepted the phone layer eye. See output/baseline.log, baseline2.log and studies.log.",
+    "Final walkthrough passed at CSS 1440x900, 390x640 and 320x480, en-US, scale 1, one loopback origin under /work/, external requests blocked. Used mouse and desktop menu keys, Shift+Tab, Enter, arrows and Escape. Phones used touch taps, native file chooser and Chromium touch drags. See output/verified.log and output/walk.cjs.",
+    "Opened a native layered draft, painted before pinning and after, checked full views, split, return, selected tool and layer, zoom, complete editable JSON and undo stack. Undo, redo, hide, show, repin and cancel passed. Fresh independent browser contexts restored the saved layers, active layer, pin and split, and made a further edit.",
+    "Decoded all 240x160 proof and native PNGs independently with Pillow. Zero mismatched RGBA pixels at split columns 81, 82 and 92 for widths 320, 390 and 1440 respectively. Native whole-image PNGs and stored pinned images also had zero mismatches. See output/verified-pixels.log.",
+    "Unmodified miniPaint opened the normal Save As JSON at all three widths with three editable layers, selected layer 4 and exact artwork, then accepted another stroke. See output/verified-compat.log.",
+    "Opened harbor.png. Browser audit and axe on comparison controls, review and replacement dialog returned zero findings at all three sizes after layout fixes. Rendered checks repeated at 200% text with and without root enlargement. See output/*-audit-*.json.",
+    "320x480 touch recovered from malformed JSON by selecting another 213x111 PNG, dragged the grip to 96.2% and corrected to 20.2%, downloaded 213x111 PNG and returned to the same pencil, creating a pencil layer. See output/edges.log."
+  ],
+  "failures": [
+    "Early file chooser and focus traversal runs failed. Registered chooser observation on page creation, allowed the keyboard submenu to settle and used reverse tab order from canvas. Logs retained in output/walk1.log through walk4.log. The first desktop pixel check lacked that download. Replays passed.",
+    "Initial review seam obscured by native canvas stacking, mobile toolbar obscured popup edges and enlarged type clipped the header. Repaired layout, retested and retained earlier evidence. Cleared the stale failed-open notice after a new file selection and reran the workflows."
+  ],
+  "interventions": [],
+  "unfinished": []
+}

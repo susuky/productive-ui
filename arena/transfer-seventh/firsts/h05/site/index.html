@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Field Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="#123536"/><path d="M8 16v5m5-10v14m5-19v23m5-17v11m5-7v4" stroke="#d2fa81" stroke-width="2.6" stroke-linecap="round"/></svg>Field Notes</h1>
+  <span id="session-id"></span>
+  <div class="actions">
+    <button id="open" data-icon="folder" title="Open session" aria-label="Open session"><span>Open session</span></button>
+    <button id="csv" data-icon="table" title="Export all regions as CSV" aria-label="Export CSV"><span>Export </span>CSV</button>
+    <button id="save" data-icon="download" class="primary" title="Save full session as JSON" aria-label="Save session"><span>Save session</span></button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="title"><h2 id="session-title"></h2><p role="status" id="status"></p><span id="summary"></span></div>
+  <section id="deck" aria-label="Recording">
+    <audio id="recording" preload="auto"></audio>
+    <div class="track">
+      <label class="ruler"><canvas id="scale" aria-hidden="true"></canvas><input type="range" id="scrub" min="0" max="20000" step="1" value="0" aria-label="Seek recording in milliseconds"></label>
+      <div id="waveform" role="group" aria-label="Waveform regions">
+        <canvas id="peaks" aria-hidden="true"></canvas>
+        <div id="markers"></div>
+        <div id="needle"></div>
+      </div>
+    </div>
+    <div class="transport">
+      <div class="player">
+        <button id="reset" data-icon="restart" title="Return to start" aria-label="Return to start"></button>
+        <button id="play" data-icon="play" title="Play recording" aria-label="Play recording"></button>
+        <span class="clock"><span id="time">0:00.000</span> <span class="total"> / 0:20</span></span>
+      </div>
+      <div class="selection">
+        <button id="details" title="Edit selected region"><span id="identity"></span><span id="selected-name"></span><span id="interval"></span><span data-icon="pencil"></span></button>
+        <button id="preview" data-icon="preview"><span>Preview</span></button>
+      </div>
+      <div class="history">
+        <button id="undo" data-icon="undo" title="Undo" aria-label="Undo" disabled></button>
+        <button id="redo" data-icon="redo" title="Redo" aria-label="Redo" disabled></button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="list-title">
+    <div class="tools">
+      <h2 id="list-title">Regions <span id="count"></span></h2>
+      <label class="search" data-icon="search"><input id="find" type="search" aria-label="Find a region" placeholder="Find a region"></label>
+      <button class="primary" id="add" data-icon="add" aria-label="Add region" title="Add region">Add<span> region</span></button>
+    </div>
+    <div class="list-head" aria-hidden="true"><span>Region</span><span>Start (ms)</span><span>End (ms)</span><span>Note</span><span>Tags</span></div>
+    <div id="regions"></div>
+  </section>
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="form" novalidate>
+      <div class="dialog-head"><h2 id="edit-title">Edit region</h2><button type="button" id="close" data-icon="close" title="Close and keep draft" aria-label="Close and keep draft"></button></div>
+      <div class="fields">
+        <label>Label<input id="label" required></label>
+        <div class="times">
+          <label>Start (ms)<input id="start" type="number" inputmode="numeric" min="0" max="19999" step="1" required></label>
+          <label>End (ms)<input id="end" type="number" inputmode="numeric" min="1" max="20000" step="1" required></label>
+        </div>
+        <label>Note<textarea id="note" rows="3"></textarea></label>
+        <p role="alert" id="error"></p>
+      </div>
+      <div class="actions"><button id="cancel" type="button">Cancel</button><button type="submit" class="primary">Save region</button></div>
+    </form>
+  </dialog>
+</main>
+<script src="app.js"></script>
+</body></html>
