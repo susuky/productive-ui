@@ -74,3 +74,17 @@ node "$dest/work/review/group-2/replay.cjs" "$dest/work" core W19 320
 [公開副本重播](publication/payment-replay/record.json)從同一筆 PAY-902 分配 12,345 美分，再分配 5,155 美分，復原後回到一筆。實際下載的 [S1](publication/payment-replay/S1.json)、[S2](publication/payment-replay/S2.json) 和 [Undo](publication/payment-replay/undo.json) 均符合預期。本次另存三個下載、對應畫面與事件檔，操作紀錄中的過場截圖可按上述命令重建。
 
 原始準備器曾要求每組都有同名 FINAL，[首次執行](publication/stage-public.log)因此中止。收款第一組採完成與排序時間，另有兩組使用 FINAL.json。重新整理時[原計算器](publication/stage-public-v2.log)對影像第一組巢狀排名報錯，現行[計算器](recompute.py)直接讀取該組的 order 與未觀察欄，保留原始判斷及[重算紀錄](publication/recompute-v2.log)。網站入口的[前次獨立失敗與作者修正](publication/arena-selection/)另存，研究分數與網站操作分開記錄。
+
+
+## 歷史逐步截圖
+
+第七輪未被 Markdown 直接引用的逐步截圖，集中連結至[已公開的完整原始版本](https://github.com/susuky/productive-ui/tree/c2507b505dbaf8556fb5dc75fbaa2e16c2c1ec4c/arena/transfer-seventh/reviews)。[原始路徑目錄](historical-review-screens.json)列出每張畫面與所在版本。直接引用圖、Arena 的 216 張比較圖、全部原判、原生下載檔與重播程式保留於目前版本。原始判斷與第一次失敗未改寫。
+
+需要逐步原圖時，在倉庫根目錄還原到新資料夾：
+
+```bash
+destination=$(mktemp -d .artifacts/seventh-original-review.XXXXXX)
+git archive c2507b505dbaf8556fb5dc75fbaa2e16c2c1ec4c arena/transfer-seventh/reviews | tar -x -C "$destination"
+```
+
+原圖與當時原判位於 `$destination/arena/transfer-seventh/reviews/`；上方重算及重播命令仍使用目前保留的資料與程式。
