@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,14)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,15)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -108,6 +108,8 @@ elif args.version=="v12":
  command="cd review\nnode replay.cjs fresh-replay clipboard\n# The reviewed editor preserves its six unit-paste failures; the upstream value checks pass with its original Save errors retained.\n# Full original contract: node replay.cjs full-replay"
 elif args.version=="v13":
  command="cd review\nnode check-12.cjs palDelete\nnode check-16.cjs angle,touchshift,step\n# The reviewed palette deletion and original upstream behavior failures remain visible.\n# Full contract: bash replay.sh"
+elif args.version=="v14":
+ command="cd review\nbash replay.sh color\n# Explicit tspan colors stay unchanged in this retained failed version.\n# Full native contract: bash replay.sh"
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")

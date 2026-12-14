@@ -1,9 +1,0 @@
-2026-12-13T00:54:04Z  RUN.md and inventory read. find exited 1 with “find: ‘guide’: No such file or directory”. Guide optional per work order. Read input/.
-2026-12-13T00:54:53Z  Baseline Chromium captures original-*.png. At 390 × 844 position, size and rotation are below fold.
-2026-12-13T00:58:54Z  First revised captures revised-*.png. A generic input rule exposed the hidden import file control and squeezed out the project title. Scope display to visible inputs. 320 × 568 full sheet is 149.47 CSS px wide, making small labels hard to tap. Provide focused zoom.
-2026-12-13T01:01:08Z First touch test ended early (first.log); attempt to view first-overlap.png returned FileNotFoundError because the run had stopped before capture. The zoomed board intercepted a sticker drag after about 5 mm. Keep the default pan gesture only for touches that start off sticker artwork.
-2026-12-13T01:01:32Z second.log repeated touch interruption. Touchstart on an SVG child being replaced was inadequate. Moved touch-action to the persistent paper root and handled blank-paper pan separately.
-2026-12-13T01:02:17Z third.log confirms complete touch drag, undo and all numeric edits. Playwright targeted only the background rect for Help desk. Its text covered that precise spot. Target entire sticker group for tapping.
-2026-12-13T01:02:29Z fourth.log immediate post-tap read still showed 93. Wait for observable Undo result, fail if it never arrives. Third capture also showed the warning masking part of the count marker; increase separation.
-2026-12-13T01:02:52Z fifth.log confirmed waiting alone did not fix the missed touch. Instrument touch and click events.
-2026-12-13T01:03:11Z sixth.log native pointerdown and pointerup on Undo 129ms after CDP drag, Chromium emitted no click. Separate injected touch sequence and subsequent tap by 400ms for retest.

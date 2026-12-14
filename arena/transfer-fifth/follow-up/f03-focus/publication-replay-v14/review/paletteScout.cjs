@@ -1,0 +1,12 @@
+const {add,run,fs}=require('./base.cjs')
+add('scout',async({act,K,type,S,p,stat,fresh,fixture,target,shot,settle,dir,log})=>{
+ const dump=async(l)=>console.log(l,await p().evaluate(()=>[...document.querySelectorAll('button:not([data-color]),input,dialog,textarea,select')].filter(e=>e.getBoundingClientRect().width&&!e.hidden).map(e=>e.id||e.getAttribute('aria-label')||e.innerText.slice(0,100))), (await stat(l)).pal?.slice(0,2))
+ await fresh(fixture,'tile');await target('tile');await act('#palette-toggle');await act('#palette-new');await S('#palette-name').fill('Ocean');await S('[aria-label="Hex color 1"]').fill('#7C8B20');await act('#palette-save');await settle();await dump('save')
+ let [dl]=await Promise.all([p().waitForEvent('download'),act('#palette-export')]);await dl.saveAs(dir+'/colors.json');console.log(fs.readFileSync(dir+'/colors.json','utf8'));await act('#palette-edit');await act('#palette-delete');await settle();await dump('delete');await shot('delete')
+ await K('Escape');await settle();if(await S('#palette-dialog').isVisible())await K('Escape')
+ if(!await S('#palette-dock').isVisible())await act('#palette-toggle')
+ let [ch]=await Promise.all([p().waitForEvent('filechooser'),act('#palette-import')]);await ch.setFiles(dir+'/colors.json');await settle();await dump('import duplicate');await shot('duplicate')
+ await K('Escape');await settle();if(await S('#palette-dock').isVisible())await act('#palette-toggle')
+ await act('#sidepanel_handle');await settle();console.log(await p().evaluate(()=>document.querySelector('#sidepanels').innerHTML.slice(0,1500)));await shot('panels')
+})
+run()

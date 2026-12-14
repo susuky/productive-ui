@@ -1,3 +1,0 @@
-const fs=require('fs'); const {chromium}=require('playwright');
-(async()=>{const browser=await chromium.launch({headless:true,args:['--disable-gpu']});try{const page=await browser.newPage();page.on('pageerror',e=>console.log(e)); await page.setContent('<base href="http://127.0.0.1/">');await page.addScriptTag({path:'input/product/viz-global.js'});
-console.log(await page.evaluate(async(source)=>{const v=await Viz.instance();return [source,'digraph { "a->b" [id="foo",label="hey"]; "c d":n -> "a->b" [label="foo"]; "c d":n -> "a->b" }'].map(x=>[v.renderString(x,{format:'json0'}),v.renderString(x,{format:'svg'}).slice(0,1550)])},fs.readFileSync('input/exhibit.dot','utf8')))}finally{await browser.close()}})()

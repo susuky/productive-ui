@@ -1,0 +1,136 @@
+--- v13/packages/svgcanvas/core/history.js
++++ v14/packages/svgcanvas/core/history.js
+@@ -408,7 +408,6 @@
+             setHref(this.elem, String(value))
+           }
+         } else if (isNullishOrEmpty) {
+-          this.elem.setAttribute(attr, '')
+           this.elem.removeAttribute(attr)
+         } else {
+           this.elem.setAttribute(attr, value)
+--- v13/packages/svgcanvas/core/touch.js
++++ v14/packages/svgcanvas/core/touch.js
+@@ -30,11 +30,11 @@
+     screenY,
+     clientX,
+     clientY,
+-    // MouseEvent interface (defaults) - these could be removed
+-    ctrlKey: false,
+-    altKey: false,
+-    shiftKey: false,
+-    metaKey: false,
++    // Preserve keyboard modifiers from the original touch interaction.
++    ctrlKey: ev.ctrlKey,
++    altKey: ev.altKey,
++    shiftKey: ev.shiftKey,
++    metaKey: ev.metaKey,
+     button: 0, // main button (usually left)
+     relatedTarget: null
+   })
+--- v13/src/editor/components/seSpinInput.js
++++ v14/src/editor/components/seSpinInput.js
+@@ -71,6 +71,18 @@
+     this.$img = this._shadowRoot.querySelector('img')
+     this.$label = this._shadowRoot.getElementById('label')
+     this.$input = this._shadowRoot.querySelector('elix-number-spin-box')
++    // Geometry fields retain fractional offsets when stepping by whole units.
++    // The native number spinner otherwise parses and rounds to the step precision.
++    this.$input.parseValue = value => {
++      const raw = String(value).trim().toLowerCase()
++      const attr = this.getAttribute('data-attr')
++      if (!Number.isFinite(Number(raw)) && unitAttributes.includes(attr) &&
++        SvgCanvas.isValidUnit(attr, raw, svgEditor.selectedElement)) {
++        return SvgCanvas.convertUnit(SvgCanvas.convertToNum(attr, raw))
++      }
++      return Number.parseFloat(raw)
++    }
++    this.$input.formatValue = value => String(value)
+     this.imgPath = svgEditor.configObj.curConfig.imgPath
+     this.committedValue = this.$input.value
+     this.manualEdit = false
+--- v13/src/editor/panels/PaletteLibrary.js
++++ v14/src/editor/panels/PaletteLibrary.js
+@@ -69,7 +69,7 @@
+     this.list.onchange = () => {
+       this.active = this.items[this.list.selectedIndex]
+       this.drawSwatches()
+-      if (this.items.length > 1 && this.persist(this.items, this.active)) showMessage(get('error'))
++      if (this.items.length > 1) this.persist(this.items, this.active)
+     }
+     get('add').onclick = () => this.addRow(this.fillColor(), true)
+     get('cancel').onclick = () => this.dialog.close()
+@@ -286,10 +286,15 @@
+       colors.push(value)
+     }
+     if (!colors.length) return this.error(this.get('add'), 'Add at least one color.')
++    if (this.editing?.name === name && this.editing.colors.join() === colors.join()) {
++      this.dialog.close()
++      this.list.focus({ preventScroll: true })
++      return
++    }
+     const palette = { name, colors }
+     const items = [...this.items]
+     items[this.editing ? items.indexOf(this.editing) : items.length] = palette
+-    this.commit(items, palette)
++    this.commit(items, palette, this.editing ? 'Edit palette' : 'Create palette')
+   }
+ 
+   remove () {
+@@ -299,12 +304,13 @@
+       return
+     }
+     const items = this.items.filter(item => item !== this.editing)
+-    this.commit(items, items[items.length - 1])
++    this.commit(items, items[items.length - 1], 'Delete palette')
+   }
+ 
+   persist (items, active) {
+     try {
+       localStorage.setItem(this.key, JSON.stringify({ palettes: items.slice(1), active: active.name }))
++      showMessage(this.get('error'))
+       return true
+     } catch {
+       showMessage(this.get(this.dialog.open ? 'message' : 'error'), 'Could not save. Allow browser storage or free up space and retry.')
+@@ -312,12 +318,31 @@
+     }
+   }
+ 
+-  commit (items, active) {
+-    if (!this.persist(items, active)) return
++  showPalettes (items, active) {
+     this.items = items
+     this.active = active
+-    showMessage(this.get('error'))
+     this.refresh()
++    this.panel.editor.topPanel.updateContextPanel()
++  }
++
++  commit (items, active, text) {
++    if (!this.persist(items, active)) return
++    const previousItems = this.items
++    const previousActive = this.active
++    // Palette edits replace items. Replay them without the SVG change events
++    // that clear the drawing selection and mark the document as modified.
++    const restore = (items, active) => {
++      this.persist(items, active)
++      this.showPalettes(items, active)
++    }
++    this.canvas.addCommandToHistory({
++      type: () => 'PaletteCommand',
++      getText: () => text,
++      elements: () => [],
++      apply: () => restore(items, active),
++      unapply: () => restore(previousItems, previousActive)
++    })
++    this.showPalettes(items, active)
+     if (this.dialog.open) this.dialog.close()
+     this.list.focus({ preventScroll: true })
+   }
+@@ -345,6 +370,6 @@
+     while (this.items.some(p => p.name.toLowerCase() === item.name.toLowerCase())) {
+       item.name = original + ' (' + n++ + ')'
+     }
+-    this.commit([...this.items, item], item)
++    this.commit([...this.items, item], item, 'Import palette')
+   }
+ }

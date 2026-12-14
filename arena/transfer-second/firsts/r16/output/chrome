@@ -1,3 +1,0 @@
-#!/bin/sh
-browser=$(node -p "require('playwright').chromium.executablePath().replace('chromium-', 'chromium_headless_shell-').replace('chrome-linux64/chrome','chrome-headless-shell-linux64/chrome-headless-shell')")
-exec "$browser" --disable-gpu --no-sandbox "$@" 2>output/chrome.log

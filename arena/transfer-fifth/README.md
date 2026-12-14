@@ -64,3 +64,7 @@ SVG-Edit 7.5.0 使用 e608842 的完整 676 檔上游、預建站與既有安裝
 ## 公開預覽的執行檔
 
 Arena 使用每份首交的 ESM index.html。完整測試素材及 IIFE 替代發行版保留於不可變的 firsts/<run>/site，實際嵌入的網站只發布需要的執行檔與授權。原始首交、原生輸出及評分維持不變。[發布選擇紀錄](publication/runtime-selection.json)。
+
+## 作者輸出封存
+
+每份首次交付的較大 `output/` 已收進同層標準 `author-output.tar.xz`，可展開恢復原路徑；產品與評測保持原樣。[封存與原始版本](../author-output-archives.md)。

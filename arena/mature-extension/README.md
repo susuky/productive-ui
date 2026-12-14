@@ -17,3 +17,7 @@
 The independent review retained the formal release. Candidate overall preference was 1/3 against the release; the frozen requirement was 2/3. The candidate led ease of use in all three groups and visual preference against Oil UI in all three. All conditions passed 36/36 core checks. [Decision](adoption-review/decision.json) · [Independent evidence](adoption-review/review.md).
 
 The separate drop correction preserves first-submission scores. The public workflow follow-up and the next candidate study remain in progress.
+
+## 作者輸出封存
+
+每份首次交付的較大 `output/` 已收進同層標準 `author-output.tar.xz`，可展開恢復原路徑；產品與評測保持原樣。[封存與原始版本](../author-output-archives.md)。
