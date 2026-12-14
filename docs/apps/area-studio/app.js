@@ -12,8 +12,16 @@ const complete=()=>G.solved(pieces,task())
 const color=i=>colors[i%colors.length]
 const bounds=([x,y])=>[Math.max(0,Math.min(12,x)),Math.max(0,Math.min(9,y))]
 const areaText=n=>(Math.abs(n-Number(n.toFixed(3)))<1e-8?'':'≈ ')+Number(n.toFixed(3))
+function loadOtherPages(){
+  if(lastFailure)return
+  try{
+    const stored=JSON.parse(localStorage.getItem(key))
+    if(stored)book.pages=book.pages.map((p,i)=>i===book.index?p:stored.pages[i])
+  }catch{}
+}
 function save(){
   try{
+    loadOtherPages()
     localStorage.setItem(key,JSON.stringify(book))
     $('saved').textContent='Saved locally'
     if(lastFailure){$('error').hidden=true;lastFailure=''}
@@ -126,7 +134,7 @@ function action(step){
     pieces=result.pieces
     page().selected=result.selected
     page().mode='move'
-    first=null
+    first=drag=null
     aim=hint=false
     render()
     save()
@@ -170,13 +178,14 @@ $('arrows').onclick=e=>{
   if(e.target.matches('button'))arrow(+(e.target.dataset.dx||0),+(e.target.dataset.dy||0))
 }
 $('task').onchange=e=>{
+  loadOtherPages()
   book.index=+e.target.value
   previous=null
   openPage()
   save()
 }
 $('reset').onclick=()=>{
-  if(!page().actions.length&&!page().guess&&!page().note)return
+  if(!page().actions.length&&!page().guess&&!page().note){openPage();return}
   previous=page()
   book.pages[book.index]=fresh(book.index)
   openPage()
@@ -201,6 +210,7 @@ function point(e){
 const snap=e=>bounds(point(e).map(Math.round))
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1]
 function endCut(){
+  drag=null
   if(!first){first=cursor;draw();guidance();return}
   const a=first
   first=null
@@ -246,7 +256,7 @@ board.onpointerup=e=>{
 board.onpointercancel=()=>{drag=first=null;draw();guidance()}
 const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}
 board.onkeydown=e=>{
-  if(e.key==='Escape'){flight=first=null;aim=false;draw();guidance();return}
+  if(e.key==='Escape'){flight=first=drag=null;aim=false;draw();guidance();return}
   if(directions[e.key]){
     e.preventDefault()
     const [x,y]=directions[e.key]
@@ -293,6 +303,7 @@ $('transfer').onclick=()=>{
 function importProject(data){
   if(!Number.isInteger(data.task)||!['cut','move'].includes(data.mode)||!Number.isInteger(data.selected)||
       typeof data.note!=='string'||typeof data.guess!=='string'||!G.replay(data)[data.selected])throw Error('Open a valid Area Studio project.')
+  loadOtherPages()
   const old=book.pages[data.task]
   if((old.actions.length||old.note||old.guess)&&!confirm('Replace the saved '+G.tasks[data.task].name.toLowerCase()+'? Cancel to download it first.'))return
   previous=null

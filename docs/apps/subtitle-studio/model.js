@@ -1,10 +1,10 @@
 'use strict'
 const VTT = (() => {
-  const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+  const escapeText = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('-->', '--&gt;')
   const plain = payload => new VTTCue(0, 1, payload).getCueAsHTML().textContent
   function payload(cue) {
     return typeof cue.payload === 'string' && plain(cue.payload) === cue.text
-      ? cue.payload : escapeText(cue.text)
+      ? cue.payload.replaceAll('-->', '--&gt;') : escapeText(cue.text)
   }
   function restoreCue(cue) {
     if (Object.hasOwn(cue, 'payload')) return
@@ -28,6 +28,11 @@ const VTT = (() => {
     return (hours || full ? pad(hours) + ':' : '') + pad(Math.floor(seconds / 60) % 60) +
       ':' + pad(seconds % 60) + '.' + pad(ms % 1000, 3)
   }
+  function shiftPayload(cue, delta) {
+    if (typeof cue.payload !== 'string') return
+    cue.payload = cue.payload.replace(/<((?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3})>/g,
+      (_, time) => '<' + format(parseTime(time) + delta, true) + '>')
+  }
   function check(cue) {
     if (!Number.isSafeInteger(cue.start) || cue.start < 0) throw Error('Start at 00:00.000 or later.')
     if (!Number.isSafeInteger(cue.end) || cue.end <= cue.start) throw Error('End must be after start.')
@@ -39,21 +44,24 @@ const VTT = (() => {
       const id = /^\d+$/.test(lines[0].trim()) ? lines.shift().trim() : ''
       const times = /^(\d{2,}:[0-5]\d:[0-5]\d,\d{3})\s+-->\s+(\d{2,}:[0-5]\d:[0-5]\d,\d{3})$/.exec(lines.shift()?.trim())
       const text = lines.join('\n')
-      if (!times || !text.trim() || text.includes('-->'))
+      if (!times || !text.trim())
         throw Error('Check SRT cue ' + (i+1) + '. Use 00:00:03,100 --> 00:00:05,600 and a caption.')
-      const cue = {id, start:parseTime(times[1].replace(',','.')), end:parseTime(times[2].replace(',','.')), settings:'', text, payload:null}
+      const raw = text.split(/(<\/?[biu]>)/gi).map(part => /^<\/?[biu]>$/i.test(part) ? part.toLowerCase() : escapeText(part)).join('')
+      const cue = {id, start:parseTime(times[1].replace(',','.')), end:parseTime(times[2].replace(',','.')), settings:'', text:plain(raw), payload:raw}
       check(cue)
       return cue
     })
     return {name, header:'WEBVTT', extras:[], cues, selected:0}
   }
+  const hasTiming = block => block.split('\n').slice(0, 2).some(line =>
+    /^(?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3}[ \t]+-->[ \t]+(?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3}(?:[ \t]|$)/.test(line.trim()))
   function parse(content, name) {
     if (/\.srt$/i.test(name)) return parseSRT(content, name)
     const [header, ...blocks] = content.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').trimEnd().split(/\n{2,}/)
     if (!/^WEBVTT(?:[ \t\n]|$)/.test(header) || header.includes('-->')) throw Error('Choose a WebVTT file starting with WEBVTT and a blank line.')
     const cues = [], extras = []
     for (const block of blocks) {
-      if (/^(NOTE|STYLE|REGION)(\s|$)/.test(block)) { extras.push(block); continue }
+      if (!hasTiming(block) && (/^NOTE(?:[ \t\n]|$)/.test(block) || /^(STYLE|REGION)[ \t]*(?:\n|$)/.test(block))) { extras.push(block); continue }
       const lines = block.split('\n')
       const id = lines[0].includes('-->') ? '' : lines.shift()
       const times = /^(\S+)\s+-->\s+(\S+)(.*)$/.exec(lines.shift()?.trim())
@@ -66,13 +74,23 @@ const VTT = (() => {
     if (!cues.length) throw Error('No timed captions in this file. Choose another WebVTT file.')
     return { name, header, extras, cues, selected: 0 }
   }
+  function restoreTrack(track) {
+    const recovered = track.extras.filter(hasTiming)
+    if (!recovered.length) return
+    const selected = track.cues[track.selected]
+    // Older projects kept timed NOTE/STYLE/REGION cues among metadata blocks.
+    for (const block of recovered) track.cues.push(...parse('WEBVTT\n\n' + block, 'restored.vtt').cues)
+    track.extras = track.extras.filter(block => !hasTiming(block))
+    track.cues.sort((a, b) => a.start - b.start)
+    track.selected = Math.max(0, track.cues.indexOf(selected))
+  }
   function encode(track, srt = false) {
     const blocks = srt ? [] : [track.header, ...track.extras]
     const stamp = ms => format(ms, true).replace('.', ',')
     for (const cue of [...track.cues].sort((a,b) => a.start - b.start)) {
       check(cue)
-      if (!cue.text.trim() || /\n\s*\n|-->/.test(cue.text) || /^\n|\n$/.test(cue.text))
-        throw Error('Check cue ' + (track.cues.indexOf(cue) + 1) + ' for empty lines or the arrow -->.')
+      if (!cue.text.trim() || /\n\s*\n/.test(cue.text) || /^\n|\n$/.test(cue.text))
+        throw Error('Check cue ' + (track.cues.indexOf(cue) + 1) + ' for empty lines.')
       if (srt) {
         const text = cue.text
         if (!text || /\n\s*\n/.test(text)) throw Error('Check the plain text in cue ' + (track.cues.indexOf(cue)+1) + '.')
@@ -83,5 +101,5 @@ const VTT = (() => {
     }
     return blocks.join('\n\n') + '\n'
   }
-  return {parseTime, format, check, parse, encode, restoreCue}
+  return {parseTime, format, check, parse, encode, restoreCue, restoreTrack, shiftPayload}
 })()
