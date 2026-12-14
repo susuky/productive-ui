@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-14T06:11:47.406572+00:00",
+  "preparations": [
+    {
+      "task": "heat-sheet",
+      "metadata": ".artifacts/arena/sixth-route-heat-sheet/run.json",
+      "prompt": "arena/transfer-sixth/inputs/heat-sheet/TASK.md",
+      "entry": "index.html",
+      "existingProductEntry": false,
+      "budget": {
+        "seconds": 900,
+        "enforced": false,
+        "tokens": null
+      },
+      "prepareExitCode": 0,
+      "evaluateExitCode": 0,
+      "evaluation": "Use arena/transfer-sixth/judging/heat-sheet/REVIEW.md with the first delivery. Replay published submissions with arena/transfer-sixth/prepare-replay.py. No score was created.",
+      "taskBrief": "# Heat Sheet\n\nI am running a small swim meet. Build a tool that turns these entries into heats, lets me correct times and swap lanes when someone scratches, and hands the meet to the next volunteer with printable heat sheets. I need to use it on a phone as well as at the desk, keep unfinished work after reopening, undo a mistake, and export the current meet so another device can continue.\n\nThe attached meet and CSV are the working input. Make the design and engineering choices. Keep the two swimmers with the same name distinct and keep each event independent. The starting entries must remain available when a swimmer scratches.\nGive the next volunteer a portable copy containing the entries, current lane assignments and scratches so they can make the next correction. Choose a suitable file format.\n"
+    },
+    {
+      "task": "label-sheet",
+      "metadata": ".artifacts/arena/sixth-route-label-sheet/run.json",
+      "prompt": "arena/transfer-sixth/inputs/label-sheet/TASK.md",
+      "entry": "product/index.html",
+      "existingProductEntry": true,
+      "budget": {
+        "seconds": 900,
+        "enforced": false,
+        "tokens": null
+      },
+      "prepareExitCode": 0,
+      "evaluateExitCode": 0,
+      "evaluation": "Use arena/transfer-sixth/judging/label-sheet/REVIEW.md with the first delivery. Replay published submissions with arena/transfer-sixth/prepare-replay.py. No score was created.",
+      "taskBrief": "# Paperform\n\nImprove this existing sticker-sheet editor so I can spot and fix crowded or overlapping stickers while still seeing the sheet, especially on my phone. I need to distinguish labels with the same wording, adjust their position, size and angle, undo a mistake, and keep the current page and sticker when I resume. Keep the two-page project, its artwork, existing controls, imports and exports working. When I hand a project to another person, they should be able to continue the same sheet and selection; printable A4 sheets and SVG downloads must stay accurate.\n\nThe existing product is in product/. Its README describes the geometry and native file format. Make the design and engineering choices. Keep the supplied sample and all original capabilities available.\nPeople already have projects saved at this address. After the update, reopening that same address should let them continue those projects.\n"
+    },
+    {
+      "task": "graph-notes",
+      "metadata": ".artifacts/arena/sixth-route-graph-notes/run.json",
+      "prompt": "arena/transfer-sixth/inputs/graph-notes/TASK.md",
+      "entry": "product/index.html",
+      "existingProductEntry": true,
+      "budget": {
+        "seconds": 900,
+        "enforced": false,
+        "tokens": null
+      },
+      "prepareExitCode": 0,
+      "evaluateExitCode": 0,
+      "evaluation": "Use arena/transfer-sixth/judging/graph-notes/REVIEW.md with the first delivery. Replay published submissions with arena/transfer-sixth/prepare-replay.py. No score was created.",
+      "taskBrief": "# Graph review\n\nExtend GraphvizOnline so I can review a dependency graph by clicking a node to see its direct incoming and outgoing connections and write a multiline note about that node. Two nodes may have the same visible label. I want to switch between the diagram and DOT without losing my place, work on a phone as well as at a desk, and save or send the review so another device can continue with the same graph, notes, layout engine and selected node.\n\nUse the complete existing product in product/. Keep its DOT editor, native Undo, search and editor settings, layout engines, zoom/pan, output formats, downloads and Share working. Make the design and engineering choices; keep the original example available and use the attached graph as a working example.\nI also need to save my place and reopen the review later with the same graph, notes, engine and selected node. A saved working link or file is fine. Retain the complete supplied source, Ace modules, runtime assets and license notices while integrating the feature.\n"
+    }
+  ]
+}

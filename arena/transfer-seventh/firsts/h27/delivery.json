@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-14T06:00:24Z",
+  "endedAt": "2026-12-14T06:15:00Z",
+  "observedWorkingSeconds": 876,
+  "observedQueueSeconds": 0,
+  "queueNote": "A few runner calls briefly returned queued. No separate measured duration was available, so all elapsed time counts as work.",
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "PASS. Original miniPaint loaded, opened the draft, painted and showed Export on all three viewports before changes. See output/baseline.log.",
+    "PASS. Final en-US Chromium run at measured CSS 1440x900 (mouse and keyboard), 390x640 and 320x480 (mobile touch taps, file chooser and CDP touch drags), device scale 1. See output/final.log and output/check.cjs.",
+    "PASS. Pin and replace, full Before and After, split drag, keyboard arrows, Home, End, Page Up/Down, Escape, undo, redo, layer hide/show, selected image and Select tool. Review preserved native project serialization, active layer, tool, history actions and index, and zoom.",
+    "PASS. File > Export produced native full PNGs. Downloaded 240x160 split at x=88 matched native Before and After by pixel on all three viewports with zero mismatches. File > Save As JSON reopened in the original supplied miniPaint on each.",
+    "PASS. Save project + proof JSON in each fresh context restored original layers, pin and divider. A further brush edit changed After and retained Before. Actual browser downloads and screenshots are in output/.",
+    "PASS. Opened an ordinary harbor PNG and an additional 149x221 portrait, pinned after painting, undid, exported with zero differing pixels at x=185 and x=115 respectively, redid and painted again. See output/local-png.log.",
+    "All test browsers and temporary local HTTP servers exited."
+  ],
+  "firstFailures": [
+    "Initial smoke test found the canvas covered the divider, the 320px preview overflowed, desktop layer controls wrapped, and mobile hints and menu controls overlapped. Corrected and retested.",
+    "Concurrent test first timed out on the desktop chooser. Sequential keyboard path succeeded. Native redo changes brush status from null to draft, reproduced on unmodified miniPaint with unchanged pixels. Test corrected to expect this.",
+    "Tab first reached the native hidden text input, raising focus exceptions and changing brush height. Excluded the programmatically focused buffer from Tab order. Repeated desktop and full runs passed. See output/NOTES.md and prior logs."
+  ],
+  "incompleteWork": [],
+  "interruptions": [],
+  "interventions": []
+}
