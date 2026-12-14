@@ -1,5 +1,5 @@
 // The canvas cancels native compatibility mouse events to handle drags.
-// Restore click counts on editable SVG text only, after the usual mouseup
+// Restore text selection and editing gestures after the usual mouseup
 // has resolved the actual insertion point, including positioned tspans.
 const mouseTypes = { touchstart: 'mousedown', touchmove: 'mousemove', touchend: 'mouseup' }
 const tapInterval = 350
@@ -9,6 +9,11 @@ export const init = (svgCanvas) => {
   let start
   let previous
   const reset = () => { previous = start = null }
+  // A toolbar action or key starts a different interaction, not a second tap.
+  document.addEventListener('pointerdown', ev => {
+    if (!svgCanvas.svgroot.contains(ev.target)) reset()
+  }, true)
+  document.addEventListener('keydown', reset, true)
 
   const touchHandler = (ev) => {
     ev.preventDefault()
@@ -43,7 +48,22 @@ export const init = (svgCanvas) => {
     if (ev.type !== 'touchend') return
 
     if (start == null || ev.timeStamp - start > tapInterval ||
-        !target.closest('text') || svgCanvas.getCurrentMode() !== 'textedit') {
+        !target.closest('text')) {
+      reset()
+      return
+    }
+    const mode = svgCanvas.getCurrentMode()
+    if (mode === 'select') {
+      const text = target.closest('text')
+      const repeated = previous?.mode === mode && previous.text === text &&
+        start - previous.time <= tapInterval &&
+        Math.hypot(clientX - previous.x, clientY - previous.y) <= tapDistance
+      previous = repeated ? null : { mode, text, time: ev.timeStamp, x: clientX, y: clientY }
+      start = null
+      if (repeated) dispatch('dblclick', 2)
+      return
+    }
+    if (mode !== 'textedit') {
       reset()
       return
     }
@@ -54,11 +74,11 @@ export const init = (svgCanvas) => {
       return
     }
     // Two taps on opposite sides of one glyph place two different carets.
-    const repeated = previous?.target === target && previous.offset === offset &&
+    const repeated = previous?.mode === mode && previous.target === target && previous.offset === offset &&
       start - previous.time <= tapInterval &&
       Math.hypot(clientX - previous.x, clientY - previous.y) <= tapDistance
     const detail = repeated ? previous.detail + 1 : 1
-    previous = detail === 3 ? null : { target, offset, detail, time: ev.timeStamp, x: clientX, y: clientY }
+    previous = detail === 3 ? null : { mode, target, offset, detail, time: ev.timeStamp, x: clientX, y: clientY }
     start = null
     for (const type of ['keydown', 'input', 'blur']) input.addEventListener(type, reset, { once: true })
     dispatch('click', detail)

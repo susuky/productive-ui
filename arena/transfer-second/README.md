@@ -82,3 +82,5 @@ python3 arena/transfer-second/prepare-replay.py graph-notes --output .artifacts/
 ## 作者輸出封存
 
 每份首次交付的較大 `output/` 已收進同層標準 `author-output.tar.xz`，可展開恢復原路徑；產品與評測保持原樣。[封存與原始版本](../author-output-archives.md)。
+
+本次將 1,216 張未直接用於文件的逐步畫面移出目前 checkout；[檔案清單](historical-screens.json)記錄既有保存版本。上述重播命令會還原原始畫面，判決、原生下載、腳本及文件使用的圖片保留。

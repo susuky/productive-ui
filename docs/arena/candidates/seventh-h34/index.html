@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>March studio receipts · Receipt matching</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <img src="mark.svg" width="37" height="37" alt="">
+      <h1 id="title">March studio receipts</h1>
+      <span id="saveState" role="status"></span>
+      <div class="tools">
+        <button id="undo" aria-label="Undo" disabled><span data-icon="undo"></span><span class="wide">Undo</span></button>
+        <button id="redo" aria-label="Redo" disabled><span data-icon="redo"></span><span class="wide">Redo</span></button>
+        <button id="files" aria-haspopup="dialog"><span data-icon="folder" class="wide"></span>Files<span data-icon="down"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="desk" hidden>
+    <nav aria-label="Workspace">
+      <button id="show-receipts" aria-pressed="true" aria-controls="receipts">Receipts</button>
+      <button id="show-invoices" aria-pressed="false" aria-controls="invoices">Invoices</button>
+      <button id="show-allocations" aria-haspopup="dialog">Allocations <span class="count"></span></button>
+    </nav>
+    <section class="paper" id="receipts" aria-labelledby="receipts-title"></section>
+    <section class="paper" id="invoices" aria-labelledby="invoices-title"></section>
+    <aside aria-label="Matching">
+      <form id="ticket" novalidate>
+        <div class="slip">
+          <div class="slipTop"><h2>New allocation</h2><span data-icon="join"></span></div>
+          <div class="endpoints">
+            <button type="button" id="from"></button>
+            <button type="button" id="to"></button>
+          </div>
+        </div>
+        <div class="perforation"></div>
+        <div class="entry">
+          <div class="entryLabel"><label for="amount">Amount <span>(USD)</span></label><span id="limit"></span></div>
+          <div class="money">
+            <span>$</span><input id="amount" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="0.00" aria-describedby="limit error" required>
+            <button type="button" id="max" aria-label="Max amount">Max</button>
+          </div>
+          <button class="primary" id="allocate" type="submit">Allocate<span data-icon="arrow"></span></button>
+        </div>
+        <div id="error" role="alert"></div>
+        <div id="result" role="status"></div>
+      </form>
+      <div id="overview">
+        <button type="button" id="view" aria-haspopup="dialog">Allocations <span class="count"></span><span data-icon="right"></span></button>
+        <div id="summary"></div>
+      </div>
+    </aside>
+  </main>
+  <div id="startup" role="alert"></div>
+  <dialog id="transfer" aria-labelledby="transferTitle">
+    <div class="dialogTop"><h2 id="transferTitle">Workspace files</h2><button type="button" data-close aria-label="Close" data-icon="close"></button></div>
+    <div id="fileActions">
+      <button id="saveJSON"><span data-icon="download"></span><span>Download workspace JSON<small>All records, allocations and undo history</small></span></button>
+      <button id="openJSON"><span data-icon="folder"></span><span>Open workspace JSON<small>Continue from a saved file</small></span></button>
+      <input id="picker" type="file" accept=".json,application/json" hidden>
+      <button id="saveCSV"><span data-icon="sheet"></span><span>Export allocations CSV<small>All current allocations in USD cents</small></span></button>
+    </div>
+    <div id="confirm" hidden>
+      <h3 id="fileTitle"></h3><p id="details"></p><p>Opening this file replaces the workspace saved in this browser.</p>
+      <div class="confirmRow"><button id="cancel">Cancel</button><button id="replace" class="primary">Open workspace</button></div>
+    </div>
+    <p id="fileError" role="alert"></p>
+  </dialog>
+  <dialog id="matches" aria-labelledby="matchesTitle">
+    <div class="dialogTop"><h2 id="matchesTitle">Allocations</h2><button data-close aria-label="Close" data-icon="close"></button></div>
+    <div id="historyControls">
+      <button id="undoMatch"><span data-icon="undo"></span>Undo</button>
+      <button id="redoMatch"><span data-icon="redo"></span>Redo</button>
+      <strong id="matchedTotal"></strong>
+    </div>
+    <div id="matchResult" role="status"></div>
+    <div id="matchList"></div>
+  </dialog>
+</body>
+</html>

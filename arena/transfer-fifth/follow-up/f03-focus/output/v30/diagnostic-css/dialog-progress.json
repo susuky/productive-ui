@@ -1,0 +1,318 @@
+{
+  "rows": [
+    {
+      "variant": "next",
+      "w": 320,
+      "h": 480,
+      "action": "Cancel",
+      "styles": [
+        "\n#dialog_content {\nmargin: 10px 10px 5px 10px;background: #DDD;overflow: auto;min-height: 0;text-align: left;border: 1px solid #5a6162;}\n#dialog_content p,\n#dialog_content select,\n#dialog_content label {\nmargin: 10px;line-height: 1.3em;}\n#dialog_container {\nfont-family: Verdana;text-align: center;left: 50%;top: 50%;width: min(440px,calc(100vw-24px));max-height: calc(100dvh-24px);box-sizing: border-box;display: flex;flex-direction: column;z-index: 50001;background: #5a6162;border: 1px outset #777;font-family: Verdana,Helvetica,sans-serif;font-size: 0.8em;}\n#dialog_container,\n#dialog_content {\nborder-radius: 5px;-moz-border-radius: 5px;-webkit-border-radius: 5px;}\n#dialog_content select {\nbox-sizing: border-box;width: calc(100%-20px);max-width: calc(100%-20px);font: inherit;min-height: 36px;}\n#dialog_content label {\ndisplay: flex;align-items: center;gap: 6px;}\n#dialog_buttons {\ndisplay: flex;justify-content: center;gap: 8px;padding: 0 10px 10px;flex-shrink: 0;}\n#dialog_buttons button {\nmin-width: 64px;min-height: 36px;font: inherit;}@media(pointer: coarse){\n#dialog_content select,\n#dialog_content label,\n#dialog_buttons button {\nmin-height: 44px;}}\n#dialog_buttons input[type=text] {\nwidth: 90%;display: block;margin: 0 0 5px 11px;}\n#dialog_buttons input[type=button] {\nmargin: 0 1em;}"
+      ],
+      "frameStyles": [
+        "\n          :host([closed]) {\n            display: none;\n          }\n        ",
+        "\n        :host {\n          max-height: 100vh;\n          max-width: 100vw;\n          outline: none;\n          position: fixed;\n          -webkit-tap-highlight-color: transparent;\n        }\n\n        [part~=\"frame\"] {\n          box-sizing: border-box;\n          display: grid;\n          overflow: hidden;\n          overscroll-behavior: contain;\n          pointer-events: initial;\n          position: relative;\n        }\n      ",
+        "\n          #focusCapture {\n            display: flex;\n            height: 100%;\n            overflow: hidden;\n            width: 100%;\n          }\n\n          #focusCaptureContainer {\n            align-items: center;\n            display: flex;\n            flex: 1;\n            flex-direction: column;\n            justify-content: center;\n            position: relative;\n          }\n        ",
+        "\n          :host {\n            display: inline-flex;\n            flex-direction: column;\n            height: 100%;\n            left: 0;\n            pointer-events: initial;\n            top: 0;\n            width: 100%;\n          }\n        "
+      ],
+      "computed": {
+        "tag": "DIV",
+        "id": "dialog_container",
+        "style": null,
+        "width": "358px",
+        "minWidth": "auto",
+        "maxWidth": "none",
+        "display": "flex",
+        "flex": "0 1 auto",
+        "boxSizing": "border-box",
+        "padding": "0px",
+        "zoom": "1"
+      },
+      "dialog": {
+        "tag": "ELIX-DIALOG",
+        "id": "dialog_box",
+        "style": "z-index: 3;",
+        "width": "320px",
+        "minWidth": "0px",
+        "maxWidth": "320px",
+        "display": "flex",
+        "flex": "0 1 auto",
+        "boxSizing": "content-box",
+        "padding": "0px",
+        "zoom": "1"
+      },
+      "frame": [
+        {
+          "tag": "STYLE",
+          "id": "",
+          "style": null,
+          "width": "auto",
+          "minWidth": "0px",
+          "maxWidth": "none",
+          "display": "none",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "STYLE",
+          "id": "",
+          "style": null,
+          "width": "auto",
+          "minWidth": "0px",
+          "maxWidth": "none",
+          "display": "none",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "WK-0",
+          "id": "backdrop",
+          "style": null,
+          "width": "320px",
+          "minWidth": "0px",
+          "maxWidth": "none",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "STYLE",
+          "id": "",
+          "style": null,
+          "width": "auto",
+          "minWidth": "0px",
+          "maxWidth": "none",
+          "display": "none",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "DIV",
+          "id": "focusCapture",
+          "style": null,
+          "width": "320px",
+          "minWidth": "auto",
+          "maxWidth": "none",
+          "display": "flex",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "DIV",
+          "id": "focusCaptureContainer",
+          "style": null,
+          "width": "360px",
+          "minWidth": "auto",
+          "maxWidth": "none",
+          "display": "flex",
+          "flex": "1 1 0%",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "E-O-0",
+          "id": "frame",
+          "style": null,
+          "width": "360px",
+          "minWidth": "auto",
+          "maxWidth": "none",
+          "display": "grid",
+          "flex": "0 1 auto",
+          "boxSizing": "border-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "SLOT",
+          "id": "",
+          "style": null,
+          "width": "auto",
+          "minWidth": "0px",
+          "maxWidth": "none",
+          "display": "contents",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "DIV",
+          "id": "focusCatcher",
+          "style": null,
+          "width": "0px",
+          "minWidth": "auto",
+          "maxWidth": "none",
+          "display": "block",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        },
+        {
+          "tag": "STYLE",
+          "id": "",
+          "style": null,
+          "width": "auto",
+          "minWidth": "0px",
+          "maxWidth": "none",
+          "display": "none",
+          "flex": "0 1 auto",
+          "boxSizing": "content-box",
+          "padding": "0px",
+          "zoom": "1"
+        }
+      ],
+      "visualViewport": [
+        320,
+        480,
+        1
+      ],
+      "match320": true,
+      "viewport": [
+        320,
+        480
+      ],
+      "touch": true,
+      "container": {
+        "id": "dialog_container",
+        "x": 1,
+        "y": 71.25,
+        "width": 358,
+        "height": 337.484375,
+        "right": 359,
+        "bottom": 408.734375,
+        "scrollWidth": 356,
+        "clientWidth": 356
+      },
+      "text": {
+        "id": "notificationNote",
+        "x": 23,
+        "y": 93.25,
+        "width": 314,
+        "height": 116.484375,
+        "right": 337,
+        "bottom": 209.734375,
+        "scrollWidth": 314,
+        "clientWidth": 314
+      },
+      "textRects": [
+        {
+          "left": 23,
+          "right": 320.34375,
+          "top": 93.25,
+          "bottom": 108.25
+        },
+        {
+          "left": 23,
+          "right": 312.53125,
+          "top": 109.890625,
+          "bottom": 124.890625
+        },
+        {
+          "left": 23,
+          "right": 316.828125,
+          "top": 126.53125,
+          "bottom": 141.53125
+        },
+        {
+          "left": 23,
+          "right": 320.3125,
+          "top": 143.171875,
+          "bottom": 158.171875
+        },
+        {
+          "left": 23,
+          "right": 294.734375,
+          "top": 159.8125,
+          "bottom": 174.8125
+        },
+        {
+          "left": 23,
+          "right": 333.171875,
+          "top": 176.453125,
+          "bottom": 191.453125
+        },
+        {
+          "left": 23,
+          "right": 59.296875,
+          "top": 193.09375,
+          "bottom": 208.09375
+        }
+      ],
+      "controls": [
+        {
+          "id": "se-storage-pref",
+          "x": 23,
+          "y": 229.734375,
+          "width": 314,
+          "height": 44,
+          "right": 337,
+          "bottom": 273.734375,
+          "scrollWidth": 312,
+          "clientWidth": 312
+        },
+        {
+          "id": "se-remember-title",
+          "x": 23,
+          "y": 293.734375,
+          "width": 314,
+          "height": 44,
+          "right": 337,
+          "bottom": 337.734375,
+          "scrollWidth": 314,
+          "clientWidth": 314
+        },
+        {
+          "id": "storage_ok",
+          "x": 112,
+          "y": 353.734375,
+          "width": 64,
+          "height": 44,
+          "right": 176,
+          "bottom": 397.734375,
+          "scrollWidth": 60,
+          "clientWidth": 60
+        },
+        {
+          "id": "storage_cancel",
+          "x": 184,
+          "y": 353.734375,
+          "width": 64,
+          "height": 44,
+          "right": 248,
+          "bottom": 397.734375,
+          "scrollWidth": 60,
+          "clientWidth": 60
+        }
+      ],
+      "options": [
+        [
+          "prefsAndContent",
+          "Store preferences and SVG content locally"
+        ],
+        [
+          "prefsOnly",
+          "Only store preferences locally"
+        ],
+        [
+          "noPrefsOrContent",
+          "Do not store my preferences or SVG content locally"
+        ]
+      ],
+      "selected": "prefsAndContent",
+      "pass": false,
+      "dismissed": true
+    }
+  ],
+  "errors": []
+}

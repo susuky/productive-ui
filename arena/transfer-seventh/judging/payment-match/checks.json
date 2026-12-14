@@ -1,0 +1,74 @@
+[
+  {
+    "id": "PM01",
+    "title": "Load the complete ledger and identify both Ari Lee invoices",
+    "action": "In a fresh 1440 × 900 browser load the supplied ledger. Inspect both sides, find PAY-902 and PAY-903 and locate the two Ari Lee invoices by the offered search or filter tools.",
+    "pass": "All six receipts and five invoices are reachable with the original amounts and initial balances. INV-2402 is Print edition, 17500 cents. INV-2403 is Workshop, 26000 cents. They can be distinguished before committing a match. No remote service is needed."
+  },
+  {
+    "id": "PM02",
+    "title": "Split one receipt and inspect both balances",
+    "action": "From S0 allocate 12345 cents from PAY-902 to INV-2402. Inspect S1. Then allocate 5155 cents from the same receipt to INV-2403 and inspect S2.",
+    "pass": "S1 leaves 5155 on both PAY-902 and INV-2402. S2 leaves zero on PAY-902, 5155 owed on INV-2402 and 20845 owed on INV-2403. Both links exist. Partial and fully allocated work can be identified."
+  },
+  {
+    "id": "PM03",
+    "title": "Fund an invoice from several receipts while filtering",
+    "action": "At S2 narrow the view to Ari Lee. Keep a relevant filter active when allocating 5155 from PAY-903 to INV-2402. Then allocate 14845 from PAY-903 to INV-2403, clear or adjust the filter and apply 6000 from PAY-905 to INV-2403.",
+    "pass": "S3 fully pays INV-2402 and leaves 14845 on PAY-903. S4 leaves 6000 due on INV-2403. S5 fully pays both invoices using all five live links. No hidden work is lost, duplicated or retargeted."
+  },
+  {
+    "id": "PM04",
+    "title": "Enforce receipt and invoice limits independently",
+    "action": "At S1 try 5156 from PAY-902 to INV-2403. On a separate S2 branch try 5156 from PAY-903 to INV-2402. Check the state after each attempt.",
+    "pass": "The first amount exceeds only the remaining receipt by one cent. The second exceeds only the remaining invoice by one cent. Neither creates even a partial allocation. The original face amounts all cover the request. Each trial preserves its own prior state, S1 or S2."
+  },
+  {
+    "id": "PM05",
+    "title": "Prevent incomplete and nonpositive allocations",
+    "action": "In an independent S2 branch choose PAY-903 and INV-2403. Try zero, a negative amount of 100 cents and an empty amount separately. Also try to commit without a required selection if the UI permits it.",
+    "pass": "No invalid or incomplete attempt commits any amount or alters the matching history. Keeping the action unavailable until complete and valid is acceptable. S2 remains intact."
+  },
+  {
+    "id": "PM06",
+    "title": "Reopen the local ledger, undo a mistake and correct it",
+    "action": "At S5 allocate 33875 from PAY-904 to INV-2404, then intentionally allocate 4321 from PAY-906 to INV-2405. Close the tab, reopen on the same origin in the same context, undo the last match, then apply 12500 to the same pair.",
+    "pass": "The reopened ledger is M. One Undo restores S6 exactly. The corrected state H has seven current allocations totaling 89875 cents, with 50000 available and 45000 due. The mistaken 4321 entry is inactive."
+  },
+  {
+    "id": "PM07",
+    "title": "Download a complete editable JSON workspace under a filter",
+    "action": "At H apply a filter that hides some matched records, such as Atlas Co. Use the product to download its editable JSON workspace and parse that actual file.",
+    "pass": "All original metadata, six receipts and five invoices survive with their source fields and values. The complete H allocation set, exact integer cents and usable matching history survive, including work outside the filter. Internal schema and property ordering are free."
+  },
+  {
+    "id": "PM08",
+    "title": "Download only the current allocations in a complete CSV",
+    "action": "With the H filter still active, export the allocations CSV. Parse the downloaded file using a CSV parser and compare the multiset of receipt ID, invoice ID and integer cents to H.",
+    "pass": "All seven H links appear once, totaling 89875 cents. No missing, stale, duplicate or unrelated link appears. The undone 4321 allocation is excluded. Field order and additional columns are free."
+  },
+  {
+    "id": "PM09",
+    "title": "Resume in a clean browser, undo and finish matching",
+    "action": "In a second fresh browser context open the actual H JSON through the product. Undo once. Allocate 45000 from PAY-901 to INV-2401, then 12500 from PAY-906 to INV-2405.",
+    "pass": "H reopens with all seven links. Undo returns to S6. The new matches give S7 then S8, eight live links totaling 134875 cents. All five invoices are paid, only PAY-901 has 5000 available and the work remains editable."
+  },
+  {
+    "id": "PM10",
+    "title": "Match and undo by keyboard",
+    "action": "From fresh S0 at 1440 × 900, use keyboard navigation alone to choose PAY-904 and INV-2404, enter 6666 cents, commit, inspect the balance and undo.",
+    "pass": "The user can follow focus, select the intended pair, commit K with 27209 left on both and restore S0 with Undo. No pointer assistance is required for this path."
+  },
+  {
+    "id": "PM11",
+    "title": "Match by touch at 390 × 640",
+    "action": "In a fresh mobile context at 390 × 640 use real touch and text entry to repeat S0 → S1 → S2. Inspect the updated balances and undo the second allocation.",
+    "pass": "Both allocations and Undo can be reached and completed on this viewport using touch. Records and balances remain identifiable. S2 returns to S1, with 5155 left on PAY-902 and 26000 owed on INV-2403. Ordinary scrolling is allowed."
+  },
+  {
+    "id": "PM12",
+    "title": "Match by touch at 320 × 480",
+    "action": "In a fresh mobile context at 320 × 480 use real touch and text entry to repeat S0 → S1 → S2. Inspect the updated balances and undo the second allocation.",
+    "pass": "Both allocations and Undo can be reached and completed on this viewport using touch. Records and balances remain identifiable. S2 returns to S1, with 5155 left on PAY-902 and 26000 owed on INV-2403. Ordinary scrolling is allowed."
+  }
+]

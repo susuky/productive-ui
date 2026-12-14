@@ -1,0 +1,120 @@
+{
+  "records": {
+    "1440": {
+      "input": 223,
+      "docs": 58,
+      "paints": 80,
+      "values": 276,
+      "actions": 77,
+      "finish": 37,
+      "filesystem": 10,
+      "filesystem-open": 5,
+      "matched": 10
+    },
+    "390": {
+      "input": 272,
+      "docs": 59,
+      "paints": 80,
+      "values": 274,
+      "actions": 79,
+      "finish": 38,
+      "filesystem": 10,
+      "filesystem-open": 5,
+      "matched": 9
+    },
+    "320": {
+      "input": 266,
+      "docs": 60,
+      "paints": 80,
+      "values": 274,
+      "actions": 79,
+      "finish": 38,
+      "filesystem": 10,
+      "filesystem-open": 5,
+      "matched": 9
+    }
+  },
+  "observations": [],
+  "decision": "PASS_WITH_UPSTREAM_OBSERVATION",
+  "candidate": "reviewed-v29/site/index.html",
+  "result": "完整原始色票需求與原生新增退步檢查通過。選單展開中立刻 Escape 的上游競態保留。",
+  "first": "input/1440-files.json 開檔立即另存成功，第二次點選單後在展開當下 Escape 再點，Save 不可見。actions/*-menu{0,1,2}.json 全部 9 次、actions/*-up-menu.json 全部 3 次可重現；再點可下載。",
+  "recovery": "matched/*-timed.json 及 *-before.json 等待功能項目實際出現後 Escape，立即重新點開，各 3/3 成功。沒有額外固定等待。",
+  "gestures": "finish/*-clicks.json 三種文字在三種中斷後共 27 次單點接方向鍵均移動物件，連續雙點共 9 次均可直接輸入。",
+  "files": {
+    "renders": 407,
+    "failed": [],
+    "duplicates": [],
+    "nonrender": [],
+    "negative": [],
+    "palettes": [
+      {
+        "file": "paints/320-palette-pond.json",
+        "palette": {
+          "name": "Fogbank II",
+          "colors": [
+            "#9615B2",
+            "#2B81CF"
+          ]
+        }
+      },
+      {
+        "file": "paints/390-palette-pond.json",
+        "palette": {
+          "name": "Fogbank II",
+          "colors": [
+            "#9615B2",
+            "#2B81CF"
+          ]
+        }
+      },
+      {
+        "file": "paints/1440-palette-pond.json",
+        "palette": {
+          "name": "Fogbank II",
+          "colors": [
+            "#9615B2",
+            "#2B81CF"
+          ]
+        }
+      }
+    ]
+  },
+  "method": "三尺寸 Chromium 實際滑鼠、真觸控、鍵盤、原生 IME、Xvfb 下 OS 剪貼簿及原生檔案選擇器，安全來源回環 HTTP。",
+  "actualTokens": null,
+  "costUSD": null,
+  "requestedModel": "gpt-6.3-astra/max",
+  "status": "PASS",
+  "verdict": "PASS_WITH_UPSTREAM_OBSERVATION",
+  "newRegressions": [],
+  "upstreamObservation": "當選單項目還沒出現，Escape 後快速點同一位置，偶爾需要多點一次。",
+  "coverage": {
+    "sizes": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "interruptedSingleTap": 27,
+    "continuousDoubleTap": 9,
+    "earlyEscapeTrials": {
+      "candidateBlocked": 9,
+      "upstreamBlocked": 3
+    },
+    "visibleMenuReopen": {
+      "candidateSucceeded": 3,
+      "upstreamSucceeded": 3
+    },
+    "nativeOsSaveAndReopen": 3
+  },
+  "review": "review.md",
+  "replay": "replay.sh"
+}

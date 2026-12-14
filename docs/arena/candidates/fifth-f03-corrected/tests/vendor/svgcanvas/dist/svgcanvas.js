@@ -4059,7 +4059,11 @@ var Sn = new class {
 }, zr = 350, Br = 8, Vr = (e) => {
 	let t, n, r = () => {
 		n = t = null;
-	}, i = (i) => {
+	};
+	document.addEventListener("pointerdown", (t) => {
+		e.svgroot.contains(t.target) || r();
+	}, !0), document.addEventListener("keydown", r, !0);
+	let i = (i) => {
 		i.preventDefault();
 		let a = Rr[i.type];
 		if (!a || i.changedTouches.length !== 1 || i.touches?.length > 1) {
@@ -4081,20 +4085,37 @@ var Sn = new class {
 			metaKey: i.metaKey
 		}));
 		if (i.type === "touchstart" ? t = i.timeStamp : i.type === "touchmove" && r(), d(a), i.type !== "touchend") return;
-		if (t == null || i.timeStamp - t > zr || !o.closest("text") || e.getCurrentMode() !== "textedit") {
+		if (t == null || i.timeStamp - t > zr || !o.closest("text")) {
 			r();
 			return;
 		}
-		let f = document.activeElement, p = f.selectionStart;
-		if (p !== f.selectionEnd) {
+		let f = e.getCurrentMode();
+		if (f === "select") {
+			let e = o.closest("text"), r = n?.mode === f && n.text === e && t - n.time <= zr && Math.hypot(l - n.x, u - n.y) <= Br;
+			n = r ? null : {
+				mode: f,
+				text: e,
+				time: i.timeStamp,
+				x: l,
+				y: u
+			}, t = null, r && d("dblclick", 2);
+			return;
+		}
+		if (f !== "textedit") {
 			r();
 			return;
 		}
-		let m = n?.target === o && n.offset === p && t - n.time <= zr && Math.hypot(l - n.x, u - n.y) <= Br ? n.detail + 1 : 1;
-		n = m === 3 ? null : {
+		let p = document.activeElement, m = p.selectionStart;
+		if (m !== p.selectionEnd) {
+			r();
+			return;
+		}
+		let h = n?.mode === f && n.target === o && n.offset === m && t - n.time <= zr && Math.hypot(l - n.x, u - n.y) <= Br ? n.detail + 1 : 1;
+		n = h === 3 ? null : {
+			mode: f,
 			target: o,
-			offset: p,
-			detail: m,
+			offset: m,
+			detail: h,
 			time: i.timeStamp,
 			x: l,
 			y: u
@@ -4103,8 +4124,8 @@ var Sn = new class {
 			"keydown",
 			"input",
 			"blur"
-		]) f.addEventListener(e, r, { once: !0 });
-		d("click", m), m === 2 && d("dblclick", m);
+		]) p.addEventListener(e, r, { once: !0 });
+		d("click", h), h === 2 && d("dblclick", h);
 	};
 	for (let t of [
 		"touchstart",

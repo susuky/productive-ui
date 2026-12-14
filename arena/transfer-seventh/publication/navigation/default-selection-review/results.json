@@ -1,0 +1,2970 @@
+{
+  "product": "Arena",
+  "entry": "docs/arena/index.html",
+  "at": "2026-12-14T10:11:14.338Z",
+  "decision": "NEEDS_REVISION",
+  "judgement": "預設條件、結果與回程均成立。桌面 Run 在自然鍵盤路徑連續兩次焦點被置頂分頁蓋住。",
+  "failures": [
+    {
+      "severity": "需修正",
+      "where": "桌面 Run 頁，鍵盤反向移動焦點",
+      "repro": "?view=results&run=seventh-h32 → Shift+Tab → Enter → Shift+Tab → Shift+Tab",
+      "observed": "置頂分頁蓋住 Full protocol 及 Task brief 的連結文字與焦點。Task brief 的框為 x=1148 y=13 w=59 h=20，中心實際命中 Blind review。",
+      "impact": "無法從畫面辨認目前會開啟的連結。繼續按 Shift+Tab 可到達 Run；Task、Skill、Copy 和結果仍可操作。",
+      "evidence": [
+        "cover-0.png",
+        "cover-1.png",
+        "cover-2.png",
+        "learn-seventh-h32.json",
+        "default-0-run.json"
+      ]
+    }
+  ],
+  "usage": null,
+  "browser": "Chromium 159.0.8154.6",
+  "environment": "en-US, deviceScaleFactor=1，桌面鍵盤，手機 isMobile/hasTouch 與 touchscreen.tap，原生選單以鍵盤選項確認。",
+  "initial": true,
+  "first": "first-judgement.json",
+  "routes": [
+    {
+      "run": "seventh-h32",
+      "file": "route-0-seventh-h32.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        9210
+      ],
+      "chosen": "seventh-h32 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h32",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=seventh-h32",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h32",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Recording regions",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-sound-regions",
+        "productive-ui"
+      ],
+      "expected": [
+        "seventh-sound-regions",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm productive-ui --id productive-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local",
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "prepare-task",
+          "via": "Tab",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/seventh-h32/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 4989
+        },
+        {
+          "label": "desktop rendering for seventh-h32",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 49672
+        },
+        {
+          "label": "mobile rendering for seventh-h32",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 24408
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/seventh-h32.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 21210
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 52160
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 23306
+        },
+        {
+          "label": "Short phone · step 5 blocked",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 14554
+        }
+      ],
+      "changed": {
+        "changed": [
+          "seventh-image-compare",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03&arm=productive-ui&task=seventh-image-compare",
+        "shown": "seventh-h03 · Productive UI · candidate"
+      },
+      "errors": []
+    },
+    {
+      "run": "seventh-h03",
+      "file": "route-0-seventh-h03.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        9210
+      ],
+      "chosen": "seventh-h03 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=seventh-h03",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "miniPaint comparison",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-image-compare",
+        "productive-ui"
+      ],
+      "expected": [
+        "seventh-image-compare",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local",
+        "node scripts/arena-run.mjs prepare --task svg-palettes --arm productive-ui --id productive-ui-svg-palettes-1 --cohort svg-palettes-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "prepare-task",
+          "via": "Tab",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/seventh-h03/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 8388
+        },
+        {
+          "label": "desktop rendering for seventh-h03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 46600
+        },
+        {
+          "label": "mobile rendering for seventh-h03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 6604
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/seventh-h03.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 32700
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 14340
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 11880
+        },
+        {
+          "label": "Short phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 8746
+        }
+      ],
+      "changed": {
+        "changed": [
+          "svg-palettes",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03&arm=productive-ui&task=svg-palettes",
+        "shown": "fifth-f03 · Productive UI · candidate"
+      },
+      "errors": []
+    },
+    {
+      "run": "fifth-f03",
+      "file": "route-0-fifth-f03.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        9611
+      ],
+      "chosen": "fifth-f03 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=fifth-f03",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "SVG Palettes",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "svg-palettes",
+        "productive-ui"
+      ],
+      "expected": [
+        "svg-palettes",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task svg-palettes --arm productive-ui --id productive-ui-svg-palettes-1 --cohort svg-palettes-local",
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "prepare-task",
+          "via": "Tab",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/fifth-f03/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 1807
+        },
+        {
+          "label": "desktop rendering for fifth-f03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 28902
+        },
+        {
+          "label": "mobile rendering for fifth-f03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 16156
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/fifth-f03.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 31307
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 33800
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 22848
+        },
+        {
+          "label": "Short phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 20386
+        }
+      ],
+      "changed": {
+        "changed": [
+          "seventh-image-compare",
+          "interface-design"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&arm=interface-design&task=seventh-image-compare"
+      },
+      "errors": []
+    },
+    {
+      "run": "unpublished",
+      "file": "route-0-unpublished.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        7714
+      ],
+      "land": "http://127.0.0.1:46043/arena/?view=results&task=seventh-image-compare&arm=interface-design",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&task=seventh-image-compare&arm=interface-design",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&task=seventh-image-compare&arm=interface-design",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "miniPaint comparison",
+          true
+        ],
+        [
+          "Interface Design",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-image-compare",
+        "interface-design"
+      ],
+      "expected": [
+        "seventh-image-compare",
+        "interface-design"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local",
+        "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm productive-ui --id productive-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "Prepare",
+          "via": "Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "Prepare",
+          "via": "Tab",
+          "count": 1
+        },
+        {
+          "target": "prepare-task",
+          "via": "Tab",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        }
+      ],
+      "assets": [],
+      "changed": {
+        "changed": [
+          "seventh-sound-regions",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&task=seventh-sound-regions&arm=productive-ui&run=seventh-h02",
+        "shown": "seventh-h02 · Productive UI · release"
+      },
+      "errors": []
+    },
+    {
+      "run": "queue-productive-ui-v05-1",
+      "file": "route-0-queue-productive-ui-v05-1.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        9124
+      ],
+      "chosen": "queue-productive-ui-v05-1 · Productive UI",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-productive-ui-v05-1",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-productive-ui-v05-1",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-productive-ui-v05-1",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "productive-ui"
+      ],
+      "expected": [
+        "queue",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm productive-ui --id productive-ui-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-productive-ui-v05-1/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 23283
+        },
+        {
+          "label": "desktop rendering for queue-productive-ui-v05-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-productive-ui-v05-1-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 52328
+        },
+        {
+          "label": "mobile rendering for queue-productive-ui-v05-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-productive-ui-v05-1-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 27171
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-productive-ui-v05-1.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 15605
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-v08-productive-ui-2",
+      "file": "route-0-queue-v08-productive-ui-2.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        9145
+      ],
+      "chosen": "queue-v08-productive-ui-2 · Productive UI",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-productive-ui-2",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-v08-productive-ui-2",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-productive-ui-2",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "productive-ui"
+      ],
+      "expected": [
+        "queue",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm productive-ui --id productive-ui-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-v08-productive-ui-2/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 15543
+        },
+        {
+          "label": "desktop rendering for queue-v08-productive-ui-2",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-productive-ui-2-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 83277
+        },
+        {
+          "label": "mobile rendering for queue-v08-productive-ui-2",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-productive-ui-2-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 42939
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-v08-productive-ui-2.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 17858
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-v08-no-skill-1",
+      "file": "route-0-queue-v08-no-skill-1.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        9484
+      ],
+      "chosen": "queue-v08-no-skill-1 · No skill",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-no-skill-1",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-v08-no-skill-1",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-no-skill-1",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "No skill",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "no-skill"
+      ],
+      "expected": [
+        "queue",
+        "no-skill"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm no-skill --id no-skill-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: No skill",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-v08-no-skill-1/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 17568
+        },
+        {
+          "label": "desktop rendering for queue-v08-no-skill-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-no-skill-1-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 54408
+        },
+        {
+          "label": "mobile rendering for queue-v08-no-skill-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-no-skill-1-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 28863
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-v08-no-skill-1.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 18100
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-baseline",
+      "file": "route-0-queue-baseline.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        125,
+        1440,
+        9687
+      ],
+      "chosen": "queue-baseline · Original fixture",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-baseline",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-baseline",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-baseline",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "No skill",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "no-skill"
+      ],
+      "expected": [
+        "queue",
+        "no-skill"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm no-skill --id no-skill-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        },
+        {
+          "target": "copy-prepare",
+          "via": "Tab",
+          "count": 2
+        },
+        {
+          "target": "runs-tab",
+          "via": "Shift+Tab",
+          "count": 7
+        },
+        {
+          "target": "conditions-tab",
+          "via": "Shift+Tab",
+          "count": 1
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Original fixture",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-baseline/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 7995
+        },
+        {
+          "label": "desktop rendering for queue-baseline",
+          "url": "http://127.0.0.1:46043/arena/images/queue-baseline-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 52410
+        },
+        {
+          "label": "mobile rendering for queue-baseline",
+          "url": "http://127.0.0.1:46043/arena/images/queue-baseline-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 40754
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-baseline.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 17750
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "history",
+      "file": "route-0-history.json",
+      "size": [
+        1440,
+        900,
+        1440,
+        900,
+        1,
+        0
+      ],
+      "scroll": [
+        0,
+        0,
+        1440,
+        9469
+      ],
+      "chosen": "queue-v08-no-skill-1 · No skill",
+      "land": "http://127.0.0.1:46043/arena/?view=results",
+      "history": true,
+      "sameOnReload": null,
+      "sameOnNew": null,
+      "expected": [
+        "",
+        ""
+      ],
+      "copy": [],
+      "copyMatches": null,
+      "journey": [],
+      "assets": [],
+      "errors": []
+    },
+    {
+      "run": "seventh-h32",
+      "file": "route-1-seventh-h32.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        17634
+      ],
+      "chosen": "seventh-h32 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h32",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=seventh-h32",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h32",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Recording regions",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-sound-regions",
+        "productive-ui"
+      ],
+      "expected": [
+        "seventh-sound-regions",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm productive-ui --id productive-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local",
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/seventh-h32/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 4989
+        },
+        {
+          "label": "desktop rendering for seventh-h32",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 49672
+        },
+        {
+          "label": "mobile rendering for seventh-h32",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 24408
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/seventh-h32.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 21210
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 52160
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 23306
+        },
+        {
+          "label": "Short phone · step 5 blocked",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 14554
+        }
+      ],
+      "changed": {
+        "changed": [
+          "seventh-image-compare",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03&arm=productive-ui&task=seventh-image-compare",
+        "shown": "seventh-h03 · Productive UI · candidate"
+      },
+      "errors": []
+    },
+    {
+      "run": "seventh-h03",
+      "file": "route-1-seventh-h03.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        17486
+      ],
+      "chosen": "seventh-h03 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=seventh-h03",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "miniPaint comparison",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-image-compare",
+        "productive-ui"
+      ],
+      "expected": [
+        "seventh-image-compare",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local",
+        "node scripts/arena-run.mjs prepare --task svg-palettes --arm productive-ui --id productive-ui-svg-palettes-1 --cohort svg-palettes-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/seventh-h03/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 8388
+        },
+        {
+          "label": "desktop rendering for seventh-h03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 46600
+        },
+        {
+          "label": "mobile rendering for seventh-h03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 6604
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/seventh-h03.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 32700
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 14340
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 11880
+        },
+        {
+          "label": "Short phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 8746
+        }
+      ],
+      "changed": {
+        "changed": [
+          "svg-palettes",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03&arm=productive-ui&task=svg-palettes",
+        "shown": "fifth-f03 · Productive UI · candidate"
+      },
+      "errors": []
+    },
+    {
+      "run": "fifth-f03",
+      "file": "route-1-fifth-f03.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        18276
+      ],
+      "chosen": "fifth-f03 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=fifth-f03",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "SVG Palettes",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "svg-palettes",
+        "productive-ui"
+      ],
+      "expected": [
+        "svg-palettes",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task svg-palettes --arm productive-ui --id productive-ui-svg-palettes-1 --cohort svg-palettes-local",
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/fifth-f03/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 1807
+        },
+        {
+          "label": "desktop rendering for fifth-f03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 28902
+        },
+        {
+          "label": "mobile rendering for fifth-f03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 16156
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/fifth-f03.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 31307
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 33800
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 22848
+        },
+        {
+          "label": "Short phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 20386
+        }
+      ],
+      "changed": {
+        "changed": [
+          "seventh-image-compare",
+          "interface-design"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&arm=interface-design&task=seventh-image-compare"
+      },
+      "errors": []
+    },
+    {
+      "run": "unpublished",
+      "file": "route-1-unpublished.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        15395
+      ],
+      "land": "http://127.0.0.1:46043/arena/?view=results&task=seventh-image-compare&arm=interface-design",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&task=seventh-image-compare&arm=interface-design",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&task=seventh-image-compare&arm=interface-design",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "miniPaint comparison",
+          true
+        ],
+        [
+          "Interface Design",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-image-compare",
+        "interface-design"
+      ],
+      "expected": [
+        "seventh-image-compare",
+        "interface-design"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local",
+        "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm productive-ui --id productive-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "Prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "Prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [],
+      "changed": {
+        "changed": [
+          "seventh-sound-regions",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&task=seventh-sound-regions&arm=productive-ui&run=seventh-h02",
+        "shown": "seventh-h02 · Productive UI · release"
+      },
+      "errors": []
+    },
+    {
+      "run": "queue-productive-ui-v05-1",
+      "file": "route-1-queue-productive-ui-v05-1.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        17407
+      ],
+      "chosen": "queue-productive-ui-v05-1 · Productive UI",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-productive-ui-v05-1",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-productive-ui-v05-1",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-productive-ui-v05-1",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "productive-ui"
+      ],
+      "expected": [
+        "queue",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm productive-ui --id productive-ui-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-productive-ui-v05-1/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 23283
+        },
+        {
+          "label": "desktop rendering for queue-productive-ui-v05-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-productive-ui-v05-1-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 52328
+        },
+        {
+          "label": "mobile rendering for queue-productive-ui-v05-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-productive-ui-v05-1-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 27171
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-productive-ui-v05-1.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 15605
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-v08-productive-ui-2",
+      "file": "route-1-queue-v08-productive-ui-2.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        17407
+      ],
+      "chosen": "queue-v08-productive-ui-2 · Productive UI",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-productive-ui-2",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-v08-productive-ui-2",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-productive-ui-2",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "productive-ui"
+      ],
+      "expected": [
+        "queue",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm productive-ui --id productive-ui-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-v08-productive-ui-2/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 15543
+        },
+        {
+          "label": "desktop rendering for queue-v08-productive-ui-2",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-productive-ui-2-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 83277
+        },
+        {
+          "label": "mobile rendering for queue-v08-productive-ui-2",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-productive-ui-2-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 42939
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-v08-productive-ui-2.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 17858
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-v08-no-skill-1",
+      "file": "route-1-queue-v08-no-skill-1.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        17782
+      ],
+      "chosen": "queue-v08-no-skill-1 · No skill",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-no-skill-1",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-v08-no-skill-1",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-no-skill-1",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "No skill",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "no-skill"
+      ],
+      "expected": [
+        "queue",
+        "no-skill"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm no-skill --id no-skill-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: No skill",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-v08-no-skill-1/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 17568
+        },
+        {
+          "label": "desktop rendering for queue-v08-no-skill-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-no-skill-1-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 54408
+        },
+        {
+          "label": "mobile rendering for queue-v08-no-skill-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-no-skill-1-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 28863
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-v08-no-skill-1.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 18100
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-baseline",
+      "file": "route-1-queue-baseline.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        136,
+        390,
+        18055
+      ],
+      "chosen": "queue-baseline · Original fixture",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-baseline",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-baseline",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-baseline",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "No skill",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "no-skill"
+      ],
+      "expected": [
+        "queue",
+        "no-skill"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm no-skill --id no-skill-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Original fixture",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-baseline/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 7995
+        },
+        {
+          "label": "desktop rendering for queue-baseline",
+          "url": "http://127.0.0.1:46043/arena/images/queue-baseline-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 52410
+        },
+        {
+          "label": "mobile rendering for queue-baseline",
+          "url": "http://127.0.0.1:46043/arena/images/queue-baseline-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 40754
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-baseline.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 17750
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "history",
+      "file": "route-1-history.json",
+      "size": [
+        390,
+        640,
+        390,
+        640,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        0,
+        390,
+        17767
+      ],
+      "chosen": "queue-v08-no-skill-1 · No skill",
+      "land": "http://127.0.0.1:46043/arena/?view=results",
+      "history": true,
+      "sameOnReload": null,
+      "sameOnNew": null,
+      "expected": [
+        "",
+        ""
+      ],
+      "copy": [],
+      "copyMatches": null,
+      "journey": [],
+      "assets": [],
+      "errors": []
+    },
+    {
+      "run": "seventh-h32",
+      "file": "route-2-seventh-h32.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        19645
+      ],
+      "chosen": "seventh-h32 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h32",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=seventh-h32",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h32",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Recording regions",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-sound-regions",
+        "productive-ui"
+      ],
+      "expected": [
+        "seventh-sound-regions",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm productive-ui --id productive-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local",
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/seventh-h32/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 4989
+        },
+        {
+          "label": "desktop rendering for seventh-h32",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 49672
+        },
+        {
+          "label": "mobile rendering for seventh-h32",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 24408
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/seventh-h32.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 21210
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 52160
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 23306
+        },
+        {
+          "label": "Short phone · step 5 blocked",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h32-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 14554
+        }
+      ],
+      "changed": {
+        "changed": [
+          "seventh-image-compare",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03&arm=productive-ui&task=seventh-image-compare",
+        "shown": "seventh-h03 · Productive UI · candidate"
+      },
+      "errors": []
+    },
+    {
+      "run": "seventh-h03",
+      "file": "route-2-seventh-h03.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        19342
+      ],
+      "chosen": "seventh-h03 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=seventh-h03",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=seventh-h03",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "miniPaint comparison",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-image-compare",
+        "productive-ui"
+      ],
+      "expected": [
+        "seventh-image-compare",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm productive-ui --id productive-ui-seventh-image-compare-1 --cohort seventh-image-compare-local",
+        "node scripts/arena-run.mjs prepare --task svg-palettes --arm productive-ui --id productive-ui-svg-palettes-1 --cohort svg-palettes-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/seventh-h03/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 8388
+        },
+        {
+          "label": "desktop rendering for seventh-h03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 46600
+        },
+        {
+          "label": "mobile rendering for seventh-h03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 6604
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/seventh-h03.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 32700
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 14340
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 11880
+        },
+        {
+          "label": "Short phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-seventh/h03-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 8746
+        }
+      ],
+      "changed": {
+        "changed": [
+          "svg-palettes",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03&arm=productive-ui&task=svg-palettes",
+        "shown": "fifth-f03 · Productive UI · candidate"
+      },
+      "errors": []
+    },
+    {
+      "run": "fifth-f03",
+      "file": "route-2-fifth-f03.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        20288
+      ],
+      "chosen": "fifth-f03 · Productive UI · candidate",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=fifth-f03",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=fifth-f03",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "SVG Palettes",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "svg-palettes",
+        "productive-ui"
+      ],
+      "expected": [
+        "svg-palettes",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task svg-palettes --arm productive-ui --id productive-ui-svg-palettes-1 --cohort svg-palettes-local",
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI · candidate",
+          "url": "http://127.0.0.1:46043/arena/candidates/fifth-f03/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 1807
+        },
+        {
+          "label": "desktop rendering for fifth-f03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-1440x900-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 28902
+        },
+        {
+          "label": "mobile rendering for fifth-f03",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-390x640-initial.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 16156
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/fifth-f03.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 31307
+        },
+        {
+          "label": "Desktop after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-1440x900-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 33800
+        },
+        {
+          "label": "Phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-390x640-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 22848
+        },
+        {
+          "label": "Short phone after action",
+          "url": "http://127.0.0.1:46043/arena/images/transfer-fifth/f03-320x480-active.webp",
+          "status": 200,
+          "type": "image/webp",
+          "bytes": 20386
+        }
+      ],
+      "changed": {
+        "changed": [
+          "seventh-image-compare",
+          "interface-design"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&arm=interface-design&task=seventh-image-compare"
+      },
+      "errors": []
+    },
+    {
+      "run": "unpublished",
+      "file": "route-2-unpublished.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        17217
+      ],
+      "land": "http://127.0.0.1:46043/arena/?view=results&task=seventh-image-compare&arm=interface-design",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&task=seventh-image-compare&arm=interface-design",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&task=seventh-image-compare&arm=interface-design",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "miniPaint comparison",
+          true
+        ],
+        [
+          "Interface Design",
+          true
+        ]
+      ],
+      "args": [
+        "seventh-image-compare",
+        "interface-design"
+      ],
+      "expected": [
+        "seventh-image-compare",
+        "interface-design"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task seventh-image-compare --arm interface-design --id interface-design-seventh-image-compare-1 --cohort seventh-image-compare-local",
+        "node scripts/arena-run.mjs prepare --task seventh-sound-regions --arm productive-ui --id productive-ui-seventh-sound-regions-1 --cohort seventh-sound-regions-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "Prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "Prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-task",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "prepare-arm",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [],
+      "changed": {
+        "changed": [
+          "seventh-sound-regions",
+          "productive-ui"
+        ],
+        "to": "http://127.0.0.1:46043/arena/?view=results&task=seventh-sound-regions&arm=productive-ui&run=seventh-h02",
+        "shown": "seventh-h02 · Productive UI · release"
+      },
+      "errors": []
+    },
+    {
+      "run": "queue-productive-ui-v05-1",
+      "file": "route-2-queue-productive-ui-v05-1.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        19301
+      ],
+      "chosen": "queue-productive-ui-v05-1 · Productive UI",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-productive-ui-v05-1",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-productive-ui-v05-1",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-productive-ui-v05-1",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "productive-ui"
+      ],
+      "expected": [
+        "queue",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm productive-ui --id productive-ui-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-productive-ui-v05-1/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 23283
+        },
+        {
+          "label": "desktop rendering for queue-productive-ui-v05-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-productive-ui-v05-1-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 52328
+        },
+        {
+          "label": "mobile rendering for queue-productive-ui-v05-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-productive-ui-v05-1-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 27171
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-productive-ui-v05-1.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 15605
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-v08-productive-ui-2",
+      "file": "route-2-queue-v08-productive-ui-2.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        19323
+      ],
+      "chosen": "queue-v08-productive-ui-2 · Productive UI",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-productive-ui-2",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-v08-productive-ui-2",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-productive-ui-2",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "Productive UI",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "productive-ui"
+      ],
+      "expected": [
+        "queue",
+        "productive-ui"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm productive-ui --id productive-ui-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Productive UI",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-v08-productive-ui-2/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 15543
+        },
+        {
+          "label": "desktop rendering for queue-v08-productive-ui-2",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-productive-ui-2-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 83277
+        },
+        {
+          "label": "mobile rendering for queue-v08-productive-ui-2",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-productive-ui-2-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 42939
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-v08-productive-ui-2.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 17858
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-v08-no-skill-1",
+      "file": "route-2-queue-v08-no-skill-1.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        19796
+      ],
+      "chosen": "queue-v08-no-skill-1 · No skill",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-no-skill-1",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-v08-no-skill-1",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-v08-no-skill-1",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "No skill",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "no-skill"
+      ],
+      "expected": [
+        "queue",
+        "no-skill"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm no-skill --id no-skill-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: No skill",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-v08-no-skill-1/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 17568
+        },
+        {
+          "label": "desktop rendering for queue-v08-no-skill-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-no-skill-1-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 54408
+        },
+        {
+          "label": "mobile rendering for queue-v08-no-skill-1",
+          "url": "http://127.0.0.1:46043/arena/images/queue-v08-no-skill-1-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 28863
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-v08-no-skill-1.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 18100
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "queue-baseline",
+      "file": "route-2-queue-baseline.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        172,
+        320,
+        20272
+      ],
+      "chosen": "queue-baseline · Original fixture",
+      "land": "http://127.0.0.1:46043/arena/?view=results&run=queue-baseline",
+      "back": "http://127.0.0.1:46043/arena/?view=conditions&run=queue-baseline",
+      "fromRun": "http://127.0.0.1:46043/arena/?view=results&run=queue-baseline",
+      "history": false,
+      "sameOnReload": true,
+      "sameOnNew": true,
+      "runVisible": [
+        [
+          "Queue repair",
+          true
+        ],
+        [
+          "No skill",
+          true
+        ]
+      ],
+      "args": [
+        "queue",
+        "no-skill"
+      ],
+      "expected": [
+        "queue",
+        "no-skill"
+      ],
+      "copy": [
+        "node scripts/arena-run.mjs prepare --task queue --arm no-skill --id no-skill-queue-1 --cohort queue-local"
+      ],
+      "copyMatches": true,
+      "journey": [
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "copy-prepare",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "runs-tab",
+          "via": "swipe",
+          "count": 0
+        },
+        {
+          "target": "conditions-tab",
+          "via": "swipe",
+          "count": 0
+        }
+      ],
+      "assets": [
+        {
+          "label": "Open preview: Original fixture",
+          "url": "http://127.0.0.1:46043/arena/candidates/queue-baseline/index.html",
+          "status": 200,
+          "type": "text/html; charset=utf-8",
+          "bytes": 7995
+        },
+        {
+          "label": "desktop rendering for queue-baseline",
+          "url": "http://127.0.0.1:46043/arena/images/queue-baseline-desktop.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 52410
+        },
+        {
+          "label": "mobile rendering for queue-baseline",
+          "url": "http://127.0.0.1:46043/arena/images/queue-baseline-mobile.png",
+          "status": 200,
+          "type": "image/png",
+          "bytes": 40754
+        },
+        {
+          "label": "Raw observations",
+          "url": "http://127.0.0.1:46043/arena/runs/queue-baseline.json",
+          "status": 200,
+          "type": "application/json",
+          "bytes": 17750
+        }
+      ],
+      "errors": []
+    },
+    {
+      "run": "history",
+      "file": "route-2-history.json",
+      "size": [
+        320,
+        480,
+        320,
+        480,
+        1,
+        1
+      ],
+      "scroll": [
+        0,
+        0,
+        320,
+        19781
+      ],
+      "chosen": "queue-v08-no-skill-1 · No skill",
+      "land": "http://127.0.0.1:46043/arena/?view=results",
+      "history": true,
+      "sameOnReload": null,
+      "sameOnNew": null,
+      "expected": [
+        "",
+        ""
+      ],
+      "copy": [],
+      "copyMatches": null,
+      "journey": [],
+      "assets": [],
+      "errors": []
+    }
+  ]
+}

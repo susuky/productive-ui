@@ -18,7 +18,8 @@ def publish():
     state = json.loads((CORRECTION / "correction.json").read_text())
     assert state["status"] == "passed-independent-review"
     version = state["reviewEntry"].split("/")[0]
-    review_name = "independent-" + version.removeprefix("reviewed-")
+    short_version = version.removeprefix("reviewed-")
+    review_name = "independent-" + short_version
     assert (CORRECTION / review_name / "FINAL").read_text().strip().startswith("PASS")
     target = DOCS / "candidates/fifth-f03-corrected"
     if target.exists():
@@ -40,8 +41,10 @@ def publish():
     record_path = DOCS / "runs/fifth-f03.json"
     record = json.loads(record_path.read_text())
     record["followUp"] = {
-        "summary": "The corrected editor restores history, canvas input, text and unit entry through native file round trips. The first submission and its original scores remain available.",
+        "summary": f"The {short_version} correction passed independent review for native keyboard and file operations, storage choices and palette editing on desktop and phone. First-submission scores are unchanged.",
         "evidence": WEB + "arena/transfer-fifth/follow-up/f03-focus/README.md",
+        "requiresRepair": False,
+        "version": version,
         "correctedSource": "candidates/fifth-f03-corrected/index.html",
         "repairEvidence": WEB + "arena/transfer-fifth/follow-up/f03-focus/" + review_name + "/review.md",
     }
@@ -52,21 +55,27 @@ def publish():
         key=lambda row: row["id"])
     (DOCS / "data.js").write_text(
         "window.ARENA_RESULTS = " +
-        json.dumps(all_records, ensure_ascii=False, indent=2).replace("</script", "<\\/script") + ";\n")
+        json.dumps(all_records, ensure_ascii=False, separators=(",", ":")).replace("</script", "<\\/script") + ";\n")
     page = DOCS / "transfer-fifth-study.html"
     html = page.read_text()
     block = ('<section id="svg-correction"><h2>Editor correction</h2><p>'
              '<a href="candidates/fifth-f03-corrected/index.html">Open the corrected SVG editor</a>'
              ' for native history, text, units and named palettes. '
+             '<a href="' + record["followUp"]["repairEvidence"] + '">Independent v29 review</a> verified '
+             'keyboard and touch workflows, storage choices, native file operations and palette editing at three sizes. '
              '<a href="' + WEB + 'arena/transfer-fifth/follow-up/f03-focus/README.md">'
              'Read the independent review and replay every retained revision</a>. '
              'Original first-submission outcomes remain unchanged.</p></section>')
-    if '<section id="svg-correction">' not in html:
+    if '<section id="svg-correction">' in html:
+        start = html.index('<section id="svg-correction">')
+        html = html[:start] + block + html[html.index('</section>', start)+len('</section>'):]
+    else:
         html = html.replace('<section><h2>Conditions and evidence</h2>', block + '\n<section><h2>Conditions and evidence</h2>', 1)
     assert '<section id="svg-correction">' in html
     page.write_text(html)
     publication = {
-        "publishedAt": datetime.now(timezone.utc).isoformat(),
+        "preparedAt": datetime.now(timezone.utc).isoformat(),
+        "status": "prepared-for-deployment",
         "version": version,
         "entry": str(target.relative_to(ROOT) / "index.html"),
         "review": str((CORRECTION / review_name).relative_to(ROOT)),

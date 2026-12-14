@@ -58,3 +58,7 @@ node .artifacts/replays/work-first/run.cjs initial scope recall fieldwork releas
 最終版本 `c6c76f51b` 通過[新的八項獨立驗收](mend-final-independent/)及[三尺寸完整回歸](mend-final-regression/run.json)。相同場次的不同欄位、不同場次、兩種備註、雙頁同時儲存、撤回沿用草稿、立即關頁或重載後 Undo、舊版升級及全新瀏覽器交接均完成實際操作。維護中的回歸測試歷時 680.795 秒，1440、390、320 px 全數通過。
 
 [修正研究與可重播版本](mend-inherited-editor-repair/repair.md)保留先前失敗的欄位合併、跨程序快取及復原後匯出測試。最終方案以一個瀏覽器資料庫交易保存工作區與歷史，續接表單只提交仍有效的欄位。獨立審查另保存原版與候選、240 張截圖及 116 組實際下載。公開重播入口會建立新暫存目錄，保留原始研究。
+
+## 原始逐步畫面
+
+2,204 張未直接用於文件的逐步截圖保留在[既有完整版本](https://github.com/susuky/productive-ui/tree/005b94ad05a31d491f6941c19df33a5647913b56/research/work-continuity)；[清單](historical-screens.json)記錄原始路徑。原始下載檔、觀察、判決及重播腳本留在目前版本。需要舊畫面時，可對該版本的個別案例使用 git archive 還原到新的暫存目錄，再依原案例說明查看。

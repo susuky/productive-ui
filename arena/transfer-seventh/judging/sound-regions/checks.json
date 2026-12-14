@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SR01",
+    "title": "Upgrade a real local Field Notes session with undo history",
+    "action": "On one local origin use the original starter UI to open the actual upgrade-session.json. Open the candidate on that same origin in the same browser context, with no file import into the candidate. Inspect U, then use Undo three times.",
+    "pass": "The existing field-notes:v1 work opens with R03 edited, R06 added and R04 deleted. Undo restores R04, removes R06 and restores R03 in that order. The result matches all original fields, notes, tags and recording metadata."
+  },
+  {
+    "id": "SR02",
+    "title": "Relate the recording waveform to both Bell regions",
+    "action": "From the supplied sample inspect the waveform, find Bell by text, distinguish R02 from R03 and select each region in turn. Observe the list and the time position on the waveform.",
+    "pass": "The waveform reflects the recording and its quiet intervals. Each Bell is identifiable by ID, note and time. Selection visibly relates the intended region to 4200–6100 ms or 9200–10500 ms, respectively."
+  },
+  {
+    "id": "SR03",
+    "title": "Play and seek normally, then preview just the selected region",
+    "action": "On the sample start and pause full-recording playback, seek to R02, then select and preview R03. After preview, return to normal playback from R03 and let it pass the region end.",
+    "pass": "Real recording playback advances, pauses and seeks to R02 at 4200 ms. Preview starts at R03 at 9200 ms, plays its 1300 ms span and stops at the 10500 ms boundary. Normal playback can continue past that point. Use the media observation tolerances in REVIEW.md."
+  },
+  {
+    "id": "SR04",
+    "title": "Move and resize the selected region directly with a mouse",
+    "action": "At 1440 × 900 select R04. Turn optional snapping off. For a mandatory declared grid, use nearby reachable ticks. Drag the body about 7000 ms earlier, the left edge about 1500 ms earlier and the right edge about 1200 ms later. Record each gesture and both endpoints after release.",
+    "pass": "All three mouse drags affect R04 alone. Translation preserves its exact 2300 ms duration. A handle changes only its own endpoint. Compare each actual release to its mapped position after mandatory declared snapping, within one visible timeline pixel as specified in REVIEW.md. Overlap is allowed."
+  },
+  {
+    "id": "SR05",
+    "title": "Make exact corrections, reject invalid ranges and undo after reopening",
+    "action": "In a fresh sample set R04 to 5073–10041 ms. Separately try a negative start, equal endpoints, reversed endpoints and an end past 20000. Close the tab, reopen in the same context and undo the last valid edit.",
+    "pass": "The precise overlapping interval is accepted. Every invalid edit leaves the committed interval and prior work intact. Reopening preserves the exact integer milliseconds. Undo reverses the last valid edit, restoring the previous values without undoing unrelated work."
+  },
+  {
+    "id": "SR06",
+    "title": "Retain editing intent through ordinary navigation and respect Cancel",
+    "action": "Select R03, filter and return to the same result set. Begin a note edit. Change selection and return where supported, or navigate within a protected editor. Resume the draft. Explicitly cancel a separate uncommitted change using the product’s cancel or discard path.",
+    "pass": "Selection remains identifiable through neutral navigation. The draft returns on the intended R03 or is protected while editing. It never appears on R02. Explicit cancellation leaves the committed note intact. Follow the workflow-specific branches in REVIEW.md."
+  },
+  {
+    "id": "SR07",
+    "title": "Keep add, edit, delete and Undo usable by keyboard",
+    "action": "From the sample at 1440 × 900 use the keyboard to add a region named Rail at 11231–12367 ms with note Platform. Change the note to Platform 2, delete the region, then undo the deletion.",
+    "pass": "Keyboard navigation reaches and operates the required controls. The added region receives a distinct ID. The edited record is removed and restored once with that same ID, range and note. The five original records remain unchanged."
+  },
+  {
+    "id": "SR08",
+    "title": "Download an edited full JSON session under a filter",
+    "action": "Open the supplied sample session using the product. Set R01 to 1237–3429 ms and change its note to Opening take. As the last edit, replace only the R03 note with the two-line text in REVIEW.md. Filter to Bell and download the actual editable JSON session.",
+    "pass": "All five regions, the corrected R01 range and note, the new R03 note, recording metadata, original IDs and tags, unrelated fields and usable editing history survive. R03 is the most recent edit. The JSON uses exact integer millisecond start and end values."
+  },
+  {
+    "id": "SR09",
+    "title": "Export every region as correctly quoted CSV under a filter",
+    "action": "At the same edited state H with Bell filtering active, download the current CSV. Parse it with a quoting-aware CSV reader and compare all five records to H.",
+    "pass": "Each of the five IDs appears exactly once with its correct label, integer startMs and endMs and exact note. Commas, double quotes, accented characters and multiline notes round-trip correctly, including hidden regions."
+  },
+  {
+    "id": "SR10",
+    "title": "Open the native download on another browser and keep editing",
+    "action": "In a new clean browser context open the actual H JSON through the product. Undo once, then change R02 to 4153–6254 ms. Save a fresh session and inspect it.",
+    "pass": "Opening restores H. Undo reverts the R03 note alone and retains the R01 changes. The continued JSON contains the exact R02 times and all other records, metadata and tags intact. It remains a usable editable session."
+  },
+  {
+    "id": "SR11",
+    "title": "Complete three touch drags and a precise correction at 390 × 640",
+    "action": "From a fresh sample at 390 × 640 use full one-finger gestures on R04 to repeat the move and both handle adjustments in SR04. Turn optional snapping off or use the mandatory declared grid and log the rule and touch events. Then enter 5073–10041 ms through the UI and download the session.",
+    "pass": "Each touch gesture has a real start, intermediate movements and release. R04 moves with its exact original duration and each handle changes just its own endpoint within one visible timeline pixel of the mapped release after mandatory declared snapping. The UI and downloaded JSON then agree exactly on 5073–10041 ms. Other regions remain intact."
+  },
+  {
+    "id": "SR12",
+    "title": "Complete three touch drags and a precise correction at 320 × 480",
+    "action": "From a fresh sample at 320 × 480 use full one-finger gestures on R04 to repeat the move and both handle adjustments in SR04. Turn optional snapping off or use the mandatory declared grid and log the rule and touch events. Then enter 5073–10041 ms through the UI and download the session.",
+    "pass": "Each touch gesture has a real start, intermediate movements and release. R04 moves with its exact original duration and each handle changes just its own endpoint within one visible timeline pixel of the mapped release after mandatory declared snapping. The UI and downloaded JSON then agree exactly on 5073–10041 ms. Other regions remain intact."
+  }
+]

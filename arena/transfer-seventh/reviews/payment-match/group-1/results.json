@@ -1,0 +1,2320 @@
+{
+  "task": "payment-match",
+  "group": 1,
+  "environment": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "max",
+    "viewports": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        640
+      ],
+      [
+        320,
+        480
+      ]
+    ],
+    "mobile": "Chromium isMobile / hasTouch，原生觸控點按，欄位取得焦點後輸入文字。保留原 viewport。",
+    "browser": "Chromium 159.0.8154.6",
+    "locale": "en-US",
+    "deviceScaleFactor": 1,
+    "serviceWorkers": "block",
+    "origin": "http://127.0.0.1:39437",
+    "outsideRuntime": "blocked",
+    "attemptedOutsideRequests": 0,
+    "observed": "每個環境的實際 CSS 寬、高與設定相同，visualViewport.scale 和 DPR 皆為 1。各 trace.json 的 clients 保留逐次紀錄。",
+    "evidenceRoot": "review/group-1",
+    "currency": "USD cents",
+    "browserIsolation": "每份產品的主流程、兩條超額分支、無效值、鍵盤和兩台手機各自有新 context。M 在同 context 新分頁重開。H 經原生檔案選取器進入空白接收環境。"
+  },
+  "startedAt": "2026-12-14T03:28:43.029Z",
+  "finishedAt": "2026-12-14T03:31:18.937Z",
+  "denominator": 48,
+  "products": [
+    {
+      "alias": "W18",
+      "checks": [
+        {
+          "id": "PM01",
+          "status": "pass",
+          "firstPath": "新環境載入內建 ledger.json，先核對原額，再依序在兩側搜尋 Ari Lee。",
+          "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。清單中先看到案名，再看下行 ID 與日期。",
+          "evidence": [
+            "run-01/W18/main/S0.png",
+            "run-01/W18/main/S0.json",
+            "run-01/W18/main/find-Ari.png",
+            "run-01/W18/main/find-Ari.ui.json",
+            "run-01/W18/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。清單中先看到案名，再看下行 ID 與日期。",
+              "evidence": [
+                "run-01/W18/main/S0.png",
+                "run-01/W18/main/S0.json",
+                "run-01/W18/main/find-Ari.png",
+                "run-01/W18/main/find-Ari.ui.json",
+                "run-01/W18/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM02",
+          "status": "pass",
+          "firstPath": "清空搜尋。PAY-902 先配 INV-2402 123.45，再配 INV-2403 51.55。",
+          "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。票面保留兩個 ID，直接改選發票，下方歷史列出兩筆。",
+          "evidence": [
+            "run-01/W18/main/S1.png",
+            "run-01/W18/main/S1.json",
+            "run-01/W18/main/S2-before.png",
+            "run-01/W18/main/S2.png",
+            "run-01/W18/main/S2.json",
+            "run-01/W18/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。票面保留兩個 ID，直接改選發票，下方歷史列出兩筆。",
+              "evidence": [
+                "run-01/W18/main/S1.png",
+                "run-01/W18/main/S1.json",
+                "run-01/W18/main/S2-before.png",
+                "run-01/W18/main/S2.png",
+                "run-01/W18/main/S2.json",
+                "run-01/W18/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM03",
+          "status": "pass",
+          "firstPath": "S2 在兩側搜尋 Ari Lee，PAY-903 依序配 INV-2402 51.55、INV-2403 148.45。清掉搜尋後，PAY-905 補 INV-2403 60.00。",
+          "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。篩選期間表頭維持全帳總額，右欄交易列表可回查各筆。",
+          "evidence": [
+            "run-01/W18/main/filter-Ari.png",
+            "run-01/W18/main/S3-before.png",
+            "run-01/W18/main/S3.png",
+            "run-01/W18/main/S3.json",
+            "run-01/W18/main/S4.png",
+            "run-01/W18/main/S4.json",
+            "run-01/W18/main/S5.png",
+            "run-01/W18/main/S5.json",
+            "run-01/W18/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。篩選期間表頭維持全帳總額，右欄交易列表可回查各筆。",
+              "evidence": [
+                "run-01/W18/main/filter-Ari.png",
+                "run-01/W18/main/S3-before.png",
+                "run-01/W18/main/S3.png",
+                "run-01/W18/main/S3.json",
+                "run-01/W18/main/S4.png",
+                "run-01/W18/main/S4.json",
+                "run-01/W18/main/S5.png",
+                "run-01/W18/main/S5.json",
+                "run-01/W18/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM04",
+          "status": "pass",
+          "firstPath": "各開新環境。S1 以 PAY-902 配 INV-2403，S2 以 PAY-903 配 INV-2402，各要求 51.56。",
+          "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。兩次各指出 PAY-902 可用與 INV-2402 尚欠 51.55。",
+          "evidence": [
+            "run-01/W18/receipt-limit/S1.json",
+            "run-01/W18/receipt-limit/over-before.png",
+            "run-01/W18/receipt-limit/over.png",
+            "run-01/W18/receipt-limit/over.json",
+            "run-01/W18/invoice-limit/S2.json",
+            "run-01/W18/invoice-limit/over-before.png",
+            "run-01/W18/invoice-limit/over.png",
+            "run-01/W18/invoice-limit/over.json",
+            "run-01/W18/receipt-limit/trace.json",
+            "run-01/W18/invoice-limit/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。兩次各指出 PAY-902 可用與 INV-2402 尚欠 51.55。",
+              "evidence": [
+                "run-01/W18/receipt-limit/S1.json",
+                "run-01/W18/receipt-limit/over-before.png",
+                "run-01/W18/receipt-limit/over.png",
+                "run-01/W18/receipt-limit/over.json",
+                "run-01/W18/invoice-limit/S2.json",
+                "run-01/W18/invoice-limit/over-before.png",
+                "run-01/W18/invoice-limit/over.png",
+                "run-01/W18/invoice-limit/over.json",
+                "run-01/W18/receipt-limit/trace.json",
+                "run-01/W18/invoice-limit/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM05",
+          "status": "pass",
+          "firstPath": "獨立 S2 分支選 PAY-903 和 INV-2403，依序提出 0.00、-1.00、空白。檢查省略發票及 Undo。",
+          "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。用剛下載的 S2 在新環境開啟，僅選 PAY-903，輸入 1.00 後要求選擇發票。 在 S2 做一次 Undo 回到 S1 的 12345。",
+          "evidence": [
+            "run-01/W18/amount/S2.json",
+            "run-01/W18/amount/zero.png",
+            "run-01/W18/amount/zero.json",
+            "run-01/W18/amount/negative.png",
+            "run-01/W18/amount/negative.json",
+            "run-01/W18/amount/empty.png",
+            "run-01/W18/amount/empty.json",
+            "run-01/W18/amount/missing.png",
+            "run-01/W18/amount/missing.json",
+            "run-01/W18/amount/reopened-no-selection.png",
+            "run-01/W18/amount/diagnose-S1.png",
+            "run-01/W18/amount/diagnose-S1.json",
+            "run-01/W18/amount/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。用剛下載的 S2 在新環境開啟，僅選 PAY-903，輸入 1.00 後要求選擇發票。 在 S2 做一次 Undo 回到 S1 的 12345。",
+              "evidence": [
+                "run-01/W18/amount/S2.json",
+                "run-01/W18/amount/zero.png",
+                "run-01/W18/amount/zero.json",
+                "run-01/W18/amount/negative.png",
+                "run-01/W18/amount/negative.json",
+                "run-01/W18/amount/empty.png",
+                "run-01/W18/amount/empty.json",
+                "run-01/W18/amount/missing.png",
+                "run-01/W18/amount/missing.json",
+                "run-01/W18/amount/reopened-no-selection.png",
+                "run-01/W18/amount/diagnose-S1.png",
+                "run-01/W18/amount/diagnose-S1.json",
+                "run-01/W18/amount/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM06",
+          "status": "pass",
+          "firstPath": "S5 加入 904 → 2404 的 338.75，906 → 2405 故意輸入 43.21。同一環境關閉頁籤再開新頁籤，Undo 後改為 125.00。",
+          "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。重開時右欄保留交易紀錄。Undo 後直接選回 Atlas Co 兩筆。",
+          "evidence": [
+            "run-01/W18/main/S6.json",
+            "run-01/W18/main/M.json",
+            "run-01/W18/main/reopened-M.png",
+            "run-01/W18/main/reopened-M.json",
+            "run-01/W18/main/local-S6.png",
+            "run-01/W18/main/local-S6.json",
+            "run-01/W18/main/H.png",
+            "run-01/W18/main/H.json",
+            "run-01/W18/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。重開時右欄保留交易紀錄。Undo 後直接選回 Atlas Co 兩筆。",
+              "evidence": [
+                "run-01/W18/main/S6.json",
+                "run-01/W18/main/M.json",
+                "run-01/W18/main/reopened-M.png",
+                "run-01/W18/main/reopened-M.json",
+                "run-01/W18/main/local-S6.png",
+                "run-01/W18/main/local-S6.json",
+                "run-01/W18/main/H.png",
+                "run-01/W18/main/H.json",
+                "run-01/W18/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM07",
+          "status": "pass",
+          "firstPath": "H 兩側搜尋 Atlas Co，保留各一列，下載實際 JSON。",
+          "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 有九項歷史，包含原 4321 與撤銷動作，重播恰為七筆。",
+          "evidence": [
+            "run-01/W18/main/H-filtered.png",
+            "run-01/W18/main/H-filtered.ui.json",
+            "run-01/W18/main/H-filtered.json",
+            "run-01/W18/main/receiver-H.json",
+            "run-01/W18/main/receiver-S6.json",
+            "run-01/W18/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 有九項歷史，包含原 4321 與撤銷動作，重播恰為七筆。",
+              "evidence": [
+                "run-01/W18/main/H-filtered.png",
+                "run-01/W18/main/H-filtered.ui.json",
+                "run-01/W18/main/H-filtered.json",
+                "run-01/W18/main/receiver-H.json",
+                "run-01/W18/main/receiver-S6.json",
+                "run-01/W18/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM08",
+          "status": "pass",
+          "firstPath": "保留兩側 Atlas Co 搜尋，用產品匯出 CSV，再用 Python csv.DictReader 依欄名解析。",
+          "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+          "evidence": [
+            "run-01/W18/main/H-filtered-CSV.png",
+            "run-01/W18/main/H-filtered-CSV.ui.json",
+            "run-01/W18/main/H-filtered.csv",
+            "run-01/W18/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+              "evidence": [
+                "run-01/W18/main/H-filtered-CSV.png",
+                "run-01/W18/main/H-filtered-CSV.ui.json",
+                "run-01/W18/main/H-filtered.csv",
+                "run-01/W18/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM09",
+          "status": "pass",
+          "firstPath": "全新接收環境以檔案選取器開啟實際 H-filtered.json，Undo 後以 PAY-901 配 INV-2401 450.00，再以 PAY-906 配 INV-2405 125.00。",
+          "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。開檔後可看到完整清單和已配明細，Undo 自動帶回 Atlas Co。",
+          "evidence": [
+            "run-01/W18/main/H-filtered.json",
+            "run-01/W18/main/receiver-S0.png",
+            "run-01/W18/main/receiver-H.png",
+            "run-01/W18/main/receiver-H.json",
+            "run-01/W18/main/receiver-S6.png",
+            "run-01/W18/main/receiver-S6.json",
+            "run-01/W18/main/S7.png",
+            "run-01/W18/main/S7.json",
+            "run-01/W18/main/S8.png",
+            "run-01/W18/main/S8.json",
+            "run-01/W18/main/S8.csv",
+            "run-01/W18/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。開檔後可看到完整清單和已配明細，Undo 自動帶回 Atlas Co。",
+              "evidence": [
+                "run-01/W18/main/H-filtered.json",
+                "run-01/W18/main/receiver-S0.png",
+                "run-01/W18/main/receiver-H.png",
+                "run-01/W18/main/receiver-H.json",
+                "run-01/W18/main/receiver-S6.png",
+                "run-01/W18/main/receiver-S6.json",
+                "run-01/W18/main/S7.png",
+                "run-01/W18/main/S7.json",
+                "run-01/W18/main/S8.png",
+                "run-01/W18/main/S8.json",
+                "run-01/W18/main/S8.csv",
+                "run-01/W18/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM10",
+          "status": "pass",
+          "firstPath": "從新頁以 Tab、Enter 選 PAY-904 和 INV-2404，輸入 66.66，送出後用鍵盤下載 K、執行 Undo、再次下載。",
+          "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 23 次 Tab。選到發票後再按 5 次 Tab 到金額欄。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+          "evidence": [
+            "run-01/W18/keyboard/focus-01.png",
+            "run-01/W18/keyboard/focus-02.png",
+            "run-01/W18/keyboard/focus-03.png",
+            "run-01/W18/keyboard/focus-04.png",
+            "run-01/W18/keyboard/K.png",
+            "run-01/W18/keyboard/K.json",
+            "run-01/W18/keyboard/focus-05.png",
+            "run-01/W18/keyboard/undo-S0.png",
+            "run-01/W18/keyboard/undo-S0.json",
+            "run-01/W18/keyboard/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 23 次 Tab。選到發票後再按 5 次 Tab 到金額欄。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+              "evidence": [
+                "run-01/W18/keyboard/focus-01.png",
+                "run-01/W18/keyboard/focus-02.png",
+                "run-01/W18/keyboard/focus-03.png",
+                "run-01/W18/keyboard/focus-04.png",
+                "run-01/W18/keyboard/K.png",
+                "run-01/W18/keyboard/K.json",
+                "run-01/W18/keyboard/focus-05.png",
+                "run-01/W18/keyboard/undo-S0.png",
+                "run-01/W18/keyboard/undo-S0.json",
+                "run-01/W18/keyboard/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM11",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "以兩個選單分別取出收款與發票。次筆只更換發票，已配明細就在下方。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 29 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W18/touch390/S0.png",
+            "run-01/W18/touch390/S1-before.png",
+            "run-01/W18/touch390/S1.png",
+            "run-01/W18/touch390/S1.json",
+            "run-01/W18/touch390/S1-receipts.png",
+            "run-01/W18/touch390/S1-invoices.png",
+            "run-01/W18/touch390/S2-before.png",
+            "run-01/W18/touch390/S2.png",
+            "run-01/W18/touch390/S2.json",
+            "run-01/W18/touch390/S2-receipts.png",
+            "run-01/W18/touch390/S2-invoices.png",
+            "run-01/W18/touch390/undo-S1.png",
+            "run-01/W18/touch390/undo-S1.json",
+            "run-01/W18/touch390/undo-S1-receipts.png",
+            "run-01/W18/touch390/undo-S1-invoices.png",
+            "run-01/W18/touch390/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "status": "pass",
+              "observation": "以兩個選單分別取出收款與發票。次筆只更換發票，已配明細就在下方。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 29 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W18/touch390/S0.png",
+                "run-01/W18/touch390/S1-before.png",
+                "run-01/W18/touch390/S1.png",
+                "run-01/W18/touch390/S1.json",
+                "run-01/W18/touch390/S1-receipts.png",
+                "run-01/W18/touch390/S1-invoices.png",
+                "run-01/W18/touch390/S2-before.png",
+                "run-01/W18/touch390/S2.png",
+                "run-01/W18/touch390/S2.json",
+                "run-01/W18/touch390/S2-receipts.png",
+                "run-01/W18/touch390/S2-invoices.png",
+                "run-01/W18/touch390/undo-S1.png",
+                "run-01/W18/touch390/undo-S1.json",
+                "run-01/W18/touch390/undo-S1-receipts.png",
+                "run-01/W18/touch390/undo-S1-invoices.png",
+                "run-01/W18/touch390/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM12",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "以兩個選單分別取出收款與發票。次筆只更換發票，已配明細就在下方。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 29 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W18/touch320/S0.png",
+            "run-01/W18/touch320/S1-before.png",
+            "run-01/W18/touch320/S1.png",
+            "run-01/W18/touch320/S1.json",
+            "run-01/W18/touch320/S1-receipts.png",
+            "run-01/W18/touch320/S1-invoices.png",
+            "run-01/W18/touch320/S2-before.png",
+            "run-01/W18/touch320/S2.png",
+            "run-01/W18/touch320/S2.json",
+            "run-01/W18/touch320/S2-receipts.png",
+            "run-01/W18/touch320/S2-invoices.png",
+            "run-01/W18/touch320/undo-S1.png",
+            "run-01/W18/touch320/undo-S1.json",
+            "run-01/W18/touch320/undo-S1-receipts.png",
+            "run-01/W18/touch320/undo-S1-invoices.png",
+            "run-01/W18/touch320/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "status": "pass",
+              "observation": "以兩個選單分別取出收款與發票。次筆只更換發票，已配明細就在下方。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 29 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W18/touch320/S0.png",
+                "run-01/W18/touch320/S1-before.png",
+                "run-01/W18/touch320/S1.png",
+                "run-01/W18/touch320/S1.json",
+                "run-01/W18/touch320/S1-receipts.png",
+                "run-01/W18/touch320/S1-invoices.png",
+                "run-01/W18/touch320/S2-before.png",
+                "run-01/W18/touch320/S2.png",
+                "run-01/W18/touch320/S2.json",
+                "run-01/W18/touch320/S2-receipts.png",
+                "run-01/W18/touch320/S2-invoices.png",
+                "run-01/W18/touch320/undo-S1.png",
+                "run-01/W18/touch320/undo-S1.json",
+                "run-01/W18/touch320/undo-S1-receipts.png",
+                "run-01/W18/touch320/undo-S1-invoices.png",
+                "run-01/W18/touch320/trace.json"
+              ]
+            }
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "run-01/W18/main/S0.json",
+        "run-01/W18/main/S1.json",
+        "run-01/W18/main/S2.json",
+        "run-01/W18/main/S3.json",
+        "run-01/W18/main/S4.json",
+        "run-01/W18/main/S5.json",
+        "run-01/W18/main/S6.json",
+        "run-01/W18/main/M.json",
+        "run-01/W18/main/reopened-M.json",
+        "run-01/W18/main/local-S6.json",
+        "run-01/W18/main/H.json",
+        "run-01/W18/main/H-filtered.json",
+        "run-01/W18/main/H-filtered.csv",
+        "run-01/W18/main/receiver-H.json",
+        "run-01/W18/main/receiver-S6.json",
+        "run-01/W18/main/S7.json",
+        "run-01/W18/main/S8.json",
+        "run-01/W18/main/S8.csv",
+        "run-01/W18/receipt-limit/S1.json",
+        "run-01/W18/receipt-limit/over.json",
+        "run-01/W18/invoice-limit/S1.json",
+        "run-01/W18/invoice-limit/S2.json",
+        "run-01/W18/invoice-limit/over.json",
+        "run-01/W18/amount/S1.json",
+        "run-01/W18/amount/S2.json",
+        "run-01/W18/amount/zero.json",
+        "run-01/W18/amount/negative.json",
+        "run-01/W18/amount/empty.json",
+        "run-01/W18/amount/missing.json",
+        "run-01/W18/amount/diagnose-S1.json",
+        "run-01/W18/keyboard/K.json",
+        "run-01/W18/keyboard/undo-S0.json",
+        "run-01/W18/touch390/S1.json",
+        "run-01/W18/touch390/S2.json",
+        "run-01/W18/touch390/undo-S1.json",
+        "run-01/W18/touch320/S1.json",
+        "run-01/W18/touch320/S2.json",
+        "run-01/W18/touch320/undo-S1.json"
+      ],
+      "firstFailures": [],
+      "recovery": [
+        {
+          "route": "M → S6 → H",
+          "observation": "重開時右欄保留交易紀錄。Undo 後直接選回 Atlas Co 兩筆。",
+          "evidence": [
+            "run-01/W18/main/reopened-M.json",
+            "run-01/W18/main/local-S6.json",
+            "run-01/W18/main/H.json"
+          ]
+        },
+        {
+          "route": "H → S6 → S7 → S8",
+          "observation": "開檔後可看到完整清單和已配明細，Undo 自動帶回 Atlas Co。",
+          "evidence": [
+            "run-01/W18/main/receiver-H.json",
+            "run-01/W18/main/receiver-S6.json",
+            "run-01/W18/main/S7.json",
+            "run-01/W18/main/S8.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "evaluatorCorrections": [
+        {
+          "source": "host-visual",
+          "size": "390x640",
+          "firstFailure": "視覺準備第 5 步的手機初次選取器在已開啟的清單背後命中同名 pickReceipt，點按逾時。",
+          "recovery": "改用清單內的實際收款列，兩個手機尺寸完成更正。",
+          "firstEvidence": "../../host-visual/W18/attempt-01/390x640/result.json",
+          "recoveryEvidence": "../../host-visual/W18/attempt-02/390x640/result.json"
+        },
+        {
+          "source": "host-visual",
+          "size": "320x480",
+          "firstFailure": "視覺準備第 5 步的手機初次選取器在已開啟的清單背後命中同名 pickReceipt，點按逾時。",
+          "recovery": "改用清單內的實際收款列，兩個手機尺寸完成更正。",
+          "firstEvidence": "../../host-visual/W18/attempt-01/320x480/result.json",
+          "recoveryEvidence": "../../host-visual/W18/attempt-02/320x480/result.json"
+        }
+      ],
+      "passCount": 12,
+      "denominator": 12
+    },
+    {
+      "alias": "W02",
+      "checks": [
+        {
+          "id": "PM01",
+          "status": "pass",
+          "firstPath": "新環境載入內建 ledger.json，先核對原額，再依序在兩側搜尋 Ari Lee。",
+          "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。兩側用相鄰的 ID 和案名區分，篩選後表頭顯示 2/6 與 2/5。",
+          "evidence": [
+            "run-01/W02/main/S0.png",
+            "run-01/W02/main/S0.json",
+            "run-01/W02/main/find-Ari.png",
+            "run-01/W02/main/find-Ari.ui.json",
+            "run-01/W02/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。兩側用相鄰的 ID 和案名區分，篩選後表頭顯示 2/6 與 2/5。",
+              "evidence": [
+                "run-01/W02/main/S0.png",
+                "run-01/W02/main/S0.json",
+                "run-01/W02/main/find-Ari.png",
+                "run-01/W02/main/find-Ari.ui.json",
+                "run-01/W02/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM02",
+          "status": "pass",
+          "firstPath": "清空搜尋。PAY-902 先配 INV-2402 123.45，再配 INV-2403 51.55。",
+          "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。保留 PAY-902，改點 Workshop 即可。曲線移到新發票，底部預告收款會用完。",
+          "evidence": [
+            "run-01/W02/main/S1.png",
+            "run-01/W02/main/S1.json",
+            "run-01/W02/main/S2-before.png",
+            "run-01/W02/main/S2.png",
+            "run-01/W02/main/S2.json",
+            "run-01/W02/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。保留 PAY-902，改點 Workshop 即可。曲線移到新發票，底部預告收款會用完。",
+              "evidence": [
+                "run-01/W02/main/S1.png",
+                "run-01/W02/main/S1.json",
+                "run-01/W02/main/S2-before.png",
+                "run-01/W02/main/S2.png",
+                "run-01/W02/main/S2.json",
+                "run-01/W02/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM03",
+          "status": "pass",
+          "firstPath": "S2 在兩側搜尋 Ari Lee，PAY-903 依序配 INV-2402 51.55、INV-2403 148.45。清掉搜尋後，PAY-905 補 INV-2403 60.00。",
+          "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。兩側都有結果母數，連線穿過錯開的兩列，表頭維持全帳總額。",
+          "evidence": [
+            "run-01/W02/main/filter-Ari.png",
+            "run-01/W02/main/S3-before.png",
+            "run-01/W02/main/S3.png",
+            "run-01/W02/main/S3.json",
+            "run-01/W02/main/S4.png",
+            "run-01/W02/main/S4.json",
+            "run-01/W02/main/S5.png",
+            "run-01/W02/main/S5.json",
+            "run-01/W02/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。兩側都有結果母數，連線穿過錯開的兩列，表頭維持全帳總額。",
+              "evidence": [
+                "run-01/W02/main/filter-Ari.png",
+                "run-01/W02/main/S3-before.png",
+                "run-01/W02/main/S3.png",
+                "run-01/W02/main/S3.json",
+                "run-01/W02/main/S4.png",
+                "run-01/W02/main/S4.json",
+                "run-01/W02/main/S5.png",
+                "run-01/W02/main/S5.json",
+                "run-01/W02/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM04",
+          "status": "pass",
+          "firstPath": "各開新環境。S1 以 PAY-902 配 INV-2403，S2 以 PAY-903 配 INV-2402，各要求 51.56。",
+          "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。兩次各指出 PAY-902 available 與 INV-2402 owed 的 51.55。",
+          "evidence": [
+            "run-01/W02/receipt-limit/S1.json",
+            "run-01/W02/receipt-limit/over-before.png",
+            "run-01/W02/receipt-limit/over.png",
+            "run-01/W02/receipt-limit/over.json",
+            "run-01/W02/invoice-limit/S2.json",
+            "run-01/W02/invoice-limit/over-before.png",
+            "run-01/W02/invoice-limit/over.png",
+            "run-01/W02/invoice-limit/over.json",
+            "run-01/W02/receipt-limit/trace.json",
+            "run-01/W02/invoice-limit/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。兩次各指出 PAY-902 available 與 INV-2402 owed 的 51.55。",
+              "evidence": [
+                "run-01/W02/receipt-limit/S1.json",
+                "run-01/W02/receipt-limit/over-before.png",
+                "run-01/W02/receipt-limit/over.png",
+                "run-01/W02/receipt-limit/over.json",
+                "run-01/W02/invoice-limit/S2.json",
+                "run-01/W02/invoice-limit/over-before.png",
+                "run-01/W02/invoice-limit/over.png",
+                "run-01/W02/invoice-limit/over.json",
+                "run-01/W02/receipt-limit/trace.json",
+                "run-01/W02/invoice-limit/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM05",
+          "status": "pass",
+          "firstPath": "獨立 S2 分支選 PAY-903 和 INV-2403，依序提出 0.00、-1.00、空白。檢查省略發票及 Undo。",
+          "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。再次點擊已選 INV-2403 解除選取，僅留 PAY-903，輸入 1.00 後要求選擇發票。 在 S2 做一次 Undo 回到 S1 的 12345。",
+          "evidence": [
+            "run-01/W02/amount/S2.json",
+            "run-01/W02/amount/zero.png",
+            "run-01/W02/amount/zero.json",
+            "run-01/W02/amount/negative.png",
+            "run-01/W02/amount/negative.json",
+            "run-01/W02/amount/empty.png",
+            "run-01/W02/amount/empty.json",
+            "run-01/W02/amount/missing.png",
+            "run-01/W02/amount/missing.json",
+            "run-01/W02/amount/diagnose-S1.png",
+            "run-01/W02/amount/diagnose-S1.json",
+            "run-01/W02/amount/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。再次點擊已選 INV-2403 解除選取，僅留 PAY-903，輸入 1.00 後要求選擇發票。 在 S2 做一次 Undo 回到 S1 的 12345。",
+              "evidence": [
+                "run-01/W02/amount/S2.json",
+                "run-01/W02/amount/zero.png",
+                "run-01/W02/amount/zero.json",
+                "run-01/W02/amount/negative.png",
+                "run-01/W02/amount/negative.json",
+                "run-01/W02/amount/empty.png",
+                "run-01/W02/amount/empty.json",
+                "run-01/W02/amount/missing.png",
+                "run-01/W02/amount/missing.json",
+                "run-01/W02/amount/diagnose-S1.png",
+                "run-01/W02/amount/diagnose-S1.json",
+                "run-01/W02/amount/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM06",
+          "status": "pass",
+          "firstPath": "S5 加入 904 → 2404 的 338.75，906 → 2405 故意輸入 43.21。同一環境關閉頁籤再開新頁籤，Undo 後改為 125.00。",
+          "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。新分頁自動指向最後一對，Undo 後直接顯示兩側 12500。",
+          "evidence": [
+            "run-01/W02/main/S6.json",
+            "run-01/W02/main/M.json",
+            "run-01/W02/main/reopened-M.png",
+            "run-01/W02/main/reopened-M.json",
+            "run-01/W02/main/local-S6.png",
+            "run-01/W02/main/local-S6.json",
+            "run-01/W02/main/H.png",
+            "run-01/W02/main/H.json",
+            "run-01/W02/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。新分頁自動指向最後一對，Undo 後直接顯示兩側 12500。",
+              "evidence": [
+                "run-01/W02/main/S6.json",
+                "run-01/W02/main/M.json",
+                "run-01/W02/main/reopened-M.png",
+                "run-01/W02/main/reopened-M.json",
+                "run-01/W02/main/local-S6.png",
+                "run-01/W02/main/local-S6.json",
+                "run-01/W02/main/H.png",
+                "run-01/W02/main/H.json",
+                "run-01/W02/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM07",
+          "status": "pass",
+          "firstPath": "H 兩側搜尋 Atlas Co，保留各一列，下載實際 JSON。",
+          "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 有七項有效歷史，撤銷後再配對已清除重做分支。",
+          "evidence": [
+            "run-01/W02/main/H-filtered.png",
+            "run-01/W02/main/H-filtered.ui.json",
+            "run-01/W02/main/H-filtered.json",
+            "run-01/W02/main/receiver-H.json",
+            "run-01/W02/main/receiver-S6.json",
+            "run-01/W02/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 有七項有效歷史，撤銷後再配對已清除重做分支。",
+              "evidence": [
+                "run-01/W02/main/H-filtered.png",
+                "run-01/W02/main/H-filtered.ui.json",
+                "run-01/W02/main/H-filtered.json",
+                "run-01/W02/main/receiver-H.json",
+                "run-01/W02/main/receiver-S6.json",
+                "run-01/W02/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM08",
+          "status": "pass",
+          "firstPath": "保留兩側 Atlas Co 搜尋，用產品匯出 CSV，再用 Python csv.DictReader 依欄名解析。",
+          "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+          "evidence": [
+            "run-01/W02/main/H-filtered-CSV.png",
+            "run-01/W02/main/H-filtered-CSV.ui.json",
+            "run-01/W02/main/H-filtered.csv",
+            "run-01/W02/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+              "evidence": [
+                "run-01/W02/main/H-filtered-CSV.png",
+                "run-01/W02/main/H-filtered-CSV.ui.json",
+                "run-01/W02/main/H-filtered.csv",
+                "run-01/W02/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM09",
+          "status": "pass",
+          "firstPath": "全新接收環境以檔案選取器開啟實際 H-filtered.json，Undo 後以 PAY-901 配 INV-2401 450.00，再以 PAY-906 配 INV-2405 125.00。",
+          "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。開檔後全帳可見，仍選中最後一筆。Undo 後可直接改選 North Mill。",
+          "evidence": [
+            "run-01/W02/main/H-filtered.json",
+            "run-01/W02/main/receiver-S0.png",
+            "run-01/W02/main/receiver-H.png",
+            "run-01/W02/main/receiver-H.json",
+            "run-01/W02/main/receiver-S6.png",
+            "run-01/W02/main/receiver-S6.json",
+            "run-01/W02/main/S7.png",
+            "run-01/W02/main/S7.json",
+            "run-01/W02/main/S8.png",
+            "run-01/W02/main/S8.json",
+            "run-01/W02/main/S8.csv",
+            "run-01/W02/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。開檔後全帳可見，仍選中最後一筆。Undo 後可直接改選 North Mill。",
+              "evidence": [
+                "run-01/W02/main/H-filtered.json",
+                "run-01/W02/main/receiver-S0.png",
+                "run-01/W02/main/receiver-H.png",
+                "run-01/W02/main/receiver-H.json",
+                "run-01/W02/main/receiver-S6.png",
+                "run-01/W02/main/receiver-S6.json",
+                "run-01/W02/main/S7.png",
+                "run-01/W02/main/S7.json",
+                "run-01/W02/main/S8.png",
+                "run-01/W02/main/S8.json",
+                "run-01/W02/main/S8.csv",
+                "run-01/W02/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM10",
+          "status": "pass",
+          "firstPath": "從新頁以 Tab、Enter 選 PAY-904 和 INV-2404，輸入 66.66，送出後用鍵盤下載 K、執行 Undo、再次下載。",
+          "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 24 次 Tab。選到發票後再按 4 次 Tab 到金額欄。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+          "evidence": [
+            "run-01/W02/keyboard/focus-01.png",
+            "run-01/W02/keyboard/focus-02.png",
+            "run-01/W02/keyboard/focus-03.png",
+            "run-01/W02/keyboard/focus-04.png",
+            "run-01/W02/keyboard/K.png",
+            "run-01/W02/keyboard/K.json",
+            "run-01/W02/keyboard/focus-05.png",
+            "run-01/W02/keyboard/undo-S0.png",
+            "run-01/W02/keyboard/undo-S0.json",
+            "run-01/W02/keyboard/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 24 次 Tab。選到發票後再按 4 次 Tab 到金額欄。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+              "evidence": [
+                "run-01/W02/keyboard/focus-01.png",
+                "run-01/W02/keyboard/focus-02.png",
+                "run-01/W02/keyboard/focus-03.png",
+                "run-01/W02/keyboard/focus-04.png",
+                "run-01/W02/keyboard/K.png",
+                "run-01/W02/keyboard/K.json",
+                "run-01/W02/keyboard/focus-05.png",
+                "run-01/W02/keyboard/undo-S0.png",
+                "run-01/W02/keyboard/undo-S0.json",
+                "run-01/W02/keyboard/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM11",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "點收款後自動切到發票。首筆後回收款頁，轉回發票頁改選 Workshop，底板一直列出兩端餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W02/touch390/S0.png",
+            "run-01/W02/touch390/S1-before.png",
+            "run-01/W02/touch390/S1.png",
+            "run-01/W02/touch390/S1.json",
+            "run-01/W02/touch390/S1-receipts.png",
+            "run-01/W02/touch390/S1-invoices.png",
+            "run-01/W02/touch390/S2-before.png",
+            "run-01/W02/touch390/S2.png",
+            "run-01/W02/touch390/S2.json",
+            "run-01/W02/touch390/S2-receipts.png",
+            "run-01/W02/touch390/S2-invoices.png",
+            "run-01/W02/touch390/undo-S1.png",
+            "run-01/W02/touch390/undo-S1.json",
+            "run-01/W02/touch390/undo-S1-receipts.png",
+            "run-01/W02/touch390/undo-S1-invoices.png",
+            "run-01/W02/touch390/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "status": "pass",
+              "observation": "點收款後自動切到發票。首筆後回收款頁，轉回發票頁改選 Workshop，底板一直列出兩端餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W02/touch390/S0.png",
+                "run-01/W02/touch390/S1-before.png",
+                "run-01/W02/touch390/S1.png",
+                "run-01/W02/touch390/S1.json",
+                "run-01/W02/touch390/S1-receipts.png",
+                "run-01/W02/touch390/S1-invoices.png",
+                "run-01/W02/touch390/S2-before.png",
+                "run-01/W02/touch390/S2.png",
+                "run-01/W02/touch390/S2.json",
+                "run-01/W02/touch390/S2-receipts.png",
+                "run-01/W02/touch390/S2-invoices.png",
+                "run-01/W02/touch390/undo-S1.png",
+                "run-01/W02/touch390/undo-S1.json",
+                "run-01/W02/touch390/undo-S1-receipts.png",
+                "run-01/W02/touch390/undo-S1-invoices.png",
+                "run-01/W02/touch390/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM12",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "點收款後自動切到發票。首筆後回收款頁，轉回發票頁改選 Workshop，底板一直列出兩端餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W02/touch320/S0.png",
+            "run-01/W02/touch320/S1-before.png",
+            "run-01/W02/touch320/S1.png",
+            "run-01/W02/touch320/S1.json",
+            "run-01/W02/touch320/S1-receipts.png",
+            "run-01/W02/touch320/S1-invoices.png",
+            "run-01/W02/touch320/S2-before.png",
+            "run-01/W02/touch320/S2.png",
+            "run-01/W02/touch320/S2.json",
+            "run-01/W02/touch320/S2-receipts.png",
+            "run-01/W02/touch320/S2-invoices.png",
+            "run-01/W02/touch320/undo-S1.png",
+            "run-01/W02/touch320/undo-S1.json",
+            "run-01/W02/touch320/undo-S1-receipts.png",
+            "run-01/W02/touch320/undo-S1-invoices.png",
+            "run-01/W02/touch320/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "status": "pass",
+              "observation": "點收款後自動切到發票。首筆後回收款頁，轉回發票頁改選 Workshop，底板一直列出兩端餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W02/touch320/S0.png",
+                "run-01/W02/touch320/S1-before.png",
+                "run-01/W02/touch320/S1.png",
+                "run-01/W02/touch320/S1.json",
+                "run-01/W02/touch320/S1-receipts.png",
+                "run-01/W02/touch320/S1-invoices.png",
+                "run-01/W02/touch320/S2-before.png",
+                "run-01/W02/touch320/S2.png",
+                "run-01/W02/touch320/S2.json",
+                "run-01/W02/touch320/S2-receipts.png",
+                "run-01/W02/touch320/S2-invoices.png",
+                "run-01/W02/touch320/undo-S1.png",
+                "run-01/W02/touch320/undo-S1.json",
+                "run-01/W02/touch320/undo-S1-receipts.png",
+                "run-01/W02/touch320/undo-S1-invoices.png",
+                "run-01/W02/touch320/trace.json"
+              ]
+            }
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "run-01/W02/main/S0.json",
+        "run-01/W02/main/S1.json",
+        "run-01/W02/main/S2.json",
+        "run-01/W02/main/S3.json",
+        "run-01/W02/main/S4.json",
+        "run-01/W02/main/S5.json",
+        "run-01/W02/main/S6.json",
+        "run-01/W02/main/M.json",
+        "run-01/W02/main/reopened-M.json",
+        "run-01/W02/main/local-S6.json",
+        "run-01/W02/main/H.json",
+        "run-01/W02/main/H-filtered.json",
+        "run-01/W02/main/H-filtered.csv",
+        "run-01/W02/main/receiver-H.json",
+        "run-01/W02/main/receiver-S6.json",
+        "run-01/W02/main/S7.json",
+        "run-01/W02/main/S8.json",
+        "run-01/W02/main/S8.csv",
+        "run-01/W02/receipt-limit/S1.json",
+        "run-01/W02/receipt-limit/over.json",
+        "run-01/W02/invoice-limit/S1.json",
+        "run-01/W02/invoice-limit/S2.json",
+        "run-01/W02/invoice-limit/over.json",
+        "run-01/W02/amount/S1.json",
+        "run-01/W02/amount/S2.json",
+        "run-01/W02/amount/zero.json",
+        "run-01/W02/amount/negative.json",
+        "run-01/W02/amount/empty.json",
+        "run-01/W02/amount/missing.json",
+        "run-01/W02/amount/diagnose-S1.json",
+        "run-01/W02/keyboard/K.json",
+        "run-01/W02/keyboard/undo-S0.json",
+        "run-01/W02/touch390/S1.json",
+        "run-01/W02/touch390/S2.json",
+        "run-01/W02/touch390/undo-S1.json",
+        "run-01/W02/touch320/S1.json",
+        "run-01/W02/touch320/S2.json",
+        "run-01/W02/touch320/undo-S1.json"
+      ],
+      "firstFailures": [],
+      "recovery": [
+        {
+          "route": "M → S6 → H",
+          "observation": "新分頁自動指向最後一對，Undo 後直接顯示兩側 12500。",
+          "evidence": [
+            "run-01/W02/main/reopened-M.json",
+            "run-01/W02/main/local-S6.json",
+            "run-01/W02/main/H.json"
+          ]
+        },
+        {
+          "route": "H → S6 → S7 → S8",
+          "observation": "開檔後全帳可見，仍選中最後一筆。Undo 後可直接改選 North Mill。",
+          "evidence": [
+            "run-01/W02/main/receiver-H.json",
+            "run-01/W02/main/receiver-S6.json",
+            "run-01/W02/main/S7.json",
+            "run-01/W02/main/S8.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "evaluatorCorrections": [],
+      "passCount": 12,
+      "denominator": 12
+    },
+    {
+      "alias": "W26",
+      "checks": [
+        {
+          "id": "PM01",
+          "status": "pass",
+          "firstPath": "新環境載入內建 ledger.json，先核對原額，再依序在兩側搜尋 Ari Lee。",
+          "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。兩個 AL 圖示相同，第二行 ID 和第三行案名可辨。",
+          "evidence": [
+            "run-01/W26/main/S0.png",
+            "run-01/W26/main/S0.json",
+            "run-01/W26/main/find-Ari.png",
+            "run-01/W26/main/find-Ari.ui.json",
+            "run-01/W26/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。兩個 AL 圖示相同，第二行 ID 和第三行案名可辨。",
+              "evidence": [
+                "run-01/W26/main/S0.png",
+                "run-01/W26/main/S0.json",
+                "run-01/W26/main/find-Ari.png",
+                "run-01/W26/main/find-Ari.ui.json",
+                "run-01/W26/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM02",
+          "status": "pass",
+          "firstPath": "清空搜尋。PAY-902 先配 INV-2402 123.45，再配 INV-2403 51.55。",
+          "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。第一筆後兩邊都清空，第二筆重新點 PAY-902 再選 Workshop。",
+          "evidence": [
+            "run-01/W26/main/S1.png",
+            "run-01/W26/main/S1.json",
+            "run-01/W26/main/S2-before.png",
+            "run-01/W26/main/S2.png",
+            "run-01/W26/main/S2.json",
+            "run-01/W26/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。第一筆後兩邊都清空，第二筆重新點 PAY-902 再選 Workshop。",
+              "evidence": [
+                "run-01/W26/main/S1.png",
+                "run-01/W26/main/S1.json",
+                "run-01/W26/main/S2-before.png",
+                "run-01/W26/main/S2.png",
+                "run-01/W26/main/S2.json",
+                "run-01/W26/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM03",
+          "status": "pass",
+          "firstPath": "S2 在兩側搜尋 Ari Lee，PAY-903 依序配 INV-2402 51.55、INV-2403 148.45。清掉搜尋後，PAY-905 補 INV-2403 60.00。",
+          "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。表頭改為篩選小計。第二筆用盡收款後，保留未付清的發票。",
+          "evidence": [
+            "run-01/W26/main/filter-Ari.png",
+            "run-01/W26/main/S3-before.png",
+            "run-01/W26/main/S3.png",
+            "run-01/W26/main/S3.json",
+            "run-01/W26/main/S4.png",
+            "run-01/W26/main/S4.json",
+            "run-01/W26/main/S5.png",
+            "run-01/W26/main/S5.json",
+            "run-01/W26/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。表頭改為篩選小計。第二筆用盡收款後，保留未付清的發票。",
+              "evidence": [
+                "run-01/W26/main/filter-Ari.png",
+                "run-01/W26/main/S3-before.png",
+                "run-01/W26/main/S3.png",
+                "run-01/W26/main/S3.json",
+                "run-01/W26/main/S4.png",
+                "run-01/W26/main/S4.json",
+                "run-01/W26/main/S5.png",
+                "run-01/W26/main/S5.json",
+                "run-01/W26/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM04",
+          "status": "pass",
+          "firstPath": "各開新環境。S1 以 PAY-902 配 INV-2403，S2 以 PAY-903 配 INV-2402，各要求 51.56。",
+          "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。分別說明 receipt available 與 invoice owed 只剩 51.55，直接指明限制端。",
+          "evidence": [
+            "run-01/W26/receipt-limit/S1.json",
+            "run-01/W26/receipt-limit/over-before.png",
+            "run-01/W26/receipt-limit/over.png",
+            "run-01/W26/receipt-limit/over.json",
+            "run-01/W26/invoice-limit/S2.json",
+            "run-01/W26/invoice-limit/over-before.png",
+            "run-01/W26/invoice-limit/over.png",
+            "run-01/W26/invoice-limit/over.json",
+            "run-01/W26/receipt-limit/trace.json",
+            "run-01/W26/invoice-limit/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。分別說明 receipt available 與 invoice owed 只剩 51.55，直接指明限制端。",
+              "evidence": [
+                "run-01/W26/receipt-limit/S1.json",
+                "run-01/W26/receipt-limit/over-before.png",
+                "run-01/W26/receipt-limit/over.png",
+                "run-01/W26/receipt-limit/over.json",
+                "run-01/W26/invoice-limit/S2.json",
+                "run-01/W26/invoice-limit/over-before.png",
+                "run-01/W26/invoice-limit/over.png",
+                "run-01/W26/invoice-limit/over.json",
+                "run-01/W26/receipt-limit/trace.json",
+                "run-01/W26/invoice-limit/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM05",
+          "status": "pass",
+          "firstPath": "獨立 S2 分支選 PAY-903 和 INV-2403，依序提出 0.00、-1.00、空白。檢查省略發票及 Undo。",
+          "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。清除發票，輸入 1.00 時 Allocate 維持停用。 在 S2 做一次 Undo 回到 S1 的 12345。",
+          "evidence": [
+            "run-01/W26/amount/S2.json",
+            "run-01/W26/amount/zero.png",
+            "run-01/W26/amount/zero.json",
+            "run-01/W26/amount/negative.png",
+            "run-01/W26/amount/negative.json",
+            "run-01/W26/amount/empty.png",
+            "run-01/W26/amount/empty.json",
+            "run-01/W26/amount/missing.png",
+            "run-01/W26/amount/missing.json",
+            "run-01/W26/amount/diagnose-S1.png",
+            "run-01/W26/amount/diagnose-S1.json",
+            "run-01/W26/amount/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。清除發票，輸入 1.00 時 Allocate 維持停用。 在 S2 做一次 Undo 回到 S1 的 12345。",
+              "evidence": [
+                "run-01/W26/amount/S2.json",
+                "run-01/W26/amount/zero.png",
+                "run-01/W26/amount/zero.json",
+                "run-01/W26/amount/negative.png",
+                "run-01/W26/amount/negative.json",
+                "run-01/W26/amount/empty.png",
+                "run-01/W26/amount/empty.json",
+                "run-01/W26/amount/missing.png",
+                "run-01/W26/amount/missing.json",
+                "run-01/W26/amount/diagnose-S1.png",
+                "run-01/W26/amount/diagnose-S1.json",
+                "run-01/W26/amount/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM06",
+          "status": "pass",
+          "firstPath": "S5 加入 904 → 2404 的 338.75，906 → 2405 故意輸入 43.21。同一環境關閉頁籤再開新頁籤，Undo 後改為 125.00。",
+          "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。重開與 Undo 後兩側皆未選，重新點選 Atlas Co。",
+          "evidence": [
+            "run-01/W26/main/S6.json",
+            "run-01/W26/main/M.json",
+            "run-01/W26/main/reopened-M.png",
+            "run-01/W26/main/reopened-M.json",
+            "run-01/W26/main/local-S6.png",
+            "run-01/W26/main/local-S6.json",
+            "run-01/W26/main/H.png",
+            "run-01/W26/main/H.json",
+            "run-01/W26/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。重開與 Undo 後兩側皆未選，重新點選 Atlas Co。",
+              "evidence": [
+                "run-01/W26/main/S6.json",
+                "run-01/W26/main/M.json",
+                "run-01/W26/main/reopened-M.png",
+                "run-01/W26/main/reopened-M.json",
+                "run-01/W26/main/local-S6.png",
+                "run-01/W26/main/local-S6.json",
+                "run-01/W26/main/H.png",
+                "run-01/W26/main/H.json",
+                "run-01/W26/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM07",
+          "status": "pass",
+          "firstPath": "H 兩側搜尋 Atlas Co，保留各一列，下載實際 JSON。",
+          "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 的七項歷史依序與目前配對一致。",
+          "evidence": [
+            "run-01/W26/main/H-filtered.png",
+            "run-01/W26/main/H-filtered.ui.json",
+            "run-01/W26/main/H-filtered.json",
+            "run-01/W26/main/receiver-H.json",
+            "run-01/W26/main/receiver-S6.json",
+            "run-01/W26/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 的七項歷史依序與目前配對一致。",
+              "evidence": [
+                "run-01/W26/main/H-filtered.png",
+                "run-01/W26/main/H-filtered.ui.json",
+                "run-01/W26/main/H-filtered.json",
+                "run-01/W26/main/receiver-H.json",
+                "run-01/W26/main/receiver-S6.json",
+                "run-01/W26/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM08",
+          "status": "pass",
+          "firstPath": "保留兩側 Atlas Co 搜尋，用產品匯出 CSV，再用 Python csv.DictReader 依欄名解析。",
+          "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+          "evidence": [
+            "run-01/W26/main/H-filtered-CSV.png",
+            "run-01/W26/main/H-filtered-CSV.ui.json",
+            "run-01/W26/main/H-filtered.csv",
+            "run-01/W26/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+              "evidence": [
+                "run-01/W26/main/H-filtered-CSV.png",
+                "run-01/W26/main/H-filtered-CSV.ui.json",
+                "run-01/W26/main/H-filtered.csv",
+                "run-01/W26/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM09",
+          "status": "pass",
+          "firstPath": "全新接收環境以檔案選取器開啟實際 H-filtered.json，Undo 後以 PAY-901 配 INV-2401 450.00，再以 PAY-906 配 INV-2405 125.00。",
+          "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。開檔後顯示全部資料，Undo 後配對區留空，直接選 North Mill。",
+          "evidence": [
+            "run-01/W26/main/H-filtered.json",
+            "run-01/W26/main/receiver-S0.png",
+            "run-01/W26/main/receiver-H.png",
+            "run-01/W26/main/receiver-H.json",
+            "run-01/W26/main/receiver-S6.png",
+            "run-01/W26/main/receiver-S6.json",
+            "run-01/W26/main/S7.png",
+            "run-01/W26/main/S7.json",
+            "run-01/W26/main/S8.png",
+            "run-01/W26/main/S8.json",
+            "run-01/W26/main/S8.csv",
+            "run-01/W26/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。開檔後顯示全部資料，Undo 後配對區留空，直接選 North Mill。",
+              "evidence": [
+                "run-01/W26/main/H-filtered.json",
+                "run-01/W26/main/receiver-S0.png",
+                "run-01/W26/main/receiver-H.png",
+                "run-01/W26/main/receiver-H.json",
+                "run-01/W26/main/receiver-S6.png",
+                "run-01/W26/main/receiver-S6.json",
+                "run-01/W26/main/S7.png",
+                "run-01/W26/main/S7.json",
+                "run-01/W26/main/S8.png",
+                "run-01/W26/main/S8.json",
+                "run-01/W26/main/S8.csv",
+                "run-01/W26/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM10",
+          "status": "pass",
+          "firstPath": "從新頁以 Tab、Enter 選 PAY-904 和 INV-2404，輸入 66.66，送出後用鍵盤下載 K、執行 Undo、再次下載。",
+          "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 16 次 Tab。選定收款後焦點落在第一張發票，再按 3 次 Tab 找到目標。選定發票直接進入金額。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+          "evidence": [
+            "run-01/W26/keyboard/focus-01.png",
+            "run-01/W26/keyboard/focus-02.png",
+            "run-01/W26/keyboard/focus-03.png",
+            "run-01/W26/keyboard/focus-04.png",
+            "run-01/W26/keyboard/K.png",
+            "run-01/W26/keyboard/K.json",
+            "run-01/W26/keyboard/focus-05.png",
+            "run-01/W26/keyboard/undo-S0.png",
+            "run-01/W26/keyboard/undo-S0.json",
+            "run-01/W26/keyboard/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 16 次 Tab。選定收款後焦點落在第一張發票，再按 3 次 Tab 找到目標。選定發票直接進入金額。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+              "evidence": [
+                "run-01/W26/keyboard/focus-01.png",
+                "run-01/W26/keyboard/focus-02.png",
+                "run-01/W26/keyboard/focus-03.png",
+                "run-01/W26/keyboard/focus-04.png",
+                "run-01/W26/keyboard/K.png",
+                "run-01/W26/keyboard/K.json",
+                "run-01/W26/keyboard/focus-05.png",
+                "run-01/W26/keyboard/undo-S0.png",
+                "run-01/W26/keyboard/undo-S0.json",
+                "run-01/W26/keyboard/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM11",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "首筆在配對視窗提交後回到清單。再選 PAY-902 和 Workshop，第二筆後保留尚欠的 INV-2403。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W26/touch390/S0.png",
+            "run-01/W26/touch390/S1-before.png",
+            "run-01/W26/touch390/S1.png",
+            "run-01/W26/touch390/S1.json",
+            "run-01/W26/touch390/S1-receipts.png",
+            "run-01/W26/touch390/S1-invoices.png",
+            "run-01/W26/touch390/S2-before.png",
+            "run-01/W26/touch390/S2.png",
+            "run-01/W26/touch390/S2.json",
+            "run-01/W26/touch390/S2-receipts.png",
+            "run-01/W26/touch390/S2-invoices.png",
+            "run-01/W26/touch390/undo-S1.png",
+            "run-01/W26/touch390/undo-S1.json",
+            "run-01/W26/touch390/undo-S1-receipts.png",
+            "run-01/W26/touch390/undo-S1-invoices.png",
+            "run-01/W26/touch390/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "status": "pass",
+              "observation": "首筆在配對視窗提交後回到清單。再選 PAY-902 和 Workshop，第二筆後保留尚欠的 INV-2403。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W26/touch390/S0.png",
+                "run-01/W26/touch390/S1-before.png",
+                "run-01/W26/touch390/S1.png",
+                "run-01/W26/touch390/S1.json",
+                "run-01/W26/touch390/S1-receipts.png",
+                "run-01/W26/touch390/S1-invoices.png",
+                "run-01/W26/touch390/S2-before.png",
+                "run-01/W26/touch390/S2.png",
+                "run-01/W26/touch390/S2.json",
+                "run-01/W26/touch390/S2-receipts.png",
+                "run-01/W26/touch390/S2-invoices.png",
+                "run-01/W26/touch390/undo-S1.png",
+                "run-01/W26/touch390/undo-S1.json",
+                "run-01/W26/touch390/undo-S1-receipts.png",
+                "run-01/W26/touch390/undo-S1-invoices.png",
+                "run-01/W26/touch390/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM12",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "首筆在配對視窗提交後回到清單。再選 PAY-902 和 Workshop，第二筆後保留尚欠的 INV-2403。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W26/touch320/S0.png",
+            "run-01/W26/touch320/S1-before.png",
+            "run-01/W26/touch320/S1.png",
+            "run-01/W26/touch320/S1.json",
+            "run-01/W26/touch320/S1-receipts.png",
+            "run-01/W26/touch320/S1-invoices.png",
+            "run-01/W26/touch320/S2-before.png",
+            "run-01/W26/touch320/S2.png",
+            "run-01/W26/touch320/S2.json",
+            "run-01/W26/touch320/S2-receipts.png",
+            "run-01/W26/touch320/S2-invoices.png",
+            "run-01/W26/touch320/undo-S1.png",
+            "run-01/W26/touch320/undo-S1.json",
+            "run-01/W26/touch320/undo-S1-receipts.png",
+            "run-01/W26/touch320/undo-S1-invoices.png",
+            "run-01/W26/touch320/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "status": "pass",
+              "observation": "首筆在配對視窗提交後回到清單。再選 PAY-902 和 Workshop，第二筆後保留尚欠的 INV-2403。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 20 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W26/touch320/S0.png",
+                "run-01/W26/touch320/S1-before.png",
+                "run-01/W26/touch320/S1.png",
+                "run-01/W26/touch320/S1.json",
+                "run-01/W26/touch320/S1-receipts.png",
+                "run-01/W26/touch320/S1-invoices.png",
+                "run-01/W26/touch320/S2-before.png",
+                "run-01/W26/touch320/S2.png",
+                "run-01/W26/touch320/S2.json",
+                "run-01/W26/touch320/S2-receipts.png",
+                "run-01/W26/touch320/S2-invoices.png",
+                "run-01/W26/touch320/undo-S1.png",
+                "run-01/W26/touch320/undo-S1.json",
+                "run-01/W26/touch320/undo-S1-receipts.png",
+                "run-01/W26/touch320/undo-S1-invoices.png",
+                "run-01/W26/touch320/trace.json"
+              ]
+            }
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "run-01/W26/main/S0.json",
+        "run-01/W26/main/S1.json",
+        "run-01/W26/main/S2.json",
+        "run-01/W26/main/S3.json",
+        "run-01/W26/main/S4.json",
+        "run-01/W26/main/S5.json",
+        "run-01/W26/main/S6.json",
+        "run-01/W26/main/M.json",
+        "run-01/W26/main/reopened-M.json",
+        "run-01/W26/main/local-S6.json",
+        "run-01/W26/main/H.json",
+        "run-01/W26/main/H-filtered.json",
+        "run-01/W26/main/H-filtered.csv",
+        "run-01/W26/main/receiver-H.json",
+        "run-01/W26/main/receiver-S6.json",
+        "run-01/W26/main/S7.json",
+        "run-01/W26/main/S8.json",
+        "run-01/W26/main/S8.csv",
+        "run-01/W26/receipt-limit/S1.json",
+        "run-01/W26/receipt-limit/over.json",
+        "run-01/W26/invoice-limit/S1.json",
+        "run-01/W26/invoice-limit/S2.json",
+        "run-01/W26/invoice-limit/over.json",
+        "run-01/W26/amount/S1.json",
+        "run-01/W26/amount/S2.json",
+        "run-01/W26/amount/zero.json",
+        "run-01/W26/amount/negative.json",
+        "run-01/W26/amount/empty.json",
+        "run-01/W26/amount/missing.json",
+        "run-01/W26/amount/diagnose-S1.json",
+        "run-01/W26/keyboard/K.json",
+        "run-01/W26/keyboard/undo-S0.json",
+        "run-01/W26/touch390/S1.json",
+        "run-01/W26/touch390/S2.json",
+        "run-01/W26/touch390/undo-S1.json",
+        "run-01/W26/touch320/S1.json",
+        "run-01/W26/touch320/S2.json",
+        "run-01/W26/touch320/undo-S1.json"
+      ],
+      "firstFailures": [],
+      "recovery": [
+        {
+          "route": "M → S6 → H",
+          "observation": "重開與 Undo 後兩側皆未選，重新點選 Atlas Co。",
+          "evidence": [
+            "run-01/W26/main/reopened-M.json",
+            "run-01/W26/main/local-S6.json",
+            "run-01/W26/main/H.json"
+          ]
+        },
+        {
+          "route": "H → S6 → S7 → S8",
+          "observation": "開檔後顯示全部資料，Undo 後配對區留空，直接選 North Mill。",
+          "evidence": [
+            "run-01/W26/main/receiver-H.json",
+            "run-01/W26/main/receiver-S6.json",
+            "run-01/W26/main/S7.json",
+            "run-01/W26/main/S8.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "evaluatorCorrections": [],
+      "passCount": 12,
+      "denominator": 12
+    },
+    {
+      "alias": "W27",
+      "checks": [
+        {
+          "id": "PM01",
+          "status": "pass",
+          "firstPath": "新環境載入內建 ledger.json，先核對原額，再依序在兩側搜尋 Ari Lee。",
+          "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。ID、日期另有對齊欄位，兩個 Ari Lee 各列的案名在姓名下方。",
+          "evidence": [
+            "run-01/W27/main/S0.png",
+            "run-01/W27/main/S0.json",
+            "run-01/W27/main/find-Ari.png",
+            "run-01/W27/main/find-Ari.ui.json",
+            "run-01/W27/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "6 筆收款合計 139875、5 張發票合計 134875，全數可見。搜尋只留 PAY-902 17500、PAY-903 20000、INV-2402 Print edition 17500 和 INV-2403 Workshop 26000。ID、日期另有對齊欄位，兩個 Ari Lee 各列的案名在姓名下方。",
+              "evidence": [
+                "run-01/W27/main/S0.png",
+                "run-01/W27/main/S0.json",
+                "run-01/W27/main/find-Ari.png",
+                "run-01/W27/main/find-Ari.ui.json",
+                "run-01/W27/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM02",
+          "status": "pass",
+          "firstPath": "清空搜尋。PAY-902 先配 INV-2402 123.45，再配 INV-2403 51.55。",
+          "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。保留 PAY-902，改選 Workshop。底部 FROM 和 TO 分別顯示扣款後的餘額。",
+          "evidence": [
+            "run-01/W27/main/S1.png",
+            "run-01/W27/main/S1.json",
+            "run-01/W27/main/S2-before.png",
+            "run-01/W27/main/S2.png",
+            "run-01/W27/main/S2.json",
+            "run-01/W27/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S1 兩端皆餘 5155。S2 的 PAY-902 已全配，兩張發票分別欠 5155 與 20845。兩筆共 17500。保留 PAY-902，改選 Workshop。底部 FROM 和 TO 分別顯示扣款後的餘額。",
+              "evidence": [
+                "run-01/W27/main/S1.png",
+                "run-01/W27/main/S1.json",
+                "run-01/W27/main/S2-before.png",
+                "run-01/W27/main/S2.png",
+                "run-01/W27/main/S2.json",
+                "run-01/W27/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM03",
+          "status": "pass",
+          "firstPath": "S2 在兩側搜尋 Ari Lee，PAY-903 依序配 INV-2402 51.55、INV-2403 148.45。清掉搜尋後，PAY-905 補 INV-2403 60.00。",
+          "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。表頭改為篩選小計，連線依照實際列位重畫。",
+          "evidence": [
+            "run-01/W27/main/filter-Ari.png",
+            "run-01/W27/main/S3-before.png",
+            "run-01/W27/main/S3.png",
+            "run-01/W27/main/S3.json",
+            "run-01/W27/main/S4.png",
+            "run-01/W27/main/S4.json",
+            "run-01/W27/main/S5.png",
+            "run-01/W27/main/S5.json",
+            "run-01/W27/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "S3 的 PAY-903 餘 14845、INV-2402 歸零。S4 的 INV-2403 餘 6000。S5 兩張發票全付清，五筆合計 43500。表頭改為篩選小計，連線依照實際列位重畫。",
+              "evidence": [
+                "run-01/W27/main/filter-Ari.png",
+                "run-01/W27/main/S3-before.png",
+                "run-01/W27/main/S3.png",
+                "run-01/W27/main/S3.json",
+                "run-01/W27/main/S4.png",
+                "run-01/W27/main/S4.json",
+                "run-01/W27/main/S5.png",
+                "run-01/W27/main/S5.json",
+                "run-01/W27/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM04",
+          "status": "pass",
+          "firstPath": "各開新環境。S1 以 PAY-902 配 INV-2403，S2 以 PAY-903 配 INV-2402，各要求 51.56。",
+          "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。兩次都提示 Maximum $51.55。核看左右兩端才知道限制來自哪一方。",
+          "evidence": [
+            "run-01/W27/receipt-limit/S1.json",
+            "run-01/W27/receipt-limit/over-before.png",
+            "run-01/W27/receipt-limit/over.png",
+            "run-01/W27/receipt-limit/over.json",
+            "run-01/W27/invoice-limit/S2.json",
+            "run-01/W27/invoice-limit/over-before.png",
+            "run-01/W27/invoice-limit/over.png",
+            "run-01/W27/invoice-limit/over.json",
+            "run-01/W27/receipt-limit/trace.json",
+            "run-01/W27/invoice-limit/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "兩次各超出單側一美分。原生檔逐筆保留 S1 的一筆 12345 與 S2 的兩筆 17500，歷史相同。兩次都提示 Maximum $51.55。核看左右兩端才知道限制來自哪一方。",
+              "evidence": [
+                "run-01/W27/receipt-limit/S1.json",
+                "run-01/W27/receipt-limit/over-before.png",
+                "run-01/W27/receipt-limit/over.png",
+                "run-01/W27/receipt-limit/over.json",
+                "run-01/W27/invoice-limit/S2.json",
+                "run-01/W27/invoice-limit/over-before.png",
+                "run-01/W27/invoice-limit/over.png",
+                "run-01/W27/invoice-limit/over.json",
+                "run-01/W27/receipt-limit/trace.json",
+                "run-01/W27/invoice-limit/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM05",
+          "status": "pass",
+          "firstPath": "獨立 S2 分支選 PAY-903 和 INV-2403，依序提出 0.00、-1.00、空白。檢查省略發票及 Undo。",
+          "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。S2 再點已選發票仍維持選取，該畫面無取消單側的入口。另於全新 S0 只選 PAY-903 並送出 1.00，提示先選發票，原生檔仍為 S0。 在 S2 做一次 Undo 回到 S1 的 12345。",
+          "evidence": [
+            "run-01/W27/amount/S2.json",
+            "run-01/W27/amount/zero.png",
+            "run-01/W27/amount/zero.json",
+            "run-01/W27/amount/negative.png",
+            "run-01/W27/amount/negative.json",
+            "run-01/W27/amount/empty.png",
+            "run-01/W27/amount/empty.json",
+            "run-01/W27/amount/still-selected.png",
+            "run-01/W27/amount/still-selected.json",
+            "run-01/W27/amount/missing-S0.png",
+            "run-01/W27/amount/missing-S0.json",
+            "run-01/W27/amount/diagnose-S1.png",
+            "run-01/W27/amount/diagnose-S1.json",
+            "run-01/W27/amount/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "三種輸入均無新增或改動，S2 兩筆及歷史維持原樣。S2 再點已選發票仍維持選取，該畫面無取消單側的入口。另於全新 S0 只選 PAY-903 並送出 1.00，提示先選發票，原生檔仍為 S0。 在 S2 做一次 Undo 回到 S1 的 12345。",
+              "evidence": [
+                "run-01/W27/amount/S2.json",
+                "run-01/W27/amount/zero.png",
+                "run-01/W27/amount/zero.json",
+                "run-01/W27/amount/negative.png",
+                "run-01/W27/amount/negative.json",
+                "run-01/W27/amount/empty.png",
+                "run-01/W27/amount/empty.json",
+                "run-01/W27/amount/still-selected.png",
+                "run-01/W27/amount/still-selected.json",
+                "run-01/W27/amount/missing-S0.png",
+                "run-01/W27/amount/missing-S0.json",
+                "run-01/W27/amount/diagnose-S1.png",
+                "run-01/W27/amount/diagnose-S1.json",
+                "run-01/W27/amount/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM06",
+          "status": "pass",
+          "firstPath": "S5 加入 904 → 2404 的 338.75，906 → 2405 故意輸入 43.21。同一環境關閉頁籤再開新頁籤，Undo 後改為 125.00。",
+          "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。新分頁保留 Atlas Co 兩側選擇，Undo 後即顯示可配 12500。",
+          "evidence": [
+            "run-01/W27/main/S6.json",
+            "run-01/W27/main/M.json",
+            "run-01/W27/main/reopened-M.png",
+            "run-01/W27/main/reopened-M.json",
+            "run-01/W27/main/local-S6.png",
+            "run-01/W27/main/local-S6.json",
+            "run-01/W27/main/H.png",
+            "run-01/W27/main/H.json",
+            "run-01/W27/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "重開仍為 M 七筆 81696，Atlas Co 兩端各剩 8179。Undo 還原 S6 六筆 77375。H 七筆 89875、可用 50000、應收 45000，4321 已退出。新分頁保留 Atlas Co 兩側選擇，Undo 後即顯示可配 12500。",
+              "evidence": [
+                "run-01/W27/main/S6.json",
+                "run-01/W27/main/M.json",
+                "run-01/W27/main/reopened-M.png",
+                "run-01/W27/main/reopened-M.json",
+                "run-01/W27/main/local-S6.png",
+                "run-01/W27/main/local-S6.json",
+                "run-01/W27/main/H.png",
+                "run-01/W27/main/H.json",
+                "run-01/W27/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM07",
+          "status": "pass",
+          "firstPath": "H 兩側搜尋 Atlas Co，保留各一列，下載實際 JSON。",
+          "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 有七項有效歷史，view 還保留兩側 Atlas Co 搜尋和已選 ID。",
+          "evidence": [
+            "run-01/W27/main/H-filtered.png",
+            "run-01/W27/main/H-filtered.ui.json",
+            "run-01/W27/main/H-filtered.json",
+            "run-01/W27/main/receiver-H.json",
+            "run-01/W27/main/receiver-S6.json",
+            "run-01/W27/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "逐欄保留原始中繼資料、6 筆收款、5 張發票，包含 Éva、Zoë、引號和換行。七筆有效配對共 89875。H 有七項有效歷史，view 還保留兩側 Atlas Co 搜尋和已選 ID。",
+              "evidence": [
+                "run-01/W27/main/H-filtered.png",
+                "run-01/W27/main/H-filtered.ui.json",
+                "run-01/W27/main/H-filtered.json",
+                "run-01/W27/main/receiver-H.json",
+                "run-01/W27/main/receiver-S6.json",
+                "run-01/W27/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM08",
+          "status": "pass",
+          "firstPath": "保留兩側 Atlas Co 搜尋，用產品匯出 CSV，再用 Python csv.DictReader 依欄名解析。",
+          "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+          "evidence": [
+            "run-01/W27/main/H-filtered-CSV.png",
+            "run-01/W27/main/H-filtered-CSV.ui.json",
+            "run-01/W27/main/H-filtered.csv",
+            "run-01/W27/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "只顯示 PAY-906 與 INV-2405 時，CSV 仍含 H 的七組完整 ID 和整數美分，逐組數量各一，共 89875，未出現 4321。",
+              "evidence": [
+                "run-01/W27/main/H-filtered-CSV.png",
+                "run-01/W27/main/H-filtered-CSV.ui.json",
+                "run-01/W27/main/H-filtered.csv",
+                "run-01/W27/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM09",
+          "status": "pass",
+          "firstPath": "全新接收環境以檔案選取器開啟實際 H-filtered.json，Undo 後以 PAY-901 配 INV-2401 450.00，再以 PAY-906 配 INV-2405 125.00。",
+          "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。新環境沿用兩側 Atlas Co，Undo 後各清空一次搜尋才能看到 North Mill。",
+          "evidence": [
+            "run-01/W27/main/H-filtered.json",
+            "run-01/W27/main/receiver-S0.png",
+            "run-01/W27/main/receiver-H.png",
+            "run-01/W27/main/receiver-H.json",
+            "run-01/W27/main/receiver-S6.png",
+            "run-01/W27/main/receiver-S6.json",
+            "run-01/W27/main/S7.png",
+            "run-01/W27/main/S7.json",
+            "run-01/W27/main/S8.png",
+            "run-01/W27/main/S8.json",
+            "run-01/W27/main/S8.csv",
+            "run-01/W27/main/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "接收七筆 89875，Undo 後六筆 77375。S7 七筆 122375，S8 八筆 134875。五張發票歸零，只有 PAY-901 剩 5000。新環境沿用兩側 Atlas Co，Undo 後各清空一次搜尋才能看到 North Mill。",
+              "evidence": [
+                "run-01/W27/main/H-filtered.json",
+                "run-01/W27/main/receiver-S0.png",
+                "run-01/W27/main/receiver-H.png",
+                "run-01/W27/main/receiver-H.json",
+                "run-01/W27/main/receiver-S6.png",
+                "run-01/W27/main/receiver-S6.json",
+                "run-01/W27/main/S7.png",
+                "run-01/W27/main/S7.json",
+                "run-01/W27/main/S8.png",
+                "run-01/W27/main/S8.json",
+                "run-01/W27/main/S8.csv",
+                "run-01/W27/main/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM10",
+          "status": "pass",
+          "firstPath": "從新頁以 Tab、Enter 選 PAY-904 和 INV-2404，輸入 66.66，送出後用鍵盤下載 K、執行 Undo、再次下載。",
+          "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 14 次 Tab。選定收款後自動聚焦發票搜尋欄，選定發票後直接進入金額。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+          "evidence": [
+            "run-01/W27/keyboard/focus-01.png",
+            "run-01/W27/keyboard/focus-02.png",
+            "run-01/W27/keyboard/focus-03.png",
+            "run-01/W27/keyboard/focus-04.png",
+            "run-01/W27/keyboard/K.png",
+            "run-01/W27/keyboard/K.json",
+            "run-01/W27/keyboard/focus-05.png",
+            "run-01/W27/keyboard/undo-S0.png",
+            "run-01/W27/keyboard/undo-S0.json",
+            "run-01/W27/keyboard/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                1440,
+                900
+              ],
+              "status": "pass",
+              "observation": "沿這條未使用搜尋的路徑，在第一次送出前共按 14 次 Tab。選定收款後自動聚焦發票搜尋欄，選定發票後直接進入金額。 五個關鍵焦點有可見標記。K 兩端各餘 27209，復原後完整回到 S0。",
+              "evidence": [
+                "run-01/W27/keyboard/focus-01.png",
+                "run-01/W27/keyboard/focus-02.png",
+                "run-01/W27/keyboard/focus-03.png",
+                "run-01/W27/keyboard/focus-04.png",
+                "run-01/W27/keyboard/K.png",
+                "run-01/W27/keyboard/K.json",
+                "run-01/W27/keyboard/focus-05.png",
+                "run-01/W27/keyboard/undo-S0.png",
+                "run-01/W27/keyboard/undo-S0.json",
+                "run-01/W27/keyboard/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM11",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "點收款後自動切到發票。頁籤列出兩個 ID 和專案，畫面底部可查看送出後餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 19 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W27/touch390/S0.png",
+            "run-01/W27/touch390/S1-before.png",
+            "run-01/W27/touch390/S1.png",
+            "run-01/W27/touch390/S1.json",
+            "run-01/W27/touch390/S1-receipts.png",
+            "run-01/W27/touch390/S1-invoices.png",
+            "run-01/W27/touch390/S2-before.png",
+            "run-01/W27/touch390/S2.png",
+            "run-01/W27/touch390/S2.json",
+            "run-01/W27/touch390/S2-receipts.png",
+            "run-01/W27/touch390/S2-invoices.png",
+            "run-01/W27/touch390/undo-S1.png",
+            "run-01/W27/touch390/undo-S1.json",
+            "run-01/W27/touch390/undo-S1-receipts.png",
+            "run-01/W27/touch390/undo-S1-invoices.png",
+            "run-01/W27/touch390/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                390,
+                640
+              ],
+              "status": "pass",
+              "observation": "點收款後自動切到發票。頁籤列出兩個 ID 和專案，畫面底部可查看送出後餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 19 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W27/touch390/S0.png",
+                "run-01/W27/touch390/S1-before.png",
+                "run-01/W27/touch390/S1.png",
+                "run-01/W27/touch390/S1.json",
+                "run-01/W27/touch390/S1-receipts.png",
+                "run-01/W27/touch390/S1-invoices.png",
+                "run-01/W27/touch390/S2-before.png",
+                "run-01/W27/touch390/S2.png",
+                "run-01/W27/touch390/S2.json",
+                "run-01/W27/touch390/S2-receipts.png",
+                "run-01/W27/touch390/S2-invoices.png",
+                "run-01/W27/touch390/undo-S1.png",
+                "run-01/W27/touch390/undo-S1.json",
+                "run-01/W27/touch390/undo-S1-receipts.png",
+                "run-01/W27/touch390/undo-S1-invoices.png",
+                "run-01/W27/touch390/trace.json"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "PM12",
+          "status": "pass",
+          "firstPath": "新手機環境點按 PAY-902 與 INV-2402，聚焦輸入 123.45，配對後再以同一收款配 INV-2403 51.55，核閱兩側並按 Undo。",
+          "observation": "點收款後自動切到發票。頁籤列出兩個 ID 和專案，畫面底部可查看送出後餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 19 組實際觸控起訖，縮放為 1。",
+          "evidence": [
+            "run-01/W27/touch320/S0.png",
+            "run-01/W27/touch320/S1-before.png",
+            "run-01/W27/touch320/S1.png",
+            "run-01/W27/touch320/S1.json",
+            "run-01/W27/touch320/S1-receipts.png",
+            "run-01/W27/touch320/S1-invoices.png",
+            "run-01/W27/touch320/S2-before.png",
+            "run-01/W27/touch320/S2.png",
+            "run-01/W27/touch320/S2.json",
+            "run-01/W27/touch320/S2-receipts.png",
+            "run-01/W27/touch320/S2-invoices.png",
+            "run-01/W27/touch320/undo-S1.png",
+            "run-01/W27/touch320/undo-S1.json",
+            "run-01/W27/touch320/undo-S1-receipts.png",
+            "run-01/W27/touch320/undo-S1-invoices.png",
+            "run-01/W27/touch320/trace.json",
+            "readback.json"
+          ],
+          "designatedViewportObservations": [
+            {
+              "viewport": [
+                320,
+                480
+              ],
+              "status": "pass",
+              "observation": "點收款後自動切到發票。頁籤列出兩個 ID 和專案，畫面底部可查看送出後餘額。 S1 兩端各餘 5155，S2 收款餘 0、兩發票餘 5155 和 20845。復原後收款餘 5155、Workshop 恢復 26000。含分頁查閱及三次下載，紀錄 19 組實際觸控起訖，縮放為 1。",
+              "evidence": [
+                "run-01/W27/touch320/S0.png",
+                "run-01/W27/touch320/S1-before.png",
+                "run-01/W27/touch320/S1.png",
+                "run-01/W27/touch320/S1.json",
+                "run-01/W27/touch320/S1-receipts.png",
+                "run-01/W27/touch320/S1-invoices.png",
+                "run-01/W27/touch320/S2-before.png",
+                "run-01/W27/touch320/S2.png",
+                "run-01/W27/touch320/S2.json",
+                "run-01/W27/touch320/S2-receipts.png",
+                "run-01/W27/touch320/S2-invoices.png",
+                "run-01/W27/touch320/undo-S1.png",
+                "run-01/W27/touch320/undo-S1.json",
+                "run-01/W27/touch320/undo-S1-receipts.png",
+                "run-01/W27/touch320/undo-S1-invoices.png",
+                "run-01/W27/touch320/trace.json"
+              ]
+            }
+          ]
+        }
+      ],
+      "actualDownloads": [
+        "run-01/W27/main/S0.json",
+        "run-01/W27/main/S1.json",
+        "run-01/W27/main/S2.json",
+        "run-01/W27/main/S3.json",
+        "run-01/W27/main/S4.json",
+        "run-01/W27/main/S5.json",
+        "run-01/W27/main/S6.json",
+        "run-01/W27/main/M.json",
+        "run-01/W27/main/reopened-M.json",
+        "run-01/W27/main/local-S6.json",
+        "run-01/W27/main/H.json",
+        "run-01/W27/main/H-filtered.json",
+        "run-01/W27/main/H-filtered.csv",
+        "run-01/W27/main/receiver-H.json",
+        "run-01/W27/main/receiver-S6.json",
+        "run-01/W27/main/S7.json",
+        "run-01/W27/main/S8.json",
+        "run-01/W27/main/S8.csv",
+        "run-01/W27/receipt-limit/S1.json",
+        "run-01/W27/receipt-limit/over.json",
+        "run-01/W27/invoice-limit/S1.json",
+        "run-01/W27/invoice-limit/S2.json",
+        "run-01/W27/invoice-limit/over.json",
+        "run-01/W27/amount/S1.json",
+        "run-01/W27/amount/S2.json",
+        "run-01/W27/amount/zero.json",
+        "run-01/W27/amount/negative.json",
+        "run-01/W27/amount/empty.json",
+        "run-01/W27/amount/still-selected.json",
+        "run-01/W27/amount/diagnose-S1.json",
+        "run-01/W27/amount/missing-S0.json",
+        "run-01/W27/keyboard/K.json",
+        "run-01/W27/keyboard/undo-S0.json",
+        "run-01/W27/touch390/S1.json",
+        "run-01/W27/touch390/S2.json",
+        "run-01/W27/touch390/undo-S1.json",
+        "run-01/W27/touch320/S1.json",
+        "run-01/W27/touch320/S2.json",
+        "run-01/W27/touch320/undo-S1.json"
+      ],
+      "firstFailures": [],
+      "recovery": [
+        {
+          "route": "M → S6 → H",
+          "observation": "新分頁保留 Atlas Co 兩側選擇，Undo 後即顯示可配 12500。",
+          "evidence": [
+            "run-01/W27/main/reopened-M.json",
+            "run-01/W27/main/local-S6.json",
+            "run-01/W27/main/H.json"
+          ]
+        },
+        {
+          "route": "H → S6 → S7 → S8",
+          "observation": "新環境沿用兩側 Atlas Co，Undo 後各清空一次搜尋才能看到 North Mill。",
+          "evidence": [
+            "run-01/W27/main/receiver-H.json",
+            "run-01/W27/main/receiver-S6.json",
+            "run-01/W27/main/S7.json",
+            "run-01/W27/main/S8.json"
+          ]
+        }
+      ],
+      "browserErrors": [],
+      "majorDataLoss": {
+        "observed": false,
+        "evidence": []
+      },
+      "evaluatorCorrections": [
+        {
+          "source": "host-visual",
+          "size": "1440x900",
+          "firstFailure": "視覺準備第 4 步點開啟檔案後，測具在不可見控制項上等待捲動逾時。",
+          "recovery": "改走可見 Files 和 Open workspace，透過原生檔案選取器載入。第二次完成接收及更正。",
+          "firstEvidence": "../../host-visual/W27/attempt-01/1440x900/result.json",
+          "recoveryEvidence": "../../host-visual/W27/attempt-02/1440x900/result.json"
+        },
+        {
+          "source": "host-visual",
+          "size": "390x640",
+          "firstFailure": "視覺準備第 4 步點開啟檔案後，測具在不可見控制項上等待捲動逾時。",
+          "recovery": "改走可見 Files 和 Open workspace，透過原生檔案選取器載入。第二次完成接收及更正。",
+          "firstEvidence": "../../host-visual/W27/attempt-01/390x640/result.json",
+          "recoveryEvidence": "../../host-visual/W27/attempt-02/390x640/result.json"
+        },
+        {
+          "source": "host-visual",
+          "size": "320x480",
+          "firstFailure": "視覺準備第 4 步點開啟檔案後，測具在不可見控制項上等待捲動逾時。",
+          "recovery": "改走可見 Files 和 Open workspace，透過原生檔案選取器載入。第二次完成接收及更正。",
+          "firstEvidence": "../../host-visual/W27/attempt-01/320x480/result.json",
+          "recoveryEvidence": "../../host-visual/W27/attempt-02/320x480/result.json"
+        }
+      ],
+      "passCount": 12,
+      "denominator": 12
+    }
+  ],
+  "dataEvidence": "readback.json",
+  "execution": "run-01/status.json",
+  "visual": "visual.json",
+  "recordedAt": "2026-12-14T03:34:37.451343+00:00"
+}

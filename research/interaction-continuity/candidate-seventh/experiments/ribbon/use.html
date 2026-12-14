@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selvedge — ribbon lengths</title>
+<link rel="stylesheet" href="base.css">
+<script src="core.js" defer></script>
+<link rel="stylesheet" href="surface.css">
+<script defer src="final.js"></script>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true"></span><strong>Selvedge</strong><nav aria-label="Changes"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button></nav></header>
+<section aria-labelledby="total">
+<div class="head"><h1 id="total">Linen ribbon</h1><span>120 cm</span></div>
+<div class="results">
+<dl id="lengths">
+<div><dt>Clay</dt><dd id="clay"></dd></div><div><dt>Oat</dt><dd id="oat"></dd></div><div><dt>Sea</dt><dd id="sea"></dd></div>
+</dl>
+<svg id="loom" viewBox="0 0 310 183" role="group" aria-label="Ribbon dividers in centimetres">
+<defs><pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0l4 4M-2 2l4 4M2 -2l4 4" fill="none" stroke="#fff" opacity=".2" stroke-width=".9"/></pattern></defs>
+<g aria-hidden="true">
+<rect x="24" y="60" width="262" height="59" fill="#145d68"/>
+<rect id="oatBar" x="24" y="60" height="59" fill="#d9b579"/>
+<rect id="clayBar" x="24" y="60" height="59" fill="#ac3925"/>
+<rect x="24" y="60" width="262" height="59" fill="url(#weave)"/>
+<path d="M24 66 H286 M24 113 H286" fill="none" stroke="#fff" stroke-dasharray="3 3"/>
+<g id="ruler"></g>
+</g>
+<g class="grip" id="a" data-index="0" tabindex="0" role="slider" aria-label="A, first divider in centimetres">
+<path d="M0 43V119"/><rect x="-23" y="3" width="46" height="44" rx="12"/><text y="30">A</text>
+</g>
+<g class="grip" id="b" data-index="1" tabindex="0" role="slider" aria-label="B, second divider in centimetres">
+<path d="M0 60V140"/><rect x="-23" y="136" width="46" height="44" rx="12"/><text y="163">B</text>
+</g>
+</svg>
+</div>
+<div id="controls">
+<label>A <output id="av"></output></label><label>B <output id="bv"></output></label>
+</div>
+</section>
+</main></body></html>

@@ -1,0 +1,2 @@
+const {server,launch,S,A,wait,open,snap}=require('./base.cjs');
+(async()=>{const b=await launch(); console.log(b.version());await Promise.all(['arena','svg'].map(async n=>{const {srv,url}=await server(n);const dir=n==='svg'?S:A;try{await Promise.all([0,1,2].map(async i=>{let a=[],p=await open(b,i,url,dir,a);let st=await snap(p,dir,'initial-'+i);console.log(n,i,a,st.size,st.focus,...(i===0?[st.txt,st.ctrl.slice(0,35)]:[]));await p.context().close()}))}finally{srv.close()}}));await b.close()})().catch(e=>{console.error(e);process.exit(1)})

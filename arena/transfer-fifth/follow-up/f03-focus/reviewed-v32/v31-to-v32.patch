@@ -1,0 +1,147 @@
+--- a/src/editor/extensions/ext-storage/ext-storage.js
++++ b/src/editor/extensions/ext-storage/ext-storage.js
+@@ -113,6 +113,7 @@
+     storageBox.addEventListener('change', e => {
+       storageBox.setAttribute('dialog', 'close')
+       if (e?.detail?.trigger === 'ok') {
++        svgEditor.storagePreference = e.detail.select
+         if (e?.detail?.select !== 'noPrefsOrContent') {
+           const storagePrompt = new URL(top.location).searchParams.get(
+             'storagePrompt'
+@@ -120,7 +121,7 @@
+           document.cookie =
+             'svgeditstore=' +
+             encodeURIComponent(e.detail.select) +
+-            '; expires=Fri, 31 Dec 9999 23:59:59 GMT'
++            (e.detail.checkbox ? '; expires=Fri, 31 Dec 9999 23:59:59 GMT' : '')
+           if (storagePrompt === 'true' && e?.detail?.checkbox) {
+             replaceStoragePrompt()
+             return
+--- a/src/editor/extensions/ext-storage/storageDialog.html
++++ b/src/editor/extensions/ext-storage/storageDialog.html
+@@ -102,6 +102,7 @@
+                 <option value="noPrefsOrContent" id="noPrefsOrContent"></option>
+             </select>
+             <label title="" id="se-remember-title">
++                <span id="se-remember-text"></span>
+                 <input type="checkbox" id="se-remember" value="" checked>
+             </label>
+         </div>
+--- a/src/editor/extensions/ext-storage/storageDialog.js
++++ b/src/editor/extensions/ext-storage/storageDialog.js
+@@ -21,6 +21,7 @@
+     this.$cancelBtn = this._shadowRoot.querySelector('#storage_cancel')
+     this.$storageInput = this._shadowRoot.querySelector('#se-storage-pref')
+     this.$rememberInput = this._shadowRoot.querySelector('#se-remember')
++    this.$storageInput.addEventListener('change', () => this.updateRememberLabel())
+     // Keep both directions of keyboard focus inside the open storage dialog.
+     this._shadowRoot.addEventListener('keydown', (event) => {
+       if (event.key !== 'Tab' || !this.$dialog.opened) return
+@@ -44,6 +45,7 @@
+    * @returns {void}
+    */
+   init (i18next) {
++    this.i18next = i18next
+     this.setAttribute('common-ok', i18next.t('common.ok'))
+     this.setAttribute('common-cancel', i18next.t('common.cancel'))
+     this.setAttribute('notify-editor_pref_msg', i18next.t('notification.editorPreferencesMsg'))
+@@ -109,12 +111,8 @@
+         node.textContent = newValue
+         break
+       case 'tools-remember_this_choice':
+-        node = this._shadowRoot.querySelector('#se-remember-title')
+-        node.prepend(newValue)
+-        break
+       case 'tools-remember_this_choice_title':
+-        node = this._shadowRoot.querySelector('#se-remember-title')
+-        node.setAttribute('title', newValue)
++        this.updateRememberLabel()
+         break
+       default:
+         // super.attributeChangedCallback(name, oldValue, newValue);
+@@ -122,6 +120,12 @@
+     }
+   }
+ 
++  updateRememberLabel () {
++    const key = this.$storageInput.value === 'noPrefsOrContent' ? 'remember_no_storage' : 'remember_this_choice'
++    this._shadowRoot.querySelector('#se-remember-text').textContent = this.i18next.t('tools.' + key)
++    this._shadowRoot.querySelector('#se-remember-title').title = this.i18next.t('tools.' + key + '_title')
++  }
++
+   /**
+    * @function get
+    * @returns {any}
+--- a/src/editor/locale/lang.en.js
++++ b/src/editor/locale/lang.en.js
+@@ -195,7 +195,9 @@
+     ellipse_circle_tool: 'Ellipse/Circle Tool',
+     square_rect_tool: 'Square/Rect Tool',
+     remember_this_choice: 'Remember this choice?',
+-    remember_this_choice_title: 'If you choose to opt out of storage while remembering this choice, the URL will change so as to avoid asking again.'
++    remember_this_choice_title: 'Keep this choice after closing the browser.',
++    remember_no_storage: 'No prompt in this link',
++    remember_no_storage_title: 'Keep storage disabled in this page link.'
+   },
+   layers: {
+     layer: 'Layer',
+--- a/src/editor/locale/lang.zh-TW.js
++++ b/src/editor/locale/lang.zh-TW.js
+@@ -196,7 +196,9 @@
+     ellipse_circle_tool: 'Ellipse/Circle Tool',
+     square_rect_tool: 'Square/Rect Tool',
+     remember_this_choice: 'Remember this choice?',
+-    remember_this_choice_title: 'If you choose to opt out of storage while remembering this choice, the URL will change so as to avoid asking again.',
++    remember_this_choice_title: '關閉瀏覽器後仍保留這個選擇。',
++    remember_no_storage: '此連結不再詢問',
++    remember_no_storage_title: '讓目前連結維持不儲存模式。',
+     flip_horizontal: '水平翻轉',
+     flip_vertical: '垂直翻轉'
+   },
+--- a/src/editor/panels/PaletteLibrary.js
++++ b/src/editor/panels/PaletteLibrary.js
+@@ -40,7 +40,7 @@
+     this.items = [standard]
+     this.active = standard
+     try {
+-      const stored = JSON.parse(localStorage.getItem(this.key))
++      const stored = this.storageEnabled() ? JSON.parse(localStorage.getItem(this.key)) : null
+       if (stored) {
+         const saved = stored.palettes.map(parsePalette)
+         if (saved.includes(null)) throw new Error()
+@@ -122,8 +122,6 @@
+   }
+ 
+   open (visible) {
+-    const area = this.panel.editor.workarea
+-    const before = area.clientHeight
+     this.dock.hidden = !visible
+     this.toggle.setAttribute('aria-expanded', visible)
+     if (visible) {
+@@ -133,8 +131,13 @@
+       this.setMulti(false)
+       this.toggle.focus({ preventScroll: true })
+     }
+-    // Keep the same point of the drawing centered as the palette opens.
+-    area.scrollTop += (before - area.clientHeight) / 2
++  }
++
++  storageEnabled () {
++    const choice = this.panel.editor.storagePreference
++    if (choice) return choice !== 'noPrefsOrContent'
++    return new URL(top.location).searchParams.get('storagePrompt') !== 'false' ||
++      /(?:^|;\s*)svgeditstore=(?:prefsAndContent|prefsOnly)/.test(document.cookie)
+   }
+ 
+   setMulti (active) {
+@@ -309,7 +312,9 @@
+ 
+   persist (items, active) {
+     try {
+-      localStorage.setItem(this.key, JSON.stringify({ palettes: items.slice(1), active: active.name }))
++      if (this.storageEnabled()) {
++        localStorage.setItem(this.key, JSON.stringify({ palettes: items.slice(1), active: active.name }))
++      }
+       showMessage(this.get('error'))
+       return true
+     } catch {

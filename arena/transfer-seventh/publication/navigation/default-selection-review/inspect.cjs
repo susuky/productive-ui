@@ -1,0 +1,5 @@
+const {server,A,launch,open,storage,focus,keys,inspect,wait,reach,choose}=require('./arena-ops.cjs')
+;(async()=>{let b=await launch(),{srv,url}=await server('arena');try{await Promise.all(['seventh-h32','seventh-h03','fifth-f03','queue-baseline','queue-v08-no-skill-1','unpublished'].map(async run=>{let a=[],p=await open(b,0,url+(run==='unpublished'?'?view=results&task=seventh-image-compare&arm=interface-design':'?view=results&run='+run),A,a);try{
+let r=await inspect(p,a,'inspect-'+run);console.log(run,r.url,r.scroll,r.active,r.text.slice(85,435));if(['seventh-h32','unpublished'].includes(run))console.log(JSON.stringify(r.links.slice(0,22)));
+if(run==='seventh-h32'){await reach(p,0,a,'conditions-tab',true);for(let k=0;k<3;k++){let m=await inspect(p,a,'cover-'+k);console.log('cover',k,m.active,m.links.filter(l=>/^Task brief|Full protocol|Run$/.test(l.label)));await keys(p,a,'Shift+Tab')}}}
+finally{storage(A,'learn-'+run,a);await p.context().close()}}))}finally{await b.close();srv.close()}})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,3 @@
+const {run,aliases,sizes,delay}=require('./runner.cjs')
+run(async({fresh})=>{for(let a of aliases){for(let size of [sizes[0],sizes[2]]){let {p,c}=await fresh(a,size)
+console.log(a,size[0],(await p.locator('body').innerText()).slice(0,110),await p.evaluate(()=>[...document.querySelectorAll('button,[role=button],[role=slider],canvas')].filter(e=>{let b=e.getBoundingClientRect();return b.width&&b.height&&(e.id==='edit'||/R03|handle|move|start|end|wave|peaks/.test([e.title,e.className,e.textContent,e.id,e.ariaLabel].join(' ')))}).map(e=>[e.outerHTML.split('>')[0].slice(0,170),...[e.getBoundingClientRect()].flatMap(b=>[b.x,b.y,b.width,b.height].map(Math.round))].join(' '))));await c.close()}}})

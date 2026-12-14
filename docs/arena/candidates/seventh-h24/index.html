@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="x-ua-compatible" content="IE=edge" />
+	<title>miniPaint - image editor</title>
+	<meta name="description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta name="keywords" content="photo, image, picture, transparent, layers, free, edit, html5, canvas, javascript, online, photoshop, gimp, effects, sharpen, blur, magic eraser tool, clone tool, rotate, resize, photoshop online, online tools, tilt shift, sprites, keypoints" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=0" />
+	<link rel="icon" sizes="192x192" href="images/favicon.png">
+	<!-- <link rel="manifest" href="dist/manifest.json"> -->
+	<!-- Google -->
+	<meta itemprop="name" content="miniPaint" />
+	<meta itemprop="description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta itemprop="image" content="https://viliusle.github.io/miniPaint/images/preview.jpg?v=2" />
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="miniPaint" />
+	<meta name="twitter:description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta name="twitter:image" content="https://viliusle.github.io/miniPaint/images/preview.jpg?v=2" />
+	<meta name="twitter:image:alt" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<!-- Facebook, Pinterest -->
+	<meta property="og:title" content="miniPaint" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://viliusle.github.io/miniPaint/" />
+	<meta property="og:image" content="https://viliusle.github.io/miniPaint/images/preview.jpg?v=2" />
+	<meta property="og:description" content="miniPaint is free online image editor using HTML5. Edit, adjust your images, add effects online in your browser, without installing anything..." />
+	<meta property="og:site_name" content="miniPaint" />
+	
+	<script src="dist/bundle.js"></script>
+	<link rel="stylesheet" href="src/css/proof.css">
+	<script defer src="src/js/proof.js"></script>
+</head>
+<body>
+	<div class="wrapper">
+
+		<nav aria-label="Main Menu" class="main_menu" id="main_menu"></nav>
+		<button id="other-menus" type="button" aria-label="More menus" aria-expanded="false" aria-controls="main_menu">
+			<svg class="proof-icon" aria-hidden="true"><use href="#more-icon"></use></svg>
+		</button>
+		<button id="proof-access" class="proof-button" type="button" title="Pin the current visible artwork as Before">
+			<canvas id="proof-thumb" width="44" height="32" hidden aria-hidden="true"></canvas>
+			<svg class="proof-icon" aria-hidden="true"><use href="#pin-icon"></use></svg>
+			<span>Pin before</span>
+		</button>
+		
+		<div class="submenu">
+			<a class="logo" href="#">miniPaint</a>
+			<div class="block attributes" id="action_attributes"></div>
+			<button class="undo_button" id="undo_button" type="button">
+				<span class="sr_only">Undo</span>
+			</button>
+			<button id="redo_button" class="undo_button" title="Redo" type="button">
+				<span class="sr_only">Redo</span>
+			</button>
+		</div>
+		
+		<div class="sidebar_left" id="tools_container"></div>
+
+
+		<div class="middle_area" id="middle_area">
+
+			<canvas class="ruler_left" id="ruler_left"></canvas>
+			<canvas class="ruler_top" id="ruler_top"></canvas>
+
+			<div class="main_wrapper" id="main_wrapper">
+				<div class="canvas_wrapper" id="canvas_wrapper">
+					<div id="mouse"></div>
+					<div class="transparent-grid" id="canvas_minipaint_background"></div>
+					<canvas id="canvas_minipaint">
+						<div class="trn error">
+							Your browser does not support canvas or JavaScript is not enabled.
+						</div>
+					</canvas>
+				</div>
+				<canvas class="canvas_minipaint_overlay" id="canvas_minipaint_overlay"></canvas>
+			</div>
+		</div>
+
+		<div class="sidebar_right">
+			<div class="preview block">
+				<h2 class="trn toggle" data-target="toggle_preview">Preview</h2>
+				<div id="toggle_preview"></div>
+			</div>
+			
+			<div class="colors block">
+				<h2 class="trn toggle" data-target="toggle_colors">Colors</h2>
+				<div class="content" id="toggle_colors"></div>
+			</div>
+			
+			<div class="block" id="info_base">
+				<h2 class="trn toggle toggle-full" data-target="toggle_info">Information</h2>
+				<div class="content" id="toggle_info"></div>
+			</div>
+			
+			<div class="details block" id="details_base">
+				<h2 class="trn toggle toggle-full" data-target="toggle_details">Layer details</h2>
+				<div class="content details-content" id="toggle_details"></div>
+			</div>
+			
+			<div class="layers block">
+				<h2 class="trn">Layers</h2>
+				<div class="content" id="layers_base"></div>
+			</div>
+		</div>
+	</div>
+	<div class="mobile_menu">
+		<button class="left_mobile_menu" id="left_mobile_menu_button" type="button">
+			<svg class="proof-icon" aria-hidden="true"><use href="#tools-icon"></use></svg>
+			<span class="sr_only">Drawing tools</span>
+		</button>
+		<button class="right_mobile_menu" id="mobile_menu_button" type="button">
+			<svg class="proof-icon" aria-hidden="true"><use href="#layers-icon"></use></svg>
+			<span class="sr_only">Layers and colors</span>
+		</button>
+	</div>
+	<div class="hidden" id="tmp"></div>
+	<div id="popups"></div>
+	<div class="proof-notice" id="proof-notice" role="status" hidden></div>
+	<dialog id="proof" aria-label="Before and after">
+		<header>
+			<button class="proof-button" type="button" id="resume" title="Back to editor (Esc)">
+				<svg class="proof-icon" aria-hidden="true"><use href="#back-icon"></use></svg>
+				<span class="proof-wide">Back to editor</span><span class="proof-small">Edit</span>
+			</button>
+			<span id="proof-size"></span>
+			<button type="button" class="proof-button primary" id="export-split">
+				<svg class="proof-icon" aria-hidden="true"><use href="#export-icon"></use></svg>
+				Export split PNG
+			</button>
+		</header>
+		<div class="proof-modes" role="group" aria-label="Artwork view">
+			<button class="proof-button" type="button" data-mode="before">Before</button>
+			<button class="proof-button" type="button" data-mode="split">
+				<svg class="proof-icon" aria-hidden="true"><use href="#split-icon"></use></svg>
+				Split
+			</button>
+			<button class="proof-button" type="button" data-mode="after">After</button>
+		</div>
+		<div id="proof-space">
+			<div id="proof-frame">
+				<div class="proof-labels" aria-hidden="true">
+					<span><svg class="proof-icon"><use href="#pin-icon"></use></svg>Before</span>
+					<span id="proof-position"></span>
+					<span>After</span>
+				</div>
+				<div id="proof-images" class="transparent-grid"></div>
+				<div id="proof-slider" role="slider" aria-label="Before and after divider" aria-valuemin="0" tabindex="0" autofocus>
+					<span id="proof-line">
+						<svg viewBox="0 0 28 28" aria-hidden="true"><path d="m10 9-5 5 5 5M18 9l5 5-5 5"/></svg>
+					</span>
+				</div>
+			</div>
+		</div>
+		<footer>
+			<button class="proof-button" type="button" id="repin">
+				<svg class="proof-icon" aria-hidden="true"><use href="#pin-icon"></use></svg>
+				Replace before
+			</button>
+			<span class="proof-wide">Project JSON includes layers, the pinned image and split position.</span>
+			<button class="proof-button" type="button" id="save-proof" title="Save layers, Before and split as one miniPaint JSON file">
+				<svg class="proof-icon" aria-hidden="true"><use href="#save-icon"></use></svg>
+				Save project<span class="proof-small">JSON</span>
+			</button>
+		</footer>
+		<div class="proof-notice" id="proof-message" role="status" hidden></div>
+		<dialog id="replace-proof" aria-labelledby="replace-title">
+			<h2 id="replace-title">Replace before?</h2>
+			<p>The current visible artwork will become your new Before. This replaces the pinned image.</p>
+			<form method="dialog">
+				<button class="proof-button" value="cancel" autofocus>Cancel</button>
+				<button class="proof-button primary" value="replace">Replace before</button>
+			</form>
+		</dialog>
+	</dialog>
+	<svg class="proof-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<symbol id="pin-icon" viewBox="0 0 24 24"><path d="m14 3 7 7m-8-6L9 9l-4 1 9 9 1-4 5-6M9.5 14.5 3 21"/></symbol>
+		<symbol id="split-icon" viewBox="0 0 24 24"><path d="M12 2v20M8.5 5H3v14h5.5m7 0H21V5h-5.5"/></symbol>
+		<symbol id="export-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+		<symbol id="save-icon" viewBox="0 0 24 24"><path d="M4 3h12l5 5v13H3V3h1Zm3 0v6h9V3M7 21v-7h10v7"/></symbol>
+		<symbol id="back-icon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+		<symbol id="layers-icon" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+		<symbol id="tools-icon" viewBox="0 0 24 24"><path d="M8 13 18 3c2-2 5 1 3 3L11 16M3 20c4-1 0-5 5-7l3 3c-1 5-5 5-8 4Z"/></symbol>
+		<symbol id="more-icon" viewBox="0 0 24 24"><path stroke-width="3.5" d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+	</svg>
+</body>
+</html>

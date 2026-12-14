@@ -1,0 +1,52 @@
+{
+  "scope": "固定 reviewed-v30/site 首次儲存對話框與原生編輯",
+  "verdict": "手機首次說明、箭頭與按鈕通過。鍵盤流程有可重現的失敗。",
+  "initial": "首次成功擷取 320×480 時說明完整，箭頭在框中，預設值尾端被裁掉。390 和 1440 預設值完整。",
+  "evidence": [
+    "first-320.png",
+    "picker-320.png",
+    "pass01/observations.json",
+    "focus01/keys.json"
+  ],
+  "findings": [
+    "兩手機的選單和 OK／Cancel 高 44px，可更改勾選、取消、確認；記住 prefsOnly 後重新整理不再提問。選單三值都可選。",
+    "桌面從 select 按 Shift+Tab 跳到背景 Main Menu，再按 Enter 可打開背景選單。初始、回退、繞行一圈後皆重現。直接按三次 Tab 再按 Enter 可以取消。",
+    "Open SVG 與 Save as SVG 在鍵盤焦點正確時按 Enter 只收合主選單，未出現 filechooser 與 download。指標點擊成功。S 快捷鍵成功。",
+    "三尺寸透過原生 input[type=file] 開啟三圖形，桌面鍵盤平移三角形 x+1，手機觸控平移矩形 (+22,+30)。Undo、Redo、另存、Python XML 解析、另一工作階段重開、續編與 Undo 都成功。未動兩物件形狀和顏色正確。輸出保留 width 與 height，省略原本同範圍的 viewBox。"
+  ],
+  "tool_attempts": [
+    "初次瀏覽器擷取以未定義 deviceScaleFactor 讀值失敗，改用 devicePixelRatio 後重取。",
+    "首次 loopback 127.0.0.1 環境提供 showOpenFilePicker，觸控後未收到 input 事件。改用 ui-review.test 映射 127.0.0.1 的 HTTP，實際觸發原生 input 與下載。",
+    "Chromium 無頭模式的原生選單浮窗第二次觸控落在頁面勾選框，保存 picker 與 touch-picker-result 圖。重播以觸控開啟選單、按鍵選擇原生列。頁面其餘手機操作使用觸控。"
+  ],
+  "saved_utc": "2026-12-14T09:03:50.034Z",
+  "source_read": false,
+  "host_request": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "max"
+  },
+  "model_self_report": "Codex / GPT-6 family. Exact backend and effort not independently reported.",
+  "actual_tokens": null,
+  "actual_cost": null,
+  "first_browser_started_utc": "2026-12-14T08:52:06.932Z",
+  "observed_main_replay": {
+    "started": "2026-12-14T09:01:55.154Z",
+    "finished": "2026-12-14T09:02:14.663Z",
+    "seconds": 19.509,
+    "browser": "159.0.8154.6"
+  },
+  "viewports": [
+    [
+      390,
+      640
+    ],
+    [
+      320,
+      480
+    ],
+    [
+      1440,
+      900
+    ]
+  ]
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <h1><img src="mark.svg" alt="" width="34" height="34">Field Notes</h1>
+  <div class="tools">
+   <button id="undo" data-icon="undo" disabled><span>Undo</span></button>
+   <button id="redo" data-icon="redo" aria-label="Redo" disabled></button>
+  </div>
+  <div class="session-tools">
+   <button id="open" data-icon="open"><span>Open session</span></button>
+   <button id="csv" data-icon="csv"><span>Export CSV</span></button>
+   <button id="save" data-icon="download" class="solid"><span>Save session</span></button>
+   <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="studio" aria-labelledby="session-title">
+  <div class="title">
+   <h2 id="session-title"></h2>
+   <span id="audio-meta"></span>
+  </div>
+  <audio id="recording" src="recording.wav" preload="auto"></audio>
+  <div class="waveform" id="waveform" aria-label="Recording waveform" role="group">
+   <input id="scrub" type="range" min="0" max="20000" value="0" step="1" aria-label="Recording position">
+   <div id="ruler" aria-hidden="true"></div>
+   <div id="track">
+    <canvas id="peaks" aria-hidden="true"></canvas>
+    <div id="clips"></div>
+    <button id="trim-start" class="handle start" data-mode="start" aria-label="Adjust start"></button>
+    <button id="trim-end" class="handle end" data-mode="end" aria-label="Adjust end"></button>
+   </div>
+   <div id="playhead"></div>
+  </div>
+  <div class="transport">
+   <button id="rewind" aria-label="Return to start" data-icon="restart"></button>
+   <button id="play" aria-label="Play recording" data-icon="play"></button>
+   <div class="timer"><span id="time">00:00.000</span><span id="total"> / 00:20.000</span></div>
+   <div class="active">
+    <button id="inspect"><span class="badge"></span><strong></strong><span class="range"></span></button>
+    <button id="preview" data-icon="preview">Preview</button>
+   </div>
+  </div>
+ </section>
+ <section class="list" aria-labelledby="regions-title">
+  <div class="list-head">
+   <h2 id="regions-title">Regions <span id="summary"></span></h2>
+   <label class="find" data-icon="search"><input id="find" type="search" placeholder="Find a region" aria-label="Find a region" autocomplete="off"></label>
+   <button id="add" class="solid" data-icon="plus"><span>Add region</span></button>
+  </div>
+  <div class="columns" aria-hidden="true"><span>Region</span><span>Start (ms)</span><span>End (ms)</span><span>Duration</span><span>Note</span></div>
+  <div id="regions"></div>
+  <p id="empty" hidden>No matching regions. <button id="clear">Clear search</button></p>
+ </section>
+ <p role="status" id="status"></p>
+ <div id="storage" hidden role="alert">Local save failed. <button id="retry">Try again</button></div>
+</main>
+<dialog id="editor" aria-labelledby="edit-title">
+ <form id="form" novalidate>
+  <div class="dialog-title"><h2 id="edit-title">Edit region</h2><button id="close" aria-label="Close and keep draft" data-icon="close" type="button"></button></div>
+  <div class="fields">
+   <label>Label<input id="label" required></label>
+   <div class="times">
+    <label>Start (ms)<input id="start" type="number" min="0" max="19999" step="1" inputmode="numeric" required></label>
+    <label>End (ms)<input id="end" type="number" min="1" max="20000" step="1" inputmode="numeric" required></label>
+   </div>
+   <label>Note<textarea id="note" rows="3"></textarea></label>
+  </div>
+  <p role="alert" id="error"></p>
+  <div class="dialog-actions"><button id="cancel" type="button">Cancel</button><button type="submit" class="solid">Save region</button></div>
+ </form>
+</dialog>
+</body>
+</html>

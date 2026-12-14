@@ -72,9 +72,10 @@ var ext_storage_default = {
 		storageBox.addEventListener("change", (e) => {
 			storageBox.setAttribute("dialog", "close");
 			if (e?.detail?.trigger === "ok") {
+				svgEditor.storagePreference = e.detail.select;
 				if (e?.detail?.select !== "noPrefsOrContent") {
 					const storagePrompt = new URL(top.location).searchParams.get("storagePrompt");
-					document.cookie = "svgeditstore=" + encodeURIComponent(e.detail.select) + "; expires=Fri, 31 Dec 9999 23:59:59 GMT";
+					document.cookie = "svgeditstore=" + encodeURIComponent(e.detail.select) + (e.detail.checkbox ? "; expires=Fri, 31 Dec 9999 23:59:59 GMT" : "");
 					if (storagePrompt === "true" && e?.detail?.checkbox) {
 						replaceStoragePrompt();
 						return;

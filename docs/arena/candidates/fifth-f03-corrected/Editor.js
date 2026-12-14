@@ -4838,9 +4838,9 @@ var a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A
 			courier: "Courier",
 			helvetica: "Helvetica",
 			times: "times",
-			prefs_and_content: "Store preferences and SVG content locally",
-			prefs_only: "Only store preferences locally",
-			no_prefs_or_content: "Do not store my preferences or SVG content locally",
+			prefs_and_content: "Preferences and SVG",
+			prefs_only: "Preferences only",
+			no_prefs_or_content: "No local storage",
 			jgraduate_pad: "Pad",
 			jgraduate_reflect: "Reflect",
 			jgraduate_repeat: "Repeat"
@@ -4921,7 +4921,9 @@ var a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A
 			ellipse_circle_tool: "Ellipse/Circle Tool",
 			square_rect_tool: "Square/Rect Tool",
 			remember_this_choice: "Remember this choice?",
-			remember_this_choice_title: "If you choose to opt out of storage while remembering this choice, the URL will change so as to avoid asking again."
+			remember_this_choice_title: "Keep this choice after closing the browser.",
+			remember_no_storage: "No prompt in this link",
+			remember_no_storage_title: "Keep storage disabled in this page link."
 		},
 		layers: {
 			layer: "Layer",
@@ -19647,7 +19649,9 @@ var a, o, s, c, l, u, d, f, p, m, h, g, _, v, y, b, x, S, C, w, T, E, D, O, k, A
 			ellipse_circle_tool: "Ellipse/Circle Tool",
 			square_rect_tool: "Square/Rect Tool",
 			remember_this_choice: "Remember this choice?",
-			remember_this_choice_title: "If you choose to opt out of storage while remembering this choice, the URL will change so as to avoid asking again.",
+			remember_this_choice_title: "關閉瀏覽器後仍保留這個選擇。",
+			remember_no_storage: "此連結不再詢問",
+			remember_no_storage_title: "讓目前連結維持不儲存模式。",
 			flip_horizontal: "水平翻轉",
 			flip_vertical: "垂直翻轉"
 		},
@@ -37721,7 +37725,11 @@ var Ad, jd, Md, Nd, Pd, Fd, Id, G, Ld, Rd, zd, Bd, Vd, Hd, Ud, Wd, Gd, Kd, qd, J
 	}, ig = 350, ag = 8, og = (e) => {
 		let t, n, r = () => {
 			n = t = null;
-		}, i = (i) => {
+		};
+		document.addEventListener("pointerdown", (t) => {
+			e.svgroot.contains(t.target) || r();
+		}, !0), document.addEventListener("keydown", r, !0);
+		let i = (i) => {
 			i.preventDefault();
 			let a = rg[i.type];
 			if (!a || i.changedTouches.length !== 1 || i.touches?.length > 1) {
@@ -37743,20 +37751,37 @@ var Ad, jd, Md, Nd, Pd, Fd, Id, G, Ld, Rd, zd, Bd, Vd, Hd, Ud, Wd, Gd, Kd, qd, J
 				metaKey: i.metaKey
 			}));
 			if (i.type === "touchstart" ? t = i.timeStamp : i.type === "touchmove" && r(), d(a), i.type !== "touchend") return;
-			if (t == null || i.timeStamp - t > ig || !o.closest("text") || e.getCurrentMode() !== "textedit") {
+			if (t == null || i.timeStamp - t > ig || !o.closest("text")) {
 				r();
 				return;
 			}
-			let f = document.activeElement, p = f.selectionStart;
-			if (p !== f.selectionEnd) {
+			let f = e.getCurrentMode();
+			if (f === "select") {
+				let e = o.closest("text"), r = n?.mode === f && n.text === e && t - n.time <= ig && Math.hypot(l - n.x, u - n.y) <= ag;
+				n = r ? null : {
+					mode: f,
+					text: e,
+					time: i.timeStamp,
+					x: l,
+					y: u
+				}, t = null, r && d("dblclick", 2);
+				return;
+			}
+			if (f !== "textedit") {
 				r();
 				return;
 			}
-			let m = n?.target === o && n.offset === p && t - n.time <= ig && Math.hypot(l - n.x, u - n.y) <= ag ? n.detail + 1 : 1;
-			n = m === 3 ? null : {
+			let p = document.activeElement, m = p.selectionStart;
+			if (m !== p.selectionEnd) {
+				r();
+				return;
+			}
+			let h = n?.mode === f && n.target === o && n.offset === m && t - n.time <= ig && Math.hypot(l - n.x, u - n.y) <= ag ? n.detail + 1 : 1;
+			n = h === 3 ? null : {
+				mode: f,
 				target: o,
-				offset: p,
-				detail: m,
+				offset: m,
+				detail: h,
 				time: i.timeStamp,
 				x: l,
 				y: u
@@ -37765,8 +37790,8 @@ var Ad, jd, Md, Nd, Pd, Fd, Id, G, Ld, Rd, zd, Bd, Vd, Hd, Ud, Wd, Gd, Kd, qd, J
 				"keydown",
 				"input",
 				"blur"
-			]) f.addEventListener(e, r, { once: !0 });
-			d("click", m), m === 2 && d("dblclick", m);
+			]) p.addEventListener(e, r, { once: !0 });
+			d("click", h), h === 2 && d("dblclick", h);
 		};
 		for (let t of [
 			"touchstart",
@@ -64805,6 +64830,13 @@ var GD = t((() => {
 	bE(), aO(), Fa(), sO(), cO = class extends yE {
 		flashCurrentItem() {}
 	}, lO = class extends iO {
+		[sa](e) {
+			if (e.key === "Enter" && this.opened) {
+				let t = this.items?.[this[H].currentIndex], n = super[sa](e);
+				return t?.click(), n;
+			}
+			return super[sa](e);
+		}
 		get [V]() {
 			return Object.assign(super[V], {
 				menuPartType: cO,
@@ -69629,7 +69661,7 @@ var aj = {
 		let r = this.get;
 		this.toggle = r("toggle"), this.dock = r("dock"), this.dialog = r("dialog"), this.list = r("list"), this.rows = r("rows"), this.name = r("name"), this.items = [aj], this.active = aj;
 		try {
-			let e = JSON.parse(localStorage.getItem(this.key));
+			let e = this.storageEnabled() ? JSON.parse(localStorage.getItem(this.key)) : null;
 			if (e) {
 				let t = e.palettes.map(sj);
 				if (t.includes(null)) throw Error();
@@ -69668,8 +69700,11 @@ var aj = {
 		}, !0), this.refresh();
 	}
 	open(e) {
-		let t = this.panel.editor.workarea, n = t.clientHeight;
-		this.dock.hidden = !e, this.toggle.setAttribute("aria-expanded", e), e ? (this.updateSelection(), this.list.focus({ preventScroll: !0 })) : (this.setMulti(!1), this.toggle.focus({ preventScroll: !0 })), t.scrollTop += (n - t.clientHeight) / 2;
+		this.dock.hidden = !e, this.toggle.setAttribute("aria-expanded", e), e ? (this.updateSelection(), this.list.focus({ preventScroll: !0 })) : (this.setMulti(!1), this.toggle.focus({ preventScroll: !0 }));
+	}
+	storageEnabled() {
+		let e = this.panel.editor.storagePreference;
+		return e ? e !== "noPrefsOrContent" : new URL(top.location).searchParams.get("storagePrompt") !== "false" || /(?:^|;\s*)svgeditstore=(?:prefsAndContent|prefsOnly)/.test(document.cookie);
 	}
 	setMulti(e) {
 		this.canvas.additiveSelection = e, this.get("multi").setAttribute("aria-pressed", e);
@@ -69767,7 +69802,7 @@ var aj = {
 	}
 	persist(e, t) {
 		try {
-			return localStorage.setItem(this.key, JSON.stringify({
+			return this.storageEnabled() && localStorage.setItem(this.key, JSON.stringify({
 				palettes: e.slice(1),
 				active: t.name
 			})), cj(this.get("error")), !0;

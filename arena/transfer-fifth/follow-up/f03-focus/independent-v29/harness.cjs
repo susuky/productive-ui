@@ -1,0 +1,44 @@
+const {chromium}=require('playwright'),{editorContext,openEditorPage,screens}=require('../replay-support/editor.cjs'),fs=require('fs'),path=require('path')
+const root=path.resolve(process.env.ROOT||'.'), base=path.resolve(process.env.ENTRY||path.join(__dirname,'..','reviewed-v29/site')), upstream=path.resolve(process.env.UPSTREAM||path.join(root,'arena/transfer-fifth/inputs/svg-palettes/app/dist/editor'))
+const out=path.resolve(process.env.OUT||path.join(__dirname,'run-'+Date.now()))
+fs.mkdirSync(out);const file=name=>path.join(out,name), save=(n,v)=>fs.writeFileSync(file(n),typeof v==='string'?v:JSON.stringify(v,null,2),{flag:'wx'})
+const fixture=(code='Iris',w=222,h=254)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g><title>Dust${code}</title><rect id="seam${code}" x="8" y="231" width="183" height="8" fill="#779966"/></g><g><title>Dawn${code}</title><rect id="box${code}" x="20" y="14" width="44" height="28" stroke="#884499" fill="#acee33"/><g id="set${code}" fill="#398597"><rect id="leaf${code}" x="92" y="15" width="28" height="28" fill="#213476"/><circle id="fruit${code}" cx="137" cy="28" r="13"/></g><path id="arc${code}" d="M169,41 L187,10 L205,41 Z" fill="#b97835" stroke="#253579"/><text id="word${code}" x="16" y="75" font-family="sans-serif" font-size="19" fill="#542964">saffron loop</text><text id="twin${code}" x="19" y="104" font-family="sans-serif" font-size="18" fill="#345784" stroke="#807441" stroke-width="0.2"><tspan id="a${code}" x="19" y="104" fill="#d02158">wind</tspan><tspan id="b${code}" x="25" y="130">cocoa sail</tspan></text><text id="dy${code}" x="18" y="158" font-size="17" font-family="sans-serif" fill="#1e7287"><tspan id="d${code}" x="18" dy="0">plum</tspan><tspan id="e${code}" x="29" dy="21" fill="#761884">cherry bay</tspan></text><text id="list${code}" x="19 40 63 85 104" y="209 203 211 204 209" font-family="sans-serif" font-size="16" fill="#732353">ZINCS</text></g></svg>`
+save('Iris.svg',fixture());save('Opal.svg',fixture('Opal',229,263))
+const watch=async(page,events)=>{await page.exposeFunction('reportUserEvent',v=>events.push(v));await page.evaluate(()=>{for(const type of ['click','dblclick','pointerdown','pointerup','touchstart','touchend','focusin','focusout','keydown','input','beforeinput','compositionstart','compositionupdate','compositionend','selectionchange','paste'])document.addEventListener(type,e=>{let i=e.composedPath()[0],a=document.activeElement;while(a?.shadowRoot?.activeElement)a=a.shadowRoot.activeElement;window.reportUserEvent({type,t:e.timeStamp,trust:e.isTrusted,p:e.pointerType,xy:e.clientX==null?undefined:[e.clientX,e.clientY],target:i.id||i.tagName,key:e.key||e.inputType,detail:e.detail,shift:e.shiftKey,data:e.data,focus:a?.id||a?.tagName,pos:a?.selectionStart==null?undefined:[a.selectionStart,a.selectionEnd,a.selectionDirection,a.value]})},true)})}
+async function attach(page,prefix,errors,events){
+ const mobile=page.viewportSize().width<600,c=page.context(),cdp=await c.newCDPSession(page),kb=page.keyboard
+ const act=(s,opts={})=>mobile?page.locator(s).first().tap(opts):page.locator(s).first().click(opts), key=k=>kb.press(k),type=t=>kb.type(t),at=(x,y)=>mobile?page.touchscreen.tap(x,y):page.mouse.click(x,y)
+ const screen=n=>page.screenshot({path:file(prefix+'-'+n+'.png')})
+ const loc=async(s,fx=.5,fy=.5)=>{let b=await page.locator(s).first().boundingBox();if(!b)throw Error('hidden '+s);return [b.x+b.width*fx,b.y+b.height*fy].map(Math.round)}
+ const on=async(s,fx=.5,fy=.5)=>at(...await loc(s,fx,fy))
+ const glyph=async(id,i,k=.5)=>page.locator('#svgcontent #'+id).evaluate((t,[i,k])=>{let b=t.getExtentOfChar(i),m=t.getScreenCTM(),p=new DOMPoint(b.x+b.width*k,b.y+b.height*.54).matrixTransform(m);return [p.x,p.y].map(Math.round)},[i,k])
+ const tap=async(pt,n=1)=>{if(!mobile)return page.mouse.click(...pt,{clickCount:n});for(let j=0;j<n;j++)await at(...pt)}
+ const swipe=async([x,y],[u,v],steps=10,hold=0)=>{let send=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]})
+ if(mobile)await send('touchStart',x,y);else{await page.mouse.move(x,y);await page.mouse.down()}
+ if(hold)await page.waitForTimeout(hold)
+ for(let i=1;i<=steps;i++){let a=x+(u-x)*i/steps,b=y+(v-y)*i/steps;if(mobile)await send('touchMove',a,b);else await page.mouse.move(a,b)}
+ if(mobile)await send('touchEnd');else await page.mouse.up()}
+ const ime=(t)=>cdp.send('Input.imeSetComposition',{text:t,selectionStart:t.length,selectionEnd:t.length}),insert=t=>cdp.send('Input.insertText',{text:t})
+ const open=async(name='Iris.svg',id='boxIris',cancel=false)=>{await act('#main_button');let choice=page.waitForEvent('filechooser');await act('#tool_open');await(await choice).setFiles(cancel?[]:path.resolve(out,name));if(!cancel)await page.locator('#svgcontent #'+id).waitFor({state:'attached'})}
+ const download=async(sel,n)=>{let transfer=page.waitForEvent('download').catch(()=>null);await act(sel);let d=await transfer;if(!d)throw Error('no download '+sel);await d.saveAs(file(prefix+'-'+n));return d.suggestedFilename()}
+ const svg=async(n,sel='#tool_save_as')=>{await act('#main_button');return download(sel,n+'.svg')}
+ const inspect=()=>page.evaluate(()=>{let all=[],walk=r=>{for(let e of r.querySelectorAll('*')){if(e.shadowRoot)walk(e.shadowRoot);if(!e.getClientRects().length||e.tagName==='OPTION')continue;if(/^(BUTTON|INPUT|SELECT|SE-|TEXTAREA)/.test(e.tagName)||e.id&&/palette|undo|redo|layer|rect|name|unit|color|btn|button|panel|select/.test(e.id)){let b=e.getBoundingClientRect();all.push([e.tagName+'#'+e.id,e.getRootNode()?.host?.id,e.getAttribute('class'),e.ariaLabel||e.getAttribute('title')||e.innerText?.trim().slice(0,50),e.value,[b.x,b.y,b.width,b.height].map(Math.round)])}}};walk(document);return all})
+ const state=()=>page.evaluate(()=>{let c=window.svgEditor.svgCanvas,a=document.activeElement;while(a.shadowRoot?.activeElement)a=a.shadowRoot.activeElement;let t=document.getElementById('text'),h=c.undoMgr
+ let shapes={},geom={};for(let el of document.querySelectorAll('#svgcontent :is(g,rect,circle,line,path,text,tspan,ellipse,polygon,polyline)')){let s=getComputedStyle(el),b=el.getBBox(),name=el.id||el.tagName
+ shapes[name]={...Object.fromEntries(Array.from(el.attributes,o=>[o.name,o.value])),color:s.fill,outline:s.stroke,txt:/text|tspan/i.test(el.tagName)?el.textContent:el.querySelector('title')?.textContent,box:[b.x,b.y,b.width,b.height]}
+ if(el.tagName==='text'){geom[name]=Array.from({length:el.getNumberOfChars()},(_,i)=>{let p=el.getStartPositionOfChar(i);return[p.x,p.y]})}}
+ let doc=document.getElementById('svgcontent'),b=doc.getBoundingClientRect()
+ return {vp:[innerWidth,innerHeight],secure:isSecureContext,focus:[a.id||a.tagName,a.getRootNode()?.host?.id,a.value,a.selectionStart,a.selectionEnd,a.selectionDirection],text:[t?.value,t?.selectionStart,t?.selectionEnd,t?.selectionDirection],sel:c.getSelectedElements().filter(Boolean).map(e=>e.id),history:[h.getUndoStackSize(),h.getRedoStackSize(),h.getNextUndoCommandText()],shapes,geom,viewport:[b.x,b.y,b.width,b.height],file:document.querySelector('#title_panel')?.innerText,layers:[...doc.querySelectorAll('g>title')].map(e=>e.textContent),marks:[...document.querySelectorAll('[id*=text_cursor],[id*=text_select],[id*=textCursor],[id*=textSelect]')].map(e=>e.outerHTML.slice(0,800))}})
+ return {page,c,cdp,kb,act,key,type,at,on,tap,swipe,ime,insert,open,download,svg,inspect,screen,loc,glyph,state,events,errors,prefix,mobile}
+}
+async function main(run){const b=await chromium.launch({executablePath:chromium.executablePath(),headless:!process.env.HEAD,args:['--disable-gpu','--disable-features=Translate']})
+ const report={};let work=async(name,size,fn,opt={})=>{let prefix=size[0]+'-'+name,errors=[],events=[],trace=[],ctx
+ let data=report[prefix]={trace,errors}
+ try{ctx=await editorContext(b,opt.site||base,size,errors);let {page}=await openEditorPage(ctx);ctx.setDefaultTimeout(2100);await watch(page,events);let api=await attach(page,prefix,errors,events)
+ let mark=async(label,extra={},shot=false)=>{let v={label,...extra,...await api.state()};trace.push(v);if(shot)await api.screen(label);return v}
+ await fn({...api,mark,trace},b);console.log('finished',prefix,trace.length,errors.length)
+ }catch(e){data.blocked=String(e.stack);console.log('STOP',prefix,data.blocked.slice(0,330));if(ctx?.pages()[0])await ctx.pages()[0].screenshot({path:file(prefix+'-STOP.png')}).catch(()=>{})}
+ finally{await ctx?.close();save(prefix+'.json',{...data,events})}return data}
+ try{await run(work,b,screens.filter(([w])=>!process.env.WIDTH||process.env.WIDTH==w))}finally{await b.close();save('summary.json',Object.fromEntries(Object.entries(report).map(([k,v])=>[k,[v.trace.length,v.errors,v.blocked]])))}
+}
+module.exports={main,attach,watch,root,base,upstream,out,file,save,screens,fixture}
