@@ -1,0 +1,52 @@
+requested 1440 900 actual [ 1440, 900, 1440, 900, 1440, { w: 10, h: 21 } ]
+keyboard selections basic star
+keyboard button [ 'BUTTON', '', null ] [ '/*', 'draft <&>', ' */' ]
+draft retained, continued and committed
+requested 390 640 actual [ 390, 640, 390, 640, 390, { w: 10, h: 21 } ]
+requested 320 480 actual [ 320, 480, 320, 480, 320, { w: 10, h: 21 } ]
+failure [ 1440, 900 ] page.waitForURL: Timeout 3500ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "**/*local*" until "load"
+============================================================
+    at run (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:57:14)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:140:110
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:140:16
+    at async session (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/harness.mjs:47:6)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:139:1 {
+  log: [],
+  name: 'TimeoutError'
+}
+failure [ 390, 640 ] AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(drawn.includes('┌'))
+
+    at run (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:97:10)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:140:110
+    at async Promise.allSettled (index 1)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:140:16
+    at async session (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/harness.mjs:47:6)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:139:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+failure [ 320, 480 ] AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(drawn.includes('┌'))
+
+    at run (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:97:10)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:140:110
+    at async Promise.allSettled (index 2)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:140:16
+    at async session (file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/harness.mjs:47:6)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-ninth/runs/j24/output/exercise.mjs:139:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
