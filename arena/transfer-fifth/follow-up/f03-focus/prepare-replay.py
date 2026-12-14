@@ -5,7 +5,7 @@ import argparse,json,shutil,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 ROOT=next(p for p in HERE.parents if (p/"arena/transfer-fifth/protocol.json").is_file())
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,26)])
+parser.add_argument("--version",required=True,choices=[f"v{n}" for n in range(1,27)])
 parser.add_argument("--output",required=True,type=Path)
 args=parser.parse_args()
 dest=args.output.resolve()
@@ -140,6 +140,8 @@ elif args.version=="v24":
  command="cd review\nnode events.cjs candidate\n# Desktop word-range displacement is retained; phone double taps do not dispatch dblclick.\n# Original upstream control: node events.cjs vendor"
 elif args.version=="v25":
  command="cd review\nnode saving.cjs save-replay\n# Save clears text selection; immediate Undo/Redo and typing retain the recorded focus failure."
+elif args.version=="v26":
+ command="cd review\nnode compareDirect.cjs\n# Real phone double taps still move only the caret; retained native exports and upstream controls expose the observed failure."
 else:
  command="cd review\n# Use the recorded review entry with a new output directory."
 (dest/"README.md").write_text("# Versioned SVG replay\n\nVersion: "+args.version+". The selected product is in site/, with original upstream and first submission beside it. Use the repository's installed Playwright and Chromium (CHROME when supported).\n\nThe original review remains at "+record["recordedReview"]+".\n\nRun inside this prepared directory:\n\n```sh\n"+command+"\n```\n")

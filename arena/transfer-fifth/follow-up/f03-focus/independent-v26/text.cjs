@@ -1,0 +1,73 @@
+const {run}=require('./kit.cjs')
+const jobs={}
+jobs['游標與選區']=async t=>{
+ const {goto,act,hit,key,type,step,snap,shot,history,check,save}=t
+ await goto();await act('#tool_text');await hit('drift',1,.75);await snap('字內')
+ await key('Home');await key('ArrowRight');await key('ArrowRight');await type('ee');await snap('重複 ee')
+ await key('ArrowLeft');await type('tt');await snap('左移插入 tt')
+ await key('Backspace');await snap('刪前');await key('Delete');await snap('刪後')
+ await history('刪後','Control')
+ for(let dir of ['forward','backward']){
+  await key(dir==='forward'?'Home':'End')
+  for(let i=0;i<2;i++)await key(dir==='forward'?'ArrowRight':'ArrowLeft')
+  for(let i=0;i<3;i++)await key(dir==='forward'?'Shift+ArrowRight':'Shift+ArrowLeft')
+  let s=await snap(dir+'選區');await shot(dir)
+  await type('X');let r=await snap(dir+'取代')
+  let [u,v]=await history(dir,'Control','Control+Shift+z')
+  check(dir+'回選區',JSON.stringify(u.t)===JSON.stringify(s.t),u.t,s.t)
+  check(dir+'重做',JSON.stringify(v.t)===JSON.stringify(r.t),v.t,r.t)
+  await type('y');await snap(dir+'續編')
+ }
+ await key('Home');await key('Shift+ArrowRight');await key('Shift+ArrowRight');let s=await snap('剪前')
+ await key('Control+x');await snap('剪後');await history('剪下','Control')
+ await key('End');await key('Control+v');await snap('貼上');await history('貼上','Control')
+ await key('Control+z');await type('BR');s=await snap('新分支')
+ check('丟棄重做',s.h[1]===0,s.h)
+ await key('Control+y');await snap('無舊分支')
+ let f=await save('branches');await goto(f,'drift');await act('#tool_text');await hit('drift',2,.77);await type('M');await snap('重開插字');await save('continue','save')
+}
+for(let mod of ['Control','Meta'])jobs['組字'+mod]=async t=>{
+ const {goto,act,hit,ime,imeCommit,shot,snap,key,type,history,check,save,by}=t
+ await goto();await act('#tool_text');await hit('drift',3,.32)
+ await key('End');await key('ArrowLeft');for(let i=0;i<3;i++)await key('Shift+ArrowLeft')
+ let s=await snap('逆選取消前');await ime('ㄌㄢ');await snap('組字中');await ime('')
+ let a=await snap('取消後');await shot('cancel')
+ check('取消保留',JSON.stringify(s.t)===JSON.stringify(a.t)&&s.h[0]===a.h[0]&&a.shapes.drift.txt===s.shapes.drift.txt,[a.t,a.shapes.drift.txt,a.h],s.t)
+ await type('R');await snap('取消後 R');await key(mod+'+z');await snap('復原 R')
+ await ime('ㄇㄨ');await ime('');await ime('ㄔㄠ');await imeCommit('潮');await snap('取消後提交潮')
+ await ime('ㄒㄧ');await imeCommit('汐');let end=await snap('連續汐')
+ let [u,v]=await history('汐',mod,mod+'+y')
+ check('一步退汐',!u.shapes.drift.txt.includes('汐')&&u.shapes.drift.txt.includes('潮')&&v.shapes.drift.txt===end.shapes.drift.txt,[u.t,v.t])
+ await key(mod+'+z');await key(mod+'+z');await snap('兩次復原')
+ await key(mod+'+Shift+z');await key(mod+'+Shift+z');await type('go');await snap('連續重做立即續編')
+ await key(mod+'+z');await act('#tool_select');await snap('離開文字');await act('#tool_text');await hit('drift',2,.72);await key(mod+'+y');await type('K');await snap('重進文字重做 K')
+ await act('#tool_select');await history('畫布',mod,mod+'+Shift+z')
+ await act('#tool_text');await hit('drift',2,.65);await key('End');await ime('ㄌㄤ');await imeCommit('浪');await snap('浪');await act('#tool_select');await snap('回畫布')
+ await history('畫布組字',mod,mod+'+y');await history('畫布組字 Shift',mod,mod+'+Shift+z');await history('工具列組字')
+ await shot('ime');let file=await save('ime');await goto(file,'drift');await act('#tool_text');await hit('drift',1,.63);await ime('ㄕㄚ');await imeCommit('沙');await snap('重開組字');await save('sand','save')
+}
+for(const fmt of ['compact','legacy','fresh'])for(const [id,line1,line2,word]of [['rise','red','pink','hazy hill'],['wake','tree','green','mist rock']]){
+ jobs[fmt+'-'+id]=async t=>{
+ const {goto,act,hit,by,snap,shot,key,type,history,check,save,pos,tap,drag,m}=t
+ if(fmt==='fresh'){await goto();await by('reef');let f=await save('source');await goto(f,id)}else await goto(fmt==='legacy'?'older.svg':'lagoon.svg',id)
+ let init=await snap('原始')
+ await act('#tool_text');await hit(line2,1,.2);let left=await snap('第二行第2字左')
+ await hit(line2,1,.81);let right=await snap('第二行第2字右');await shot('caret')
+ check('定位差一字',right.t[1]===left.t[1]+1,[left.t,right.t])
+ await key('Home');await key('End');await key('ArrowLeft');await key('ArrowRight');let s=await snap('純導覽')
+ check('純導覽',s.h[0]===init.h[0]&&s.shapes[id].txt===init.shapes[id].txt,s.h)
+ await hit(line2,2,.18);await type('Q');let changed=await snap('定位輸入');await shot('insertion')
+ check('改第二行',changed.shapes[id].txt.includes(word.slice(0,2)+'Q'+word.slice(2)),changed.shapes[id].txt)
+ await key('Control+z');let restored=await snap('復原排版')
+ check('復原排版',restored.shapes[line2]?.txt===init.shapes[line2]?.txt&&restored.shapes[id]?.txt===init.shapes[id]?.txt,restored.shapes[id]?.txt)
+ await drag(await pos(line1,5,.2),await pos(line2,4,.7));s=await snap('跨行拖選');await shot('across')
+ check('拖選跨行',s.t[1]!==s.t[2]&&s.t[2]-s.t[1]>5,s.t)
+ await type('V');await snap('跨行取代');await history('跨行','Control');await key('Control+z');await snap('回原檔')
+ await hit(line2,2,.4);await key('Shift+ArrowRight');await key('Shift+ArrowRight');await snap('同一行鍵盤選取');await shot('line2')
+ await key('ArrowLeft');let [x,y]=await pos(line2,6,.45)
+ if(m){await tap(x,y);await tap(x,y)}else await t.p.mouse.dblclick(x,y)
+ s=await snap('雙擊');await shot('word');check('雙擊選字',s.t[0].slice(s.t[1],s.t[2]).trim()===word.slice(5),s.t,word.slice(5))
+ await type('D');await snap('雙擊輸入');await history('雙擊','Control','Control+Shift+z');await type('Z');await snap('續 Z')
+ let f=await save('edited');await goto(f,id);await snap('重開');await act('#tool_text');await hit(id,1,.72);await key('End');await type('n');await snap('重開續編');await save('continued','save')
+ }}
+run('text',jobs)

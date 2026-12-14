@@ -1,0 +1,31 @@
+--- a/src/editor/extensions/ext-opensave/ext-opensave.js
++++ b/src/editor/extensions/ext-opensave/ext-opensave.js
+@@ -233,7 +233,12 @@
+           images: svgEditor.configObj.pref('img_save'),
+           round_digits: 2
+         }
+-        // remove the selected outline before serializing
++        const selected = svgCanvas.getSelectedElements()[0]
++        const editingText = svgCanvas.getMode() === 'textedit' && selected?.tagName === 'text' ? selected : null
++        const input = $id('text')
++        const textRange = editingText && [input.selectionStart, input.selectionEnd, input.selectionDirection]
++        const trailing = svgCanvas.textActions.trailing
++        // Remove the selected outline only while serializing the document.
+         svgCanvas.clearSelection()
+         // Update save options if provided
+         if (saveOpts) {
+@@ -272,6 +277,14 @@
+           if (err.name !== 'AbortError') {
+             return console.error(err)
+           }
++        } finally {
++          if (editingText) {
++            svgCanvas.selectOnly([editingText])
++            input.value = editingText.textContent
++            input.setSelectionRange(...textRange)
++            svgCanvas.textActions.trailing = trailing
++            svgCanvas.textActions.start(editingText)
++          }
+         }
+       }
+     }

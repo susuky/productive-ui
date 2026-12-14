@@ -1,0 +1,4 @@
+const {run}=require('./kit.cjs')
+run("probe2",{
+async touch(t){let {goto,act,hit,snap,shot,key,type,menu,q,edit,by,settle}=t;await goto();await act('#tool_text');await hit('drift',2,.36);await snap("工具+字");await hit('drift',6,.34);await snap('單點');await key('End');await type('h');await snap('輸入');await shot('輸入');await key('Escape');await by('reef');await snap('矩形');await menu('#tool_editor_prefs');await act('#tool_editor_prefs');await settle();await shot('pref');console.log(t.w,await q('#se-edit-prefs').evaluate(n=>[...n.shadowRoot.querySelectorAll('select,input,button')].map(x=>[x.id,x.value,x.getAttribute('name')])));await snap('pref')}
+})
