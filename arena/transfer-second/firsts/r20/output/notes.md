@@ -1,9 +1,0 @@
-# Heat Sheet implementation notes
-
-The site uses the supplied six-lane Riverside meet, with its two events and 20 original entries. The offline start.js payload was built from meet.json and entries.csv with Python's CSV reader. The source files, club rules and license stay with the site. JSON reopens this meet, CSV is for spreadsheet handoff. Undo is per event. Closing an edit with X keeps an incomplete time, while Discard draft removes it. A lane move is committed with the confirmation button. An unconfirmed lane selection is not saved. Restoring into a filled position puts the swimmer in Unassigned.
-
-The screen pairs the heat tables on desktop and stacks them on phones. Lane position, seed time and the school or club plus swimmer ID stay visible together. Motion is limited to button feedback and a transient change message. Reduced motion is supported. The initial screenshot check reported 10px phone headers and too much text weight. The column labels and lane typography were adjusted. The print glyph also lost its accidental button styling. Final captures appear in final/. The maker inspected the screens directly, without outside review.
-
-The original test fixture in check-first.cjs listed the wrong second heat for 100 m. run1.log and run1/failure.png preserve that failed assertion. Recomputing the expected lane order from the input fixed the test. run2.log records the rerun. run3.log and run3/ cover the extended tests of the submitted version. export-check.log records independent CSV, PDF text and original-data comparisons. The first attempt to prepare the extended checks had a missing async keyword in the orchestration command, corrected before running it.
-
-Checks used headless Chromium and phone emulation, including a 360 by 434 viewport with focused input. Physical devices and a physical printer were not used. Browser and loopback test server teardown is in the test's finally block. No separate process is required at delivery.

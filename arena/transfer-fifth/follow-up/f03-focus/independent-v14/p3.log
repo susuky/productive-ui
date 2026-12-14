@@ -1,0 +1,44 @@
+save [
+  'palette-toggle',
+  'palette-list',
+  'palette-new',
+  'palette-edit',
+  'palette-multi',
+  'palette-import',
+  'palette-export',
+  'text'
+] [ 'Ocean', [ 'Standard', 'Ocean' ] ]
+{
+  "name": "Ocean",
+  "colors": [
+    "#7C8B20"
+  ]
+}
+delete [
+  'palette-toggle',    'palette-list',
+  'palette-new',       'palette-edit',
+  'palette-multi',     'palette-import',
+  'palette-export',    'palette-dialog',
+  'palette-delete',    'palette-name',
+  'palette-add',       'Pick color 1',
+  'Hex color 1',       'Move color 1 up',
+  'Move color 1 down', 'Remove color 1',
+  'palette-cancel',    'palette-save',
+  'text'
+] [ 'Ocean', [ 'Standard', 'Ocean' ] ]
+import duplicate [
+  'palette-toggle',
+  'palette-list',
+  'palette-new',
+  'palette-edit',
+  'palette-multi',
+  'palette-import',
+  'palette-export',
+  'text'
+] [ 'Ocean (2)', [ 'Standard', 'Ocean', 'Ocean (2)' ] ]
+320 scout exception locator.tap: Error: strict mode violation: locator('#sidepanel_handle') resolved to 2 elements:
+    1) <se-text text="ui.panel" id="sidepanel_handle" title="ui.panel_action"></se-text> aka getByTitle('ui.panel_action')
+    2) <div id="sidepanel_handle" title="Click to open side panel">Panel</div> aka getByText('Panel')
+
+Call log
+320 scout end 1 fail 0 errors 0

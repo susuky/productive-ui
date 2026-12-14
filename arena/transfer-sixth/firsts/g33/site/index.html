@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'">
+<title>Graphviz Online · Graph review</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><symbol id="i-graph" viewBox="0 0 24 24"><path d="M5 5h14M5 5l7 14 7-14M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M15 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v4M3 19l3-7h16l-3 7H3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h12l5 5v13H3V3h1m3 0v6h9V3M7 21v-8h10v8"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></symbol><symbol id="i-examples" viewBox="0 0 24 24"><path d="M4 3h12v14H4zM8 21h12V7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 11h10a6 6 0 0 1 6 6v2M9 6l-5 5 5 5"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 11H10a6 6 0 0 0-6 6v2m11-13 5 5-5 5"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h4m6 0h6M4 17h9m5 0h2M13 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></symbol><symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-in" viewBox="0 0 24 24"><path d="M4 5v4a6 6 0 0 0 6 6h10m-5-5 5 5-5 5"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M4 19v-4a6 6 0 0 1 6-6h10m-5-5 5 5-5 5"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3h14v12l-6 6H5zM13 21v-6h6M9 8h6M9 11h4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol></svg>
+<header id="top">
+  <button class="brand" id="about" aria-label="About GraphvizOnline"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg> <span>Graphviz<span>Online</span></span></button>
+  <div id="editor-toggle">
+    <button id="diagram-btn">Diagram</button>
+    <button id="toggle-btn"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> DOT</button>
+  </div>
+  <div id="options">
+    <button id="examples"><svg class="icon" aria-hidden="true"><use href="#i-examples"/></svg> Examples</button>
+    <label id="engine">Engine <select>
+          <option>circo</option>
+          <option selected="">dot</option>
+          <option>fdp</option>
+          <option>nop</option>
+          <option>nop2</option>
+          <option>neato</option>
+          <option>sfdp</option>
+          <option>twopi</option>
+          <option>osage</option>
+          <option>patchwork</option>
+        </select></label>
+    <label id="format">Format <select>
+          <option selected="">svg</option>
+          <option>png</option>
+          <option>json</option>
+          <option>xdot</option>
+          <option>plain</option>
+          <option>ps</option>
+        </select></label>
+    <label id="raw"><input type="checkbox"> <span>Show raw output</span></label>
+    <a id="download" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download</a>
+    <button id="open"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg> Open review</button>
+    <button id="save"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Save review</button>
+  </div>
+  <button id="share" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> Share</button>
+  <button id="menu" class="square" title="Graph options" aria-label="Graph options" aria-expanded="false" aria-controls="options"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+</header>
+<div id="error" role="alert" hidden></div>
+<main>
+  <section id="editor-pane" aria-label="DOT editor">
+    <div class="bar">
+      <strong>DOT source</strong><button id="locate" hidden></button>
+      <div class="tools">
+        <button data-command="undo" title="Undo" aria-label="Undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button data-command="redo" title="Redo" aria-label="Redo"><svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg></button>
+        <button data-command="find" title="Find" aria-label="Find"><svg class="icon" aria-hidden="true"><use href="#i-find"/></svg></button>
+        <button data-command="showSettingsMenu" title="Editor settings" aria-label="Editor settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      </div>
+    </div>
+    <pre id="editor">digraph review {
+  graph [rankdir=LR, bgcolor=&quot;#f7f8fb&quot;];
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#e7edff&quot;, fontname=&quot;sans-serif&quot;];
+  intake [label=&quot;Intake&quot;];
+  check_east [label=&quot;Check&quot;];
+  check_west [label=&quot;Check&quot;];
+  records [label=&quot;Records&quot;];
+  publish [label=&quot;Publish&quot;];
+  intake -&gt; check_east;
+  intake -&gt; check_west;
+  check_east -&gt; records;
+  check_west -&gt; records;
+  records -&gt; publish;
+}
+</pre>
+  </section>
+  <div id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize DOT editor" tabindex="0"></div>
+  <section id="review-pane" aria-label="Graph review">
+    <div class="canvas">
+      <div class="bar">
+        <strong id="view-title">Diagram</strong><span id="counts"></span>
+        <div class="tools" id="zoom">
+          <button aria-label="Zoom out" title="Zoom out" id="minus"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <button aria-label="Zoom in" title="Zoom in" id="plus"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button aria-label="Fit diagram" title="Fit diagram" id="fit"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg></button>
+        </div>
+        <button id="return" hidden>Show diagram</button>
+      </div>
+      <div id="review"></div>
+    </div>
+    <section id="inspector" aria-label="Selected node">
+      <div class="bar" id="nodebar">
+        <button id="choose" aria-haspopup="dialog"><span id="selected">Select a node</span><code id="node-id"></code><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+        <button id="notes" title="View notes"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg> <span id="total">0 notes</span></button>
+        <button id="collapse" aria-label="Hide details" aria-expanded="true" class="square"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+      </div>
+      <div id="details">
+        <div id="connections">
+          <section id="incoming"><h2><svg class="icon" aria-hidden="true"><use href="#i-in"/></svg> <span>Incoming</span> <b></b></h2><div></div></section>
+          <section id="outgoing"><h2><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg> <span>Outgoing</span> <b></b></h2><div></div></section>
+        </div>
+        <section id="annotation"><h2><label for="note">Node note</label><span id="note-status"></span></h2>
+          <textarea id="note" placeholder="Write a note…" rows="4" disabled></textarea>
+        </section>
+      </div>
+    </section>
+  </section>
+</main>
+<input id="file" type="file" accept=".json,.dot,.gv,application/json,text/plain" hidden>
+<dialog id="share-dialog">
+  <div class="bar"><h1>Share graph</h1><button class="square close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <label class="check"><input type="checkbox" id="include" checked> Include notes and selected node</label>
+  <div class="copyrow"><input id="shareurl" aria-label="Share URL" readonly><button id="copy" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy link</button></div>
+  <p id="copy-message" role="status">Open the link on another device to continue.</p>
+</dialog>
+<dialog id="examples-dialog">
+  <div class="bar"><h1>Examples</h1><button class="square close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <button class="item" id="dependencies">Dependencies <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+  <button class="item" id="original">Original GraphvizOnline example <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+  <p>Opening an example starts a new review. Use Back to return here.</p>
+</dialog>
+<dialog id="list">
+  <div class="bar"><h1 id="list-title">Nodes</h1><button class="square close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <input type="search" id="filter" placeholder="Find by name or ID" aria-label="Find node">
+  <div id="results"></div>
+</dialog>
+<template id="original-dot">digraph G {
+
+  subgraph cluster_0 {
+    style=filled;
+    color=lightgrey;
+    node [style=filled,color=white];
+    a0 -> a1 -> a2 -> a3;
+    label = "process #1";
+  }
+
+  subgraph cluster_1 {
+    node [style=filled];
+    b0 -> b1 -> b2 -> b3;
+    label = "process #2";
+    color=blue
+  }
+  start -> a0;
+  start -> b0;
+  a1 -> b3;
+  b2 -> a3;
+  a3 -> a0;
+  a3 -> end;
+  b3 -> end;
+
+  start [shape=Mdiamond];
+  end [shape=Msquare];
+}</template>
+<dialog id="about-dialog">
+  <div class="bar"><h1>GraphvizOnline</h1><button class="square close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p>Original project by Dreampuf</p>
+  <code id="github-link">https://github.com/dreampuf/GraphvizOnline</code>
+  <p><a href="LICENSE" download>BSD 3-Clause license</a> · <a href="upstream/UPSTREAM.md" download>Third-party notices</a></p>
+</dialog>
+<div id="status" role="status"></div>
+<script src="ace/ace.js" type="text/javascript" charset="utf-8"></script>
+  <script src="lz-string.min.js"
+    integrity="sha512-qtX0GLM3qX8rxJN1gyDfcnMFFrKvixfoEOwbBib9VafR5vbChV5LeE5wSI/x+IlCkTY5ZFddFDCCfaVJJNnuKQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="viz-global.js"></script>
+  <script src="svg-pan-zoom.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="hammer.min.js" type="text/javascript" charset="utf-8"></script>
+  <script src="review.js"></script>
+  <script src="main.js" type="text/javascript" charset="utf-8"></script>
+
+</body>
+</html>

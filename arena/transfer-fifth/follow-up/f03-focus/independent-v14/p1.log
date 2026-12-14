@@ -1,0 +1,87 @@
+ 1 1 <p>Pebble.svg</p>
+x <rect id="stern" width="54" height="30" x="27.401574803149607" y="114" fill="#7b9456"></rect> 7.25mm selected_x
+[
+  '<button type="button" id="palette-toggle" aria-expanded="true" aria-controls="palette-dock" aria-keyshortcuts="Alt+P" title="Palettes(Alt+P)"><svg viewBox="0 0 22 22" width="22" he',
+  '<button type="button" id="palette-new" aria-label="New palette">＋ New</button>',
+  '<button type="button" id="palette-edit">Copy</button>',
+  '<button type="button" id="palette-multi" aria-pressed="false" title="Tap shapes to add or remove them from the selection">Multi-select</button>',
+  '<button type="button" id="palette-import">Import</button>',
+  '<button type="button" id="palette-export">Export</button>',
+  '<dialog id="palette-dialog" aria-labelledby="palette-heading" open=""><form novalidate=""><header><h2 id="palette-heading">New palette</h2><button type="button" id="palette-delete"',
+  '<input type="text" id="palette-name" autocomplete="off" spellcheck="false" required="">',
+  '<button type="button" id="palette-add">＋ Add color</button>',
+  '<input type="color" aria-label="Pick color 1" title="Pick color 1">',
+  '<input type="text" autocomplete="off" spellcheck="false" required="" aria-label="Hex color 1" title="Hex color 1">',
+  '<button type="button" data-action="up" aria-label="Move color 1 up" title="Move color 1 up" disabled=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12l6-6 6 6"></path><',
+  '<button type="button" data-action="down" aria-label="Move color 1 down" title="Move color 1 down" disabled=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8l6 6 6-6"></p',
+  '<button type="button" data-action="remove" aria-label="Remove color 1" title="Remove color 1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"></path></sv',
+  '<button type="button" id="palette-cancel">Cancel</button>',
+  '<button type="submit" id="palette-save" aria-label="Save palette">Save</button>',
+  '<input id="text" type="text" size="35" tabindex="-1" autocomplete="off">'
+]
+[ 'code' ] [ '', 'Lua', 3 ]
+[ 'code' ] [ '', 'Lua', 3 ]
+text Lua { undo: 2, redo: 0, nextUndo: 'Change x' }
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.tap: Timeout 1700ms exceeded.
+Call log:
+[2m  - waiting for locator('#tool_layerView')[22m
+[2m    - locator resolved to <se-button id="tool_layerView" src="layer_view.svg" title="layer_view:buttons.0.title" shortcut="layer_view:buttons.0.key"></se-button>[22m
+[2m  - attempting tap action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <se-elix-alert-dialog opened="" role="dialog">Do you want to clear the drawing?↵This will also …</se-elix-alert-dialog> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <se-elix-alert-dialog opened="" role="dialog">Do you want to clear the drawing?↵This will also …</se-elix-alert-dialog> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 100ms[22m
+[2m    3 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <se-elix-alert-dialog opened="" role="dialog">Do you want to clear the drawing?↵This will also …</se-elix-alert-dialog> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+
+    at act (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/replay-support/editor.cjs:42:30)
+    at /home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-fifth/corrections/f03-focus/independent-v14/probe.cjs:11:7 {
+  log: [
+    "  - waiting for locator('#tool_layerView')",
+    '    - locator resolved to <se-button id="tool_layerView" src="layer_view.svg" title="layer_view:buttons.0.title" shortcut="layer_view:buttons.0.key"></se-button>',
+    '  - attempting tap action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <se-elix-alert-dialog opened="" role="dialog">Do you want to clear the drawing?↵This will also …</se-elix-alert-dialog> intercepts pointer events',
+    '    - retrying tap action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <se-elix-alert-dialog opened="" role="dialog">Do you want to clear the drawing?↵This will also …</se-elix-alert-dialog> intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 100ms',
+    '    3 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <se-elix-alert-dialog opened="" role="dialog">Do you want to clear the drawing?↵This will also …</se-elix-alert-dialog> intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.15.0

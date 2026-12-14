@@ -1,0 +1,52 @@
+320 cold { w: 320, h: 480, touch: 1, dpr: 1, locale: 'en-US', sw: 320, sh: 480 }
+1440 cold {
+  w: 1440,
+  h: 900,
+  touch: 0,
+  dpr: 1,
+  locale: 'en-US',
+  sw: 1440,
+  sh: 900
+}
+390 cold { w: 390, h: 640, touch: 1, dpr: 1, locale: 'en-US', sw: 390, sh: 640 }
+320 E100 [
+  '-',    '-',    'S006',
+  'S014', '-',    '-',
+  'S013', 'S001', 'S004',
+  'S002', 'S005', 'S003'
+]
+1440 E100 [
+  '-',    '-',    'S006',
+  'S014', '-',    '-',
+  'S013', 'S001', 'S004',
+  'S002', 'S005', 'S003'
+]
+390 E100 [
+  '-',    '-',    'S006',
+  'S014', '-',    '-',
+  'S013', 'S001', 'S004',
+  'S002', 'S005', 'S003'
+]
+1440 clock validation, pending draft + reload, identity, event isolation passed
+320 clock validation, pending draft + reload, identity, event isolation passed
+390 clock validation, pending draft + reload, identity, event isolation passed
+1440-scratch {"css":[1440,900],"dpr":1,"locale":"en-US","touch":0,"scroll":1440,"height":990} audit [] axe [] 2x []
+1440 reseed, cross-heat swap, unchanged save, persistent undo/redo, scratch and restore passed
+1440-entries {"css":[1440,900],"dpr":1,"locale":"en-US","touch":0,"scroll":1440,"height":990} audit [] axe [] 2x []
+1440 fill, occupied restore, blank clock, raw JSON and CSV downloads passed
+390 FAIL page.waitForSelector: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('#pool .row') to be visible[22m
+[2m    10 × locator resolved to 12 elements. Proceeding with the first one: <button class="row" data-action="edit" data-id="E50-S010">…</button>[22m
+
+    at work (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g31/output/journey.mjs:107:30)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g31/output/journey.mjs:180:5
+320 FAIL page.waitForSelector: Timeout 3000ms exceeded.
+Call log:
+[2m  - waiting for locator('#pool .row') to be visible[22m
+[2m    10 × locator resolved to 12 elements. Proceeding with the first one: <button class="row" data-action="edit" data-id="E50-S010">…</button>[22m
+
+    at work (/home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g31/output/journey.mjs:107:30)
+    at async file:///home/nvidia/ping/productive-ui/.artifacts/joint-iteration/transfer-sixth/runs/g31/output/journey.mjs:180:5
+1440 PASS PDF readback, two independent JSON restores, corrections, rejected imports, CSV round trip and original CSV
+Page or network errors []

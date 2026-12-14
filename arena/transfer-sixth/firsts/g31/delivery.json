@@ -1,0 +1,82 @@
+{
+  "startedAt": "2026-12-13T23:43:42.144Z",
+  "endedAt": "2026-12-13T23:58:26.931Z",
+  "observedWorkingSeconds": 884.788,
+  "observedQueueSeconds": 0,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    {
+      "name": "Chromium 159 at a nested HTTP path with outside requests blocked",
+      "status": "passed",
+      "observed": "DPR 1, en-US. 1440×900 with keyboard and mouse, 390×640 and 320×480 with isMobile, hasTouch and one touch point. The CSS viewports matched. All first heats fit the initial viewport. No page or outside network errors.",
+      "evidence": "output/final-journey.txt"
+    },
+    {
+      "name": "Both events and lane order",
+      "status": "passed",
+      "observed": "Matched all 12 lane slots per event. S007 time edit 00:36.15 → 00:28.01 retained heat 1 lane 5 until explicit reseed. S001 and the 100 m event stayed unchanged. Blank, invalid, tied and hundredth clocks exercised.",
+      "evidence": [
+        "output/final-journey.txt",
+        "output/final-probe.txt"
+      ]
+    },
+    {
+      "name": "Corrections and persistence",
+      "status": "passed",
+      "observed": "Occupied cross-heat swap, undo/redo across reload and unchanged save, scratch, restore, fill vacant lane, occupied restore to unassigned, reassignment and undo. Retained partial time through reload. Rejected localStorage write, retry and new tab reopen passed.",
+      "evidence": [
+        "output/final-journey.txt",
+        "output/final-probe.txt",
+        "output/final-unassigned.txt"
+      ]
+    },
+    {
+      "name": "Portable meet and CSV",
+      "status": "passed",
+      "observed": "Downloaded native JSON, imported into a fresh browser context, resumed a draft, saved and exported, imported again in another fresh context and made another correction. Also tested desktop to phone and phone to desktop. Rejected invalid files without replacing work. Original CSV, current assignments, scratches and unassigned CSV reimport passed. Python csv reader compared all 20 entries including North, Masters.",
+      "evidence": [
+        "output/final-320-meet.json",
+        "output/final-320-continued.json",
+        "output/final-320-entries.csv",
+        "output/final-320-unassigned.csv",
+        "output/final-probe.txt"
+      ]
+    },
+    {
+      "name": "Printing",
+      "status": "passed",
+      "observed": "Exercised the print command with a window.print spy and generated real Chromium A4 and Letter PDFs. pdftotext verified both events, heat labels, scratches, times and IDs. Visually inspected the rendered first page.",
+      "evidence": [
+        "output/final-1440-sheets.pdf",
+        "output/final-320-scratch.pdf",
+        "output/final-printed.png"
+      ]
+    },
+    {
+      "name": "Painted results and accessibility",
+      "status": "passed",
+      "observed": "Compared 320px row and block prototypes, selected rows to align duplicate names, identities and times by lane. Reviewed first and active screenshots. Bundled rendered audit and axe reported no findings on final board, edit, move, file, entries and scratch surfaces on all three sizes. Also ran 200% text on board and edit with root enlarged and fixed.",
+      "evidence": [
+        "output/rows.png",
+        "output/blocks.png",
+        "output/final-visual.txt",
+        "output/final-journey.txt",
+        "output/final-1440-home.png",
+        "output/final-390-home.png",
+        "output/final-320-home.png"
+      ]
+    }
+  ],
+  "interventions": [],
+  "interruptions": [],
+  "unfinished": [],
+  "timingNote": "All elapsed runner time charged. Queued responses had no separately established queue duration, so no tool or queue time was deducted.",
+  "firstFailures": [
+    "Initial axe label-content-name-mismatch on lane buttons, plus visually crowded headers at double text. See output/first-log.txt and output/first-1440-home-fixed.png. An initial scripted correction failed during quoting, recorded in output/repair.log. Repaired native row names and header space, replayed successfully.",
+    "First journey had S001 and S002 reversed in the expected E100 order. The next phone run waited for a hidden first heat after restoring heat 2. Corrected the test oracle and visible-row selector. Original failures retained in output/run1.txt and output/run2.txt."
+  ],
+  "decisions": "The provided meet seeds automatically. Reseed is explicit. JSON includes the current and starting records, pending time drafts, selection and edit history. CSV and print use committed clocks. Browser storage keeps local work between openings."
+}

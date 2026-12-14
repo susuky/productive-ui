@@ -1,0 +1,115 @@
+[ 'stern' ] <g class="layer" style="pointer-events: all;"><title style="pointer-events: inherit;">Layer 1</title><rect id="tile" x="17" y="14" width="38" height="29" fill="#58a686"></rect><circle id="buoy" cx="94" cy="29" r="17" fill="#d49b31"></circle><path id="fin" d="M 134 12 L 170 12 L 170 43 L 134 43 L 134 12 z" fill="#8075ac"></path><g id="siblings"><rect id="iris" x="19" y="64" width="31" height="29" fill="#83124a"></rect><ellipse id="pupil" cx="75" cy="79" rx="16" ry="14" fill="#165b74"></ellipse></g><text x="109" y="87" font-size="20" id="tag"><tspan id="tagPart" fill="#80412d">Joey</tspan></text><rect id="stern" width="54" height="30" x="22" y="114" fill="#7b9456"></rect><text id="code" x="102" y="139" font-size="18">Lua</text></g>
+<se-flyingbutton id="tools_rect" title="tools.square_rect_tool"><se-button id="tool_rect" title="tools.mode_rect" src="rect.svg" shortcut="R"></se-button><se-button id="tool_square" title="tools.mode_square" src="square.
+<div class="overall">
+        <div class="menu">
+          <slot></slot>
+        </div>
+        <div class="menu-button" title="Square/Rect Tool ">
+          <img class="button-icon" src="./images/rect.svg" alt="icon">
+          <div class="handle"></div>
+        </div>
+      </div>
+<button type="button" id="palette-toggle" aria-expanded="false" aria-controls="palette-dock" aria-keyshortcuts="Alt+P" title="Palettes(Alt+P)"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><rect x="2
+
+<se-input id="elem_id" data-attr="id" size="10" label="properties.id_label" title="properties.id"></se-input>
+<div title="Identify the element">
+  
+  <span id="label">id</span>
+  <elix-input size="10"></elix-input>
+  </div>
+<se-input id="elem_class" data-attr="class" size="10" label="properties.class_label" title="properties.class"></se-input>
+<div title="Element class">
+  
+  <span id="label">class</span>
+  <elix-input size="10"></elix-input>
+  </div>
+<se-spin-input size="3" id="angle" min="-180" max="180" step="5" src="angle.svg" title="properties.angle"></se-spin-input>
+<div class="imginside" title="Change rotation angle ">
+  <img alt="icon" width="24" height="24" aria-labelledby="label" src="./images/angle.svg">
+  
+  <elix-number-spin-box min="-180" step="5" max="180"></elix-number-spin-box>
+  </div>
+<se-spin-input id="selected_x" data-attr="x" size="4" type="text" label="properties.x_label" title="properties.pos_x"></se-spin-input>
+<div title="Change X coordinate ">
+  
+  <span id="label">x</span>
+  <elix-number-spin-box min="1" step="1"></elix-number-spin-box>
+  </div>
+<se-spin-input id="rect_width" data-attr="width" size="4" label="properties.w_label" title="properties.rect_width"></se-spin-input>
+<div title="Change rectangle width ">
+  
+  <span id="label">w</span>
+  <elix-number-spin-box min="1" step="1"></elix-number-spin-box>
+  </div>
+<se-spin-input id="rect_height" data-attr="height" size="4" label="properties.h_label" title="properties.rect_height"></se-spin-input>
+<div title="Change rectangle height ">
+  
+  <span id="label">h</span>
+  <elix-number-spin-box min="1" step="1"></elix-number-spin-box>
+  </div>
+<se-spin-input id="rect_rx" min="0" max="1000" step="1" size="3" title="properties.corner_radius" data-attr="Corner Radius" src="c_radius.svg"></se-spin-input>
+<div title="Change Rectangle Corner Radius " class="imginside">
+  <img alt="icon" width="24" height="24" aria-labelledby="label" src="./images/c_radius.svg">
+  
+  <elix-number-spin-box min="0" step="1" max="1000"></elix-number-spin-box>
+  </div>
+<se-menu id="main_button" label="SVG-Edit" src="logo.svg" alt="logo">
+        <se-menu-item id="tool_clear" label="opensave.new_doc" shortcut="N" src="new.svg" role="menuitem" tabindex="0"></se-menu-item><se-menu-item id
+<elix-menu-button id="MenuButton" aria-label="Main Menu" closed="">
+    <slot></slot>
+  </elix-menu-button>
+[
+  '<button type="button" id="palette-toggle" aria-expanded="true" aria-controls="palette-dock" aria-keyshortcuts="Alt+P" title="Palettes(Alt+P)"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidde',
+  '<se-palette id="palette" ui-palette_info="Click to change fill color, shift-click to change stroke color"></se-palette>',
+  '<section id="palette-dock" aria-label="Color palettes"><div class="palette-tools"><select id="palette-list" aria-label="Active palette" autocomplete="off"><option value="Standard">Standard</option></s',
+  '<select id="palette-list" aria-label="Active palette" autocomplete="off"><option value="Standard">Standard</option></select>',
+  '<button type="button" id="palette-new" aria-label="New palette">＋ New</button>',
+  '<button type="button" id="palette-edit">Copy</button>',
+  '<span id="palette-scope" role="status">Fill · 1 selected</span>',
+  '<button type="button" id="palette-multi" aria-pressed="false" title="Tap shapes to add or remove them from the selection">Multi-select</button>',
+  '<div id="palette-swatches" role="group" aria-label="Fill swatches"><button type="button" data-color="#000000" title="Fill with #000000 · Shift for stroke" aria-label="Fill with #000000" aria-disabled=',
+  '<button type="button" data-color="#000000" title="Fill with #000000 · Shift for stroke" aria-label="Fill with #000000" aria-disabled="false" style="--swatch: #000000;" aria-pressed="false">#000000</bu',
+  '<button type="button" data-color="#3F3F3F" title="Fill with #3F3F3F · Shift for stroke" aria-label="Fill with #3F3F3F" aria-disabled="false" style="--swatch: #3F3F3F;" aria-pressed="false">#3F3F3F</bu',
+  '<button type="button" data-color="#7F7F7F" title="Fill with #7F7F7F · Shift for stroke" aria-label="Fill with #7F7F7F" aria-disabled="false" style="--swatch: #7F7F7F;" aria-pressed="false">#7F7F7F</bu',
+  '<button type="button" data-color="#BFBFBF" title="Fill with #BFBFBF · Shift for stroke" aria-label="Fill with #BFBFBF" aria-disabled="false" style="--swatch: #BFBFBF;" aria-pressed="false">#BFBFBF</bu',
+  '<button type="button" data-color="#FFFFFF" title="Fill with #FFFFFF · Shift for stroke" aria-label="Fill with #FFFFFF" aria-disabled="false" style="--swatch: #FFFFFF;" aria-pressed="false">#FFFFFF</bu',
+  '<button type="button" data-color="#FF0000" title="Fill with #FF0000 · Shift for stroke" aria-label="Fill with #FF0000" aria-disabled="false" style="--swatch: #FF0000;" aria-pressed="false">#FF0000</bu',
+  '<button type="button" data-color="#FF7F00" title="Fill with #FF7F00 · Shift for stroke" aria-label="Fill with #FF7F00" aria-disabled="false" style="--swatch: #FF7F00;" aria-pressed="false">#FF7F00</bu',
+  '<button type="button" data-color="#FFFF00" title="Fill with #FFFF00 · Shift for stroke" aria-label="Fill with #FFFF00" aria-disabled="false" style="--swatch: #FFFF00;" aria-pressed="false">#FFFF00</bu',
+  '<button type="button" data-color="#7FFF00" title="Fill with #7FFF00 · Shift for stroke" aria-label="Fill with #7FFF00" aria-disabled="false" style="--swatch: #7FFF00;" aria-pressed="false">#7FFF00</bu',
+  '<button type="button" data-color="#00FF00" title="Fill with #00FF00 · Shift for stroke" aria-label="Fill with #00FF00" aria-disabled="false" style="--swatch: #00FF00;" aria-pressed="false">#00FF00</bu',
+  '<button type="button" data-color="#00FF7F" title="Fill with #00FF7F · Shift for stroke" aria-label="Fill with #00FF7F" aria-disabled="false" style="--swatch: #00FF7F;" aria-pressed="false">#00FF7F</bu',
+  '<button type="button" data-color="#00FFFF" title="Fill with #00FFFF · Shift for stroke" aria-label="Fill with #00FFFF" aria-disabled="false" style="--swatch: #00FFFF;" aria-pressed="false">#00FFFF</bu',
+  '<button type="button" data-color="#007FFF" title="Fill with #007FFF · Shift for stroke" aria-label="Fill with #007FFF" aria-disabled="false" style="--swatch: #007FFF;" aria-pressed="false">#007FFF</bu',
+  '<button type="button" data-color="#0000FF" title="Fill with #0000FF · Shift for stroke" aria-label="Fill with #0000FF" aria-disabled="false" style="--swatch: #0000FF;" aria-pressed="false">#0000FF</bu',
+  '<button type="button" data-color="#7F00FF" title="Fill with #7F00FF · Shift for stroke" aria-label="Fill with #7F00FF" aria-disabled="false" style="--swatch: #7F00FF;" aria-pressed="false">#7F00FF</bu',
+  '<button type="button" data-color="#FF00FF" title="Fill with #FF00FF · Shift for stroke" aria-label="Fill with #FF00FF" aria-disabled="false" style="--swatch: #FF00FF;" aria-pressed="false">#FF00FF</bu',
+  '<button type="button" data-color="#FF007F" title="Fill with #FF007F · Shift for stroke" aria-label="Fill with #FF007F" aria-disabled="false" style="--swatch: #FF007F;" aria-pressed="false">#FF007F</bu',
+  '<button type="button" data-color="#7F0000" title="Fill with #7F0000 · Shift for stroke" aria-label="Fill with #7F0000" aria-disabled="false" style="--swatch: #7F0000;" aria-pressed="false">#7F0000</bu',
+  '<button type="button" data-color="#7F3F00" title="Fill with #7F3F00 · Shift for stroke" aria-label="Fill with #7F3F00" aria-disabled="false" style="--swatch: #7F3F00;" aria-pressed="false">#7F3F00</bu',
+  '<button type="button" data-color="#7F7F00" title="Fill with #7F7F00 · Shift for stroke" aria-label="Fill with #7F7F00" aria-disabled="false" style="--swatch: #7F7F00;" aria-pressed="false">#7F7F00</bu',
+  '<button type="button" data-color="#3F7F00" title="Fill with #3F7F00 · Shift for stroke" aria-label="Fill with #3F7F00" aria-disabled="false" style="--swatch: #3F7F00;" aria-pressed="false">#3F7F00</bu',
+  '<button type="button" data-color="#007F00" title="Fill with #007F00 · Shift for stroke" aria-label="Fill with #007F00" aria-disabled="false" style="--swatch: #007F00;" aria-pressed="false">#007F00</bu',
+  '<button type="button" data-color="#007F3F" title="Fill with #007F3F · Shift for stroke" aria-label="Fill with #007F3F" aria-disabled="false" style="--swatch: #007F3F;" aria-pressed="false">#007F3F</bu',
+  '<button type="button" data-color="#007F7F" title="Fill with #007F7F · Shift for stroke" aria-label="Fill with #007F7F" aria-disabled="false" style="--swatch: #007F7F;" aria-pressed="false">#007F7F</bu',
+  '<button type="button" data-color="#003F7F" title="Fill with #003F7F · Shift for stroke" aria-label="Fill with #003F7F" aria-disabled="false" style="--swatch: #003F7F;" aria-pressed="false">#003F7F</bu',
+  '<button type="button" data-color="#00007F" title="Fill with #00007F · Shift for stroke" aria-label="Fill with #00007F" aria-disabled="false" style="--swatch: #00007F;" aria-pressed="false">#00007F</bu',
+  '<button type="button" data-color="#3F007F" title="Fill with #3F007F · Shift for stroke" aria-label="Fill with #3F007F" aria-disabled="false" style="--swatch: #3F007F;" aria-pressed="false">#3F007F</bu',
+  '<button type="button" data-color="#7F007F" title="Fill with #7F007F · Shift for stroke" aria-label="Fill with #7F007F" aria-disabled="false" style="--swatch: #7F007F;" aria-pressed="false">#7F007F</bu',
+  '<button type="button" data-color="#7F003F" title="Fill with #7F003F · Shift for stroke" aria-label="Fill with #7F003F" aria-disabled="false" style="--swatch: #7F003F;" aria-pressed="false">#7F003F</bu',
+  '<button type="button" data-color="#FFAAAA" title="Fill with #FFAAAA · Shift for stroke" aria-label="Fill with #FFAAAA" aria-disabled="false" style="--swatch: #FFAAAA;" aria-pressed="false">#FFAAAA</bu',
+  '<button type="button" data-color="#FFD4AA" title="Fill with #FFD4AA · Shift for stroke" aria-label="Fill with #FFD4AA" aria-disabled="false" style="--swatch: #FFD4AA;" aria-pressed="false">#FFD4AA</bu',
+  '<button type="button" data-color="#FFFFAA" title="Fill with #FFFFAA · Shift for stroke" aria-label="Fill with #FFFFAA" aria-disabled="false" style="--swatch: #FFFFAA;" aria-pressed="false">#FFFFAA</bu',
+  '<button type="button" data-color="#D4FFAA" title="Fill with #D4FFAA · Shift for stroke" aria-label="Fill with #D4FFAA" aria-disabled="false" style="--swatch: #D4FFAA;" aria-pressed="false">#D4FFAA</bu',
+  '<button type="button" data-color="#AAFFAA" title="Fill with #AAFFAA · Shift for stroke" aria-label="Fill with #AAFFAA" aria-disabled="false" style="--swatch: #AAFFAA;" aria-pressed="false">#AAFFAA</bu',
+  '<button type="button" data-color="#AAFFD4" title="Fill with #AAFFD4 · Shift for stroke" aria-label="Fill with #AAFFD4" aria-disabled="false" style="--swatch: #AAFFD4;" aria-pressed="false">#AAFFD4</bu',
+  '<button type="button" data-color="#AAFFFF" title="Fill with #AAFFFF · Shift for stroke" aria-label="Fill with #AAFFFF" aria-disabled="false" style="--swatch: #AAFFFF;" aria-pressed="false">#AAFFFF</bu',
+  '<button type="button" data-color="#AAD4FF" title="Fill with #AAD4FF · Shift for stroke" aria-label="Fill with #AAD4FF" aria-disabled="false" style="--swatch: #AAD4FF;" aria-pressed="false">#AAD4FF</bu',
+  '<button type="button" data-color="#AAAAFF" title="Fill with #AAAAFF · Shift for stroke" aria-label="Fill with #AAAAFF" aria-disabled="false" style="--swatch: #AAAAFF;" aria-pressed="false">#AAAAFF</bu',
+  '<button type="button" data-color="#D4AAFF" title="Fill with #D4AAFF · Shift for stroke" aria-label="Fill with #D4AAFF" aria-disabled="false" style="--swatch: #D4AAFF;" aria-pressed="false">#D4AAFF</bu',
+  '<button type="button" data-color="#FFAAFF" title="Fill with #FFAAFF · Shift for stroke" aria-label="Fill with #FFAAFF" aria-disabled="false" style="--swatch: #FFAAFF;" aria-pressed="false">#FFAAFF</bu',
+  '<button type="button" data-color="#FFAAD4" title="Fill with #FFAAD4 · Shift for stroke" aria-label="Fill with #FFAAD4" aria-disabled="false" style="--swatch: #FFAAD4;" aria-pressed="false">#FFAAD4</bu',
+  '<button type="button" id="palette-import">Import</button>',
+  '<button type="button" id="palette-export">Export</button>',
+  '<input id="text" type="text" size="35" tabindex="-1" autocomplete="off">'
+]

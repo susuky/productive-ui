@@ -72,3 +72,7 @@ python3 arena/transfer-second/prepare-replay.py graph-notes --output .artifacts/
 其餘領域名稱為 `heat-sheet` 與 `label-sheet`。依輸出的各組 `replay.sh` 重播。評審 adapter 修正與初次失敗均保留，首次產品不隨測試腳本修訂。
 
 [第一輪陌生任務](https://susuky.github.io/productive-ui/arena/transfer-study.html) 及[第四輪歷史比較](../../docs/arena/fourth-study.html) 保留原成績。新一輪的結果另立紀錄。
+
+## 作者輸出封存
+
+每份首次交付的較大 `output/` 已收進同層標準 `author-output.tar.xz`，可展開恢復原路徑；產品與評測保持原樣。[封存與原始版本](../author-output-archives.md)。
