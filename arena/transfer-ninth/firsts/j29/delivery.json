@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-14T19:41:26.915Z",
+  "observedQueueSeconds": 0,
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "entry": "site/index.html",
+  "httpRoot": "site",
+  "checks": [
+    "Before editing, exercised the original desktop app in Chromium. Draft filter and search, invalid then valid placeholder, approval, undo/redo, reload, catalog export and reopen, French import, visitor export and independent guide name/next/story passed. See output/before.log.",
+    "Final desktop at actual CSS 1440x900. Opened shortcuts and used Enter, Ctrl+Enter, Ctrl+S, Alt+P, Alt+arrows, Escape, list arrows, Ctrl+K and slash. Tested empty and duplicate slots, order changes, edits across skip and reload, filtered search, Clear and Undo, redo, full JSON export/reopen and French 5-item completion. Passed. See output/desktop-final.log.",
+    "Validated every exported visitor string against approved target or English fallback. Loaded the download in the unchanged guide, changed guest, checked floor and reordered index/total, next/back, last stop and story show/hide. Passed.",
+    "Actual CSS 390x640 and 320x480 with touch. Tapped review, correction chips, draft, approve, skip, prev, clear, undo, redo, back, file menu, downloads and French import. Reload restored progress. Loaded the generated pack in the guide. Main action and navigation hit tests >=44px and no horizontal overflow passed. See output/phone-final.log and output/views-final.log.",
+    "Completed all eight unfinished zh-Hant entries by touch at 320x480. Verified source order, final undo/redo, all 20 translated strings, return to full list, canceled file switch and pending text restore. Passed. See output/complete.log.",
+    "Imported a modified French fixture with extra metadata and repeated placeholders. Verified missing duplicate blocks approval, invalid draft falls back to English, corrected order accepted, extra fields preserved and branched history clears redo. Passed. See output/extra.log.",
+    "Served site at a nested path on one temporary loopback origin per check with outside requests blocked. No page errors or outside requests on final runs. Test harness closed each browser and server."
+  ],
+  "interventions": [],
+  "failures": [
+    "Guide discovery reported no top-level guide directory. Kept the separate visitor guide in site/guide/ intact.",
+    "An initial large write returned INVALID_ARGUMENT without changing editor.js. Split it into smaller writes. One returned Too many running processes at 19:48:30 UTC. Retried the same first part successfully when a slot became available. Reported contention to coordinator. No host settings changed.",
+    "Initial screenshots show the illustration missing because the test HTTP server lacked SVG MIME mapping. Corrected the test server and confirmed naturalWidth and rendered images. See output/initial/.",
+    "First desktop test expected slash search while the textarea retained focus after programmatic selectOption. Reproduced the normal Escape to list action before slash. Subsequent checks passed. See output/desktop-1.log.",
+    "First phone test failed the 44px minimum tap target check. Increased minimum width for Skip, Clear and Cancel. Both phone viewports passed on repeat. See output/phone-1.log."
+  ],
+  "notes": "The editor defaults to unfinished items, navigates within current results and preserves pending edits separately from exported catalog data. No task timeouts. Queued status was observed briefly without a separately measured queue duration, so no time is deducted. No outside product changes.",
+  "endedAt": "2026-12-14T19:56:08.017Z",
+  "observedWorkingSeconds": 881.102
+}

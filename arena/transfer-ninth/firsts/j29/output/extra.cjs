@@ -1,0 +1,26 @@
+require('./support.cjs')(async ({visit,assert,fs,download})=>{
+ const p=await visit();
+ const text=id=>p.locator('#'+id).textContent();
+ const press=k=>p.keyboard.press(k);
+ const fr=JSON.parse(await fs.readFile('site/catalogs/fr.json','utf8'));
+ fr.auxiliary='preserve this field';
+ fr.entries[9].source='Hello {guest}, {index} of {total}, {guest}';
+ fr.entries[9].note='Respect the repeated placeholder.';
+ fr.entries[9].extension={term:'greeting'};
+ await p.setInputFiles('#file',{name:'tour.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fr))});
+ await p.waitForFunction(()=>document.querySelector('#locale').textContent==='fr');
+ await press('Alt+ArrowDown');await press('Alt+ArrowDown');assert.equal(await text('key'),'object.less');
+ const incomplete='{guest} {total} {index}';
+ await p.fill('#target',incomplete);await press('Control+Enter');assert.match(await text('problem'),/guest/);
+ await press('Control+s');assert.equal(await text('key'),'lantern.title');
+ assert.equal((await download(p,'#publish')).data.strings['object.less'],fr.entries[9].source);
+ await press('Alt+ArrowUp');assert.equal(await p.inputValue('#target'),incomplete);
+ await press('Alt+p');await press('Control+Enter');assert.equal(await text('key'),'lantern.title');
+ await press('Control+z');assert.equal(await text('key'),'object.less');
+ await press('Control+Shift+z');assert.equal(await text('key'),'lantern.title');
+ fr.entries[9].target=incomplete+'{guest}';fr.entries[9].status='approved';
+ assert.deepEqual((await download(p,'#copy')).data,fr);
+ await press('Control+z');await press('Control+z');assert.equal(await p.inputValue('#target'),'Fermer le récit');
+ await p.fill('#target','Brouillon');await press('Control+s');assert(await p.isDisabled('#redo'));
+ console.log('Repeated source placeholder required, invalid draft saved and excluded from pack, reordered approval and extras preserved, scoped history and branching passed.');
+});
