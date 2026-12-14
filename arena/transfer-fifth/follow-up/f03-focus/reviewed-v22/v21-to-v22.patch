@@ -1,0 +1,11 @@
+--- a/src/editor/dialogs/se-elix/src/base/NumberSpinBox.js
++++ b/src/editor/dialogs/se-elix/src/base/NumberSpinBox.js
+@@ -145,7 +145,7 @@
+         precision,
+         value
+       } = state
+-      const parsed = parseInt(value, precision)
++      const parsed = this.parseValue(value, precision)
+       if (value !== '' && isNaN(parsed)) {
+         Object.assign(effects, {
+           valid: false,

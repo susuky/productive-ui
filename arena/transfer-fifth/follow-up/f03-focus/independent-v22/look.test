@@ -1,0 +1,5 @@
+test(async()=>{for(const w of [1440,320]){
+await boot(w);await open();await shape('barge');out(await state(),await inspect('se-spin-input,se-input,se-text-input'));await show('rect'+w)
+if(!mob){out(await p.locator('se-spin-input:visible').evaluateAll(es=>es.map(e=>e.outerHTML)),await inspect('se-button:visible'));out(await p.evaluate(()=>[...document.querySelectorAll('[id*=filename],[id*=file_name]')].map(e=>e.outerHTML.slice(0,160))))}
+await act('#palette-toggle');if(!mob)out((await read('#palette-dock')).slice(0,2200));await act('#palette-new');if(!mob)out((await read('#palette-dock')).slice(0,2100));await show('palette'+w)
+}})
