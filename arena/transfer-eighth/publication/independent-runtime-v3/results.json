@@ -1,0 +1,180 @@
+{
+  "verdict": "PASS",
+  "sourceRevision": "99cb16290e8a66f32eb31734240e1463baa306a1",
+  "requestedModel": "gpt-6.3-astra",
+  "requestedReasoning": "max",
+  "actualModel": null,
+  "actualReasoning": null,
+  "actualTokens": null,
+  "costUSD": null,
+  "setup": {
+    "method": "git archive selective paths, git show raw records, git diff against first parent",
+    "runtime": {
+      "browser": "Chromium 159.0.8154.6",
+      "playwright": "1.65.2",
+      "locale": "en-US",
+      "scale": 1,
+      "host": "127.0.0.1",
+      "node": "v24.15.0"
+    },
+    "firstSetupExit": 1,
+    "setupObservation": "派工目錄已有 dispatch-request.json，首次 test ! -e 回傳 1。保留原派工檔並建立驗收用子目錄。",
+    "firstPrepareExit": 0,
+    "firstBrowserFailures": [],
+    "pageConsoleNetworkErrors": [],
+    "warnings": []
+  },
+  "startup": {
+    "entries": 25,
+    "plainStarts": 25,
+    "sqliteStarts": 25,
+    "sqlStarts": 1,
+    "routeSetsSuccessful": 51,
+    "pythonMatches": true,
+    "firstObservation": "2026-12-14T14:51:38.642Z",
+    "evidence": "initial-observations.json"
+  },
+  "handoff": {
+    "selection": "同為第二次交件的 i21 release 與 i24 candidate",
+    "fixture": "arena/transfer-eighth/inputs/sql-workspaces/product/fixtures/workshop.sqlite",
+    "receiver": "fresh browser context, native file chooser",
+    "input": "desktop keyboard only, mobile tap controls with keyboard text entry",
+    "sqlite3": "3.51.1",
+    "native": "sqlite-results.json",
+    "flows": [
+      {
+        "arm": "release",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dir": "docs/arena/candidates/eighth-i21",
+        "browserPass": true,
+        "nativePass": true,
+        "actionEvidence": "actions-a-i21-1440.json",
+        "downloads": [
+          {
+            "name": "試算 i21-1440.sql",
+            "file": "files/a-i21-1440-query.sql"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i21-1440-handoff.json"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i21-1440-continued.json"
+          }
+        ]
+      },
+      {
+        "arm": "release",
+        "viewport": [
+          320,
+          480
+        ],
+        "dir": "docs/arena/candidates/eighth-i21",
+        "browserPass": true,
+        "nativePass": true,
+        "actionEvidence": "actions-a-i21-320.json",
+        "downloads": [
+          {
+            "name": "試算 i21-320.sql",
+            "file": "files/a-i21-320-query.sql"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i21-320-handoff.json"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i21-320-continued.json"
+          }
+        ]
+      },
+      {
+        "arm": "candidate",
+        "viewport": [
+          1440,
+          900
+        ],
+        "dir": "docs/arena/candidates/eighth-i24",
+        "browserPass": true,
+        "nativePass": true,
+        "actionEvidence": "actions-a-i24-1440.json",
+        "downloads": [
+          {
+            "name": "試算 i24-1440.sql",
+            "file": "files/a-i24-1440-query.sql"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i24-1440-handoff.json"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i24-1440-continued.json"
+          }
+        ]
+      },
+      {
+        "arm": "candidate",
+        "viewport": [
+          320,
+          480
+        ],
+        "dir": "docs/arena/candidates/eighth-i24",
+        "browserPass": true,
+        "nativePass": true,
+        "actionEvidence": "actions-a-i24-320.json",
+        "downloads": [
+          {
+            "name": "試算 i24-320.sql",
+            "file": "files/a-i24-320-query.sql"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i24-320-handoff.json"
+          },
+          {
+            "name": "workshop.sqlite.json",
+            "file": "files/a-i24-320-continued.json"
+          }
+        ]
+      }
+    ]
+  },
+  "prepare": {
+    "command": "prepare-command.json",
+    "clean": true,
+    "exitCode": 0,
+    "condition": "candidate",
+    "guideFiles": 68,
+    "inputFiles": 60,
+    "actualsNull": true,
+    "guideRevision": "candidate-pui-v8",
+    "continued": true,
+    "evidence": [
+      "files/prepared-run.json",
+      "prepared-inventory.json",
+      "prepared-continuation.json"
+    ]
+  },
+  "timing": {
+    "entries": 6,
+    "passed": true,
+    "unchangedCountsScoresAndPreviews": true,
+    "evidence": "capture-timing.json"
+  },
+  "details": [
+    "原始產品 390 px 信箱欄右端超出初始可視區。",
+    "i21 單筆狀態顯示 1 rows。"
+  ],
+  "fullStudyRerun": false,
+  "review": "review.md",
+  "generatedAt": "2026-12-14T15:00:42.430107+00:00",
+  "cleanup": {
+    "temporaryExtractionsRemoved": true,
+    "browserAndLoopbackServerClosed": true
+  }
+}

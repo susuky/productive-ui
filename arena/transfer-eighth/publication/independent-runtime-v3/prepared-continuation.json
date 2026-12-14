@@ -1,0 +1,180 @@
+{
+  "info": {
+    "browser": "Chromium 159.0.8154.6",
+    "playwright": "1.65.2",
+    "locale": "en-US",
+    "scale": 1,
+    "host": "127.0.0.1",
+    "node": "v24.15.0"
+  },
+  "dir": "isolated/.artifacts/arena/productive-ui-candidate-eighth-sql-workspaces-1/candidate/product",
+  "viewport": [
+    1440,
+    900
+  ],
+  "visits": [
+    {
+      "actions": [
+        "Ctrl+A",
+        "SELECT name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id",
+        "Ctrl+Enter"
+      ],
+      "responses": [
+        [
+          "index.html",
+          200,
+          "text/html; charset=utf-8"
+        ],
+        [
+          "js/sqlite/sqlite3.js",
+          200,
+          "text/javascript"
+        ],
+        [
+          "js/sqlite/sqlite3.wasm",
+          200,
+          "application/wasm"
+        ],
+        [
+          "fixtures/workshop.sqlite",
+          200,
+          "application/octet-stream"
+        ]
+      ],
+      "errors": [],
+      "warnings": [],
+      "before": "select * from people limit 10",
+      "beforeRows": [
+        [
+          "person_id",
+          "name",
+          "email"
+        ],
+        [
+          "1",
+          "林若晴",
+          "ruo@lantern.example"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "alex.n@lantern.example"
+        ],
+        [
+          "3",
+          "Inés Vidal",
+          "ines@lantern.example"
+        ],
+        [
+          "4",
+          "Mina Shah",
+          "mina@lantern.example"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "alex.r@lantern.example"
+        ],
+        [
+          "6",
+          "吳予安",
+          "yuan@lantern.example"
+        ],
+        [
+          "7",
+          "Noé Martin",
+          "noe@lantern.example"
+        ],
+        [
+          "8",
+          "Eli O'Neil",
+          "eli@lantern.example"
+        ]
+      ],
+      "actualSQL": "SELECT name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id",
+      "result": [
+        [
+          "name",
+          "paid_twd"
+        ],
+        [
+          "林若晴",
+          "900"
+        ],
+        [
+          "Alex Lin",
+          "900"
+        ],
+        [
+          "Alex Lin",
+          "900"
+        ]
+      ],
+      "requested": "SELECT name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id",
+      "matches": true
+    },
+    {
+      "actions": [
+        "Ctrl+End",
+        "append DESC LIMIT 1",
+        "Ctrl+Enter"
+      ],
+      "responses": [
+        [
+          "index.html",
+          200,
+          "text/html; charset=utf-8"
+        ],
+        [
+          "js/sqlite/sqlite3.js",
+          200,
+          "text/javascript"
+        ],
+        [
+          "js/sqlite/sqlite3.wasm",
+          200,
+          "application/wasm"
+        ],
+        [
+          "fixtures/workshop.sqlite",
+          200,
+          "application/octet-stream"
+        ]
+      ],
+      "errors": [],
+      "warnings": [],
+      "before": "SELECT name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id",
+      "beforeRows": [
+        [
+          "name",
+          "paid_twd"
+        ],
+        [
+          "林若晴",
+          "900"
+        ],
+        [
+          "Alex Lin",
+          "900"
+        ],
+        [
+          "Alex Lin",
+          "900"
+        ]
+      ],
+      "actualSQL": "SELECT name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id DESC LIMIT 1",
+      "result": [
+        [
+          "name",
+          "paid_twd"
+        ],
+        [
+          "Alex Lin",
+          "900"
+        ]
+      ],
+      "requested": "SELECT name, paid_twd FROM confirmed_roster WHERE workshop_id = 11 ORDER BY person_id DESC LIMIT 1",
+      "matches": true
+    }
+  ]
+}

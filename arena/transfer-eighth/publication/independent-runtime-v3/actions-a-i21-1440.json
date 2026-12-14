@@ -1,0 +1,1078 @@
+{
+  "info": {
+    "browser": "Chromium 159.0.8154.6",
+    "playwright": "1.65.2",
+    "locale": "en-US",
+    "scale": 1,
+    "host": "127.0.0.1",
+    "node": "v24.15.0"
+  },
+  "attempt": "a",
+  "dir": "docs/arena/candidates/eighth-i21",
+  "arm": "release",
+  "viewport": [
+    1440,
+    900
+  ],
+  "input": "keyboard",
+  "visits": [
+    {
+      "phase": "source",
+      "fresh": true,
+      "url": "index.html#fixtures/workshop.sqlite",
+      "responses": [
+        [
+          "index.html",
+          200,
+          "text/html; charset=utf-8"
+        ],
+        [
+          "js/sqlite/sqlite3.js",
+          200,
+          "text/javascript"
+        ],
+        [
+          "js/sqlite/sqlite3.wasm",
+          200,
+          "application/wasm"
+        ],
+        [
+          "fixtures/workshop.sqlite",
+          200,
+          "application/octet-stream"
+        ]
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "phase": "reopen",
+      "fresh": false,
+      "url": "index.html",
+      "responses": [
+        [
+          "index.html",
+          200,
+          "text/html; charset=utf-8"
+        ],
+        [
+          "js/sqlite/sqlite3.js",
+          200,
+          "text/javascript"
+        ],
+        [
+          "js/sqlite/sqlite3.wasm",
+          200,
+          "application/wasm"
+        ]
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "phase": "receiver",
+      "fresh": true,
+      "url": "index.html",
+      "responses": [
+        [
+          "index.html",
+          200,
+          "text/html; charset=utf-8"
+        ],
+        [
+          "js/sqlite/sqlite3.js",
+          200,
+          "text/javascript"
+        ],
+        [
+          "js/sqlite/sqlite3.wasm",
+          200,
+          "application/wasm"
+        ]
+      ],
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "actions": [
+    [
+      "open",
+      "source",
+      "fresh context",
+      "index.html#fixtures/workshop.sqlite"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#editor",
+      "UPDATE bookings SET note='已付 i21-1440 · Café' WHERE booking_id=101 RETURNING booking_id,note;"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "Ctrl+Enter",
+      "initial commit"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#editor",
+      "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "Ctrl+Enter",
+      "first execution"
+    ],
+    [
+      "focus",
+      "#create",
+      7,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "#create"
+    ],
+    [
+      "focus",
+      "#query-name",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#query-name",
+      "名單 i21-1440"
+    ],
+    [
+      "Enter",
+      "submit name"
+    ],
+    [
+      "focus",
+      "#note",
+      14,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#note",
+      "木刻 · 週三\nEli O'Neil / 備查"
+    ],
+    [
+      "focus",
+      "#create",
+      6,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "#create"
+    ],
+    [
+      "focus",
+      "#query-name",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#query-name",
+      "Draft i21-1440"
+    ],
+    [
+      "Enter",
+      "submit name"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#editor",
+      "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+    ],
+    [
+      "focus",
+      "#note",
+      1,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#note",
+      "草稿未執行\n加 7 元 · 請核對"
+    ],
+    [
+      "focus",
+      "#rename",
+      17,
+      "Tab + Escape (editor)"
+    ],
+    [
+      "Enter",
+      "#rename"
+    ],
+    [
+      "focus",
+      "#query-name",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "select all and input",
+      "#query-name",
+      "試算 i21-1440"
+    ],
+    [
+      "Enter",
+      "submit name"
+    ],
+    [
+      "focus",
+      "名單 i21-1440",
+      2,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "名單 i21-1440"
+    ],
+    [
+      "focus",
+      "試算 i21-1440",
+      5,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "試算 i21-1440"
+    ],
+    [
+      "focus",
+      "#remove",
+      18,
+      "Tab + Escape (editor)"
+    ],
+    [
+      "Enter",
+      "#remove"
+    ],
+    [
+      "focus",
+      "#undo",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "#undo"
+    ],
+    [
+      "open",
+      "reopen",
+      "new tab",
+      "index.html"
+    ],
+    [
+      "screenshot",
+      "images/a-i21-1440-reopen.png"
+    ],
+    [
+      "focus",
+      "名單 i21-1440",
+      6,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "名單 i21-1440"
+    ],
+    [
+      "focus",
+      "試算 i21-1440",
+      5,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "試算 i21-1440"
+    ],
+    [
+      "focus",
+      "#download-sql",
+      17,
+      "Tab + Escape (editor)"
+    ],
+    [
+      "Enter",
+      "#download-sql"
+    ],
+    [
+      "download",
+      "files/a-i21-1440-query.sql"
+    ],
+    [
+      "focus",
+      "#workspace",
+      6,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "#workspace"
+    ],
+    [
+      "focus",
+      "#export",
+      1,
+      "Tab + Escape (editor)"
+    ],
+    [
+      "Enter",
+      "#export"
+    ],
+    [
+      "download",
+      "files/a-i21-1440-handoff.json"
+    ],
+    [
+      "open",
+      "receiver",
+      "fresh context",
+      "index.html"
+    ],
+    [
+      "focus",
+      "#workspace",
+      8,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "#workspace"
+    ],
+    [
+      "focus",
+      "#import",
+      2,
+      "Tab + Escape (editor)"
+    ],
+    [
+      "Enter",
+      "#import"
+    ],
+    [
+      "choose file",
+      "files/a-i21-1440-handoff.json"
+    ],
+    [
+      "focus",
+      "名單 i21-1440",
+      6,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "名單 i21-1440"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "Ctrl+Enter",
+      "receiver before first explicit draft execution"
+    ],
+    [
+      "focus",
+      "試算 i21-1440",
+      5,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "試算 i21-1440"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "Ctrl+Enter",
+      "receiver explicitly runs draft"
+    ],
+    [
+      "screenshot",
+      "images/a-i21-1440-executed.png"
+    ],
+    [
+      "focus",
+      "名單 i21-1440",
+      6,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "名單 i21-1440"
+    ],
+    [
+      "focus",
+      "#editor",
+      0,
+      "Shift+Tab"
+    ],
+    [
+      "Ctrl+Enter",
+      "receiver view after draft execution"
+    ],
+    [
+      "focus",
+      "#workspace",
+      9,
+      "Shift+Tab"
+    ],
+    [
+      "Enter",
+      "#workspace"
+    ],
+    [
+      "focus",
+      "#export",
+      1,
+      "Tab + Escape (editor)"
+    ],
+    [
+      "Enter",
+      "#export"
+    ],
+    [
+      "download",
+      "files/a-i21-1440-continued.json"
+    ]
+  ],
+  "checks": [
+    {
+      "name": "opening rows",
+      "got": [
+        [
+          "person_id",
+          "name",
+          "email"
+        ],
+        [
+          "1",
+          "林若晴",
+          "ruo@lantern.example"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "alex.n@lantern.example"
+        ],
+        [
+          "3",
+          "Inés Vidal",
+          "ines@lantern.example"
+        ],
+        [
+          "4",
+          "Mina Shah",
+          "mina@lantern.example"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "alex.r@lantern.example"
+        ],
+        [
+          "6",
+          "吳予安",
+          "yuan@lantern.example"
+        ],
+        [
+          "7",
+          "Noé Martin",
+          "noe@lantern.example"
+        ],
+        [
+          "8",
+          "Eli O'Neil",
+          "eli@lantern.example"
+        ]
+      ],
+      "want": [
+        [
+          "person_id",
+          "name",
+          "email"
+        ],
+        [
+          "1",
+          "林若晴",
+          "ruo@lantern.example"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "alex.n@lantern.example"
+        ],
+        [
+          "3",
+          "Inés Vidal",
+          "ines@lantern.example"
+        ],
+        [
+          "4",
+          "Mina Shah",
+          "mina@lantern.example"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "alex.r@lantern.example"
+        ],
+        [
+          "6",
+          "吳予安",
+          "yuan@lantern.example"
+        ],
+        [
+          "7",
+          "Noé Martin",
+          "noe@lantern.example"
+        ],
+        [
+          "8",
+          "Eli O'Neil",
+          "eli@lantern.example"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "initial commit",
+      "got": [
+        [
+          "booking_id",
+          "note"
+        ],
+        [
+          "101",
+          "已付 i21-1440 · Café"
+        ]
+      ],
+      "want": [
+        [
+          "booking_id",
+          "note"
+        ],
+        [
+          "101",
+          "已付 i21-1440 · Café"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "first execution",
+      "got": [
+        [
+          "person_id",
+          "name",
+          "paid_twd",
+          "memo"
+        ],
+        [
+          "1",
+          "林若晴",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "900",
+          "已付 i21-1440 · Café"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "900",
+          "—"
+        ]
+      ],
+      "want": [
+        [
+          "person_id",
+          "name",
+          "paid_twd",
+          "memo"
+        ],
+        [
+          "1",
+          "林若晴",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "900",
+          "已付 i21-1440 · Café"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "900",
+          "—"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "saved first",
+      "got": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "want": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "pass": true
+    },
+    {
+      "name": "copied current SQL",
+      "got": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;",
+      "want": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;",
+      "pass": true
+    },
+    {
+      "name": "unexecuted renamed draft",
+      "got": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "want": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "pass": true
+    },
+    {
+      "name": "unexecuted renamed draft no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "return to first",
+      "got": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "want": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "pass": true
+    },
+    {
+      "name": "return to first no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "return to edited second",
+      "got": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "want": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "pass": true
+    },
+    {
+      "name": "return to edited second no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "undo removal",
+      "got": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "want": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "pass": true
+    },
+    {
+      "name": "undo removal no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "active draft after closing tab",
+      "got": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "want": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "pass": true
+    },
+    {
+      "name": "active draft after closing tab no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "source after closing tab",
+      "got": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "want": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "pass": true
+    },
+    {
+      "name": "source after closing tab no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "before export",
+      "got": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "want": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "pass": true
+    },
+    {
+      "name": "before export no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "fresh db",
+      "got": "new.db",
+      "want": "new.db",
+      "pass": true
+    },
+    {
+      "name": "fresh editor",
+      "got": "",
+      "want": "",
+      "pass": true
+    },
+    {
+      "name": "imported edited second draft",
+      "got": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "want": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "pass": true
+    },
+    {
+      "name": "imported edited second draft no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "imported first query",
+      "got": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "want": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "pass": true
+    },
+    {
+      "name": "imported first query no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "receiver before first explicit draft execution",
+      "got": [
+        [
+          "person_id",
+          "name",
+          "paid_twd",
+          "memo"
+        ],
+        [
+          "1",
+          "林若晴",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "900",
+          "已付 i21-1440 · Café"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "900",
+          "—"
+        ]
+      ],
+      "want": [
+        [
+          "person_id",
+          "name",
+          "paid_twd",
+          "memo"
+        ],
+        [
+          "1",
+          "林若晴",
+          "900",
+          "自備圍裙"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "900",
+          "已付 i21-1440 · Café"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "900",
+          "—"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ready for manual continuation",
+      "got": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "want": {
+        "name": "試算 i21-1440",
+        "note": "草稿未執行\n加 7 元 · 請核對",
+        "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+      },
+      "pass": true
+    },
+    {
+      "name": "ready for manual continuation no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "receiver explicitly runs draft",
+      "got": [
+        [
+          "booking_id",
+          "paid_twd"
+        ],
+        [
+          "103",
+          "907"
+        ]
+      ],
+      "want": [
+        [
+          "booking_id",
+          "paid_twd"
+        ],
+        [
+          "103",
+          "907"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "untouched first query",
+      "got": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "want": {
+        "name": "名單 i21-1440",
+        "note": "木刻 · 週三\nEli O'Neil / 備查",
+        "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+      },
+      "pass": true
+    },
+    {
+      "name": "untouched first query no rows",
+      "got": [],
+      "want": [],
+      "pass": true
+    },
+    {
+      "name": "receiver view after draft execution",
+      "got": [
+        [
+          "person_id",
+          "name",
+          "paid_twd",
+          "memo"
+        ],
+        [
+          "1",
+          "林若晴",
+          "907",
+          "自備圍裙"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "900",
+          "已付 i21-1440 · Café"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "900",
+          "—"
+        ]
+      ],
+      "want": [
+        [
+          "person_id",
+          "name",
+          "paid_twd",
+          "memo"
+        ],
+        [
+          "1",
+          "林若晴",
+          "907",
+          "自備圍裙"
+        ],
+        [
+          "2",
+          "Alex Lin",
+          "900",
+          "已付 i21-1440 · Café"
+        ],
+        [
+          "5",
+          "Alex Lin",
+          "900",
+          "—"
+        ]
+      ],
+      "pass": true
+    }
+  ],
+  "downloads": [
+    {
+      "name": "試算 i21-1440.sql",
+      "file": "files/a-i21-1440-query.sql"
+    },
+    {
+      "name": "workshop.sqlite.json",
+      "file": "files/a-i21-1440-handoff.json"
+    },
+    {
+      "name": "workshop.sqlite.json",
+      "file": "files/a-i21-1440-continued.json"
+    }
+  ],
+  "intended": {
+    "change": "UPDATE bookings SET note='已付 i21-1440 · Café' WHERE booking_id=101 RETURNING booking_id,note;",
+    "mark": "已付 i21-1440 · Café",
+    "A": {
+      "name": "名單 i21-1440",
+      "note": "木刻 · 週三\nEli O'Neil / 備查",
+      "sql": "-- 名單 i21-1440\nSELECT person_id,name,paid_twd,COALESCE(note,'—') AS memo FROM confirmed_roster WHERE workshop_id=11 ORDER BY person_id;"
+    },
+    "B": {
+      "name": "試算 i21-1440",
+      "note": "草稿未執行\n加 7 元 · 請核對",
+      "sql": "-- 未執行 i21-1440\nUPDATE bookings SET paid_twd=paid_twd+7 WHERE booking_id=103 RETURNING booking_id,paid_twd;"
+    }
+  },
+  "done": true
+}
