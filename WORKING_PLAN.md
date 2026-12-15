@@ -5,7 +5,7 @@
 
 目前驗收結果與未完成項目見[共同驗收進度](research/publication/joint-release/status.md)。
 
-目前執行：[第九輪](arena/transfer-ninth/README.md)的 36 份首次交付、九組匿名原判與獨立採用審查完成。原核心 428／432、尺寸 1,292／1,296，候選對 Oil UI 視覺 8／9、對正式版整體 7／9；完整上游功能保存未過，正式 Skill 保留 88d7ee6c436。六件隔離 SVG 修正已通過新的三尺寸獨立重驗，並由[公開補丁完整重建及原生下載](arena/transfer-ninth/publication/corrected-rebuild/README.md)核實。a0c3a94 已提交與推送，Pages 49406858760 發布成功，實際 943,373,266 bytes；[公開 HTTPS 新獨立驗收](arena/transfer-ninth/publication-live/review.md)通過，包含36首次入口、六件修正、真實剪貼簿與投票、分享續編及14份離線SVG。完整 Check 49406852131 的 Recall 動畫中途對比讀取已重現；等待真實動畫完成的三行量測修正經新Reviewer通過，完整 Check 49415438982 已於 914a9f27 通過，包含 Recall 修正與整套 npm run check:local；原失敗保留。第十輪四件 148 詞指令開發對照全已封存：額外作者續編與檔名修復可核實，但新 SVG 仍吞原生刪除及快捷鍵，未達准入。新 Persistent 代理已從原始需求與匿名成品重設入口及驗證，第二次四件開發對照已事前固定並開始新作者實作。全新節奏、跨時區會議及曲線題材已完成原始預檢，Impeccable 工具預選可執行；方法初審四項差異中的MIME、UTC與執行環境已獨立通過；音訊追加重擊漏判正在保留真實正反例修正。正式比較維持 0／36。[前九輪及開發消融](arena/development-ablation-v9/README.md)保留原判，公開 Skill 三種普通需求安裝仍待合格版發布後完成。
+目前執行：[第九輪](arena/transfer-ninth/README.md)的 36 份首次交付、九組匿名原判與獨立採用審查完成。原核心 428／432、尺寸 1,292／1,296，候選對 Oil UI 視覺 8／9、對正式版整體 7／9；完整上游功能保存未過，正式 Skill 保留 88d7ee6c436。六件隔離 SVG 修正已通過新的三尺寸獨立重驗，並由[公開補丁完整重建及原生下載](arena/transfer-ninth/publication/corrected-rebuild/README.md)核實。a0c3a94 已提交與推送，Pages 49406858760 發布成功，實際 943,373,266 bytes；[公開 HTTPS 新獨立驗收](arena/transfer-ninth/publication-live/review.md)通過，包含36首次入口、六件修正、真實剪貼簿與投票、分享續編及14份離線SVG。完整 Check 49406852131 的 Recall 動畫中途對比讀取已重現；等待真實動畫完成的三行量測修正經新Reviewer通過，完整 Check 49415438982 已於 914a9f27 通過，包含 Recall 修正與整套 npm run check:local；原失敗保留。第十輪四件 148 詞指令開發對照全已封存：額外作者續編與檔名修復可核實，但新 SVG 仍吞原生刪除及快捷鍵，未達准入。新 Persistent 代理已從原始需求與匿名成品重設入口及驗證；第二次四首件均已封存，SVG與借還兩組匿名獨立驗收完成。兩件新條件三尺寸交接與原生能力通過，分別核實未提交文字及取消草稿後的原樣接續操作。n01／n02的脈絡中斷續接與原工時保留；四件只作開發准入，已進最終獨立准入階段。全新節奏、跨時區會議及曲線題材已完成原始預檢，Impeccable 工具預選可執行；方法初審四項差異中的MIME、UTC與執行環境已獨立通過；第三版音訊的24kHz半幀重擊漏判原判保留，第四版已固定且重播原277／56／88例，新的獨立Reviewer正在以自己的Chrome音檔與界值複驗。正式比較維持 0／36。[前九輪及開發消融](arena/development-ablation-v9/README.md)保留原判，公開 Skill 三種普通需求安裝仍待合格版發布後完成。
 
 ## 1. 任務、基線與目標
 
@@ -139,6 +139,8 @@ Pro主代理決定優先級、隱藏題、檔案分工、整合及親自驗收�
 | Root | <80% |
 
 啟動來源Pages為921,318,943bytes，發布實際重建測publishedBytes；保留runtime/offline，大型非runtime歷史證據連既有精確版本。單檔符GitHub限制。原資料/唯一證據/產品/失敗保留，暫存集中.artifacts/.work，完成清無用副本/profile/中間輸出。
+
+第五、七、八輪已結案的原始工作以標準tar封存唯一資料，公開硬連結保留對固定歷史原件的相依。三份封存共38,795,280 bytes，實際還原讀回原交付與失敗，公開重播12入口通過；整倉維護容量在該次整理由8,128,319,488降至8,058,056,704 bytes。還原與相依見[第五輪](arena/transfer-fifth/working-evidence/README.md)、[第七輪](arena/transfer-seventh/working-evidence/README.md)、[第八輪](arena/transfer-eighth/working-evidence/README.md)。
 
 禁止模型下載、新GPU、付費API/路由、無必要常駐/輪詢、hash/checksum/指紋/完整性機制、假設性防禦、Git歷史重寫、無用物搬HDD、改其他Repo/正式環境、投稿/假流量/Star/評論/推薦。公開只限兩Repo與既有網站。
 
