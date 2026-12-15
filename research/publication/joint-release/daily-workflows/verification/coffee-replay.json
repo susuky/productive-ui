@@ -1,0 +1,898 @@
+{
+  "task": "coffee-notes",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "events": [
+        [
+          "empty",
+          {
+            "width": 1440,
+            "height": 900,
+            "visual": [
+              1440,
+              900
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 0,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              1440,
+              900
+            ]
+          }
+        ],
+        [
+          "saved",
+          {
+            "width": 1440,
+            "height": 900,
+            "visual": [
+              1440,
+              900
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 0,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              1440,
+              900
+            ]
+          }
+        ],
+        [
+          "saved text",
+          "回甘.\n記一杯\n資料\n這杯已儲存在此裝置。\n×\n品飲手記\n排列順序\n最近喝過\n喜好最高\n最早喝過\n搜尋豆子、風味或烘豆店\n全部\n1\n值得\n再喝\n1\n沖煮方式篩選\n沖法\nV60\n義式\n愛樂壓\n法壓\n冷萃\n其他\n12.15\n/\nV60 手沖\n果丁丁・第一次沖煮\n\n烏龍茶\n\n我的咖啡筆記\n未評分\n2026 / 12 / 15\n配方\n編輯\n封存\n果丁丁・第一次沖煮\n烏龍茶\n尚未評分\n值得再喝\n\n“柑橘香，放涼後像紅茶；下次調粗一格。\n\nV60 手沖\n粉水比 1 : 15\n照這杯再沖\n咖啡豆\n18g\n注水量\n270g\n水溫\n93°C\n時間\n2:45\n\n研磨Comandante 24 格\n\n悶蒸 30 秒，分三次注水至 270 g"
+        ],
+        [
+          "saved controls",
+          [
+            {
+              "name": null,
+              "text": "記一杯",
+              "html": "<button class=\"primary new-note\" id=\"newNote\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"></use></svg><span>記一杯</span></button>"
+            },
+            {
+              "name": "關閉訊息",
+              "text": "×",
+              "html": "<button class=\"status-close\" aria-label=\"關閉訊息\" data-dismiss=\"\">×</button>"
+            },
+            {
+              "name": "清除搜尋",
+              "text": "",
+              "html": "<button id=\"clearSearch\" class=\"icon-button\" aria-label=\"清除搜尋\" hidden=\"\"><svg aria-hidden=\"true\"><use href=\"#i-close\"></use></svg></button>"
+            },
+            {
+              "name": null,
+              "text": "全部\n1",
+              "html": "<button id=\"allNotes\" aria-pressed=\"true\">全部 <span id=\"allCount\">1</span></button>"
+            },
+            {
+              "name": null,
+              "text": "值得\n再喝\n1",
+              "html": "<button id=\"favoriteNotes\" aria-pressed=\"false\"><svg aria-hidden=\"true\"><use href=\"#i-heart\"></use></svg><span class=\"sr-only\">值得</span>再喝 <span id=\"favoriteCount\">1</span></button>"
+            },
+            {
+              "name": null,
+              "text": "12.15\n/\nV60 手沖\n果丁丁・第一次沖煮\n\n烏龍茶\n\n我的咖啡筆記\n未評分",
+              "html": "<button class=\"note active\" data-open=\"cup-1797300920040-arfvm\" aria-current=\"true\"><div class=\"note-top\"><time datetime=\"2026-12-15\">12.15</time><span class=\"divider\">/</span><span>V60 手沖</span><svg aria-hidden=\"true\" class=\"note-heart\"><use href=\"#i-heart\"></use></svg></div><h2 class=\"note-title\">果丁丁・第一次沖煮</h2><p class=\"note-taste\">烏龍茶</p><div class=\"note-bottom\"><span class=\"note-roaster\">我的咖啡筆記</span><span class=\"note-score\">未評分</span></div></button>"
+            },
+            {
+              "name": null,
+              "text": "清除篩選",
+              "html": "<button id=\"resetFilters\" class=\"text-button\" hidden=\"\">清除篩選</button>"
+            },
+            {
+              "name": null,
+              "text": "筆記",
+              "html": "<button class=\"mobile-back\" data-back=\"\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-back\"></use></svg>筆記</button>"
+            },
+            {
+              "name": null,
+              "text": "配方",
+              "html": "<button type=\"button\" class=\"text-button recipe-jump\" data-recipe=\"\">配方</button>"
+            },
+            {
+              "name": "編輯這杯",
+              "text": "編輯",
+              "html": "<button class=\"icon-button\" data-edit=\"cup-1797300920040-arfvm\" aria-label=\"編輯這杯\" title=\"編輯這杯\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-edit\"></use></svg><span>編輯</span></button>"
+            },
+            {
+              "name": "封存這杯",
+              "text": "封存",
+              "html": "<button class=\"icon-button\" data-archive=\"cup-1797300920040-arfvm\" aria-label=\"封存這杯\" title=\"封存這杯\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-archive\"></use></svg><span>封存</span></button>"
+            },
+            {
+              "name": null,
+              "text": "值得再喝",
+              "html": "<button class=\"favorite-button\" data-favorite=\"cup-1797300920040-arfvm\" aria-pressed=\"true\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-heart\"></use></svg>值得再喝</button>"
+            },
+            {
+              "name": null,
+              "text": "照這杯再沖",
+              "html": "<button class=\"primary\" data-repeat=\"cup-1797300920040-arfvm\">照這杯再沖 <svg aria-hidden=\"true\" class=\"\"><use href=\"#i-arrow\"></use></svg></button>"
+            },
+            {
+              "name": "先放著並保留草稿",
+              "text": "先放著",
+              "html": "<button type=\"button\" id=\"closeForm\" class=\"pause-draft\" aria-label=\"先放著並保留草稿\">先放著</button>"
+            },
+            {
+              "name": null,
+              "text": "清除",
+              "html": "<button type=\"button\" id=\"clearRating\" class=\"text-button\" hidden=\"\">清除</button>"
+            },
+            {
+              "name": null,
+              "text": "柑橘",
+              "html": "<button type=\"button\" data-flavor=\"柑橘\" aria-pressed=\"false\">柑橘</button>"
+            },
+            {
+              "name": null,
+              "text": "莓果",
+              "html": "<button type=\"button\" data-flavor=\"莓果\" aria-pressed=\"false\">莓果</button>"
+            },
+            {
+              "name": null,
+              "text": "白花",
+              "html": "<button type=\"button\" data-flavor=\"白花\" aria-pressed=\"false\">白花</button>"
+            },
+            {
+              "name": null,
+              "text": "蜂蜜",
+              "html": "<button type=\"button\" data-flavor=\"蜂蜜\" aria-pressed=\"false\">蜂蜜</button>"
+            },
+            {
+              "name": null,
+              "text": "巧克力",
+              "html": "<button type=\"button\" data-flavor=\"巧克力\" aria-pressed=\"false\">巧克力</button>"
+            },
+            {
+              "name": null,
+              "text": "堅果",
+              "html": "<button type=\"button\" data-flavor=\"堅果\" aria-pressed=\"false\">堅果</button>"
+            },
+            {
+              "name": null,
+              "text": "焦糖",
+              "html": "<button type=\"button\" data-flavor=\"焦糖\" aria-pressed=\"false\">焦糖</button>"
+            },
+            {
+              "name": null,
+              "text": "茶感",
+              "html": "<button type=\"button\" data-flavor=\"茶感\" aria-pressed=\"false\">茶感</button>"
+            },
+            {
+              "name": null,
+              "text": "烏龍茶",
+              "html": "<button type=\"button\" data-flavor=\"烏龍茶\" aria-pressed=\"true\">烏龍茶</button>"
+            },
+            {
+              "name": null,
+              "text": "加入",
+              "html": "<button type=\"button\" id=\"addFlavor\" class=\"text-button\">加入</button>"
+            },
+            {
+              "name": "捨棄草稿",
+              "text": "捨棄",
+              "html": "<button type=\"button\" id=\"discardDraft\" class=\"text-button\" aria-label=\"捨棄草稿\">捨棄</button>"
+            },
+            {
+              "name": "儲存筆記",
+              "text": "儲存 ",
+              "html": "<button type=\"submit\" class=\"primary\" id=\"saveNote\" aria-label=\"儲存筆記\">儲存 <svg aria-hidden=\"true\" class=\"\"><use href=\"#i-check\"></use></svg></button>"
+            },
+            {
+              "name": null,
+              "text": "保留",
+              "html": "<button class=\"secondary\" id=\"cancelRemove\">保留</button>"
+            },
+            {
+              "name": null,
+              "text": "移除示範",
+              "html": "<button class=\"primary\" id=\"confirmRemove\">移除示範</button>"
+            }
+          ]
+        ],
+        [
+          "list markup",
+          "<button class=\"note active\" data-open=\"cup-1797300920040-arfvm\" aria-current=\"true\"><div class=\"note-top\"><time datetime=\"2026-12-15\">12.15</time><span class=\"divider\">/</span><span>V60 手沖</span><svg aria-hidden=\"true\" class=\"note-heart\"><use href=\"#i-heart\"></use></svg></div><h2 class=\"note-title\">果丁丁・第一次沖煮</h2><p class=\"note-taste\">烏龍茶</p><div class=\"note-bottom\"><span class=\"note-roaster\">我的咖啡筆記</span><span class=\"note-score\">未評分</span></div></button>"
+        ],
+        [
+          "archived text",
+          "回甘.\n記一杯\n資料\n已封存「果丁丁・第一次沖煮」。\n復原\n×\n品飲手記\n排列順序\n最近喝過\n喜好最高\n最早喝過\n搜尋豆子、風味或烘豆店\n全部\n0\n值得\n再喝\n0\n沖煮方式篩選\n沖法\nV60\n義式\n愛樂壓\n法壓\n冷萃\n其他\n從這一杯開始\n\n記下豆子和喝到的味道，留給下次的自己。\n\n記下第一杯"
+        ],
+        [
+          "undo controls",
+          [
+            "復原"
+          ]
+        ],
+        [
+          "native export",
+          {
+            "app": "Aftertaste",
+            "exportedAt": "2026-12-15T02:15:20.616Z",
+            "notes": [
+              {
+                "bean": "果丁丁・第一次沖煮",
+                "origin": "",
+                "roaster": "",
+                "roast": "",
+                "process": "",
+                "method": "V60 手沖",
+                "date": "2026-12-15",
+                "notes": "柑橘香，放涼後像紅茶；下次調粗一格。",
+                "duration": "2:45",
+                "grind": "Comandante 25 格",
+                "recipe": "悶蒸 30 秒，分三次注水至 270 g",
+                "dose": 18,
+                "water": 270,
+                "temperature": 93,
+                "rating": 0,
+                "flavors": [
+                  "烏龍茶"
+                ],
+                "favorite": true,
+                "id": "cup-1797300920040-arfvm",
+                "sample": false,
+                "archived": false
+              }
+            ]
+          }
+        ],
+        [
+          "imported text",
+          "回甘.\n記一杯\n資料\n已匯入 1 杯筆記。\n×\n品飲手記\n排列順序\n最近喝過\n喜好最高\n最早喝過\n搜尋豆子、風味或烘豆店\n全部\n1\n值得\n再喝\n1\n沖煮方式篩選\n沖法\nV60\n義式\n愛樂壓\n法壓\n冷萃\n其他\n12.15\n/\nV60 手沖\n果丁丁・第一次沖煮\n\n烏龍茶\n\n我的咖啡筆記\n未評分\n2026 / 12 / 15\n配方\n編輯\n封存\n果丁丁・第一次沖煮\n烏龍茶\n尚未評分\n值得再喝\n\n“柑橘香，放涼後像紅茶；下次調粗一格。\n\nV60 手沖\n粉水比 1 : 15\n照這杯再沖\n咖啡豆\n18g\n注水量\n270g\n水溫\n93°C\n時間\n2:45\n\n研磨Comandante 25 格\n\n悶蒸 30 秒，分三次注水至 270 g"
+        ],
+        [
+          "transferred",
+          {
+            "width": 1440,
+            "height": 900,
+            "visual": [
+              1440,
+              900
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 0,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              1440,
+              900
+            ]
+          }
+        ],
+        [
+          "completed",
+          "Empty → draft → reopen → save → edit → reload → archive → undo → native export → fresh import → reload."
+        ]
+      ],
+      "issues": [],
+      "firstFailure": null
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "touch": true,
+      "events": [
+        [
+          "empty",
+          {
+            "width": 390,
+            "height": 640,
+            "visual": [
+              390,
+              640
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              390,
+              640
+            ]
+          }
+        ],
+        [
+          "saved",
+          {
+            "width": 390,
+            "height": 640,
+            "visual": [
+              390,
+              640
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              390,
+              640
+            ]
+          }
+        ],
+        [
+          "saved text",
+          "這杯已儲存在此裝置。\n×\n筆記\n2026 / 12 / 15\n配方\n編輯\n封存\n果丁丁・第一次沖煮\n烏龍茶\n尚未評分\n值得再喝\n\n“柑橘香，放涼後像紅茶；下次調粗一格。\n\nV60 手沖\n粉水比 1 : 15\n照這杯再沖\n咖啡豆\n18g\n注水量\n270g\n水溫\n93°C\n時間\n2:45\n\n研磨Comandante 24 格\n\n悶蒸 30 秒，分三次注水至 270 g"
+        ],
+        [
+          "saved controls",
+          [
+            {
+              "name": null,
+              "text": "記一杯",
+              "html": "<button class=\"primary new-note\" id=\"newNote\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"></use></svg><span>記一杯</span></button>"
+            },
+            {
+              "name": null,
+              "text": "封存筆記 0",
+              "html": "<button id=\"archiveView\"><svg aria-hidden=\"true\"><use href=\"#i-archive\"></use></svg>封存筆記 <span id=\"archiveCount\">0</span></button>"
+            },
+            {
+              "name": null,
+              "text": "匯出筆記",
+              "html": "<button id=\"exportNotes\"><svg aria-hidden=\"true\"><use href=\"#i-download\"></use></svg>匯出筆記</button>"
+            },
+            {
+              "name": null,
+              "text": "匯入筆記",
+              "html": "<button id=\"importNotes\"><svg aria-hidden=\"true\"><use href=\"#i-upload\"></use></svg>匯入筆記</button>"
+            },
+            {
+              "name": null,
+              "text": "移除示範筆記",
+              "html": "<button id=\"removeExamples\" class=\"menu-example-action\" hidden=\"\">移除示範筆記</button>"
+            },
+            {
+              "name": "關閉訊息",
+              "text": "×",
+              "html": "<button class=\"status-close\" aria-label=\"關閉訊息\" data-dismiss=\"\">×</button>"
+            },
+            {
+              "name": "清除搜尋",
+              "text": "",
+              "html": "<button id=\"clearSearch\" class=\"icon-button\" aria-label=\"清除搜尋\" hidden=\"\"><svg aria-hidden=\"true\"><use href=\"#i-close\"></use></svg></button>"
+            },
+            {
+              "name": null,
+              "text": "全部 1",
+              "html": "<button id=\"allNotes\" aria-pressed=\"true\">全部 <span id=\"allCount\">1</span></button>"
+            },
+            {
+              "name": null,
+              "text": "值得再喝 1",
+              "html": "<button id=\"favoriteNotes\" aria-pressed=\"false\"><svg aria-hidden=\"true\"><use href=\"#i-heart\"></use></svg><span class=\"sr-only\">值得</span>再喝 <span id=\"favoriteCount\">1</span></button>"
+            },
+            {
+              "name": null,
+              "text": "12.15/V60 手沖果丁丁・第一次沖煮烏龍茶我的咖啡筆記未評分",
+              "html": "<button class=\"note active\" data-open=\"cup-1797300922399-4413c\" aria-current=\"true\"><div class=\"note-top\"><time datetime=\"2026-12-15\">12.15</time><span class=\"divider\">/</span><span>V60 手沖</span><svg aria-hidden=\"true\" class=\"note-heart\"><use href=\"#i-heart\"></use></svg></div><h2 class=\"note-title\">果丁丁・第一次沖煮</h2><p class=\"note-taste\">烏龍茶</p><div class=\"note-bottom\"><span class=\"note-roaster\">我的咖啡筆記</span><span class=\"note-score\">未評分</span></div></button>"
+            },
+            {
+              "name": null,
+              "text": "清除篩選",
+              "html": "<button id=\"resetFilters\" class=\"text-button\" hidden=\"\">清除篩選</button>"
+            },
+            {
+              "name": null,
+              "text": "筆記",
+              "html": "<button class=\"mobile-back\" data-back=\"\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-back\"></use></svg>筆記</button>"
+            },
+            {
+              "name": null,
+              "text": "配方",
+              "html": "<button type=\"button\" class=\"text-button recipe-jump\" data-recipe=\"\">配方</button>"
+            },
+            {
+              "name": "編輯這杯",
+              "text": "編輯",
+              "html": "<button class=\"icon-button\" data-edit=\"cup-1797300922399-4413c\" aria-label=\"編輯這杯\" title=\"編輯這杯\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-edit\"></use></svg><span>編輯</span></button>"
+            },
+            {
+              "name": "封存這杯",
+              "text": "封存",
+              "html": "<button class=\"icon-button\" data-archive=\"cup-1797300922399-4413c\" aria-label=\"封存這杯\" title=\"封存這杯\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-archive\"></use></svg><span>封存</span></button>"
+            },
+            {
+              "name": null,
+              "text": "值得再喝",
+              "html": "<button class=\"favorite-button\" data-favorite=\"cup-1797300922399-4413c\" aria-pressed=\"true\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-heart\"></use></svg>值得再喝</button>"
+            },
+            {
+              "name": null,
+              "text": "照這杯再沖",
+              "html": "<button class=\"primary\" data-repeat=\"cup-1797300922399-4413c\">照這杯再沖 <svg aria-hidden=\"true\" class=\"\"><use href=\"#i-arrow\"></use></svg></button>"
+            },
+            {
+              "name": "先放著並保留草稿",
+              "text": "先放著",
+              "html": "<button type=\"button\" id=\"closeForm\" class=\"pause-draft\" aria-label=\"先放著並保留草稿\">先放著</button>"
+            },
+            {
+              "name": null,
+              "text": "清除",
+              "html": "<button type=\"button\" id=\"clearRating\" class=\"text-button\" hidden=\"\">清除</button>"
+            },
+            {
+              "name": null,
+              "text": "柑橘",
+              "html": "<button type=\"button\" data-flavor=\"柑橘\" aria-pressed=\"false\">柑橘</button>"
+            },
+            {
+              "name": null,
+              "text": "莓果",
+              "html": "<button type=\"button\" data-flavor=\"莓果\" aria-pressed=\"false\">莓果</button>"
+            },
+            {
+              "name": null,
+              "text": "白花",
+              "html": "<button type=\"button\" data-flavor=\"白花\" aria-pressed=\"false\">白花</button>"
+            },
+            {
+              "name": null,
+              "text": "蜂蜜",
+              "html": "<button type=\"button\" data-flavor=\"蜂蜜\" aria-pressed=\"false\">蜂蜜</button>"
+            },
+            {
+              "name": null,
+              "text": "巧克力",
+              "html": "<button type=\"button\" data-flavor=\"巧克力\" aria-pressed=\"false\">巧克力</button>"
+            },
+            {
+              "name": null,
+              "text": "堅果",
+              "html": "<button type=\"button\" data-flavor=\"堅果\" aria-pressed=\"false\">堅果</button>"
+            },
+            {
+              "name": null,
+              "text": "焦糖",
+              "html": "<button type=\"button\" data-flavor=\"焦糖\" aria-pressed=\"false\">焦糖</button>"
+            },
+            {
+              "name": null,
+              "text": "茶感",
+              "html": "<button type=\"button\" data-flavor=\"茶感\" aria-pressed=\"false\">茶感</button>"
+            },
+            {
+              "name": null,
+              "text": "烏龍茶",
+              "html": "<button type=\"button\" data-flavor=\"烏龍茶\" aria-pressed=\"true\">烏龍茶</button>"
+            },
+            {
+              "name": null,
+              "text": "加入",
+              "html": "<button type=\"button\" id=\"addFlavor\" class=\"text-button\">加入</button>"
+            },
+            {
+              "name": "捨棄草稿",
+              "text": "捨棄",
+              "html": "<button type=\"button\" id=\"discardDraft\" class=\"text-button\" aria-label=\"捨棄草稿\">捨棄</button>"
+            },
+            {
+              "name": "儲存筆記",
+              "text": "儲存 ",
+              "html": "<button type=\"submit\" class=\"primary\" id=\"saveNote\" aria-label=\"儲存筆記\">儲存 <svg aria-hidden=\"true\" class=\"\"><use href=\"#i-check\"></use></svg></button>"
+            },
+            {
+              "name": null,
+              "text": "保留",
+              "html": "<button class=\"secondary\" id=\"cancelRemove\">保留</button>"
+            },
+            {
+              "name": null,
+              "text": "移除示範",
+              "html": "<button class=\"primary\" id=\"confirmRemove\">移除示範</button>"
+            }
+          ]
+        ],
+        [
+          "list markup",
+          "<button class=\"note active\" data-open=\"cup-1797300922399-4413c\" aria-current=\"true\"><div class=\"note-top\"><time datetime=\"2026-12-15\">12.15</time><span class=\"divider\">/</span><span>V60 手沖</span><svg aria-hidden=\"true\" class=\"note-heart\"><use href=\"#i-heart\"></use></svg></div><h2 class=\"note-title\">果丁丁・第一次沖煮</h2><p class=\"note-taste\">烏龍茶</p><div class=\"note-bottom\"><span class=\"note-roaster\">我的咖啡筆記</span><span class=\"note-score\">未評分</span></div></button>"
+        ],
+        [
+          "archived text",
+          "回甘.\n記一杯\n資料\n已封存「果丁丁・第一次沖煮」。\n復原\n×\n品飲手記\n排列順序\n最近喝過\n喜好最高\n最早喝過\n搜尋豆子、風味或烘豆店\n全部\n0\n值得\n再喝\n0\n沖煮方式篩選\n沖法\nV60\n義式\n愛樂壓\n法壓\n冷萃\n其他\n從這一杯開始\n\n記下豆子和喝到的味道，留給下次的自己。\n\n記下第一杯"
+        ],
+        [
+          "undo controls",
+          [
+            "復原"
+          ]
+        ],
+        [
+          "native export",
+          {
+            "app": "Aftertaste",
+            "exportedAt": "2026-12-15T02:15:23.047Z",
+            "notes": [
+              {
+                "bean": "果丁丁・第一次沖煮",
+                "origin": "",
+                "roaster": "",
+                "roast": "",
+                "process": "",
+                "method": "V60 手沖",
+                "date": "2026-12-15",
+                "notes": "柑橘香，放涼後像紅茶；下次調粗一格。",
+                "duration": "2:45",
+                "grind": "Comandante 25 格",
+                "recipe": "悶蒸 30 秒，分三次注水至 270 g",
+                "dose": 18,
+                "water": 270,
+                "temperature": 93,
+                "rating": 0,
+                "flavors": [
+                  "烏龍茶"
+                ],
+                "favorite": true,
+                "id": "cup-1797300922399-4413c",
+                "sample": false,
+                "archived": false
+              }
+            ]
+          }
+        ],
+        [
+          "imported text",
+          "回甘.\n記一杯\n資料\n已匯入 1 杯筆記。\n×\n品飲手記\n排列順序\n最近喝過\n喜好最高\n最早喝過\n搜尋豆子、風味或烘豆店\n全部\n1\n值得\n再喝\n1\n沖煮方式篩選\n沖法\nV60\n義式\n愛樂壓\n法壓\n冷萃\n其他\n12.15\n/\nV60 手沖\n果丁丁・第一次沖煮\n\n烏龍茶\n\n我的咖啡筆記\n未評分"
+        ],
+        [
+          "transferred",
+          {
+            "width": 390,
+            "height": 640,
+            "visual": [
+              390,
+              640
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              390,
+              640
+            ]
+          }
+        ],
+        [
+          "completed",
+          "Empty → draft → reopen → save → edit → reload → archive → undo → native export → fresh import → reload."
+        ]
+      ],
+      "issues": [],
+      "firstFailure": null
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "touch": true,
+      "events": [
+        [
+          "empty",
+          {
+            "width": 320,
+            "height": 480,
+            "visual": [
+              320,
+              480
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              320,
+              562
+            ]
+          }
+        ],
+        [
+          "saved",
+          {
+            "width": 320,
+            "height": 480,
+            "visual": [
+              320,
+              480
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              320,
+              617
+            ]
+          }
+        ],
+        [
+          "saved text",
+          "這杯已儲存在此裝置。\n×\n筆記\n2026 / 12 / 15\n配方\n編輯\n封存\n果丁丁・第一次沖煮\n烏龍茶\n尚未評分\n值得再喝\n\n“柑橘香，放涼後像紅茶；下次調粗一格。\n\nV60 手沖\n粉水比 1 : 15\n照這杯再沖\n咖啡豆\n18g\n注水量\n270g\n水溫\n93°C\n時間\n2:45\n\n研磨Comandante 24 格\n\n悶蒸 30 秒，分三次注水至 270 g"
+        ],
+        [
+          "saved controls",
+          [
+            {
+              "name": null,
+              "text": "記一杯",
+              "html": "<button class=\"primary new-note\" id=\"newNote\"><svg aria-hidden=\"true\"><use href=\"#i-plus\"></use></svg><span>記一杯</span></button>"
+            },
+            {
+              "name": null,
+              "text": "封存筆記 0",
+              "html": "<button id=\"archiveView\"><svg aria-hidden=\"true\"><use href=\"#i-archive\"></use></svg>封存筆記 <span id=\"archiveCount\">0</span></button>"
+            },
+            {
+              "name": null,
+              "text": "匯出筆記",
+              "html": "<button id=\"exportNotes\"><svg aria-hidden=\"true\"><use href=\"#i-download\"></use></svg>匯出筆記</button>"
+            },
+            {
+              "name": null,
+              "text": "匯入筆記",
+              "html": "<button id=\"importNotes\"><svg aria-hidden=\"true\"><use href=\"#i-upload\"></use></svg>匯入筆記</button>"
+            },
+            {
+              "name": null,
+              "text": "移除示範筆記",
+              "html": "<button id=\"removeExamples\" class=\"menu-example-action\" hidden=\"\">移除示範筆記</button>"
+            },
+            {
+              "name": "關閉訊息",
+              "text": "×",
+              "html": "<button class=\"status-close\" aria-label=\"關閉訊息\" data-dismiss=\"\">×</button>"
+            },
+            {
+              "name": "清除搜尋",
+              "text": "",
+              "html": "<button id=\"clearSearch\" class=\"icon-button\" aria-label=\"清除搜尋\" hidden=\"\"><svg aria-hidden=\"true\"><use href=\"#i-close\"></use></svg></button>"
+            },
+            {
+              "name": null,
+              "text": "全部 1",
+              "html": "<button id=\"allNotes\" aria-pressed=\"true\">全部 <span id=\"allCount\">1</span></button>"
+            },
+            {
+              "name": null,
+              "text": "值得再喝 1",
+              "html": "<button id=\"favoriteNotes\" aria-pressed=\"false\"><svg aria-hidden=\"true\"><use href=\"#i-heart\"></use></svg><span class=\"sr-only\">值得</span>再喝 <span id=\"favoriteCount\">1</span></button>"
+            },
+            {
+              "name": null,
+              "text": "12.15/V60 手沖果丁丁・第一次沖煮烏龍茶我的咖啡筆記未評分",
+              "html": "<button class=\"note active\" data-open=\"cup-1797300924849-5jw84\" aria-current=\"true\"><div class=\"note-top\"><time datetime=\"2026-12-15\">12.15</time><span class=\"divider\">/</span><span>V60 手沖</span><svg aria-hidden=\"true\" class=\"note-heart\"><use href=\"#i-heart\"></use></svg></div><h2 class=\"note-title\">果丁丁・第一次沖煮</h2><p class=\"note-taste\">烏龍茶</p><div class=\"note-bottom\"><span class=\"note-roaster\">我的咖啡筆記</span><span class=\"note-score\">未評分</span></div></button>"
+            },
+            {
+              "name": null,
+              "text": "清除篩選",
+              "html": "<button id=\"resetFilters\" class=\"text-button\" hidden=\"\">清除篩選</button>"
+            },
+            {
+              "name": null,
+              "text": "筆記",
+              "html": "<button class=\"mobile-back\" data-back=\"\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-back\"></use></svg>筆記</button>"
+            },
+            {
+              "name": null,
+              "text": "配方",
+              "html": "<button type=\"button\" class=\"text-button recipe-jump\" data-recipe=\"\">配方</button>"
+            },
+            {
+              "name": "編輯這杯",
+              "text": "編輯",
+              "html": "<button class=\"icon-button\" data-edit=\"cup-1797300924849-5jw84\" aria-label=\"編輯這杯\" title=\"編輯這杯\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-edit\"></use></svg><span>編輯</span></button>"
+            },
+            {
+              "name": "封存這杯",
+              "text": "封存",
+              "html": "<button class=\"icon-button\" data-archive=\"cup-1797300924849-5jw84\" aria-label=\"封存這杯\" title=\"封存這杯\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-archive\"></use></svg><span>封存</span></button>"
+            },
+            {
+              "name": null,
+              "text": "值得再喝",
+              "html": "<button class=\"favorite-button\" data-favorite=\"cup-1797300924849-5jw84\" aria-pressed=\"true\"><svg aria-hidden=\"true\" class=\"\"><use href=\"#i-heart\"></use></svg>值得再喝</button>"
+            },
+            {
+              "name": null,
+              "text": "照這杯再沖",
+              "html": "<button class=\"primary\" data-repeat=\"cup-1797300924849-5jw84\">照這杯再沖 <svg aria-hidden=\"true\" class=\"\"><use href=\"#i-arrow\"></use></svg></button>"
+            },
+            {
+              "name": "先放著並保留草稿",
+              "text": "先放著",
+              "html": "<button type=\"button\" id=\"closeForm\" class=\"pause-draft\" aria-label=\"先放著並保留草稿\">先放著</button>"
+            },
+            {
+              "name": null,
+              "text": "清除",
+              "html": "<button type=\"button\" id=\"clearRating\" class=\"text-button\" hidden=\"\">清除</button>"
+            },
+            {
+              "name": null,
+              "text": "柑橘",
+              "html": "<button type=\"button\" data-flavor=\"柑橘\" aria-pressed=\"false\">柑橘</button>"
+            },
+            {
+              "name": null,
+              "text": "莓果",
+              "html": "<button type=\"button\" data-flavor=\"莓果\" aria-pressed=\"false\">莓果</button>"
+            },
+            {
+              "name": null,
+              "text": "白花",
+              "html": "<button type=\"button\" data-flavor=\"白花\" aria-pressed=\"false\">白花</button>"
+            },
+            {
+              "name": null,
+              "text": "蜂蜜",
+              "html": "<button type=\"button\" data-flavor=\"蜂蜜\" aria-pressed=\"false\">蜂蜜</button>"
+            },
+            {
+              "name": null,
+              "text": "巧克力",
+              "html": "<button type=\"button\" data-flavor=\"巧克力\" aria-pressed=\"false\">巧克力</button>"
+            },
+            {
+              "name": null,
+              "text": "堅果",
+              "html": "<button type=\"button\" data-flavor=\"堅果\" aria-pressed=\"false\">堅果</button>"
+            },
+            {
+              "name": null,
+              "text": "焦糖",
+              "html": "<button type=\"button\" data-flavor=\"焦糖\" aria-pressed=\"false\">焦糖</button>"
+            },
+            {
+              "name": null,
+              "text": "茶感",
+              "html": "<button type=\"button\" data-flavor=\"茶感\" aria-pressed=\"false\">茶感</button>"
+            },
+            {
+              "name": null,
+              "text": "烏龍茶",
+              "html": "<button type=\"button\" data-flavor=\"烏龍茶\" aria-pressed=\"true\">烏龍茶</button>"
+            },
+            {
+              "name": null,
+              "text": "加入",
+              "html": "<button type=\"button\" id=\"addFlavor\" class=\"text-button\">加入</button>"
+            },
+            {
+              "name": "捨棄草稿",
+              "text": "捨棄",
+              "html": "<button type=\"button\" id=\"discardDraft\" class=\"text-button\" aria-label=\"捨棄草稿\">捨棄</button>"
+            },
+            {
+              "name": "儲存筆記",
+              "text": "儲存 ",
+              "html": "<button type=\"submit\" class=\"primary\" id=\"saveNote\" aria-label=\"儲存筆記\">儲存 <svg aria-hidden=\"true\" class=\"\"><use href=\"#i-check\"></use></svg></button>"
+            },
+            {
+              "name": null,
+              "text": "保留",
+              "html": "<button class=\"secondary\" id=\"cancelRemove\">保留</button>"
+            },
+            {
+              "name": null,
+              "text": "移除示範",
+              "html": "<button class=\"primary\" id=\"confirmRemove\">移除示範</button>"
+            }
+          ]
+        ],
+        [
+          "list markup",
+          "<button class=\"note active\" data-open=\"cup-1797300924849-5jw84\" aria-current=\"true\"><div class=\"note-top\"><time datetime=\"2026-12-15\">12.15</time><span class=\"divider\">/</span><span>V60 手沖</span><svg aria-hidden=\"true\" class=\"note-heart\"><use href=\"#i-heart\"></use></svg></div><h2 class=\"note-title\">果丁丁・第一次沖煮</h2><p class=\"note-taste\">烏龍茶</p><div class=\"note-bottom\"><span class=\"note-roaster\">我的咖啡筆記</span><span class=\"note-score\">未評分</span></div></button>"
+        ],
+        [
+          "archived text",
+          "回甘.\n記一杯\n資料\n已封存「果丁丁・第一次沖煮」。\n復原\n×\n品飲手記\n排列順序\n最近喝過\n喜好最高\n最早喝過\n搜尋豆子、風味或烘豆店\n全部\n0\n值得\n再喝\n0\n沖煮方式篩選\n沖法\nV60\n義式\n愛樂壓\n法壓\n冷萃\n其他\n從這一杯開始\n\n記下豆子和喝到的味道，留給下次的自己。\n\n記下第一杯"
+        ],
+        [
+          "undo controls",
+          [
+            "復原"
+          ]
+        ],
+        [
+          "native export",
+          {
+            "app": "Aftertaste",
+            "exportedAt": "2026-12-15T02:15:25.481Z",
+            "notes": [
+              {
+                "bean": "果丁丁・第一次沖煮",
+                "origin": "",
+                "roaster": "",
+                "roast": "",
+                "process": "",
+                "method": "V60 手沖",
+                "date": "2026-12-15",
+                "notes": "柑橘香，放涼後像紅茶；下次調粗一格。",
+                "duration": "2:45",
+                "grind": "Comandante 25 格",
+                "recipe": "悶蒸 30 秒，分三次注水至 270 g",
+                "dose": 18,
+                "water": 270,
+                "temperature": 93,
+                "rating": 0,
+                "flavors": [
+                  "烏龍茶"
+                ],
+                "favorite": true,
+                "id": "cup-1797300924849-5jw84",
+                "sample": false,
+                "archived": false
+              }
+            ]
+          }
+        ],
+        [
+          "imported text",
+          "回甘.\n記一杯\n資料\n已移除示範筆記。\n復原\n×\n從這一杯開始\n\n記下豆子和喝到的味道，留給下次的自己。\n\n記下第一杯"
+        ],
+        [
+          "transferred",
+          {
+            "width": 320,
+            "height": 480,
+            "visual": [
+              320,
+              480
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              320,
+              617
+            ]
+          }
+        ],
+        [
+          "completed",
+          "Empty → draft → reopen → save → edit → reload → archive → undo → native export → fresh import → reload."
+        ]
+      ],
+      "issues": [],
+      "firstFailure": null
+    }
+  ],
+  "browser": "159.0.8154.6"
+}

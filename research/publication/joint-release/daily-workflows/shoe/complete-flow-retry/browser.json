@@ -1,0 +1,660 @@
+{
+  "task": "shoe-bench",
+  "runs": [
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "events": [
+        [
+          "draft reopened",
+          {
+            "客人姓名": "測試客人 林先生",
+            "電話": "0900000000",
+            "鞋款與原始鞋況": "棕色皮靴；右腳後跟磨損。",
+            "維修工作": "更換雙腳鞋跟與保養",
+            "報價（NT$）": "1250",
+            "累計已收（NT$）": "500",
+            "取件日期": "2026-12-20",
+            "取件時間": "16:30",
+            "客人交代": "先完成右腳，再確認兩側高度。"
+          }
+        ],
+        [
+          "payment undo redo",
+          "500 → 1250 → 500 → 1250; balance 750 → 0 → 750 → 0."
+        ],
+        [
+          "history",
+          "進度記錄 · 9\n12/15 11:12\n重做進度 · 已取件\n12/15 11:12\n撤回進度 · 已取件\n12/15 11:12\n客人已取件\n12/15 11:12\n已通知客人\n12/15 11:12\n維修完成\n12/15 11:12\n重做收款 · 已收 NT$ 1,250 · 尚欠 NT$ 0\n累計已收\n12/15 11:12\n撤回收款 NT$ 750\n累計已收\n12/15 11:12\n收款 NT$ 750 · 累計 NT$ 1,250 已撤回\n累計已收\n12/15 11:12\n接件"
+        ],
+        [
+          "collected",
+          {
+            "width": 1440,
+            "height": 900,
+            "visual": [
+              1440,
+              900
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 0,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              1440,
+              959
+            ]
+          }
+        ],
+        [
+          "exported record",
+          {
+            "id": "job-1",
+            "stage": "collected",
+            "quote": "1250",
+            "amountReceived": "1250",
+            "photo": "shoe.jpg",
+            "history": [
+              {
+                "at": "2026-12-15T02:12:29.469Z",
+                "type": "create",
+                "text": "接件"
+              },
+              {
+                "at": "2026-12-15T02:12:29.894Z",
+                "type": "payment",
+                "text": "收款 NT$ 750 · 累計 NT$ 1,250",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "received": "750",
+                "undoneAt": "2026-12-15T02:12:30.157Z"
+              },
+              {
+                "at": "2026-12-15T02:12:30.157Z",
+                "type": "payment-undo",
+                "text": "撤回收款 NT$ 750",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                }
+              },
+              {
+                "at": "2026-12-15T02:12:30.425Z",
+                "type": "payment",
+                "text": "重做收款 · 已收 NT$ 1,250 · 尚欠 NT$ 0",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "received": "750",
+                "redoOf": "2026-12-15T02:12:29.894Z"
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:30.691Z",
+                "text": "維修完成",
+                "from": "repair",
+                "to": "ready",
+                "field": "finishedAt",
+                "previousValue": null
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:30.956Z",
+                "text": "已通知客人",
+                "from": "ready",
+                "to": "notified",
+                "field": "notifiedAt",
+                "previousValue": null
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:31.224Z",
+                "text": "客人已取件",
+                "from": "notified",
+                "to": "collected",
+                "field": "collectedAt",
+                "previousValue": null
+              },
+              {
+                "at": "2026-12-15T02:12:31.491Z",
+                "type": "stage-undo",
+                "text": "撤回進度 · 已取件",
+                "from": "collected",
+                "to": "notified",
+                "targetAt": "2026-12-15T02:12:31.224Z"
+              },
+              {
+                "at": "2026-12-15T02:12:31.863Z",
+                "type": "stage-redo",
+                "text": "重做進度 · 已取件",
+                "from": "notified",
+                "to": "collected",
+                "targetAt": "2026-12-15T02:12:31.224Z"
+              }
+            ],
+            "drafts": [
+              "new"
+            ]
+          }
+        ],
+        [
+          "receiver text",
+          "跳到維修工作\n履\n履修所 店務\n此裝置保存\n資料\n＋ 接件\n工作清單\n1 張維修單\n待修\n0\n可通知\n0\n待取件\n0\n已取件\n1\n已取消\n0\n全部\n1\n搜尋維修單\n還有一張接件草稿\n繼續接件\n測試客人 林先生\n#001\n棕色皮靴；右腳後跟磨損。\n12/20 16:30\nNT$ 1,250\n已取件\n#001\n已取件\n編輯\n測試客人 林先生\n\n棕色皮靴；右腳後跟磨損。\n\n0900000000\n約定取件\n12/20 16:30\n改時間\n維修工作\n\n更換雙腳鞋跟與保養\n\n客人交代\n\n先完成右腳，再確認兩側高度。\n\n進度記錄 · 9\n報價\nNT$ 1,250\n已收\nNT$ 1,250\n尚欠\nNT$ 0\n已付清\n撤回收款\n⋯"
+        ],
+        [
+          "original photo opened",
+          [
+            1440,
+            1000
+          ]
+        ],
+        [
+          "original-photo",
+          {
+            "width": 1440,
+            "height": 900,
+            "visual": [
+              1440,
+              900
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 0,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              1440,
+              900
+            ]
+          }
+        ],
+        [
+          "transferred",
+          {
+            "width": 1440,
+            "height": 900,
+            "visual": [
+              1440,
+              900
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 0,
+            "scroll": [
+              0,
+              0
+            ],
+            "content": [
+              1440,
+              900
+            ]
+          }
+        ],
+        [
+          "completed",
+          "Create with photograph → retain draft → reopen → deposit + balance → payment undo/redo → repair/notified/collected → stage undo/reload/redo → new draft → export → fresh import/reload → view original photograph."
+        ]
+      ],
+      "issues": [],
+      "firstFailure": null
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "touch": true,
+      "events": [
+        [
+          "draft reopened",
+          {
+            "客人姓名": "測試客人 林先生",
+            "電話": "0900000000",
+            "鞋款與原始鞋況": "棕色皮靴；右腳後跟磨損。",
+            "維修工作": "更換雙腳鞋跟與保養",
+            "報價（NT$）": "1250",
+            "累計已收（NT$）": "500",
+            "取件日期": "2026-12-20",
+            "取件時間": "16:30",
+            "客人交代": "先完成右腳，再確認兩側高度。"
+          }
+        ],
+        [
+          "payment undo redo",
+          "500 → 1250 → 500 → 1250; balance 750 → 0 → 750 → 0."
+        ],
+        [
+          "history",
+          "進度記錄 · 9\n12/15 11:12\n重做進度 · 已取件\n12/15 11:12\n撤回進度 · 已取件\n12/15 11:12\n客人已取件\n12/15 11:12\n已通知客人\n12/15 11:12\n維修完成\n12/15 11:12\n重做收款 · 已收 NT$ 1,250 · 尚欠 NT$ 0\n累計已收\n12/15 11:12\n撤回收款 NT$ 750\n累計已收\n12/15 11:12\n收款 NT$ 750 · 累計 NT$ 1,250 已撤回\n累計已收\n12/15 11:12\n接件"
+        ],
+        [
+          "collected",
+          {
+            "width": 390,
+            "height": 640,
+            "visual": [
+              390,
+              640
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              1
+            ],
+            "content": [
+              390,
+              1335
+            ]
+          }
+        ],
+        [
+          "exported record",
+          {
+            "id": "job-1",
+            "stage": "collected",
+            "quote": "1250",
+            "amountReceived": "1250",
+            "photo": "shoe.jpg",
+            "history": [
+              {
+                "at": "2026-12-15T02:12:34.824Z",
+                "type": "create",
+                "text": "接件"
+              },
+              {
+                "at": "2026-12-15T02:12:35.173Z",
+                "type": "payment",
+                "text": "收款 NT$ 750 · 累計 NT$ 1,250",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "received": "750",
+                "undoneAt": "2026-12-15T02:12:35.472Z"
+              },
+              {
+                "at": "2026-12-15T02:12:35.472Z",
+                "type": "payment-undo",
+                "text": "撤回收款 NT$ 750",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                }
+              },
+              {
+                "at": "2026-12-15T02:12:35.756Z",
+                "type": "payment",
+                "text": "重做收款 · 已收 NT$ 1,250 · 尚欠 NT$ 0",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "received": "750",
+                "redoOf": "2026-12-15T02:12:35.173Z"
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:36.038Z",
+                "text": "維修完成",
+                "from": "repair",
+                "to": "ready",
+                "field": "finishedAt",
+                "previousValue": null
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:36.339Z",
+                "text": "已通知客人",
+                "from": "ready",
+                "to": "notified",
+                "field": "notifiedAt",
+                "previousValue": null
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:36.638Z",
+                "text": "客人已取件",
+                "from": "notified",
+                "to": "collected",
+                "field": "collectedAt",
+                "previousValue": null
+              },
+              {
+                "at": "2026-12-15T02:12:36.921Z",
+                "type": "stage-undo",
+                "text": "撤回進度 · 已取件",
+                "from": "collected",
+                "to": "notified",
+                "targetAt": "2026-12-15T02:12:36.638Z"
+              },
+              {
+                "at": "2026-12-15T02:12:37.289Z",
+                "type": "stage-redo",
+                "text": "重做進度 · 已取件",
+                "from": "notified",
+                "to": "collected",
+                "targetAt": "2026-12-15T02:12:36.638Z"
+              }
+            ],
+            "drafts": [
+              "new"
+            ]
+          }
+        ],
+        [
+          "receiver text",
+          "跳到維修工作\n履修所\n資料\n工作清單\n＋ 接件\n待修\n0\n可通知\n0\n待取件\n0\n已取件\n1\n已取消\n0\n全部\n1\n搜尋維修單\n還有一張接件草稿\n繼續接件\n測試客人 林先生\n#001\n棕色皮靴；右腳後跟磨損。\n12/20 16:30\nNT$ 1,250\n已取件"
+        ],
+        [
+          "original photo opened",
+          [
+            1440,
+            1000
+          ]
+        ],
+        [
+          "original-photo",
+          {
+            "width": 390,
+            "height": 640,
+            "visual": [
+              390,
+              640
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              1
+            ],
+            "content": [
+              390,
+              641
+            ]
+          }
+        ],
+        [
+          "transferred",
+          {
+            "width": 390,
+            "height": 640,
+            "visual": [
+              390,
+              640
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              1
+            ],
+            "content": [
+              390,
+              641
+            ]
+          }
+        ],
+        [
+          "completed",
+          "Create with photograph → retain draft → reopen → deposit + balance → payment undo/redo → repair/notified/collected → stage undo/reload/redo → new draft → export → fresh import/reload → view original photograph."
+        ]
+      ],
+      "issues": [],
+      "firstFailure": null
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "touch": true,
+      "events": [
+        [
+          "draft reopened",
+          {
+            "客人姓名": "測試客人 林先生",
+            "電話": "0900000000",
+            "鞋款與原始鞋況": "棕色皮靴；右腳後跟磨損。",
+            "維修工作": "更換雙腳鞋跟與保養",
+            "報價（NT$）": "1250",
+            "累計已收（NT$）": "500",
+            "取件日期": "2026-12-20",
+            "取件時間": "16:30",
+            "客人交代": "先完成右腳，再確認兩側高度。"
+          }
+        ],
+        [
+          "payment undo redo",
+          "500 → 1250 → 500 → 1250; balance 750 → 0 → 750 → 0."
+        ],
+        [
+          "history",
+          "進度記錄 · 9\n12/15 11:12\n重做進度 · 已取件\n12/15 11:12\n撤回進度 · 已取件\n12/15 11:12\n客人已取件\n12/15 11:12\n已通知客人\n12/15 11:12\n維修完成\n12/15 11:12\n重做收款 · 已收 NT$ 1,250 · 尚欠 NT$ 0\n累計已收\n12/15 11:12\n撤回收款 NT$ 750\n累計已收\n12/15 11:12\n收款 NT$ 750 · 累計 NT$ 1,250 已撤回\n累計已收\n12/15 11:12\n接件"
+        ],
+        [
+          "collected",
+          {
+            "width": 320,
+            "height": 480,
+            "visual": [
+              320,
+              480
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              163
+            ],
+            "content": [
+              320,
+              1366
+            ]
+          }
+        ],
+        [
+          "exported record",
+          {
+            "id": "job-1",
+            "stage": "collected",
+            "quote": "1250",
+            "amountReceived": "1250",
+            "photo": "shoe.jpg",
+            "history": [
+              {
+                "at": "2026-12-15T02:12:39.561Z",
+                "type": "create",
+                "text": "接件"
+              },
+              {
+                "at": "2026-12-15T02:12:39.889Z",
+                "type": "payment",
+                "text": "收款 NT$ 750 · 累計 NT$ 1,250",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "received": "750",
+                "undoneAt": "2026-12-15T02:12:40.171Z"
+              },
+              {
+                "at": "2026-12-15T02:12:40.171Z",
+                "type": "payment-undo",
+                "text": "撤回收款 NT$ 750",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                }
+              },
+              {
+                "at": "2026-12-15T02:12:40.471Z",
+                "type": "payment",
+                "text": "重做收款 · 已收 NT$ 1,250 · 尚欠 NT$ 0",
+                "from": {
+                  "quote": "1250",
+                  "amountReceived": "500"
+                },
+                "to": {
+                  "quote": "1250",
+                  "amountReceived": "1250"
+                },
+                "received": "750",
+                "redoOf": "2026-12-15T02:12:39.889Z"
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:40.771Z",
+                "text": "維修完成",
+                "from": "repair",
+                "to": "ready",
+                "field": "finishedAt",
+                "previousValue": null
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:41.055Z",
+                "text": "已通知客人",
+                "from": "ready",
+                "to": "notified",
+                "field": "notifiedAt",
+                "previousValue": null
+              },
+              {
+                "type": "stage",
+                "at": "2026-12-15T02:12:41.339Z",
+                "text": "客人已取件",
+                "from": "notified",
+                "to": "collected",
+                "field": "collectedAt",
+                "previousValue": null
+              },
+              {
+                "at": "2026-12-15T02:12:41.656Z",
+                "type": "stage-undo",
+                "text": "撤回進度 · 已取件",
+                "from": "collected",
+                "to": "notified",
+                "targetAt": "2026-12-15T02:12:41.339Z"
+              },
+              {
+                "at": "2026-12-15T02:12:42.041Z",
+                "type": "stage-redo",
+                "text": "重做進度 · 已取件",
+                "from": "notified",
+                "to": "collected",
+                "targetAt": "2026-12-15T02:12:41.339Z"
+              }
+            ],
+            "drafts": [
+              "new"
+            ]
+          }
+        ],
+        [
+          "receiver text",
+          "跳到維修工作\n履修所\n資料\n工作清單\n＋ 接件\n待修\n0\n可通知\n0\n待取件\n0\n已取件\n1\n已取消\n0\n全部\n1\n搜尋維修單\n還有一張接件草稿\n繼續接件\n測試客人 林先生\n#001\n棕色皮靴；右腳後跟磨損。\n12/20 16:30\nNT$ 1,250\n已取件"
+        ],
+        [
+          "original photo opened",
+          [
+            1440,
+            1000
+          ]
+        ],
+        [
+          "original-photo",
+          {
+            "width": 320,
+            "height": 480,
+            "visual": [
+              320,
+              480
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              138
+            ],
+            "content": [
+              320,
+              643
+            ]
+          }
+        ],
+        [
+          "transferred",
+          {
+            "width": 320,
+            "height": 480,
+            "visual": [
+              320,
+              480
+            ],
+            "scale": 1,
+            "dpr": 1,
+            "maxTouchPoints": 1,
+            "scroll": [
+              0,
+              138
+            ],
+            "content": [
+              320,
+              643
+            ]
+          }
+        ],
+        [
+          "completed",
+          "Create with photograph → retain draft → reopen → deposit + balance → payment undo/redo → repair/notified/collected → stage undo/reload/redo → new draft → export → fresh import/reload → view original photograph."
+        ]
+      ],
+      "issues": [],
+      "firstFailure": null
+    }
+  ],
+  "browser": "159.0.8154.6"
+}

@@ -1,0 +1,21 @@
+const fs=require('fs'); const {trial}=require('../transfer-tenth/input-preparation/private/harness.cjs');
+const out='.artifacts/joint-iteration/work-exploration-coffee/first-observation'; fs.mkdirSync(out,{recursive:true});
+trial('coffee-notes',async({fresh,hit,shot,event,base,width})=>{
+ const p=await fresh(); await p.goto(base+'/apps/coffee-notes/index.html');
+ await shot(p,'initial');
+ event('initial text',await p.locator('body').innerText());
+ await hit(p.getByRole('button',{name:'記一杯',exact:true}));
+ await p.locator('[name=bean]').fill('果丁丁・第一次沖煮');
+ await p.locator('[name=dose]').fill('18');
+ await p.locator('[name=water]').fill('270');
+ await p.locator('[name=temperature]').fill('93');
+ await p.locator('[name=duration]').fill('2:45');
+ await p.locator('[name=grind]').fill('Comandante 24 格');
+ await p.locator('[name=recipe]').fill('悶蒸 30 秒，分三次注水至 270 g');
+ await p.locator('[name=notes]').fill('柑橘香，放涼後像紅茶；下次調粗一格。');
+ await shot(p,'draft');
+ await hit(p.getByRole('button',{name:'先放著並保留草稿'}));
+ await p.reload(); event('reopened text',await p.locator('body').innerText());
+ await shot(p,'reopened');
+ console.log(JSON.stringify({width,text:await p.locator('body').innerText()}));
+},{root:'docs',out}).catch(e=>{console.error(e);process.exitCode=1});
