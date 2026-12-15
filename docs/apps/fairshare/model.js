@@ -31,6 +31,32 @@ const Fair = (() => {
     }
     return parts
   }
+  // Restaurant payments are independent of the dish shares and discount.
+  function settle(paid,{net,total,difference}) {
+    if(!Array.isArray(paid)||paid.length!==net.length||paid.some(v=>!Number.isSafeInteger(v)||v<0))throw Error('Check the amount paid by each diner.')
+    const sum=paid.reduce((a,b)=>a+b,0)
+    if(!Number.isSafeInteger(sum))throw Error('Payments are too large.')
+    const gap=total-sum,transfers=[]
+    if(gap||difference)return {gap,transfers}
+    const owing=[],receiving=[]
+    net.forEach((share,i)=>{
+      const due=share-paid[i]
+      if(due)(due>0?owing:receiving).push({i,left:Math.abs(due)})
+    })
+    const largestFirst=(a,b)=>b.left-a.left
+    owing.sort(largestFirst)
+    receiving.sort(largestFirst)
+    let j=0
+    for(const payer of owing)while(payer.left){
+      const recipient=receiving[j]
+      const amount=Math.min(payer.left,recipient.left)
+      transfers.push({from:payer.i,to:recipient.i,amount})
+      payer.left-=amount
+      recipient.left-=amount
+      if(!recipient.left)j++
+    }
+    return {gap,transfers}
+  }
   function split(bill) {
     const {people,items,discount,mode,expected}=bill
     const zeros=()=>people.map(()=>0)
@@ -52,7 +78,9 @@ const Fair = (() => {
     const credit=off?distribute(off,gross,zeros()):zeros()
     const net=gross.map((v,i)=>v-credit[i])
     const total=subtotal-off
-    return {rows,subtotal,gross,off,credit,net,total,difference:expected===null?0:expected-total}
+    const result={rows,subtotal,gross,off,credit,net,total,difference:expected===null?0:expected-total}
+    if(bill.paid!==undefined)result.settlement=settle(bill.paid,result)
+    return result
   }
   function verify(bill) {
     const {name,currency,people,items,mode,expected}=bill
@@ -74,5 +102,5 @@ const Fair = (() => {
       [bill.name,'Total',decimal(s.total),...s.net.map(decimal)]]
     return rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n'
   }
-  return {cents,split,verify,decimal,csv}
+  return {cents,split,verify,decimal,csv,settle}
 })()

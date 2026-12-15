@@ -1,0 +1,122 @@
+{
+  "browser": "159.0.8154.6",
+  "input": {
+    "name": "午餐小聚",
+    "people": [
+      "怡然",
+      "阿成",
+      "珮琪",
+      "林"
+    ],
+    "currency": "TWD",
+    "items": [
+      {
+        "name": "多人分享餐",
+        "amount": 4001,
+        "shares": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "discount": 0,
+    "mode": "amount",
+    "expected": 4001
+  },
+  "events": [
+    {
+      "title": "Four diners",
+      "open": "珮琪",
+      "people": [
+        "怡然",
+        "阿成",
+        "珮琪",
+        "林"
+      ],
+      "paid": [
+        2601,
+        0,
+        1400,
+        0
+      ],
+      "plan": "阿成 pays 怡然\nNT$10.00\n林 pays 怡然\nNT$6.00\n林 pays 珮琪\nNT$4.00"
+    },
+    {
+      "title": "Remove the second diner",
+      "open": "珮琪",
+      "people": [
+        "怡然",
+        "珮琪",
+        "林"
+      ],
+      "paid": [
+        2601,
+        1400,
+        0
+      ],
+      "plan": "林 pays 怡然\nNT$12.67\n林 pays 珮琪\nNT$0.66"
+    },
+    {
+      "title": "Reload",
+      "open": "珮琪",
+      "people": [
+        "怡然",
+        "珮琪",
+        "林"
+      ],
+      "paid": [
+        2601,
+        1400,
+        0
+      ],
+      "plan": "林 pays 怡然\nNT$12.67\n林 pays 珮琪\nNT$0.66"
+    },
+    {
+      "title": "Rename a payer and add a diner",
+      "open": "佩琪",
+      "people": [
+        "怡然",
+        "佩琪",
+        "林",
+        "小智"
+      ],
+      "paid": [
+        2601,
+        1400,
+        0,
+        0
+      ],
+      "plan": "林 pays 怡然\nNT$10.00\n小智 pays 怡然\nNT$6.00\n小智 pays 佩琪\nNT$4.00"
+    },
+    {
+      "title": "Undo both changes",
+      "open": "珮琪",
+      "people": [
+        "怡然",
+        "阿成",
+        "珮琪",
+        "林"
+      ],
+      "paid": [
+        2601,
+        0,
+        1400,
+        0
+      ],
+      "plan": "阿成 pays 怡然\nNT$10.00\n林 pays 怡然\nNT$6.00\n林 pays 珮琪\nNT$4.00"
+    }
+  ],
+  "payerRemoval": "Reassign 怡然’s NT$26.01 in Payments before removing this diner.",
+  "unsaved": {
+    "warning": "Changes are unsaved. Download a JSON copy in Files or free browser space.",
+    "status": "Unsaved",
+    "previous": null
+  },
+  "restored": [
+    3000,
+    0,
+    1050
+  ]
+}

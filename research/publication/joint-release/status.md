@@ -2,6 +2,14 @@
 
 任務持續進行。原始門檻見[共同 Working Plan](../../../WORKING_PLAN.md)。本頁按可核對的成果更新；尚在研究或審查的項目保持未完成。[十項驗收證據索引](acceptance-map.md)連結首次失敗、修正及獨立複驗。
 
+## 2026-12-16 接續
+
+使用者要求持續研究與開發；本輪保留兩個原任務與最多三名 subagent。The Work 的[任務搜尋與短手機改善](../../design-intelligence/catalog-discovery/README.md)、Fairshare 的[代墊還款及編輯修正](fairshare-settlement/README.md)已通過兩輪獨立操作審查；原失焦、金額拆行及第一次 CSS 修正的重疊均保留，[最終審查](../../design-intelligence/release-review/work-and-fairshare.md)通過。本機完整檢查第二次在監看工具受阻，最小原生 fs.watch 重現 EMFILE；發布候選將由既有 Check 工作流執行完整關卡。
+
+從 Figma／OpenRefine 等一手資料蒸餾的[共同值選取](../../design-intelligence/select-by-value.md)原型已修正焦點遮擋、隱藏目標及 Undo 脈絡；[新獨立審查](../../design-intelligence/release-review/patchsheet.md)通過。候選尚未加入正式 Skill，下一步仍是陌生領域對照。
+
+AI Discoverability 已發布 [f831dbb 真實提及／推薦／引用案例](https://github.com/susuky/ai-discoverability/tree/f831dbb/examples/strategies/mention-or-recommendation)，9 個公開檔案 HTTP 200。相同三個探索查詢發布後仍 0/3 官方命中；原始及新觀察分開保留。第十輪協議保持凍結，2026-12-15 19:17 UTC 為 15 份已提交、3 份原中斷保留、2 份生成中、16 份未派，一組匿名審查進行中。下方舊進度保留當時觀察。實際 Token 未提供處仍為 null。
+
 ## 已交付的產品與研究
 
 | 項目 | 目前結果 | 證據 |

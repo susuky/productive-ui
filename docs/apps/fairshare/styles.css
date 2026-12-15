@@ -45,15 +45,17 @@ button.primary:hover:enabled{background:#216149}
 .subtotal{margin-top:1rem}
 #sum{font-weight:750}
 #discount{color:var(--orange);font-size:1rem;margin:.35rem 0}
+#receipt #discount>span{flex:1 1 auto;min-width:min-content;overflow-wrap:normal}
+#discount>b{overflow-wrap:normal}
 .final{border-top:2px solid currentColor;padding:.85rem 0 0;font-weight:800}
 .final strong{font-size:1.8rem;letter-spacing:-.05em}
 #match{padding:.45rem 0;font-size:.95rem;text-align:left;text-decoration:underline;text-underline-offset:.2rem}
 .mismatch,#warning,#error,.error,#delete{color:#9d2616}
 #warning,.error,#error{padding:.75rem;background:#ffe6cf;border-radius:.5rem;margin:.55rem 0}
 #totals{margin-top:.25rem;scroll-margin-top:1rem}
-#totals .heading{padding-bottom:1rem;align-items:flex-end}
-#totals .heading img{width:clamp(5.3rem,10vw,8rem);margin-top:-1rem}
-#totals h2{flex:1;font-style:italic;font-size:clamp(2rem,3.25vw,3.4rem);line-height:1.02}
+#totals .heading{gap:.5rem;padding-bottom:.55rem}
+#totals .heading img{width:clamp(3.25rem,6vw,5rem)}
+#totals h2{flex:1;font-style:italic;font-size:clamp(1.72rem,3.1vw,2.8rem);line-height:1.02;min-width:min(4.2em,100%);text-wrap:balance}
 #diners article{border-top:1px solid #bbc1ac}
 .person{width:100%;padding:.85rem .3rem;gap:.8rem;font-size:1.23rem}
 .person b{font-size:1.5rem;letter-spacing:-.04em}
@@ -68,7 +70,7 @@ button.primary:hover:enabled{background:#216149}
 #rounding{margin-top:1rem}
 summary{width:fit-content;padding:.65rem 0}
 #rounding p,#status{color:#486250;font-size:.95rem;margin:.5rem 0}
-dialog{padding:1.4rem;color:inherit;background:var(--paper);width:min(94vw,26rem);border:0;border-radius:1.15rem;max-height:92dvh}
+dialog{padding:1.4rem;color:inherit;background:var(--paper);width:min(94vw,26rem);max-width:94vw;border:0;border-radius:1.15rem;max-height:92dvh}
 dialog::backdrop{background:#16342688}
 dialog h2{font-size:1.75rem}
 dialog p{margin:.65rem 0;font-size:.95rem}
@@ -111,6 +113,7 @@ input,select{width:100%;background:white;border:1px solid #99ac9e;padding:.7rem;
  #totals .heading{margin-top:1.2rem}
  .person{font-size:1.08rem}
  .person b{font-size:1.3rem}
+ .final strong{font-size:clamp(1.2rem,6vw,1.8rem);overflow-wrap:normal}
  #sum{font-size:.94rem}
  #people,#jump{font-size:.88rem}
  dialog{padding:1rem}
@@ -204,4 +207,41 @@ body:has(#welcome:not([hidden])) #undo,body:has(#work:not([hidden])) .owner{disp
  .proof summary{max-width:none}
  .downloads{padding:0}
  .proof table{table-layout:fixed}
+}
+
+/* The repayment slip stays above any open item breakdown. */
+#payments,#copy,.payment button,#clearPaid{border-color:#a9b8a6;font-size:.95rem;padding:.35rem .7rem}
+#plan{padding:.45rem .9rem .8rem;margin:.65rem 0 1.25rem}
+#plan h3,#copyStatus{font-size:1rem;margin:0;color:#92422a}
+#plan h3{min-width:0;flex:1 1 auto;overflow-wrap:normal}
+#copy{flex:none;white-space:nowrap}
+#transfers{font-weight:750;font-variant-numeric:tabular-nums}
+#transfers .row{border-top:1px dashed #a7a992;padding-top:.38rem;margin-top:.3rem}
+#transfers strong{font-size:1.14rem;flex:1;min-width:min(6em,100%);text-wrap:balance}
+#transfers b{font-size:1.2rem;font-weight:850;margin-left:auto}
+#transfers .to{font-size:.95rem;color:var(--orange)}
+#transfers a{display:inline-block;padding-inline:0}
+#copyStatus{font-size:.9rem;margin-top:.5rem}
+.person small{display:block;font-size:.875rem;font-weight:600;color:#486250;letter-spacing:0}
+.portion{text-align:right}
+#plan:not([hidden])+#diners .person{padding-block:.55rem}
+.payment{margin:.65rem 0;gap:.4rem}
+.payment label{margin:0;flex:1;min-width:4rem}
+.payment input{width:7em;padding:.5rem;text-align:right;font-variant-numeric:tabular-nums}
+.payment button{flex:none;min-width:min(4em,100%)}
+#content:has(.payment){padding-top:.5rem;container-type:inline-size}
+#content:has(.payment)>.row>b:last-child{white-space:nowrap}
+#remaining{font-weight:750;border-top:1px dashed var(--line);padding-top:.45rem}
+#clearPaid{color:#9d2616}
+@media(max-width:23rem){
+ #totals .heading{gap:.3rem}
+ #payments,#clearPaid,#copy{font-size:.89rem;padding:.3rem .5rem}
+ #plan{padding:.35rem .7rem .65rem}
+ .payment button{padding-inline:.35rem;min-width:min(3.55em,100%)}
+ .payment input{width:6.5em}
+ #actions:has(#clearPaid:not([hidden])) .primary{font-size:.9rem;padding-inline:.5rem}
+}
+@container (width < 15em){
+ .payment label{min-width:0}
+ .payment input{order:1;width:100%}
 }

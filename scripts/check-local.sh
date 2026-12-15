@@ -18,7 +18,7 @@ export SCOPE_EVIDENCE_DIR="$output/scope"
 export BROWSER_CHANNEL="${BROWSER_CHANNEL:-chromium}"
 python3 scripts/check.py
 python3 scripts/test-build-pages.py --browser
-for file in docs/site.js docs/demo/demo.js docs/evidence.js docs/arena/arena.js docs/cases/case.js docs/cases/products.js docs/cases/product-data.js scripts/verify-products.mjs scripts/arena-evaluate.mjs scripts/verify-quality.mjs scripts/verify-measurements.mjs scripts/verify-studies.mjs scripts/verify-arena.mjs skills/productive-ui/scripts/measure-workspace.mjs skills/productive-ui/scripts/audit-interface.mjs docs/studies/squoosh/verify.mjs docs/studies/squoosh/study.js scripts/verify-margin-design.mjs docs/arena/notes/queue-v07-verify.mjs scripts/verify-festival.mjs docs/studies/festival/app.js scripts/capture-showcase.mjs; do
+for file in docs/site.js docs/work/work.js docs/demo/demo.js docs/evidence.js docs/arena/arena.js docs/cases/case.js docs/cases/products.js docs/cases/product-data.js scripts/verify-products.mjs scripts/arena-evaluate.mjs scripts/verify-quality.mjs scripts/verify-measurements.mjs scripts/verify-studies.mjs scripts/verify-arena.mjs skills/productive-ui/scripts/measure-workspace.mjs skills/productive-ui/scripts/audit-interface.mjs docs/studies/squoosh/verify.mjs docs/studies/squoosh/study.js scripts/verify-margin-design.mjs docs/arena/notes/queue-v07-verify.mjs scripts/verify-festival.mjs docs/studies/festival/app.js scripts/capture-showcase.mjs; do
   node --check "$file"
 done
 npm test

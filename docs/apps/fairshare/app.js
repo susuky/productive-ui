@@ -16,6 +16,7 @@ function notice(message){
 function showError(message=''){
   $('error').hidden=!message
   $('error').textContent=message
+  if(message)$('error').scrollIntoView({block:'nearest'})
 }
 function save(message){
   notice('')
@@ -27,11 +28,12 @@ function save(message){
     $('status').textContent='Unsaved'
   }
 }
-function change(next,action){
+function change(next,action,nextDetail=detail){
   Fair.verify(next)
   if(bill)history.push({bill,detail,action})
   if(history.length>30)history.shift()
   bill=next
+  detail=nextDetail
   render()
   save(action)
 }
@@ -61,20 +63,65 @@ function render(){
   $('currency').textContent=bill.currency+' total'
   $('match').className=s.difference?'mismatch':''
   $('match').textContent=bill.expected===null?'Compare with receipt total →':s.difference?'Receipt '+money(bill.expected)+' · '+money(Math.abs(s.difference))+(s.difference>0?' short':' over')+' · Edit':'✓ Matches receipt '+money(bill.expected)
-  $('jump').textContent=money(s.total)+(s.difference?' · Check total':' · Totals ↓')
+  $('jump').textContent=money(s.total)+(s.difference?' · Check total':bill.paid?' · Settle ↓':' · Totals ↓')
   $('jump').href=s.difference?'#match':'#totals'
   $('export').disabled=!bill.items.length||!!s.difference
   $('export').title=s.difference?'Correct the receipt difference before exporting':'Download itemized CSV'
+  renderPlan(s)
   renderPeople(s)
+}
+function gapText(gap){
+  return money(Math.abs(gap))+(gap>0?' left to assign':' over the total')
+}
+function renderPlan({settlement,total,difference}){
+  $('payments').hidden=!total&&!settlement
+  $('payments').textContent=settlement?'Payments':'Who paid?'
+  $('summaryTitle').textContent=settlement?'Settle up':'Who owes what'
+  $('plan').hidden=!settlement
+  $('copyStatus').hidden=true
+  $('copy').textContent='Copy'
+  $('transfers').replaceChildren()
+  if(!settlement)return
+  const {gap,transfers}=settlement
+  $('copy').hidden=!transfers.length
+  $('planTitle').textContent=bill.currency+' · '+money(total)+(gap||difference?' total':' paid')
+  if(difference){
+    $('transfers').innerHTML='<a href="#match">Check the printed total of '+money(bill.expected)+' →</a>'
+  }else if(gap){
+    $('transfers').textContent=gapText(gap)+'. Edit payments.'
+  }else if(!transfers.length){
+    $('transfers').textContent='Everyone paid their share.'
+  }else{
+    $('transfers').innerHTML=transfers.map(({from,to,amount})=>
+      '<div class="row"><strong><bdi>'+escapeText(bill.people[from])+'</bdi> <span class="to">pays</span> <bdi>'+escapeText(bill.people[to])+'</bdi></strong><b>'+money(amount)+'</b></div>'
+    ).join('')
+  }
+}
+$('copy').onclick=async()=>{
+  const {settlement,total}=Fair.split(bill)
+  const lines=settlement.transfers.map(({from,to,amount})=>bill.people[from]+' pays '+bill.people[to]+' '+money(amount))
+  try{
+    await navigator.clipboard.writeText([bill.name+' · '+bill.currency+' '+money(total),...lines].join('\n'))
+    $('copy').textContent='Copied'
+    $('copyStatus').hidden=true
+  }catch{
+    $('copyStatus').textContent='Select the repayments to copy them.'
+    $('copyStatus').hidden=false
+  }
 }
 function renderPeople(s=Fair.split(bill)){
   $('diners').innerHTML=bill.people.map((name,i)=>{
     const open=detail===i
     const discountBasis=s.off?'<small>'+money(s.off)+' × '+money(s.gross[i])+' ÷ '+money(s.subtotal)+'</small>':''
     const items=bill.items.map((item,k)=>item.shares[i]?'<div class="row"><span>'+escapeText(item.name)+' · '+item.shares[i]+'/'+item.shares.reduce((a,b)=>a+b,0)+'</span><span>'+money(s.rows[k][i])+'</span></div>':'').join('')
+    const paid=bill.paid?'<small>Paid '+money(bill.paid[i])+'</small>':''
+    const share='<b>'+money(s.net[i])+'</b>'
+    const balance=bill.paid?bill.paid[i]-s.net[i]:0
+    const outcome=bill.paid&&!s.difference&&!s.settlement.gap?
+      '<div class="row"><span>'+(balance>0?'Gets back':balance<0?'Pays back':'Settled')+'</span><span>'+money(Math.abs(balance))+'</span></div>':''
     return '<article><button class="person row" data-person="'+i+'" aria-expanded="'+open+'">'+
-      '<span class="avatar" aria-hidden="true">'+escapeText([...name][0].toUpperCase())+'</span><strong>'+escapeText(name)+'</strong><b>'+money(s.net[i])+'</b><span aria-hidden="true">'+(open?'−':'+')+'</span></button>'+
-      (open?'<div class="breakdown">'+(items||'<p>No dishes assigned</p>')+'<div class="row"><span>Subtotal</span><span>'+money(s.gross[i])+'</span></div><div class="row"><span>Discount'+discountBasis+'</span><span>'+money(-s.credit[i]||0)+'</span></div><div class="row owed"><span>Owes</span><span>'+money(s.net[i])+'</span></div></div>':'')+'</article>'
+      '<span class="avatar" aria-hidden="true">'+escapeText([...name][0].toUpperCase())+'</span><strong>'+escapeText(name)+paid+'</strong>'+(bill.paid?'<span class="portion">'+share+'<small>Share</small></span>':share)+'<span aria-hidden="true">'+(open?'−':'+')+'</span></button>'+
+      (open?'<div class="breakdown">'+(items||'<p>No dishes assigned</p>')+'<div class="row"><span>Subtotal</span><span>'+money(s.gross[i])+'</span></div><div class="row"><span>Discount'+discountBasis+'</span><span>'+money(-s.credit[i]||0)+'</span></div><div class="row owed"><span>'+(bill.paid?'Share':'Owes')+'</span><span>'+money(s.net[i])+'</span></div>'+outcome+'</div>':'')+'</article>'
   }).join('')
   $('count').textContent='All '+bill.people.length+' diners'
   $('check').textContent=money(s.net.reduce((a,b)=>a+b,0))
@@ -120,6 +167,9 @@ function dialog(kind,title,html,submit='Save'){
   $('content').innerHTML=html
   $('label').textContent=title
   $('apply').textContent=submit
+  $('apply').disabled=false
+  $('clearPaid').hidden=kind!=='payments'||!bill.paid
+  $('content').oninput=null
   $('actions').hidden=kind==='files'
   $('delete').hidden=kind!=='item'||editing<0
   showError()
@@ -144,6 +194,8 @@ function setup(create=false) {
   $('names').onclick=e=>{
     if(!e.target.matches('.remove'))return
     if($('names').children.length<=2)return showError('Keep at least two diners.')
+    const i=+e.target.previousElementSibling.dataset.person
+    if(target.paid?.[i])return showError('Reassign '+target.people[i]+'’s '+money(target.paid[i])+' in Payments before removing this diner.')
     e.target.parentElement.remove()
     showError()
   }
@@ -175,18 +227,71 @@ function itemDialog(i=-1){
     }
   }
 }
+function readPaid(){
+  return bill.people.map((_,i)=>Fair.cents($('paid'+i).value.trim()||0))
+}
+$('payments').onclick=()=>{
+  const split=Fair.split(bill)
+  dialog('payments','Who paid?',
+    '<div class="row"><b>At the restaurant · '+bill.currency+'</b><b>'+money(split.total)+'</b></div>'+
+    bill.people.map((name,i)=>'<div class="payment row"><label for="paid'+i+'">'+escapeText(name)+'</label>'+
+      '<input id="paid'+i+'" inputmode="decimal" placeholder="0.00" value="'+(bill.paid?.[i]?amount(bill.paid[i]):'')+'">'+
+      '<button type="button" data-rest="'+i+'">All</button></div>').join('')+
+    '<p role="status" id="remaining"></p>','Save payments')
+  // Keeping the live text nodes intact lets native Undo group a whole entry.
+  const remaining=$('remaining').appendChild(document.createTextNode(''))
+  const buttons=[...document.querySelectorAll('[data-rest]')]
+  function update(){
+    let gap
+    try{
+      gap=Fair.settle(readPaid(),split).gap
+      remaining.data=gap?gapText(gap):'✓ Matches '+money(split.total)
+    }catch(err){remaining.data=err.message}
+    $('apply').disabled=gap!==0
+    buttons.forEach((button,i)=>{
+      button.firstChild.data=gap===split.total?'All':'Rest'
+      button.disabled=!(gap>0)
+      button.setAttribute('aria-label','Assign '+(gap===split.total?'all':'the rest')+' to '+bill.people[i])
+    })
+  }
+  $('content').oninput=update
+  $('content').onclick=e=>{
+    const i=e.target.dataset.rest
+    if(i===undefined)return
+    const paid=readPaid()
+    $('paid'+i).value=amount(paid[i]+Fair.settle(paid,split).gap)
+    update()
+    $('apply').focus()
+  }
+  update()
+}
+function showTotals(){
+  const target=$('payments').hidden?$('totals'):$('payments')
+  target.focus({preventScroll:true})
+  const end=$('plan').hidden?target:$('plan')
+  if(target.getBoundingClientRect().top<0||end.getBoundingClientRect().bottom>innerHeight)$('totals').scrollIntoView()
+}
+$('clearPaid').onclick=()=>{
+  const next=structuredClone(bill)
+  delete next.paid
+  change(next,'Cleared payments')
+  $('panel').close()
+  showTotals()
+}
 $('discount').onclick=()=>dialog('discount','Discount',
   '<label for="kind">Apply as</label><select id="kind"><option value="amount">'+bill.currency+' amount</option><option value="percent" '+(bill.mode==='percent'?'selected':'')+'>Percentage (%)</option></select>'+
   rowInput('value','Discount',amount(bill.discount),'inputmode="decimal" required')+'<p>Each diner gets a discount in proportion to their subtotal, including shared costs. Enter 0 to remove it.</p>','Apply discount')
 $('form').onsubmit=e=>{
   e.preventDefault()
   try{
-    let next=structuredClone(bill),action
+    let next=structuredClone(bill),action,nextDetail=detail
     if(mode==='new'||mode==='edit'){
       const fields=[...document.querySelectorAll('.name')]
       const people=fields.map(input=>input.value.trim())
       if(new Set(people.map(n=>n.toLowerCase())).size!==people.length||people.some(n=>!n))throw Error('Give each diner a different name.')
       if(mode==='new')next={items:[],discount:0,mode:'amount'}
+      nextDetail=mode==='new'||detail<0?-1:fields.findIndex(field=>+field.dataset.person===detail)
+      if(next.paid)next.paid=fields.map(field=>next.paid[+field.dataset.person]??0)
       for(const item of next.items){
         const everyone=item.shares.every(w=>w===1)
         item.shares=fields.map(field=>item.shares[+field.dataset.person]??(everyone?1:0))
@@ -201,15 +306,25 @@ $('form').onsubmit=e=>{
       if(editing<0)next.items.push(item)
       else next.items[editing]=item
       action=(editing<0?'Added ':'Edited ')+name
+    }else if(mode==='payments'){
+      next.paid=readPaid()
+      action='Updated payments'
     }else if(mode==='discount'){
       next.mode=$('kind').value
       next.discount=Fair.cents($('value').value)
       action='Updated discount'
     }else return
-    if(JSON.stringify(next)!==JSON.stringify(bill))change(next,action)
+    if(JSON.stringify(next)!==JSON.stringify(bill))change(next,action,nextDetail)
     $('panel').close()
     if(mode==='new'){$('add').focus();window.scrollTo(0,0)}
+    if(mode==='payments')return showTotals()
     if(mode==='item'&&editing>=0)document.querySelector('[data-item="'+editing+'"]').focus({preventScroll:true})
+    // Rendering the receipt can move the dialog's return target outside the viewport.
+    const target=document.activeElement
+    if(target.matches(':focus-visible')){
+      const bounds=target.getBoundingClientRect()
+      if(bounds.top<0||bounds.bottom>innerHeight)target.scrollIntoView({block:'center'})
+    }
   }catch(err){showError(err.message)}
 }
 $('delete').onclick=()=>{
@@ -224,10 +339,12 @@ $('settings').onclick=$('people').onclick=$('match').onclick=()=>setup()
 $('undo').onclick=()=>{
   if(!history.length)return
   const previous=history.pop()
+  const changedPayment=JSON.stringify(bill.paid)!==JSON.stringify(previous.bill.paid)
   bill=previous.bill
   detail=previous.detail
   render()
   save('Undid “'+previous.action+'”')
+  if(changedPayment)showTotals()
 }
 document.onkeydown=e=>{
   if(!$('panel').open&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click()}

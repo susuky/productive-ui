@@ -5,7 +5,17 @@
 
 目前驗收結果與未完成項目見[共同驗收進度](research/publication/joint-release/status.md)。
 
-目前執行：[第九輪](arena/transfer-ninth/README.md)的36份首次交付、九組匿名原判及獨立採用審查完成。原核心428／432、尺寸1,292／1,296，候選對Oil UI視覺8／9、對正式版整體7／9；完整上游功能保存未過，正式Skill保留88d7ee6c436。六件隔離SVG修正通過新Reviewer三尺寸重驗及[公開補丁完整重建](arena/transfer-ninth/publication/corrected-rebuild/README.md)。a0c3a94的Pages 49406858760發布943,373,266 bytes，[公開HTTPS驗收](arena/transfer-ninth/publication-live/review.md)通過。Recall動畫取樣修正經獨立通過，完整Check 49415438982於914a9f27成功，首次失敗保留。第十輪148詞指令開發對照未過；Persistent研究後的新完整入口替換已完成四件首交、兩組匿名審查及根准入。新SVG與借還均通過預定交接和原生功能，另有可核實的接續操作；n01／n02脈絡中斷續接及原工時保留。最終獨立准入於2026-12-15T01:13:42 UTC通過：重走開發操作、20個獨立計分情境及9個額外音訊CLI；第七版音訊另通過63件獨立驗證（25 pass、35 fail、3件原有歧義），22個CLI一致，原始失敗及弱聲部1–2幀估計差異保留。正式協議於01:14:56.498387 UTC凍結。前三批九份首件均已提交並設唯讀，首讀至交付859.651–897.945秒；r599／r644／r740已接續。目前9／36首件封存、12／36已派，仍維持最多三名，依原表完成一名立即遞補；九組匿名原判全封後才揭盲。Host實際Token及成本維持null，20%效率項未完成。[前九輪及開發消融](arena/development-ablation-v9/README.md)保留全部原判；公開Skill三種普通需求驗收待合格版發布。
+## 2026-12-16 持續疊代
+
+依新指示持續研究與開發，使用 Ping Stack，最多三名獨立 subagent；新研究使用 gpt-6.3-astra/persistent。第十輪已凍結模型、條件、任務與判準，不改為新研究設定。2026-12-15 19:17 UTC 盤點為 15 份已提交、3 份原中斷產物、2 份生成中、16 份未派；三份中斷已保留原檔與首讀時間，交付時間及實際 Token 未知處保留 null，不重抽、不補寫成功。既有三組匿名 reviewer 封包已有作品；meeting-1 的 48 張畫面與六對視覺原判已先封存，獨立實作驗收正在進行。
+
+本輪同步工作：The Work 任務搜尋與短手機空間、Fairshare 代墊還款與跨成員編輯、從 Figma/OpenRefine 等實際產品蒸餾「依共同值選取後保留例外」候選、AI Discoverability 真實提及／推薦／引用案例及技能目錄來源辨識。產品修正先經真實資料操作與全新 reviewer，再回饋精簡指引；尚未以原型成功宣稱陌生任務的 Skill 效果。細節見 [持續疊代紀錄](research/design-intelligence/continuation.md)。發布後接續下一個有實證價值的方向。
+
+## 前階段紀錄
+
+以下保留前階段當時的進度；第十輪的當前數量以上述盤點及原始 progress.json 為準。
+
+前階段：[第九輪](arena/transfer-ninth/README.md)的36份首次交付、九組匿名原判及獨立採用審查完成。原核心428／432、尺寸1,292／1,296，候選對Oil UI視覺8／9、對正式版整體7／9；完整上游功能保存未過，正式Skill保留88d7ee6c436。六件隔離SVG修正通過新Reviewer三尺寸重驗及[公開補丁完整重建](arena/transfer-ninth/publication/corrected-rebuild/README.md)。a0c3a94的Pages 49406858760發布943,373,266 bytes，[公開HTTPS驗收](arena/transfer-ninth/publication-live/review.md)通過。Recall動畫取樣修正經獨立通過，完整Check 49415438982於914a9f27成功，首次失敗保留。第十輪148詞指令開發對照未過；Persistent研究後的新完整入口替換已完成四件首交、兩組匿名審查及根准入。新SVG與借還均通過預定交接和原生功能，另有可核實的接續操作；n01／n02脈絡中斷續接及原工時保留。最終獨立准入於2026-12-15T01:13:42 UTC通過：重走開發操作、20個獨立計分情境及9個額外音訊CLI；第七版音訊另通過63件獨立驗證（25 pass、35 fail、3件原有歧義），22個CLI一致，原始失敗及弱聲部1–2幀估計差異保留。正式協議於01:14:56.498387 UTC凍結。前三批九份首件均已提交並設唯讀，首讀至交付859.651–897.945秒；r599／r644／r740已接續。目前9／36首件封存、12／36已派，仍維持最多三名，依原表完成一名立即遞補；九組匿名原判全封後才揭盲。Host實際Token及成本維持null，20%效率項未完成。[前九輪及開發消融](arena/development-ablation-v9/README.md)保留全部原判；公開Skill三種普通需求驗收待合格版發布。
 
 ## 1. 任務、基線與目標
 

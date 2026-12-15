@@ -14,6 +14,16 @@ The [original receipt](sample.json) has three diners, four dishes and a $3 disco
 | Discount | −1.03 | −0.95 | −1.02 | −3.00 |
 | Total | **13.87** | **12.88** | **13.75** | **40.50** |
 
+## Two people paid the restaurant
+
+Download the [receipt with two payers](paid.json) and open it in Fairshare. The three shares still add up to $40.50. Jo paid $30.00 and gets back $30.00 − $13.87 = $16.13. Kai already paid $10.50, so Kai pays Jo $13.75 − $10.50 = $3.25. Ash pays Jo the full $12.88. Together they repay $16.13.
+
+The app compares each restaurant payment with that diner’s share in integer cents. It orders the people who owe money and those due money by the size of their balances, then matches them directly. Each transfer clears at least one balance. Changing portions recalculates the list from the original payments. A mismatch with the printed receipt or the recorded payments replaces the list with the discrepancy.
+
+Try removing Kai from the cake. Ash now pays Jo $13.94 and Kai pays Jo $1.14. Undo restores $12.88 and $3.25. On the [original four dishes](sample.json), keeping Ash’s breakdown open while removing Jo now leaves Ash open even after reload. Undo restores all three diners and keeps Ash selected.
+
+The [browser test](https://github.com/susuky/productive-ui/blob/main/scripts/work-products/fair-test.mjs) compares the CSV before and after recording payments, checks the actual clipboard text, reopens the receipt offline and restores a downloaded JSON file in a fresh browser. [Original failure, phone comparisons and observations](https://github.com/susuky/productive-ui/tree/main/research/publication/joint-release/fairshare-settlement) include a second receipt with two people owed money.
+
 ## Why does the discount move by a cent?
 
 On the original bill, the duck divides 2 to 1 between Jo and Ash. Jo owes $12.63 for duck and $2.27 for cake. With a fixed $3 discount, Jo’s share of the saving is $3 × 14.90 ÷ 43.50, or about 102.76 cents. Ash and Kai start at about 95.38 and 101.86 cents. That leaves two cents after taking whole cents. Kai and Jo have the largest remainders, so they get one more cent each.
