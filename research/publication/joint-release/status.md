@@ -33,7 +33,7 @@
 - 第八輪 36 份首次交付、九組匿名原判與獨立採用審查完成。162 配對、432 核心、720 指定尺寸重算差異為零。候選對 Oil UI 視覺 7／9，對正式版視覺 2／9、易用 6／9、整體續用 4／9，三題整體為 2／3、1／3、1／3，維持正式版。[研究與獨立決定](../../../arena/transfer-eighth/README.md)保留原始失敗和未知用量。公開資料與 216 預覽核對完成；歷程顯示新複驗為 99 筆、183 連結吻合，414 空物件不占版面。乾淨 Git 漏收 50 個 SQLite 執行檔的首次失敗已修，99cb16290e 的 51 次啟動、四條原生桌機／手機交接、12 份下載解析及新候選 prepare 全數通過。cb4ce6382f 完整 Check 成功，14d7da68dfd 的 Pages 已發布 51,888 檔、929,520,532 bytes；36 公開成品與 308 執行資源正常，新的 HTTPS 獨立操作驗收已完成。[公開驗收索引](../../../arena/transfer-eighth/publication/release-acceptance.md)。
 - [第九輪](../../../arena/transfer-ninth/README.md)的 36 份首交、九組原判與獨立採用審查完成。原核心 428／432、尺寸 1,292／1,296，候選對 Oil 視覺 8／9、對正式整體 7／9；完整原功能保存未過，保留正式 Skill。六件隔離 SVG 修正已全數獨立通過三尺寸及公開補丁完整重建。a0c3a94 的 Pages 49406858760 已成功，發布 943,373,266 bytes；[新的 HTTPS 獨立驗收](../../../arena/transfer-ninth/publication-live/review.md)通過。完整 Check 49406852131 的 Recall 動畫取樣問題已重現並修正，新的獨立審查通過；[原始失敗與修補](recall-motion-audit/README.md)保留，[完整 Check 49415438982](recall-motion-audit/ci-914a9f27.json) 已在914a9f27通過。
 - Productive UI 採用後正式 Skill 發布與三種普通需求的乾淨公開安裝驗收。
-- AI Discoverability [0.1.0 已正式發布](https://github.com/susuky/ai-discoverability/releases/tag/v0.1.0)，tag 與 main 同為 `5b4a174`。90 項測試、fixture、20 組歷史重播及公開乾淨安裝通過；新代理獨立核對來源與分母，原始失敗完整保留。最終三道 CI 成功，Git 乾淨，完整 checkout 約 200 MB。
+- AI Discoverability [0.1.0 已正式發布](https://github.com/susuky/ai-discoverability/releases/tag/v0.1.0)，tag 對應程式版本 `5b4a174`；main 的 `d57ea459` 另收錄第九輪公開後品牌觀測，程式維持原版。90 項測試、fixture、20 組歷史重播及公開乾淨安裝通過；新代理獨立核對來源與分母，原始失敗完整保留。最終三道程式 CI 成功；品牌資料提交後遠端一致、Git乾淨，完整 checkout 為241,557,504 bytes。
 - 歷史產品截圖以確切 Git 版本提供；第四輪實際發布為 818,631,047 bytes。原 1,566 張目的地驗證保留，獨立審查所提兩項比較控制問題已修，新的 Reviewer 已通過完整公開操作；原始失敗與修正後證據均保留。
 - 兩個專案正式版本、最後獨立審查、遠端與部署核對、工作區及容量收尾。
 
@@ -53,10 +53,12 @@ Host 未提供實際 Token 與成本，所有觀察保留 `null`；降低 20% �
 
 六件 SVG 後續修正已通過新的獨立 Reviewer：關閉匯出後輸入、尚未提交文字、BODY 焦點下的 Undo、快速單點觸控、獨立離線 SVG 及分享副本續編。j33 額外修正外層 export-trigger 焦點下的 Escape，原始失敗與獨立重驗全留存。[六件修正、來源和證據](../../../arena/transfer-ninth/follow-up/README.md)與首次成品分開；[公開完整重建](../../../arena/transfer-ninth/publication/corrected-rebuild/README.md)均通過。第九輪原分數與拒絕候選決定保持不變。
 
-第十輪正式生成維持 0／36。三題原始預檢包含真實音訊錄製與 WAV、跨時區行程 JSON／ICS 及接收後修改、完整 cubic-bezier.com 原功能與數值對照。方法初審發現 MIME、音訊起音與漏聲、UTC 等價表示及 CLI 分離、手機執行環境四項問題；MIME、UTC與環境已獨立通過。音訊前次修補與同音色重擊反例均保留。第三版已完成56／88例、合法重採樣及真實錄音重播；新的獨立277次審查又以24kHz及半幀第二擊重現15次錯放。第四版已固定，原277／56／88例作者重播符合，主責者原15例無參數重播通過；另一位新的Reviewer正在實際Chrome錄音與新界值複驗。原反例及所有初判保留，正式准入仍待最終獨立通過。歷史無參數重播保留。新候選通過開發准入及方法審查後，才固定正式比較。公開 Skill 三種普通需求驗收仍未完成。
+第十輪正式生成維持0／36。三題原始預檢包含真實音訊錄製與WAV、跨時區行程JSON／ICS及接收後修改、完整cubic-bezier.com原功能與數值對照。MIME、UTC及執行環境的方法修正已獨立通過。音訊第三版24kHz半幀重擊的錯放、第四版26份共擊unknown、第五版7份相對音量unknown均保留。第六版獨立14件又發現三件明確重播unknown及一件弱聲部事件漏列；第七版在既有起音前緣範圍內使用共同觀察窗，並補齊已解析強重擊下的弱聲部事件。原活動線、相位、9／21ms、時長、停播及相消標準維持。作者14份最新原件含逐聲部數量、第五21件CLI、89件共擊、421筆歷史extract／20筆full verify及256筆控制通過；13件原生浮點座標的微差完整保留，序列化毫秒及判定不變。第七版已於2026-12-15T01:00:36 UTC固定，原15件無參數重播退出0，新的Reviewer正在獨立驗收。最終准入Reviewer已完成開發操作、協議及20項獨立計分核對，待新方法FINAL及實際完整峰值容量後裁定。正式資料將依wave／slot滾動派工，保留真實首次讀取、交付、逾時與中斷；首件停止後設唯讀，原判全部封存後才揭盲。公開Skill三種普通需求驗收仍未完成。
 
 ## 歷史工作保存與後續觀測
 
 第五、七、八輪已結案的私有工作以標準tar封存，保留唯一資料與對固定公開原件的原生硬連結。三份封存38,795,280 bytes，共31,230項；實際還原後讀回各輪首件與失敗，收起副本後公開準備器重建12個匿名入口通過。當次整倉維護容量淨減70,262,784 bytes。還原說明見[第五輪](../../../arena/transfer-fifth/working-evidence/README.md)、[第七輪](../../../arena/transfer-seventh/working-evidence/README.md)、[第八輪](../../../arena/transfer-eighth/working-evidence/README.md)。
 
-AI Discoverability 已新增第九輪公開資料部署後的兩道固定品牌詞觀測，保留全部18列，官方入口0／2。正式prepare、import、report與同題歷史對照完成，新的資料獨立審查進行；原14題及其他平台觀察維持原值。
+AI Discoverability 已新增第九輪公開資料部署後的兩道固定品牌詞觀測，保留全部18列，官方入口0／2。正式prepare、import、report與同題歷史對照完成，新的資料獨立審查先封原判並完整重播通過；證據已提交推送[d57ea459](https://github.com/susuky/ai-discoverability/tree/d57ea4598508d114bf06e3a7a0afba127c4c7659/examples/strategies/brand-after-ninth)。確切名次未知，原14題及其他平台觀察維持原值。
+
+第十輪前另完成十二組已結案工作封存，共69,515,144 bytes，39,624項及22,868條公開硬連結。原件已實際還原，第九輪36首件／432核心／1,296尺寸、九組公開重播與六修正入口皆可讀；MEND原生資料及字幕三尺寸實播通過。2026-12-15T01:07:22 UTC維護檔7,841,189,888 bytes、完整工作副本22,379,720,704 bytes、根69%，已包含第七版新音訊。還原與完整容量明細見[結案工作保存](working-evidence/README.md)。

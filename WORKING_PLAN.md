@@ -5,7 +5,7 @@
 
 目前驗收結果與未完成項目見[共同驗收進度](research/publication/joint-release/status.md)。
 
-目前執行：[第九輪](arena/transfer-ninth/README.md)的 36 份首次交付、九組匿名原判與獨立採用審查完成。原核心 428／432、尺寸 1,292／1,296，候選對 Oil UI 視覺 8／9、對正式版整體 7／9；完整上游功能保存未過，正式 Skill 保留 88d7ee6c436。六件隔離 SVG 修正已通過新的三尺寸獨立重驗，並由[公開補丁完整重建及原生下載](arena/transfer-ninth/publication/corrected-rebuild/README.md)核實。a0c3a94 已提交與推送，Pages 49406858760 發布成功，實際 943,373,266 bytes；[公開 HTTPS 新獨立驗收](arena/transfer-ninth/publication-live/review.md)通過，包含36首次入口、六件修正、真實剪貼簿與投票、分享續編及14份離線SVG。完整 Check 49406852131 的 Recall 動畫中途對比讀取已重現；等待真實動畫完成的三行量測修正經新Reviewer通過，完整 Check 49415438982 已於 914a9f27 通過，包含 Recall 修正與整套 npm run check:local；原失敗保留。第十輪四件 148 詞指令開發對照全已封存：額外作者續編與檔名修復可核實，但新 SVG 仍吞原生刪除及快捷鍵，未達准入。新 Persistent 代理已從原始需求與匿名成品重設入口及驗證；第二次四首件均已封存，SVG與借還兩組匿名獨立驗收完成。兩件新條件三尺寸交接與原生能力通過，分別核實未提交文字及取消草稿後的原樣接續操作。n01／n02的脈絡中斷續接與原工時保留；四件只作開發准入，已進最終獨立准入階段。全新節奏、跨時區會議及曲線題材已完成原始預檢，Impeccable 工具預選可執行；方法初審四項差異中的MIME、UTC與執行環境已獨立通過；第三版音訊的24kHz半幀重擊漏判原判保留，第四版已固定且重播原277／56／88例，新的獨立Reviewer正在以自己的Chrome音檔與界值複驗。正式比較維持 0／36。[前九輪及開發消融](arena/development-ablation-v9/README.md)保留原判，公開 Skill 三種普通需求安裝仍待合格版發布後完成。
+目前執行：[第九輪](arena/transfer-ninth/README.md)的36份首次交付、九組匿名原判及獨立採用審查完成。原核心428／432、尺寸1,292／1,296，候選對Oil UI視覺8／9、對正式版整體7／9；完整上游功能保存未過，正式Skill保留88d7ee6c436。六件隔離SVG修正通過新Reviewer三尺寸重驗及[公開補丁完整重建](arena/transfer-ninth/publication/corrected-rebuild/README.md)。a0c3a94的Pages 49406858760發布943,373,266 bytes，[公開HTTPS驗收](arena/transfer-ninth/publication-live/review.md)通過。Recall動畫取樣修正經獨立通過，完整Check 49415438982於914a9f27成功，首次失敗保留。第十輪148詞指令開發對照未過；Persistent研究後的新完整入口替換已完成四件首交、兩組匿名審查及根准入。新SVG與借還均通過預定交接和原生功能，另有可核實的接續操作；n01／n02脈絡中斷續接及原工時保留。最終獨立Reviewer已核對開發操作、完整協議及20個計分情境，等待音訊方法與容量的最後實測。音訊第六審14件有三件明確共擊重播自動unknown，另有一件弱聲部事件漏列；第七版已固定，保留原判並修正共同觀察窗的起音擬合與完整逐部事件。作者歷史重播與原15件通過，新的獨立Reviewer正使用自己選定的Chrome播放、下載及舊邊界案例複驗。正式比較0／36，最終獨立准入後依原順序滾動派工、最多三名。[前九輪及開發消融](arena/development-ablation-v9/README.md)保留全部原判；公開Skill三種普通需求驗收待合格版發布。
 
 ## 1. 任務、基線與目標
 
@@ -168,3 +168,5 @@ AI：python3 -m unittest discover -s tests -v；python3 tests/run_fixture_benchm
 | 正式交付 | 遠端/部署一致、卡/容量/工程限制、commit/push與乾淨git |
 
 指定產品/修正為最低範圍。每批接續獨立審查、修正與能力驗證；可執行條件未過持續，不以原型/部分測試/自評結案。長期外部索引/推薦依第6節保留真實觀察。
+
+第十輪前另完成十二組已結案工作封存，共69,515,144 bytes，39,624項及22,868條公開硬連結。原件已實際還原，第九輪36首件／432核心／1,296尺寸、九組公開重播與六修正入口皆可讀；MEND原生資料及字幕三尺寸實播通過。2026-12-15T01:07:22 UTC維護檔7,841,189,888 bytes、完整工作副本22,379,720,704 bytes、根69%，已包含第七版新音訊。還原與完整容量明細見[結案工作保存](research/publication/joint-release/working-evidence/README.md)。
