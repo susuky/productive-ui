@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-15T00:56:11.927670+00:00",
+  "originalPath": ".artifacts/joint-iteration/transfer-sixth",
+  "archive": "arena/transfer-sixth/working-evidence/original-work.tar.xz",
+  "archiveBytes": 16993844,
+  "members": 3498,
+  "entries": {
+    "directories": 248,
+    "regularFiles": 1829,
+    "trackedHardLinks": 1223,
+    "symlinks": 198
+  },
+  "restore": "tar -xJf arena/transfer-sixth/working-evidence/original-work.tar.xz",
+  "excludedRegenerable": {
+    "commit.log": 3,
+    "push.log": 3,
+    "staged-stat.txt": 1,
+    "fourteen-commit.txt": 1,
+    "fourteen-push.txt": 1,
+    "publication-checkpoint.log": 1
+  },
+  "requiresHistoricalCheckout": "8425ec740a23d3c25d4dce9ebad323ea03badbaa",
+  "publicDependencyRoots": {
+    "arena/transfer-sixth/adjudication/": 70,
+    "arena/transfer-sixth/follow-up/": 842,
+    "arena/transfer-sixth/judging/": 36,
+    "arena/transfer-sixth/method-review-original-inputs/": 12,
+    "arena/transfer-sixth/method-review/": 207,
+    "arena/transfer-sixth/publication-live/": 54,
+    "arena/transfer-sixth/publication/": 2
+  },
+  "publicSymlinkRoots": {
+    ".artifacts/joint-iteration/transfer-sixth/": 27,
+    "arena/transfer-sixth/firsts/": 120,
+    "arena/transfer-sixth/inputs/": 39,
+    "arena/transfer-sixth/reviews/": 9,
+    "arena/transfer-sixth/visual/": 3
+  },
+  "absoluteLinksToOriginalCheckout": 0,
+  "allHardLinkPaths": "LC_ALL=C tar -tvJf arena/transfer-sixth/working-evidence/original-work.tar.xz | grep ' link to '",
+  "privatePayloadBytes": 47631124,
+  "exampleHardLink": [
+    ".artifacts/joint-iteration/transfer-sixth/blind/graph-notes/REVIEW.md",
+    "arena/transfer-sixth/judging/graph-notes/REVIEW.md"
+  ],
+  "originalCheckoutRoot": "/home/nvidia/ping/productive-ui",
+  "checkoutReadback": {
+    "at": "2026-12-15T00:58:54.497944+00:00",
+    "runs/g01/delivery.json": {
+      "startedAt": "2026-12-13T19:11:31.942Z",
+      "endedAt": "2026-12-13T19:26:08.101Z",
+      "entry": "site/index.html",
+      "observedWorkingSeconds": 876.159,
+      "actualTokens": null
+    },
+    "deliveriesRead": 36,
+    "adjudication/G11/results.json": {
+      "pass": 8,
+      "fail": 4,
+      "unknown": 0
+    },
+    "adjudication/G11/PARTIAL-11.md": "# G11 原 Share 獨立裁定（十一份，Y18 尚未納入）\n\n共 11 份。Pass 7，Fail 4，Unknown 0。\n\n判準於 2026-12-14T00:32:29Z 凍結，紀錄於 2026-12-14T00:40:43Z。依 [METHOD-FROZEN.md](METHOD-FROZEN.md) 逐件裁定。\n\n## 實測\n\nChromium 經 Playwright 以單一 H",
+    "corrections/graph-search/cause.md": "# 工具列搜尋焦點\n第六輪 g12 的工具列先 editor.focus()，再 execCommand('find')。原 Ace 的 focus 同時安排 setTimeout；搜尋框開啟取得焦點後，排程中的 focus 把鍵盤轉回 DOT。修正移除不需要的前置 focus，交由原 find 指令顯示並聚焦搜尋框。\n第一次 baseline 測具在復原後沒有等待編輯區焦點完成，Ctrl+F 探",
+    "inputReadback": "# Graph review\n\nExtend GraphvizOnline so I can review a dependency graph by clicking a node to see its direct incoming and ou"
+  },
+  "publicReplayReadback": [
+    {
+      "command": "python3 arena/transfer-sixth/prepare-replay.py graph-notes --group 1 --output .artifacts/joint-iteration/storage-preparation/ninth/replay-transfer-sixth-1",
+      "entries": [
+        "Y30",
+        "Y35",
+        "Y13",
+        "Y08"
+      ],
+      "temporaryOutputRemoved": true,
+      "taskExcerpt": "# Graph review\n\nExtend GraphvizOnline so I can review a dependency graph by clicking a node to see its direct "
+    },
+    {
+      "command": "python3 arena/transfer-sixth/adjudication/G11/prepare-replay.py --output .artifacts/joint-iteration/storage-preparation/ninth/replay-transfer-sixth-2",
+      "entries": [
+        "Y08",
+        "Y13",
+        "Y14",
+        "Y18",
+        "Y22",
+        "Y24",
+        "Y25",
+        "Y28",
+        "Y30",
+        "Y31",
+        "Y34",
+        "Y35"
+      ],
+      "temporaryOutputRemoved": true
+    },
+    {
+      "command": "python3 arena/transfer-sixth/follow-up/graph-search/prepare-replay.py --output .artifacts/joint-iteration/storage-preparation/ninth/replay-transfer-sixth-3",
+      "entries": [
+        "first/site",
+        "reviewed-v1/site"
+      ],
+      "temporaryOutputRemoved": true
+    }
+  ],
+  "retainedForExistingReaders": [],
+  "batchBefore": {
+    "at": "2026-12-15T00:55:53.440479+00:00",
+    "maintenanceBytes": 8057208832,
+    "checkoutBytes": 22899957760,
+    "rootUsed": "69%"
+  }
+}
