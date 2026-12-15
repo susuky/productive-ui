@@ -12,7 +12,7 @@
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
-在安裝程式中選擇你使用的 agent。`skill` 分支提供[完整套件](skills/productive-ui/)，`main` 保存網站、作品與評測。詳見[安裝說明](https://susuky.github.io/productive-ui/install/)。
+在安裝程式中選擇你使用的 agent。[現行正式套件](https://github.com/susuky/productive-ui/tree/skill/skills/productive-ui)是 `susuky/productive-ui#skill`。`main` 保存作品與凍結研究副本；技能目錄中連到 `docs/arena/` 的條目，對應的是當時的實驗版本。詳見[安裝說明](https://susuky.github.io/productive-ui/install/)。
 
 在程式代理中開啟專案，再於對話欄說明你要完成的工作。
 

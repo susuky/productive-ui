@@ -87,7 +87,7 @@ try{
    await wp.goto(origin+'/work/',{waitUntil:'networkidle'});
    check(await visibleCards(wp)===catalog.length,'Work '+width+': all catalog entries');
    check(await wp.locator('.work-details a[aria-label^="Source for "]').count()===catalog.length,'Work '+width+': source for every entry');
-   const filter=async value=>{await wp.locator('#project-type').selectOption(value);};
+   const filter=async (value,selector='#project-type')=>{if(!await wp.locator(selector).isVisible())await wp.locator('.work-filters>summary').click();await wp.locator(selector).selectOption(value);};
    await filter('browser');check(await visibleCards(wp)===catalog.filter(p=>p.access==='browser').length,'Work '+width+': usable filter');
    await filter('case');check(await visibleCards(wp)===catalog.filter(p=>p.access==='case').length,'Work '+width+': case filter');
    await wp.goBack();check(new URL(wp.url()).searchParams.get('type')==='browser','Work '+width+': previous filter URL');
@@ -107,9 +107,9 @@ try{
    await wp.locator('#project-search').fill('no-such-product-000');check(await wp.locator('#work-empty').isVisible(),'Work '+width+': empty recovery visible');
    await wp.locator('#reset-projects').click();check(await visibleCards(wp)===catalog.length,'Work '+width+': reset restores entries');
    check(await wp.evaluate(()=>document.activeElement.id==='project-search'),'Work '+width+': reset returns keyboard focus');
-   await wp.locator('#project-job').selectOption('learn');await wp.locator('#project-format').selectOption('cards');
+   await filter('learn','#project-job');await filter('cards','#project-format');
     check((await wp.locator('.work-card:visible h2').allTextContents()).join()==='Recall','Work '+width+': combine task and interface type');
-    await wp.locator('#project-job').selectOption('all');await wp.locator('#project-format').selectOption('all');
+    await filter('all','#project-job');await filter('all','#project-format');
     const files=wp.locator('#stillwork .work-files');await files.locator('summary').click();
     const getting=wp.waitForEvent('download');await files.locator('a[download]').click();
     const example=JSON.parse(await readFile(await (await getting).path(),'utf8'));

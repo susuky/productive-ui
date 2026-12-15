@@ -12,7 +12,7 @@ Open a terminal in your project folder. With Node.js 22.20 or later, paste the f
 npx skills add "susuky/productive-ui#skill" --skill productive-ui
 ```
 
-Choose your agent in the installer. The lightweight `skill` branch contains the [complete package](skills/productive-ui/). The examples and benchmark live on `main`. [Installation guide](https://susuky.github.io/productive-ui/install/).
+Choose your agent in the installer. The [maintained package](https://github.com/susuky/productive-ui/tree/skill/skills/productive-ui) is `susuky/productive-ui#skill`. The `main` branch holds working examples and frozen study copies; directory entries pointing into `docs/arena/` reproduce those study versions. [Installation guide](https://susuky.github.io/productive-ui/install/).
 
 Open the project in your coding agent. In its chat, describe the work you need to finish.
 

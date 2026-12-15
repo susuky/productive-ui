@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5efdc">
   <title>Fairshare by susuky — Itemized restaurant bill splitter</title>
-  <meta name="description" content="Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.">
+  <meta name="description" content="Split a restaurant bill by item, including uneven shares, fees and discounts. Enter who paid, copy exact repayments and export each diner’s share in CSV.">
   <meta name="author" content="susuky">
   <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/fairshare/">
   <meta property="og:title" content="Fairshare by susuky — Itemized restaurant bill splitter">
-  <meta property="og:description" content="Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.">
+  <meta property="og:description" content="Split a restaurant bill by item, including uneven shares, fees and discounts. Enter who paid, copy exact repayments and export each diner’s share in CSV.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/fairshare/">
   <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/fairshare/preview.jpg">
-  <meta property="og:image:alt" content="Sunday noodles with a shared duck dish, a discount and three diner totals.">
+  <meta property="og:image:alt" content="A shared dinner receipt next to a repayment slip. Ash pays Jo $12.88 and Kai pays Jo $3.25.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
   <noscript><style>header button,#welcome .actions,#welcome [data-sample]{display:none}</style></noscript>
   <script defer src="model.js"></script>
   <script defer src="app.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fairshare", "description": "Split a restaurant bill by item in your browser. Set uneven shares for dishes and service charges, apply a proportional discount and check each diner’s total in CSV.", "isPartOf": {"@type": "CreativeWork", "name": "Productive UI", "url": "https://github.com/susuky/productive-ui"}, "applicationCategory": "FinanceApplication", "operatingSystem": "Modern browser", "url": "https://susuky.github.io/productive-ui/apps/fairshare/", "author": {"@type": "Person", "name": "susuky", "url": "https://github.com/susuky"}, "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE", "isAccessibleForFree": true}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Fairshare", "description": "Split a restaurant bill by item, including uneven shares, fees and discounts. Enter who paid, copy exact repayments and export each diner’s share in CSV.", "isPartOf": {"@type": "CreativeWork", "name": "Productive UI", "url": "https://github.com/susuky/productive-ui"}, "applicationCategory": "FinanceApplication", "operatingSystem": "Modern browser", "url": "https://susuky.github.io/productive-ui/apps/fairshare/", "author": {"@type": "Person", "name": "susuky", "url": "https://github.com/susuky"}, "license": "https://github.com/susuky/productive-ui/blob/main/LICENSE", "isAccessibleForFree": true}</script>
 </head>
 <body>
 <header>
@@ -33,7 +33,7 @@
  <section id="welcome">
   <div>
    <h2>Split the bill<br>by item</h2>
-   <p>Set portions per dish. Add a service charge as an item. Split discounts in proportion to each diner’s subtotal.</p>
+   <p>Split dishes, service charges and discounts. Enter who paid to see who owes whom.</p>
    <div class="actions"><button data-create class="primary">Start a receipt</button><button data-import>Open JSON</button></div>
    <noscript>Enable JavaScript to edit a receipt. You can check the example and download both splits here.</noscript>
   </div>
@@ -70,6 +70,8 @@
       </table>
       <p>Jo gets $3 × 14.90 ÷ 43.50 ≈ $1.03 off. Leftover discount cents go to the largest fractional remainders. Add the three totals to check the printed $40.50.</p>
       <p>For a percentage, round the discount once on the full bill, half a cent up. At 12.50% off, $43.50 becomes $38.06.</p>
+      <h3>Who pays Jo back?</h3>
+      <p>Jo paid $30 and Kai paid $10.50. After the discount, Ash pays Jo $12.88 and Kai pays Jo $3.25. Download the <a href="paid.json" download>two-payer JSON</a> and choose <b>Open JSON</b> to try it.</p>
       <h3>What if there’s a service charge?</h3>
       <p>Use <b>Add item</b> for the full $6 charge and choose <b>All</b> for $2 each. The subtotal becomes $49.50. Jo’s discount drops to $1.02 and Ash’s rises to $0.96.</p>
       <p>Enter <b>46.50</b> as the printed total to enable CSV. Jo pays $15.88, Ash $14.87 and Kai $15.75.</p>
@@ -93,7 +95,12 @@
    <button id="match"></button>
   </section>
   <section id="totals" tabindex="-1">
-   <div class="row heading"><h2>Who owes what</h2><img src="bowl.svg" alt=""></div>
+   <div class="row heading"><h2 id="summaryTitle">Who owes what</h2><button id="payments" aria-haspopup="dialog">Who paid?</button><img src="bowl.svg" alt=""></div>
+   <section class="ticket" id="plan" aria-labelledby="planTitle" hidden>
+    <div class="row"><h3 id="planTitle"></h3><button id="copy" title="Copy repayments" aria-live="polite">Copy</button></div>
+    <div id="transfers"></div>
+    <p id="copyStatus" role="status" hidden></p>
+   </section>
    <div id="diners"></div>
    <div class="row final"><span id="count"></span><strong id="check"></strong></div>
    <details id="rounding"><summary>How shared costs and discounts split</summary>
@@ -111,7 +118,7 @@
  <form id="form">
   <div id="content"></div>
   <p id="error" role="alert" hidden></p>
-  <div class="row" id="actions"><button type="button" id="delete">Delete item</button><button type="submit" class="primary" id="apply">Save</button></div>
+  <div class="row" id="actions"><button type="button" id="delete">Delete item</button><button type="button" id="clearPaid" aria-label="Clear payments" hidden>Clear</button><button type="submit" class="primary" id="apply">Save</button></div>
  </form>
 </dialog>
 <input id="load" type="file" hidden accept=".json,application/json">
