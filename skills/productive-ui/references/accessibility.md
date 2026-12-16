@@ -97,6 +97,8 @@ Announce meaningful result changes with a restrained status region. Avoid announ
 
 Use actual disabled state when an action is unavailable and expose the reason nearby when it is not obvious. Required fields, selection, and errors need more than color.
 
+Constrain text and numeric `<input>` controls with `width: 100%; max-width: 100%; min-width: 0;` inside `minmax(0, 1fr)` field tracks so default `size="20"` intrinsic width does not trigger horizontal overflow at 320px under 200% text enlargement.
+
 ## Charts, content, and input
 
 Give charts an accessible summary and access to the meaningful values through focusable detail or a table. Keep the same filters and units across those routes.
