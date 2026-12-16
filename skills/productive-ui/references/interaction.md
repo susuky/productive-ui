@@ -161,6 +161,8 @@ Avoid shifting the working area as panels, fonts, or data arrive.
 Retain useful previous content while an update is pending.
 Measure actual delay when performance is part of the request.
 
+Keep selection geometry invariant (`deltaCanvasY <= 1px`): place multi-select batch controls in a fixed inspector or reserved slot rather than pushing the main table down. Isolate mixed values on batch edits with a dirty-field set so untouched fields (including `null` and multiline notes) are never overwritten, commit the batch as one atomic Undo/Redo step, and preserve unsaved drafts across filter changes.
+
 ## Platform capabilities
 
 Inspect the current framework, accessibility primitives, and supported browsers.

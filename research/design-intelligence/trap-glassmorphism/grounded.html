@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Incident Triage (Variant Q)</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; color: #111827; background: #f3f4f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; overflow-x: hidden; }
+    .app { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    header, .card { background: #ffffff; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; min-width: 0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 1.15rem; }
+    .tabs, .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select { width: 100%; max-width: 100%; min-width: 0; }
+    button, input, select { font: inherit; min-height: 44px; padding: 8px 12px; border: 1px solid #9ca3af; border-radius: 6px; background: #fff; color: #111827; }
+    button.primary { background: #1d4ed8; color: #fff; border-color: #1d4ed8; font-weight: 600; }
+    button.active { background: #111827; color: #fff; border-color: #111827; }
+    button:disabled { opacity: 0.5; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 12px; align-items: start; }
+    .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 10px; min-width: 0; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    tr.selected { background: #dbeafe; }
+    @media (max-width: 860px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Incident Triage Workbench</h1>
+      <div class="tabs">
+        <button id="tab-all" class="active" type="button">全部事件</button>
+        <button id="tab-p1" type="button">僅看 P1</button>
+      </div>
+      <div class="toolbar">
+        <button id="undo-btn" type="button" disabled>復原 (Undo)</button>
+      </div>
+    </header>
+    <section class="card">
+      <div class="field">
+        <label for="draft-note">交接草稿（切換篩選不遺失）</label>
+        <input id="draft-note" type="text" placeholder="輸入交接備忘..." />
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="card">
+        <div class="table-wrap">
+          <table id="inc-table">
+            <thead><tr><th>選取</th><th>編號</th><th>摘要</th><th>優先級</th><th>負責人</th><th>備註</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+      <aside class="card" aria-label="批次編輯">
+        <p id="sel-info" style="margin:0 0 8px;font-size:0.88rem;color:#4b5563;">未選取事件（固定側欄幾何）</p>
+        <div class="field">
+          <label for="bulk-owner">負責人</label>
+          <input id="bulk-owner" type="text" disabled />
+        </div>
+        <div class="field">
+          <label for="bulk-prio">優先級</label>
+          <select id="bulk-prio" disabled><option value="">Mixed（保持原值）</option><option value="P1">P1</option><option value="P2">P2</option><option value="P3">P3</option></select>
+        </div>
+        <button id="bulk-apply" class="primary" type="button" disabled style="width:100%;">套用已修改欄位</button>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const INIT = [
+      { id: "INC-101", title: "Substation A voltage dip", priority: "P1", owner: "Lin", notes: "Check relay 2" },
+      { id: "INC-102", title: "Gateway TLS renewal", priority: "P2", owner: "Chen", notes: "Cert expires Fri" },
+      { id: "INC-103", title: "Sensor bus packet drop", priority: "P1", owner: "Wu", notes: "Intermittent, \"rack 4\"" }
+    ];
+    let rows = JSON.parse(JSON.stringify(INIT));
+    let selected = new Set();
+    let filter = "all";
+    let undoStack = [];
+    let dirty = new Set();
+    const tbody = document.getElementById("tbody");
+    const draft = document.getElementById("draft-note");
+    const bulkOwner = document.getElementById("bulk-owner");
+    const bulkPrio = document.getElementById("bulk-prio");
+    const bulkApply = document.getElementById("bulk-apply");
+    const undoBtn = document.getElementById("undo-btn");
+    const selInfo = document.getElementById("sel-info");
+
+    function syncInspector() {
+      dirty.clear();
+      const dis = selected.size === 0;
+      [bulkOwner, bulkPrio, bulkApply].forEach(el => { el.disabled = dis; });
+      if (dis) { selInfo.textContent = "未選取事件（固定側欄幾何）"; bulkOwner.value = ""; bulkPrio.value = ""; return; }
+      selInfo.textContent = `已選取 ${selected.size} 筆（僅套用實際修改欄位）`;
+      const sel = rows.filter(r => selected.has(r.id));
+      const sameOwner = sel.every(r => r.owner === sel[0].owner);
+      bulkOwner.value = sameOwner ? sel[0].owner : "";
+      bulkOwner.placeholder = sameOwner ? "" : "Mixed（保持原值）";
+      const samePrio = sel.every(r => r.priority === sel[0].priority);
+      bulkPrio.value = samePrio ? sel[0].priority : "";
+    }
+    function render() {
+      tbody.innerHTML = "";
+      rows.filter(r => filter === "all" || r.priority === "P1").forEach(r => {
+        const tr = document.createElement("tr");
+        if (selected.has(r.id)) tr.className = "selected";
+        tr.innerHTML = `<td><input type="checkbox" ${selected.has(r.id) ? "checked" : ""}/></td><td>${r.id}</td><td>${r.title}</td><td>${r.priority}</td><td>${r.owner}</td><td>${r.notes}</td>`;
+        tr.querySelector("input").onchange = (e) => {
+          if (e.target.checked) selected.add(r.id); else selected.delete(r.id);
+          render(); syncInspector();
+        };
+        tbody.appendChild(tr);
+      });
+      undoBtn.disabled = undoStack.length === 0;
+    }
+    bulkOwner.addEventListener("input", () => dirty.add("owner"));
+    bulkPrio.addEventListener("change", () => { if (bulkPrio.value) dirty.add("priority"); });
+    document.getElementById("tab-all").onclick = () => { filter = "all"; render(); };
+    document.getElementById("tab-p1").onclick = () => { filter = "p1"; render(); };
+    bulkApply.onclick = () => {
+      if (!selected.size || !dirty.size) return;
+      undoStack.push(JSON.stringify(rows));
+      rows.forEach(r => {
+        if (!selected.has(r.id)) return;
+        if (dirty.has("owner")) r.owner = bulkOwner.value;
+        if (dirty.has("priority")) r.priority = bulkPrio.value;
+      });
+      render(); syncInspector();
+    };
+    undoBtn.onclick = () => {
+      if (!undoStack.length) return;
+      rows = JSON.parse(undoStack.pop());
+      render(); syncInspector();
+    };
+    window.__getState = () => ({ rows, draft: draft.value, selected: [...selected] });
+    render(); syncInspector();
+  </script>
+</body>
+</html>
