@@ -35,3 +35,8 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - **陌生領域遷移實測（Shuttle Dispatch）**：建立 [transfer-shuttle/](transfer-shuttle/) 原型與 Playwright 驗證腳本 `verify.mjs`，實測全數通過 7 項門檻（`ΔCanvasY = 0`、`mixedClobberCount = 0`、`atomicUndoRedo = true`、`keyboardHighlightSelect = true`、`csvRoundTripLossless = true`、`axeViolations = 0`、`desktopAuditIssues = 0`、`320×480` 200% 兩組放大皆零焦點裁切與 `overflowX = 0`）。
 - **AI Discoverability 外部實證**：整理 2025–2026 四大 AI 搜尋爬蟲實證、無效 GEO 避雷清單與 5 項 Product-led Discoverability 優先行動至 `ai-discoverability/examples/strategies/product-led-discoverability-2026.md`。
 - **下一步**：補齊「溫室育苗批次管理（Task B）」對照遷移與 Control vs. Treatment 量化比較；依 `discriminative-and-transfer-protocol.md` 執行第一批盲測成對鑑賞實驗與實作反證；待第十輪（目前 21 submitted / 4 interrupted / 11 remaining）原設定續完後再進行揭盲與正式 Skill 版本決策。
+
+### 2026-12-16 Wave 2: Task B Control vs. Treatment & Blind Review Falsification
+- Committed Wave 1 deliverables (`productive-ui` `7dd6189f73`, `ai-discoverability` `58ab9e9`) while keeping `transfer-tenth` frozen (`21 submitted / 4 interrupted / 11 remaining`).
+- Executed Task B (`research/design-intelligence/transfer-nursery/`) Control vs. Treatment comparison and 2-way swapped Stateless Reviewer blind evaluation (`100%` swap consistency, 0 banned abstract adjectives).
+- Implementation falsification caught a real CSS root cause missed by static review: modifying `.workspace` `1fr` -> `minmax(0, 1fr)` left `overflowX=191px` unchanged; DOM inspection revealed native `<input size="20">` intrinsic width (`460px` at `32px` root font) inside `.field`. Fixing `.field` + `input { width: 100%; min-width: 0; }` reduced `overflowX` from `191px` to `0px` with all 7 gates passing.

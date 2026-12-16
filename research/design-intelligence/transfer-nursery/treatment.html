@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nursery Batch Tracker (Variant Y)</title>
+  <style>
+    :root {
+      --bg: #f6f7f5; --surface: #ffffff; --surface-2: #eef2ee; --border: #cfd7cf;
+      --ink: #162019; --muted: #4b594e; --accent: #1f6f43; --accent-ink: #ffffff;
+      --focus: #0f4c81; --danger: #b42318;
+      font-family: system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; overflow-x: hidden; }
+    .app { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+    }
+    .topbar h1 { font-size: 1.15rem; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input { width: 100%; max-width: 100%; min-width: 0; }
+    button, input {
+      font: inherit; min-height: 44px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, tr:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; align-items: start; }
+    .canvas-card, .inspector-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; min-width: 0;
+    }
+    .inspector-card { position: sticky; top: 12px; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid #e3e8e3; padding: 8px 6px; text-align: left; vertical-align: top; }
+    th { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+    tr.highlighted { outline: 2px solid var(--focus); outline-offset: -2px; }
+    tr.selected { background: #e6f4ec; }
+    .null-badge { color: var(--muted); font-style: italic; }
+    .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-bottom: 10px; min-width: 0; }
+    .field label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .mixed-hint { font-size: 0.78rem; color: #8a4b00; }
+    .status-line { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; min-height: 1.4em; }
+    .error-line { font-size: 0.85rem; color: var(--danger); margin: 6px 0 0; min-height: 1.2em; }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .inspector-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>溫室育苗批次管理</h1>
+        <p id="summary" class="status-line" aria-live="polite">尚無育苗批次，請載入測試批次或匯入檔案。</p>
+      </div>
+      <div class="actions">
+        <button id="inject-edge" type="button">載入測試批次</button>
+        <button id="undo-btn" type="button" disabled>復原 (Undo)</button>
+        <button id="redo-btn" type="button" disabled>重做 (Redo)</button>
+        <button id="export-csv" type="button">匯出 CSV</button>
+        <button id="export-json" type="button">匯出 JSON</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <section id="canvas-card" class="canvas-card" aria-label="育苗批次表格">
+        <div class="table-wrap">
+          <table id="batch-table">
+            <thead>
+              <tr>
+                <th>選取</th><th>批次</th><th>品種</th><th>溫室區</th>
+                <th>播種日</th><th>盤數</th><th>發芽率</th><th>灌溉配方</th><th>病害備註</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+      <aside id="inspector" class="inspector-card" aria-label="批次屬性檢視與批次編輯">
+        <h2 style="font-size:1rem;margin:0 0 8px;">批次屬性</h2>
+        <p id="sel-info" class="status-line" style="margin:0 0 10px;">未選取批次（右側維持固定幾何）</p>
+        <div class="field">
+          <label for="f-zone">溫室區 (greenhouse_zone)</label>
+          <input id="f-zone" type="text" disabled />
+        </div>
+        <div class="field">
+          <label for="f-germ">發芽率 % (0–100，空白保留 null)</label>
+          <input id="f-germ" type="text" inputmode="decimal" disabled />
+        </div>
+        <div class="field">
+          <label for="f-recipe">灌溉配方 (irrigation_recipe)</label>
+          <input id="f-recipe" type="text" disabled />
+        </div>
+        <div class="field">
+          <label for="f-notes">病害備註 (pathology_notes)</label>
+          <input id="f-notes" type="text" disabled />
+        </div>
+        <button id="apply-btn" class="primary" type="button" disabled style="width:100%;">套用已修改欄位</button>
+        <p id="err-msg" class="error-line" role="alert"></p>
+      </aside>
+    </div>
+  </main>
+  <script src="treatment.js"></script>
+</body>
+</html>
