@@ -28,6 +28,11 @@ const cases=[
  ['聚餐分錢',['fairshare']],
  ['均攤',['fairshare']],
  ['AA制',['fairshare']],
+ ['stage input list',['patchsheet']],
+ ['change microphones',['patchsheet']],
+ ['麥克風',['patchsheet']],
+ ['音控 CSV',['patchsheet']],
+ ['patchsheet',['patchsheet']],
  ['astronomy software',[]]
 ];
 try {
@@ -53,7 +58,7 @@ try {
    observed.push({width,q,ids:actual});
   }
   await p.getByRole('button',{name:'Show all projects'}).click();
-  assert.equal(await p.locator('.work-card:visible').count(),24);
+  assert.equal(await p.locator('.work-card:visible').count(),25);
   if(width<600)await p.locator('.work-filters>summary').tap();
   await p.locator('#project-job').selectOption('business');
   assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['fairshare','scope']);
@@ -84,12 +89,19 @@ try {
   }
   await p.getByRole('searchbox').fill('astronomy');
   await p.getByRole('button',{name:'Show all projects'}).click();
-  assert.equal(await p.locator('.work-card:visible').count(),24);
+  assert.equal(await p.locator('.work-card:visible').count(),25);
   assert.equal(await p.getByRole('searchbox').inputValue(),'');
   assert(await p.getByRole('searchbox').evaluate(e=>e===document.activeElement));
   await p.locator('#recall>a').click();
   await p.waitForURL('**/apps/recall/');
   assert(await p.getByRole('button',{name:'Import CSV',exact:true}).isVisible());
+  await p.goBack();
+  await p.getByRole('searchbox').fill('stage input list');
+  await p.locator('#patchsheet>a').click();
+  await p.waitForURL('**/apps/patchsheet/');
+  assert(await p.getByRole('button',{name:'Import CSV',exact:true}).isVisible());
+  await p.waitForFunction(()=>!document.querySelector('#csv').disabled);
+  assert(await p.getByRole('button',{name:'Export all sets as CSV',exact:true}).isEnabled());
   await c.close();
   console.log('Catalog discovery, filters, history and open passed',width,height);
  }

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173431">
+  <title>Patchsheet — Stage input list editor for live sound | Productive UI</title>
+  <meta name="description" content="Import a stage input list, swap microphones for one set, keep channel exceptions and export the whole show as CSV. Free and local to your browser.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/patchsheet/">
+  <meta property="og:title" content="Patchsheet — Stage input list editor">
+  <meta property="og:description" content="Swap microphones, correct sources and stands, then hand off every set in one CSV.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/patchsheet/">
+  <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/patchsheet/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Patchsheet",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web",
+    "url": "https://susuky.github.io/productive-ui/apps/patchsheet/",
+    "description": "Edit a live show's stage input list, change microphones by set and export every channel in CSV.",
+    "isAccessibleForFree": true,
+    "author": {"@type":"Person","name":"Hao-Ping Lin","url":"https://github.com/susuky","alternateName":"susuky"},
+    "license": "https://susuky.github.io/productive-ui/apps/patchsheet/LICENSE",
+    "screenshot": "https://susuky.github.io/productive-ui/apps/patchsheet/phone.jpg",
+    "browserRequirements": "JavaScript enabled"
+  }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" aria-label="Patchsheet · Back to Productive UI Work" href="../../work/" title="Back to Productive UI Work"><img src="mark.svg" alt=""><span>Patchsheet</span></a>
+      <span id="filename"></span>
+      <div class="tools">
+        <input type="file" id="file" hidden accept=".csv,text/csv" aria-label="Open CSV file">
+        <button id="open" disabled aria-label="Import CSV">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V2m-5 5 5-5 5 5M3 13v4h14v-4"/></svg>
+          <span>Import<span class="format"> CSV</span></span>
+        </button>
+        <button id="csv" disabled aria-label="Export all sets as CSV">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>
+          <span>Export all<span class="format"> sets</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="problem" hidden role="alert"></div>
+    <div id="storage" hidden role="alert">Changes are in this tab only. Export all sets before leaving.</div>
+    <div class="top">
+      <h1>Input list</h1>
+      <button id="show" aria-haspopup="dialog" disabled>
+        <span><strong id="artist"></strong> <span id="stage"></span></span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button>
+      <button id="undo" disabled aria-label="Undo">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 2 2 7l5 5M2 7h10a5 5 0 0 1 0 10H9"/></svg><span>Undo</span>
+      </button>
+      <button id="redo" disabled aria-label="Redo">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m13 2 5 5-5 5M18 7H8a5 5 0 0 0 0 10h3"/></svg><span>Redo</span>
+      </button>
+    </div>
+    <div class="desk">
+      <div id="group" role="group" aria-label="Select channels by microphone"></div>
+      <section class="sheet" aria-label="Channels">
+        <div class="work">
+          <button id="scope" aria-haspopup="dialog" disabled>
+            <span id="message" role="status" aria-atomic="true"><span id="context"></span><strong id="channels"></strong></span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5 5 5-5 5"/></svg>
+          </button>
+          <button id="clear" aria-label="Clear selection" title="Clear selection" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+          </button>
+          <input id="replace" type="text" placeholder="New mic" list="models" aria-label="New microphone" autocomplete="off" spellcheck="false" disabled>
+          <datalist id="models"></datalist>
+          <button id="assign" class="primary" disabled>Apply</button>
+        </div>
+        <div id="inputs"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="shows" aria-labelledby="showsTitle">
+    <div class="dialog-head"><h2 id="showsTitle">Choose a set</h2><button class="close">Close</button></div>
+    <p id="documentName"></p>
+    <div id="sets"></div>
+    <a href="example.csv" download>Download example CSV</a>
+  </dialog>
+  <dialog id="details" aria-labelledby="detailTitle">
+    <div class="dialog-head"><h2 id="detailTitle"></h2><button class="close">Close</button></div>
+    <p id="description"></p>
+    <div id="affected"></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="correction">
+      <h2 id="editTitle"></h2>
+      <p id="editShow"></p>
+      <label>Source<textarea name="Source" rows="1" autofocus></textarea></label>
+      <label>Mic<textarea name="Mic" rows="1"></textarea></label>
+      <label>Stand<textarea name="Stand" rows="1"></textarea></label>
+      <div class="actions">
+        <button class="close" type="button">Cancel</button>
+        <button id="save" class="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="channel">
+    <div class="row">
+      <label>
+        <input type="checkbox">
+        <span class="ch"></span><strong class="source"></strong><span class="mic"></span><span class="stand"></span>
+      </label>
+      <button class="edit" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13 13.8 2.2a1 1 0 0 1 1.4 0l2.6 2.6a1 1 0 0 1 0 1.4L7 17l-5 1Z"/><path d="m12 4 4 4"/></svg>
+      </button>
+    </div>
+  </template>
+  <template id="titles">
+    <div class="titles" aria-hidden="true"><span></span><span>Ch</span><span>Source</span><span>Mic</span><span>Stand</span><span>Edit</span></div>
+  </template>
+<noscript>
+<section aria-label="About Patchsheet">
+  <p>Patchsheet is a browser-based stage input list editor from Productive UI for live sound engineers. Import a multi-set CSV input list, group and replace microphones per set without altering untouched channels, edit channel sources and stands with undo/redo, and export all sets in one RFC 4180 CSV file preserving UTF-8 BOM, headers, multiline notes, and extra columns.</p>
+  <p>Resources: <a href="example.csv">Sample CSV</a> · <a href="https://github.com/susuky/productive-ui/blob/main/docs/apps/patchsheet/README.md">Documentation</a> · <a href="https://github.com/susuky/productive-ui/blob/main/docs/apps/patchsheet/evidence.md">Verification evidence</a></p>
+</section>
+</noscript>
+</body>
+</html>

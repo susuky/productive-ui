@@ -26,3 +26,12 @@
 The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正漏掉的中英文任務詞。Fairshare 新增代墊結清與原生可複製還款，編輯保留成員身分，鍵盤提交在放大文字後保持可見；最終審查與第一次修正失敗均留存。Patchsheet 已完成獨立產品審查，新增候選指引仍待陌生任務比較。AI Discoverability 已公開可重播的真實回答及 Target 判讀說明，發布後同三題搜尋仍無官方命中。
 
 第十輪先保留全部首件與中斷，再完成九組盲評才揭盲。2026-12-15 19:17 UTC 為 15 份首交、3 份中斷、2 份生成中、16 份未派；meeting-1 的視覺原判已先封存，正驗證實際輸出。後續把共同值選取轉入陌生的接駁與育苗工作，另檢查 Linear 與 Spline 的實際編輯流程是否帶來現行指引未涵蓋的新決策。
+
+## 2026-12-16 蒸餾、遷移實驗與可發現性推進
+
+- **Patchsheet 200% 焦點／捲動修正與驗證**：修正 `docs/apps/patchsheet/app.js` 對話框長欄位標籤裁切與主畫面 `sticky → static` 焦點跑出問題；320×480 兩組放大模式重現驗證、`patchsheet-product/replay.mjs`（52 CSV 下載）與 `work-discovery-test.mjs` 全數通過。另於 `docs/apps/patchsheet/index.html` 補入純靜態 `<noscript>` 實體與規格說明，修補不執行 JS 的 AI 爬蟲可見度缺口。
+- **外部 Skill 與編輯器機制比較**：完成 [external-skills-and-editors.md](external-skills-and-editors.md)（涵蓋 Anthropic `frontend-design`、Impeccable、UI/UX Pro Max、Oil UI、Vercel `web-design-guidelines`、Figma MCP，以及 Linear、Spline、Apple HIG 2025–2026）。
+- **設計鑑賞盲測與遷移協議**：完成 [discriminative-and-transfer-protocol.md](discriminative-and-transfer-protocol.md)（L1–L5 + 陷阱案例成對盲測、證據錨定 Stateless Reviewer、實作反證條件，以及接駁車與育苗雙陌生領域遷移規格）。
+- **陌生領域遷移實測（Shuttle Dispatch）**：建立 [transfer-shuttle/](transfer-shuttle/) 原型與 Playwright 驗證腳本 `verify.mjs`，實測全數通過 7 項門檻（`ΔCanvasY = 0`、`mixedClobberCount = 0`、`atomicUndoRedo = true`、`keyboardHighlightSelect = true`、`csvRoundTripLossless = true`、`axeViolations = 0`、`desktopAuditIssues = 0`、`320×480` 200% 兩組放大皆零焦點裁切與 `overflowX = 0`）。
+- **AI Discoverability 外部實證**：整理 2025–2026 四大 AI 搜尋爬蟲實證、無效 GEO 避雷清單與 5 項 Product-led Discoverability 優先行動至 `ai-discoverability/examples/strategies/product-led-discoverability-2026.md`。
+- **下一步**：補齊「溫室育苗批次管理（Task B）」對照遷移與 Control vs. Treatment 量化比較；依 `discriminative-and-transfer-protocol.md` 執行第一批盲測成對鑑賞實驗與實作反證；待第十輪（目前 21 submitted / 4 interrupted / 11 remaining）原設定續完後再進行揭盲與正式 Skill 版本決策。
