@@ -17,3 +17,5 @@ The [public work gallery](https://susuky.github.io/productive-ui/work/) is the m
 Coffee Notes uses refinement 7; Release queue and MEND use refinement 5. Their original study sources remain under [current-input](../studies/current-input/). Use `python3 scripts/prepare-app-previews.py refinement-N` only when publishing a newly accepted version.
 
 The [local server examples](../../examples/README.md) include Folio and Silver Room. Historical candidates and original review evidence are research material, not additional maintained apps.
+
+- [Biometric Cockpit](./biometric-cockpit/) — Dark-mode physiological & recovery telemetry cockpit with 7-day baseline deltas, empty-slot hygiene, interactive sleep hypnogram and stress curve.
