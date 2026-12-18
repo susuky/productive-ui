@@ -85,3 +85,8 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - **The Work Integration**: Captured `docs/apps/tolerance-bench/preview.jpg` (1440×1000), registered `tolerance-bench` in `docs/work/catalog.json`, and rebuilt `docs/work/index.html` via `python3 scripts/render-work.py`.
 - **Verification**: Verified `#tolerance-bench` card and 1440px preview image live on `/work/` with zero console/page errors, re-ran `node scripts/verify-tolerance-bench.mjs` and `python3 scripts/check.py` (all passed).
 - **Cross-Repo Sync**: Added `tests/test_generalization_study.py` in `ai-discoverability` (total unittest suite expanded to `94/94 OK`). Frozen `transfer-tenth` untouched.
+## Wave 9 — Dark-Mode Telemetry & Biometric Cockpit Distillation (2026-12-18)
+
+- **Design-Intelligence Distillation**: Authored `research/design-intelligence/telemetry-cockpit-craft.md` distilling dark-mode biometric/telemetry cockpit craft (surface elevation restraint, hero-ring + vitals-matrix baseline deltas, empty-slot hygiene, hypnogram/curve data-ink legibility, bilingual label cohesion) grounded in commercial telemetry tools and live critique of `Training Atlas`.
+- **Skill Integration**: Added `## Dark-Mode Telemetry & Biometric Cockpits` to `skills/productive-ui/references/charts.md`.
+- **Verification**: `python3 scripts/check.py` passed; frozen `transfer-tenth` untouched.

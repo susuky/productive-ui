@@ -51,3 +51,8 @@ For interval inspection, retain the shared time axis while opening a detail. For
 Use a fixture containing a zero, a missing value, an outlier and a boundary record. Check known values through the plot, summary, detail and export. Resize an already selected chart; change range; open detail and return. Confirm that each step retains the expected record identity.
 
 Record matched before/after viewports, data, range and initial state. Measure the relevant gain: fewer lookups to compare two observations, accurate overlap detection, the complete plot available in the first frame, or repeated task completion time. Keep chart-reading correctness and visual preference visible in the review. A bar-vs-line decision is accepted by the question it helps answer, not by a fashionable style.
+## Dark-Mode Telemetry & Biometric Cockpits
+
+- **Surface & accent restraint**: Build dark telemetry dashboards on 3 stepped dark neutrals separated by `1px` low-opacity hairlines rather than drop shadows or neon glows. Reserve saturated color strictly for semantic data series (readiness rings, zone bars, stage bands).
+- **Decision context in KPI matrices**: Pair every raw physiological or operational metric (`tabular-nums` + crisp unit) with its personal/rolling baseline delta (e.g., `vs 7d`) rather than only a timestamp, and collapse unlogged empty slots so dashes (`—`) never dilute populated readouts.
+- **Stage & distribution legibility**: In hypnograms and multi-band timelines, ensure clear luminance separation between adjacent tiers, right-align exact duration/percentage breakdowns, and label every threshold ratio (never leave bare `0 / 3` without a unit or meaning).
