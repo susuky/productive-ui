@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f1e9">
   <title>回甘 Coffee Notes — Productive UI</title>
-  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement20">
+  <link rel="icon" type="image/svg+xml" href="./mark.svg"><link rel="stylesheet" href="./styles.css?v=refinement21">
 
 <meta name="description" content="記下咖啡豆、風味、評分與沖煮配方，找回值得再喝的一杯。可搜尋、續寫草稿、照配方重沖，並實際匯入或匯出自己的筆記。">
 <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/coffee-notes/">
@@ -42,7 +42,7 @@
 </svg>
 
 <header class="app-header">
- <a class="brand" href="./" aria-label="回甘，所有品飲筆記"><img src="./mark.svg" width="35" height="35" alt=""><span>回甘<span class="brand-dot">.</span></span></a>
+ <div class="brand-wrap"><a class="back-gallery" href="../../work/" aria-label="返回 The work 作品集">← 作品集</a><a class="brand" href="./" aria-label="回甘，所有品飲筆記"><img src="./mark.svg" width="35" height="35" alt=""><span>回甘<span class="brand-dot">.</span></span></a></div>
  <div class="header-actions">
   <button class="primary new-note" id="newNote"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>記一杯</span></button>
   <details class="data-menu" id="dataMenu">
@@ -64,6 +64,7 @@
 <main class="workspace" id="journal">
  <section class="list-panel" aria-label="咖啡筆記列表">
   <div class="list-heading"><h1 id="listTitle">品飲手記</h1><label class="sort-control"><span class="sr-only">排列順序</span><select id="sortNotes"><option value="newest">最近喝過</option><option value="rating">喜好最高</option><option value="oldest">最早喝過</option></select></label></div>
+  <div class="tasting-summary" id="tastingSummary" aria-label="品飲摘要"></div>
   <div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><label for="searchNotes" class="sr-only">搜尋豆子、風味或烘豆店</label><input id="searchNotes" type="search" placeholder="搜尋豆子、風味或烘豆店" autocomplete="off"><button id="clearSearch" class="icon-button" aria-label="清除搜尋" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
   <div class="filter-row">
    <div class="view-filters"><button id="allNotes" aria-pressed="true">全部 <span id="allCount">0</span></button><button id="favoriteNotes" aria-pressed="false"><svg aria-hidden="true"><use href="#i-heart"/></svg><span class="sr-only">值得</span>再喝 <span id="favoriteCount">0</span></button></div>
@@ -104,5 +105,5 @@
 </dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle" class="confirm-dialog"><h2 id="confirmTitle">移除示範筆記？</h2><p>移除 6 杯示範內容，從自己的咖啡開始。</p><div><button class="secondary" id="cancelRemove">保留</button><button class="primary" id="confirmRemove">移除示範</button></div></dialog>
 <noscript><section style="max-width:44rem;margin:1rem auto;padding:1rem;border:1px solid #d8d2c5;background:#fff;"><h2>回甘 Coffee Notes — 咖啡品飲與沖煮筆記</h2><p>本機優先的咖啡品飲手記，記錄咖啡豆產地、烘焙度、處理法、風味標籤、評分與手沖／義式配方，支援搜尋、篩選、草稿續寫、封存以及 JSON 筆記匯入與匯出。啟用 JavaScript 即可開始記錄與整理筆記。</p></section></noscript>
-<script type="module" src="./app.js?v=refinement20"></script>
+<script type="module" src="./app.js?v=refinement21?v=refinement20"></script>
 </body></html>

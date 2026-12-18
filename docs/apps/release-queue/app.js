@@ -180,7 +180,30 @@ function renderDetail() {
   $('#edit').onsubmit=e=>{e.preventDefault();if(!composing)commitOwner(x.id,'detail');};
   $('#archive').onclick=()=>archiveRelease(x.id);
 }
-function render(){renderFilters();renderDetail();renderQueue();}
+function renderQueueSummary() {
+  const el = $('#queue-summary');
+  if (!el) return;
+  const active = items.filter(x => x.status !== 'archived');
+  const blocked = active.filter(x => x.status === 'blocked').length;
+  const ready = active.filter(x => x.status === 'ready').length;
+  const archived = items.length - active.length;
+  const assigned = active.filter(x => Boolean(effectiveOwner(x))).length;
+  const pct = active.length ? Math.round((assigned / active.length) * 100) : 100;
+  el.innerHTML =
+    '<span class="qs-item">Active <strong>' + active.length + '</strong></span>' +
+    '<button type="button" class="qs-blocked" id="qs-blocked-jump" aria-pressed="' + (filter === 'blocked') + '">Blocked <strong>' + blocked + '</strong></button>' +
+    '<span class="qs-item">Ready <strong>' + ready + '</strong></span>' +
+    '<span class="qs-item">Archived <strong>' + archived + '</strong></span>' +
+    '<span class="qs-item">Assigned <strong>' + pct + '%</strong></span>' +
+    '<span class="qs-keys" aria-hidden="true"><kbd>j</kbd>/<kbd>k</kbd> move · <kbd>/</kbd> search · <kbd>Esc</kbd> close</span>';
+  const btn = $('#qs-blocked-jump');
+  if (btn) btn.onclick = () => {
+    filter = filter === 'blocked' ? 'active' : 'blocked';
+    saveContext();
+    render();
+  };
+}
+function render(){renderQueueSummary();renderFilters();renderDetail();renderQueue();}
 function openRelease(id, focusTarget='heading') {
   if(!mobile()||!selected)queueScroll=mobile()?window.scrollY:$('#queue').scrollTop;
   selected=id;saveContext();renderDetail();renderQueue();
@@ -301,6 +324,16 @@ document.addEventListener('keydown',e=>{
   }
   if(e.altKey && selected && !editing && ['ArrowDown','ArrowUp'].includes(e.key)){
     e.preventDefault();navigate(e.key==='ArrowDown'?1:-1,e.key==='ArrowDown'?'next':'previous');
+  }
+  if(!editing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key==='j' || e.key==='k')){
+    const btns = [...document.querySelectorAll('#queue .record')];
+    if(!btns.length) return;
+    e.preventDefault();
+    const curIdx = btns.findIndex(b => b === document.activeElement || b.dataset.id === selected);
+    const delta = e.key === 'j' ? 1 : -1;
+    const nextIdx = curIdx < 0 ? 0 : Math.max(0, Math.min(btns.length - 1, curIdx + delta));
+    btns[nextIdx].focus();
+    if(selected) openRelease(btns[nextIdx].dataset.id);
   }
 });
 render();
