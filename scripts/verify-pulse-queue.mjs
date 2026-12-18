@@ -87,9 +87,15 @@ try {
   await page.keyboard.press("y");
   if (Number(await page.textContent("#count-pending")) !== 6) throw new Error("Keyboard redo (Y) failed");
 
-  // Input focus guard: typing "a" inside note must NOT trigger approve
+  // Input focus guard: typing "a" inside note must NOT trigger approve, AND primary dock buttons must stay enabled
   await page.fill("#detail-note", "alpha note test");
   if (Number(await page.textContent("#count-pending")) !== 6) throw new Error("Shortcut fired while typing in textarea");
+  if (await page.isDisabled("#act-approve") || await page.isDisabled("#act-snooze") || await page.isDisabled("#act-escalate")) {
+    throw new Error("Primary triage dock buttons were incorrectly disabled after typing in #detail-note");
+  }
+  if (await page.isDisabled("#undo-btn")) {
+    throw new Error("Undo button should be enabled after typing in #detail-note");
+  }
 
   // Blur textarea, batch approve low-risk P2 (3 items -> pending 6 -> 3)
   await page.locator("#batch-p2-btn").click();
@@ -116,7 +122,7 @@ try {
     await page.setViewportSize(vp);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     if (overflow > 0) throw new Error(`Horizontal overflow ${overflow}px at ${vp.width}px`);
-    if (vp.width === 390) {
+    if (vp.width <= 390) {
       const minTarget = await page.evaluate(() => {
         const boxes = Array.from(document.querySelectorAll(".thumb-dock .dock-btn")).map((b) => b.getBoundingClientRect());
         return { minW: Math.min(...boxes.map((x) => x.width)), minH: Math.min(...boxes.map((x) => x.height)) };
