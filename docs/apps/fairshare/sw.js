@@ -1,4 +1,4 @@
-const shell = 'fairshare-v4'
+const shell = 'fairshare-v4-wave26'
 const files = ['./', './index.html', './styles.css', './model.js', './app.js', '../../assets/fonts/manrope-latin.woff2', './sample.json', './paid.json', './split.csv', './service.json', './service.csv', './evidence.md', './bowl.svg']
 const urls = files.map(path => new URL(path, location.href).href)
 self.addEventListener('install', event => {

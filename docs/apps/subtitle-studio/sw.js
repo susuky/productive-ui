@@ -1,4 +1,4 @@
-const shell = 'subtitle-studio-v3'
+const shell = 'subtitle-studio-v3-wave26'
 const files = ['./', './index.html', './styles.css', './model.js', './app.js', '../../assets/fonts/manrope-latin.woff2', './sundown.webm', './sundown.vtt', './early.srt', './synced.srt', './timed.vtt', './evidence.md', './playback.html']
 const urls = files.map(path => new URL(path, location.href).href)
 self.addEventListener('install', event => {

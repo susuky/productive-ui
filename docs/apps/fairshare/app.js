@@ -347,7 +347,12 @@ $('undo').onclick=()=>{
   if(changedPayment)showTotals()
 }
 document.onkeydown=e=>{
-  if(!$('panel').open&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click()}
+  if($('panel').open||e.isComposing)return
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click();return}
+  if(e.metaKey||e.ctrlKey||e.altKey)return
+  if(!$('work').hidden&&!e.target.closest('input,textarea,select,[contenteditable]')&&e.key.toLowerCase()==='n'){
+    e.preventDefault();$('add').click()
+  }
 }
 function download(text,ext,type){
   const a=document.createElement('a')
