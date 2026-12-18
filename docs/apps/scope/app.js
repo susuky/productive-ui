@@ -79,6 +79,7 @@ function renderHeader(){
   document.documentElement.lang=state.locale;
   $('.skip-link').textContent=state.locale==='en'?'Skip to proposal':'前往提案';
   $('#locale').value=state.locale;
+  const bg=$('#back-gallery');if(bg)bg.textContent=t('backGallery');
   $('#library-button').setAttribute('aria-label',t('proposals')+' '+state.proposals.length);
   $('#library-button').innerHTML=icon('folder')+'<span>'+t('proposals')+'</span> <span class="count">'+state.proposals.length+'</span>';
   $('#main-menu-trigger').setAttribute('aria-label',t('more'));$('#main-menu-trigger').innerHTML=moreIcon;
@@ -464,3 +465,11 @@ render();
 if(pending){pending=false;persist();}
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
+
+// Wave 24: Escape closes main menu
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("#main-menu")?.open) {
+    $("#main-menu").open = false;
+    $("#main-menu-trigger")?.focus();
+  }
+});

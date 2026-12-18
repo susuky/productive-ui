@@ -80,7 +80,7 @@ try{
   resume();
   await early.waitForLoadState('load');
   check(new URL(early.url()).searchParams.get('q')==='報價','Work: preserve input before the deferred script loads');
-  check((await early.locator('.work-card:visible h2').allTextContents()).join('|')==='Scope|留白 Frame Studio','Work: show both matching products');
+  check((await early.locator('.work-card:visible h2').allTextContents()).join('|')==='Scope|留白 Frame Studio|Plan Foundry','Work: show both matching products');
   await early.close();
   for(const [width,height] of [[1440,1000],[390,844],[320,780]]){
    const wc=await browser.newContext({viewport:{width,height}});const wp=await wc.newPage();
