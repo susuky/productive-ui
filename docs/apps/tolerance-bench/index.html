@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tolerance Bench — 1D Engineering Tolerance Stack-Up &amp; Fit Workbench</title>
+  <meta name="description" content="Offline-first 1D engineering tolerance stack-up and fit workbench with Worst-Case and RSS statistical analysis, SVG tolerance visualization, multi-row batch editing, undo/redo, and lossless JSON/CSV import/export.">
+  <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/tolerance-bench/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tolerance Bench",
+    "alternateName": "1D Engineering Tolerance Stack-Up & Fit Workbench",
+    "url": "https://susuky.github.io/productive-ui/apps/tolerance-bench/",
+    "applicationCategory": "DesignApplication",
+    "applicationSubCategory": "Mechanical Engineering",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires a modern HTML5 browser with JavaScript enabled",
+    "softwareVersion": "1.0.0",
+    "dateModified": "2026-12-18",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Offline-first 1D engineering tolerance stack-up and fit workbench calculating Nominal Stack, Worst-Case Min/Max, RSS statistical Min/Max, and Cpk against a configurable target gap.",
+    "featureList": [
+      "1D tolerance stack-up loop with +1 / -1 contributor directions",
+      "Worst-Case and RSS statistical analysis with Normal, Uniform, Triangular, and Bender distributions and Cp factors",
+      "Inline SVG tolerance bar and contributor stack diagram",
+      "Multi-row selection with dirty-set mixed-value batch editing",
+      "Atomic Undo/Redo and keyboard navigation",
+      "Offline localStorage persistence and lossless JSON/CSV import and export"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to tolerance workbench</a>
+  <header class="app-header">
+    <div class="header-brand">
+      <h1 class="app-title">Tolerance Bench</h1>
+      <p class="app-subtitle">1D Engineering Tolerance Stack-Up &amp; Fit Workbench</p>
+    </div>
+    <div class="toolbar" role="toolbar" aria-label="Workbench actions">
+      <div class="toolbar-group">
+        <button type="button" id="btn-undo" class="btn btn-secondary" disabled aria-keyshortcuts="Control+Z Meta+Z" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+        <button type="button" id="btn-redo" class="btn btn-secondary" disabled aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z" title="Redo (Ctrl/Cmd+Y or Ctrl/Cmd+Shift+Z)">Redo</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" id="btn-add-row" class="btn btn-primary">+ Add Part</button>
+        <button type="button" id="btn-load-sample" class="btn btn-secondary">Load Sample</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" id="btn-export-json" class="btn btn-secondary">Export JSON</button>
+        <button type="button" id="btn-export-csv" class="btn btn-secondary">Export CSV</button>
+        <button type="button" id="btn-import" class="btn btn-secondary">Import File</button>
+        <input type="file" id="file-import" class="sr-only" accept=".json,.csv,application/json,text/csv" aria-label="Import JSON or CSV assembly file">
+      </div>
+    </div>
+  </header>
+  <noscript>
+    <section class="noscript-fallback" aria-label="Static fallback summary">
+      <h2>JavaScript Required for Interactive Workbench</h2>
+      <p><strong>Tolerance Bench</strong> is an offline-first 1D engineering tolerance stack-up and fit calculator. Enable JavaScript to edit contributors, run live Worst-Case and RSS statistical analyses, inspect SVG tolerance bars, perform multi-row batch edits with mixed-value isolation, undo/redo changes, and import/export JSON or CSV files.</p>
+      <h3>Preloaded Sample Assembly: Gearbox Shaft Endplay</h3>
+      <p>Target Gap Specification: <strong>0.100 mm to 0.450 mm</strong>.</p>
+      <ul>
+        <li>Housing Internal Length: +84.500 mm (+0.080 / -0.080 mm, Normal, Cp 1.33)</li>
+        <li>Input Bearing Width (Front): -18.000 mm (+0.000 / -0.040 mm, Normal, Cp 1.33)</li>
+        <li>Main Gear Hub Width: -32.000 mm (+0.050 / -0.050 mm, Normal, Cp 1.00)</li>
+        <li>Precision Spacer Sleeve: -16.250 mm (+0.040 / -0.040 mm, Triangular, Cp 1.00)</li>
+        <li>Output Bearing Width (Rear): -18.000 mm (+0.000 / -0.040 mm, Normal, Cp 1.33)</li>
+      </ul>
+      <p>Calculated Results: Nominal Stack <strong>0.250 mm</strong>, Mean Stack <strong>0.290 mm</strong>, Worst-Case <strong>0.080 to 0.500 mm (FAIL)</strong>, RSS 3&sigma; <strong>0.195 to 0.385 mm (PASS)</strong>.</p>
+    </section>
+  </noscript>
+  <main id="main-workspace" class="workspace">
+    <div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="alert-banner" class="alert-banner" role="alert" hidden></div>
+    <section id="tolerance-canvas-section" class="card canvas-section" aria-labelledby="results-heading">
+      <div class="section-header">
+        <h2 id="results-heading" class="section-title">Assembly Fit &amp; Tolerance Analysis</h2>
+        <div id="overall-badge" class="status-badge status-neutral" aria-live="polite">Calculating&hellip;</div>
+      </div>
+      <form id="assembly-spec-form" class="spec-grid" novalidate>
+        <div class="field"><label for="assembly-name">Assembly Name</label><input type="text" id="assembly-name" name="assemblyName" autocomplete="off"></div>
+        <div class="field"><label for="target-min">Target Gap Min (mm)</label><input type="number" id="target-min" name="targetMin" step="0.001" inputmode="decimal"></div>
+        <div class="field"><label for="target-max">Target Gap Max (mm)</label><input type="number" id="target-max" name="targetMax" step="0.001" inputmode="decimal"></div>
+      </form>
+      <div class="kpi-grid" aria-label="Calculated stack-up metrics">
+        <div class="kpi-card"><span class="kpi-label">Nominal / Mean</span><strong id="kpi-nominal" class="kpi-value">0.000 mm</strong><span id="kpi-mean" class="kpi-sub">Mean: 0.000 mm</span></div>
+        <div class="kpi-card"><span class="kpi-label">Worst-Case (Min / Max)</span><strong id="kpi-wc-range" class="kpi-value">0.000 to 0.000 mm</strong><span id="kpi-wc-status" class="kpi-sub">Band: &plusmn;0.000 mm</span></div>
+        <div class="kpi-card"><span class="kpi-label">RSS 3&sigma; (Min / Max)</span><strong id="kpi-rss-range" class="kpi-value">0.000 to 0.000 mm</strong><span id="kpi-rss-status" class="kpi-sub">Band: &plusmn;0.000 mm</span></div>
+        <div class="kpi-card"><span class="kpi-label">Process Capability (Cpk)</span><strong id="kpi-cpk" class="kpi-value">&mdash;</strong><span id="kpi-sigma" class="kpi-sub">&sigma; = 0.0000 mm</span></div>
+      </div>
+      <div class="svg-wrapper">
+        <svg id="tolerance-svg" class="tolerance-svg" viewBox="0 0 760 220" role="img" aria-labelledby="svg-title svg-desc">
+          <title id="svg-title">1D Tolerance Stack-Up Bar and Loop Diagram</title>
+          <desc id="svg-desc">Visual comparison of Target Gap specification, Worst-Case range, and RSS statistical range.</desc>
+        </svg>
+      </div>
+    </section>
+    <div class="workbench-grid">
+      <section class="card table-section" aria-labelledby="contributors-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="contributors-heading" class="section-title">Stack-Up Contributors</h2>
+            <p class="section-hint">Click or use <kbd>ArrowUp</kbd>/<kbd>ArrowDown</kbd> to navigate, <kbd>Shift</kbd>/<kbd>Ctrl</kbd> for multi-select, <kbd>Esc</kbd> to clear.</p>
+          </div>
+          <div class="table-actions">
+            <button type="button" id="btn-move-up" class="btn btn-sm btn-secondary" disabled>Move Up</button>
+            <button type="button" id="btn-move-down" class="btn btn-sm btn-secondary" disabled>Move Down</button>
+            <button type="button" id="btn-delete-selected" class="btn btn-sm btn-danger" disabled>Delete</button>
+          </div>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Contributors data table" tabindex="0">
+          <table class="data-table">
+            <thead><tr>
+              <th scope="col" class="col-check"><input type="checkbox" id="select-all-checkbox" aria-label="Select all contributors"></th>
+              <th scope="col">Part / Feature</th><th scope="col" class="col-num">Dir</th><th scope="col" class="col-num">Nominal</th>
+              <th scope="col" class="col-num">+Tol</th><th scope="col" class="col-num">-Tol</th><th scope="col">Dist / Cp</th><th scope="col" class="col-num">RSS %</th>
+            </tr></thead>
+            <tbody id="contributors-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+      <aside class="card inspector-section" aria-labelledby="inspector-heading">
+        <div class="section-header">
+          <h2 id="inspector-heading" class="section-title">Contributor Inspector</h2>
+          <span id="selection-count-badge" class="selection-badge">0 selected</span>
+        </div>
+        <p id="inspector-mode-hint" class="inspector-hint">Select one or more rows to inspect or batch-edit. Untouched mixed fields are preserved.</p>
+        <form id="inspector-form" class="inspector-form" novalidate>
+          <div class="field"><label for="edit-name">Part / Feature Name <span class="dirty-dot" data-dirty-for="name" hidden>*</span></label><input type="text" id="edit-name" data-field="name" autocomplete="off" disabled></div>
+          <div class="inspector-row-2">
+            <div class="field"><label for="edit-nominal">Nominal (mm) <span class="dirty-dot" data-dirty-for="nominal" hidden>*</span></label><input type="number" id="edit-nominal" data-field="nominal" step="0.001" inputmode="decimal" disabled></div>
+            <div class="field"><label for="edit-direction">Direction <span class="dirty-dot" data-dirty-for="direction" hidden>*</span></label><select id="edit-direction" data-field="direction" disabled><option value="" hidden>Mixed</option><option value="1">+1 (Adds to gap)</option><option value="-1">-1 (Subtracts from gap)</option></select></div>
+          </div>
+          <div class="inspector-row-2">
+            <div class="field"><label for="edit-plus-tol">+Tol (mm) <span class="dirty-dot" data-dirty-for="plusTol" hidden>*</span></label><input type="number" id="edit-plus-tol" data-field="plusTol" step="0.001" inputmode="decimal" disabled></div>
+            <div class="field"><label for="edit-minus-tol">-Tol (mm) <span class="dirty-dot" data-dirty-for="minusTol" hidden>*</span></label><input type="number" id="edit-minus-tol" data-field="minusTol" step="0.001" inputmode="decimal" disabled></div>
+          </div>
+          <div class="inspector-row-2">
+            <div class="field"><label for="edit-distribution">Distribution <span class="dirty-dot" data-dirty-for="distribution" hidden>*</span></label><select id="edit-distribution" data-field="distribution" disabled><option value="" hidden>Mixed</option><option value="normal">Normal (3&sigma;)</option><option value="uniform">Uniform (Rect.)</option><option value="triangular">Triangular</option><option value="bender">Bender (1.5&times;)</option></select></div>
+            <div class="field"><label for="edit-cp">Cp Factor <span class="dirty-dot" data-dirty-for="cp" hidden>*</span></label><input type="number" id="edit-cp" data-field="cp" step="0.01" min="0.1" inputmode="decimal" disabled></div>
+          </div>
+          <div class="inspector-actions">
+            <button type="submit" id="btn-apply-edit" class="btn btn-primary" disabled>Apply Changes</button>
+            <button type="button" id="btn-reset-edit" class="btn btn-secondary" disabled>Revert</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <footer class="app-footer"><p>Tolerance Bench &middot; Offline-first 1D Stack-Up Workbench &middot; Data saved locally in your browser.</p></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
