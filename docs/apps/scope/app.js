@@ -438,7 +438,13 @@ document.addEventListener('click',event=>{
   if(!event.target.closest('details.menu'))$$('details.menu[open]').forEach(d=>d.open=false);
 });
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&!$('#dialog').open){const open=$('details.menu[open]');if(open){open.open=false;$('summary',open).focus();event.preventDefault();}}
+  if(event.isComposing||event.altKey||$('#dialog').open)return;
+  if((event.ctrlKey||event.metaKey)&&!event.shiftKey&&event.key.toLowerCase()==='z'){
+    if(event.target.matches?.('input,textarea,[contenteditable]'))return;
+    if(state.lastDeleted){event.preventDefault();restore();}
+    return;
+  }
+  if(event.key==='Escape'){const open=$('details.menu[open]');if(open){open.open=false;$('summary',open).focus();event.preventDefault();}}
 });
 document.addEventListener('toggle',event=>{if(event.target.matches?.('details.menu')&&event.target.open)$$('details.menu[open]').forEach(d=>{if(d!==event.target)d.open=false;});},true);
 $('#library-button').addEventListener('click',()=>{if(validVisible())library();});
