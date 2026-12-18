@@ -1,0 +1,395 @@
+(() => {
+  const STORAGE_KEY = "spec-atlas-draft-v1";
+  const state = {
+    data: null,
+    activeTab: "robots",
+    searchQuery: "",
+    draft: { robots: "", llms: "", jsonld: "" },
+    undoStack: [],
+    redoStack: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function announce(msg) {
+    const el = $("live-region");
+    if (el) el.textContent = msg;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function loadDraft() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (p && typeof p.robots === "string" && typeof p.llms === "string" && typeof p.jsonld === "string") return p;
+    } catch { /* ignore */ }
+    return null;
+  }
+
+  function saveDraft() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.draft)); } catch { /* ignore */ }
+  }
+
+  function pushUndo() {
+    state.undoStack.push({ ...state.draft });
+    if (state.undoStack.length > 40) state.undoStack.shift();
+    state.redoStack = [];
+    updateUndoBtns();
+  }
+
+  function updateUndoBtns() {
+    $("undo-btn").disabled = state.undoStack.length === 0;
+    $("redo-btn").disabled = state.redoStack.length === 0;
+  }
+
+  function evaluateAudit(draft) {
+    const robots = (draft.robots || "").trim();
+    const llms = (draft.llms || "").trim();
+    const jsonldRaw = (draft.jsonld || "").trim();
+    const checks = [];
+
+    // R-01: Search crawler allowed & not blocked globally
+    const blocksSearch = /User-agent:\s*(OAI-SearchBot|PerplexityBot)[\s\S]*?Disallow:\s*\/\s*($|\n)/i.test(robots)
+      || (/User-agent:\s*\*[\s\S]*?Disallow:\s*\/\s*($|\n)/i.test(robots) && !/User-agent:\s*OAI-SearchBot[\s\S]*?Allow:\s*\//i.test(robots));
+    const allowsSearch = /User-agent:\s*(OAI-SearchBot|PerplexityBot)/i.test(robots) && /Allow:\s*\//i.test(robots);
+    checks.push({
+      ruleId: "R-01",
+      weight: 16,
+      title: "搜尋引用代理可檢索",
+      status: !robots ? "fail" : blocksSearch ? "fail" : allowsSearch ? "pass" : "warn",
+      detail: !robots ? "缺少 robots.txt 內容" : blocksSearch ? "偵測到 Disallow: / 封鎖搜尋引用代理" : allowsSearch ? "已放行 OAI-SearchBot / PerplexityBot" : "未明確宣告 AI 搜尋代理策略"
+    });
+
+    // R-02: Sitemap declared
+    const hasSitemap = /^Sitemap:\s*https?:\/\/\S+/im.test(robots);
+    checks.push({
+      ruleId: "R-02",
+      weight: 10,
+      title: "Sitemap 絕對網址宣告",
+      status: hasSitemap ? "pass" : "warn",
+      detail: hasSitemap ? "已提供標準 Sitemap 入口" : "建議補上 Sitemap: https://..."
+    });
+
+    // L-01: llms.txt H1 + blockquote
+    const hasH1 = /^#\s+\S+/m.test(llms);
+    const hasQuote = /^>\s+\S+/m.test(llms);
+    checks.push({
+      ruleId: "L-01",
+      weight: 14,
+      title: "llms.txt 標題與定位摘要",
+      status: !llms ? "fail" : (hasH1 && hasQuote) ? "pass" : "warn",
+      detail: !llms ? "缺少 llms.txt 內容" : (hasH1 && hasQuote) ? "具備單一 H1 與 blockquote 摘要" : "需同時包含 # 標題與 > 摘要"
+    });
+
+    // L-02: llms.txt H2 + absolute markdown links
+    const hasH2 = /^##\s+\S+/m.test(llms);
+    const absLinks = (llms.match(/-\s+\[[^\]]+\]\(https?:\/\/[^)]+\)/g) || []).length;
+    checks.push({
+      ruleId: "L-02",
+      weight: 14,
+      title: "llms.txt 分組與絕對連結清單",
+      status: (hasH2 && absLinks >= 1) ? "pass" : !llms ? "fail" : "warn",
+      detail: (hasH2 && absLinks >= 1) ? `偵測到 ${absLinks} 筆絕對網址條目` : "缺少 ## 分組或絕對網址清單"
+    });
+
+    // J-01: Valid JSON-LD with @context & @type
+    let parsed = null;
+    try { if (jsonldRaw) parsed = JSON.parse(jsonldRaw); } catch { parsed = null; }
+    const validSchema = !!(parsed && typeof parsed["@context"] === "string" && parsed["@context"].includes("schema.org") && parsed["@type"]);
+    checks.push({
+      ruleId: "J-01",
+      weight: 16,
+      title: "JSON-LD 語法與 Schema.org 宣告",
+      status: validSchema ? "pass" : "fail",
+      detail: validSchema ? `有效 ${parsed["@type"]} 結構化實體` : !jsonldRaw ? "缺少 JSON-LD 區塊" : "JSON 語法無效或缺少 @context / @type"
+    });
+
+    // J-02: Stable @id & description
+    const hasIdAndDesc = !!(parsed && parsed["@id"] && parsed.description);
+    checks.push({
+      ruleId: "J-02",
+      weight: 12,
+      title: "穩定 @id 與事實驗證摘要",
+      status: hasIdAndDesc ? "pass" : parsed ? "warn" : "fail",
+      detail: hasIdAndDesc ? "已具穩定 @id 與 description" : "建議補齊 @id URI 與 description"
+    });
+
+    // V-01: No TODO/TBD placeholders
+    const combined = `${robots}\n${llms}\n${jsonldRaw}`;
+    const hasPlaceholder = /\b(TODO|TBD|FIXME)\b/i.test(combined);
+    checks.push({
+      ruleId: "V-01",
+      weight: 10,
+      title: "無佔位符與未完成標記",
+      status: !combined.trim() ? "fail" : hasPlaceholder ? "fail" : "pass",
+      detail: !combined.trim() ? "所有設定欄位皆為空白" : hasPlaceholder ? "偵測到 TODO / TBD 殘留字樣" : "未發現佔位符殘留"
+    });
+
+    // V-02: All 3 pillars populated
+    const allPopulated = Boolean(robots && llms && parsed);
+    checks.push({
+      ruleId: "V-02",
+      weight: 8,
+      title: "三層設定檔完整覆蓋",
+      status: allPopulated ? "pass" : "warn",
+      detail: allPopulated ? "robots.txt、llms.txt 與 JSON-LD 皆已就緒" : "尚有設定檔未填寫完整"
+    });
+
+    const earned = checks.reduce((acc, c) => acc + (c.status === "pass" ? c.weight : c.status === "warn" ? Math.round(c.weight * 0.4) : 0), 0);
+    const passedCount = checks.filter((c) => c.status === "pass").length;
+    return { score: Math.min(100, earned), passedCount, total: checks.length, checks };
+  }
+
+  function renderScoreRing(score) {
+    const r = 30, circ = 2 * Math.PI * r;
+    const dash = ((score / 100) * circ).toFixed(1);
+    const color = score >= 85 ? "#047857" : score >= 55 ? "#b45309" : "#be123c";
+    $("score-ring-wrap").innerHTML = `
+      <svg class="score-svg" viewBox="0 0 76 76" role="img" aria-label="AI 可檢索性分數 ${score} 分">
+        <circle cx="38" cy="38" r="${r}" fill="none" stroke="#e7e2d8" stroke-width="6"></circle>
+        <circle cx="38" cy="38" r="${r}" fill="none" stroke="${color}" stroke-width="6"
+          stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}"
+          transform="rotate(-90 38 38)"></circle>
+        <text x="38" y="39" text-anchor="middle" class="score-val">${score}</text>
+        <text x="38" y="53" text-anchor="middle" class="score-unit">分</text>
+      </svg>
+    `;
+  }
+
+  function renderValidator() {
+    const res = evaluateAudit(state.draft);
+    renderScoreRing(res.score);
+    $("audit-summary").textContent = `${res.passedCount} / ${res.total} 通過`;
+    $("audit-list").innerHTML = res.checks.map((c) => `
+      <li class="audit-item tone-${c.status}">
+        <div class="audit-main">
+          <span class="audit-title">${escapeHtml(c.title)}</span>
+          <span class="audit-detail">${escapeHtml(c.detail)}</span>
+        </div>
+        <button type="button" class="audit-jump" data-jump-rule="${c.ruleId}" aria-label="檢視規範 ${c.ruleId}">${c.ruleId}</button>
+      </li>
+    `).join("");
+
+    $("audit-list").querySelectorAll("[data-jump-rule]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ruleId = btn.dataset.jumpRule;
+        if (state.searchQuery) {
+          state.searchQuery = "";
+          $("spec-search").value = "";
+          renderSpec();
+        }
+        const target = document.getElementById(`rule-${ruleId}`);
+        if (target) {
+          document.querySelectorAll(".rule-card.is-highlighted").forEach((el) => el.classList.remove("is-highlighted"));
+          target.classList.add("is-highlighted");
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          announce(`已定位至規範 ${ruleId}`);
+        }
+      });
+    });
+  }
+
+  function renderSpec() {
+    const q = state.searchQuery.trim().toLowerCase();
+    const chapters = state.data.chapters;
+    const visibleChapters = [];
+    let visibleRuleCount = 0;
+
+    for (const ch of chapters) {
+      const matchedRules = ch.rules.filter((r) => {
+        if (!q) return true;
+        return `${ch.title} ${ch.summary} ${r.id} ${r.title} ${r.body} ${r.snippet}`.toLowerCase().includes(q);
+      });
+      if (matchedRules.length) {
+        visibleChapters.push({ ...ch, rules: matchedRules });
+        visibleRuleCount += matchedRules.length;
+      }
+    }
+
+    $("toc-nav").innerHTML = visibleChapters.map((ch, i) => `
+      <a class="toc-link${i === 0 ? " is-active" : ""}" href="#chapter-${ch.id}" data-toc-id="${ch.id}">
+        <span class="toc-num">${ch.number}</span><span>${escapeHtml(ch.title)}</span>
+      </a>
+    `).join("");
+
+    $("filter-status").textContent = q
+      ? `篩選「${state.searchQuery}」：顯示 ${visibleChapters.length} 章、${visibleRuleCount} 條規範`
+      : `顯示全部 ${visibleChapters.length} 章、${visibleRuleCount} 條核心規範`;
+
+    $("empty-search").hidden = visibleChapters.length > 0;
+    $("spec-sections").innerHTML = visibleChapters.map((ch) => `
+      <section class="spec-chapter" id="chapter-${ch.id}" aria-labelledby="heading-${ch.id}">
+        <header class="chapter-head">
+          <span class="chapter-num">CHAPTER ${ch.number}</span>
+          <h2 id="heading-${ch.id}">${escapeHtml(ch.title)}</h2>
+          <p class="chapter-summary">${escapeHtml(ch.summary)}</p>
+        </header>
+        ${ch.rules.map((r) => `
+          <article class="rule-card" id="rule-${r.id}">
+            <div class="rule-top">
+              <span class="rule-id">${r.id}</span>
+              <span class="rule-sev${r.severity === "必須" ? " is-must" : ""}">${escapeHtml(r.severity)}</span>
+            </div>
+            <h3>${escapeHtml(r.title)}</h3>
+            <p class="rule-body">${escapeHtml(r.body)}</p>
+            <div class="snippet-box">
+              <div class="snippet-bar">
+                <span>標準範例 · ${r.id}</span>
+                <button type="button" class="copy-btn" data-copy-rule="${r.id}">複製範例</button>
+              </div>
+              <pre class="snippet-code" tabindex="0"><code>${escapeHtml(r.snippet)}</code></pre>
+            </div>
+          </article>
+        `).join("")}
+      </section>
+    `).join("");
+
+    $("spec-sections").querySelectorAll("[data-copy-rule]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const ruleId = btn.dataset.copyRule;
+        const rule = chapters.flatMap((c) => c.rules).find((r) => r.id === ruleId);
+        if (!rule) return;
+        btn.textContent = "已複製";
+        try {
+          if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(rule.snippet);
+        } catch { /* fallback ok */ }
+        announce(`已複製規範 ${ruleId} 範例`);
+        setTimeout(() => { btn.textContent = "複製範例"; }, 1400);
+      });
+    });
+  }
+
+  function syncEditor() {
+    $("config-editor").value = state.draft[state.activeTab] || "";
+    const labels = { robots: "編輯 robots.txt 內容", llms: "編輯 llms.txt 內容", jsonld: "編輯 JSON-LD 內容" };
+    $("editor-label").textContent = labels[state.activeTab];
+  }
+
+  function applyPreset(presetId, recordUndo = true) {
+    const preset = state.data.presets.find((p) => p.id === presetId);
+    if (!preset) return;
+    if (recordUndo) pushUndo();
+    state.draft = { robots: preset.robots, llms: preset.llms, jsonld: preset.jsonld };
+    saveDraft();
+    syncEditor();
+    renderValidator();
+    announce(`已載入情境：${preset.label}`);
+  }
+
+  function undo() {
+    if (!state.undoStack.length) return;
+    state.redoStack.push({ ...state.draft });
+    state.draft = state.undoStack.pop();
+    saveDraft();
+    syncEditor();
+    renderValidator();
+    updateUndoBtns();
+    announce("已復原設定檔變更");
+  }
+
+  function redo() {
+    if (!state.redoStack.length) return;
+    state.undoStack.push({ ...state.draft });
+    state.draft = state.redoStack.pop();
+    saveDraft();
+    syncEditor();
+    renderValidator();
+    updateUndoBtns();
+    announce("已重做設定檔變更");
+  }
+
+  function exportAudit() {
+    const report = {
+      tool: "Spec Atlas",
+      specVersion: state.data.specVersion,
+      exportedAt: new Date().toISOString(),
+      audit: evaluateAudit(state.draft),
+      draft: state.draft
+    };
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "ai-discoverability-audit.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    announce(`已匯出稽核報表（${report.audit.score} 分）`);
+  }
+
+  function bindEvents() {
+    $("spec-search").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderSpec();
+    });
+    $("clear-search-btn").addEventListener("click", () => {
+      state.searchQuery = "";
+      $("spec-search").value = "";
+      renderSpec();
+      $("spec-search").focus();
+    });
+    $("preset-select").addEventListener("change", (e) => applyPreset(e.target.value, true));
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        syncEditor();
+      });
+    });
+    let editTimer = null;
+    $("config-editor").addEventListener("input", (e) => {
+      if (!editTimer) pushUndo();
+      clearTimeout(editTimer);
+      editTimer = setTimeout(() => { editTimer = null; }, 600);
+      state.draft[state.activeTab] = e.target.value;
+      saveDraft();
+      renderValidator();
+    });
+    $("undo-btn").addEventListener("click", undo);
+    $("redo-btn").addEventListener("click", redo);
+    $("export-btn").addEventListener("click", exportAudit);
+
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+        e.preventDefault();
+        $("spec-search").focus();
+        return;
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        e.preventDefault();
+        if (e.shiftKey) redo(); else undo();
+      }
+    });
+  }
+
+  async function init() {
+    const res = await fetch("sample.json");
+    state.data = await res.json();
+    $("preset-select").innerHTML = state.data.presets.map((p) => `<option value="${p.id}">${escapeHtml(p.label)}</option>`).join("");
+    const saved = loadDraft();
+    if (saved) {
+      state.draft = saved;
+    } else {
+      const first = state.data.presets[0];
+      state.draft = { robots: first.robots, llms: first.llms, jsonld: first.jsonld };
+    }
+    bindEvents();
+    renderSpec();
+    syncEditor();
+    renderValidator();
+    updateUndoBtns();
+  }
+
+  init().catch((err) => console.error("Spec Atlas init failed:", err));
+})();

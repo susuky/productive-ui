@@ -1,0 +1,123 @@
+{
+  "specVersion": "2026.12",
+  "chapters": [
+    {
+      "id": "robots",
+      "number": "01",
+      "title": "robots.txt 爬蟲分層治理",
+      "summary": "區分「即時搜尋引用爬蟲」與「模型訓練爬蟲」，避免一刀切封鎖導致產品在 AI 搜尋結果中完全隱形。",
+      "rules": [
+        {
+          "id": "R-01",
+          "severity": "必須",
+          "title": "明確放行搜尋引用代理（OAI-SearchBot、PerplexityBot、Claude-SearchBot）",
+          "body": "若網站希望出現在 AI 回答與即時引用來源中，必須在 robots.txt 中對搜尋引用型 User-agent 保留 Allow: /，並提供標準 Sitemap URL。",
+          "snippet": "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml"
+        },
+        {
+          "id": "R-02",
+          "severity": "建議",
+          "title": "獨立宣告訓練爬蟲策略（GPTBot、Google-Extended、ClaudeBot）",
+          "body": "將訓練授權與搜尋曝光解耦：即使選擇封鎖模型訓練，也不應誤用萬用字元 Disallow: / 連帶阻斷即時檢索與驗證。",
+          "snippet": "User-agent: GPTBot\nDisallow: /private/\n\nUser-agent: Google-Extended\nAllow: /docs/"
+        }
+      ]
+    },
+    {
+      "id": "llms",
+      "number": "02",
+      "title": "llms.txt 結構化導覽索引",
+      "summary": "在網域根目錄提供精簡、無噪音的 Markdown 導覽頁，讓代理在單次抓取內掌握核心文件與高訊號入口。",
+      "rules": [
+        {
+          "id": "L-01",
+          "severity": "必須",
+          "title": "單一 H1 專案名稱＋區塊引言定位摘要",
+          "body": "首行使用單一 # 標題宣告站點或產品正式名稱，緊接一段 > blockquote 說明核心用途與目標受眾，避免行銷空話。",
+          "snippet": "# Productive UI\n> Working UI examples, research notes, and verification harnesses for browser tools."
+        },
+        {
+          "id": "L-02",
+          "severity": "必須",
+          "title": "以 H2 分組列出乾淨 Markdown 連結清單",
+          "body": "每個分類以 ## 標題區隔，清單項採用 - [名稱](絕對網址): 一句話說明 格式，優先指向純文字或無登入牆的權威頁面。",
+          "snippet": "## Core Documentation\n- [Work Catalog](https://example.com/work/): 28 live browser tools and case studies.\n- [Design Principles](https://example.com/docs/principles.md): Measurable UI/UX engineering rules."
+        }
+      ]
+    },
+    {
+      "id": "jsonld",
+      "number": "03",
+      "title": "JSON-LD 實體圖譜與穩定識別碼",
+      "summary": "透過 Schema.org 結構化資料建立跨頁一致的實體關係，降低 AI 幻覺與產品屬性張冠李戴。",
+      "rules": [
+        {
+          "id": "J-01",
+          "severity": "必須",
+          "title": "合法 JSON 語法與標準 @context / @type",
+          "body": "所有內嵌 <script type=\"application/ld+json\"> 必須通過嚴格 JSON 解析，並明確指定 https://schema.org 與具體型別（如 WebApplication、SoftwareSourceCode、TechArticle）。",
+          "snippet": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebApplication\",\n  \"@id\": \"https://example.com/apps/spec-atlas/#app\",\n  \"name\": \"Spec Atlas\"\n}"
+        },
+        {
+          "id": "J-02",
+          "severity": "建議",
+          "title": "為核心實體提供穩定 @id 與 url 錨點",
+          "body": "使用固定不變的 URI 作為 @id，讓多個頁面可互相參照同一實體，並在 description 中提供可驗證的事實摘要。",
+          "snippet": "\"@id\": \"https://example.com/#organization\",\n\"url\": \"https://example.com/\",\n\"description\": \"Zero-dependency browser tools with automated Playwright verification.\""
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "number": "04",
+      "title": "可驗證引用與防漂移稽核",
+      "summary": "規格若沒有持續回歸驗證，往往在部署數週後悄悄退化。每次發版前皆須驗證設定檔與實頁一致性。",
+      "rules": [
+        {
+          "id": "V-01",
+          "severity": "必須",
+          "title": "避免空值、佔位符與未閉合 URL",
+          "body": "禁止在正式發佈的 llms.txt 或 JSON-LD 殘留 TODO、TBD 或相對路徑，確保外部代理抓取時每個連結皆可獨立解析。",
+          "snippet": "https://example.com/docs/api-reference.md"
+        },
+        {
+          "id": "V-02",
+          "severity": "建議",
+          "title": "輸出機器可讀的稽核快照供 CI 與審查留存",
+          "body": "將當次評分與逐項檢核結果匯出為 JSON 報表，便於跨版本比對退步與接入 Ping-Stack 無狀態審查。",
+          "snippet": "{\"score\": 100, \"passed\": 8, \"total\": 8, \"status\": \"PASS\"}"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "gold",
+      "label": "高分示範站（100 分 · 全項通過）",
+      "robots": "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /private/\n\nSitemap: https://productive-ui.example/sitemap.xml",
+      "llms": "# Productive UI\n> Open-source browser tools, visual grammar distillations, and Playwright verification harnesses.\n\n## Core Workbenches\n- [Biometric Cockpit](https://productive-ui.example/apps/biometric-cockpit/): Dark-mode physiological telemetry dashboard.\n- [Spec Atlas](https://productive-ui.example/apps/spec-atlas/): Light-mode AI Discoverability specification and validator.\n\n## References\n- [Art Direction](https://productive-ui.example/references/art-direction.md): Cross-category visual craft rules.",
+      "jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebApplication\",\n  \"@id\": \"https://productive-ui.example/apps/spec-atlas/#app\",\n  \"name\": \"Spec Atlas\",\n  \"url\": \"https://productive-ui.example/apps/spec-atlas/\",\n  \"description\": \"Light-mode editorial AI Discoverability specification and live validator.\"\n}"
+    },
+    {
+      "id": "trap",
+      "label": "誤擋搜尋爬蟲陷阱（Disallow: / 衝突）",
+      "robots": "User-agent: *\nDisallow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /",
+      "llms": "# Internal Portal\nJust a quick note without blockquote or structured links.\nTODO: add links later",
+      "jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"name\": \"Internal Portal\"\n}"
+    },
+    {
+      "id": "partial",
+      "label": "部分缺漏站（缺少 Sitemap 與 @id）",
+      "robots": "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /",
+      "llms": "# Studio Notes\n> Independent design engineering notes and prototypes.\n\n## Archive\n- [Home](https://studio.example/): Main index.",
+      "jsonld": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"TechArticle\",\n  \"name\": \"Studio Notes\",\n  \"url\": \"https://studio.example/\"\n}"
+    },
+    {
+      "id": "empty",
+      "label": "空白邊界測試（驗證錯誤處理）",
+      "robots": "",
+      "llms": "",
+      "jsonld": ""
+    }
+  ]
+}
