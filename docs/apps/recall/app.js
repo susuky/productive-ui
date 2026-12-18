@@ -156,6 +156,7 @@ function renderRail() {
       <div class="line"><strong>${t('Decks', '牌組')}</strong>${iconButton('new', t('New deck', '新增牌組'), 'plus')}</div>
       ${deckList()}</nav>${button('decks', t('Decks', '牌組'), 'layers', 'mobile')}` : ''}
     <div class="tools">
+      <a class="back-gallery" href="../../work/" aria-label="${t('Back to The work', '返回作品集')}"><span class="back-glyph" aria-hidden="true">←</span><span>${t('The work', '作品集')}</span></a>
       ${button('backup', `<span>${t('Backup', '備份')}</span>`, 'download', 'backup')}
       <button type="button" data-action="language" aria-label="${t('English — switch to 繁體中文', '繁體中文 — 切換至 English')}">${icon('language')}<span>${t('English', '繁體中文')}</span></button>
     </div>`;

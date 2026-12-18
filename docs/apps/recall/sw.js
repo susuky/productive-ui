@@ -1,4 +1,4 @@
-const shell = 'recall-shell-v2-import';
+const shell = 'recall-shell-v3-wave25';
 const assets = ['./', './index.html', './styles.css', './model.js', './app.js', './french.csv', '../../assets/fonts/manrope-latin.woff2'];
 const urls = assets.map(asset => new URL(asset, self.location).href);
 self.addEventListener('install', event => {
