@@ -1,0 +1,325 @@
+{
+  "bots": [
+    "Googlebot",
+    "bingbot",
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "GPTBot",
+    "ClaudeBot"
+  ],
+  "presets": [
+    {
+      "id": "saas-docs",
+      "name": "SaaS 文件子路徑＋/llms.txt",
+      "site": "https://acme-cloud.example/docs/",
+      "summary": "子路徑 sitemap 未納入、搜尋爬蟲誤封與 SPA /llms.txt Soft-404 修復對照",
+      "before": {
+        "audited_at": "2026-12-10T09:15:00Z",
+        "pages_scanned": 12,
+        "llms_txt": {
+          "status": "html_fallback",
+          "present": false,
+          "html_fallback": true,
+          "has_h1": false,
+          "link_count": 0
+        },
+        "bots": {
+          "Googlebot": "allowed",
+          "bingbot": "allowed",
+          "OAI-SearchBot": "blocked",
+          "Claude-SearchBot": "allowed",
+          "PerplexityBot": "blocked",
+          "GPTBot": "blocked",
+          "ClaudeBot": "blocked"
+        },
+        "findings": [
+          {
+            "id": "f-oai",
+            "code": "crawler_disallowed",
+            "severity": "high",
+            "url": "https://acme-cloud.example/docs/",
+            "title": "OAI-SearchBot 被根目錄 robots.txt 封鎖",
+            "detail": "User-agent: OAI-SearchBot 命中 Disallow: /docs/，導致 ChatGPT 搜尋無法索引公開文件。",
+            "remediation": "在根目錄 robots.txt 放行 OAI-SearchBot 存取 /docs/，僅保留訓練爬蟲限制。"
+          },
+          {
+            "id": "f-pplx",
+            "code": "crawler_disallowed",
+            "severity": "high",
+            "url": "https://acme-cloud.example/docs/",
+            "title": "PerplexityBot 被根目錄 robots.txt 封鎖",
+            "detail": "PerplexityBot 遭萬用規則阻擋，公開 API 參考頁無法進入引用來源。",
+            "remediation": "明確允許 PerplexityBot 存取 /docs/ 與 /changelog/。"
+          },
+          {
+            "id": "f-smap",
+            "code": "sitemap_missing_in_scope",
+            "severity": "medium",
+            "url": "https://acme-cloud.example/docs/sitemap.xml",
+            "title": "子路徑 sitemap 未於 robots.txt 宣告",
+            "detail": "根目錄 sitemap 僅含行銷頁，/docs/ 下 12 頁文件未列入任何 sitemap。",
+            "remediation": "產生 /docs/sitemap.xml 並於根目錄 robots.txt 新增 Sitemap 宣告。"
+          },
+          {
+            "id": "f-canon",
+            "code": "canonical_points_elsewhere",
+            "severity": "medium",
+            "url": "https://acme-cloud.example/docs/quickstart/",
+            "title": "Quickstart canonical 誤指回根網域首頁",
+            "detail": "link rel=canonical 指向 https://acme-cloud.example/，稀釋文件頁獨立索引訊號。",
+            "remediation": "改為指向自身絕對網址 https://acme-cloud.example/docs/quickstart/。"
+          },
+          {
+            "id": "f-llms",
+            "code": "llms_txt_html_fallback",
+            "severity": "review",
+            "url": "https://acme-cloud.example/llms.txt",
+            "title": "/llms.txt 回傳 HTTP 200 HTML SPA 殼層",
+            "detail": "啟用 --check-llms-txt 時測得 Content-Type: text/html 與 <!doctype html>，屬典型 Soft-404。",
+            "remediation": "改為提供精簡 Markdown 索引檔，或直接回傳標準 404。"
+          },
+          {
+            "id": "f-train",
+            "code": "training_bot_policy_review",
+            "severity": "review",
+            "url": "https://acme-cloud.example/robots.txt",
+            "title": "GPTBot / ClaudeBot 訓練爬蟲維持封鎖",
+            "detail": "目前僅允許搜尋爬蟲，訓練爬蟲維持 Disallow，需確認符合組織授權政策。",
+            "remediation": "若為刻意政策則標記為「刻意保留」，無須更動。"
+          }
+        ]
+      },
+      "after": {
+        "audited_at": "2026-12-18T14:40:00Z",
+        "pages_scanned": 12,
+        "llms_txt": {
+          "status": "ok",
+          "present": true,
+          "html_fallback": false,
+          "has_h1": true,
+          "link_count": 14
+        },
+        "bots": {
+          "Googlebot": "allowed",
+          "bingbot": "allowed",
+          "OAI-SearchBot": "allowed",
+          "Claude-SearchBot": "allowed",
+          "PerplexityBot": "allowed",
+          "GPTBot": "blocked",
+          "ClaudeBot": "blocked"
+        },
+        "findings": [
+          {
+            "id": "f-train",
+            "code": "training_bot_policy_review",
+            "severity": "review",
+            "url": "https://acme-cloud.example/robots.txt",
+            "title": "GPTBot / ClaudeBot 訓練爬蟲維持封鎖",
+            "detail": "目前僅允許搜尋爬蟲，訓練爬蟲維持 Disallow，需確認符合組織授權政策。",
+            "remediation": "若為刻意政策則標記為「刻意保留」，無須更動。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "local-clinic",
+      "name": "在地診所結構化資料與標準網址",
+      "site": "https://harbor-dental.example/",
+      "summary": "修復 Bing 封鎖、HTTP/HTTPS 標準網址漂移與門診 JSON-LD 缺漏",
+      "before": {
+        "audited_at": "2026-12-11T10:00:00Z",
+        "pages_scanned": 8,
+        "llms_txt": {
+          "status": "absent",
+          "present": false,
+          "html_fallback": false,
+          "has_h1": false,
+          "link_count": 0
+        },
+        "bots": {
+          "Googlebot": "allowed",
+          "bingbot": "blocked",
+          "OAI-SearchBot": "allowed",
+          "Claude-SearchBot": "allowed",
+          "PerplexityBot": "allowed",
+          "GPTBot": "allowed",
+          "ClaudeBot": "allowed"
+        },
+        "findings": [
+          {
+            "id": "c-bing",
+            "code": "crawler_disallowed",
+            "severity": "high",
+            "url": "https://harbor-dental.example/",
+            "title": "bingbot 遭舊版規則封鎖",
+            "detail": "robots.txt 殘留 Disallow 規則阻擋 bingbot，影響 Copilot 與 Bing 在地搜尋索引。",
+            "remediation": "移除 bingbot 封鎖規則並驗證首頁與門診表皆回傳 200。"
+          },
+          {
+            "id": "c-canon",
+            "code": "canonical_scheme_mismatch",
+            "severity": "medium",
+            "url": "https://harbor-dental.example/hours/",
+            "title": "門診時間頁 canonical 使用 http://",
+            "detail": "實際服務為 HTTPS，但 canonical 標籤仍為 http://harbor-dental.example/hours/。",
+            "remediation": "統一改為 https:// 絕對標準網址。"
+          },
+          {
+            "id": "c-jsonld",
+            "code": "structured_data_missing",
+            "severity": "medium",
+            "url": "https://harbor-dental.example/",
+            "title": "首頁缺少 Dentist / LocalBusiness JSON-LD",
+            "detail": "地址、電話與營業時間僅存在於圖片橫幅，初始 HTML 缺少可解析實體資料。",
+            "remediation": "於初始 HTML 加入與畫面一致的 LocalBusiness JSON-LD 與純文字門診表。"
+          },
+          {
+            "id": "c-title",
+            "code": "duplicate_title_tags",
+            "severity": "review",
+            "url": "https://harbor-dental.example/services/",
+            "title": "3 個療程分頁共用相同 <title>",
+            "detail": "植牙、矯正與健保洗牙頁面皆使用「海港牙醫診所」作為標題。",
+            "remediation": "為各療程頁補上具體且不重複的標題與摘要。"
+          }
+        ]
+      },
+      "after": {
+        "audited_at": "2026-12-18T16:20:00Z",
+        "pages_scanned": 8,
+        "llms_txt": {
+          "status": "absent",
+          "present": false,
+          "html_fallback": false,
+          "has_h1": false,
+          "link_count": 0
+        },
+        "bots": {
+          "Googlebot": "allowed",
+          "bingbot": "allowed",
+          "OAI-SearchBot": "allowed",
+          "Claude-SearchBot": "allowed",
+          "PerplexityBot": "allowed",
+          "GPTBot": "allowed",
+          "ClaudeBot": "allowed"
+        },
+        "findings": [
+          {
+            "id": "c-title",
+            "code": "duplicate_title_tags",
+            "severity": "review",
+            "url": "https://harbor-dental.example/services/",
+            "title": "3 個療程分頁共用相同 <title>",
+            "detail": "植牙、矯正與健保洗牙頁面皆使用「海港牙醫診所」作為標題。",
+            "remediation": "為各療程頁補上具體且不重複的標題與摘要。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ecommerce-split",
+      "name": "電商商品目錄＋回歸偵測",
+      "site": "https://nordic-gear.example/shop/",
+      "summary": "修復誤植 noindex 與空 sitemap，同時偵測新上線活動頁的摘要回歸",
+      "before": {
+        "audited_at": "2026-12-12T08:30:00Z",
+        "pages_scanned": 16,
+        "llms_txt": {
+          "status": "unobserved",
+          "present": null,
+          "html_fallback": false,
+          "has_h1": false,
+          "link_count": 0
+        },
+        "bots": {
+          "Googlebot": "allowed",
+          "bingbot": "allowed",
+          "OAI-SearchBot": "allowed",
+          "Claude-SearchBot": "blocked",
+          "PerplexityBot": "allowed",
+          "GPTBot": "blocked",
+          "ClaudeBot": "blocked"
+        },
+        "findings": [
+          {
+            "id": "e-noindex",
+            "code": "unexpected_noindex",
+            "severity": "high",
+            "url": "https://nordic-gear.example/shop/packs/",
+            "title": "主要商品分類頁誤植 meta noindex",
+            "detail": "測試站標記帶入正式環境，導致登山背包分類頁自搜尋結果消失。",
+            "remediation": "移除正式環境 meta robots noindex 並重新驗證 HTTP 標頭。"
+          },
+          {
+            "id": "e-claude",
+            "code": "crawler_disallowed",
+            "severity": "high",
+            "url": "https://nordic-gear.example/shop/",
+            "title": "Claude-SearchBot 遭誤歸類為訓練爬蟲",
+            "detail": "robots.txt 僅封鎖 ClaudeBot 原意為阻擋訓練，卻一併擋住 Claude-SearchBot。",
+            "remediation": "分離 Claude-SearchBot（允許）與 ClaudeBot（封鎖）規則。"
+          },
+          {
+            "id": "e-smap",
+            "code": "sitemap_empty",
+            "severity": "medium",
+            "url": "https://nordic-gear.example/sitemap.xml",
+            "title": "sitemap.xml 未列出任何有效商品頁",
+            "detail": "建置流程輸出空白 urlset，新上架商品無法被快速發現。",
+            "remediation": "修正靜態站產生器並確認 16 個公開商品網址皆納入 sitemap。"
+          },
+          {
+            "id": "e-h1",
+            "code": "missing_primary_h1",
+            "severity": "review",
+            "url": "https://nordic-gear.example/shop/shipping/",
+            "title": "運送政策頁缺少 <h1> 主標題",
+            "detail": "頁面直接以 <h3> 開始，降低檢索摘要對主題的辨識度。",
+            "remediation": "補上語意清楚的單一 <h1> 標題。"
+          }
+        ]
+      },
+      "after": {
+        "audited_at": "2026-12-18T18:05:00Z",
+        "pages_scanned": 17,
+        "llms_txt": {
+          "status": "unobserved",
+          "present": null,
+          "html_fallback": false,
+          "has_h1": false,
+          "link_count": 0
+        },
+        "bots": {
+          "Googlebot": "allowed",
+          "bingbot": "allowed",
+          "OAI-SearchBot": "allowed",
+          "Claude-SearchBot": "allowed",
+          "PerplexityBot": "allowed",
+          "GPTBot": "blocked",
+          "ClaudeBot": "blocked"
+        },
+        "findings": [
+          {
+            "id": "e-h1",
+            "code": "missing_primary_h1",
+            "severity": "review",
+            "url": "https://nordic-gear.example/shop/shipping/",
+            "title": "運送政策頁缺少 <h1> 主標題",
+            "detail": "頁面直接以 <h3> 開始，降低檢索摘要對主題的辨識度。",
+            "remediation": "補上語意清楚的單一 <h1> 標題。"
+          },
+          {
+            "id": "e-promo-desc",
+            "code": "meta_description_missing",
+            "severity": "medium",
+            "url": "https://nordic-gear.example/shop/winter-sale/",
+            "title": "新上線冬季活動頁缺少 meta description",
+            "detail": "發布後新增頁面未設定描述，導致搜尋摘要抓取導覽列雜訊。",
+            "remediation": "為 /shop/winter-sale/ 補上 120 字以內具體活動說明。"
+          }
+        ]
+      }
+    }
+  ]
+}
