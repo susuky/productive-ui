@@ -75,3 +75,8 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - **Playwright + axe-core Verification**: Verified live on Chromium — `0` axe-core WCAG violations, `0` console/page errors, `0px` horizontal overflow across `1440px`, `390px`, `320px`, and `200%` (`32px` root font-size) zoom, `deltaCanvasY === 0` (`340.1875px -> 340.1875px`) on multi-select batch activation, dirty-set batch edit isolation (`nominalsPreserved: true`, `undoRestored: true`, `redoReapplied: true`), and `ArrowDown`/`Escape` keyboard navigation.
 - **Skill Distillation**: Added late-2026 verified dense-workbench standards (composite ARIA Grid keyboard discipline, `0.00` CLS batch/inspector surfaces, truthful offline persistence & recovery) to `skills/productive-ui/references/interaction.md`.
 - **Gate Check**: `python3 scripts/check.py` passed (`Skill structure and maintained local links passed.`). Frozen `transfer-tenth` round untouched.
+## Wave 7 — Tolerance Bench Site Integration & Repeatable Regression Gate (2026-12-18)
+
+- **Public Entry Integration**: Registered `docs/apps/tolerance-bench/` in `docs/apps/README.md`, `docs/sitemap.xml`, and `docs/llms.txt`.
+- **Repeatable Regression Test**: Added `scripts/verify-tolerance-bench.mjs` covering Playwright + `axe-core` WCAG compliance (`0` violations), `1440 / 390 / 320 / 200% (32px)` zero horizontal overflow, `deltaCanvasY === 0` multi-select stability, dirty-field-set batch edit isolation, 1-step Undo/Redo, and `ArrowDown`/`Escape` keyboard discipline.
+- **Verification**: `node scripts/verify-tolerance-bench.mjs` and `python3 scripts/check.py` both passed; frozen `transfer-tenth` round untouched.

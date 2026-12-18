@@ -12,6 +12,7 @@ The [public work gallery](https://susuky.github.io/productive-ui/work/) is the m
 | MEND repair café | [Open](https://susuky.github.io/productive-ui/apps/mend/) | [mend](mend/) |
 | Cue Desk | [Open](https://susuky.github.io/productive-ui/apps/cue-desk/) | [cue-desk](cue-desk/) |
 | Shoe Bench | [Open](https://susuky.github.io/productive-ui/apps/shoe-bench/) | [shoe-bench](shoe-bench/) |
+| Tolerance Bench | [Open](https://susuky.github.io/productive-ui/apps/tolerance-bench/) | [tolerance-bench](tolerance-bench/) |
 
 Coffee Notes uses refinement 7; Release queue and MEND use refinement 5. Their original study sources remain under [current-input](../studies/current-input/). Use `python3 scripts/prepare-app-previews.py refinement-N` only when publishing a newly accepted version.
 
