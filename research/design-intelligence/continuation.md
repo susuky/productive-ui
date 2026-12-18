@@ -69,3 +69,9 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - **Mature-app frontier improvement (`docs/apps/scope/app.js`)**:
   - Added `Ctrl/Cmd+Z` keyboard shortcut to invoke `restore()` when `state.lastDeleted` is present outside text inputs/dialogs.
   - Verified with `node scripts/verify-work-continuity.mjs scope` (1440/390/320), targeted Playwright verification (`beforeCount=4 -> afterDeleteCount=3 -> Ctrl+Z -> afterUndoCount=4`), and `python3 scripts/check.py`.
+## Wave 6 — Tolerance Bench + Late-2026 Dense-Workbench Distillation (2026-12-18)
+
+- **New Standalone Engineering Workbench**: Shipped `docs/apps/tolerance-bench/` (`index.html`, `styles.css`, `app.js`, `sample.json`) — a zero-dependency 1D mechanical tolerance stack-up & Cpk sensitivity workbench supporting Worst-Case (WC), Root-Sum-Square (RSS), Bender-1.5, and 5,000-trial Monte Carlo simulation with Pareto sensitivity bars, mixed-value dirty-field-set batch editing, 1-step Undo/Redo, JSON-LD, and `<noscript>` fallback.
+- **Playwright + axe-core Verification**: Verified live on Chromium — `0` axe-core WCAG violations, `0` console/page errors, `0px` horizontal overflow across `1440px`, `390px`, `320px`, and `200%` (`32px` root font-size) zoom, `deltaCanvasY === 0` (`340.1875px -> 340.1875px`) on multi-select batch activation, dirty-set batch edit isolation (`nominalsPreserved: true`, `undoRestored: true`, `redoReapplied: true`), and `ArrowDown`/`Escape` keyboard navigation.
+- **Skill Distillation**: Added late-2026 verified dense-workbench standards (composite ARIA Grid keyboard discipline, `0.00` CLS batch/inspector surfaces, truthful offline persistence & recovery) to `skills/productive-ui/references/interaction.md`.
+- **Gate Check**: `python3 scripts/check.py` passed (`Skill structure and maintained local links passed.`). Frozen `transfer-tenth` round untouched.
