@@ -135,3 +135,15 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
   - `node --check docs/apps/spec-atlas/app.js`：通過。
   - `node scripts/verify-spec-atlas.mjs`：`{"status":"PASS","axeViolations":0,"errors":0,"rules":8,"presets":4,"goldScore":100,"trapScore":45,"partialScore":77,"emptyScore":0,"stanzaChecks":"PASS","svgTexts":2,"persistence":"PASS"}`。
   - `python3 scripts/check.py`：`Skill structure and maintained local links passed.`。
+## Wave 15 — Plan Foundry（高轉換行銷與互動方案成本工作台）＋ `art-direction.md` 視覺語法擴充
+- **日期**：2026-12-18
+- **動機**：補齊 Productive UI 作品集與技能規範中第三條核心視覺語法——高轉換行銷著陸頁與互動方案／成本比較工作台（Marketing & Interactive Pricing/Comparison Grammar），消除假性「推薦方案」暗黑模式，以實時工作負載試算取代靜態價格表。
+- **產出**：
+  - `docs/apps/plan-foundry/`（`index.html`、`app.css`、`app.js`、`sample.json`、`preview.jpg`）：不對稱編輯式 Hero＋首屏即時工作負載模擬器（席位 5–250、推論量 10–500M tokens、月繳／年繳省 20% 切換、SVG 月費構成圖）、三層方案即時試算（自動依最低總成本與容量上限標示最適方案）、分類篩選＋`僅顯示差異項目`規格矩陣、方案比較快照（含基準差額、移除、Undo/Redo、`localStorage` 持久化）與 JSON 報價匯出。
+  - `skills/productive-ui/references/art-direction.md`：新增 **Interactive Pricing & Comparison Hygiene** 實戰規則。
+  - `docs/work/catalog.json` & `docs/work/index.html`：以既有列舉（`job: "plan"`、`format: "configurator"`、`height: 900`）納管為第 29 件作品（第 25 個瀏覽器應用程式）。
+  - `scripts/verify-plan-foundry.mjs`：涵蓋 WCAG 4.5:1 對比度、SVG `<text>` 實測填色、三組預設自動切換最適方案、年繳 20% 精確計算、差異篩選（10→8 列）、快照鎖定／移除／Undo／持久化、`@axe-core/playwright` 0 違規、1440/390/320px 無溢位及 `--update-preview` 防覆寫。
+- **驗證結果**：
+  - JS→CSS 靜態類別缺失 `0`、未定義 CSS 變數 `0`。
+  - `node scripts/verify-plan-foundry.mjs`：`{"status":"PASS","axeViolations":0,"errors":0,"tiers":3,"totalRows":10,"diffRows":8,"monthlyPrice":475,"annualPrice":380,"snapshots":2,"persistence":"PASS"}`。
+  - `python3 scripts/check.py`：`Skill structure and maintained local links passed.`。

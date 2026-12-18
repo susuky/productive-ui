@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Foundry · 算力方案與即時成本試算工作台</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <div>
+          <span class="brand-name">Plan Foundry</span>
+          <span class="brand-sub">AI 算力方案與 TCO 即時試算</span>
+        </div>
+      </div>
+      <nav class="topbar-nav" aria-label="頁面區塊導覽">
+        <a href="#tiers-section">方案比較</a>
+        <a href="#matrix-section">規格矩陣</a>
+        <a href="#snapshots-section">比較快照</a>
+        <a class="back-link" href="../../work/">← 作品集</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">TRANSPARENT PRICING · ZERO DARK PATTERNS</p>
+        <h1 id="hero-title">用真實工作負載，算清每一美元的算力成本。</h1>
+        <p class="hero-lead">拉動席位與推論用量，系統即刻依實際總成本推薦最適方案——沒有隱藏超額費，也不用填表等業務報價。</p>
+        <div class="preset-row" role="group" aria-label="快速套用團隊規模預設">
+          <button type="button" class="preset-chip" data-preset="lean">精實團隊 12 席</button>
+          <button type="button" class="preset-chip" data-preset="growth">成長期 45 席</button>
+          <button type="button" class="preset-chip" data-preset="enterprise">企業規模 150 席</button>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="pin-optimal-btn" class="btn-primary">鎖定目前最適方案快照</button>
+          <a href="#matrix-section" class="btn-ghost">檢視完整規格差異</a>
+        </div>
+      </div>
+
+      <aside class="simulator-card" aria-label="即時工作負載模擬器">
+        <div class="sim-head">
+          <div>
+            <span class="sim-kicker">即時試算結果</span>
+            <h2 id="sim-rec-title" class="sim-rec-title">最適方案：Scale</h2>
+          </div>
+          <div class="billing-switch" role="group" aria-label="計費週期切換">
+            <button type="button" class="bill-btn" data-billing="monthly" aria-pressed="false">月繳</button>
+            <button type="button" class="bill-btn is-active" data-billing="annual" aria-pressed="true">年繳省 20%</button>
+          </div>
+        </div>
+
+        <div class="sim-price-row">
+          <div class="sim-price-main">
+            <span id="sim-monthly" class="sim-price-num">$0</span>
+            <span class="sim-price-unit">/ 月（<span id="sim-billing-note">年繳折算</span>）</span>
+          </div>
+          <span id="sim-savings-badge" class="savings-badge">年省 $0</span>
+        </div>
+
+        <div id="sim-bar-wrap" class="sim-bar-wrap" aria-label="成本構成圖表"></div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for="seats-slider">月活躍席位（Seats）</label>
+            <output id="seats-out" for="seats-slider" class="num-out">45 席</output>
+          </div>
+          <input id="seats-slider" type="range" min="5" max="250" step="1" value="45">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for="tokens-slider">AI 推論量（百萬 tokens / 月）</label>
+            <output id="tokens-out" for="tokens-slider" class="num-out">180 M</output>
+          </div>
+          <input id="tokens-slider" type="range" min="10" max="500" step="5" value="180">
+        </div>
+
+        <p id="sim-reason" class="sim-reason"></p>
+      </aside>
+    </section>
+
+    <section id="tiers-section" class="section" aria-labelledby="tiers-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="tiers-heading">三層方案即時試算</h2>
+          <p class="section-sub">所有數字隨上方席位、推論量與計費週期同步重算，系統自動標示總成本最低且容量充裕的方案。</p>
+        </div>
+      </div>
+      <div id="tiers-grid" class="tiers-grid"></div>
+    </section>
+
+    <section id="matrix-section" class="section" aria-labelledby="matrix-heading">
+      <div class="section-head matrix-head">
+        <div>
+          <h2 id="matrix-heading">規格與 SLA 比較矩陣</h2>
+          <p id="matrix-status" class="section-sub">顯示全部 10 項規格</p>
+        </div>
+        <div class="matrix-controls">
+          <div class="cat-pills" role="group" aria-label="篩選規格分類">
+            <button type="button" class="cat-btn is-active" data-cat="all" aria-pressed="true">全部</button>
+            <button type="button" class="cat-btn" data-cat="compute" aria-pressed="false">運算與配額</button>
+            <button type="button" class="cat-btn" data-cat="security" aria-pressed="false">安全與合規</button>
+            <button type="button" class="cat-btn" data-cat="sla" aria-pressed="false">支援與 SLA</button>
+          </div>
+          <label class="diff-toggle">
+            <input id="diff-only-toggle" type="checkbox">
+            <span>僅顯示差異項目</span>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col">能力項目</th>
+              <th scope="col">Starter</th>
+              <th scope="col">Scale</th>
+              <th scope="col">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="snapshots-section" class="section" aria-labelledby="snapshots-heading">
+      <div class="section-head matrix-head">
+        <div>
+          <h2 id="snapshots-heading">方案比較快照與報價匯出</h2>
+          <p id="snapshots-status" class="section-sub">鎖定不同團隊階段的工作負載，直接比對月費差額與年費總計。</p>
+        </div>
+        <div class="snapshot-actions">
+          <button type="button" id="undo-btn" class="tool-btn" disabled>復原</button>
+          <button type="button" id="redo-btn" class="tool-btn" disabled>重做</button>
+          <button type="button" id="export-btn" class="tool-btn">匯出報價 JSON</button>
+        </div>
+      </div>
+      <div id="snapshots-list" class="snapshots-list"></div>
+    </section>
+  </main>
+
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
