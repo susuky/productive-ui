@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "annualDiscount": 0.2,
+  "presets": [
+    { "id": "lean", "label": "精實團隊（12 席 · 30M）", "seats": 12, "tokens": 30, "billing": "annual" },
+    { "id": "growth", "label": "成長期（45 席 · 180M）", "seats": 45, "tokens": 180, "billing": "annual" },
+    { "id": "enterprise", "label": "企業規模（150 席 · 420M）", "seats": 150, "tokens": 420, "billing": "annual" }
+  ],
+  "tiers": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "tagline": "適合剛啟動 AI 工作流的小型產品與工程團隊。",
+      "baseMonthly": 49,
+      "includedSeats": 5,
+      "extraSeatMonthly": 12,
+      "includedTokens": 25,
+      "overagePerM": 1.4,
+      "maxRecommendedSeats": 40,
+      "highlights": ["含 5 席位與 25M tokens/月", "標準 API 速率限制（120 RPM）", "7 天稽核紀錄與電子郵件支援"]
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "tagline": "為高頻互動與多團隊協作打造，兼顧成本彈性與權限治理。",
+      "baseMonthly": 199,
+      "includedSeats": 20,
+      "extraSeatMonthly": 9,
+      "includedTokens": 120,
+      "overagePerM": 0.85,
+      "maxRecommendedSeats": 140,
+      "highlights": ["含 20 席位與 120M tokens/月", "SSO / SAML 與角色權限控管", "99.9% SLA 與專屬技術頻道"]
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "tagline": "大規模推論、資料駐留合規與專屬私有部署方案。",
+      "baseMonthly": 690,
+      "includedSeats": 80,
+      "extraSeatMonthly": 6,
+      "includedTokens": 400,
+      "overagePerM": 0.55,
+      "maxRecommendedSeats": 1000,
+      "highlights": ["含 80 席位與 400M tokens/月", "專屬 VPC / 零資料留存合約", "99.99% SLA 與 15 分鐘事件回應"]
+    }
+  ],
+  "features": [
+    { "category": "compute", "label": "基礎 API 與即時串流推論", "starter": "支援", "scale": "支援", "enterprise": "支援" },
+    { "category": "compute", "label": "內含每月推論配額", "starter": "25M tokens", "scale": "120M tokens", "enterprise": "400M tokens" },
+    { "category": "compute", "label": "超額單價（每百萬 tokens）", "starter": "$1.40", "scale": "$0.85", "enterprise": "$0.55" },
+    { "category": "compute", "label": "批次排程與優先佇列", "starter": "—", "scale": "優先佇列", "enterprise": "專屬保底吞吐" },
+    { "category": "security", "label": "傳輸與靜態加密（TLS 1.3 / AES-256）", "starter": "標配", "scale": "標配", "enterprise": "標配" },
+    { "category": "security", "label": "SSO / SAML 與細粒度 RBAC", "starter": "—", "scale": "標配", "enterprise": "標配 + SCIM" },
+    { "category": "security", "label": "稽核日誌保存期限", "starter": "7 天", "scale": "90 天", "enterprise": "365 天（可匯出 SIEM）" },
+    { "category": "security", "label": "資料駐留與專屬 VPC", "starter": "—", "scale": "區域選址", "enterprise": "專屬 VPC + 零留存" },
+    { "category": "sla", "label": "正常運作時間承諾（SLA）", "starter": "99.5%", "scale": "99.9%", "enterprise": "99.99%" },
+    { "category": "sla", "label": "技術支援回應時間", "starter": "48 小時（Email）", "scale": "4 小時（專屬頻道）", "enterprise": "15 分鐘（24/7 待命）" }
+  ]
+}
