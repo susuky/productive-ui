@@ -105,4 +105,14 @@ For typography, use the actual available files and weights. Wait for font loadin
 
 Choose the weakness visible in the actual frame. Operate the affected action, inspect the settled result and keep the useful gain. The finished product should offer a recognizable reason to stay while making ordinary work straightforward.
 
+
+## High-Craft Visual Languages (Breaking Past "Safe SaaS")
+
+Competent, accessible UI still feels anonymous when every surface carries equal weight. Apply four concrete visual-craft rules to lift both first-draft quality and mature-product iterations:
+
+- **92 / 6 / 2 Color Discipline**: Keep ~92% of the viewport in stepped neutral surfaces and ink (on dark mode, `#0b0e11`–`#181e26` stepped planes with `1px` crisp hairlines and `#e6edf3` primary ink rather than pure black/white), ~6% in restrained semantic signals (deltas, thresholds, stage luminance), and ~2% in a single signature focal accent. Never use decorative rainbow cards or purple-blue AI gradients.
+- **Concentric Geometry & Optical Type Tension**: Pair outer and inner corner radii concentrically (`R_inner = max(4px, R_outer - padding)`). Create unmistakable hierarchy with a `2.5x–3.5x` scale jump between the deciding metric/headline (tight tracking `-0.02em` to `-0.03em`) and its micro-label, enforce `tabular-nums` on every numeric readout, and keep primary labels in one cohesive script rather than splitting hero labels into English inside a CJK interface.
+- **One Signature Object Above the Fold**: Lead with the real working geometry (live biometric rings + hypnogram, tolerance stack-up diagram, interactive timeline) rather than four equal-weight KPI boxes. Cover the title mentally: the product should still be recognizable by its silhouette.
+- **Zero Visual Dead-Zones**: Collapse unlogged optional inputs behind a compact `+ Log` trigger instead of displaying stretches of `—` dashes, move orphan timestamps out of chart plot areas into card headers, and never leave ratio counters (`0 / 3`) without an explicit unit or label.
+
 Design influences: [Taste Skill](https://github.com/Leonxlnx/taste-skill) and [Hallmark](https://github.com/Nutlope/hallmark). The task compositions and working-state applications above are original.

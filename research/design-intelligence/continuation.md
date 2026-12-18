@@ -90,3 +90,8 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - **Design-Intelligence Distillation**: Authored `research/design-intelligence/telemetry-cockpit-craft.md` distilling dark-mode biometric/telemetry cockpit craft (surface elevation restraint, hero-ring + vitals-matrix baseline deltas, empty-slot hygiene, hypnogram/curve data-ink legibility, bilingual label cohesion) grounded in commercial telemetry tools and live critique of `Training Atlas`.
 - **Skill Integration**: Added `## Dark-Mode Telemetry & Biometric Cockpits` to `skills/productive-ui/references/charts.md`.
 - **Verification**: `python3 scripts/check.py` passed; frozen `transfer-tenth` untouched.
+
+## Wave 10 (2026-12-18)
+- Distilled high-craft visual languages (Linear, Stripe, Raycast, Apple HIG, WHOOP/Oura, Things/Arc) into `research/design-intelligence/high-craft-visual-languages.md` and integrated the 92/6/2 color discipline, concentric geometry, optical type tension, and zero-dead-zone rules into `skills/productive-ui/references/art-direction.md`.
+- Shipped flagship dark-mode telemetry workbench `docs/apps/biometric-cockpit/` implementing all 5 surgical upgrades from `Training Atlas` (7-day vital baseline deltas, empty-slot hygiene with compact `+ 補登飲食 / 握力` popover + Undo/Redo, header-anchored stress timestamp & explicit `高壓時段 0 / 3` badge, high-contrast sleep hypnogram with deficit cue, unified CJK hero ring hierarchy).
+- Verified via `scripts/verify-biometric-cockpit.mjs` (Playwright + `@axe-core/playwright`: `0` WCAG violations, `0` console/page errors, `0px` overflow at `1440/390/320/200%`), captured `1440×1000` preview, and registered in `docs/work/catalog.json`, `docs/apps/README.md`, `docs/sitemap.xml`, and `docs/llms.txt`.
