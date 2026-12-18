@@ -165,3 +165,6 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
   - **[High] Note editing dock-disable bug (`docs/apps/pulse-queue/app.js`)**: Updated `updateDockBtns(selected)` to resolve the active item from `state.selectedId` whenever `selected === undefined`, so `pushUndo()` during `#detail-note` editing never disables `#act-approve`, `#act-snooze`, or `#act-escalate`.
   - **[Low] Ghost class & keyboard hint (`docs/apps/pulse-queue/index.html`)**: Removed unused `.kpi-pending` class and added `<span class="dock-kbd">Y</span>` to `#redo-btn`.
   - **[Low] Regression coverage (`scripts/verify-pulse-queue.mjs`)**: Added assertions verifying all 3 primary dock buttons remain enabled after `#detail-note` input and extended `>= 44×44px` thumb-dock target checks to both `390px` and `320px`.
+## Wave 19 (2026-12-19) — Unified High-Craft Regression Suite (`verify-high-craft-suite.mjs`)
+- **Added `scripts/verify-high-craft-suite.mjs`**: Runs all 4 flagship High-Craft Visual Language verifiers (`biometric-cockpit`, `spec-atlas`, `plan-foundry`, `pulse-queue`) sequentially in one reproducible command, enforces `preview.jpg` SHA-256 invariance on every app, and verifies `docs/work/index.html` byte-exactness against `scripts/render-work.py`.
+- **Live Verification**: `4 / 4` PASS (`axeViolations: 0`, `errors: 0`, `previewImmutable: true` across all 4 apps, `workByteExact: true`).
