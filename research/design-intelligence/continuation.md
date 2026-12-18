@@ -58,3 +58,14 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - **Mature-app frontier improvement (`docs/apps/patchsheet/app.js`)**:
   - Added non-invasive keyboard row navigation (`ArrowDown`/`ArrowUp` on row `.check` and `.edit` controls with boundary clamping and `keepVisible` sticky-toolbar clearance) and `Escape` selection clearing with focus restoration to the first selected row checkbox.
   - Verified with full `replay.mjs` (1440/390/320 viewports, 52 native CSV downloads, text scaling, Undo/Redo, offline), targeted Playwright keyboard verification (`chAfterDown2="03"`, `chAfterUp1="02"`, `editAfterDown1.ch="02"`, `selectedBeforeEsc=2 -> selectedAfterEsc=0`, `focusedAfterEsc.ch="02"`), and `python3 scripts/check.py`.
+
+## Wave 5 — Full 13-App 200% Zoom Audit, The Work Attribution Check & Scope Ctrl/Cmd+Z Undo (2026-12-18)
+
+- **Remote sync**: Pushed verified Waves 1–4 commits to `origin/main` for both `productive-ui` (`81163a6a86..d03322424c`) and `ai-discoverability` (`5189235..2834cf6`).
+- **The Work (`docs/work/index.html`) attribution verification**:
+  - Audited all 25 listed projects: 24/25 are original works under MIT (`Copyright susuky`, with separate third-party font license notices where applicable); 1/25 (`#21 Squoosh`) is an upstream Apache 2.0 mature-app redesign case study (`docs/studies/squoosh/UPSTREAM-LICENSE.txt`, reproducible via `from-upstream.patch`).
+- **Full 13-app mobile 200% text-zoom Playwright sweep (`390x844`, `html { font-size: 32px }`)**:
+  - Verified **13/13** `docs/apps/` browser tools report `overflowX: 0` at both `1x` and `2x` text scaling.
+- **Mature-app frontier improvement (`docs/apps/scope/app.js`)**:
+  - Added `Ctrl/Cmd+Z` keyboard shortcut to invoke `restore()` when `state.lastDeleted` is present outside text inputs/dialogs.
+  - Verified with `node scripts/verify-work-continuity.mjs scope` (1440/390/320), targeted Playwright verification (`beforeCount=4 -> afterDeleteCount=3 -> Ctrl+Z -> afterUndoCount=4`), and `python3 scripts/check.py`.
