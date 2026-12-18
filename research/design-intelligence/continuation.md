@@ -80,3 +80,8 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - **Public Entry Integration**: Registered `docs/apps/tolerance-bench/` in `docs/apps/README.md`, `docs/sitemap.xml`, and `docs/llms.txt`.
 - **Repeatable Regression Test**: Added `scripts/verify-tolerance-bench.mjs` covering Playwright + `axe-core` WCAG compliance (`0` violations), `1440 / 390 / 320 / 200% (32px)` zero horizontal overflow, `deltaCanvasY === 0` multi-select stability, dirty-field-set batch edit isolation, 1-step Undo/Redo, and `ArrowDown`/`Escape` keyboard discipline.
 - **Verification**: `node scripts/verify-tolerance-bench.mjs` and `python3 scripts/check.py` both passed; frozen `transfer-tenth` round untouched.
+## Wave 8 — The Work Gallery Integration & AI Discoverability Unittest Guard (2026-12-18)
+
+- **The Work Integration**: Captured `docs/apps/tolerance-bench/preview.jpg` (1440×1000), registered `tolerance-bench` in `docs/work/catalog.json`, and rebuilt `docs/work/index.html` via `python3 scripts/render-work.py`.
+- **Verification**: Verified `#tolerance-bench` card and 1440px preview image live on `/work/` with zero console/page errors, re-ran `node scripts/verify-tolerance-bench.mjs` and `python3 scripts/check.py` (all passed).
+- **Cross-Repo Sync**: Added `tests/test_generalization_study.py` in `ai-discoverability` (total unittest suite expanded to `94/94 OK`). Frozen `transfer-tenth` untouched.
