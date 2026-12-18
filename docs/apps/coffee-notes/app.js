@@ -64,7 +64,19 @@ function emptyMarkup(){
  if(state.view==='archive')return '<div class="empty-list">'+icon('archive')+'<h2>沒有封存的筆記</h2><button class="secondary" data-show-all>回到品飲手記</button></div>';
  return '<div class="empty-list">'+art()+'<h2>從這一杯開始</h2><p>記下豆子和喝到的味道，留給下次的自己。</p><button class="primary" data-new>記下第一杯 '+icon('plus')+'</button></div>';
 }
+
+function renderTastingSummary(){
+ const el=$('#tastingSummary');
+ if(!el)return;
+ const active=notes.filter(n=>!n.archived);
+ const favs=active.filter(n=>n.favorite).length;
+ const rated=active.filter(n=>Number(n.rating)>0);
+ const avg=rated.length?(rated.reduce((s,n)=>s+Number(n.rating),0)/rated.length).toFixed(1):'—';
+ el.innerHTML='<span>已記錄 <strong>'+active.length+'</strong> 杯</span><span>平均 <strong>★ '+avg+'</strong></span><span>值得再喝 <strong>'+favs+'</strong> 杯</span><span class="ts-hint" aria-hidden="true">按 / 搜尋</span>';
+}
+
 function render(){
+ renderTastingSummary();
  const visible=visibleNotes();
  const current=(state.note&&notes.find(n=>n.id===state.note))||visible[0]||null;
  selectedId=current?.id||null;
@@ -324,3 +336,13 @@ function acknowledgeExport(){
  exportFeedbackTimer=setTimeout(()=>{menu.classList.remove('exported');feedback.hidden=true;feedback.textContent='';},4000);
 }
 matchMedia('(max-width:920px)').addEventListener('change',render);
+
+document.addEventListener('keydown',e=>{
+ if(e.isComposing||$('#noteDialog')?.open||$('#confirmDialog')?.open)return;
+ const editing=e.target.matches('input,select,textarea,[contenteditable="true"]');
+ if(e.key==='/'&&!editing&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  e.preventDefault();$('#searchNotes')?.focus();
+ }else if(e.key==='Escape'&&$('#dataMenu')?.open){
+  $('#dataMenu').open=false;
+ }
+});

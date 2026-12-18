@@ -155,3 +155,16 @@
   #notification button,#notification #dismiss{min-height:44px;font-size:14px}
   .release-row{scroll-margin-block-start:72px}
 }
+
+/* Wave 23: Gallery back-link & live queue health summary */
+.back-gallery{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:550;white-space:nowrap;flex:none}
+.back-gallery:hover{color:var(--ink);background:#eef3e9;border-color:var(--control)}
+.back-gallery:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.queue-summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:10px 16px;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--muted)}
+.qs-item{display:inline-flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.qs-item strong{font-size:15px;font-weight:660;color:var(--ink)}
+.qs-blocked{background:var(--warning-soft);color:var(--warning);border:1px solid #e7c8a5;border-radius:6px;padding:4px 10px;min-height:32px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.qs-blocked:hover{background:#fae2c3}
+.qs-keys{margin-left:auto;font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.qs-keys kbd{font:11px/18px ui-monospace,SFMono-Regular,Consolas,monospace;padding:0 5px;border:1px solid var(--line);border-radius:4px;background:#fbfcf8;color:var(--ink)}
+@media(max-width:900px){.back-gallery{padding:0 9px;font-size:12px}.qs-keys{display:none}.queue-summary{padding:9px 12px;gap:8px 12px;font-size:12px}}
