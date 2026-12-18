@@ -85,6 +85,49 @@ try {
   const entRec = await page.textContent("#sim-rec-title");
   if (!entRec.includes("Enterprise")) throw new Error(`Expected Enterprise for enterprise preset, got ${entRec}`);
 
+  // Verify preset-chip aria-pressed reflects billing switch
+  await page.click('[data-preset="growth"]');
+  if ((await page.getAttribute('[data-preset="growth"]', "aria-pressed")) !== "true") {
+    throw new Error("Expected growth preset aria-pressed=true");
+  }
+  await page.click('[data-billing="monthly"]');
+  if ((await page.getAttribute('[data-preset="growth"]', "aria-pressed")) !== "false") {
+    throw new Error("Expected growth preset aria-pressed=false after billing switch");
+  }
+
+  // Verify Enterprise annualSavings consistency across annual/monthly toggle (no $2 rounding drift)
+  await page.click('[data-preset="enterprise"]');
+  const entAnnualSave = (await page.textContent("#sim-savings-badge")).match(/\$[\d,]+/)?.[0];
+  await page.click('[data-billing="monthly"]');
+  const entMonthlySave = (await page.textContent("#sim-savings-badge")).match(/\$[\d,]+/)?.[0];
+  if (!entAnnualSave || entAnnualSave !== entMonthlySave) {
+    throw new Error(`Enterprise annualSavings drift: annual=${entAnnualSave}, monthly=${entMonthlySave}`);
+  }
+
+  // Verify SVG clipPath seamless cost bar
+  if ((await page.locator('svg clipPath#cost-bar-clip').count()) !== 1) {
+    throw new Error("Expected SVG clipPath#cost-bar-clip");
+  }
+
+  // Verify slider drag Undo & stale redoStack clearing
+  await page.click('[data-preset="growth"]');
+  await page.click('[data-preset="lean"]');
+  await page.click("#undo-btn");
+  if ((await page.textContent("#seats-out")).trim() !== "45 席") {
+    throw new Error("Expected 45 seats after undo");
+  }
+  if (await page.isDisabled("#redo-btn")) {
+    throw new Error("Expected redo button enabled before slider move");
+  }
+  await page.locator("#seats-slider").fill("100");
+  if (!(await page.isDisabled("#redo-btn"))) {
+    throw new Error("Stale redoStack was not cleared after slider move");
+  }
+  await page.click("#undo-btn");
+  if ((await page.textContent("#seats-out")).trim() !== "45 席") {
+    throw new Error("Slider move could not be undone back to 45 seats");
+  }
+
   // Feature matrix diff-only toggle reduces identical rows (10 -> 8)
   const totalRows = await page.locator("#matrix-body tr").count();
   await page.check("#diff-only-toggle");
@@ -92,6 +135,31 @@ try {
   if (totalRows !== 10 || diffRows >= totalRows) {
     throw new Error(`Diff-only filter failed: total=${totalRows}, diff=${diffRows}`);
   }
+
+  // Matrix live-region announcement check
+  const liveAfterDiff = await page.textContent("#live-region");
+  if (!liveAfterDiff || !liveAfterDiff.includes("僅顯示差異項目")) {
+    throw new Error(`Expected live-region matrix update, got: ${liveAfterDiff}`);
+  }
+
+  // Verify $0 snapshot delta uses neutral .delta-even and MAX_SNAPSHOTS=12 cap
+  await page.click('[data-preset="lean"]');
+  await page.click("#pin-optimal-btn");
+  await page.click("#pin-optimal-btn");
+  if ((await page.locator(".delta-even").count()) !== 1 || (await page.locator(".delta-up").count()) !== 0) {
+    throw new Error("Expected neutral .delta-even for $0 snapshot delta");
+  }
+  for (let i = 0; i < 12; i++) await page.click("#pin-optimal-btn");
+  if ((await page.locator(".snap-card").count()) !== 12) {
+    throw new Error(`Expected snapshot cap at 12, got ${await page.locator(".snap-card").count()}`);
+  }
+  const capMsg = await page.textContent("#live-region");
+  if (!capMsg || !capMsg.includes("最多可鎖定 12 筆")) {
+    throw new Error(`Expected cap live-region message, got: ${capMsg}`);
+  }
+  // Clear snapshots via localStorage reset and reload for clean 2-snapshot persistence test
+  await page.evaluate(() => window.localStorage.removeItem("plan-foundry-state-v1"));
+  await page.reload({ waitUntil: "networkidle" });
 
   // Pin 2 snapshots, remove 1, Undo, Redo, and verify localStorage persistence
   await page.click('[data-preset="lean"]');
