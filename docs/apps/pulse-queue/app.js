@@ -116,6 +116,9 @@
   }
 
   function updateDockBtns(selected) {
+    if (selected === undefined) {
+      selected = state.items.find((x) => x.id === state.selectedId) || null;
+    }
     const hasSel = !!selected;
     $("act-approve").disabled = !hasSel || selected.status === "approved";
     $("act-snooze").disabled = !hasSel || selected.status === "snoozed";
