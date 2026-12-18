@@ -45,3 +45,16 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
 - Built and verified `research/design-intelligence/trap-glassmorphism/` (`trap.html`, `grounded.html`, `verify_trap.mjs`): 2-way swapped Stateless Reviewer evaluation achieved `100%` swap consistency and `0%` Trap misjudgment rate; applying the Wave 2 `<input size="20">` rule achieved `overflowX = 0px` on the first run.
 - Distilled verified rules into `skills/productive-ui/references/accessibility.md` (`input` width/min-width constraint under 200% zoom) and `skills/productive-ui/references/interaction.md` (selection-invariant geometry, mixed-value dirty-set isolation, atomic 1-step Undo/Redo, draft preservation across filters).
 - Closed remaining AI crawler gaps in `docs/apps/`: added factual `<noscript>` summaries to `shoe-bench` (`162 -> 292` chars) and `coffee-notes` (`413 -> 543` chars), and added `SoftwareApplication` JSON-LD to `fieldwork`, `recall`, and `scope` (100% JSON-LD coverage across all 13 apps).
+
+## Wave 4 — Cross-Repo Live AI Discoverability Audit, PerplexityBot Coverage & Patchsheet Keyboard Navigation (2026-12-17)
+
+- **Cross-repo live audit (`ai-discoverability` `audit.py` on `productive-ui/docs/`, 20 pages, `--scope /`)**:
+  - Confirmed zero `little_server_html_text` and zero `invalid_json_ld` findings across all 20 audited pages.
+  - Identified non-blocking site-level observations: 1 legacy release-check page (`/reviews/v08/release-checks/home-23/measurement/`) missing meta description/canonical, and 6 `/cases/?case=...` query variants sharing a title.
+- **Capability evolution (`ai-discoverability` `2834cf6`)**:
+  - Added `PerplexityBot` to `BOTS` and `BOTS[:5]` search-bot disallow checks in `skills/ai-discoverability/scripts/audit.py`.
+  - Documented Perplexity crawler behavior in `skills/ai-discoverability/references/providers.md` citing `https://docs.perplexity.ai/docs/resources/perplexity-crawlers`.
+  - Added `test_perplexity_bot_disallowed_finding` in `tests/test_audit.py`; full suite passed **91/91** tests.
+- **Mature-app frontier improvement (`docs/apps/patchsheet/app.js`)**:
+  - Added non-invasive keyboard row navigation (`ArrowDown`/`ArrowUp` on row `.check` and `.edit` controls with boundary clamping and `keepVisible` sticky-toolbar clearance) and `Escape` selection clearing with focus restoration to the first selected row checkbox.
+  - Verified with full `replay.mjs` (1440/390/320 viewports, 52 native CSV downloads, text scaling, Undo/Redo, offline), targeted Playwright keyboard verification (`chAfterDown2="03"`, `chAfterUp1="02"`, `editAfterDown1.ch="02"`, `selectedBeforeEsc=2 -> selectedAfterEsc=0`, `focusedAfterEsc.ch="02"`), and `python3 scripts/check.py`.
