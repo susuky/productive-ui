@@ -161,6 +161,8 @@ Avoid shifting the working area as panels, fonts, or data arrive.
 Retain useful previous content while an update is pending.
 Measure actual delay when performance is part of the request.
 
+Keep selection geometry invariant (`deltaCanvasY <= 1px`): place multi-select batch controls in a fixed inspector or reserved slot rather than pushing the main table down. Isolate mixed values on batch edits with a dirty-field set so untouched fields (including `null` and multiline notes) are never overwritten, commit the batch as one atomic Undo/Redo step, and preserve unsaved drafts across filter changes.
+
 ## Platform capabilities
 
 Inspect the current framework, accessibility primitives, and supported browsers.
@@ -182,3 +184,8 @@ Keep established project components when they already solve the interaction.
 | Offline | Show useful available content and the actual save or sync state |
 
 Exercise only states that the product supports or that the change introduces.
+## Dense-Workbench Standards (Late-2026 Verified)
+
+- **Composite ARIA Grid keyboard discipline**: Treat high-density tabular editors as a single composite widget (`role="grid"`, `aria-rowcount`, `aria-colcount`) with roving `tabindex` (`0` on the active cell, `-1` on peers) so `Tab` moves cleanly between workbench regions rather than trapping through every cell. Support `Arrow` navigation, `Home`/`End`, `Ctrl+Home`/`Ctrl+End`, `Enter`/`F2` to enter edit mode, and `Escape` to cancel or clear selection without leaving focus stranded.
+- **Zero-shift (`0.00` CLS) batch-action & inspector surfaces**: Never push the primary canvas, chart, or table downward when multi-select batch controls or inspector panels activate. Reserve a fixed-height toolbar slot or overlay rail so `deltaCanvasY === 0` across selection changes; apply edits strictly via a dirty-field set so untouched mixed-value attributes (`— Mixed —`) remain preserved on each selected row, and bind every batch mutation into 1-step Undo/Redo.
+- **Truthful offline persistence & recovery**: For local-first browser workbenches, persist state automatically to `localStorage`/`IndexedDB` with a visible save-state indicator, versioned JSON import/export, and an honest capability boundary (no fake "cloud synced" badge when offline); if local storage is unavailable or quota-exceeded, surface a non-blocking recovery banner rather than failing silently.

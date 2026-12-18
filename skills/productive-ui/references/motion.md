@@ -1,5 +1,7 @@
 # Motion: preserve the object's continuity
 
+For a missing lifecycle, timeline, renderer or export capability, use the [animation-tool selection](animation-tools.md). Keep the native helpers for the ordinary state changes below.
+
 ## Choose the movement from the task
 
 Name the change the person needs to follow: an object appears, a panel reveals context, a selected marker moves, an item changes order, or an operation completes. Frequent typing, selection and filtering need immediate feedback. Reserve an expressive sequence for an occasional moment that earns attention.
@@ -93,9 +95,11 @@ When an editorial introduction fits the brief, let its most meaningful object es
 
 Show pending state when work begins. Preserve useful prior content and stable geometry during refresh. Use a skeleton when it describes the arriving structure. Put failure and retry beside the affected work, and show completion only when the underlying operation succeeds.
 
+For a brief text reveal, segment by grapheme so emoji and combined accents stay intact. Keep one complete accessible sentence and hide the animated duplicate from assistive technology. Show the complete text immediately under reduced motion.
+
 ## Reduced motion and an operated example
 
-Honor `prefers-reduced-motion` in CSS and JavaScript. Remove large translation, zoom, parallax and repeated decoration while preserving progress, selected state and useful feedback. Change the preference during an active effect as well as before first navigation. The result, keyboard route and complete data should be the same.
+Honor `prefers-reduced-motion` in CSS and JavaScript. Remove large translation, zoom, parallax and repeated decoration while preserving progress, selected state and useful feedback. Change the preference during an active effect as well as before first navigation. The result, keyboard route and complete data should be the same. Inspect the running effect and painted position: reducing a CSS transition duration may leave an existing transition running. Cancel active movement or commit its useful endpoint when the preference changes.
 
 The [Tide room study](https://github.com/susuky/productive-ui/blob/main/docs/reviews/v08/skill-evolution-352/README.md) uses the existing materialize/theme routes and these helpers in a small original product. The chart marker can move morning → evening → noon before settling; the selected complete note changes immediately. Editing, saving, reloading and JSON export retain the whole multilingual record. A second ledger composition uses the same input. Its controlled helper replay records the initial arrival flash and reorder jump, the corrected intermediate frames, and a live reduced-motion switch.
 
