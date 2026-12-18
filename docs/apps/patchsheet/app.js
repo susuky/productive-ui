@@ -332,13 +332,37 @@ $('assign').onclick = () => {
 $('undo').onclick = () => applyChanges(current().undo.pop(), 'undo');
 $('redo').onclick = () => applyChanges(current().redo.pop(), 'redo');
 document.addEventListener('keydown', event => {
-  if (event.isComposing || event.altKey || !(event.ctrlKey || event.metaKey) ||
-      event.target.matches('input:not([type=checkbox]),textarea,[contenteditable]') ||
-      document.querySelector('dialog[open]')) return;
-  const key = event.key.toLowerCase();
-  if (key !== 'z' && key !== 'y') return;
-  event.preventDefault();
-  $(key === 'y' || event.shiftKey ? 'redo' : 'undo').click();
+  if (event.isComposing || event.altKey || document.querySelector('dialog[open]')) return;
+  const inText = event.target.matches?.('input:not([type=checkbox]),textarea,[contenteditable]');
+  if (event.ctrlKey || event.metaKey) {
+    if (inText) return;
+    const key = event.key.toLowerCase();
+    if (key !== 'z' && key !== 'y') return;
+    event.preventDefault();
+    $(key === 'y' || event.shiftKey ? 'redo' : 'undo').click();
+    return;
+  }
+  if (inText) return;
+  if (event.key === 'Escape' && sheet && current().selected.length) {
+    event.preventDefault();
+    $('clear').click();
+    return;
+  }
+  if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && sheet) {
+    const rowEl = event.target.closest?.('.row');
+    if (!rowEl || (!event.target.matches('input[type=checkbox]') && !event.target.matches('.edit'))) return;
+    const ids = current().ids;
+    const kind = event.target.matches('.edit') ? 'edit' : 'check';
+    const idx = ids.findIndex(id => rows.get(id)?.row === rowEl);
+    if (idx === -1) return;
+    const nextIdx = Math.max(0, Math.min(ids.length - 1, idx + (event.key === 'ArrowDown' ? 1 : -1)));
+    if (nextIdx !== idx) {
+      event.preventDefault();
+      const nextControl = rows.get(ids[nextIdx])[kind];
+      nextControl.focus({preventScroll:true});
+      keepVisible(nextControl);
+    }
+  }
 });
 
 function edited() {
