@@ -1,24 +1,15 @@
 (() => {
   const STORAGE_KEY = "spec-atlas-draft-v1";
+  const SEARCH_BOTS = ["oai-searchbot", "perplexitybot", "claude-searchbot"];
+  const TRAINING_BOTS = ["gptbot", "google-extended", "claudebot"];
   const state = {
-    data: null,
-    activeTab: "robots",
-    searchQuery: "",
-    draft: { robots: "", llms: "", jsonld: "" },
-    undoStack: [],
-    redoStack: []
+    data: null, activeTab: "robots", activeChapterId: null, searchQuery: "",
+    draft: { robots: "", llms: "", jsonld: "" }, undoStack: [], redoStack: [], editTimer: null, tocLockUntil: 0
   };
-
   const $ = (id) => document.getElementById(id);
-
-  function announce(msg) {
-    const el = $("live-region");
-    if (el) el.textContent = msg;
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  const announce = (msg) => { const el = $("live-region"); if (el) el.textContent = msg; };
+  const escapeHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const clearEditTimer = () => { if (state.editTimer) { clearTimeout(state.editTimer); state.editTimer = null; } };
 
   function loadDraft() {
     try {
@@ -29,119 +20,135 @@
     } catch { /* ignore */ }
     return null;
   }
-
   function saveDraft() {
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.draft)); } catch { /* ignore */ }
   }
-
+  function syncPresetSelect() {
+    const sel = $("preset-select");
+    if (!sel || !state.data) return;
+    const match = state.data.presets.find((p) => p.robots === state.draft.robots && p.llms === state.draft.llms && p.jsonld === state.draft.jsonld);
+    sel.value = match ? match.id : "custom";
+  }
   function pushUndo() {
     state.undoStack.push({ ...state.draft });
     if (state.undoStack.length > 40) state.undoStack.shift();
     state.redoStack = [];
     updateUndoBtns();
   }
-
   function updateUndoBtns() {
     $("undo-btn").disabled = state.undoStack.length === 0;
     $("redo-btn").disabled = state.redoStack.length === 0;
   }
 
+  function parseRobotsTxt(robotsText) {
+    const stanzas = [], sitemaps = [];
+    let current = null;
+    for (const rawLine of robotsText.split(/\r?\n/)) {
+      const line = rawLine.replace(/#.*$/, "").trim();
+      if (!line) { if (current && current.agents.length) { stanzas.push(current); current = null; } continue; }
+      const idx = line.indexOf(":");
+      if (idx === -1) continue;
+      const key = line.slice(0, idx).trim().toLowerCase();
+      const val = line.slice(idx + 1).trim();
+      if (key === "sitemap") { if (/^https?:\/\/\S+/i.test(val)) sitemaps.push(val); continue; }
+      if (key === "user-agent") {
+        if (!current || current.rules.length > 0) {
+          if (current && current.agents.length) stanzas.push(current);
+          current = { agents: [], rules: [] };
+        }
+        if (val) current.agents.push(val.toLowerCase());
+      } else if ((key === "allow" || key === "disallow") && current) {
+        current.rules.push({ type: key, path: val });
+      }
+    }
+    if (current && current.agents.length) stanzas.push(current);
+    return { stanzas, sitemaps };
+  }
+
+  function evaluateBotRoot(stanzas, botName) {
+    const exact = stanzas.filter((s) => s.agents.includes(botName));
+    const target = exact.length ? exact : stanzas.filter((s) => s.agents.includes("*"));
+    const rules = target.flatMap((s) => s.rules);
+    const hasAllowRoot = rules.some((r) => r.type === "allow" && r.path === "/");
+    const hasDisallowRoot = rules.some((r) => r.type === "disallow" && r.path === "/");
+    return { explicit: exact.length > 0, allowedRoot: hasAllowRoot, blockedRoot: hasDisallowRoot && !hasAllowRoot };
+  }
+
   function evaluateAudit(draft) {
-    const robots = (draft.robots || "").trim();
-    const llms = (draft.llms || "").trim();
-    const jsonldRaw = (draft.jsonld || "").trim();
+    const robots = (draft.robots || "").trim(), llms = (draft.llms || "").trim(), jsonldRaw = (draft.jsonld || "").trim();
     const checks = [];
+    const parsedRobots = parseRobotsTxt(robots);
+    const searchStates = SEARCH_BOTS.map((bot) => ({ bot, ...evaluateBotRoot(parsedRobots.stanzas, bot) }));
+    const wildcardState = evaluateBotRoot(parsedRobots.stanzas.filter((s) => s.agents.includes("*")), "*");
+    const explicitlyBlocked = searchStates.some((s) => s.explicit && s.blockedRoot);
+    const explicitlyAllowed = searchStates.some((s) => s.explicit && s.allowedRoot);
+    const blocksSearch = explicitlyBlocked || (wildcardState.blockedRoot && !explicitlyAllowed);
+    const hasSitemap = parsedRobots.sitemaps.length > 0;
 
-    // R-01: Search crawler allowed & not blocked globally
-    const blocksSearch = /User-agent:\s*(OAI-SearchBot|PerplexityBot)[\s\S]*?Disallow:\s*\/\s*($|\n)/i.test(robots)
-      || (/User-agent:\s*\*[\s\S]*?Disallow:\s*\/\s*($|\n)/i.test(robots) && !/User-agent:\s*OAI-SearchBot[\s\S]*?Allow:\s*\//i.test(robots));
-    const allowsSearch = /User-agent:\s*(OAI-SearchBot|PerplexityBot)/i.test(robots) && /Allow:\s*\//i.test(robots);
     checks.push({
-      ruleId: "R-01",
-      weight: 16,
-      title: "搜尋引用代理可檢索",
-      status: !robots ? "fail" : blocksSearch ? "fail" : allowsSearch ? "pass" : "warn",
-      detail: !robots ? "缺少 robots.txt 內容" : blocksSearch ? "偵測到 Disallow: / 封鎖搜尋引用代理" : allowsSearch ? "已放行 OAI-SearchBot / PerplexityBot" : "未明確宣告 AI 搜尋代理策略"
+      ruleId: "R-01", weight: 16, title: "搜尋引用代理可檢索與 Sitemap",
+      status: !robots ? "fail" : blocksSearch ? "fail" : (explicitlyAllowed && hasSitemap) ? "pass" : "warn",
+      detail: !robots ? "缺少 robots.txt 內容" : blocksSearch ? "偵測到 Disallow: / 封鎖搜尋引用代理" : (explicitlyAllowed && hasSitemap) ? "已放行搜尋引用代理並提供 Sitemap" : explicitlyAllowed ? "已放行搜尋引用代理，建議補上 Sitemap: https://..." : "未明確宣告 AI 搜尋代理策略"
     });
 
-    // R-02: Sitemap declared
-    const hasSitemap = /^Sitemap:\s*https?:\/\/\S+/im.test(robots);
+    const declaredTraining = TRAINING_BOTS.filter((bot) => parsedRobots.stanzas.some((s) => s.agents.includes(bot)));
     checks.push({
-      ruleId: "R-02",
-      weight: 10,
-      title: "Sitemap 絕對網址宣告",
-      status: hasSitemap ? "pass" : "warn",
-      detail: hasSitemap ? "已提供標準 Sitemap 入口" : "建議補上 Sitemap: https://..."
+      ruleId: "R-02", weight: 10, title: "獨立宣告訓練爬蟲策略",
+      status: !robots ? "fail" : declaredTraining.length > 0 ? "pass" : "warn",
+      detail: !robots ? "缺少 robots.txt，無法判讀訓練爬蟲策略" : declaredTraining.length > 0 ? `已獨立宣告訓練爬蟲策略（${declaredTraining.join(", ")}）` : "建議獨立宣告 GPTBot / Google-Extended / ClaudeBot 策略"
     });
 
-    // L-01: llms.txt H1 + blockquote
-    const hasH1 = /^#\s+\S+/m.test(llms);
-    const hasQuote = /^>\s+\S+/m.test(llms);
+    const hasH1 = /^#\s+\S+/m.test(llms), hasQuote = /^>\s+\S+/m.test(llms);
     checks.push({
-      ruleId: "L-01",
-      weight: 14,
-      title: "llms.txt 標題與定位摘要",
+      ruleId: "L-01", weight: 14, title: "llms.txt 標題與定位摘要",
       status: !llms ? "fail" : (hasH1 && hasQuote) ? "pass" : "warn",
       detail: !llms ? "缺少 llms.txt 內容" : (hasH1 && hasQuote) ? "具備單一 H1 與 blockquote 摘要" : "需同時包含 # 標題與 > 摘要"
     });
 
-    // L-02: llms.txt H2 + absolute markdown links
     const hasH2 = /^##\s+\S+/m.test(llms);
     const absLinks = (llms.match(/-\s+\[[^\]]+\]\(https?:\/\/[^)]+\)/g) || []).length;
     checks.push({
-      ruleId: "L-02",
-      weight: 14,
-      title: "llms.txt 分組與絕對連結清單",
+      ruleId: "L-02", weight: 14, title: "llms.txt 分組與絕對連結清單",
       status: (hasH2 && absLinks >= 1) ? "pass" : !llms ? "fail" : "warn",
       detail: (hasH2 && absLinks >= 1) ? `偵測到 ${absLinks} 筆絕對網址條目` : "缺少 ## 分組或絕對網址清單"
     });
 
-    // J-01: Valid JSON-LD with @context & @type
     let parsed = null;
     try { if (jsonldRaw) parsed = JSON.parse(jsonldRaw); } catch { parsed = null; }
     const validSchema = !!(parsed && typeof parsed["@context"] === "string" && parsed["@context"].includes("schema.org") && parsed["@type"]);
     checks.push({
-      ruleId: "J-01",
-      weight: 16,
-      title: "JSON-LD 語法與 Schema.org 宣告",
+      ruleId: "J-01", weight: 16, title: "JSON-LD 語法與 Schema.org 宣告",
       status: validSchema ? "pass" : "fail",
       detail: validSchema ? `有效 ${parsed["@type"]} 結構化實體` : !jsonldRaw ? "缺少 JSON-LD 區塊" : "JSON 語法無效或缺少 @context / @type"
     });
 
-    // J-02: Stable @id & description
     const hasIdAndDesc = !!(parsed && parsed["@id"] && parsed.description);
     checks.push({
-      ruleId: "J-02",
-      weight: 12,
-      title: "穩定 @id 與事實驗證摘要",
+      ruleId: "J-02", weight: 12, title: "穩定 @id 與事實驗證摘要",
       status: hasIdAndDesc ? "pass" : parsed ? "warn" : "fail",
       detail: hasIdAndDesc ? "已具穩定 @id 與 description" : "建議補齊 @id URI 與 description"
     });
 
-    // V-01: No TODO/TBD placeholders
     const combined = `${robots}\n${llms}\n${jsonldRaw}`;
     const hasPlaceholder = /\b(TODO|TBD|FIXME)\b/i.test(combined);
+    const hasRelativeMd = /\[[^\]]+\]\(\s*(?!https?:\/\/|mailto:|#)[^)]+\)/i.test(llms);
+    const hasRelativeJson = !!(parsed && ((typeof parsed.url === "string" && !/^https?:\/\//i.test(parsed.url)) || (typeof parsed["@id"] === "string" && !/^https?:\/\//i.test(parsed["@id"]))));
+    const v01Issue = hasPlaceholder ? "偵測到 TODO / TBD 殘留字樣" : (hasRelativeMd || hasRelativeJson) ? "偵測到相對路徑 URL，應改為完整絕對網址" : null;
     checks.push({
-      ruleId: "V-01",
-      weight: 10,
-      title: "無佔位符與未完成標記",
-      status: !combined.trim() ? "fail" : hasPlaceholder ? "fail" : "pass",
-      detail: !combined.trim() ? "所有設定欄位皆為空白" : hasPlaceholder ? "偵測到 TODO / TBD 殘留字樣" : "未發現佔位符殘留"
+      ruleId: "V-01", weight: 10, title: "無佔位符與相對路徑殘留",
+      status: !combined.trim() ? "fail" : v01Issue ? "fail" : "pass",
+      detail: !combined.trim() ? "所有設定欄位皆為空白" : v01Issue || "未發現佔位符或相對路徑殘留"
     });
 
-    // V-02: All 3 pillars populated
-    const allPopulated = Boolean(robots && llms && parsed);
+    const anyPopulated = Boolean(robots || llms || jsonldRaw), allPopulated = Boolean(robots && llms && parsed);
     checks.push({
-      ruleId: "V-02",
-      weight: 8,
-      title: "三層設定檔完整覆蓋",
-      status: allPopulated ? "pass" : "warn",
-      detail: allPopulated ? "robots.txt、llms.txt 與 JSON-LD 皆已就緒" : "尚有設定檔未填寫完整"
+      ruleId: "V-02", weight: 8, title: "三層稽核快照就緒度",
+      status: !anyPopulated ? "fail" : allPopulated ? "pass" : "warn",
+      detail: !anyPopulated ? "三層設定檔皆為空白，無法產生有效快照" : allPopulated ? "robots.txt、llms.txt 與 JSON-LD 皆就緒，可匯出完整 JSON 快照" : "尚有設定檔缺漏，匯出快照將包含缺項"
     });
 
     const earned = checks.reduce((acc, c) => acc + (c.status === "pass" ? c.weight : c.status === "warn" ? Math.round(c.weight * 0.4) : 0), 0);
-    const passedCount = checks.filter((c) => c.status === "pass").length;
-    return { score: Math.min(100, earned), passedCount, total: checks.length, checks };
+    return { score: Math.min(100, earned), passedCount: checks.filter((c) => c.status === "pass").length, total: checks.length, checks };
   }
 
   function renderScoreRing(score) {
@@ -158,6 +165,14 @@
         <text x="38" y="53" text-anchor="middle" class="score-unit">分</text>
       </svg>
     `;
+  }
+
+  function setActiveToc(chapterId, lockMs = 0) {
+    if (lockMs > 0) state.tocLockUntil = Date.now() + lockMs;
+    state.activeChapterId = chapterId;
+    $("toc-nav").querySelectorAll(".toc-link").forEach((a) => {
+      a.classList.toggle("is-active", a.dataset.tocId === chapterId);
+    });
   }
 
   function renderValidator() {
@@ -177,15 +192,13 @@
     $("audit-list").querySelectorAll("[data-jump-rule]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ruleId = btn.dataset.jumpRule;
-        if (state.searchQuery) {
-          state.searchQuery = "";
-          $("spec-search").value = "";
-          renderSpec();
-        }
+        if (state.searchQuery) { state.searchQuery = ""; $("spec-search").value = ""; renderSpec(); }
         const target = document.getElementById(`rule-${ruleId}`);
         if (target) {
           document.querySelectorAll(".rule-card.is-highlighted").forEach((el) => el.classList.remove("is-highlighted"));
           target.classList.add("is-highlighted");
+          const chSection = target.closest(".spec-chapter");
+          if (chSection) setActiveToc(chSection.id.replace(/^chapter-/, ""), 800);
           target.scrollIntoView({ behavior: "smooth", block: "center" });
           announce(`已定位至規範 ${ruleId}`);
         }
@@ -198,29 +211,27 @@
     const chapters = state.data.chapters;
     const visibleChapters = [];
     let visibleRuleCount = 0;
-
     for (const ch of chapters) {
-      const matchedRules = ch.rules.filter((r) => {
-        if (!q) return true;
-        return `${ch.title} ${ch.summary} ${r.id} ${r.title} ${r.body} ${r.snippet}`.toLowerCase().includes(q);
-      });
-      if (matchedRules.length) {
-        visibleChapters.push({ ...ch, rules: matchedRules });
-        visibleRuleCount += matchedRules.length;
-      }
+      const matchedRules = ch.rules.filter((r) => !q || `${ch.title} ${ch.summary} ${r.id} ${r.title} ${r.body} ${r.snippet}`.toLowerCase().includes(q));
+      if (matchedRules.length) { visibleChapters.push({ ...ch, rules: matchedRules }); visibleRuleCount += matchedRules.length; }
     }
+    const activeId = visibleChapters.some((ch) => ch.id === state.activeChapterId) ? state.activeChapterId : (visibleChapters[0]?.id || null);
+    state.activeChapterId = activeId;
 
-    $("toc-nav").innerHTML = visibleChapters.map((ch, i) => `
-      <a class="toc-link${i === 0 ? " is-active" : ""}" href="#chapter-${ch.id}" data-toc-id="${ch.id}">
+    $("toc-nav").innerHTML = visibleChapters.map((ch) => `
+      <a class="toc-link${ch.id === activeId ? " is-active" : ""}" href="#chapter-${ch.id}" data-toc-id="${ch.id}">
         <span class="toc-num">${ch.number}</span><span>${escapeHtml(ch.title)}</span>
       </a>
     `).join("");
+    $("toc-nav").querySelectorAll(".toc-link").forEach((link) => {
+      link.addEventListener("click", () => setActiveToc(link.dataset.tocId, 800));
+    });
 
     $("filter-status").textContent = q
       ? `篩選「${state.searchQuery}」：顯示 ${visibleChapters.length} 章、${visibleRuleCount} 條規範`
       : `顯示全部 ${visibleChapters.length} 章、${visibleRuleCount} 條核心規範`;
-
     $("empty-search").hidden = visibleChapters.length > 0;
+
     $("spec-sections").innerHTML = visibleChapters.map((ch) => `
       <section class="spec-chapter" id="chapter-${ch.id}" aria-labelledby="heading-${ch.id}">
         <header class="chapter-head">
@@ -254,9 +265,7 @@
         const rule = chapters.flatMap((c) => c.rules).find((r) => r.id === ruleId);
         if (!rule) return;
         btn.textContent = "已複製";
-        try {
-          if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(rule.snippet);
-        } catch { /* fallback ok */ }
+        try { if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(rule.snippet); } catch { /* fallback */ }
         announce(`已複製規範 ${ruleId} 範例`);
         setTimeout(() => { btn.textContent = "複製範例"; }, 1400);
       });
@@ -272,68 +281,46 @@
   function applyPreset(presetId, recordUndo = true) {
     const preset = state.data.presets.find((p) => p.id === presetId);
     if (!preset) return;
+    clearEditTimer();
     if (recordUndo) pushUndo();
     state.draft = { robots: preset.robots, llms: preset.llms, jsonld: preset.jsonld };
-    saveDraft();
-    syncEditor();
-    renderValidator();
+    saveDraft(); syncPresetSelect(); syncEditor(); renderValidator();
     announce(`已載入情境：${preset.label}`);
   }
 
   function undo() {
     if (!state.undoStack.length) return;
+    clearEditTimer();
     state.redoStack.push({ ...state.draft });
     state.draft = state.undoStack.pop();
-    saveDraft();
-    syncEditor();
-    renderValidator();
-    updateUndoBtns();
+    saveDraft(); syncPresetSelect(); syncEditor(); renderValidator(); updateUndoBtns();
     announce("已復原設定檔變更");
   }
 
   function redo() {
     if (!state.redoStack.length) return;
+    clearEditTimer();
     state.undoStack.push({ ...state.draft });
     state.draft = state.redoStack.pop();
-    saveDraft();
-    syncEditor();
-    renderValidator();
-    updateUndoBtns();
+    saveDraft(); syncPresetSelect(); syncEditor(); renderValidator(); updateUndoBtns();
     announce("已重做設定檔變更");
   }
 
   function exportAudit() {
-    const report = {
-      tool: "Spec Atlas",
-      specVersion: state.data.specVersion,
-      exportedAt: new Date().toISOString(),
-      audit: evaluateAudit(state.draft),
-      draft: state.draft
-    };
+    const report = { tool: "Spec Atlas", specVersion: state.data.specVersion, exportedAt: new Date().toISOString(), audit: evaluateAudit(state.draft), draft: state.draft };
     const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = "ai-discoverability-audit.json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href = url; a.download = "ai-discoverability-audit.json";
+    document.body.appendChild(a); a.click(); a.remove();
     URL.revokeObjectURL(url);
     announce(`已匯出稽核報表（${report.audit.score} 分）`);
   }
 
   function bindEvents() {
-    $("spec-search").addEventListener("input", (e) => {
-      state.searchQuery = e.target.value;
-      renderSpec();
-    });
-    $("clear-search-btn").addEventListener("click", () => {
-      state.searchQuery = "";
-      $("spec-search").value = "";
-      renderSpec();
-      $("spec-search").focus();
-    });
-    $("preset-select").addEventListener("change", (e) => applyPreset(e.target.value, true));
+    $("spec-search").addEventListener("input", (e) => { state.searchQuery = e.target.value; renderSpec(); });
+    $("clear-search-btn").addEventListener("click", () => { state.searchQuery = ""; $("spec-search").value = ""; renderSpec(); $("spec-search").focus(); });
+    $("preset-select").addEventListener("change", (e) => { if (e.target.value !== "custom") applyPreset(e.target.value, true); });
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeTab = btn.dataset.tab;
@@ -345,25 +332,29 @@
         syncEditor();
       });
     });
-    let editTimer = null;
     $("config-editor").addEventListener("input", (e) => {
-      if (!editTimer) pushUndo();
-      clearTimeout(editTimer);
-      editTimer = setTimeout(() => { editTimer = null; }, 600);
+      if (!state.editTimer) pushUndo();
+      clearTimeout(state.editTimer);
+      state.editTimer = setTimeout(() => { state.editTimer = null; }, 600);
       state.draft[state.activeTab] = e.target.value;
-      saveDraft();
-      renderValidator();
+      saveDraft(); syncPresetSelect(); renderValidator();
     });
     $("undo-btn").addEventListener("click", undo);
     $("redo-btn").addEventListener("click", redo);
     $("export-btn").addEventListener("click", exportAudit);
 
+    window.addEventListener("scroll", () => {
+      if (Date.now() < state.tocLockUntil) return;
+      const sections = Array.from(document.querySelectorAll(".spec-chapter"));
+      let current = sections[0];
+      for (const sec of sections) { if (sec.getBoundingClientRect().top <= 140) current = sec; }
+      if (current) setActiveToc(current.id.replace(/^chapter-/, ""));
+    }, { passive: true });
+
     document.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
       if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
-        e.preventDefault();
-        $("spec-search").focus();
-        return;
+        e.preventDefault(); $("spec-search").focus(); return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         if (tag === "INPUT" || tag === "TEXTAREA") return;
@@ -376,19 +367,12 @@
   async function init() {
     const res = await fetch("sample.json");
     state.data = await res.json();
-    $("preset-select").innerHTML = state.data.presets.map((p) => `<option value="${p.id}">${escapeHtml(p.label)}</option>`).join("");
+    $("preset-select").innerHTML = state.data.presets
+      .map((p) => `<option value="${p.id}">${escapeHtml(p.label)}</option>`)
+      .join("") + `<option value="custom" hidden>自訂草稿</option>`;
     const saved = loadDraft();
-    if (saved) {
-      state.draft = saved;
-    } else {
-      const first = state.data.presets[0];
-      state.draft = { robots: first.robots, llms: first.llms, jsonld: first.jsonld };
-    }
-    bindEvents();
-    renderSpec();
-    syncEditor();
-    renderValidator();
-    updateUndoBtns();
+    state.draft = saved || { robots: state.data.presets[0].robots, llms: state.data.presets[0].llms, jsonld: state.data.presets[0].jsonld };
+    bindEvents(); syncPresetSelect(); renderSpec(); syncEditor(); renderValidator(); updateUndoBtns();
   }
 
   init().catch((err) => console.error("Spec Atlas init failed:", err));

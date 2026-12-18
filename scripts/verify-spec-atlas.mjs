@@ -6,6 +6,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const root = path.resolve("docs");
 const appDir = path.join(root, "apps/spec-atlas");
+const updatePreview = process.argv.includes("--update-preview");
 const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".json": "application/json; charset=utf-8", ".jpg": "image/jpeg" };
 
 function rgbToLum(r, g, b) {
@@ -34,7 +35,6 @@ const browser = await chromium.launch();
 const errors = [];
 
 try {
-  // 1. WCAG 1.4.11 non-text stroke contrast on white card (#ffffff)
   const whiteLum = hexToLum("#ffffff");
   for (const [name, hex] of Object.entries({ ok: "#047857", warn: "#b45309", fail: "#be123c", accent: "#0f52ba" })) {
     const ratio = contrast(hexToLum(hex), whiteLum);
@@ -49,10 +49,11 @@ try {
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await page.waitForSelector(".rule-card");
 
-  // 2. Capture desktop preview
-  await page.screenshot({ path: path.join(appDir, "preview.jpg"), type: "jpeg", quality: 88, fullPage: false });
+  const previewPath = path.join(appDir, "preview.jpg");
+  if (updatePreview || !fs.existsSync(previewPath)) {
+    await page.screenshot({ path: previewPath, type: "jpeg", quality: 88, fullPage: false });
+  }
 
-  // 3. SVG <text> computed fill contrast >= 4.5:1 on #ffffff
   const svgTexts = await page.evaluate(() => Array.from(document.querySelectorAll("svg text")).map((el) => ({ text: el.textContent.trim(), fill: getComputedStyle(el).fill })));
   if (svgTexts.length < 2) throw new Error("Expected >=2 SVG text nodes in score ring");
   for (const t of svgTexts) {
@@ -62,26 +63,52 @@ try {
     if (r < 4.5) throw new Error(`Low SVG text contrast for ${t.text}: ${r.toFixed(2)}:1`);
   }
 
-  // 4. Presets scoring (gold=100, trap < 60, partial between, empty=0)
   const goldScore = Number(await page.textContent(".score-val"));
   if (goldScore !== 100) throw new Error(`Expected gold preset score 100, got ${goldScore}`);
   await page.selectOption("#preset-select", "trap");
   const trapScore = Number(await page.textContent(".score-val"));
   if (trapScore >= 60) throw new Error(`Expected trap preset score < 60, got ${trapScore}`);
+  await page.selectOption("#preset-select", "partial");
+  const partialScore = Number(await page.textContent(".score-val"));
+  if (partialScore < 60 || partialScore >= 100) throw new Error(`Expected partial score in [60,99], got ${partialScore}`);
   await page.selectOption("#preset-select", "empty");
   const emptyScore = Number(await page.textContent(".score-val"));
-  if (emptyScore > 15) throw new Error(`Expected empty preset score <= 15, got ${emptyScore}`);
+  if (emptyScore !== 0) throw new Error(`Expected empty preset score 0, got ${emptyScore}`);
 
-  // 5. Undo / Redo & localStorage persistence
+  await page.click("#undo-btn");
+  if (Number(await page.textContent(".score-val")) !== partialScore) throw new Error("Undo to partial failed");
+  if ((await page.inputValue("#preset-select")) !== "partial") throw new Error("Preset select did not sync on Undo");
   await page.click("#undo-btn");
   if (Number(await page.textContent(".score-val")) !== trapScore) throw new Error("Undo to trap failed");
-  await page.click("#undo-btn");
-  if (Number(await page.textContent(".score-val")) !== 100) throw new Error("Undo to gold failed");
   await page.click("#redo-btn");
   await page.reload({ waitUntil: "networkidle" });
-  if (Number(await page.textContent(".score-val")) !== trapScore) throw new Error("localStorage persistence failed");
+  if (Number(await page.textContent(".score-val")) !== partialScore) throw new Error("localStorage persistence failed");
+  if ((await page.inputValue("#preset-select")) !== "partial") throw new Error("Preset select did not sync after reload");
 
-  // 6. Keyboard / search shortcut + empty state recovery + Copy + Jump-to-rule
+  await page.selectOption("#preset-select", "gold");
+  await page.fill("#config-editor", "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://example.com/sitemap.xml");
+  const r01Split = await page.locator("#audit-list .audit-item").nth(0).getAttribute("class");
+  const r02Split = await page.locator("#audit-list .audit-item").nth(1).getAttribute("class");
+  if (!r01Split.includes("tone-pass") || !r02Split.includes("tone-pass")) {
+    throw new Error(`Stanza split regression failed: R-01=${r01Split}, R-02=${r02Split}`);
+  }
+  if ((await page.inputValue("#preset-select")) !== "custom") throw new Error("Custom edit did not switch preset-select to custom");
+
+  await page.fill("#config-editor", "User-agent: *\nDisallow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml");
+  const r01Exempt = await page.locator("#audit-list .audit-item").nth(0).getAttribute("class");
+  if (!r01Exempt.includes("tone-pass")) throw new Error(`Wildcard exemption failed: R-01=${r01Exempt}`);
+
+  await page.fill("#config-editor", "User-agent: Claude-SearchBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml");
+  const r01Claude = await page.locator("#audit-list .audit-item").nth(0).getAttribute("class");
+  if (!r01Claude.includes("tone-pass")) throw new Error(`Claude-SearchBot support failed: R-01=${r01Claude}`);
+
+  await page.click('[data-tab="llms"]');
+  await page.fill("#config-editor", "# Demo\n> Summary\n\n## Docs\n- [Guide](/docs/guide.md): Relative link");
+  const v01Rel = await page.locator("#audit-list .audit-item").nth(6).getAttribute("class");
+  if (!v01Rel.includes("tone-fail")) throw new Error(`V-01 relative URL check failed: ${v01Rel}`);
+
+  await page.selectOption("#preset-select", "gold");
+  await page.click("h1");
   await page.keyboard.press("/");
   if ((await page.evaluate(() => document.activeElement?.id)) !== "spec-search") throw new Error("/ shortcut did not focus search");
   await page.fill("#spec-search", "NONEXISTENT_XYZ");
@@ -90,10 +117,11 @@ try {
   if ((await page.locator(".rule-card").count()) !== 8) throw new Error("Clear search did not restore 8 rules");
   await page.click(".copy-btn >> nth=0");
   if ((await page.textContent(".copy-btn >> nth=0")) !== "已複製") throw new Error("Copy feedback did not update");
-  await page.click(".audit-jump >> nth=0");
+  await page.click('.audit-jump[data-jump-rule="J-01"]');
   if ((await page.locator(".rule-card.is-highlighted").count()) !== 1) throw new Error("Jump-to-rule highlight failed");
+  const activeToc = await page.locator(".toc-link.is-active").getAttribute("data-toc-id");
+  if (activeToc !== "jsonld") throw new Error(`TOC active did not switch to jsonld, got ${activeToc}`);
 
-  // 7. Axe + Responsive overflow checks
   const axe = await new AxeBuilder({ page }).analyze();
   if (axe.violations.length > 0) throw new Error(`Axe violations: ${JSON.stringify(axe.violations.map((v) => v.id))}`);
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
@@ -103,7 +131,7 @@ try {
   }
 
   if (errors.length) throw new Error(`Runtime errors: ${errors.join("; ")}`);
-  console.log(JSON.stringify({ status: "PASS", axeViolations: 0, errors: 0, rules: 8, presets: 4, goldScore, trapScore, emptyScore, svgTexts: svgTexts.length, persistence: "PASS" }));
+  console.log(JSON.stringify({ status: "PASS", axeViolations: 0, errors: 0, rules: 8, presets: 4, goldScore, trapScore, partialScore, emptyScore, stanzaChecks: "PASS", svgTexts: svgTexts.length, persistence: "PASS" }));
 } finally {
   await browser.close();
   server.close();

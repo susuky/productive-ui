@@ -123,3 +123,15 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
   - `node scripts/verify-spec-atlas.mjs`：`{"status":"PASS","axeViolations":0,"errors":0,"rules":8,"presets":4,"goldScore":100,"trapScore":45,"emptyScore":7,"svgTexts":2,"persistence":"PASS"}`。
   - `python3 scripts/check.py`：`Skill structure and maintained local links passed.`。
 - **後續**：派發獨立 Ping-Stack Stateless Reviewer 進行無狀態程式碼與實機回歸審查。
+## Wave 14 — Spec Atlas 獨立審查收斂修正（Stanza 解析、規則語意對齊、空值歸零與作品集篩選修正）
+- **日期**：2026-12-18
+- **動機**：依據獨立 Ping-Stack Stateless Reviewer 對 `758c44501d` 的 `CONDITIONAL PASS` 報告，收斂全數 3 項中度缺陷與 5 項輕微邊界項。
+- **修正內容**：
+  - `docs/apps/spec-atlas/app.js`：實作 RFC 9309 區段（stanza）`robots.txt` 解析器（解決跨區塊 regex 誤判，納入 `Claude-SearchBot` 與萬用字元放行豁免）；對齊 `R-01`（搜尋引用代理＋Sitemap）、`R-02`（訓練爬蟲策略）、`V-01`（佔位符＋相對路徑 URL）、`V-02`（三層稽核快照就緒度）與 `sample.json` 語意，並讓全空輸入確實歸零（`0` 分）；補齊 `localStorage` 還原與 `#preset-select` 同步（含隱藏 `custom` 選項）、Undo/Redo/Preset 清除防抖計時器，以及目錄 `.toc-link.is-active` 點擊／捲動同步與平滑捲動防覆寫鎖定。
+  - `docs/apps/spec-atlas/app.css`：將 `pre.snippet-code:focus-visible` 納入統一 `2px solid var(--accent)` 焦點外框。
+  - `docs/work/catalog.json` & `docs/work/index.html`：修正 `spec-atlas` 為既有篩選列舉（`job: "write"`、`format: "document"`）與實圖高度 `900`，重跑 `scripts/render-work.py`。
+  - `scripts/verify-spec-atlas.mjs`：改為僅在 `--update-preview` 或缺少檔案時寫入 `preview.jpg`，並新增 stanza 分層治理、萬用字元豁免、`Claude-SearchBot`、相對路徑 `V-01`、`emptyScore === 0`、preset 同步與 TOC 切換回歸斷言。
+- **驗證結果**：
+  - `node --check docs/apps/spec-atlas/app.js`：通過。
+  - `node scripts/verify-spec-atlas.mjs`：`{"status":"PASS","axeViolations":0,"errors":0,"rules":8,"presets":4,"goldScore":100,"trapScore":45,"partialScore":77,"emptyScore":0,"stanzaChecks":"PASS","svgTexts":2,"persistence":"PASS"}`。
+  - `python3 scripts/check.py`：`Skill structure and maintained local links passed.`。
