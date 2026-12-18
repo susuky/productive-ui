@@ -111,3 +111,15 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
   2. **Missing-Sensor Day Data (`docs/apps/biometric-cockpit/sample.json`)**: Fixed `2026/12/15` `rings.sleep.score` from `0` to `null` so rings render `—` and the 7-day analytics table renders `缺漏`.
   3. **Hardened Verification (`scripts/verify-biometric-cockpit.mjs`)**: Added automated assertions for every SVG `<text>` computed `fill` contrast `>= 4.5:1` (15 nodes verified), `.chart-node:focus-visible` computed `stroke` & `cursor`, Sleep `summary` tab bar height `>= 10px`, and `2026/12/15` `—` / `缺漏` rendering; re-captured `preview.jpg`.
 - **Verification**: `node scripts/verify-biometric-cockpit.mjs` (`PASS`, `axeViolations: 0`, `errors: 0`, `svgTextCount: 15`, `svgFocusVisible: PASS`, `summaryBars: PASS`, `missingNull: PASS`, `wcag1411: PASS`) & `python3 scripts/check.py` passed.
+## Wave 13 — Spec Atlas（淺色編輯式互動規格工作台與 AI Discoverability 即時驗證器）
+- **日期**：2026-12-18
+- **動機**：補齊 Productive UI 作品集的淺色閱讀編輯語法（Light-Mode Editorial / Docs），同時直接串接 `ai-discoverability` 的 `robots.txt`、`llms.txt` 與 `JSON-LD` 規範，提供零依賴即時驗證、評分與稽核報告匯出。
+- **產出**：
+  - `docs/apps/spec-atlas/`（`index.html`、`app.css`、`app.js`、`sample.json`、`preview.jpg`）：暖紙淺色介面（`#fbfaf7` 底、`#ffffff` 卡片、`#1c1917` 主墨、`#0f52ba` 鈷藍強調、襯線標題 + `68ch` 閱讀寬度），內建 4 章節 / 8 條規範（`R-01`–`V-02`）、4 組預設範例（`gold` 100 分 / `trap` 45 分 / `partial` / `empty` 7 分）、SVG 環形分數表、`/` 搜尋快捷鍵與空狀態復原、單鍵複製即時回饋、規則跳轉高亮、Undo/Redo、`localStorage` 持久化（`spec-atlas-draft-v1`）與 JSON 稽核報告匯出。
+  - `docs/work/catalog.json` 與 `docs/work/index.html`：透過 `scripts/render-work.py` 納管為第 28 個作品集項目（第 24 個瀏覽器應用程式）。
+  - `scripts/verify-spec-atlas.mjs`：涵蓋 1440 / 390 / 320px 無水平溢位、淺色與 SVG `<text>` 對比度 ≥ 4.5:1、`@axe-core/playwright` 0 違規、4 組預設分數、Undo/Redo、重整持久化、`/` 快捷鍵與單鍵複製驗證。
+- **驗證結果**：
+  - `node --check docs/apps/spec-atlas/app.js`：通過。
+  - `node scripts/verify-spec-atlas.mjs`：`{"status":"PASS","axeViolations":0,"errors":0,"rules":8,"presets":4,"goldScore":100,"trapScore":45,"emptyScore":7,"svgTexts":2,"persistence":"PASS"}`。
+  - `python3 scripts/check.py`：`Skill structure and maintained local links passed.`。
+- **後續**：派發獨立 Ping-Stack Stateless Reviewer 進行無狀態程式碼與實機回歸審查。
