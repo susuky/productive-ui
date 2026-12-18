@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pulse Queue · 行動優先拇指區分流工作台</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要分流佇列</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <div>
+          <span class="brand-name">Pulse Queue</span>
+          <span class="brand-sub">行動優先告警與發布分流工作台</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="batch-p2-btn" class="tool-btn">批次核准低風險 P2</button>
+        <button type="button" id="export-btn" class="tool-btn">匯出 JSON</button>
+        <button type="button" id="reset-btn" class="tool-btn">重設範例</button>
+        <a class="back-link" href="../../work/">← 作品集</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page">
+    <section class="telemetry-strip" aria-label="分流進度與 SLA 摘要">
+      <div class="telemetry-head">
+        <div>
+          <p class="eyebrow">THUMB-ZONE TRIAGE · KEYBOARD READY</p>
+          <h1 id="queue-heading">尚有 <span id="pending-hero-num" class="hero-num">7</span> 筆待分流項目</h1>
+        </div>
+        <div class="kpi-pills" aria-label="各狀態統計">
+          <span class="kpi-pill kpi-pending">待審 <strong id="count-pending">7</strong></span>
+          <span class="kpi-pill kpi-approved">已核准 <strong id="count-approved">1</strong></span>
+          <span class="kpi-pill kpi-snoozed">已暫緩 <strong id="count-snoozed">0</strong></span>
+          <span class="kpi-pill kpi-escalated">已升級 <strong id="count-escalated">0</strong></span>
+        </div>
+      </div>
+      <div id="progress-bar-wrap" class="progress-bar-wrap"></div>
+    </section>
+
+    <section class="controls-bar" aria-label="篩選與搜尋佇列">
+      <div class="status-tabs" role="group" aria-label="依處理狀態篩選">
+        <button type="button" class="tab-btn is-active" data-status="pending" aria-pressed="true">待處理 <span class="tab-badge" data-badge="pending">7</span></button>
+        <button type="button" class="tab-btn" data-status="snoozed" aria-pressed="false">已暫緩 <span class="tab-badge" data-badge="snoozed">0</span></button>
+        <button type="button" class="tab-btn" data-status="escalated" aria-pressed="false">已升級 <span class="tab-badge" data-badge="escalated">0</span></button>
+        <button type="button" class="tab-btn" data-status="approved" aria-pressed="false">已核准 <span class="tab-badge" data-badge="approved">1</span></button>
+        <button type="button" class="tab-btn" data-status="all" aria-pressed="false">全部 <span class="tab-badge" data-badge="all">8</span></button>
+      </div>
+      <div class="filter-right">
+        <div class="prio-pills" role="group" aria-label="依優先級篩選">
+          <button type="button" class="prio-btn is-active" data-prio="all" aria-pressed="true">全部</button>
+          <button type="button" class="prio-btn" data-prio="P0" aria-pressed="false">P0</button>
+          <button type="button" class="prio-btn" data-prio="P1" aria-pressed="false">P1</button>
+          <button type="button" class="prio-btn" data-prio="P2" aria-pressed="false">P2</button>
+        </div>
+        <label class="search-wrap" for="search-input">
+          <span class="sr-only">搜尋佇列標題或來源</span>
+          <input id="search-input" type="search" placeholder="搜尋標題、來源或負責人（/）" autocomplete="off">
+        </label>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="feed-pane" aria-label="分流項目清單">
+        <div class="pane-head">
+          <h2 id="feed-status" class="pane-title">待處理佇列</h2>
+          <span class="kbd-hint" aria-hidden="true">J/K 切換 · A 核准 · S 暫緩 · E 升級 · Z 復原</span>
+        </div>
+        <div id="feed-list" class="feed-list" role="list"></div>
+      </section>
+
+      <aside class="detail-pane" aria-label="選取項目詳細資訊">
+        <div id="detail-body" class="detail-body"></div>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="thumb-dock" aria-label="拇指區快速分流操作列">
+    <div class="thumb-dock-inner">
+      <div class="dock-primary">
+        <button type="button" id="act-approve" class="dock-btn dock-approve">核准 <span class="dock-kbd">A</span></button>
+        <button type="button" id="act-snooze" class="dock-btn dock-snooze">暫緩 2h <span class="dock-kbd">S</span></button>
+        <button type="button" id="act-escalate" class="dock-btn dock-escalate">升級 <span class="dock-kbd">E</span></button>
+      </div>
+      <div class="dock-history">
+        <button type="button" id="undo-btn" class="dock-btn dock-neutral" disabled>復原 <span class="dock-kbd">Z</span></button>
+        <button type="button" id="redo-btn" class="dock-btn dock-neutral" disabled>重做</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
