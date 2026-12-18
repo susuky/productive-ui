@@ -147,3 +147,11 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
   - JS→CSS 靜態類別缺失 `0`、未定義 CSS 變數 `0`。
   - `node scripts/verify-plan-foundry.mjs`：`{"status":"PASS","axeViolations":0,"errors":0,"tiers":3,"totalRows":10,"diffRows":8,"monthlyPrice":475,"annualPrice":380,"snapshots":2,"persistence":"PASS"}`。
   - `python3 scripts/check.py`：`Skill structure and maintained local links passed.`。
+## Wave 16 (2026-12-18) — Plan Foundry Stateless Review Remediation & Regression Hardening
+- **Closed all 5 findings from Wave 15 Ping-Stack Stateless Review (`3e911b02f1`)**:
+  - **[Med] Slider Undo & stale `redoStack` clearing (`docs/apps/plan-foundry/app.js`)**: Added pointer-drag gesture grouping (`draggingSlider`) + discrete input `pushUndo()` so mouse/touch drags commit a single undo step and keyboard/programmatic slider changes also push undo and clear stale `redoStack`.
+  - **[Low] `$0` snapshot delta neutral state (`app.js`, `app.css`)**: Added `.delta-even` (`與基準同價（$0/月）`) for `diff === 0` instead of falling into amber `.delta-up`.
+  - **[Low] Consistent `MAX_SNAPSHOTS = 12` cap (`app.js`)**: Enforced `MAX_SNAPSHOTS = 12` in both `pinSnapshot()` (with `#live-region` announcement) and `loadState()`, plus live snapshot count in `#snapshots-status`.
+  - **[Low] Seamless SVG cost bar (`app.js`)**: Replaced per-segment `rx` with `<clipPath id="cost-bar-clip">` (`rx="5"`) so adjacent segments join with zero seam.
+  - **[Low] Accessibility, rounding & catalog semantics (`index.html`, `app.js`, `docs/work/catalog.json`, `docs/work/index.html`)**: Synced `.preset-chip` `aria-pressed` with `state.billing`, added `announce()` on matrix category/diff filter toggles, unified `annualSavings = (rawMonthly - annualMonthly) * 12` to eliminate `$2` rounding drift on Enterprise, and updated `plan-foundry` catalog `job` from `"plan"` to `"business"` (`Price & split`).
+- **Regression Verification**: Expanded `scripts/verify-plan-foundry.mjs` with assertions covering all 5 fixes + refreshed `preview.jpg` (`SHA-256: bf82333b...`, invariant on default runs); `verify-plan-foundry.mjs`, `render-work.py` (29 projects / 25 browser entries / 4 cases), and `check.py` all passed with exit code `0`.

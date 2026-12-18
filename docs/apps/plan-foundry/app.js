@@ -1,5 +1,6 @@
 (() => {
   const STORAGE_KEY = "plan-foundry-state-v1";
+  const MAX_SNAPSHOTS = 12;
   const state = {
     data: null,
     seats: 45,
@@ -33,7 +34,7 @@
       if (typeof p.seats === "number") state.seats = Math.min(250, Math.max(5, p.seats));
       if (typeof p.tokens === "number") state.tokens = Math.min(500, Math.max(10, p.tokens));
       if (p.billing === "monthly" || p.billing === "annual") state.billing = p.billing;
-      if (Array.isArray(p.snapshots)) state.snapshots = p.snapshots.slice(0, 12);
+      if (Array.isArray(p.snapshots)) state.snapshots = p.snapshots.slice(0, MAX_SNAPSHOTS);
     } catch { /* ignore */ }
   }
 
@@ -56,10 +57,10 @@
     const seatCost = extraSeats * tier.extraSeatMonthly;
     const tokenCost = extraTokens * tier.overagePerM;
     const rawMonthly = baseCost + seatCost + tokenCost;
-    const factor = billing === "annual" ? (1 - state.data.annualDiscount) : 1;
-    const effectiveMonthly = Math.round(rawMonthly * factor);
+    const annualMonthly = Math.round(rawMonthly * (1 - state.data.annualDiscount));
+    const effectiveMonthly = billing === "annual" ? annualMonthly : rawMonthly;
     const annualTotal = effectiveMonthly * 12;
-    const annualSavings = billing === "annual" ? Math.round(rawMonthly * 12 - annualTotal) : Math.round(rawMonthly * 12 * state.data.annualDiscount);
+    const annualSavings = (rawMonthly - annualMonthly) * 12;
     const overCap = seats > tier.maxRecommendedSeats;
     return {
       tier, baseCost, seatCost, tokenCost, rawMonthly,
@@ -82,10 +83,17 @@
     $("sim-bar-wrap").innerHTML = `
       <svg class="cost-svg" viewBox="0 0 360 42" role="img" aria-label="成本構成：基本費 ${fmt(opt.baseCost)}、超額席位 ${fmt(opt.seatCost)}、超額推論 ${fmt(opt.tokenCost)}">
         <text x="0" y="13" class="bar-label">月費構成（未折算 ${fmt(opt.rawMonthly)}）</text>
+        <defs>
+          <clipPath id="cost-bar-clip">
+            <rect x="0" y="22" width="360" height="14" rx="5"></rect>
+          </clipPath>
+        </defs>
         <rect x="0" y="22" width="360" height="14" rx="5" fill="#e2e8f0"></rect>
-        <rect x="0" y="22" width="${(wBase * 3.6).toFixed(1)}" height="14" rx="5" fill="#1d4ed8"></rect>
-        <rect x="${(wBase * 3.6).toFixed(1)}" y="22" width="${(wSeat * 3.6).toFixed(1)}" height="14" fill="#047857"></rect>
-        <rect x="${((wBase + wSeat) * 3.6).toFixed(1)}" y="22" width="${(wTok * 3.6).toFixed(1)}" height="14" rx="3" fill="#b45309"></rect>
+        <g clip-path="url(#cost-bar-clip)">
+          <rect x="0" y="22" width="${(wBase * 3.6).toFixed(1)}" height="14" fill="#1d4ed8"></rect>
+          <rect x="${(wBase * 3.6).toFixed(1)}" y="22" width="${(wSeat * 3.6).toFixed(1)}" height="14" fill="#047857"></rect>
+          <rect x="${((wBase + wSeat) * 3.6).toFixed(1)}" y="22" width="${(wTok * 3.6).toFixed(1)}" height="14" fill="#b45309"></rect>
+        </g>
       </svg>
       <div class="bar-legend">
         <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8"></span>基本費 ${fmt(opt.baseCost)}</span>
@@ -109,8 +117,9 @@
 
     document.querySelectorAll(".preset-chip").forEach((btn) => {
       const p = state.data.presets.find((x) => x.id === btn.dataset.preset);
-      const active = !!(p && p.seats === state.seats && p.tokens === state.tokens);
+      const active = !!(p && p.seats === state.seats && p.tokens === state.tokens && p.billing === state.billing);
       btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
 
     const results = state.data.tiers.map((t) => calcTier(t, state.seats, state.tokens, state.billing));
@@ -187,6 +196,10 @@
   function pinSnapshot(tierId) {
     const tier = state.data.tiers.find((t) => t.id === tierId);
     if (!tier) return;
+    if (state.snapshots.length >= MAX_SNAPSHOTS) {
+      announce(`最多可鎖定 ${MAX_SNAPSHOTS} 筆比較快照，請先移除既有快照。`);
+      return;
+    }
     pushUndo();
     const r = calcTier(tier, state.seats, state.tokens, state.billing);
     state.snapshots.push({
@@ -214,18 +227,23 @@
 
   function renderSnapshots() {
     const list = $("snapshots-list");
+    const statusEl = $("snapshots-status");
     if (!state.snapshots.length) {
+      if (statusEl) statusEl.textContent = "鎖定不同團隊階段的工作負載，直接比對月費差額與年費總計。";
       list.innerHTML = `<div class="snap-empty">尚未鎖定比較快照。調整上方席位與推論量後，點擊任一方案的「鎖定比較快照」即可並列比對差額。</div>`;
       return;
     }
+    if (statusEl) statusEl.textContent = `已鎖定 ${state.snapshots.length} / ${MAX_SNAPSHOTS} 筆比較快照（以第 1 筆為比較基準）。`;
     const base = state.snapshots[0].effectiveMonthly;
     list.innerHTML = state.snapshots.map((s, idx) => {
       const diff = s.effectiveMonthly - base;
       const deltaHtml = idx === 0
         ? `<span class="snap-delta delta-base">比較基準（Baseline）</span>`
-        : diff >= 0
-          ? `<span class="snap-delta delta-up">較基準多 ${fmt(diff)}/月（+${fmt(diff * 12)}/年）</span>`
-          : `<span class="snap-delta delta-down">較基準省 ${fmt(Math.abs(diff))}/月（-${fmt(Math.abs(diff) * 12)}/年）</span>`;
+        : diff === 0
+          ? `<span class="snap-delta delta-even">與基準同價（$0/月）</span>`
+          : diff > 0
+            ? `<span class="snap-delta delta-up">較基準多 ${fmt(diff)}/月（+${fmt(diff * 12)}/年）</span>`
+            : `<span class="snap-delta delta-down">較基準省 ${fmt(Math.abs(diff))}/月（-${fmt(Math.abs(diff) * 12)}/年）</span>`;
       return `
         <article class="snap-card">
           <div class="snap-top">
@@ -280,8 +298,33 @@
   }
 
   function bindEvents() {
-    $("seats-slider").addEventListener("input", (e) => { state.seats = Number(e.target.value); saveState(); renderAll(); });
-    $("tokens-slider").addEventListener("input", (e) => { state.tokens = Number(e.target.value); saveState(); renderAll(); });
+    let draggingSlider = null;
+    const bindSlider = (id, key) => {
+      const el = $(id);
+      el.addEventListener("pointerdown", () => { draggingSlider = { id, pushed: false }; });
+      const clearDrag = () => { if (draggingSlider && draggingSlider.id === id) draggingSlider = null; };
+      el.addEventListener("pointerup", clearDrag);
+      el.addEventListener("pointercancel", clearDrag);
+      el.addEventListener("change", clearDrag);
+      el.addEventListener("blur", clearDrag);
+      el.addEventListener("input", (e) => {
+        const nextVal = Number(e.target.value);
+        if (nextVal === state[key]) return;
+        if (draggingSlider && draggingSlider.id === id) {
+          if (!draggingSlider.pushed) {
+            pushUndo();
+            draggingSlider.pushed = true;
+          }
+        } else {
+          pushUndo();
+        }
+        state[key] = nextVal;
+        saveState();
+        renderAll();
+      });
+    };
+    bindSlider("seats-slider", "seats");
+    bindSlider("tokens-slider", "tokens");
     document.querySelectorAll(".bill-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (state.billing === btn.dataset.billing) return;
@@ -309,9 +352,14 @@
           b.setAttribute("aria-pressed", String(active));
         });
         renderMatrix();
+        announce($("matrix-status").textContent);
       });
     });
-    $("diff-only-toggle").addEventListener("change", (e) => { state.diffOnly = e.target.checked; renderMatrix(); });
+    $("diff-only-toggle").addEventListener("change", (e) => {
+      state.diffOnly = e.target.checked;
+      renderMatrix();
+      announce($("matrix-status").textContent);
+    });
     $("undo-btn").addEventListener("click", undo);
     $("redo-btn").addEventListener("click", redo);
     $("export-btn").addEventListener("click", exportQuote);
