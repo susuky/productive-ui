@@ -380,7 +380,15 @@ $("chart").onkeydown = event => {
 $("undo").onclick = () => rewind("undo", "redo");
 $("redo").onclick = () => rewind("redo", "undo");
 document.addEventListener("keydown", event => {
-  if (!work || active().weaving || document.querySelector("dialog:modal") || !event.ctrlKey && !event.metaKey) return;
+  if (!work || document.querySelector("dialog:modal")) return;
+  const tag = event.target?.tagName;
+  const editing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || event.target?.isContentEditable;
+  if (!editing && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "m") {
+    event.preventDefault();
+    $("mode").click();
+    return;
+  }
+  if (active().weaving || !event.ctrlKey && !event.metaKey) return;
   if (event.key.toLowerCase() === "z") {
     event.preventDefault();
     if (event.shiftKey) $("redo").click();

@@ -1,4 +1,4 @@
-const cacheName = "loomlet-jump";
+const cacheName = "loomlet-jump-wave25";
 const files = ["./", "index.html", "style.css", "app.js", "starter.loomlet.json", "Newsreader.woff2", "manrope-latin.woff2"]
   .map(file => new URL(file, self.registration.scope).href);
 self.addEventListener("install", event => {
