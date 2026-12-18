@@ -7,7 +7,7 @@
   <meta name="description" content="高密度深色生理遙測儀表板：整合 7 日基準差值生命徵象、未記錄欄位衛生收摺、高對比睡眠分期與可互動壓力曲線。">
   <link rel="stylesheet" href="app.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"Biometric Cockpit","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Zero-dependency dark-mode biometric and recovery telemetry cockpit with 7-day baseline deltas, empty-slot hygiene, interactive hypnogram and stress distribution."}
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Biometric Cockpit","applicationCategory":"HealthApplication","operatingSystem":"Web","description":"Zero-dependency dark-mode biometric and recovery telemetry cockpit with 7-day baseline deltas, empty-slot hygiene, roving-tabindex SVG charts, localStorage persistence and multi-day edge-case coverage."}
   </script>
 </head>
 <body>
@@ -18,26 +18,26 @@
         <span class="brand-mark" aria-hidden="true">A</span>
         <div class="brand-copy"><span class="brand-name">Training Atlas</span><span class="brand-sub">Biometric Cockpit</span></div>
       </div>
-      <nav class="nav-group" aria-label="日常監測">
-        <button type="button" class="nav-item" data-nav="today">今日總覽</button>
-        <button type="button" class="nav-item" data-nav="training">訓練紀錄</button>
-        <button type="button" class="nav-item is-active" data-nav="health" aria-current="page">健康遙測</button>
-        <button type="button" class="nav-item" data-nav="nutrition">飲食與營養</button>
+      <nav class="nav-group" aria-label="儀表板視圖">
+        <button type="button" class="nav-item is-active" data-view="health" aria-current="page">健康遙測</button>
+        <button type="button" class="nav-item" data-view="analytics">趨勢分析</button>
+        <button type="button" class="nav-item" data-view="coach">負荷建議</button>
       </nav>
       <div class="nav-divider" role="separator"></div>
-      <nav class="nav-group" aria-label="規劃與回顧">
-        <span class="nav-heading">規劃與回顧</span>
-        <button type="button" class="nav-item" data-nav="journal">恢復日誌</button>
-        <button type="button" class="nav-item" data-nav="analytics">趨勢分析</button>
-        <button type="button" class="nav-item" data-nav="coach">負荷建議</button>
+      <nav class="nav-group" aria-label="關聯外部模組">
+        <span class="nav-heading">其他模組（本範例未展開）</span>
+        <button type="button" class="nav-item" aria-disabled="true">今日總覽<span class="nav-stub-tag">外部</span></button>
+        <button type="button" class="nav-item" aria-disabled="true">訓練紀錄<span class="nav-stub-tag">外部</span></button>
+        <button type="button" class="nav-item" aria-disabled="true">飲食與營養<span class="nav-stub-tag">外部</span></button>
+        <button type="button" class="nav-item" aria-disabled="true">恢復日誌<span class="nav-stub-tag">外部</span></button>
       </nav>
       <div class="sidebar-footer"><span class="sync-dot" aria-hidden="true"></span><span>感測器已同步</span><span class="sync-time" id="sidebar-sync-time">21:37</span></div>
     </aside>
     <main id="main-content" class="main" tabindex="-1">
       <header class="topbar">
         <div class="title-block">
-          <h1>健康遙測</h1>
-          <p class="subtitle">對齊個人 7 日基準的恢復、睡眠債與壓力分布</p>
+          <h1 id="view-heading">健康遙測</h1>
+          <p class="subtitle" id="view-subtitle">對齊個人 7 日基準的恢復、睡眠債與壓力分布</p>
         </div>
         <div class="topbar-controls">
           <div class="date-switcher" role="group" aria-label="切換日期">
@@ -52,63 +52,78 @@
           <a class="back-link" href="../../work/">返回作品集</a>
         </div>
       </header>
-      <section class="hero-band" aria-label="核心恢復指標與生命徵象">
-        <div class="rings-panel" id="rings-panel"></div>
-        <div class="vitals-grid" id="vitals-grid" aria-label="生命徵象 7 日基準矩陣"></div>
-      </section>
-      <section class="telemetry-strip" aria-label="當日活動遙測與快速補登">
-        <div class="telemetry-auto" id="telemetry-auto"></div>
-        <div class="telemetry-logged" id="telemetry-logged"></div>
-        <div class="telemetry-actions">
-          <button type="button" class="primary-pill" id="open-log-btn" aria-expanded="false" aria-controls="quick-log-popover">+ 補登飲食 / 握力</button>
-          <div class="zones-strip" id="zones-strip" aria-label="心率區間分布"></div>
-        </div>
-      </section>
-      <section class="log-popover" id="quick-log-popover" hidden aria-label="快速補登飲食與握力">
-        <form id="quick-log-form" class="log-form">
-          <div class="log-form-header">
-            <h2>補登當日手動指標</h2>
-            <p>僅填寫欲記錄的欄位；未填項會保持收摺，不佔用主畫面空間。</p>
+
+      <div id="view-health">
+        <section class="hero-band" aria-label="核心恢復指標與生命徵象">
+          <div class="rings-panel" id="rings-panel"></div>
+          <div class="vitals-grid" id="vitals-grid" aria-label="生命徵象 7 日基準矩陣"></div>
+        </section>
+        <section class="telemetry-strip" aria-label="當日活動遙測與快速補登" style="margin-top:16px">
+          <div class="telemetry-auto" id="telemetry-auto"></div>
+          <div class="telemetry-logged" id="telemetry-logged"></div>
+          <div class="telemetry-actions">
+            <button type="button" class="primary-pill" id="open-log-btn" aria-expanded="false" aria-controls="quick-log-popover">+ 補登飲食 / 握力</button>
+            <div class="zones-strip" id="zones-strip" aria-label="心率區間分布"></div>
           </div>
-          <div class="log-fields">
-            <label class="field"><span>攝取熱量 (kcal)</span><input type="number" id="input-intake" name="intakeKcal" min="0" max="10000" step="10" placeholder="例如 2250"></label>
-            <label class="field"><span>左手握力 (kg)</span><input type="number" id="input-grip-l" name="gripLeftKg" min="0" max="150" step="0.1" placeholder="例如 51.5"></label>
-            <label class="field"><span>右手握力 (kg)</span><input type="number" id="input-grip-r" name="gripRightKg" min="0" max="150" step="0.1" placeholder="例如 54.0"></label>
-          </div>
-          <div class="log-form-actions">
-            <button type="submit" class="primary-pill">套用並更新</button>
-            <button type="button" class="ghost-btn" id="cancel-log-btn">取消</button>
-          </div>
-        </form>
-      </section>
-      <section class="charts-grid" aria-label="睡眠分期與壓力分布">
-        <article class="card sleep-card">
-          <header class="card-header">
-            <div><h2>睡眠分期</h2><p class="card-meta" id="sleep-window-meta">03:26 — 09:13 · 實睡 5h 22m</p></div>
-            <div class="segmented" role="tablist" aria-label="睡眠檢視模式">
-              <button type="button" role="tab" class="seg-btn is-active" data-sleep-mode="timeline" aria-selected="true">時間軸</button>
-              <button type="button" role="tab" class="seg-btn" data-sleep-mode="summary" aria-selected="false">總量</button>
-              <button type="button" role="tab" class="seg-btn" data-sleep-mode="hr" aria-selected="false">心率</button>
+        </section>
+        <section class="log-popover" id="quick-log-popover" hidden aria-label="快速補登飲食與握力" style="margin-top:16px">
+          <form id="quick-log-form" class="log-form" novalidate>
+            <div class="log-form-header">
+              <h2>補登當日手動指標</h2>
+              <p>僅填寫欲記錄的欄位；未填項會保持收摺，並自動儲存在本機瀏覽器。</p>
             </div>
-          </header>
-          <div class="sleep-kpis" id="sleep-kpis"></div>
-          <div class="chart-stage" id="sleep-chart-stage"></div>
-          <div class="chart-readout" id="sleep-readout" aria-live="polite">移動或點擊時段節點檢視分期與心率</div>
-          <footer class="card-footer"><span class="footer-label">深眠 + REM 修復總量</span><strong class="footer-value" id="deep-rem-total">2h 32m</strong></footer>
-        </article>
-        <article class="card stress-card">
-          <header class="card-header">
-            <div><h2>壓力分布</h2><p class="card-meta" id="stress-updated-meta">更新於 21:37 · 09:13 — 21:33</p></div>
-            <span class="episode-badge" id="stress-episode-badge">高壓時段 0 / 3</span>
-          </header>
-          <div class="chart-stage" id="stress-chart-stage"></div>
-          <div class="chart-readout" id="stress-readout" aria-live="polite">移動或點擊曲線節點檢視壓力指數</div>
-          <div class="stress-bar-wrap">
-            <div class="stress-bar" id="stress-stacked-bar" aria-hidden="true"></div>
-            <div class="stress-legend" id="stress-legend"></div>
-          </div>
-        </article>
+            <p class="log-error" id="log-error" role="alert"></p>
+            <div class="log-fields">
+              <label class="field"><span>攝取熱量 (0–10000 kcal)</span><input type="number" id="input-intake" name="intakeKcal" min="0" max="10000" step="10" placeholder="例如 2250"></label>
+              <label class="field"><span>左手握力 (0–150 kg)</span><input type="number" id="input-grip-l" name="gripLeftKg" min="0" max="150" step="0.1" placeholder="例如 51.5"></label>
+              <label class="field"><span>右手握力 (0–150 kg)</span><input type="number" id="input-grip-r" name="gripRightKg" min="0" max="150" step="0.1" placeholder="例如 54.0"></label>
+            </div>
+            <div class="log-form-actions">
+              <button type="submit" class="primary-pill">套用並儲存</button>
+              <button type="button" class="ghost-btn" id="cancel-log-btn">取消</button>
+            </div>
+          </form>
+        </section>
+        <section class="charts-grid" aria-label="睡眠分期與壓力分布" style="margin-top:16px">
+          <article class="card sleep-card">
+            <header class="card-header">
+              <div><h2>睡眠分期</h2><p class="card-meta" id="sleep-window-meta">03:26 — 09:13 · 實睡 5h 22m</p></div>
+              <div class="segmented" role="tablist" aria-label="睡眠檢視模式">
+                <button type="button" role="tab" class="seg-btn is-active" data-sleep-mode="timeline" aria-selected="true">時間軸</button>
+                <button type="button" role="tab" class="seg-btn" data-sleep-mode="summary" aria-selected="false">總量</button>
+                <button type="button" role="tab" class="seg-btn" data-sleep-mode="hr" aria-selected="false">心率</button>
+              </div>
+            </header>
+            <div class="sleep-kpis" id="sleep-kpis"></div>
+            <div class="chart-stage" id="sleep-chart-stage"></div>
+            <div class="chart-readout" id="sleep-readout" aria-live="polite">點選或以方向鍵巡覽時段節點檢視分期與心率</div>
+            <footer class="card-footer"><span class="footer-label">深眠 + REM 修復總量</span><strong class="footer-value" id="deep-rem-total">2h 32m</strong></footer>
+          </article>
+          <article class="card stress-card">
+            <header class="card-header">
+              <div><h2>壓力分布</h2><p class="card-meta" id="stress-updated-meta">更新於 21:37 · 09:13 — 21:33</p></div>
+              <span class="episode-badge" id="stress-episode-badge">高壓時段 0 / 3</span>
+            </header>
+            <div class="chart-stage" id="stress-chart-stage"></div>
+            <div class="chart-readout" id="stress-readout" aria-live="polite">點選或以方向鍵巡覽曲線節點檢視壓力指數</div>
+            <div class="stress-bar-wrap">
+              <div class="stress-bar" id="stress-stacked-bar" aria-hidden="true"></div>
+              <div class="stress-legend" id="stress-legend"></div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <section class="subview-panel" id="view-analytics" hidden aria-label="七日生理趨勢總表">
+        <h2>七日恢復、睡眠與負荷總表</h2>
+        <div class="trend-table-wrap"><table class="trend-table" id="trend-table"></table></div>
       </section>
+
+      <section class="subview-panel" id="view-coach" hidden aria-label="當日負荷與恢復建議">
+        <h2 id="coach-heading">負荷與恢復決策建議</h2>
+        <div class="coach-grid" id="coach-grid"></div>
+      </section>
+
       <div class="sr-only" id="live-status" aria-live="polite"></div>
     </main>
   </div>

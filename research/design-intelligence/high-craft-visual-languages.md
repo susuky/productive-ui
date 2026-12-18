@@ -28,3 +28,14 @@ Six recurring visual ceilings separate top-tier real-world products from generic
 
 - **For a design beginner**: Enforce concrete defaults — one focal visual object above the fold, concentric border radii, `tabular-nums` on every metric, strict 92/6/2 color budget, and zero generic purple-blue AI gradients or equal-weight KPI walls.
 - **For a senior engineer iterating a mature product**: Run a **Visual Tension Audit** before shipping — cover the app title and check whether the silhouette is recognizable; scan for visual dead-zones (rows of `—` dashes), orphan floating timestamps inside plots, unlabeled `0 / 3` counters, and bilingual label splits that break typographic cohesion.
+
+## Cross-Category Visual Grammars (Preventing Linear-Clone Monoculture)
+
+A single dark-mode dashboard grammar will ruin non-dashboard products if applied blindly. Match the visual grammar to the surface mode before picking colors or chrome:
+
+| Surface Category | Ground & Contrast Grammar | Type & Rhythm | Structural Guardrail |
+|---|---|---|---|
+| **Marketing & Brand Landing Pages** | Deliberate section contrast alternation (editorial warm paper `#faf9f6` or deep ink `#0b0e12`) with one controlled high-saturation brand focal point | Hero headline `3.5x–4.5x` body size, tight display leading (`1.04–1.12`), concise subhead (`<= 2` lines) | Above-the-fold must pair one concrete product proof with a single dominant primary CTA — never stack competing pill badges or 3 equal buttons. |
+| **Light-Mode Editorial / Reading & Docs** | Warm paper ground (`#faf9f6`–`#ffffff`), soft stone borders (`#e4e2dc`), charcoal ink (`#1a1d21`, never harsh `#000`) | Reading measure locked to `60–72ch`, body line-height `1.6–1.75`, clear `H1 -> H2 -> H3` vertical rhythm | Strip card chrome around long-form prose; reserve bordered containers strictly for callouts, code blocks, and comparison tables. |
+| **Mobile-First Feeds & Card Streams** | Clean neutral canvas with hairline dividers or low-elevation cards (no box-in-box nesting) | Single-glance card header + `<= 3` metadata tokens per row; zero multi-column cramped grids below `480px` | Keep primary actions inside the bottom 35% thumb zone, enforce `>= 44×44px` touch targets, and prevent horizontal scroll at `320px` and `200%` text zoom. |
+| **Dark-Mode Data & Telemetry Cockpits** | 3-stepped neutral dark surfaces (`#0b0e12` -> `#12171e` -> `#182029`) + `1px` hairlines (`rgba(255,255,255,0.09)`), 92/6/2 color budget | `tabular-nums` on every metric, baseline deltas beside KPIs, cohesive single-script hero labels | Verify non-text SVG graphic contrast (`>= 3:1` WCAG 1.4.11) on every chart series; collapse unlogged optional fields behind compact `+ Log` triggers. |
