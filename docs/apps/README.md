@@ -19,3 +19,7 @@ Coffee Notes uses refinement 7; Release queue and MEND use refinement 5. Their o
 The [local server examples](../../examples/README.md) include Folio and Silver Room. Historical candidates and original review evidence are research material, not additional maintained apps.
 
 - [Biometric Cockpit](./biometric-cockpit/) — Dark-mode physiological & recovery telemetry cockpit with 7-day baseline deltas, empty-slot hygiene, interactive sleep hypnogram and stress curve.
+- [Spec Atlas](./spec-atlas/) — Interactive AI-discoverability protocol and robots.txt stanza matrix workbench.
+- [Plan Foundry](./plan-foundry/) — Interactive SaaS pricing and TCO comparison workbench.
+- [Pulse Queue](./pulse-queue/) — Mobile-first thumb-zone triage queue workbench.
+- [Audit Lens](./audit-lens/) — Before/After AI-discoverability audit JSON diff and triage workbench.
