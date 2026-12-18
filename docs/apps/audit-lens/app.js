@@ -167,10 +167,10 @@
   }
 
   function renderHero(cur, allItems) {
-    const beforeCount = (cur.before.findings || []).length;
     const resolvedItems = allItems.filter((i) => i.diffStatus === "resolved");
     const openItems = allItems.filter((i) => i.diffStatus === "open");
     const regItems = allItems.filter((i) => i.diffStatus === "regression");
+    const beforeCount = resolvedItems.length + openItems.length;
 
     const rate = beforeCount > 0 ? Math.round((resolvedItems.length / beforeCount) * 100) : 100;
     $("kpi-rate").textContent = `${rate}%`;
@@ -417,25 +417,53 @@
     return out;
   }
 
+  function isPlainObject(val) {
+    return val !== null && typeof val === "object" && !Array.isArray(val);
+  }
+
   function normalizeImportedFindings(doc) {
     const list = Array.isArray(doc.findings) ? doc.findings : [];
-    return list.map((f, idx) => ({
-      id: `${f.code || "finding"}::${f.url || idx}`,
-      code: f.code || "finding",
-      severity: normalizeSeverity(f.severity),
-      url: f.url || doc.seed_url || "",
-      title: f.title || `${f.code || "finding"}（${f.url || "全站"}）`,
-      detail: f.detail || "",
-      remediation: f.remediation || "請檢視對應網址之 HTML、robots.txt 或 sitemap 設定。",
-    }));
+    const seen = new Map();
+    return list.filter(isPlainObject).map((f, idx) => {
+      const code = String(f.code || "finding");
+      const url = String(f.url || doc.seed_url || "");
+      const detail = String(f.detail || "").trim();
+      const baseKey = `${code}::${url}::${detail.replace(/\s+/g, " ").toLowerCase()}`;
+      const occ = (seen.get(baseKey) || 0) + 1;
+      seen.set(baseKey, occ);
+      return {
+        id: occ === 1 ? baseKey : `${baseKey}#${occ}`,
+        code,
+        severity: normalizeSeverity(f.severity),
+        url: url || `item-${idx}`,
+        title: f.title || `${code}（${url || "全站"}）`,
+        detail,
+        remediation: f.remediation || "請檢視對應網址之 HTML、robots.txt 或 sitemap 設定。",
+      };
+    });
   }
 
   function applyImport() {
     const errEl = $("import-error");
     errEl.hidden = true;
     try {
-      const bDoc = JSON.parse($("import-before").value.trim());
-      const aDoc = JSON.parse($("import-after").value.trim());
+      const bRaw = $("import-before").value.trim();
+      const aRaw = $("import-after").value.trim();
+      if (!bRaw || !aRaw) {
+        errEl.textContent = "請同時填入 Before 與 After JSON 內容。";
+        errEl.hidden = false;
+        return;
+      }
+      const bDoc = JSON.parse(bRaw);
+      const aDoc = JSON.parse(aRaw);
+      if (!isPlainObject(bDoc) || !isPlainObject(aDoc)) {
+        errEl.textContent = "Before 與 After JSON 皆必須為物件格式（{ ... }），不可為陣列、字串、數字或 null。";
+        errEl.hidden = false;
+        return;
+      }
+      for (const k of Object.keys(state.triage)) {
+        if (k.startsWith("custom::")) delete state.triage[k];
+      }
       state.customCase = {
         id: "custom",
         name: "自訂匯入稽核",

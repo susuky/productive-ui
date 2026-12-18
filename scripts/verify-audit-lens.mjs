@@ -117,6 +117,51 @@ try {
     throw new Error(`Import diff check failed: ${JSON.stringify(importedCheck)}`);
   }
 
+  // 4b. Wave 22 regression: non-object JSON rejected with clear Chinese error
+  await page.click("#import-btn");
+  await page.fill("#import-before", "[]");
+  await page.fill("#import-after", "null");
+  await page.click("#import-apply");
+  const errMsg = (await page.textContent("#import-error")).trim();
+  if (!errMsg.includes("物件格式")) {
+    throw new Error(`Expected Chinese plain-object error, got "${errMsg}"`);
+  }
+
+  // 4c. Wave 22 regression: duplicate code::url findings do not collide or distort resolution rate
+  await page.fill("#import-before", JSON.stringify({
+    seed_url: "https://dup.example/",
+    findings: [
+      { code: "crawler_disallowed", severity: "high", url: "https://dup.example/", detail: "OAI-SearchBot blocked" },
+      { code: "crawler_disallowed", severity: "high", url: "https://dup.example/", detail: "PerplexityBot blocked" }
+    ]
+  }));
+  await page.fill("#import-after", JSON.stringify({ seed_url: "https://dup.example/", findings: [] }));
+  await page.click("#import-apply");
+  const dupCheck = await page.evaluate(() => ({
+    rate: document.getElementById("kpi-rate").textContent.trim(),
+    cards: document.querySelectorAll(".finding-card").length,
+    sub: document.getElementById("kpi-delta-sub").textContent.trim(),
+  }));
+  if (dupCheck.rate !== "100%" || dupCheck.cards !== 2 || !dupCheck.sub.includes("2 / 2")) {
+    throw new Error(`Duplicate code::url collision regression failed: ${JSON.stringify(dupCheck)}`);
+  }
+
+  // 4d. Wave 22 regression: re-importing clears stale custom::* triage notes
+  await page.fill("#triage-note", "舊自訂報告備註");
+  await page.click("#import-btn");
+  await page.fill("#import-before", JSON.stringify({
+    seed_url: "https://dup.example/",
+    findings: [
+      { code: "crawler_disallowed", severity: "high", url: "https://dup.example/", detail: "OAI-SearchBot blocked" }
+    ]
+  }));
+  await page.fill("#import-after", JSON.stringify({ seed_url: "https://dup.example/", findings: [] }));
+  await page.click("#import-apply");
+  const clearedNote = await page.inputValue("#triage-note");
+  if (clearedNote !== "") {
+    throw new Error(`Expected stale custom triage note to be cleared on re-import, got "${clearedNote}"`);
+  }
+
   // Switch back to saas-docs for clean Axe & responsive checks
   await page.click('.preset-btn[data-preset="saas-docs"]');
 
