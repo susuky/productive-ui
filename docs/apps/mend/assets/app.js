@@ -661,3 +661,17 @@ if(location.hash==='#files'){
   $('#files summary').focus({preventScroll:true});
   window.history.replaceState(null,'',location.pathname+location.search);
 }
+
+// Wave 24: keyboard shortcuts (o toggles Overlaps filter, Escape closes Files menu)
+document.addEventListener("keydown", e => {
+  if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.querySelector("dialog[open]")) return;
+  const editing = e.target && e.target.matches && e.target.matches("input,select,textarea,[contenteditable=true]");
+  if (e.key === "Escape" && $("#files")?.open) {
+    $("#files").open = false;
+    $("#files summary")?.focus();
+  } else if (!editing && (e.key === "o" || e.key === "O")) {
+    e.preventDefault();
+    $("#conflict-filter")?.click();
+  }
+});
