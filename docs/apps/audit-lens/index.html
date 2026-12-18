@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Lens — AI Discoverability 差異比對與修復分流工作台</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">Δ</span>
+        <div>
+          <h1 class="app-title">Audit Lens</h1>
+          <p class="app-subtitle">AI 檢索稽核 Before / After 差異比對與修復分流</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="preset-bar" role="group" aria-label="內建稽核案例">
+          <button type="button" class="preset-btn" data-preset="saas-docs" aria-pressed="true">SaaS 文件</button>
+          <button type="button" class="preset-btn" data-preset="local-clinic" aria-pressed="false">在地診所</button>
+          <button type="button" class="preset-btn" data-preset="ecommerce-split" aria-pressed="false">電商回歸</button>
+        </div>
+        <div class="util-bar">
+          <button type="button" id="import-btn" class="btn btn-secondary">匯入 JSON</button>
+          <button type="button" id="undo-btn" class="btn btn-ghost" disabled title="復原 (Z)">復原 <kbd>Z</kbd></button>
+          <button type="button" id="redo-btn" class="btn btn-ghost" disabled title="重做 (Y)">重做 <kbd>Y</kbd></button>
+          <button type="button" id="export-md-btn" class="btn btn-primary">匯出修復清單 (.md)</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="workspace">
+      <section class="hero-strip" aria-label="稽核差異總覽">
+        <div class="hero-metrics">
+          <div class="hero-kpi primary-kpi">
+            <span class="kpi-label">解決率</span>
+            <strong id="kpi-rate" class="kpi-hero-num">83%</strong>
+            <span id="kpi-delta-sub" class="kpi-sub">已修復 5 / 6 項</span>
+          </div>
+          <div class="hero-kpi">
+            <span class="kpi-label">待處理</span>
+            <strong id="kpi-open" class="kpi-num">1</strong>
+            <span id="kpi-open-sub" class="kpi-sub">高 0 · 中 0 · 檢視 1</span>
+          </div>
+          <div class="hero-kpi">
+            <span class="kpi-label">新增回歸</span>
+            <strong id="kpi-reg" class="kpi-num">0</strong>
+            <span id="kpi-reg-sub" class="kpi-sub">發布後新引入</span>
+          </div>
+          <div class="hero-kpi">
+            <span class="kpi-label">/llms.txt 觀測</span>
+            <strong id="kpi-llms" class="kpi-badge-text">有效 Markdown</strong>
+            <span id="kpi-llms-sub" class="kpi-sub">H1 完整 · 14 筆連結</span>
+          </div>
+        </div>
+
+        <div class="diff-bar-card">
+          <div class="diff-bar-head">
+            <span id="site-url-label" class="mono-url">https://acme-cloud.example/docs/</span>
+            <span id="audit-time-label" class="meta-muted">Before 12/10 → After 12/18</span>
+          </div>
+          <svg id="delta-svg" class="delta-svg" viewBox="0 0 640 28" role="img" aria-label="稽核問題狀態分佈條">
+            <defs>
+              <clipPath id="audit-delta-clip">
+                <rect x="0" y="6" width="640" height="14" rx="5" ry="5"></rect>
+              </clipPath>
+            </defs>
+            <rect x="0" y="6" width="640" height="14" rx="5" ry="5" fill="#e2e8f0"></rect>
+            <g id="delta-bar-segments" clip-path="url(#audit-delta-clip)"></g>
+          </svg>
+          <div class="bar-legend" aria-hidden="true">
+            <span><i class="dot dot-resolved"></i>已修復</span>
+            <span><i class="dot dot-high"></i>高風險待修</span>
+            <span><i class="dot dot-med"></i>中風險待修</span>
+            <span><i class="dot dot-review"></i>檢視項目</span>
+            <span><i class="dot dot-reg"></i>新增回歸</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bot-matrix-card" aria-label="7 大爬蟲存取政策變化">
+        <div class="section-head">
+          <h2>爬蟲存取矩陣（Before → After）</h2>
+          <span id="bot-summary" class="meta-muted">搜尋爬蟲 5/5 允許 · 訓練爬蟲 2 封鎖</span>
+        </div>
+        <div id="bot-grid" class="bot-grid"></div>
+      </section>
+
+      <section class="triage-layout" aria-label="問題差異清單與審查檢視器">
+        <div class="list-pane">
+          <div class="filter-toolbar">
+            <div class="filter-pills" role="group" aria-label="依差異狀態篩選">
+              <button type="button" class="pill-btn" data-diff="all" aria-pressed="true">全部 <span class="pill-count" id="cnt-all">0</span></button>
+              <button type="button" class="pill-btn" data-diff="open" aria-pressed="false">待處理 <span class="pill-count" id="cnt-open">0</span></button>
+              <button type="button" class="pill-btn" data-diff="regression" aria-pressed="false">新增回歸 <span class="pill-count" id="cnt-reg">0</span></button>
+              <button type="button" class="pill-btn" data-diff="resolved" aria-pressed="false">已修復 <span class="pill-count" id="cnt-res">0</span></button>
+            </div>
+            <div class="filter-controls">
+              <label class="sr-only" for="sev-filter">嚴重度篩選</label>
+              <select id="sev-filter" class="select-input">
+                <option value="all">全部等級</option>
+                <option value="high">僅高風險</option>
+                <option value="medium">僅中風險</option>
+                <option value="review">僅檢視</option>
+              </select>
+              <label class="sr-only" for="search-input">搜尋問題代碼或網址</label>
+              <input id="search-input" class="search-input" type="search" placeholder="搜尋代碼、網址或摘要 (/)" autocomplete="off">
+            </div>
+          </div>
+
+          <div id="findings-list" class="findings-list" role="region" aria-label="稽核差異項目"></div>
+        </div>
+
+        <aside class="inspector-pane" aria-label="問題細節與分流決策">
+          <div id="inspector-empty" class="inspector-empty" hidden>
+            <p>目前篩選條件下無符合項目，請調整篩選或切換案例。</p>
+          </div>
+          <div id="inspector-body" class="inspector-body">
+            <div class="inspector-head">
+              <div class="badge-row">
+                <span id="det-diff-badge" class="status-badge">已修復</span>
+                <span id="det-sev-badge" class="sev-badge">高風險</span>
+                <code id="det-code" class="code-chip">crawler_disallowed</code>
+              </div>
+              <h2 id="det-title" class="det-title">項目名稱</h2>
+              <p id="det-url" class="mono-url"></p>
+            </div>
+
+            <div class="det-block">
+              <h3>觀測細節</h3>
+              <p id="det-detail" class="det-text"></p>
+            </div>
+
+            <div class="det-block">
+              <h3>建議處置</h3>
+              <p id="det-remediation" class="det-text"></p>
+            </div>
+
+            <div class="det-block triage-box">
+              <div class="triage-head">
+                <h3>審查分流決策</h3>
+                <span class="kbd-hint">快速鍵 1 / 2 / 3 · J / K 切換</span>
+              </div>
+              <div class="triage-actions" role="group" aria-label="設定審查狀態">
+                <button type="button" class="triage-btn" data-triage="pending" aria-pressed="true">待確認 <kbd>1</kbd></button>
+                <button type="button" class="triage-btn" data-triage="scheduled" aria-pressed="false">已排程修復 <kbd>2</kbd></button>
+                <button type="button" class="triage-btn" data-triage="accepted" aria-pressed="false">刻意保留 <kbd>3</kbd></button>
+              </div>
+              <label for="triage-note" class="note-label">審查備註（自動存檔，支援復原）</label>
+              <textarea id="triage-note" class="note-input" rows="3" placeholder="記錄負責人、預計發布版本或政策保留理由…"></textarea>
+            </div>
+
+            <div class="inspector-footer">
+              <button type="button" id="export-json-btn" class="btn btn-secondary">匯出審查 JSON</button>
+              <button type="button" id="reset-btn" class="btn btn-ghost">重設此案例</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div id="import-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <div class="modal-head">
+        <h2 id="import-title">匯入 audit.py Before / After JSON</h2>
+        <button type="button" id="import-close" class="btn btn-ghost" aria-label="關閉視窗">關閉</button>
+      </div>
+      <p class="modal-desc">貼上由 <code>ai-discoverability/scripts/audit.py</code> 產出的 <code>before.json</code> 與 <code>after.json</code>，立即計算差異與爬蟲矩陣。</p>
+      <div class="modal-grid">
+        <div>
+          <label for="import-before" class="note-label">Before JSON</label>
+          <textarea id="import-before" class="note-input mono-area" rows="7" placeholder='{"findings": [...], "pages": [...]}'></textarea>
+        </div>
+        <div>
+          <label for="import-after" class="note-label">After JSON</label>
+          <textarea id="import-after" class="note-input mono-area" rows="7" placeholder='{"findings": [...], "pages": [...]}'></textarea>
+        </div>
+      </div>
+      <p id="import-error" class="import-error" role="alert" hidden></p>
+      <div class="modal-actions">
+        <button type="button" id="import-cancel" class="btn btn-ghost">取消</button>
+        <button type="button" id="import-apply" class="btn btn-primary">載入並比對</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>

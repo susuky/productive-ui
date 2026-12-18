@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Unified regression runner for the 4 High-Craft Visual Language flagship apps:
+ * Unified regression runner for the 5 High-Craft Visual Language flagship apps:
  *   1. Biometric Cockpit (Dark Telemetry Cockpit)
  *   2. Spec Atlas (Warm Light-Mode Spec & Live Validator)
  *   3. Plan Foundry (Interactive Pricing & TCO Workbench)
  *   4. Pulse Queue (Mobile-First Thumb-Zone Triage Workbench)
+ *   5. Audit Lens (Diagnostic Diff & AI Discoverability Triage Workbench)
  *
  * Verifies every app's Playwright + Axe script passes with exit code 0,
  * guarantees preview.jpg SHA-256 invariance on default runs, and checks
@@ -20,6 +21,7 @@ const APPS = [
   { id: "spec-atlas", script: "scripts/verify-spec-atlas.mjs", preview: "docs/apps/spec-atlas/preview.jpg" },
   { id: "plan-foundry", script: "scripts/verify-plan-foundry.mjs", preview: "docs/apps/plan-foundry/preview.jpg" },
   { id: "pulse-queue", script: "scripts/verify-pulse-queue.mjs", preview: "docs/apps/pulse-queue/preview.jpg" },
+  { id: "audit-lens", script: "scripts/verify-audit-lens.mjs", preview: "docs/apps/audit-lens/preview.jpg" },
 ];
 
 function sha256(filePath) {
