@@ -26,3 +26,10 @@
 最新完整研究與實際部署證據見 [第六輪](../../../arena/transfer-sixth/README.md)、[公開版本驗證](../../../arena/transfer-sixth/publication-live/README.md)與 [完整本機檢查](../../../arena/transfer-sixth/publication/full-local-check/README.md)。SVG 各版原始失敗、完整快照及原生重播集中於[版本紀錄](../../../arena/transfer-fifth/follow-up/f03-focus/README.md)，v24 的雙擊取錯字及公開重播已保存，v25 獨立審查發現存檔後直接續打失效；v26 已固定並準備新的完整驗收。
 
 Host 實際 Token 與成本為 `null`，20% Token 降幅未完成。長期搜尋排名、推薦率與引用指標依固定問題與可觀測分母持續記錄。
+
+## 2026-12-19 補充索引（Waves 23–29）
+
+- **產品與回歸證據**：5 個新旗艦工作台（`biometric-cockpit`、`spec-atlas`、`plan-foundry`、`pulse-queue`、`audit-lens`）、19 個應用可發現性齊平與 6 項 `check:local` 回歸修正紀錄見 [持續疊代紀錄](../../design-intelligence/continuation.md)（`edd681ba73`）。
+- **雙 Skill 乾淨安裝端到端實測**：見 [乾淨安裝實測紀錄](clean-install-acceptance/README.md)（含 `audit-page.mjs --axe` 對線上旗艦應用之真實輸出與保留的 `<12px` 字級 findings）。
+- **五大旗艦獨立冷啟動基準**：見 [flagship-five-cold-start](https://github.com/susuky/ai-discoverability/tree/2ce61f6/examples/strategies/flagship-five-cold-start)（與原四產品系列分離）。
+- **目前未收斂項目**：第十輪 Arena（`transfer-tenth/progress.json` 實際 `21/36 submitted`、`4 interrupted`、`11 pending`）、PUI 候選泛化採用門檻與採用後三種普通需求實測、Host 實際 Token 效率（`null`）及長期外部搜尋／AI 推薦率。

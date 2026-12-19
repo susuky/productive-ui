@@ -1,0 +1,23 @@
+# 雙公開 Skill 乾淨安裝端到端實測紀錄（2026-12-19）
+
+本紀錄於全新暫存目錄（`mktemp -d`）分別公開安裝 `productive-ui` 與 `ai-discoverability` 兩套 Skill，實際執行其內建工具與線上目標任務，保留真實觀察結果（含仍待微調的字級 findings，不隱匿）。
+
+## 1. Productive UI（`susuky/productive-ui#skill`）
+
+- 安裝指令：`npx --yes skills add "susuky/productive-ui#skill" --skill productive-ui -a codex -y`
+- 安裝結果：成功寫入 `.agents/skills/productive-ui/`（共 69 檔，確認包含 `edd681ba73` 同步之 `watch-interface.mjs` `EMFILE`/`ENOSPC` polling fallback）。
+- 端到端實測：以乾淨安裝目錄內的 `scripts/audit-page.mjs`（搭配 `--axe`）實際稽核線上部署的 `audit-lens` 與 `pulse-queue`（`1440x900` 與 `390x844`）：
+  - `audit-lens` `1440x900`：`executionSuccessful=true`、`axeViolations=0`、`findings=13`（主要為 `<12px` 小字標記 `text`）
+  - `audit-lens` `390x844`：`executionSuccessful=true`、`axeViolations=0`、`findings=58`（`text`）
+  - `pulse-queue` `1440x900`：`executionSuccessful=true`、`axeViolations=0`、`findings=8`（`text`）
+  - `pulse-queue` `390x844`：`executionSuccessful=true`、`axeViolations=0`、`findings=15`（`text`、`svg-text`）
+- 觀察與界線：乾淨安裝之工具鏈與 `axe` 均正常執行且 `0` 項 WCAG/axe 違規；微標籤 `<12px` findings 保留作為後續字級微調依據。另依 `WORKING_PLAN.md` §10，「合格新版 Skill 採用後由獨立新代理完成三種普通需求新建／改善／擴充」仍待第十輪 Arena 收斂後補齊。
+
+## 2. AI Discoverability（`susuky/ai-discoverability`）
+
+- 安裝指令：`npx --yes skills add susuky/ai-discoverability --skill ai-discoverability -a codex -y`
+- 安裝結果：成功寫入 `.agents/skills/ai-discoverability/`（共 15 檔）。
+- 端到端實測：
+  - 線上站點稽核：`python3 .agents/skills/ai-discoverability/scripts/audit.py https://susuky.github.io/productive-ui/ --max-pages 40 --check-llms-txt` → `40` 頁、`0` findings、`llms_txt` `HTTP 200`。
+  - 評測 CLI 完整流程：`evaluate.py prepare` → `evaluate.py report` → `evaluate.py sources` 全數正常退出（exit `0`）。
+  - 五大旗艦工作台獨立冷啟動基準已另存於 `ai-discoverability` 倉庫 `examples/strategies/flagship-five-cold-start/`（commit `2ce61f6`），不混入原四產品系列。

@@ -2,6 +2,14 @@
 
 任務持續進行。原始門檻見[共同 Working Plan](../../../WORKING_PLAN.md)。本頁按可核對的成果更新；尚在研究或審查的項目保持未完成。[十項驗收證據索引](acceptance-map.md)連結首次失敗、修正及獨立複驗。
 
+## 2026-12-19 接續（Waves 23–29 與共同驗收同步）
+
+- **工程檢查、線上部署與雙 Skill 同步（已達標）**：`productive-ui` 於 `edd681ba73` 通過 `python3 scripts/check.py`、完整 `npm run check:local`（含所有 `test:work` 與產品驗收）、`verify-high-craft-suite.mjs`（5/5 旗艦應用：`biometric-cockpit`、`spec-atlas`、`plan-foundry`、`pulse-queue`、`audit-lens`，`axeViolations: 0`、`workByteExact: true`）與 `verify-tolerance-bench.mjs`，並根治 6 項回歸問題（首頁 `#demo-frame` 行動版逾時、5 個 `sw.js` 離線查詢字串快取、Recall `320×480` 單列 rail、Subtitle Studio 200% 文字放大換行、`watch-interface.mjs` `EMFILE` polling fallback、`work-discovery-test.mjs` 31 項同步）。`Publish install branch`（`origin/skill`）與 `Publish site`（GitHub Pages）皆部署成功；線上關鍵入口 `HTTP 200`，`ai-discoverability` 線上 40 頁稽核 `0 findings`。詳見 [持續疊代紀錄](../../design-intelligence/continuation.md) 與 [雙公開 Skill 乾淨安裝實測](clean-install-acceptance/README.md)。
+- **AI Discoverability 獨立冷啟動基準（已建立）**：`ai-discoverability`（`2ce61f6`）通過 104/104 單元測試、fixture benchmark 與 3 項 replay，並於 `examples/strategies/flagship-five-cold-start/` 為 5 個新旗艦工作台建立獨立冷啟動基準（5/5 線上 `audit.py` `0 findings`、15 題固定題庫與 `prepare` 未觀測 trial 範本），與原四產品系列嚴格分離。
+- **第十輪 Arena 實際盤點同步**：對照 `.artifacts/joint-iteration/transfer-tenth/progress.json`（`observedAt: 2026-12-16T01:49:50Z`），實際為 **`21/36 submitted`、`4 interrupted`、`0 running`、`11 pending`**（先前 2026-12-16 段落之 `15/36` 係更早盤點）。第十輪協議維持凍結，尚缺 11 份首件與完整九組匿名審查／採用決定。
+- **仍未收斂之 §10 條件（如實保留）**：① 第十輪 Arena 剩餘 11 份與九組匿名原判（需原凍結 `gpt-6.3-astra/max` 與原生 collaboration）；② PUI 候選泛化採用門檻與採用後三種普通需求公開安裝實測；③ Host 實際 Token 效率（降 ≥ 20%，目前 usage 維持 `null`）；④ 長期外部搜尋與未登入 AI 推薦率持續觀測。
+- **必要容量基準線（2026-12-19 實測）**：PUI 整倉 `22G`（≤ 32 GiB）、排除 `.git`/`node_modules` 為 `7.5G`（≤ 8 GiB）、`ai-discoverability` `148M`（≤ 512 MiB）、`/` `70%`（< 80%）。
+
 ## 2026-12-16 接續
 
 使用者要求持續研究與開發；本輪保留兩個原任務與最多三名 subagent。The Work 的[任務搜尋與短手機改善](../../design-intelligence/catalog-discovery/README.md)、Fairshare 的[代墊還款及編輯修正](fairshare-settlement/README.md)已通過兩輪獨立操作審查；原失焦、金額拆行及第一次 CSS 修正的重疊均保留，[最終審查](../../design-intelligence/release-review/work-and-fairshare.md)通過。本機完整檢查第二次在監看工具受阻，最小原生 fs.watch 重現 EMFILE；發布候選將由既有 Check 工作流執行完整關卡。
