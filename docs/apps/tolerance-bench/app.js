@@ -428,7 +428,7 @@
         y: 198,
         'text-anchor': 'middle',
         fill: '#475569',
-        'font-size': 11,
+        'font-size': 12,
         'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
       }, fmt(val, 3));
     }
@@ -486,7 +486,7 @@
         x: Math.min(x2 + 6, width - 92),
         y: r.y + 15,
         fill: '#334155',
-        'font-size': 11,
+        'font-size': 12,
         'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace'
       }, `${fmt(r.min)}..${fmt(r.max)}`);
     }
@@ -500,7 +500,7 @@
       y: 16,
       'text-anchor': 'middle',
       fill: '#0f4c81',
-      'font-size': 11,
+      'font-size': 12,
       'font-weight': 700
     }, `Mean ${fmt(analysis.meanStack)} mm`);
   }

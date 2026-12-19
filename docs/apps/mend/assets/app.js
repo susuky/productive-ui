@@ -44,7 +44,7 @@ function render(){
       '<button type="button" class="note-toggle" data-notes="'+s.id+'" aria-label="Notes for '+esc(s.title)+'" aria-expanded="'+expanded+'" aria-controls="notes-'+s.id+'">Notes <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></button></p></div>'+
       '<div class="assignment">'+(cf.length?overlapButtons(s,cf):'<div class="people">'+peopleHTML(s.volunteers)+'</div>')+'</div>'+
       '<button class="edit '+(pending?'resume-draft':s.volunteers.length?'':'assign')+'" data-edit="'+s.id+'" aria-label="'+(pending?'Resume draft for ':s.volunteers.length?'Edit ':'Assign ')+esc(s.title)+'">'+(pending?'Resume':s.volunteers.length?'Edit':'Assign')+'</button>'+
-      '<div id="notes-'+s.id+'" class="notes-peek '+(expanded?'is-open':'')+' '+(!s.notes?'is-empty':'')+'"><button type="button" class="note-edit note-content" data-note-edit="'+s.id+'" aria-label="Edit notes for '+esc(s.title)+'" title="Edit note"><span>'+esc(s.notes||'Add a handover note')+'</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15 4 20Z"/></svg></button></div>'+
+      '<div id="notes-'+s.id+'" class="notes-peek '+(expanded?'is-open':'')+' '+(!s.notes?'is-empty':'')+'"><button type="button" class="note-edit note-content" data-note-edit="'+s.id+'" title="Edit notes for '+esc(s.title)+'"><span>'+esc(s.notes||'Add a handover note')+'</span><span class="sr-only"> — Edit notes for '+esc(s.title)+'</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15 4 20Z"/></svg></button></div>'+
       '</article>';
   }).join('');
 }
@@ -501,7 +501,7 @@ function overlapButtons(session, items) {
   return items.map((item,index) => {
     const start = session.start > item.session.start ? session.start : item.session.start;
     const end = session.end < item.session.end ? session.end : item.session.end;
-    return '<button type="button" class="overlap-link" data-overlap-person="'+item.person.id+'" data-overlap-other="'+item.session.id+'" aria-label="Resolve '+esc(item.person.name)+' overlap between '+esc(session.title)+' and '+esc(item.session.title)+'">'+(index===0?'<span class="people">'+peopleHTML(session.volunteers)+'</span>':'')+'<span class="overlap-line"><span>'+esc(item.person.name.split(' ')[0])+' · '+(minutes(end)-minutes(start))+' min overlap with '+esc(item.session.title)+'</span><span aria-hidden="true">→</span></span></button>';
+    return '<button type="button" class="overlap-link" data-overlap-person="'+item.person.id+'" data-overlap-other="'+item.session.id+'" title="Resolve '+esc(item.person.name)+' overlap"><span class="sr-only">Resolve overlap: </span>'+(index===0?'<span class="people">'+peopleHTML(session.volunteers)+'</span>':'')+'<span class="overlap-line"><span>'+esc(item.person.name.split(' ')[0])+' · '+(minutes(end)-minutes(start))+' min overlap with '+esc(item.session.title)+'</span><span aria-hidden="true">→</span></span></button>';
   }).join('');
 }
 function overlapKeepId() { return document.querySelector('[name="keep-session"]:checked')?.value; }
