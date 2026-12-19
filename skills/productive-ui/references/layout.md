@@ -149,3 +149,17 @@ Before composing a repeated-use list, name the few facts that let someone decide
 Compare candidate compositions using the same next decision. If one requires extra openings just to recover those facts, repair it before choosing between its colors, type or surfaces. Place the frequent action near the edited field or selected item; use a distant persistent footer when it solves a real scroll or keyboard problem.
 
 On the first phone frame, inspect the actual work visible below stable navigation. The header should orient the person once. A second department, brand or operations masthead needs a distinct navigation job to earn its space. Carry visual character through the content and active state.
+
+## Domain-anchored workbench sidebars
+
+Do not build a flat, anonymous list of links when a desktop workbench has a persistent left sidebar (`240–280px`). Structure the rail into four deliberate zones so it behaves like a domain instrument:
+
+1. **Identity & single top entry**: Pair the workspace mark with **one** primary entry matched to the workflow—a high-contrast creation CTA (`+ New ... ⌘K`), an inline command search (`⌘K`), a 2–3 way segmented scope switcher, an inverted dark header cap with embedded lookup, a project hero card, or a live telemetry/mini-calendar hero.
+2. **Core navigation with live counts**: Keep 4–6 primary items with a subtle tonal active pill and right-aligned `tabular-nums` counts or solid unread badges.
+3. **1–2 domain-anchored working modules**: Fill the middle with live task context instead of empty folders—an indented active tree with guide lines, pinned toggleable workflow/model cards, a quota/funnel progress meter, a 24h micro-histogram or sparkline report list, low-stock/closing queues, or today's compact agenda with attendee stacks.
+4. **Pinned operational footer + account**: Anchor one real status module above the profile row (mini waveform player, spend/credit meter, carrier pickup ring, revision preview card, or local-time/integration strip)—never a decorative upsell box.
+
+**Guardrails**:
+- Use a dual-rail split (`44–52px` dark icon rail + `220–240px` light panel) only when switching across distinct top-level workspaces; otherwise keep a single `240–280px` rail.
+- Enforce `>= 12px` (`0.75rem`) minimum text size on section labels, counts, and timestamps, `tabular-nums` on all right-aligned figures, and `>= 24px` (`>= 44px` on touch) hit targets on inline switches, play buttons, and nav rows.
+- Below `900px`, collapse the sidebar into an accessible drawer (`aria-expanded`, Escape to close) without duplicating the full sidebar header inside the main viewport.
