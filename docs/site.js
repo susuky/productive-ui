@@ -67,7 +67,7 @@ function showProduct(name, remember = false) {
  phone.srcset=product.mobileImage||product.image;
  if(product.mobileWidth&&product.mobileHeight){phone.width=product.mobileWidth;phone.height=product.mobileHeight;}
  else{phone.removeAttribute('width');phone.removeAttribute('height');}
- const link=document.getElementById('stage-link');link.href=product.href;link.setAttribute('aria-label',product.label);
+ const link=document.getElementById('stage-link');link.href=product.href;
  document.getElementById('stage-title').textContent=product.title;document.getElementById('stage-type').textContent=product.type;
  document.querySelectorAll('.product-tabs [data-product]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.product===name)));
  if(remember){
