@@ -14,7 +14,7 @@ const cases=[
  ['repair shoe pickup',['shoe-bench']],
  ['字幕',['subtitle-studio']],
  ['分帳',['fairshare']],
- ['報價',['scope','frame-studio']],
+ ['報價',['scope','frame-studio','plan-foundry']],
  ['背單字',['recall']],
  ['桌球計分',['court-score']],
  ['咖啡紀錄',['coffee-notes']],
@@ -58,10 +58,10 @@ try {
    observed.push({width,q,ids:actual});
   }
   await p.getByRole('button',{name:'Show all projects'}).click();
-  assert.equal(await p.locator('.work-card:visible').count(),25);
+  assert.equal(await p.locator('.work-card:visible').count(),31);
   if(width<600)await p.locator('.work-filters>summary').tap();
   await p.locator('#project-job').selectOption('business');
-  assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['fairshare','scope']);
+  assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['fairshare','scope','plan-foundry']);
   assert.equal(await p.locator('#active-filter-count').textContent(),'1');
   await p.locator('#project-format').selectOption('document');
   assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['scope']);
@@ -75,7 +75,7 @@ try {
   assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['scope']);
   assert.equal(await p.locator('#active-filter-count').textContent(),'2');
   await p.goBack();
-  assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['fairshare','scope']);
+  assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['fairshare','scope','plan-foundry']);
   await p.goForward();
   assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['scope']);
   if(width<600){
@@ -89,7 +89,7 @@ try {
   }
   await p.getByRole('searchbox').fill('astronomy');
   await p.getByRole('button',{name:'Show all projects'}).click();
-  assert.equal(await p.locator('.work-card:visible').count(),25);
+  assert.equal(await p.locator('.work-card:visible').count(),31);
   assert.equal(await p.getByRole('searchbox').inputValue(),'');
   assert(await p.getByRole('searchbox').evaluate(e=>e===document.activeElement));
   await p.locator('#recall>a').click();

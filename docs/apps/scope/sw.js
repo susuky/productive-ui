@@ -5,7 +5,7 @@ self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
   const url=new URL(event.request.url);
   if(event.request.method!=='GET'||url.origin!==self.location.origin)return;
-  if(event.request.mode==='navigate')url.search='';
+  url.search='';url.hash='';
   const owned=url.pathname.startsWith(new URL('./',self.location).pathname)||url.pathname.endsWith('/assets/fonts/manrope-latin.woff2');
   if(!owned)return;
   event.respondWith(fetch(event.request).then(response=>{
