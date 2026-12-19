@@ -181,3 +181,14 @@ The Work 最終 26 個查詢在三尺寸通過；兩輪獨立操作補出真正�
   - **[Low] Plain-object import validation (`docs/apps/audit-lens/app.js`)**: `applyImport()` rejects empty inputs, arrays, primitives, and `null` with explicit Traditional Chinese guidance in `#import-error`.
   - **[Low] Cleanup (`docs/apps/audit-lens/app.css`, `app.js`)**: Removed unused `--border-strong` CSS variable and cleared stale `custom::*` triage entries upon fresh JSON import.
 - **Regression assertions**: Expanded `scripts/verify-audit-lens.mjs` to assert non-object JSON rejection, duplicate `code::url` zero-collision `100%` (`2 / 2`) resolution rate, and stale `custom::*` note clearing on re-import.
+
+## Waves 23–29 (2026-12-19) — Full Acceptance Verification, Discoverability Parity & Production Regression Fixes
+- Shipped 5 high-craft flagship apps (`biometric-cockpit`, `spec-atlas`, `plan-foundry`, `pulse-queue`, `audit-lens`) across `/`, `/work/`, and `/apps/`, verified `5/5` via `verify-high-craft-suite.mjs` (`axeViolations: 0`, `errors: 0`, `previewImmutable: true`, `workByteExact: true`) and `verify-tolerance-bench.mjs`.
+- Brought all 19 apps to full cross-site discoverability parity (`llms.txt`, `sitemap.xml`, JSON-LD, favicons, canonical/OG tags); `verify-discoverability.mjs` passes with `0` failures and `ai-discoverability` live audit passes with `0` findings across `40` llms links.
+- Audited every test in `npm run check:local` and fixed 6 root-cause regressions:
+  1. `docs/index.html`: removed `loading="lazy"` on `#demo-frame` (fixed mobile `postMessage` timeout in `verify-demo.mjs`).
+  2. `docs/apps/{fairshare,subtitle-studio,area-studio,recall,scope}/sw.js`: strip `url.search` and `url.hash` unconditionally before cache lookup so `?v=wave24..27` query strings resolve offline (`fair-test.mjs`, `geom-test.mjs`, `caption-text-test.mjs`).
+  3. `docs/apps/recall/styles.css`: compact single-row `#rail` under `34rem` (`>= 14px` text, `44px` touch targets) so `.ratings` stays visible at `320x480` (`verify-recall.mjs`).
+  4. `docs/apps/subtitle-studio/styles.css`: added `flex-wrap: wrap` on `header` to prevent horizontal overflow at 200% text zoom (`film-test.mjs`).
+  5. `skills/productive-ui/scripts/watch-interface.mjs`: added `EMFILE`/`ENOSPC` guard + 400ms stat-polling fallback alongside `fs.watch` (`test:audit`).
+  6. `scripts/work-products/work-discovery-test.mjs`: updated expected catalog count (`31`) and `報價`/`business` filter expectations to include `plan-foundry`.

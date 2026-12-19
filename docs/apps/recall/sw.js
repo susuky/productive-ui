@@ -7,7 +7,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  if (event.request.mode === 'navigate') url.search = '';
+  url.search = ''; url.hash = '';
   if (event.request.method !== 'GET' || !urls.includes(url.href)) return;
   event.respondWith(caches.open(shell).then(async cache => {
     try {
