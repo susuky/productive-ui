@@ -1,4 +1,4 @@
-const shell = 'area-studio-v3'
+const shell = 'area-studio-v4-wave27'
 const files = ['./', './index.html', './styles.css', './model.js', './app.js', '../../assets/fonts/manrope-latin.woff2', './sample.json',
   './question.pdf','./solution.pdf','./triangle-question.pdf','./triangle-solution.pdf',
   './trapezoid-question.pdf','./trapezoid-solution.pdf','./evidence.md']
