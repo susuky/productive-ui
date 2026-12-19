@@ -260,7 +260,7 @@
         <text x="6" y="26" class="axis-text">${Math.round(maxHr)}</text>
         <text x="6" y="${H - 24}" class="axis-text">${Math.round(minHr)}</text>
         <polyline fill="none" stroke="#f472b6" stroke-width="2.5" points="${poly}"/>
-        ${pts.map((p, i) => `<circle class="chart-node" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#f472b6" stroke="#0b0e12" stroke-width="1.5" role="button" aria-label="${p.t} 心率 ${p.hr} bpm"></circle>`).join("")}
+        ${pts.map((p, i) => `<g class="chart-node" data-idx="${i}" role="button" aria-label="${p.t} 心率 ${p.hr} bpm"><rect x="${(p.x - 23).toFixed(1)}" y="${(p.y - 23).toFixed(1)}" width="46" height="46" fill="transparent"></rect><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#f472b6" stroke="#0b0e12" stroke-width="1.5"></circle></g>`).join("")}
         <text x="${padL}" y="${H - 6}" class="axis-text">${tl[0]?.t || ""}</text>
         <text x="${W - padR}" y="${H - 6}" text-anchor="end" class="axis-text">${tl[tl.length - 1]?.t || ""}</text>
       </svg>`;
@@ -273,7 +273,7 @@
     const segW = plotW / Math.max(1, tl.length);
     const rects = tl.map((p, i) => {
       const meta = STAGE_META[p.stage] || STAGE_META.light, x = padL + i * segW;
-      return `<rect class="chart-node" data-idx="${i}" x="${x.toFixed(1)}" y="${meta.y}" width="${Math.max(6, segW - 2).toFixed(1)}" height="24" rx="4" fill="${meta.color}" stroke="${meta.stroke}" stroke-width="1.2" role="button" aria-label="${p.t} ${meta.label} 心率 ${p.hr} bpm"></rect>`;
+      return `<g class="chart-node" data-idx="${i}" role="button" aria-label="${p.t} ${meta.label} 心率 ${p.hr} bpm"><rect x="${(x - 8).toFixed(1)}" y="${Math.max(0, meta.y - 11)}" width="${Math.max(46, segW).toFixed(1)}" height="46" fill="transparent"></rect><rect x="${x.toFixed(1)}" y="${meta.y}" width="${Math.max(6, segW - 2).toFixed(1)}" height="24" rx="4" fill="${meta.color}" stroke="${meta.stroke}" stroke-width="1.2"></rect></g>`;
     }).join("");
     stage.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="睡眠分期時間軸，使用左右方向鍵巡覽時段">
       ${Object.values(STAGE_META).map((m) => `<line x1="${padL}" y1="${m.y + 12}" x2="${W - padR}" y2="${m.y + 12}" stroke="#1c2430"/><text x="4" y="${m.y + 16}" class="axis-text">${m.label}</text>`).join("")}
@@ -307,7 +307,7 @@
       }).join("")}
       <polygon points="${areaPts}" fill="rgba(45,212,191,0.14)"/>
       <polyline fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linejoin="round" points="${linePts}"/>
-      ${mapped.map((p, i) => `<circle class="chart-node" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#2dd4bf" stroke="#0b0e12" stroke-width="1.5" role="button" aria-label="${p.t} 壓力指數 ${p.v}"></circle>`).join("")}
+      ${mapped.map((p, i) => `<g class="chart-node" data-idx="${i}" role="button" aria-label="${p.t} 壓力指數 ${p.v}"><rect x="${(p.x - 23).toFixed(1)}" y="${(p.y - 23).toFixed(1)}" width="46" height="46" fill="transparent"></rect><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#2dd4bf" stroke="#0b0e12" stroke-width="1.5"></circle></g>`).join("")}
       <text x="${padL}" y="${H - 6}" class="axis-text">${pts[0]?.t || ""}</text>
       <text x="${W - padR}" y="${H - 6}" text-anchor="end" class="axis-text">${pts[pts.length - 1]?.t || ""}</text>
     </svg>`;

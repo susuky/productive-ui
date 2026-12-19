@@ -21,3 +21,15 @@
   - 線上站點稽核：`python3 .agents/skills/ai-discoverability/scripts/audit.py https://susuky.github.io/productive-ui/ --max-pages 40 --check-llms-txt` → `40` 頁、`0` findings、`llms_txt` `HTTP 200`。
   - 評測 CLI 完整流程：`evaluate.py prepare` → `evaluate.py report` → `evaluate.py sources` 全數正常退出（exit `0`）。
   - 五大旗艦工作台獨立冷啟動基準已另存於 `ai-discoverability` 倉庫 `examples/strategies/flagship-five-cold-start/`（commit `2ce61f6`），不混入原四產品系列。
+## Wave 30 補修與零缺陷重驗（2026-12-19）
+
+針對上述 clean-install 實測中觀察到的 `<12px` micro-label 與部分互動元件觸控目標 `<24px`、鍵帽對比度不足等項目，已完成五款旗艦工作台的定向修正：
+- `audit-lens`、`biometric-cockpit`、`plan-foundry`、`pulse-queue`、`spec-atlas`：`app.css` 所有 `<12px` 文字與 SVG 軸標籤全面提升至 `>= 12px`（`0.75rem` / `12px`）。
+- `plan-foundry` 與 `spec-atlas`：導覽連結、滑桿、核取方塊與 `.audit-jump` 按鈕提升至 `>= 24px` 觸控目標。
+- `biometric-cockpit`：睡眠分期與壓力曲線互動節點改以 `<g class="chart-node">` 包覆 `46x46` 透明熱區，確保 `390x844` 窄螢幕實際命中區域仍 `>= 24px` 而不改變視覺比例。
+- `pulse-queue`：深色確認鍵與延後鍵的快捷鍵帽對比度調整至 `>= 4.5:1`。
+
+重跑 `node skills/productive-ui/scripts/audit-page.mjs <url> --viewport <vp> --axe`（五款旗艦工作台 × `1440x900` / `390x844` 共 10 組）：
+- **10/10 皆為 `executionSuccessful=True`、`axeViolations=0`、`findings=0`（`GRAND_TOTAL_ISSUES=0`）**。
+- `node scripts/verify-high-craft-suite.mjs`：**5/5 PASS**（`workByteExact: true`、`previewImmutable: true`）。
+- `python3 scripts/check.py`：**PASS**。
