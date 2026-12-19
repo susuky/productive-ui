@@ -465,11 +465,3 @@ render();
 if(pending){pending=false;persist();}
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
-
-// Wave 24: Escape closes main menu
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && $("#main-menu")?.open) {
-    $("#main-menu").open = false;
-    $("#main-menu-trigger")?.focus();
-  }
-});
