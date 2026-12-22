@@ -8,11 +8,17 @@ const root=resolve('docs'),out=resolve(process.env.WORK_PRODUCTS_OUTPUT_DIR||'.a
 const server=createServer(async(req,res)=>{try{let file=resolve(root,'.'+new URL(req.url,'http://x').pathname);if((await stat(file)).isDirectory())file+='/index.html';const b=await readFile(file);res.writeHead(200,{'Content-Type':{'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2','.svg':'image/svg+xml'}[extname(file)]||'application/octet-stream'});res.end(b);}catch{res.writeHead(404);res.end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const url=(process.env.WORK_PRODUCTS_ORIGIN||'http://127.0.0.1:'+server.address().port).replace(/\/$/,'')+'/apps/mend/';
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']});const results=[];
+// The visible note precedes its editing instruction in the button's accessible name.
+// Its title identifies the session even when the handover text changes in another tab.
+const action=(page,name)=>name.startsWith('Edit notes for ')
+  ? page.getByRole('button',{name:/^.+ — Edit notes for .+$/s}).and(page.getByTitle(name,{exact:true}))
+  : page.getByRole('button',{name,exact:true});
+
 try{
  for(const [width,height] of [[1440,900],[390,844],[320,568]]){
  const context=await browser.newContext({viewport:{width,height},hasTouch:width<600}),p=await context.newPage();p.setDefaultTimeout(7000);
  const press=async(page,name)=>{
-  const el=page.getByRole('button',{name,exact:true});await (width<600?el.tap():el.click());
+  const el=action(page,name);await (width<600?el.tap():el.click());
   if(['Save','Save note','Open workspace'].includes(name))await page.getByRole('dialog').waitFor({state:'hidden'});
  };
  const files=async page=>{const menu=page.locator('header details');if(!await menu.evaluate(e=>e.open))await page.locator('summary[aria-label="Files"]').click();};
@@ -49,7 +55,7 @@ try{
  await press(q,'Resume 1 draft');assert.equal(await q.getByLabel('Handover notes',{exact:true}).inputValue(),'Keep the blue thread for Ada. 交班草稿');
  await press(q,'Close notes');assert.equal(await q.getByLabel('Filter by volunteer',{exact:true}).inputValue(),'p1');
  assert.equal(await q.locator('#conflict-filter').getAttribute('aria-pressed'),'true');
- await press(q,'Overlaps 1');if(!await q.getByRole('button',{name:'Edit notes for Clothes worth keeping',exact:true}).isVisible())await press(q,'Notes for Clothes worth keeping');await press(q,'Edit notes for Clothes worth keeping');assert.equal(await q.getByLabel('Handover notes',{exact:true}).inputValue(),'Keep the blue thread for Ada. 交班草稿');await press(q,'Save note');await press(q,'Undo last change');await press(q,'Undo last change');await q.reload();
+ await press(q,'Overlaps 1');if(!await action(q,'Edit notes for Clothes worth keeping').isVisible())await press(q,'Notes for Clothes worth keeping');await press(q,'Edit notes for Clothes worth keeping');assert.equal(await q.getByLabel('Handover notes',{exact:true}).inputValue(),'Keep the blue thread for Ada. 交班草稿');await press(q,'Save note');await press(q,'Undo last change');await press(q,'Undo last change');await q.reload();
  const restored=JSON.parse(await readFile(await download(q,'Save workspace (.json)','restored.json'),'utf8'));assert.deepEqual(restored.sessions,original.sessions);assert.deepEqual(restored.history,original.history);assert.equal(restored.noteDrafts.length,0);assert.deepEqual(restored.view,data.view);
  const csv=await download(q,'Spreadsheet (.csv)','schedule.csv'),html=await download(q,'Shareable schedule (.html)','schedule.html');
  const share=await fresh.newPage();await share.goto(pathToFileURL(html).href);assert.equal(await share.locator('article').count(),6);await share.getByRole('heading',{name:'Toasters & kettles',exact:true}).waitFor();assert((await share.locator('body').innerText()).includes('Bring the multimeter and spare fuses.'));await share.screenshot({path:out+'/'+width+'-shared.jpg',quality:80});
@@ -251,7 +257,7 @@ try{
  }
  if(width===320){
   const title='Chairs, stools & small fixes',hold='HOLD / 保留獨立便箋';r.draftChoices=[];
-  const note=async p=>{if(!await p.getByRole('button',{name:'Edit notes for '+title,exact:true}).isVisible())await press(p,'Notes for '+title);await press(p,'Edit notes for '+title)};
+  const note=async p=>{if(!await action(p,'Edit notes for '+title).isVisible())await press(p,'Notes for '+title);await press(p,'Edit notes for '+title)};
   for(const mode of ['discard-shift','close-then-discard-note','save-shift']){
    const c=await browser.newContext({viewport:{width,height},hasTouch:true}),a=await c.newPage(),b=await c.newPage();for(const page of [a,b]){page.setDefaultTimeout(7000);await page.goto(url)}
    await press(a,'Edit '+title);await note(b);await a.getByLabel('Starts',{exact:true}).fill('12:38');await b.getByLabel('Handover notes',{exact:true}).fill(hold);
