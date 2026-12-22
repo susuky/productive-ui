@@ -16,6 +16,6 @@ Open http://127.0.0.1:27141 and import [original day](folio/original-full-day-wi
 python3 examples/silver-room/server.py --bind 127.0.0.1 --port 27260 --source examples/silver-room/source --data /tmp/silver-room-runtime
 ```
 
-Open http://127.0.0.1:27260 and import the [complete final native workspace](https://github.com/susuky/productive-ui/releases/download/completed-reviews-386/film-refinement-383--between-restores-complete-native.json). The [source](silver-room/source/) and the original published [replay materials](https://github.com/susuky/productive-ui/blob/672d1ea8006f5ff73d1db4d0fa0b2549cd43bc73/docs/reviews/v08/release-checks/completed-reviews-386/PUBLIC-MATERIAL.md) are retained.
+Open http://127.0.0.1:27260 and choose **工作室資料 → 還原工作室備份**. Import the [starter workspace](silver-room/starter-workspace.json): one order with two rolls, a NT$500 total, and a counter note attached to the first roll. Advance the color roll, then export the workspace to keep your changes. To open a new workspace already filled with that example, append `--seed examples/silver-room/starter-workspace.json` to the command above.
 
 Use a fresh runtime location for a new session. Historical candidate builds and execution logs are not part of these examples.

@@ -17,14 +17,8 @@ xcrun simctl launch booted com.productiveui.afterlight
 
 A normal launch starts with an empty journal. UI-test fixtures are activated only by explicit test arguments.
 
-The final FREEZE.md records the exact run used for this binary. Original binary archives remain inside every run's complete evidence.
+The final FREEZE.md records the exact run used for this binary.
 
 ## Historical source snapshots
 
 Afterlight-source-run07.zip through Afterlight-source-run12.zip retain the corresponding earlier source/project/tests. Each contains its exact original source commit in SOURCE.txt. The final source archive above includes the final normal diagnostic query correction.
-
-## Complete original native evidence
-
-https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence
-
-Each release asset is the original GitHub Actions ZIP. The evidence original-artifact-locations.json maps run ID, artifact ID, bytes, local original location and permanent asset URL. The small evidence files and actual screenshots are listed separately in integration-files.txt.

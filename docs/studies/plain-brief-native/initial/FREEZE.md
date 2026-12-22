@@ -76,16 +76,6 @@ Actual VoiceOver operation was not performed. Native audits, AX trees, system te
 
 The Simulator retains default connectivity. Application persistence, draft state, selection and search use local Foundation JSON with no network API in that data path.
 
-## Original archives and narrow evidence
-
-All13 original Actions ZIPs are published at:
-
-https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence
-
-The release-assets.json and original-artifact-locations.json records under evidence/v08/plain-brief-native-initial/ contain exact artifact IDs, bytes, local original directories and asset URLs. Runs12/13 were saved as original ZIPs before extraction and uploaded as those same files; both uploads returned exit0. Earlier parent publication receipts remain retained.
-
-Full xcresults, automatic recordings and binary event snapshots remain in the original ZIPs and expanded raw locations. The narrow manifest includes the original small logs/JSON/action/audit text and all exported native PNGs. It excludes the98,189,470-byte run02 normal-tests.xcresult.zip and all other full result bundles.
-
 ## Every original CI outcome
 
 | Run | CI | Tested source | Original CI outcome | Job seconds |

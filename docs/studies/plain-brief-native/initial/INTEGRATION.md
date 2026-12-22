@@ -18,9 +18,3 @@ The root integrator owns the main index, final commit and deployment. The builde
 App implementation: c655691e7c93825db2e4c522d21146b5393e3cbf. Final test/project/workflow source: 7abc4c06010a85ba3bcadf8c54f7e1c8448a583f. The latter only targets the measured normal probe query and runs normal42; the app file is unchanged.
 
 Full authored creation/draft/search evidence is run06. Reading/search-clear evidence is run07. Final AX5 keyboard and Save/reopen evidence is run12. The final normal measurement replay is run13. FREEZE.md records actual results and the common delivery boundary.
-
-## Complete original archives
-
-https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence
-
-original-artifact-locations.json in the evidence directory maps each original archive, exact artifact ID, byte size, original local directory and release asset URL. Each full ZIP keeps its original xcresults and automatic recordings. The narrow manifest keeps the original exported PNGs, action/audit text, logs and JSON needed for long-term inspection.

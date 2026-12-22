@@ -134,9 +134,7 @@ The evidence directory is evidence/v08/plain-brief-native-initial/. screenshot-i
 
 The9:41 status bar, Wi-Fi and battery glyphs are standardized with simctl. The app and system keyboard remain actual Simulator captures.
 
-Full original Actions ZIPs are preserved at [native-first-20-evidence](https://github.com/susuky/productive-ui/releases/tag/native-first-20-evidence). Runs01–11 were downloaded by the root integrator; run12 and later were saved by this builder before extraction, then uploaded as the same original ZIP. release-assets.json and original-artifact-locations.json map exact asset URLs, IDs, bytes, local source directories and original ZIP paths.
-
-The narrow integration manifest retains source/project/tests, frozen skill, real screenshots, small original logs/JSON/action/audit text, downloads and delivery records. Full xcresults, recordings and binary event snapshots remain in the original ZIPs and expanded raw directories. The already committed earlier branch history is unchanged; integration uses the exact manifest from the final tree.
+The narrow integration manifest retains source/project/tests, frozen skill, real screenshots, small original logs/JSON/action/audit text, downloads and delivery records. The already committed earlier branch history is unchanged; integration uses the exact manifest from the final tree.
 
 ## Final normal measurement result
 
