@@ -2,6 +2,8 @@
 
 [Workspace](#find-the-space-that-matters) · [Height](#spend-height-deliberately) · [Hierarchy](#build-hierarchy-with-fewer-containers) · [Composition](#choose-the-composition-from-the-task) · [Sizing](#size-panes-from-the-content) · [Mobile](#adapt-to-short-screens-and-phones) · [RTL](#compose-and-operate-right-to-left-work) · [Checks](#finish-checks)
 
+For a platform's grid, spacing or adaptive pane decision, start with the [original system manuals and examples](official-layout-systems.md).
+
 ## Find the space that matters
 
 Identify the primary working region before changing CSS:
@@ -152,7 +154,7 @@ On the first phone frame, inspect the actual work visible below stable navigatio
 
 ## Domain-anchored workbench sidebars
 
-Do not build a flat, anonymous list of links when a desktop workbench has a persistent left sidebar (`240–280px`). Structure the rail into four deliberate zones so it behaves like a domain instrument:
+When a persistent rail helps people move among several working areas, give each zone a job. A compact tool may only need its current record and one action. Candidates for a larger workbench:
 
 1. **Identity & single top entry**: Pair the workspace mark with **one** primary entry matched to the workflow—a high-contrast creation CTA (`+ New ... ⌘K`), an inline command search (`⌘K`), a 2–3 way segmented scope switcher, an inverted dark header cap with embedded lookup, a project hero card, or a live telemetry/mini-calendar hero.
 2. **Core navigation with live counts**: Keep 4–6 primary items with a subtle tonal active pill and right-aligned `tabular-nums` counts or solid unread badges.
@@ -162,4 +164,4 @@ Do not build a flat, anonymous list of links when a desktop workbench has a pers
 **Guardrails**:
 - Use a dual-rail split (`44–52px` dark icon rail + `220–240px` light panel) only when switching across distinct top-level workspaces; otherwise keep a single `240–280px` rail.
 - Enforce `>= 12px` (`0.75rem`) minimum text size on section labels, counts, and timestamps, `tabular-nums` on all right-aligned figures, and `>= 24px` (`>= 44px` on touch) hit targets on inline switches, play buttons, and nav rows.
-- Below `900px`, collapse the sidebar into an accessible drawer (`aria-expanded`, Escape to close) without duplicating the full sidebar header inside the main viewport.
+- Collapse the rail when it would squeeze the actual work. If a drawer fits the flow, expose its open state (`aria-expanded`), let Escape close it and return focus to its trigger.

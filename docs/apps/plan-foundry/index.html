@@ -42,18 +42,10 @@
   <main id="main-content" class="page">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">TRANSPARENT PRICING · ZERO DARK PATTERNS</p>
-        <h1 id="hero-title">用真實工作負載，算清每一美元的算力成本。</h1>
-        <p class="hero-lead">拉動席位與推論用量，系統即刻依實際總成本推薦最適方案——沒有隱藏超額費，也不用填表等業務報價。</p>
-        <div class="preset-row" role="group" aria-label="快速套用團隊規模預設">
-          <button type="button" class="preset-chip" data-preset="lean" aria-pressed="false">精實團隊 12 席</button>
-          <button type="button" class="preset-chip is-active" data-preset="growth" aria-pressed="true">成長期 45 席</button>
-          <button type="button" class="preset-chip" data-preset="enterprise" aria-pressed="false">企業規模 150 席</button>
-        </div>
-        <div class="hero-actions">
-          <button type="button" id="pin-optimal-btn" class="btn-primary">鎖定目前最適方案快照</button>
-          <a href="#matrix-section" class="btn-ghost">檢視完整規格差異</a>
-        </div>
+        <p class="eyebrow">TEAM COMPUTE / USD</p>
+        <h1 id="hero-title">團隊算力試算</h1>
+        <p class="hero-lead">三組範例方案，以美元計算月費。</p>
+
       </div>
 
       <aside class="simulator-card" aria-label="即時工作負載模擬器">
@@ -76,11 +68,9 @@
           <span id="sim-savings-badge" class="savings-badge">年省 $0</span>
         </div>
 
-        <div id="sim-bar-wrap" class="sim-bar-wrap" aria-label="成本構成圖表"></div>
-
         <div class="slider-group">
           <div class="slider-head">
-            <label for="seats-slider">月活躍席位（Seats）</label>
+            <label for="seats-slider">活躍席位</label>
             <output id="seats-out" for="seats-slider" class="num-out">45 席</output>
           </div>
           <input id="seats-slider" type="range" min="5" max="250" step="1" value="45">
@@ -88,14 +78,27 @@
 
         <div class="slider-group">
           <div class="slider-head">
-            <label for="tokens-slider">AI 推論量（百萬 tokens / 月）</label>
+            <label for="tokens-slider">每月推論量（百萬 tokens）</label>
             <output id="tokens-out" for="tokens-slider" class="num-out">180 M</output>
           </div>
           <input id="tokens-slider" type="range" min="10" max="500" step="5" value="180">
         </div>
 
+        <div id="sim-bar-wrap" class="sim-bar-wrap" aria-label="成本構成圖表"></div>
         <p id="sim-reason" class="sim-reason"></p>
       </aside>
+      <div class="hero-tools">
+        <p class="tools-label">快速套用團隊規模</p>
+        <div class="preset-row" role="group" aria-label="快速套用團隊規模預設">
+          <button type="button" class="preset-chip" data-preset="lean" aria-pressed="false">精實團隊 12 席</button>
+          <button type="button" class="preset-chip is-active" data-preset="growth" aria-pressed="true">成長期 45 席</button>
+          <button type="button" class="preset-chip" data-preset="enterprise" aria-pressed="false">企業規模 150 席</button>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="pin-optimal-btn" class="btn-primary">保存這次試算</button>
+          <a href="#matrix-section" class="btn-ghost">比較方案規格</a>
+        </div>
+      </div>
     </section>
 
     <section id="tiers-section" class="section" aria-labelledby="tiers-heading">

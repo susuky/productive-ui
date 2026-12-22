@@ -30,6 +30,7 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 
 | Product | What you can do | Entry |
 | --- | --- | --- |
+| Label Sheet | Turn spreadsheet rows into printable inventory labels and resume a partly used A4 or US Letter sheet. | [Source and sample](docs/apps/label-sheet/) |
 | Subtitle Studio | Import SRT or WebVTT, synchronize a local video, adjust timing with keys or touch and export captions. | [Open editor](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [Example and source](docs/apps/subtitle-studio/) |
 | Fairshare | Allocate individual dishes and shared costs, apply discounts and export an exact itemized split. | [Split a receipt](https://susuky.github.io/productive-ui/apps/fairshare/) · [Example and source](docs/apps/fairshare/) |
 | Area Studio | Cut and rearrange geometric shapes, preserve area and print separate questions and solutions. | [Explore area](https://susuky.github.io/productive-ui/apps/area-studio/) · [Example and source](docs/apps/area-studio/) |
@@ -50,6 +51,8 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 Independent reviewers operated eight products at desktop, 390 px and 320 px. [Replay the saved files, exports, original failures and repairs](research/work-continuity/).
 
 ## What the skill does
+
+For grid, spacing and adaptive panes, the skill links directly to [six original design-system manuals](skills/productive-ui/references/official-layout-systems.md) and pairs each with a working check. [See the phone before and after](research/design-intelligence/official-layouts/).
 
 - Turns the person's task into a complete working object and a clear next action.
 - Chooses a visual direction using relevant craft and behavior references; compares materially different compositions for substantial design work.

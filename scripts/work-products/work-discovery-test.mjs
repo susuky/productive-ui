@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {browser,productOrigin,done,work} from './helpers.mjs';
+const catalog=JSON.parse(await readFile(new URL('../../docs/work/catalog.json',import.meta.url),'utf8')).projects;
 const observed=[];
 const cases=[
  ['edit subtitles',['subtitle-studio']],
@@ -33,6 +34,8 @@ const cases=[
  ['麥克風',['patchsheet']],
  ['音控 CSV',['patchsheet']],
  ['patchsheet',['patchsheet']],
+ ['print inventory labels',['label-sheet']],
+ ['庫存標籤',['label-sheet']],
  ['astronomy software',[]]
 ];
 try {
@@ -42,6 +45,8 @@ try {
   await p.goto(productOrigin+'/work/');
   await p.evaluate(()=>document.fonts.ready);
   await p.waitForFunction(()=>[...document.querySelectorAll('.work-image img')].filter(img=>img.getBoundingClientRect().top<innerHeight).every(img=>img.complete&&img.naturalWidth>0));
+  const formats=await p.locator('#project-format option').evaluateAll(xs=>xs.map(x=>x.value));
+  for(const format of new Set(catalog.map(item=>item.format))) assert(formats.includes(format),'missing format filter: '+format);
   const geometry=await p.evaluate(()=>({controls:document.querySelector('.work-controls').getBoundingClientRect().toJSON(),first:document.querySelector('.work-card').getBoundingClientRect().toJSON(),overflow:document.documentElement.scrollWidth-innerWidth}));
   assert.equal(geometry.overflow,0);
   if(width>=680){
@@ -58,7 +63,7 @@ try {
    observed.push({width,q,ids:actual});
   }
   await p.getByRole('button',{name:'Show all projects'}).click();
-  assert.equal(await p.locator('.work-card:visible').count(),31);
+  assert.equal(await p.locator('.work-card:visible').count(),catalog.length);
   if(width<600)await p.locator('.work-filters>summary').tap();
   await p.locator('#project-job').selectOption('business');
   assert.deepEqual(await p.locator('.work-card:visible').evaluateAll(xs=>xs.map(x=>x.id)),['fairshare','scope','plan-foundry']);
@@ -89,7 +94,7 @@ try {
   }
   await p.getByRole('searchbox').fill('astronomy');
   await p.getByRole('button',{name:'Show all projects'}).click();
-  assert.equal(await p.locator('.work-card:visible').count(),31);
+  assert.equal(await p.locator('.work-card:visible').count(),catalog.length);
   assert.equal(await p.getByRole('searchbox').inputValue(),'');
   assert(await p.getByRole('searchbox').evaluate(e=>e===document.activeElement));
   await p.locator('#recall>a').click();

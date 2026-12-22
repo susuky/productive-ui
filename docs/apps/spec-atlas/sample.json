@@ -5,13 +5,13 @@
       "id": "robots",
       "number": "01",
       "title": "robots.txt 爬蟲分層治理",
-      "summary": "區分「即時搜尋引用爬蟲」與「模型訓練爬蟲」，避免一刀切封鎖導致產品在 AI 搜尋結果中完全隱形。",
+      "summary": "搜尋與模型訓練的爬蟲可能採用不同名稱。依網站政策比對各代理適用的群組和路徑。",
       "rules": [
         {
           "id": "R-01",
-          "severity": "必須",
-          "title": "明確放行搜尋引用代理（OAI-SearchBot、PerplexityBot、Claude-SearchBot）",
-          "body": "若網站希望出現在 AI 回答與即時引用來源中，必須在 robots.txt 中對搜尋引用型 User-agent 保留 Allow: /，並提供標準 Sitemap URL。",
+          "severity": "清單建議",
+          "title": "檢查搜尋代理政策與 Sitemap",
+          "body": "RFC 9309 依適用群組與路徑判斷；沒有匹配規則時，該網址可被爬取。這份清單另檢查是否明列搜尋代理政策與 Sitemap，方便維護者核對。",
           "snippet": "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml"
         },
         {
@@ -27,20 +27,20 @@
       "id": "llms",
       "number": "02",
       "title": "llms.txt 結構化導覽索引",
-      "summary": "在網域根目錄提供精簡、無噪音的 Markdown 導覽頁，讓代理在單次抓取內掌握核心文件與高訊號入口。",
+      "summary": "llms.txt 是 Markdown 導覽檔的提案。可以放在網站根目錄，也可以放在它要介紹的子目錄。",
       "rules": [
         {
           "id": "L-01",
-          "severity": "必須",
-          "title": "單一 H1 專案名稱＋區塊引言定位摘要",
-          "body": "首行使用單一 # 標題宣告站點或產品正式名稱，緊接一段 > blockquote 說明核心用途與目標受眾，避免行銷空話。",
+          "severity": "清單建議",
+          "title": "用名稱和簡短摘要介紹專案",
+          "body": "第一行用 # 寫名稱；可接一段簡短摘要。本工具把摘要列入評分，幫讀者判斷這份索引涵蓋什麼。",
           "snippet": "# Productive UI\n> Working UI examples, research notes, and verification harnesses for browser tools."
         },
         {
           "id": "L-02",
-          "severity": "必須",
-          "title": "以 H2 分組列出乾淨 Markdown 連結清單",
-          "body": "每個分類以 ## 標題區隔，清單項採用 - [名稱](絕對網址): 一句話說明 格式，優先指向純文字或無登入牆的權威頁面。",
+          "severity": "清單建議",
+          "title": "分組列出文件連結",
+          "body": "可用 ## 分組，列出文件名稱、網址與簡短說明。本工具另外檢查絕對網址，方便把清單單獨轉交。",
           "snippet": "## Core Documentation\n- [Work Catalog](https://example.com/work/): 28 live browser tools and case studies.\n- [Design Principles](https://example.com/docs/principles.md): Measurable UI/UX engineering rules."
         }
       ]
@@ -75,7 +75,7 @@
       "rules": [
         {
           "id": "V-01",
-          "severity": "必須",
+          "severity": "清單建議",
           "title": "避免空值、佔位符與未閉合 URL",
           "body": "禁止在正式發佈的 llms.txt 或 JSON-LD 殘留 TODO、TBD 或相對路徑，確保外部代理抓取時每個連結皆可獨立解析。",
           "snippet": "https://example.com/docs/api-reference.md"

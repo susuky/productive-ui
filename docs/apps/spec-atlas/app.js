@@ -11,6 +11,49 @@
   const escapeHtml = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const clearEditTimer = () => { if (state.editTimer) { clearTimeout(state.editTimer); state.editTimer = null; } };
 
+  const compact = matchMedia("(max-width: 860px)");
+  const places = { guide: 0, validator: 0 };
+  let pane = "guide", returnRule = "";
+
+  function choosePane(next, { push = false, rule = "", focus = false } = {}) {
+    const was = pane;
+    if (compact.matches && was !== next) places[was] = window.scrollY;
+    pane = next;
+    document.body.dataset.pane = next;
+    $("skip-work").href = compact.matches && next === "validator" ? "#validator-workspace" : "#spec-article";
+    $("skip-work").textContent = compact.matches && next === "validator" ? "跳至驗證工作台" : "跳至規格正文";
+    document.querySelectorAll("[data-open-pane]").forEach((link) => {
+      if (link.dataset.openPane === next) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    const hash = rule ? "#rule-" + rule : next === "validator" ? "#validator-workspace" : "#spec-article";
+    if (push && location.hash !== hash) history.pushState(null, "", hash);
+    if (!compact.matches && !rule) return;
+    const article = rule ? $("rule-" + rule) : null;
+    const backTo = next === "validator" && returnRule ? document.querySelector('[data-jump-rule="' + returnRule + '"]') : null;
+    if (article) {
+      article.focus({ preventScroll: true });
+      article.scrollIntoView({ block: "start" });
+    } else if (backTo && was !== next) {
+      backTo.focus({ preventScroll: true });
+      backTo.scrollIntoView({ block: "center" });
+    } else if (was !== next) {
+      if (focus) $(next === "validator" ? "validator-workspace" : "spec-article").focus({ preventScroll: true });
+      window.scrollTo(0, places[next]);
+    }
+  }
+
+  function readLocation() {
+    const hash = location.hash;
+    const rule = /^#rule-([A-Z]-\d+)$/.exec(hash)?.[1] || "";
+    const target = rule && $("rule-" + rule);
+    if (target) {
+      document.querySelector(".rule-card.is-highlighted")?.classList.remove("is-highlighted");
+      target.classList.add("is-highlighted");
+    }
+    choosePane(hash === "#validator-workspace" ? "validator" : "guide", { rule, focus: true });
+  }
+
   function loadDraft() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -86,9 +129,9 @@
     const hasSitemap = parsedRobots.sitemaps.length > 0;
 
     checks.push({
-      ruleId: "R-01", weight: 16, title: "搜尋引用代理可檢索與 Sitemap",
+      ruleId: "R-01", weight: 16, title: "搜尋代理的明確政策與 Sitemap",
       status: !robots ? "fail" : blocksSearch ? "fail" : (explicitlyAllowed && hasSitemap) ? "pass" : "warn",
-      detail: !robots ? "缺少 robots.txt 內容" : blocksSearch ? "偵測到 Disallow: / 封鎖搜尋引用代理" : (explicitlyAllowed && hasSitemap) ? "已放行搜尋引用代理並提供 Sitemap" : explicitlyAllowed ? "已放行搜尋引用代理，建議補上 Sitemap: https://..." : "未明確宣告 AI 搜尋代理策略"
+      detail: !robots ? "缺少 robots.txt 內容" : blocksSearch ? "偵測到 Disallow: / 封鎖搜尋引用代理" : (explicitlyAllowed && hasSitemap) ? "至少一個列入檢查的搜尋代理有明示允許，並列出 Sitemap" : explicitlyAllowed ? "已放行搜尋引用代理，建議補上 Sitemap: https://..." : "未明列搜尋代理政策；沒有匹配封鎖規則的網址預設可爬取"
     });
 
     const declaredTraining = TRAINING_BOTS.filter((bot) => parsedRobots.stanzas.some((s) => s.agents.includes(bot)));
@@ -156,7 +199,7 @@
     const dash = ((score / 100) * circ).toFixed(1);
     const color = score >= 85 ? "#047857" : score >= 55 ? "#b45309" : "#be123c";
     $("score-ring-wrap").innerHTML = `
-      <svg class="score-svg" viewBox="0 0 76 76" role="img" aria-label="AI 可檢索性分數 ${score} 分">
+      <svg class="score-svg" viewBox="0 0 76 76" role="img" aria-label="設定檢查分數 ${score} 分">
         <circle cx="38" cy="38" r="${r}" fill="none" stroke="#e7e2d8" stroke-width="6"></circle>
         <circle cx="38" cy="38" r="${r}" fill="none" stroke="${color}" stroke-width="6"
           stroke-linecap="round" stroke-dasharray="${dash} ${circ.toFixed(1)}"
@@ -192,20 +235,26 @@
     $("audit-list").querySelectorAll("[data-jump-rule]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const ruleId = btn.dataset.jumpRule;
-        if (state.searchQuery) { state.searchQuery = ""; $("spec-search").value = ""; renderSpec(); }
+        if (state.searchQuery && !$("rule-" + ruleId)) { state.searchQuery = ""; $("spec-search").value = ""; renderSpec(); }
+        returnRule = ruleId;
         const target = document.getElementById(`rule-${ruleId}`);
         if (target) {
           document.querySelectorAll(".rule-card.is-highlighted").forEach((el) => el.classList.remove("is-highlighted"));
           target.classList.add("is-highlighted");
           const chSection = target.closest(".spec-chapter");
           if (chSection) setActiveToc(chSection.id.replace(/^chapter-/, ""), 800);
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          choosePane("guide", { push: compact.matches, rule: ruleId, focus: true });
           announce(`已定位至規範 ${ruleId}`);
         }
       });
     });
   }
 
+  const manualLinks = {
+    "R-01": ["https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2", "RFC 9309 · 路徑比對"],
+    "L-01": ["https://llmstxt.org/", "llms.txt 提案"],
+    "L-02": ["https://llmstxt.org/", "llms.txt 提案"]
+  };
   function renderSpec() {
     const q = state.searchQuery.trim().toLowerCase();
     const chapters = state.data.chapters;
@@ -240,13 +289,14 @@
           <p class="chapter-summary">${escapeHtml(ch.summary)}</p>
         </header>
         ${ch.rules.map((r) => `
-          <article class="rule-card" id="rule-${r.id}">
+          <article class="rule-card" id="rule-${r.id}" tabindex="-1">
             <div class="rule-top">
               <span class="rule-id">${r.id}</span>
               <span class="rule-sev${r.severity === "必須" ? " is-must" : ""}">${escapeHtml(r.severity)}</span>
             </div>
             <h3>${escapeHtml(r.title)}</h3>
             <p class="rule-body">${escapeHtml(r.body)}</p>
+            ${manualLinks[r.id] ? `<a class="rule-source" href="${manualLinks[r.id][0]}">${manualLinks[r.id][1]}</a>` : ""}
             <div class="snippet-box">
               <div class="snippet-bar">
                 <span>標準範例 · ${r.id}</span>
@@ -264,9 +314,20 @@
         const ruleId = btn.dataset.copyRule;
         const rule = chapters.flatMap((c) => c.rules).find((r) => r.id === ruleId);
         if (!rule) return;
-        btn.textContent = "已複製";
-        try { if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(rule.snippet); } catch { /* fallback */ }
-        announce(`已複製規範 ${ruleId} 範例`);
+        try {
+          await navigator.clipboard.writeText(rule.snippet);
+          btn.textContent = "已複製";
+          announce(`已複製規範 ${ruleId} 範例`);
+        } catch {
+          const code = btn.closest(".snippet-box").querySelector("code");
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          code.parentElement.focus({ preventScroll: true });
+          const selection = window.getSelection();
+          selection.removeAllRanges(); selection.addRange(range);
+          btn.textContent = "已選取，請複製";
+          announce(`已選取規範 ${ruleId} 範例，請使用系統的複製功能。`);
+        }
         setTimeout(() => { btn.textContent = "複製範例"; }, 1400);
       });
     });
@@ -318,17 +379,37 @@
   }
 
   function bindEvents() {
+    document.querySelectorAll("[data-open-pane]").forEach((link) => link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choosePane(link.dataset.openPane, { push: true, focus: true });
+    }));
+    // Browsers finish native fragment focus *after* popstate. Restore the work on hashchange.
+    window.addEventListener("hashchange", readLocation);
+    // Focus in the desktop tool follows it when the window collapses to one pane.
+    compact.addEventListener("change", () => {
+      if (compact.matches && $("validator-workspace").contains(document.activeElement)) choosePane("validator");
+    });
     $("spec-search").addEventListener("input", (e) => { state.searchQuery = e.target.value; renderSpec(); });
     $("clear-search-btn").addEventListener("click", () => { state.searchQuery = ""; $("spec-search").value = ""; renderSpec(); $("spec-search").focus(); });
     $("preset-select").addEventListener("change", (e) => { if (e.target.value !== "custom") applyPreset(e.target.value, true); });
-    document.querySelectorAll("[data-tab]").forEach((btn) => {
+    const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+    tabs.forEach((btn, index) => {
+      btn.addEventListener("keydown", (event) => {
+        const i = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+        if (i === undefined) return;
+        event.preventDefault(); tabs[i].focus(); tabs[i].click();
+      });
       btn.addEventListener("click", () => {
+        clearEditTimer();
         state.activeTab = btn.dataset.tab;
         document.querySelectorAll("[data-tab]").forEach((b) => {
           const active = b === btn;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-selected", String(active));
+          b.tabIndex = active ? 0 : -1;
         });
+        $("editor-panel").setAttribute("aria-labelledby", btn.id);
         syncEditor();
       });
     });
@@ -354,7 +435,9 @@
     document.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
       if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
-        e.preventDefault(); $("spec-search").focus(); return;
+        e.preventDefault();
+        if (compact.matches && pane === "validator") choosePane("guide", { push: true });
+        $("spec-search").focus(); return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
         if (tag === "INPUT" || tag === "TEXTAREA") return;
@@ -372,7 +455,7 @@
       .join("") + `<option value="custom" hidden>自訂草稿</option>`;
     const saved = loadDraft();
     state.draft = saved || { robots: state.data.presets[0].robots, llms: state.data.presets[0].llms, jsonld: state.data.presets[0].jsonld };
-    bindEvents(); syncPresetSelect(); renderSpec(); syncEditor(); renderValidator(); updateUndoBtns();
+    bindEvents(); syncPresetSelect(); renderSpec(); syncEditor(); renderValidator(); updateUndoBtns(); readLocation();
   }
 
   init().catch((err) => console.error("Spec Atlas init failed:", err));

@@ -19,28 +19,32 @@
 <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/spec-atlas/">
 </head>
 <body>
-  <a class="skip-link" href="#spec-article">跳至規格正文</a>
+  <a class="skip-link" id="skip-work" href="#spec-article">跳至規格正文</a>
   <header class="masthead">
     <div class="masthead-inner">
       <div class="brand-lockup">
         <span class="brand-monogram" aria-hidden="true">S</span>
         <div>
-          <span class="brand-title">Spec Atlas</span>
-          <span class="brand-edition">AI Discoverability Standard · 2026.12</span>
+          <h1 class="brand-title">Spec Atlas</h1>
+          <span class="brand-edition">AI Discoverability · 2026.12</span>
         </div>
       </div>
+      <nav class="pane-switch" aria-label="工作區">
+        <a href="#spec-article" data-open-pane="guide" aria-current="page">查規格</a>
+        <a href="#validator-workspace" data-open-pane="validator">驗證設定檔</a>
+      </nav>
       <div class="masthead-tools">
         <label class="search-wrap" for="spec-search">
           <span class="sr-only">搜尋規格條文</span>
           <input id="spec-search" type="search" placeholder="搜尋規格條文或代碼… (按 /)" autocomplete="off">
           <kbd class="kbd-hint" aria-hidden="true">/</kbd>
         </label>
-        <a class="back-link" href="../../work/">返回作品集</a>
+        <a class="back-link" href="../../work/">作品集</a>
       </div>
     </div>
   </header>
 
-  <div class="editorial-shell">
+  <main class="editorial-shell">
     <aside class="toc-rail" aria-label="規格目錄">
       <p class="rail-label">章節目錄</p>
       <nav id="toc-nav" class="toc-nav"></nav>
@@ -50,11 +54,11 @@
       </div>
     </aside>
 
-    <main id="spec-article" class="spec-article" tabindex="-1">
+    <article id="spec-article" class="spec-article" tabindex="-1">
       <header class="article-header">
-        <p class="eyebrow">LIVING SPECIFICATION · LIGHT-MODE EDITORIAL</p>
-        <h1>AI Discoverability 技術規格與即時稽核指南</h1>
-        <p class="lead">讓搜尋型 AI 代理精準檢索、正確歸因且不誤傷訓練授權邊界的最小可行結構標準。左側快速篩選條文，右側直接貼入你的設定檔即時評分。</p>
+        <p class="eyebrow">SPEC ATLAS / 01–04</p>
+        <h2 class="guide-title">AI 搜尋設定指南</h2>
+        <p class="lead">查 robots.txt、llms.txt 與 JSON-LD 的寫法。工作台的分數來自八項設定檢查。</p>
       </header>
       <div id="spec-sections" class="spec-sections"></div>
       <div id="empty-search" class="empty-search" hidden>
@@ -62,14 +66,14 @@
         <p>請嘗試搜尋 <code>OAI-SearchBot</code>、<code>llms.txt</code>、<code>@id</code> 或清除篩選條件。</p>
         <button type="button" id="clear-search-btn" class="btn-secondary">清除搜尋</button>
       </div>
-    </main>
+    </article>
 
-    <aside class="validator-rail" aria-label="即時設定檔驗證工作台">
+    <aside id="validator-workspace" class="validator-rail" aria-label="即時設定檔驗證工作台" tabindex="-1">
       <section class="validator-card">
         <header class="validator-head">
           <div>
             <h2>即時驗證工作台</h2>
-            <p class="validator-sub">貼入或切換範例，立即計算可檢索性分數</p>
+            <p class="validator-sub">選個範例，或貼入自己的設定。</p>
           </div>
           <div class="score-ring-wrap" id="score-ring-wrap"></div>
         </header>
@@ -80,12 +84,12 @@
         </div>
 
         <div class="editor-tabs" role="tablist" aria-label="設定檔類型">
-          <button type="button" role="tab" class="tab-btn is-active" data-tab="robots" aria-selected="true">robots.txt</button>
-          <button type="button" role="tab" class="tab-btn" data-tab="llms" aria-selected="false">llms.txt</button>
-          <button type="button" role="tab" class="tab-btn" data-tab="jsonld" aria-selected="false">JSON-LD</button>
+          <button type="button" role="tab" class="tab-btn is-active" data-tab="robots" id="tab-robots" aria-controls="editor-panel" tabindex="0" aria-selected="true">robots.txt</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="llms" id="tab-llms" aria-controls="editor-panel" tabindex="-1" aria-selected="false">llms.txt</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="jsonld" id="tab-jsonld" aria-controls="editor-panel" tabindex="-1" aria-selected="false">JSON-LD</button>
         </div>
 
-        <div class="editor-pane">
+        <div class="editor-pane" id="editor-panel" role="tabpanel" aria-labelledby="tab-robots">
           <label class="sr-only" for="config-editor" id="editor-label">編輯 robots.txt 內容</label>
           <textarea id="config-editor" class="config-editor" rows="8" spellcheck="false"></textarea>
         </div>
@@ -107,7 +111,7 @@
         </div>
       </section>
     </aside>
-  </div>
+  </main>
 
   <div id="live-region" class="sr-only" aria-live="polite"></div>
   <noscript><p class="noscript-banner">Spec Atlas 需要啟用 JavaScript 以使用即時搜尋、規格複製與互動式 AI Discoverability 驗證器。</p></noscript>

@@ -42,6 +42,7 @@ try {
   }
 
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(baseUrl).origin });
   const page = await context.newPage();
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
   page.on("console", (m) => { if (m.type() === "error") errors.push(`console.error: ${m.text()}`); });
@@ -116,7 +117,9 @@ try {
   await page.click("#clear-search-btn");
   if ((await page.locator(".rule-card").count()) !== 8) throw new Error("Clear search did not restore 8 rules");
   await page.click(".copy-btn >> nth=0");
-  if ((await page.textContent(".copy-btn >> nth=0")) !== "已複製") throw new Error("Copy feedback did not update");
+  await page.waitForFunction(() => document.querySelector(".copy-btn").textContent === "已複製");
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  if (copied !== await page.locator(".snippet-code code").first().textContent()) throw new Error("The clipboard did not receive the selected example");
   await page.click('.audit-jump[data-jump-rule="J-01"]');
   if ((await page.locator(".rule-card.is-highlighted").count()) !== 1) throw new Error("Jump-to-rule highlight failed");
   const activeToc = await page.locator(".toc-link.is-active").getAttribute("data-toc-id");

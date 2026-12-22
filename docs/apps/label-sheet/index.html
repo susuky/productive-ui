@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Label Sheet · Printable inventory bin labels</title>
+<meta name="description" content="Turn a CSV or spreadsheet into printable inventory bin labels. Start partway down an A4 or US Letter sheet and download a print file that opens offline.">
+<link rel="canonical" href="https://susuky.github.io/productive-ui/apps/label-sheet/">
+<meta property="og:title" content="Label Sheet · Printable inventory bin labels"><meta property="og:description" content="Paste your inventory list, use a partial sheet and print the labels at actual size.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://susuky.github.io/productive-ui/apps/label-sheet/"><meta property="og:image" content="https://susuky.github.io/productive-ui/apps/label-sheet/preview.jpg">
+<meta name="theme-color" content="#f9f8f4"><link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Label Sheet","url":"https://susuky.github.io/productive-ui/apps/label-sheet/","description":"Make printable inventory bin labels from names, item codes and quantities on A4 or US Letter paper.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"en"}</script>
+<script defer src="model.js"></script><script defer src="app.js"></script><style id="printSize">@page{size:A4 portrait;margin:0}</style></head>
+<body data-pane="edit">
+<header class="topbar">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 36" width="30" height="34" fill="none"><path d="M3 3h17l9 9v21H3z" stroke="currentColor" stroke-width="2"/><path d="M19 3v10h10" stroke="currentColor" stroke-width="2"/><path d="M8 19h13M8 24h9" stroke="currentColor" stroke-width="2.4"/></svg><h1>Label Sheet</h1></div>
+<a class="back" href="../../work/">The Work <span aria-hidden="true">↗</span></a>
+<div class="actions"><button id="download" type="button" class="secondary" disabled>Download print file</button><button id="print" type="button" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8V3h12v5M6 16H3v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6h-3"/><path d="M6 14h12v7H6z"/></svg>Print sheets</button></div></header>
+<nav class="pane-switch" aria-label="Workspace view"><button type="button" id="editTab" aria-pressed="true" aria-controls="editor">Edit list</button><button type="button" id="previewTab" aria-pressed="false" aria-controls="preview">Preview sheets</button></nav>
+<main class="workspace">
+<section class="editor" id="editor" aria-labelledby="itemsTitle">
+<div class="section-head"><h2 id="itemsTitle">Inventory list</h2><button type="button" class="quiet" id="import">Import CSV</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" hidden></div>
+<label for="inventory">Names, codes &amp; quantities</label><textarea id="inventory" rows="8" spellcheck="false" autocapitalize="off" aria-describedby="entryHint errors">Name,Code,Qty
+Patch leads,RK-01,5
+Velcro straps,RK-02,5
+Gaffer tape,RK-03,5
+Mic clips,ST-01,4
+Cable ties,ST-02,4
+Spare fuses,PS-01,3</textarea>
+<p class="hint" id="entryHint">One item per line. Paste a spreadsheet or use commas. A name alone makes one label.</p>
+<div class="list-utilities"><a href="field-kit.csv" download>Sample CSV</a><button type="button" id="saveCsv" class="text-action" disabled>Export list</button><button type="button" id="undoImport" class="text-action" hidden>Undo import</button></div>
+<p class="notice" id="fileNote" role="status" aria-live="polite"></p>
+<div class="errorbox" id="errors" hidden><p id="errorText" role="alert"></p><button type="button" class="text-action" id="fixRow">Go to row</button></div>
+<div class="setup"><h2>Sheet setup</h2><label for="stock">Paper &amp; grid</label><select id="stock"><option value="a4">A4 · 3 columns × 8 rows</option><option value="letter">US Letter · 2 columns × 5 rows</option></select>
+<div class="slot"><div><label for="start">First available slot</label><p class="hint" id="startHelp">Count across, then down.</p></div><input id="start" type="number" inputmode="numeric" min="1" max="24" value="1" step="1" aria-describedby="startHelp errors"></div>
+<details><summary>Paper sizes &amp; print settings</summary><p>The <a href="field-kit.csv">field-kit sample</a> makes <a href="field-kit.pdf">26 labels on two A4 sheets</a>. Both layouts are cut sheets for plain paper. A4 uses 64 × 33 mm labels; US Letter uses 94 × 46 mm. Print at 100% with no margins, headers or footers.</p></details></div>
+<div class="saved"><span aria-hidden="true"></span><output id="saved">Sample list</output></div>
+</section>
+<section class="preview" id="preview" aria-labelledby="previewTitle">
+<div class="preview-head"><div><h2 id="previewTitle">Print preview</h2><p id="stats" aria-live="polite"></p></div>
+<div class="pager"><button type="button" id="prev" aria-label="Previous sheet" disabled>‹</button><output id="position" aria-label="Sheet 1"><span class="wide-count">Sheet 1</span><span class="short-count" aria-hidden="true">1</span></output><button type="button" id="next" aria-label="Next sheet" disabled>›</button></div></div>
+<div class="pasteboard"><div id="sheetFrame"><div id="paper"></div><div class="paper-caption"><span id="dimensions">A4</span><span id="slots">24 slots</span></div></div><div class="empty" id="empty" hidden><h3 id="emptyTitle"></h3><p id="emptyHint"></p><button type="button" class="quiet" id="returnEdit">Edit list</button></div></div>
+</section></main><div id="printMount" aria-hidden="true"></div>
+<noscript><p>Enable JavaScript to edit your labels. The <a href="field-kit.csv">six-item sample CSV</a> produces <a href="field-kit.pdf">26 inventory labels on two A4 sheets</a>.</p></noscript>
+</body></html>

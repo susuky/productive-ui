@@ -30,6 +30,7 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 
 | 產品 | 可以做什麼 | 入口 |
 | --- | --- | --- |
+| Label Sheet | 貼上試算表或匯入 CSV，排成庫存箱標籤；用過一部分的 A4 或 Letter 標籤紙也能從下一格接著印。 | [程式碼與範例](docs/apps/label-sheet/) |
 | Subtitle Studio | 匯入 SRT 或 WebVTT，對照本機影片修正字幕，用鍵盤或觸控操作並匯出 | [開啟編輯器](https://susuky.github.io/productive-ui/apps/subtitle-studio/) · [範例與程式碼](docs/apps/subtitle-studio/) |
 | Fairshare | 分配各自餐點、共同費用與折扣，匯出每一分錢都對得上的明細 | [開始分帳](https://susuky.github.io/productive-ui/apps/fairshare/) · [範例與程式碼](docs/apps/fairshare/) |
 | Area Studio | 分割及重組幾何圖形、檢查面積守恆，分別列印題目與解答 | [探索面積](https://susuky.github.io/productive-ui/apps/area-studio/) · [範例與程式碼](docs/apps/area-studio/) |
@@ -50,6 +51,8 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 新代理已在桌面、390 px 與 320 px 操作八個產品。[查看實際下載、原始失敗、修正與重播方式](research/work-continuity/)。
 
 ## Skill 負責的工作
+
+[六套原廠版面指南](skills/productive-ui/references/official-layout-systems.md)把適用情境和驗收操作放在一起：該怎麼選格線、安排間距，以及手機上要怎麼收起側欄。[查看兩個作品的手機改版前後](research/design-intelligence/official-layouts/)。
 
 - 先理解使用者正在處理的工作，安排清楚的主體與下一步。
 - 根據適合的視覺及互動參考決定方向；重要設計工作會比較有明顯差異的構圖。

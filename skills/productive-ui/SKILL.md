@@ -28,7 +28,7 @@ For a new product, carry one real example through a useful result, a correction 
 
 **Judge the painted result.** On desktop and the short phone, read the two most easily confused items and their deciding facts together. Switch items and correct a mistake while keeping useful context. Inspect the first three things the eye lands on. Repair the largest weakness in representation, grouping or spatial allocation before polishing details. Keep time for this pass after the behavior works. Judge visual craft and task ease separately.
 
-For substantial design work, inspect strong finished products in a comparable working state when available. Name the visible mechanism worth adopting, then render it with this product's actual content.
+For a platform or design-system decision, use its [official layout manual](references/official-layout-systems.md) first. When it leaves a product-specific gap, inspect a comparable working flow and test the observed mechanism. Render the choice with this product's actual content.
 
 ## Make every action complete
 
