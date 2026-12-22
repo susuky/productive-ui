@@ -27,7 +27,14 @@
       else link.removeAttribute("aria-current");
     });
     const hash = rule ? "#rule-" + rule : next === "validator" ? "#validator-workspace" : "#spec-article";
-    if (push && location.hash !== hash) history.pushState(null, "", hash);
+    if (push) {
+      // A desktop editor can become the sole mobile pane without adding a history entry.
+      // Record that actual source before opening the guide, so Back returns to the validation result.
+      if (compact.matches && was === "validator" && next === "guide" && location.hash !== "#validator-workspace") {
+        history.replaceState(history.state, "", "#validator-workspace");
+      }
+      if (location.hash !== hash) history.pushState(null, "", hash);
+    }
     if (!compact.matches && !rule) return;
     const article = rule ? $("rule-" + rule) : null;
     const backTo = next === "validator" && returnRule ? document.querySelector('[data-jump-rule="' + returnRule + '"]') : null;

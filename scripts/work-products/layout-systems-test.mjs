@@ -93,11 +93,24 @@ try {
  assert.equal(await editor.isDisabled(),true,'a draft must not be accepted before the sample can overwrite it');
  assert.equal(await page.locator('.validator-card').getAttribute('aria-busy'),'true');
  releaseSample(); await page.locator('#rule-J-02').waitFor();
- await editor.fill('Resume this exact draft');
+ const carriedDraft='{"@context":"https://schema.org","@type":"WebSite","name":"Desktop draft on phone"}';
+ await page.locator('#tab-jsonld').click(); await editor.fill(carriedDraft);
  assert.equal(await page.locator('body').getAttribute('data-pane'),'validator','record wide focus before CSS can hide the editor');
  await page.setViewportSize({width:390,height:640}); await editor.waitFor({timeout:3500});
- assert.equal(await editor.inputValue(),'Resume this exact draft');
+ assert.equal(await editor.inputValue(),carriedDraft);
  assert.equal(await page.evaluate(()=>document.activeElement.id),'config-editor');
+ // No mobile mode link was clicked: the source history entry was the bare desktop URL.
+ const depth=await page.evaluate(()=>history.length);
+ await page.locator('[data-jump-rule="J-02"]').click(); await page.locator('#rule-J-02').waitFor();
+ assert.equal(await page.evaluate(()=>location.hash),'#rule-J-02');
+ assert.equal(await page.evaluate(()=>history.length),depth+1,'opening a rule should add exactly one step');
+ await page.goBack();
+ await page.waitForFunction(()=>document.body.dataset.pane==='validator' && document.activeElement.dataset.jumpRule==='J-02',null,{timeout:3500});
+ assert.equal(await page.evaluate(()=>location.hash),'#validator-workspace');
+ assert.equal(await page.locator('#tab-jsonld').getAttribute('aria-selected'),'true');
+ assert.equal(await editor.inputValue(),carriedDraft);
+ await page.goForward(); await page.locator('#rule-J-02').waitFor();
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'rule-J-02');
  await page.setViewportSize({width:1440,height:900}); await page.locator('#spec-search').focus();
  await page.setViewportSize({width:390,height:640}); await page.locator('#spec-article').waitFor();
  assert.equal(await editor.isVisible(),false,'last used desktop reading pane should stay open at a narrow width');
