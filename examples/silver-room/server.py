@@ -38,15 +38,15 @@ def merge(base, current, desired, path='', conflicts=None):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--port',type=int,default=26680);ap.add_argument('--bind',default='127.0.0.1');ap.add_argument('--source',default=str(Path(__file__).parent/'final-source'));ap.add_argument('--data',required=True);ap.add_argument('--seed')
     a=ap.parse_args();root=Path(a.source).resolve();folder=Path(a.data).resolve();folder.mkdir(parents=True,exist_ok=True);file=folder/'workspace.json'
-    if file.exists(): native=json.loads(file.read_text())
-    elif a.seed: native=json.loads(Path(a.seed).read_text())
+    if file.exists(): native=json.loads(file.read_text(encoding='utf-8'))
+    elif a.seed: native=json.loads(Path(a.seed).read_text(encoding='utf-8-sig'))
     else: native={'format':'silver-room-workspace','version':1,'state':{'version':1,'orders':[],'drafts':{},'history':[],'undo':[],'redo':[],'view':{'selected':None,'query':'','filter':'進行中'}},'files':[]}
     document={'revision':1,'native':native};revisionfile=folder/'revision.json'
-    if revisionfile.exists(): document['revision']=json.loads(revisionfile.read_text())['revision']
+    if revisionfile.exists(): document['revision']=json.loads(revisionfile.read_text(encoding='utf-8'))['revision']
     lock=threading.RLock()
     def save():
         tmp=file.with_suffix('.pending');tmp.write_text(json.dumps(document['native'],ensure_ascii=False),encoding='utf-8');os.replace(tmp,file)
-        revisionfile.write_text(json.dumps({'revision':document['revision']}))
+        revisionfile.write_text(json.dumps({'revision':document['revision']}),encoding='utf-8')
     save()
     def snapshot():
         n=document['native']
