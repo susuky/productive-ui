@@ -11,14 +11,14 @@
   <meta property="og:description" content="淺色編輯式技術規格文件與即時驗證工作台：整合 robots.txt 爬蟲策略、llms.txt 結構、JSON-LD 實體圖譜即時稽核與可重現報表匯出。">
   <meta property="og:image" content="https://susuky.github.io/productive-ui/apps/spec-atlas/preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="app.css?v=wave30">
+  <link rel="stylesheet" href="app.css?v=layout-20261222">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"Spec Atlas","applicationCategory":"DeveloperApplication","operatingSystem":"Web","description":"Light-mode editorial technical specification and live AI Discoverability validator for robots.txt, llms.txt and JSON-LD."}
   </script>
 <link rel="canonical" href="https://susuky.github.io/productive-ui/apps/spec-atlas/">
 <meta property="og:url" content="https://susuky.github.io/productive-ui/apps/spec-atlas/">
 </head>
-<body>
+<body data-pane="guide">
   <a class="skip-link" id="skip-work" href="#spec-article">跳至規格正文</a>
   <header class="masthead">
     <div class="masthead-inner">
@@ -36,7 +36,7 @@
       <div class="masthead-tools">
         <label class="search-wrap" for="spec-search">
           <span class="sr-only">搜尋規格條文</span>
-          <input id="spec-search" type="search" placeholder="搜尋規格條文或代碼… (按 /)" autocomplete="off">
+          <input id="spec-search" data-needs-sample disabled type="search" placeholder="搜尋規格條文或代碼… (按 /)" autocomplete="off">
           <kbd class="kbd-hint" aria-hidden="true">/</kbd>
         </label>
         <a class="back-link" href="../../work/">作品集</a>
@@ -69,29 +69,29 @@
     </article>
 
     <aside id="validator-workspace" class="validator-rail" aria-label="即時設定檔驗證工作台" tabindex="-1">
-      <section class="validator-card">
+      <section class="validator-card" aria-busy="true">
         <header class="validator-head">
           <div>
             <h2>即時驗證工作台</h2>
-            <p class="validator-sub">選個範例，或貼入自己的設定。</p>
+            <p class="validator-sub" id="sample-status">正在載入範例…</p>
           </div>
           <div class="score-ring-wrap" id="score-ring-wrap"></div>
         </header>
 
         <div class="preset-bar">
           <label class="preset-label" for="preset-select">載入測試情境</label>
-          <select id="preset-select" class="preset-select"></select>
+          <select id="preset-select" data-needs-sample disabled class="preset-select"></select>
         </div>
 
         <div class="editor-tabs" role="tablist" aria-label="設定檔類型">
-          <button type="button" role="tab" class="tab-btn is-active" data-tab="robots" id="tab-robots" aria-controls="editor-panel" tabindex="0" aria-selected="true">robots.txt</button>
-          <button type="button" role="tab" class="tab-btn" data-tab="llms" id="tab-llms" aria-controls="editor-panel" tabindex="-1" aria-selected="false">llms.txt</button>
-          <button type="button" role="tab" class="tab-btn" data-tab="jsonld" id="tab-jsonld" aria-controls="editor-panel" tabindex="-1" aria-selected="false">JSON-LD</button>
+          <button type="button" role="tab" class="tab-btn is-active" data-tab="robots" id="tab-robots" data-needs-sample disabled aria-controls="editor-panel" tabindex="0" aria-selected="true">robots.txt</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="llms" id="tab-llms" data-needs-sample disabled aria-controls="editor-panel" tabindex="-1" aria-selected="false">llms.txt</button>
+          <button type="button" role="tab" class="tab-btn" data-tab="jsonld" id="tab-jsonld" data-needs-sample disabled aria-controls="editor-panel" tabindex="-1" aria-selected="false">JSON-LD</button>
         </div>
 
         <div class="editor-pane" id="editor-panel" role="tabpanel" aria-labelledby="tab-robots">
           <label class="sr-only" for="config-editor" id="editor-label">編輯 robots.txt 內容</label>
-          <textarea id="config-editor" class="config-editor" rows="8" spellcheck="false"></textarea>
+          <textarea id="config-editor" data-needs-sample disabled class="config-editor" rows="8" spellcheck="false"></textarea>
         </div>
 
         <div class="validator-actions">
@@ -99,7 +99,7 @@
             <button type="button" id="undo-btn" class="btn-secondary" disabled>復原</button>
             <button type="button" id="redo-btn" class="btn-secondary" disabled>重做</button>
           </div>
-          <button type="button" id="export-btn" class="btn-primary">匯出稽核 JSON</button>
+          <button type="button" id="export-btn" data-needs-sample disabled class="btn-primary">匯出稽核 JSON</button>
         </div>
 
         <div class="audit-list-wrap">
@@ -115,6 +115,6 @@
 
   <div id="live-region" class="sr-only" aria-live="polite"></div>
   <noscript><p class="noscript-banner">Spec Atlas 需要啟用 JavaScript 以使用即時搜尋、規格複製與互動式 AI Discoverability 驗證器。</p></noscript>
-  <script src="app.js?v=wave30" defer></script>
+  <script src="app.js?v=layout-20261222-2" defer></script>
 </body>
 </html>

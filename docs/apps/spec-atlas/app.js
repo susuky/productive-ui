@@ -386,10 +386,15 @@
     }));
     // Browsers finish native fragment focus *after* popstate. Restore the work on hashchange.
     window.addEventListener("hashchange", readLocation);
-    // Focus in the desktop tool follows it when the window collapses to one pane.
-    compact.addEventListener("change", () => {
-      if (compact.matches && $("validator-workspace").contains(document.activeElement)) choosePane("validator");
-    });
+    // Remember the active wide-screen workspace before responsive CSS can blur a disappearing control.
+    const rememberWidePane = ({ target }) => {
+      if (compact.matches) return;
+      if ($("validator-workspace").contains(target)) choosePane("validator");
+      else if (target.closest("#spec-article, .search-wrap, .toc-rail")) choosePane("guide");
+    };
+    document.addEventListener("focusin", rememberWidePane);
+    document.addEventListener("pointerdown", rememberWidePane);
+    compact.addEventListener("change", () => choosePane(pane));
     $("spec-search").addEventListener("input", (e) => { state.searchQuery = e.target.value; renderSpec(); });
     $("clear-search-btn").addEventListener("click", () => { state.searchQuery = ""; $("spec-search").value = ""; renderSpec(); $("spec-search").focus(); });
     $("preset-select").addEventListener("change", (e) => { if (e.target.value !== "custom") applyPreset(e.target.value, true); });
@@ -449,6 +454,7 @@
 
   async function init() {
     const res = await fetch("sample.json");
+    if (!res.ok) throw new Error("Could not load the specification sample");
     state.data = await res.json();
     $("preset-select").innerHTML = state.data.presets
       .map((p) => `<option value="${p.id}">${escapeHtml(p.label)}</option>`)
@@ -456,7 +462,15 @@
     const saved = loadDraft();
     state.draft = saved || { robots: state.data.presets[0].robots, llms: state.data.presets[0].llms, jsonld: state.data.presets[0].jsonld };
     bindEvents(); syncPresetSelect(); renderSpec(); syncEditor(); renderValidator(); updateUndoBtns(); readLocation();
+    document.querySelectorAll("[data-needs-sample]").forEach((control) => { control.disabled = false; });
+    document.querySelector(".validator-card").setAttribute("aria-busy", "false");
+    $("sample-status").textContent = "選個範例，或貼入自己的設定。";
   }
 
-  init().catch((err) => console.error("Spec Atlas init failed:", err));
+  init().catch((err) => {
+    document.querySelector(".validator-card").setAttribute("aria-busy", "false");
+    const message = "載入範例失敗，請重新整理頁面。";
+    $("sample-status").textContent = message;
+    announce(message); console.error("Spec Atlas init failed:", err);
+  });
 })();

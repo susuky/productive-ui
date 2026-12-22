@@ -84,10 +84,22 @@ try {
  }
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const page=await context.newPage();
- await page.goto(productOrigin+'/apps/spec-atlas/'); await page.locator('#config-editor').fill('Resume this exact draft');
- await page.setViewportSize({width:390,height:640}); await page.locator('#config-editor').waitFor({timeout:3500});
- assert.equal(await page.locator('#config-editor').inputValue(),'Resume this exact draft');
- await page.setViewportSize({width:1440,height:900});
- assert.equal(await page.locator('#spec-article').isVisible(),true);
+ let releaseSample, sampleRequested;
+ const held = new Promise(resolve => { releaseSample=resolve; });
+ const requested = new Promise(resolve => { sampleRequested=resolve; });
+ await page.route('**/apps/spec-atlas/sample.json', async route => { sampleRequested(); await held; await route.continue(); });
+ await page.goto(productOrigin+'/apps/spec-atlas/',{waitUntil:'domcontentloaded'}); await requested;
+ const editor=page.locator('#config-editor');
+ assert.equal(await editor.isDisabled(),true,'a draft must not be accepted before the sample can overwrite it');
+ assert.equal(await page.locator('.validator-card').getAttribute('aria-busy'),'true');
+ releaseSample(); await page.locator('#rule-J-02').waitFor();
+ await editor.fill('Resume this exact draft');
+ assert.equal(await page.locator('body').getAttribute('data-pane'),'validator','record wide focus before CSS can hide the editor');
+ await page.setViewportSize({width:390,height:640}); await editor.waitFor({timeout:3500});
+ assert.equal(await editor.inputValue(),'Resume this exact draft');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'config-editor');
+ await page.setViewportSize({width:1440,height:900}); await page.locator('#spec-search').focus();
+ await page.setViewportSize({width:390,height:640}); await page.locator('#spec-article').waitFor();
+ assert.equal(await editor.isVisible(),false,'last used desktop reading pane should stay open at a narrow width');
  await context.close(); console.log('Passed pane navigation, keyboard, draft, clipboard fallback, exports, calculator inputs and accessibility:',JSON.stringify(heights));
 } finally { await done(); }
