@@ -187,7 +187,10 @@ try{
   assert.deepEqual(await saved(r),paid)
   if(w<600){
    r.once('dialog',dialog=>dialog.accept())
-   await r.setInputFiles('#load','research/publication/joint-release/fairshare-settlement/independent-review/receipt.json')
+   const narrowReceipt={...fixture,name:'Bench supplies',currency:'TWD',discount:0,expected:3016,
+     items:[{name:'Tape',amount:3016,shares:[1,1,1]}],paid:[3016,0,0]}
+   const localUpload={name:'receipt.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(narrowReceipt))}
+   await r.setInputFiles('#load',localUpload)
    await r.locator('#planTitle').filter({hasText:'NT$30.16'}).waitFor()
    await r.context().grantPermissions(['clipboard-read','clipboard-write'])
    for(const mode of [2,{factor:2,includeRoot:false}]){

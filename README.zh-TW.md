@@ -41,18 +41,17 @@ npx skills add "susuky/productive-ui#skill" --skill productive-ui
 | Stillwork | 在撰寫與客戶對話間切換，保留草稿與原始位置 | [開啟工作區](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
 | Release queue | 批次交接選取的發版、匯出篩選結果，選錯人可復原 | [開啟工具](https://susuky.github.io/productive-ui/apps/release-queue/) · [原始任務](arena/tasks/queue/TASK.md) · [查看實測](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
 | MEND | 一次交接維修場次、未完成筆記、篩選與復原歷史 | [開啟工具](https://susuky.github.io/productive-ui/apps/mend/) |
-| 留白 Frame Studio | 製作含原圖的逐項裱框報價，移轉工作室案件與草稿 | [開啟工作室](https://susuky.github.io/productive-ui/studies/frame-studio/) · [報價實測](research/work-continuity/frame-quote/) |
+| 留白 Frame Studio | 製作含原圖的逐項裱框報價，移轉工作室案件與草稿 | [開啟工作室](https://susuky.github.io/productive-ui/studies/frame-studio/) · [報價測試](scripts/work-products/frame-quote-test.mjs) |
 | Cue Desk | 編排與執行演出流程 | [開啟工具](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio／銀鹽 Silver Room | 用原始工作資料啟動完整本機範例 | [啟動說明](examples/README.md) |
 | Kanso／Training Atlas | 查看既有產品改造、同條件畫面、來源與原生操作證據 | [設計案例](https://susuky.github.io/productive-ui/cases/) |
 
 [完整作品集](https://susuky.github.io/productive-ui/work/)可依用途與介面類型尋找產品，每個項目的 **Files** 提供需求、現有範例、程式碼、驗收資料及授權。入口會標明瀏覽器工具、本機產品或設計案例。有用的成果持續保留並發展成產品。
 
-新代理已在桌面、390 px 與 320 px 操作八個產品。[查看實際下載、原始失敗、修正與重播方式](research/work-continuity/)。
 
 ## Skill 負責的工作
 
-[六套原廠版面指南](skills/productive-ui/references/official-layout-systems.md)把適用情境和驗收操作放在一起：該怎麼選格線、安排間距，以及手機上要怎麼收起側欄。[查看兩個作品的手機改版前後](research/design-intelligence/official-layouts/)。
+[六套原廠版面指南](skills/productive-ui/references/official-layout-systems.md)把適用情境和驗收操作放在一起：該怎麼選格線、安排間距，以及手機上要怎麼收起側欄。
 
 - 先理解使用者正在處理的工作，安排清楚的主體與下一步。
 - 根據適合的視覺及互動參考決定方向；重要設計工作會比較有明顯差異的構圖。

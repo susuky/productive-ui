@@ -41,18 +41,17 @@ In the inbox comparison recorded on December 5, 2026 at 1440 × 900, the number 
 | Stillwork | Switch between writing and client conversations with the draft and selection retained | [Open workspace](https://susuky.github.io/productive-ui/demo/?scene=inbox&mode=after) |
 | Release queue | Assign selected releases in one step, export the filtered queue and undo the handoff | [Open app](https://susuky.github.io/productive-ui/apps/release-queue/) · [Original task](arena/tasks/queue/TASK.md) · [Inspect the run](https://susuky.github.io/productive-ui/arena/?view=results&run=queue-v08-productive-ui-1) |
 | MEND | Hand over repair café sessions, unfinished notes, filters and undo history in one workspace | [Open app](https://susuky.github.io/productive-ui/apps/mend/) |
-| Frame Studio | Prepare itemized framing quotes with original artwork, then transfer the workshop’s cases and drafts. | [Open studio](https://susuky.github.io/productive-ui/studies/frame-studio/) · [Quote check](research/work-continuity/frame-quote/) |
+| Frame Studio | Prepare itemized framing quotes with original artwork, then transfer the workshop’s cases and drafts. | [Open studio](https://susuky.github.io/productive-ui/studies/frame-studio/) · [Quote replay](scripts/work-products/frame-quote-test.mjs) |
 | Cue Desk | Plan and operate a show's running order | [Open app](https://susuky.github.io/productive-ui/apps/cue-desk/) |
 | Folio / Silver Room | Run the complete local examples with their original working data | [Run locally](examples/README.md) |
 | Kanso / Training Atlas | Inspect existing-product refinements, matched views, source and native-work evidence | [Design cases](https://susuky.github.io/productive-ui/cases/) |
 
 [Explore all work](https://susuky.github.io/productive-ui/work/) by task or interface type. Each product’s **Files** menu leads to its brief, available sample, source, checks and license. Browser demos, local apps and design cases have explicit entry modes. Their useful outputs stay available as products.
 
-Independent reviewers operated eight products at desktop, 390 px and 320 px. [Replay the saved files, exports, original failures and repairs](research/work-continuity/).
 
 ## What the skill does
 
-For grid, spacing and adaptive panes, the skill links directly to [six original design-system manuals](skills/productive-ui/references/official-layout-systems.md) and pairs each with a working check. [See the phone before and after](research/design-intelligence/official-layouts/).
+For grid, spacing and adaptive panes, the skill links directly to [six original design-system manuals](skills/productive-ui/references/official-layout-systems.md) and pairs each with a working check.
 
 - Turns the person's task into a complete working object and a clear next action.
 - Chooses a visual direction using relevant craft and behavior references; compares materially different compositions for substantial design work.
